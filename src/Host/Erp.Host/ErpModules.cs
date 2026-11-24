@@ -8,6 +8,8 @@ using Erp.Modules.Identity;
 using Erp.Modules.ImportExport;
 using Erp.Modules.Jobs;
 using Erp.Modules.Lists;
+using Erp.Modules.Approvals;
+using Erp.Modules.Notifications;
 using Erp.Modules.Numbering;
 using Erp.Modules.Reports;
 using Erp.Modules.Tenancy;
@@ -24,7 +26,10 @@ public static class ErpModules
         new NumberingModule(),
         new CurrencyModule(),
         new JobsModule(),
+        new NotificationsModule(),
         new ContactsModule(),
+        // After notifications (it sends through them) and jobs.
+        new ApprovalsModule(),
         // After the modules whose records get custom fields (it lists them as its kinds of record).
         new CustomFieldsModule(),
         // After the modules whose records take files (the attachments it serves are theirs).

@@ -1,0 +1,18 @@
+{
+  "module.notifications": "Notifications",
+  "resource.notifications.inbox": "Notifications",
+  "resource.notifications.mail": "Sent e-mail",
+  "permission.notifications.inbox.read": "See and mark as read your own notifications",
+  "permission.notifications.preferences.read": "See which notifications you receive",
+  "permission.notifications.preferences.update": "Choose which notifications you receive",
+  "permission.notifications.mail.inspect": "Open the e-mail the workspace sent (it can hold set-up codes)",
+  "validation.notificationsUnknownKind": "Choose a kind of notification from the list.",
+  "validation.notificationsNothingToChange": "Say whether to receive it in the app, by e-mail, or both.",
+  "validation.notificationsRequiredKind": "This notification cannot be switched off: it is how an invitation or a password reset reaches you.",
+  "validation.notificationsNoInAppForm": "This notification only goes by e-mail.",
+  "validation.notificationsTooMany": "Change at most 200 kinds at a time.",
+  "notification.kind.notifications.welcome": "Welcome",
+  "notification.kind.notifications.welcome.description": "Sent once to each person when the workspace is set up.",
+  "notification.welcome.title": "Welcome",
+  "notification.welcome.body": "Notifications about your work, such as approvals waiting for you, appear here and under the bell. You choose which ones you receive in your notification settings."
+}

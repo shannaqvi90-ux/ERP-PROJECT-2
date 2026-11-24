@@ -33,10 +33,17 @@ public static class IdentityLists
 /// <summary>Display facts about users other modules may show (for example "changed by").</summary>
 /// <param name="DisplayNameAr">The name in Arabic script, when the user has one: what Arabic screens
 /// and documents show in place of <paramref name="DisplayName"/>.</param>
-public sealed record UserSummary(Guid Id, string DisplayName, string Email, string? DisplayNameAr = null)
+/// <param name="Language">The language the user works in (<c>en</c> or <c>ar</c>): what messages to them are written in.</param>
+public sealed record UserSummary(Guid Id, string DisplayName, string Email, string? DisplayNameAr = null, string Language = "en")
 {
     /// <summary>The name in the language asked for: the Arabic name on Arabic screens and documents when given.</summary>
     public string NameFor(string language) => language == "ar" && !string.IsNullOrWhiteSpace(DisplayNameAr) ? DisplayNameAr : DisplayName;
+}
+
+/// <summary>A role as other modules show it.</summary>
+public sealed record RoleSummary(Guid Id, string NameEn, string NameAr)
+{
+    public string NameFor(string language) => language == "ar" && !string.IsNullOrWhiteSpace(NameAr) ? NameAr : NameEn;
 }
 
 /// <summary>A page of users (newest first) and how many match in all.</summary>
@@ -54,6 +61,19 @@ public interface IUserDirectory
     /// that does not exist). Another module that lets one user act on another (company access)
     /// compares them with the caller's: nobody acts on a user who holds more than they do.</summary>
     Task<IReadOnlySet<string>> GetPermissionsAsync(Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>The active users who hold the role (a role held in every company, directly), by name. Another module that
+    /// routes work to "everyone in a role" (an approval step) resolves it with this.</summary>
+    Task<IReadOnlyList<UserSummary>> GetUsersInRoleAsync(Guid roleId, CancellationToken cancellationToken);
+
+    /// <summary>The roles of the workspace by id (names in both languages), for the ids that exist.</summary>
+    Task<IReadOnlyDictionary<Guid, RoleSummary>> GetRolesAsync(IReadOnlyCollection<Guid> roleIds, CancellationToken cancellationToken);
+
+    /// <summary>The roles whose name (English or Arabic) contains <paramref name="search"/> (all when empty), by name.</summary>
+    Task<IReadOnlyList<RoleSummary>> SearchRolesAsync(string? search, int take, CancellationToken cancellationToken);
+
+    /// <summary>The ids of the roles the user holds in every company.</summary>
+    Task<IReadOnlyList<Guid>> GetRoleIdsAsync(Guid userId, CancellationToken cancellationToken);
 
     /// <summary>The user with this e-mail (case-insensitive), or null.</summary>
     Task<UserSummary?> FindByEmailAsync(string email, CancellationToken cancellationToken);
