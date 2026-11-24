@@ -28,7 +28,7 @@ public sealed record DelegationRow(
     DateOnly EndsOn,
     bool IsEnabled,
     [property: Description("True while it applies: switched on and today is within its dates.")] bool IsActive,
-    string? Note,
+    string? DelegationNote,
     DateTimeOffset UpdatedAt,
     uint Version,
     [property: Description("True when the caller gave it (only the person who is away changes it).")] bool CanUpdate);

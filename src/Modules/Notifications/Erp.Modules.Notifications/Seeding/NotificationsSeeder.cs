@@ -36,6 +36,25 @@ internal sealed class NotificationsSeeder(NotificationsDbContext db, Delivery.No
                 Link = "/notifications/inbox",
             });
         }
+        // One e-mail in the local catcher, so the Sent e-mail screen is not empty (the invitation of the demo's first administrator).
+        if (!await db.Mails.AnyAsync(cancellationToken))
+        {
+            var first = page.Items.OrderBy(u => u.Email, StringComparer.Ordinal).FirstOrDefault();
+            if (first is not null)
+            {
+                db.Mails.Add(new Mail
+                {
+                    RecipientUserId = first.Id,
+                    ToAddress = first.Email,
+                    Language = "en",
+                    Subject = context.Mark(strings.Get("notification.welcome.title", Languages.English)),
+                    Body = context.Mark(strings.Get("notification.welcome.body", Languages.English)),
+                    Kind = "notifications.welcome",
+                    Transport = "catcher",
+                    Status = MailStatus.Caught,
+                });
+            }
+        }
         await db.SaveChangesAsync(cancellationToken);
     }
 }

@@ -169,6 +169,14 @@ namespace Erp.Modules.Notifications.Migrations
                 columns: new[] { "tenant_id", "user_id", "title_en", "id" });
 
             migrationBuilder.CreateIndex(
+                name: "ix_notifications_title_en_title_ar_body_en_body_ar",
+                schema: "notifications",
+                table: "notifications",
+                columns: new[] { "title_en", "title_ar", "body_en", "body_ar" })
+                .Annotation("Npgsql:IndexMethod", "gin")
+                .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops" });
+
+            migrationBuilder.CreateIndex(
                 name: "ix_preferences_tenant_id_user_id_kind",
                 schema: "notifications",
                 table: "preferences",

@@ -124,6 +124,10 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
         await AddPending(context, rule, waitingForMariam, fatima, mariam, now.AddHours(-20), cancellationToken);
         var waitingForFatima = await Add("Laptops", 18900m, DemoStatuses.Pending, mariam);
         await AddPending(context, rule, waitingForFatima, mariam, fatima, now.AddHours(-4), cancellationToken);
+        // Mariam is away next week: Fatima stands in for her (a stand-in that has not started, so today's inbox is unchanged).
+        var today = DateOnly.FromDateTime(now.UtcDateTime);
+        db.Delegations.Add(new ApprovalDelegation { FromUserId = mariam.Id, ToUserId = fatima.Id, StartsOn = today.AddDays(30), EndsOn = today.AddDays(37), IsEnabled = true, Note = context.Mark("Annual leave") });
+        await db.SaveChangesAsync(cancellationToken);
     }
 
     private static string Approvers(Guid role) => JsonSerializer.Serialize(new[] { new StepApprover(ApproverKinds.Role, role) }, ApprovalEngine.StepJson);

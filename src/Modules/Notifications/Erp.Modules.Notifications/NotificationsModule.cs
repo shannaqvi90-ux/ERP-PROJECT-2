@@ -166,6 +166,7 @@ public sealed class NotificationsDbContext(DbContextOptions<NotificationsDbConte
             e.HasIndex(x => new { x.TenantId, x.UserId, x.ReadAt, x.Id });
             e.HasIndex(x => new { x.TenantId, x.UserId, x.TitleEn, x.Id });
             e.HasIndex(x => new { x.TenantId, x.RecordType, x.RecordId });
+            e.HasIndex(x => new { x.TitleEn, x.TitleAr, x.BodyEn, x.BodyAr }, "ix_notifications_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops");
         });
 
         modelBuilder.Entity<NotificationPreference>(e =>

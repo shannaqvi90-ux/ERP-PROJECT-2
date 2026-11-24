@@ -44,6 +44,7 @@ const paths = {
   save: { d: "M4 3.5h9l3 3V16.5H4zM7 3.5v4h5v-4M7 16.5v-5h6v5", directional: false },
   collapse: { d: "M5 7.5l5 5l5-5", directional: false },
   trend: { d: "M3 14l4.5-5l3 3L17 5M12.5 5H17v4.5", directional: false },
+  bell: { d: "M5 14V9a5 5 0 0 1 10 0v5l1.500 1.500h-13zM8.500 17.500a1.600 1.600 0 0 0 3 0", directional: false },
   warning: { d: "M10 3L18 16.5H2zM10 8v4M10 14.2v.2", directional: false },
   record: { d: "M5 3h7l3 3v11H5zM8 9h4M8 12h4", directional: false },
 } as const;

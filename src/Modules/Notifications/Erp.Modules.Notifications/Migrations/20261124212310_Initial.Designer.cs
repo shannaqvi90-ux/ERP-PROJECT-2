@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Erp.Modules.Notifications.Migrations
 {
     [DbContext(typeof(NotificationsDbContext))]
-    [Migration("20261124211342_Initial")]
+    [Migration("20261124212310_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -257,6 +257,12 @@ namespace Erp.Modules.Notifications.Migrations
 
                     b.HasIndex("TenantId", "UserId", "TitleEn", "Id")
                         .HasDatabaseName("ix_notifications_tenant_id_user_id_title_en_id");
+
+                    b.HasIndex(new[] { "TitleEn", "TitleAr", "BodyEn", "BodyAr" }, "ix_notifications_search")
+                        .HasDatabaseName("ix_notifications_title_en_title_ar_body_en_body_ar");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "TitleEn", "TitleAr", "BodyEn", "BodyAr" }, "ix_notifications_search"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex(new[] { "TitleEn", "TitleAr", "BodyEn", "BodyAr" }, "ix_notifications_search"), new[] { "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops" });
 
                     b.ToTable("notifications", "notifications", t =>
                         {

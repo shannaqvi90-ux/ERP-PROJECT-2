@@ -13,7 +13,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Erp.Modules.Approvals.Migrations
 {
     [DbContext(typeof(ApprovalsDbContext))]
-    [Migration("20261124211349_Initial")]
+    [Migration("20261124212317_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
