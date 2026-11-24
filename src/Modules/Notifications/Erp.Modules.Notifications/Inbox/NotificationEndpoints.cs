@@ -107,8 +107,15 @@ internal static class NotificationEndpoints
     {
         var me = user.UserId;
         var now = DateTimeOffset.UtcNow;
-        var changed = await db.Notifications.Where(n => n.UserId == me && n.ReadAt == null)
-            .ExecuteUpdateAsync(s => s.SetProperty(n => n.ReadAt, now).SetProperty(n => n.UpdatedAt, now).SetProperty(n => n.UpdatedBy, me), cancellationToken);
-        return TypedResults.Ok(new MarkedRead(changed));
+        var read = new DateTimeOffset(now.UtcTicks - now.UtcTicks % 10, TimeSpan.Zero);
+        // Through the change tracker, so every row is stamped and audited like any other change (at most the newest few thousand: a person
+        // with more unread than that presses the button again).
+        var unread = await db.Notifications.Where(n => n.UserId == me && n.ReadAt == null).OrderByDescending(n => n.CreatedAt).Take(5000).ToListAsync(cancellationToken);
+        foreach (var n in unread)
+        {
+            n.ReadAt = read;
+        }
+        await db.SaveChangesAsync(cancellationToken);
+        return TypedResults.Ok(new MarkedRead(unread.Count));
     }
 }

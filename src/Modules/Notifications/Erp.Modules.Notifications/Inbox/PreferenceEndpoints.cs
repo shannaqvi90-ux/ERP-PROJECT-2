@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Erp.Kernel.Hosting;
 using Erp.Kernel.Http;
 using Erp.Kernel.Localization;
 using Erp.Kernel.Security;
@@ -27,7 +28,7 @@ public sealed record PreferenceDto(
 /// <summary>The caller's choices: one entry per kind to change (a kind left out is not changed).</summary>
 public sealed record UpdatePreferencesRequest(IReadOnlyList<PreferenceChange>? Preferences);
 
-public sealed record PreferenceChange(string? Kind, bool? InApp, bool? Email);
+public sealed record PreferenceChange([property: ApiExample("approvals.requested")] string? Kind, bool? InApp, bool? Email);
 
 internal static class PreferenceEndpoints
 {

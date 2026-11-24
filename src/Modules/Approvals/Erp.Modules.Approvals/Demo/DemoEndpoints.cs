@@ -47,7 +47,7 @@ public sealed record DemoDto(
 public sealed record SaveDemoRequest(
     [property: ApiExample("Office chairs"), StringLength(ApprovalsDbContext.TitleLength)] string? Title,
     [property: StringLength(ApprovalsDbContext.NoteLength)] string? Note,
-    [property: Description("In its currency, at most the currency's decimals.")] decimal? Amount,
+    [property: ApiExample("7500"), Description("In its currency, at most the currency's decimals.")] decimal? Amount,
     [property: ApiExample("AED"), StringLength(3, MinimumLength = 3)] string? Currency,
     uint? Version);
 

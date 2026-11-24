@@ -77,7 +77,7 @@ public sealed record SaveRuleRequest(
     bool? IsEnabled,
     [property: Range(1, 9999), Description("Rules are tried in this order, lowest first; the first whose condition a record meets applies.")] int? Priority,
     [property: AllowedTextValues(ConditionKinds.Always, ConditionKinds.AmountAtLeast, ConditionKinds.AmountAbove)] string? ConditionKind,
-    [property: Description("In the workspace's base currency; required unless the condition is always.")] decimal? ThresholdValue,
+    [property: ApiExample("5000"), Description("In the workspace's base currency; required unless the condition is always.")] decimal? ThresholdValue,
     [property: StringLength(ApprovalsDbContext.NoteLength)] string? Note,
     IReadOnlyList<StepInput>? Steps,
     uint? Version);

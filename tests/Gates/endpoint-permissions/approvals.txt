@@ -1,0 +1,32 @@
+# Reviewed endpoint-to-permission map of the approvals module (G2). Every endpoint whose route
+# starts with a "prefix" below must be listed here with exactly the permission it declares, and
+# every line must match an endpoint. A new endpoint, or a changed permission, fails the gate until
+# this file is reviewed and changed with it: the reason after # says why that permission, and no
+# broader one, guards the endpoint.
+prefix /api/approvals/
+
+GET /api/approvals/rules approvals.rules.read # the approval rules: what needs approval and who approves it (names of roles and people, no record's data)
+GET /api/approvals/rules/{id:guid} approvals.rules.read # one rule with its steps and the people and roles named in them
+POST /api/approvals/rules approvals.rules.create # a new rule decides which records wait for whom
+PUT /api/approvals/rules/{id:guid} approvals.rules.update # changing a rule changes who must approve the next records sent; requests already waiting keep their steps
+GET /api/approvals/record-types approvals.rules.read # the kinds of record a rule can be written for (names, and whether the caller may send them)
+GET /api/approvals/approvers approvals.rules.read # people and roles a step can name, for the rule form's picker (names and e-mail addresses of the workspace's own users)
+GET /api/approvals/requests approvals.requests.read # every approval request of the workspace: which records waited for whom and how they ended
+GET /api/approvals/requests/{id:guid} approvals.requests.read # one request with its steps, the people asked, their comments and its history
+GET /api/approvals/requests/for-record approvals.requests.read # the latest request of one record, for the record's form (the same data as the request itself)
+POST /api/approvals/requests approvals.requests.submit # sending a record for approval locks it and asks its approvers; also needs the permission that changes records of that kind (checked in the handler, 403 approvals.recordNotAllowed)
+POST /api/approvals/requests/{id:guid}/approve approvals.requests.decide # a decision; the handler also requires an open task of the caller (or of someone they stand in for today), 403 approvals.notApprover otherwise
+POST /api/approvals/requests/{id:guid}/reject approvals.requests.decide # a decision with a reason; the same open task is required
+POST /api/approvals/requests/{id:guid}/recall approvals.requests.submit # calling one's own request back; the handler requires the caller to be its submitter, 403 approvals.notSubmitter otherwise
+GET /api/approvals/inbox approvals.inbox.read # the requests waiting for the caller (or for someone they stand in for): the caller's own work
+GET /api/approvals/inbox/{id:guid} approvals.inbox.read # one request that waits for the caller; any other is not found
+GET /api/approvals/delegations approvals.delegations.read # the stand-ins the caller gave or received (the endpoint narrows the rows to those)
+GET /api/approvals/delegations/{id:guid} approvals.delegations.read # one stand-in the caller gave or received; any other is not found
+POST /api/approvals/delegations approvals.delegations.manage # handing one's own approvals to a colleague (always from the caller: no field names who is away)
+PUT /api/approvals/delegations/{id:guid} approvals.delegations.manage # changing or switching off a stand-in the caller gave
+GET /api/approvals/delegations/colleagues approvals.delegations.manage # the colleagues the caller may choose as a stand-in (names and e-mail addresses of the workspace's own users)
+GET /api/approvals/demo approvals.demo.read # the demo purchase requests
+GET /api/approvals/demo/{id:guid} approvals.demo.read # one demo purchase request
+POST /api/approvals/demo approvals.demo.create # a new demo purchase request (a draft)
+PUT /api/approvals/demo/{id:guid} approvals.demo.update # changing a draft or rejected request; refused while it waits for approval
+DELETE /api/approvals/demo/{id:guid} approvals.demo.update # deleting a draft; refused while it waits for approval

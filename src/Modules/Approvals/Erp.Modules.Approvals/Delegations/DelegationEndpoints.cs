@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Erp.Kernel.Hosting;
 using Erp.Kernel.Http;
 using Erp.Kernel.Lists;
 using Erp.Kernel.Modules;
@@ -36,8 +37,8 @@ public sealed record DelegationRow(
 /// <summary>Hand one's approvals to <c>toUser</c> from <c>startsOn</c> to <c>endsOn</c> (at most a year). The person who stands in sees the waiting requests in their inbox and may decide them; the history says on whose behalf.</summary>
 public sealed record SaveDelegationRequest(
     Guid? ToUser,
-    DateOnly? StartsOn,
-    DateOnly? EndsOn,
+    [property: ApiExample("2030-01-01")] DateOnly? StartsOn,
+    [property: ApiExample("2030-01-08")] DateOnly? EndsOn,
     bool? IsEnabled,
     [property: StringLength(ApprovalsDbContext.NoteLength)] string? Note,
     uint? Version);

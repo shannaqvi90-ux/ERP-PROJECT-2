@@ -10,7 +10,10 @@ export default {
   // writes that save it (the measured part must send one of them).
   endState: {
     odoo: { reads: [{ read: 'POST /web/dataset/call_kw/purchase.order/read', parts: ['result.state'] }], writes: ['POST /web/dataset/call_button/purchase.order/button_approve'] },
+    ours: { reads: [{ read: 'GET /api/approvals/requests/*', parts: ['status'] }], writes: ['POST /api/approvals/requests/*/approve'] },
   },
+  // Our set-up sends the request the approver finds: a demo purchase request of AED 7,500 and its submission by the other administrator; clean-up calls back a request left waiting and deletes the draft.
+  fixtures: { ours: ['POST /api/approvals/demo', 'POST /api/approvals/requests', 'POST /api/approvals/requests/*/recall', 'DELETE /api/approvals/demo/*'] },
   moments: ['orders waiting for approval'],
   start: 'Signed in as the approver, on the screen the product shows right after sign-in. A buyer has just submitted a document above the approval limit (AED 7,500 against a limit of AED 5,000).',
   goal: 'Find the document that is waiting for your approval and approve it.',

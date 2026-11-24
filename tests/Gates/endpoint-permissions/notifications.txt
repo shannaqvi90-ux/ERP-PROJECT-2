@@ -1,0 +1,15 @@
+# Reviewed endpoint-to-permission map of the notifications module (G2). Every endpoint whose route
+# starts with a "prefix" below must be listed here with exactly the permission it declares, and
+# every line must match an endpoint. A new endpoint, or a changed permission, fails the gate until
+# this file is reviewed and changed with it: the reason after # says why that permission, and no
+# broader one, guards the endpoint.
+prefix /api/notifications/
+
+GET /api/notifications/inbox notifications.inbox.read # the caller's own notifications; the endpoint narrows the rows to the caller's id, nobody sees another person's
+GET /api/notifications/inbox/unread-count notifications.inbox.read # how many of the caller's own are unread
+POST /api/notifications/inbox/{id:guid}/read notifications.inbox.read # marks one of the caller's own as read (another person's is not found); the caller's own state, no business record
+POST /api/notifications/inbox/read-all notifications.inbox.read # marks every notification of the caller's own as read
+GET /api/notifications/preferences notifications.preferences.read # which kinds of notification the caller receives
+PUT /api/notifications/preferences notifications.preferences.update # the caller's own choices (always the caller's: no field names whose)
+GET /api/notifications/mail notifications.mail.inspect # every e-mail the workspace sent, to anyone: it can hold one-time set-up codes, so no read permission opens it
+GET /api/notifications/mail/{id:guid} notifications.mail.inspect # one e-mail with its text
