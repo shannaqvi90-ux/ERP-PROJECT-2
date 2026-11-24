@@ -46,8 +46,8 @@ public sealed class ApprovalsModule : ErpModule
         module.Menu(new MenuEntry("approvals.inbox", "approvals.menu.inbox", "/approvals/inbox", ApprovalsPermissions.InboxRead, Order: 20, Group: "work"));
         module.Menu(new MenuEntry("approvals.requests", "approvals.menu.requests", "/approvals/requests", ApprovalsPermissions.RequestsRead, Order: 21, Group: "work"));
         module.Menu(new MenuEntry("approvals.demo", "approvals.menu.demo", "/approvals/demo", ApprovalsPermissions.DemoRead, Order: 22, Group: "work"));
-        module.Menu(new MenuEntry("approvals.rules", "approvals.menu.rules", "/approvals/rules", ApprovalsPermissions.RulesRead, Order: 860, Group: "settings"));
-        module.Menu(new MenuEntry("approvals.delegations", "approvals.menu.delegations", "/approvals/delegations", ApprovalsPermissions.DelegationsRead, Order: 861, Group: "settings"));
+        module.Menu(new MenuEntry("approvals.rules", "approvals.menu.rules", "/approvals/rules", ApprovalsPermissions.RulesRead, Order: 862, Group: "settings"));
+        module.Menu(new MenuEntry("approvals.delegations", "approvals.menu.delegations", "/approvals/delegations", ApprovalsPermissions.DelegationsRead, Order: 863, Group: "settings"));
         // Record history (p07): every table carrying the audit trigger is a kind of audited record.
         module.AuditedRecord(new AuditRecordType("approvals.rules", "approvals.record.rule", ApprovalsPermissions.RulesRead, "/approvals/rules/{id}"));
         module.AuditedRecord(new AuditRecordType("approvals.rule_steps", "approvals.record.ruleStep", ApprovalsPermissions.RulesRead, null));

@@ -37,8 +37,8 @@ public sealed class NotificationsModule : ErpModule
             PreferenceEndpoints.Map(group);
             MailEndpoints.Map(group);
         });
-        module.Menu(new MenuEntry("notifications.inbox", "notifications.menu.inbox", "/notifications/inbox", NotificationsPermissions.InboxRead, Order: 30, Group: "personal"));
-        module.Menu(new MenuEntry("notifications.preferences", "notifications.menu.preferences", "/notifications/preferences", NotificationsPermissions.PreferencesRead, Order: 31, Group: "personal"));
+        module.Menu(new MenuEntry("notifications.inbox", "notifications.menu.inbox", "/notifications/inbox", NotificationsPermissions.InboxRead, Order: 991, Group: "personal"));
+        module.Menu(new MenuEntry("notifications.preferences", "notifications.menu.preferences", "/notifications/preferences", NotificationsPermissions.PreferencesRead, Order: 992, Group: "personal"));
         module.Menu(new MenuEntry("notifications.mail", "notifications.menu.mail", "/notifications/mail", NotificationsPermissions.MailInspect, Order: 872, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("notifications.notifications", "notifications.record.notification", NotificationsPermissions.InboxRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.preferences", "notifications.record.preference", NotificationsPermissions.PreferencesRead, null));
