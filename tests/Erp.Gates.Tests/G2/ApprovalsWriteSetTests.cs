@@ -201,6 +201,25 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         Assert.DoesNotContain(await WritesSinceAsync(before), w => w.Table.StartsWith("approvals.", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task Choosing_notifications_writes_only_the_callers_own_preference_rows()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        using var chooser = await UserHoldingAsync(admin, "aws.chooser", ["notifications.preferences.update", "notifications.preferences.read"]);
+        using var reader = await UserHoldingAsync(admin, "aws.prefreader", ["notifications.preferences.read"]);
+        var before = await LastAuditIdAsync();
+        using var made = await chooser.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "approvals.requested", inApp = false, email = true } } });
+        Assert.True(made.StatusCode == HttpStatusCode.OK, await made.Content.ReadAsStringAsync());
+        var writes = await WritesSinceAsync(before);
+        Assert.NotEmpty(writes);
+        var problems = Judge(writes, [new Allowed("notifications.preferences", "insert"), new Allowed("notifications.preferences", "update", ["in_app", "email"])], "notifications.preferences.update");
+        Assert.True(problems.Length == 0, string.Join("\n", problems));
+        before = await LastAuditIdAsync();
+        using var refused = await reader.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "approvals.requested", inApp = true, email = true } } });
+        Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        Assert.Empty(await WritesSinceAsync(before));
+    }
+
     private async Task<Guid> UserIdAsync(HttpClient admin, string email)
     {
         var page = await admin.GetFromJsonAsync<JsonElement>("/api/identity/users?take=5&search=" + Uri.EscapeDataString(email));

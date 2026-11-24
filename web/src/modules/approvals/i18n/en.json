@@ -132,7 +132,7 @@
   "approvals.rule.moveUp": "Move up",
   "approvals.rule.moveDown": "Move down",
   "approvals.approver.role": "Role",
-  "approvals.approver.user": "Person",
+  "approvals.approver.user": "Named user",
   "approvals.delegation.form": "Stand-in",
   "approvals.delegation.new": "New stand-in",
   "approvals.delegation.newHint": "Hand your approvals to a colleague (Alt+N)",
@@ -171,7 +171,7 @@
   "approvals.record.ruleApprover": "Approver of a step",
   "approvals.record.request": "Approval request",
   "approvals.record.requestStep": "Step of a request",
-  "approvals.record.requestTask": "Approval asked of a person",
+  "approvals.record.requestTask": "Approval asked of someone",
   "approvals.record.requestEvent": "Line of a request's history",
   "approvals.record.delegation": "Stand-in",
   "approvals.record.demoRequest": "Demo purchase request"

@@ -101,4 +101,3 @@ notifications.inbox.read lists.saved_views insert,update,delete *  # the reader'
 notifications.mail.inspect lists.saved_views insert,update,delete *  # the reader's own views of the sent e-mail list
 approvals.demo.create approvals.demo_requests insert *  # the new demo purchase request
 approvals.demo.update approvals.demo_requests update,delete *  # a draft or rejected request's own fields, and the delete of a draft (the columns the own gate tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs judges per endpoint)
-notifications.preferences.update notifications.preferences insert,update *  # the caller's own choices about the kinds of notification (always the caller's)
