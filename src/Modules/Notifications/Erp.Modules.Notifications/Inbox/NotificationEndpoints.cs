@@ -94,7 +94,9 @@ internal static class NotificationEndpoints
         }
         if (notification.ReadAt is null)
         {
-            notification.ReadAt = DateTimeOffset.UtcNow;
+            var now = DateTimeOffset.UtcNow;
+            // To the microsecond, as the database keeps it, so the answer is the same on every call.
+            notification.ReadAt = new DateTimeOffset(now.UtcTicks - now.UtcTicks % 10, TimeSpan.Zero);
             db.Entry(notification).Property(n => n.UpdatedAt).IsModified = true;
             await db.SaveChangesAsync(cancellationToken);
         }

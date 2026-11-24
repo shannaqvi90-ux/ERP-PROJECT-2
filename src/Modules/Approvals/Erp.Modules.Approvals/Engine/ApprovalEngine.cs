@@ -352,12 +352,14 @@ public sealed class ApprovalEngine(
     private async Task FinishAsync(ApprovalRequest request, string status, string? eventKind, Guid? actor, string? comment, Guid? onBehalfOf, CancellationToken cancellationToken, int? position = null)
     {
         var now = clock.GetUtcNow();
-        var open = await db.Tasks.Where(t => t.RequestId == request.Id && t.Status == TaskStatuses.Open).ToListAsync(cancellationToken);
+        // The rows this unit of work already changed come back from the query as they are in memory (not yet saved): only the ones still open count.
+        var open = (await db.Tasks.Where(t => t.RequestId == request.Id && t.Status == TaskStatuses.Open).ToListAsync(cancellationToken)).Where(t => t.Status == TaskStatuses.Open);
         foreach (var task in open)
         {
             task.Status = TaskStatuses.Released;
         }
-        var steps = await db.RequestSteps.Where(s => s.RequestId == request.Id && (s.Status == StepStatuses.Waiting || s.Status == StepStatuses.Active)).ToListAsync(cancellationToken);
+        var steps = (await db.RequestSteps.Where(s => s.RequestId == request.Id && (s.Status == StepStatuses.Waiting || s.Status == StepStatuses.Active)).ToListAsync(cancellationToken))
+            .Where(s => s.Status is StepStatuses.Waiting or StepStatuses.Active);
         foreach (var step in steps)
         {
             step.Status = StepStatuses.Released;

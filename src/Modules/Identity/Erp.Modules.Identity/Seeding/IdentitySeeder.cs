@@ -74,7 +74,7 @@ internal sealed class IdentitySeeder(IdentityDbContext db, ModuleCatalog catalog
             // Everything readable except colleagues' sign-in history (addresses and browsers are
             // personal data a reader of the business records does not need).
             Permissions = all.Where(p => p.EndsWith(".read", StringComparison.Ordinal) && p != IdentityPermissions.SignInsRead)
-                .Append(IdentityPermissions.ProfileUpdate).Order(StringComparer.Ordinal).ToList(),
+                .Concat(new[] { "notifications.preferences.update" }.Where(catalog.IsPermission)).Append(IdentityPermissions.ProfileUpdate).Order(StringComparer.Ordinal).ToList(),
         };
         // What everyone who works in companies needs wherever they are: switching the working
         // company and keeping their own profile.
@@ -82,7 +82,7 @@ internal sealed class IdentitySeeder(IdentityDbContext db, ModuleCatalog catalog
         {
             NameEn = context.Mark("Staff"),
             NameAr = context.Mark("الموظفون"),
-            Permissions = new[] { "tenancy.workplace.read", "tenancy.workplace.switch", IdentityPermissions.ProfileUpdate }
+            Permissions = new[] { "tenancy.workplace.read", "tenancy.workplace.switch", IdentityPermissions.ProfileUpdate, "notifications.inbox.read", "notifications.preferences.read", "notifications.preferences.update" }
                 .Where(catalog.IsPermission).Order(StringComparer.Ordinal).ToList(),
         };
         db.Roles.AddRange(administrator, readOnly, staff);
