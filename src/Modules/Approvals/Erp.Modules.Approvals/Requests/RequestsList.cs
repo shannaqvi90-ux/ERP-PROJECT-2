@@ -31,7 +31,7 @@ internal static class RequestsList
         new("submittedByEn", "approvals.request.submittedBy", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "submittedByAr"),
         new("submittedByAr", "approvals.request.submittedByAr", ListColumnType.Text, Filterable: true, Hidden: true),
         new("submittedAt", "approvals.request.submittedAt", ListColumnType.DateTime, Sortable: true, Filterable: true),
-        new("decidedAt", "approvals.request.decidedAt", ListColumnType.DateTime, Sortable: true, Filterable: true, Hidden: true),
+        new("decidedAt", "approvals.request.decidedAt", ListColumnType.DateTime, Sortable: !inbox, Filterable: !inbox, Hidden: true),
     ];
 
     internal static ListBinding<ApprovalRequest> Bind(ListDefinition definition) =>

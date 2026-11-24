@@ -37,7 +37,8 @@ public sealed class NotificationsModule : ErpModule
             PreferenceEndpoints.Map(group);
             MailEndpoints.Map(group);
         });
-        module.Menu(new MenuEntry("notifications.inbox", "notifications.menu.inbox", "/notifications/inbox", NotificationsPermissions.InboxRead, Order: 30, Group: "settings"));
+        module.Menu(new MenuEntry("notifications.inbox", "notifications.menu.inbox", "/notifications/inbox", NotificationsPermissions.InboxRead, Order: 30, Group: "personal"));
+        module.Menu(new MenuEntry("notifications.preferences", "notifications.menu.preferences", "/notifications/preferences", NotificationsPermissions.PreferencesRead, Order: 31, Group: "personal"));
         module.Menu(new MenuEntry("notifications.mail", "notifications.menu.mail", "/notifications/mail", NotificationsPermissions.MailInspect, Order: 872, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("notifications.notifications", "notifications.record.notification", NotificationsPermissions.InboxRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.preferences", "notifications.record.preference", NotificationsPermissions.PreferencesRead, null));
@@ -166,6 +167,10 @@ public sealed class NotificationsDbContext(DbContextOptions<NotificationsDbConte
             e.HasIndex(x => new { x.TenantId, x.UserId, x.ReadAt, x.Id });
             e.HasIndex(x => new { x.TenantId, x.UserId, x.TitleEn, x.Id });
             e.HasIndex(x => new { x.TenantId, x.RecordType, x.RecordId });
+            // The list's sortable columns, each ending in the id (keyset paging seeks, never sorts).
+            e.HasIndex(x => new { x.TenantId, x.TitleEn, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.Kind, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.CreatedAt, x.Id });
             e.HasIndex(x => new { x.TitleEn, x.TitleAr, x.BodyEn, x.BodyAr }, "ix_notifications_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops");
         });
 

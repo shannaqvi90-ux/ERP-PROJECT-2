@@ -408,6 +408,8 @@ public sealed class ApprovalsDbContext(DbContextOptions<ApprovalsDbContext> opti
             e.HasIndex(x => new { x.TenantId, x.RecordType, x.Id });
             e.HasIndex(x => new { x.TenantId, x.IsEnabled, x.Id });
             e.HasIndex(x => new { x.TenantId, x.Priority, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.ConditionKind, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.ThresholdValue, x.Id });
             e.HasIndex(x => new { x.Name, x.RecordType }, "ix_rules_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops");
         });
 
@@ -465,6 +467,7 @@ public sealed class ApprovalsDbContext(DbContextOptions<ApprovalsDbContext> opti
             e.HasIndex(x => new { x.TenantId, x.SubjectBaseAmount, x.Id });
             e.HasIndex(x => new { x.TenantId, x.DecidedAt, x.Id });
             e.HasIndex(x => new { x.TenantId, x.SubmittedBy, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.SubmittedByNameEn, x.Id });
             e.HasIndex(x => new { x.RecordTitleEn, x.RecordTitleAr, x.SubmittedByNameEn, x.SubmittedByNameAr }, "ix_requests_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops", "gin_trgm_ops");
         });
 
@@ -521,6 +524,8 @@ public sealed class ApprovalsDbContext(DbContextOptions<ApprovalsDbContext> opti
             e.HasIndex(x => new { x.TenantId, x.ToUserId, x.Id });
             e.HasIndex(x => new { x.TenantId, x.EndsOn, x.Id });
             e.HasIndex(x => new { x.TenantId, x.IsEnabled, x.Id });
+            e.HasIndex(x => new { x.TenantId, x.StartsOn, x.Id });
+            e.HasIndex(x => x.Note, "ix_delegations_search").HasMethod("gin").HasOperators("gin_trgm_ops");
         });
 
         modelBuilder.Entity<DemoRequest>(e =>

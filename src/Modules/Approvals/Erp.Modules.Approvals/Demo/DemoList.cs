@@ -22,7 +22,7 @@ internal static class DemoList
                 [
                     new ListColumn("demoTitle", "approvals.demo.name", ListColumnType.Text, Sortable: true, Filterable: true, Width: ListColumnWidth.Wide),
                     new ListColumn("demoStatus", "approvals.demo.status", ListColumnType.Choice, Sortable: true, Filterable: true, Groupable: true, Choices: Statuses, Width: ListColumnWidth.Narrow),
-                    new ListColumn("demoTotal", "approvals.demo.total", ListColumnType.Money, Sortable: true, Filterable: true, CurrencyField: "demoCurrency"),
+                    new ListColumn("demoTotal", "approvals.demo.total", ListColumnType.Money, Filterable: true, CurrencyField: "demoCurrency"),
                     new ListColumn("demoCurrency", "approvals.demo.currency", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("createdAt", "approvals.demo.createdAt", ListColumnType.DateTime, Sortable: true, Filterable: true),
                 ],

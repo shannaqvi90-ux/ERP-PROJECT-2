@@ -13,7 +13,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Erp.Modules.Approvals.Migrations
 {
     [DbContext(typeof(ApprovalsDbContext))]
-    [Migration("20261124212317_Initial")]
+    [Migration("20261124214336_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -101,6 +101,9 @@ namespace Erp.Modules.Approvals.Migrations
                     b.HasIndex("TenantId", "IsEnabled", "Id")
                         .HasDatabaseName("ix_delegations_tenant_id_is_enabled_id");
 
+                    b.HasIndex("TenantId", "StartsOn", "Id")
+                        .HasDatabaseName("ix_delegations_tenant_id_starts_on_id");
+
                     b.HasIndex("TenantId", "ToUserId", "Id")
                         .HasDatabaseName("ix_delegations_tenant_id_to_user_id_id");
 
@@ -109,6 +112,12 @@ namespace Erp.Modules.Approvals.Migrations
 
                     b.HasIndex("TenantId", "ToUserId", "IsEnabled", "StartsOn", "EndsOn")
                         .HasDatabaseName("ix_delegations_tenant_id_to_user_id_is_enabled_starts_on_ends_");
+
+                    b.HasIndex(new[] { "Note" }, "ix_delegations_search")
+                        .HasDatabaseName("ix_delegations_note");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "Note" }, "ix_delegations_search"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex(new[] { "Note" }, "ix_delegations_search"), new[] { "gin_trgm_ops" });
 
                     b.ToTable("delegations", "approvals", t =>
                         {
@@ -285,6 +294,9 @@ namespace Erp.Modules.Approvals.Migrations
                     b.HasIndex("TenantId", "SubmittedBy", "Id")
                         .HasDatabaseName("ix_requests_tenant_id_submitted_by_id");
 
+                    b.HasIndex("TenantId", "SubmittedByNameEn", "Id")
+                        .HasDatabaseName("ix_requests_tenant_id_submitted_by_name_en_id");
+
                     b.HasIndex("TenantId", "RecordType", "RecordId", "SubmittedAt")
                         .HasDatabaseName("ix_requests_tenant_id_record_type_record_id_submitted_at");
 
@@ -398,6 +410,9 @@ namespace Erp.Modules.Approvals.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_rules_tenant_id_name");
 
+                    b.HasIndex("TenantId", "ConditionKind", "Id")
+                        .HasDatabaseName("ix_rules_tenant_id_condition_kind_id");
+
                     b.HasIndex("TenantId", "IsEnabled", "Id")
                         .HasDatabaseName("ix_rules_tenant_id_is_enabled_id");
 
@@ -409,6 +424,9 @@ namespace Erp.Modules.Approvals.Migrations
 
                     b.HasIndex("TenantId", "RecordType", "Id")
                         .HasDatabaseName("ix_rules_tenant_id_record_type_id");
+
+                    b.HasIndex("TenantId", "ThresholdValue", "Id")
+                        .HasDatabaseName("ix_rules_tenant_id_threshold_value_id");
 
                     b.HasIndex("TenantId", "RecordType", "IsEnabled", "Priority")
                         .HasDatabaseName("ix_rules_tenant_id_record_type_is_enabled_priority");

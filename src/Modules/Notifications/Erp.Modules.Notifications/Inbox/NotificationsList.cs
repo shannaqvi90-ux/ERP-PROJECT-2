@@ -21,7 +21,7 @@ internal static class NotificationsList
                     new ListColumn("bodyEn", "notifications.column.body", ListColumnType.Text, Filterable: true, ArabicField: "bodyAr", Width: ListColumnWidth.Wide),
                     new ListColumn("bodyAr", "notifications.column.bodyAr", ListColumnType.Text, Filterable: true, Hidden: true),
                     new ListColumn("notificationKind", "notifications.column.kind", ListColumnType.Text, Sortable: true, Filterable: true, Groupable: true, Hidden: true),
-                    new ListColumn("isRead", "notifications.column.read", ListColumnType.Boolean, Sortable: true, Filterable: true, Groupable: true,
+                    new ListColumn("isRead", "notifications.column.read", ListColumnType.Boolean, Filterable: true, Groupable: true,
                         TrueLabelKey: "notifications.read", FalseLabelKey: "notifications.unread", Width: ListColumnWidth.Narrow),
                     new ListColumn("createdAt", "notifications.column.createdAt", ListColumnType.DateTime, Sortable: true, Filterable: true),
                 ],

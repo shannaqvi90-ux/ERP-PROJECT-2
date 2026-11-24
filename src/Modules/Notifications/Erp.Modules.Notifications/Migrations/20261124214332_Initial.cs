@@ -139,10 +139,28 @@ namespace Erp.Modules.Notifications.Migrations
                 columns: new[] { "tenant_id", "to_address", "id" });
 
             migrationBuilder.CreateIndex(
+                name: "ix_notifications_tenant_id_created_at_id",
+                schema: "notifications",
+                table: "notifications",
+                columns: new[] { "tenant_id", "created_at", "id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_notifications_tenant_id_kind_id",
+                schema: "notifications",
+                table: "notifications",
+                columns: new[] { "tenant_id", "kind", "id" });
+
+            migrationBuilder.CreateIndex(
                 name: "ix_notifications_tenant_id_record_type_record_id",
                 schema: "notifications",
                 table: "notifications",
                 columns: new[] { "tenant_id", "record_type", "record_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_notifications_tenant_id_title_en_id",
+                schema: "notifications",
+                table: "notifications",
+                columns: new[] { "tenant_id", "title_en", "id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_notifications_tenant_id_user_id_created_at_id",

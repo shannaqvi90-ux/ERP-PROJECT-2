@@ -317,6 +317,14 @@ namespace Erp.Modules.Approvals.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "ix_delegations_note",
+                schema: "approvals",
+                table: "delegations",
+                column: "note")
+                .Annotation("Npgsql:IndexMethod", "gin")
+                .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops" });
+
+            migrationBuilder.CreateIndex(
                 name: "ix_delegations_tenant_id_ends_on_id",
                 schema: "approvals",
                 table: "delegations",
@@ -333,6 +341,12 @@ namespace Erp.Modules.Approvals.Migrations
                 schema: "approvals",
                 table: "delegations",
                 columns: new[] { "tenant_id", "is_enabled", "id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_delegations_tenant_id_starts_on_id",
+                schema: "approvals",
+                table: "delegations",
+                columns: new[] { "tenant_id", "starts_on", "id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_delegations_tenant_id_to_user_id_id",
@@ -475,6 +489,12 @@ namespace Erp.Modules.Approvals.Migrations
                 columns: new[] { "tenant_id", "submitted_by", "id" });
 
             migrationBuilder.CreateIndex(
+                name: "ix_requests_tenant_id_submitted_by_name_en_id",
+                schema: "approvals",
+                table: "requests",
+                columns: new[] { "tenant_id", "submitted_by_name_en", "id" });
+
+            migrationBuilder.CreateIndex(
                 name: "ix_rule_approvers_tenant_id_approver_kind_approver_id",
                 schema: "approvals",
                 table: "rule_approvers",
@@ -501,6 +521,12 @@ namespace Erp.Modules.Approvals.Migrations
                 columns: new[] { "name", "record_type" })
                 .Annotation("Npgsql:IndexMethod", "gin")
                 .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops", "gin_trgm_ops" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_rules_tenant_id_condition_kind_id",
+                schema: "approvals",
+                table: "rules",
+                columns: new[] { "tenant_id", "condition_kind", "id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_rules_tenant_id_is_enabled_id",
@@ -538,6 +564,12 @@ namespace Erp.Modules.Approvals.Migrations
                 schema: "approvals",
                 table: "rules",
                 columns: new[] { "tenant_id", "record_type", "is_enabled", "priority" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_rules_tenant_id_threshold_value_id",
+                schema: "approvals",
+                table: "rules",
+                columns: new[] { "tenant_id", "threshold_value", "id" });
 
             // Row-level security on every table (forced, for the owner too), the application role's grants and the audit trigger.
             migrationBuilder.GrantSchemaUsage("approvals");

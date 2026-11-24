@@ -240,8 +240,17 @@ namespace Erp.Modules.Notifications.Migrations
                     b.HasAlternateKey("TenantId", "Id")
                         .HasName("ak_notifications_tenant_id_id");
 
+                    b.HasIndex("TenantId", "CreatedAt", "Id")
+                        .HasDatabaseName("ix_notifications_tenant_id_created_at_id");
+
+                    b.HasIndex("TenantId", "Kind", "Id")
+                        .HasDatabaseName("ix_notifications_tenant_id_kind_id");
+
                     b.HasIndex("TenantId", "RecordType", "RecordId")
                         .HasDatabaseName("ix_notifications_tenant_id_record_type_record_id");
+
+                    b.HasIndex("TenantId", "TitleEn", "Id")
+                        .HasDatabaseName("ix_notifications_tenant_id_title_en_id");
 
                     b.HasIndex("TenantId", "UserId", "CreatedAt", "Id")
                         .HasDatabaseName("ix_notifications_tenant_id_user_id_created_at_id");
