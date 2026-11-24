@@ -61,8 +61,5 @@ DELETE /api/lists/approvals.demo/views/{id:guid}  # a reader saves their own vie
 POST /api/lists/notifications.inbox/views  # a reader saves their own view of a list they may read
 PUT /api/lists/notifications.inbox/views/{id:guid}  # a reader saves their own view of a list they may read
 DELETE /api/lists/notifications.inbox/views/{id:guid}  # a reader saves their own view of a list they may read
-POST /api/lists/notifications.mail/views  # a reader saves their own view of a list they may read
-PUT /api/lists/notifications.mail/views/{id:guid}  # a reader saves their own view of a list they may read
-DELETE /api/lists/notifications.mail/views/{id:guid}  # a reader saves their own view of a list they may read
-POST /api/notifications/inbox/{id:guid}/read  # a person marks one of their own notifications as read: their own state (read_at), found by their own id (another person's is not found), no shared record
+POST /api/notifications/inbox/mark-read  # a person marks some of their own notifications as read: their own state (read_at), found by their own id (another person's marks nothing), no shared record
 POST /api/notifications/inbox/read-all  # a person marks all of their own notifications as read: their own state (read_at), no shared record

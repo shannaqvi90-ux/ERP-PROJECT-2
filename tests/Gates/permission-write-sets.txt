@@ -90,7 +90,8 @@ contacts.contacts.create importexport.import_mappings insert,update,delete *  # 
 importexport.exports.create importexport.tenant_exports insert *  # the record of the full export that was asked for (state queued)
 importexport.exports.create jobs.jobs insert *  # the background job that writes the export (queued in the same transaction)
 
-# Approvals and notifications (p13).
+# Approvals and notifications (p13). The permissions whose endpoints the generic gate cannot reach (rules, stand-ins, submission, decisions)
+# are judged by tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs against its own lists, which are as strict as the lines a generic run would need.
 approvals.rules.read lists.saved_views insert,update,delete *  # the reader's own views of the approvals rules list
 approvals.requests.read lists.saved_views insert,update,delete *  # the reader's own views of the approval requests list
 approvals.inbox.read lists.saved_views insert,update,delete *  # the reader's own views of the approvals waiting for the caller list
@@ -98,37 +99,6 @@ approvals.delegations.read lists.saved_views insert,update,delete *  # the reade
 approvals.demo.read lists.saved_views insert,update,delete *  # the reader's own views of the demo purchase requests list
 notifications.inbox.read lists.saved_views insert,update,delete *  # the reader's own views of the notifications list
 notifications.mail.inspect lists.saved_views insert,update,delete *  # the reader's own views of the sent e-mail list
-approvals.rules.create approvals.rules insert *  # the new rule
-approvals.rules.create approvals.rule_steps insert *  # its steps, written with it
-approvals.rules.create approvals.rule_approvers insert *  # the people and roles named in its steps
-approvals.rules.update approvals.rules update name,record_type,is_enabled,priority,condition_kind,threshold_value,threshold_currency,note  # the rule's own fields; requests already waiting keep their steps
-approvals.rules.update approvals.rule_steps insert,delete *  # the steps are written again with every change of the rule
-approvals.rules.update approvals.rule_approvers insert,delete *  # the approvers go with their steps (deleted by the database with the step)
-approvals.requests.submit approvals.requests insert *  # the request a record's submission makes (with no matching rule: approved at once)
-approvals.requests.submit approvals.requests update status,decided_at,current_position  # a request called back by its submitter ends
-approvals.requests.submit approvals.request_steps insert *  # the steps of the request, copied from the rule
-approvals.requests.submit approvals.request_steps update status  # the steps of a request called back are released
-approvals.requests.submit approvals.request_tasks insert *  # what the first step's approvers are asked
-approvals.requests.submit approvals.request_tasks update status  # what a request called back no longer asks
-approvals.requests.submit approvals.request_events insert *  # the request's history lines
-approvals.requests.submit approvals.demo_requests update status  # the record kind's own status after the outcome (the approvable contract)
-approvals.requests.submit notifications.notifications insert *  # the notifications to the approvers, and to the stand-ins of those away
-approvals.requests.submit notifications.mails insert *  # the same by e-mail, for those who chose it, kept by the local mail catcher
-approvals.requests.decide approvals.requests update status,decided_at,current_position,decision_comment  # a decision that ends the request
-approvals.requests.decide approvals.request_steps update status  # the step decided, released or started
-approvals.requests.decide approvals.request_tasks insert *  # the next step's approvers are asked
-approvals.requests.decide approvals.request_tasks update status,decided_at,decided_by,comment  # the decision itself, and the tasks it makes unnecessary
-approvals.requests.decide approvals.request_events insert *  # the request's history lines
-approvals.requests.decide approvals.demo_requests update status  # the record kind's own status after the outcome (the approvable contract)
-approvals.requests.decide notifications.notifications insert *  # the notification to the person who sent the request, and to the next approvers
-approvals.requests.decide notifications.mails insert *  # the same by e-mail, for those who chose it
-approvals.delegations.manage approvals.delegations insert *  # the stand-in the caller gives (always from the caller)
-approvals.delegations.manage approvals.delegations update to_user_id,starts_on,ends_on,is_enabled,note  # changing or switching off a stand-in the caller gave
 approvals.demo.create approvals.demo_requests insert *  # the new demo purchase request
-approvals.demo.update approvals.demo_requests update title,note,total_amount,total_currency,total_exchange_rate,total_base_amount,total_base_currency,total_stated  # a draft or rejected request's own fields
-approvals.demo.update approvals.demo_requests delete *  # a draft is deleted
-notifications.inbox.read notifications.notifications update read_at  # the caller's own notifications marked read
-notifications.preferences.update notifications.preferences insert *  # the caller's first choice about a kind
-notifications.preferences.update notifications.preferences update in_app,email  # the caller's own choices
-identity.users.create notifications.mails insert *  # the invitation e-mail with the one-time set-up code (the shared notification service)
-identity.users.resetPassword notifications.mails insert *  # the password reset e-mail with the one-time set-up code
+approvals.demo.update approvals.demo_requests update,delete *  # a draft or rejected request's own fields, and the delete of a draft (the columns the own gate tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs judges per endpoint)
+notifications.preferences.update notifications.preferences insert,update *  # the caller's own choices about the kinds of notification (always the caller's)

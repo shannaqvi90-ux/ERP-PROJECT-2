@@ -34,7 +34,7 @@ export function InboxPage() {
         onOpen={(row) => {
           const id = String(row.id);
           if (!row.isRead) {
-            api("POST", `/api/notifications/inbox/${id}/read`).then(() => {
+            api("POST", "/api/notifications/inbox/mark-read", { ids: [id] }).then(() => {
               window.dispatchEvent(new Event(notificationsChanged));
               setReload((n) => n + 1);
             }, () => undefined);

@@ -201,13 +201,13 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.DoesNotContain(await Rows(third, "/api/approvals/inbox?take=100"), r => r.GetProperty("id").GetGuid() == id);
         Assert.Equal(HttpStatusCode.Forbidden, (await third.PostAsJsonAsync($"/api/approvals/requests/{id}/approve", new { })).StatusCode);
 
-        var given = await Ok(await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toUser = thirdUser, startsOn = today, endsOn = today.AddDays(5), isEnabled = true, note = "Away at a trade fair" }), HttpStatusCode.Created);
+        var given = await Ok(await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = Env.Email(Env.TenantA, "standin.third"), startsOn = today, endsOn = today.AddDays(5), isEnabled = true, note = "Away at a trade fair" }), HttpStatusCode.Created);
         Assert.True(given.GetProperty("isActive").GetBoolean());
-        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toUser = thirdUser, startsOn = today, endsOn = today.AddDays(400), isEnabled = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = Env.Email(Env.TenantA, "standin.third"), startsOn = today, endsOn = today.AddDays(400), isEnabled = true })).StatusCode);
         Assert.Contains(await Rows(third, "/api/approvals/delegations?take=20"), r => r.GetProperty("id").GetGuid() == given.GetProperty("id").GetGuid());
         // The stand-in cannot change what they were given.
         Assert.Equal(HttpStatusCode.NotFound, (await third.PutAsJsonAsync($"/api/approvals/delegations/{given.GetProperty("id").GetGuid()}",
-            new { toUser = thirdUser, startsOn = today, endsOn = today, isEnabled = false, version = given.GetProperty("version").GetUInt32() })).StatusCode);
+            new { toEmail = Env.Email(Env.TenantA, "standin.third"), startsOn = today, endsOn = today, isEnabled = false, version = given.GetProperty("version").GetUInt32() })).StatusCode);
 
         Assert.Contains(await Rows(third, "/api/approvals/inbox?take=100"), r => r.GetProperty("id").GetGuid() == id);
         var approved = await Ok(await third.PostAsJsonAsync($"/api/approvals/requests/{id}/approve", new { comment = "On Mariam's behalf" }));
@@ -218,13 +218,13 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
 
         // A switched-off stand-in gives nothing; a stand-in for nobody is refused.
         var off = await Ok(await mariam.PutAsJsonAsync($"/api/approvals/delegations/{given.GetProperty("id").GetGuid()}",
-            new { toUser = thirdUser, startsOn = today, endsOn = today.AddDays(5), isEnabled = false, version = given.GetProperty("version").GetUInt32() }));
+            new { toEmail = Env.Email(Env.TenantA, "standin.third"), startsOn = today, endsOn = today.AddDays(5), isEnabled = false, version = given.GetProperty("version").GetUInt32() }));
         Assert.False(off.GetProperty("isActive").GetBoolean());
         var second = await NewDemoAsync(fatima, 96000m, "Network cabinets");
         var secondId = (await SubmitAsync(fatima, second)).GetProperty("id").GetGuid();
         Assert.DoesNotContain(await Rows(third, "/api/approvals/inbox?take=100"), r => r.GetProperty("id").GetGuid() == secondId);
-        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toUser = Guid.NewGuid(), startsOn = today, endsOn = today, isEnabled = true })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toUser = mariamId, startsOn = today, endsOn = today, isEnabled = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = "nobody@nowhere.example", startsOn = today, endsOn = today, isEnabled = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = Env.Email(Env.TenantA, "admin"), startsOn = today, endsOn = today, isEnabled = true })).StatusCode);
     }
 
     [Fact]

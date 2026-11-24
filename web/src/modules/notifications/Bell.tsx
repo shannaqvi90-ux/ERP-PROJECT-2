@@ -70,7 +70,7 @@ export function NotificationBell() {
   const openOne = (row: NotificationRow) => {
     setOpen(false);
     if (!row.isRead) {
-      api("POST", `/api/notifications/inbox/${row.id}/read`).then(() => window.dispatchEvent(new Event(notificationsChanged)), () => undefined);
+      api("POST", "/api/notifications/inbox/mark-read", { ids: [row.id] }).then(() => window.dispatchEvent(new Event(notificationsChanged)), () => undefined);
     }
     navigate(row.link ?? "/notifications/inbox");
   };

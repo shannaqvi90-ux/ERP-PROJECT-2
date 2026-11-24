@@ -25,6 +25,7 @@ public sealed record DelegationRow(
     string FromUserName,
     Guid ToUser,
     string ToUserName,
+    string ToUserEmail,
     DateOnly StartsOn,
     DateOnly EndsOn,
     bool IsEnabled,
@@ -34,9 +35,9 @@ public sealed record DelegationRow(
     uint Version,
     [property: Description("True when the caller gave it (only the person who is away changes it).")] bool CanUpdate);
 
-/// <summary>Hand one's approvals to <c>toUser</c> from <c>startsOn</c> to <c>endsOn</c> (at most a year). The person who stands in sees the waiting requests in their inbox and may decide them; the history says on whose behalf.</summary>
+/// <summary>Hand one's approvals to the colleague with e-mail <c>toEmail</c> from <c>startsOn</c> to <c>endsOn</c> (at most a year). The person who stands in sees the waiting requests in their inbox and may decide them; the history says on whose behalf.</summary>
 public sealed record SaveDelegationRequest(
-    Guid? ToUser,
+    [property: ApiExample("colleague@example.com"), StringLength(254), Description("The e-mail address the colleague signs in with. A person is named by it, never by an id.")] string? ToEmail,
     [property: ApiExample("2030-01-01")] DateOnly? StartsOn,
     [property: ApiExample("2030-01-08")] DateOnly? EndsOn,
     bool? IsEnabled,
@@ -107,7 +108,7 @@ internal static class DelegationEndpoints
     private static string NameOf(IReadOnlyDictionary<Guid, UserSummary> people, Guid id, string language) => people.TryGetValue(id, out var p) ? p.NameFor(language) : "?";
 
     private static DelegationRow ToRow(ApprovalDelegation d, IReadOnlyDictionary<Guid, UserSummary> people, ICurrentUser user, DateOnly today) =>
-        new(d.Id, d.FromUserId, NameOf(people, d.FromUserId, user.Language), d.ToUserId, NameOf(people, d.ToUserId, user.Language), d.StartsOn, d.EndsOn, d.IsEnabled,
+        new(d.Id, d.FromUserId, NameOf(people, d.FromUserId, user.Language), d.ToUserId, NameOf(people, d.ToUserId, user.Language), people.TryGetValue(d.ToUserId, out var toUser) ? toUser.Email : "", d.StartsOn, d.EndsOn, d.IsEnabled,
             d.IsEnabled && d.StartsOn <= today && d.EndsOn >= today, d.Note, d.UpdatedAt, d.Version, d.FromUserId == user.UserId);
 
     private static async Task<Results<Ok<DelegationRow>, ProblemHttpResult>> Get(Guid id, ApprovalsDbContext db, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
@@ -120,13 +121,15 @@ internal static class DelegationEndpoints
     private static async Task<DelegationRow> RowAsync(ApprovalDelegation d, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken) =>
         ToRow(d, await users.GetAsync([d.FromUserId, d.ToUserId], cancellationToken), user, Today(http.RequestServices));
 
-    private static async Task<Validator> CheckAsync(SaveDelegationRequest request, ICurrentUser user, IUserDirectory users, HttpContext http, bool creating, CancellationToken cancellationToken)
+    private static async Task<(Validator Validator, Guid? To)> CheckAsync(SaveDelegationRequest request, ICurrentUser user, IUserDirectory users, HttpContext http, bool creating, CancellationToken cancellationToken)
     {
-        var validator = new Validator(http).Required("toUser", request.ToUser).Required("startsOn", request.StartsOn).Required("endsOn", request.EndsOn).Required("isEnabled", request.IsEnabled);
-        if (request.ToUser is { } to)
+        var validator = new Validator(http).Required("toEmail", request.ToEmail).Required("startsOn", request.StartsOn).Required("endsOn", request.EndsOn).Required("isEnabled", request.IsEnabled);
+        Guid? to = null;
+        if (!string.IsNullOrWhiteSpace(request.ToEmail))
         {
-            validator.Must(to != user.UserId, "toUser", "approvalsDelegateSelf");
-            validator.Must((await users.GetAsync([to], cancellationToken)).ContainsKey(to), "toUser", "approvalsDelegateUnknown");
+            to = (await users.FindByEmailAsync(request.ToEmail.Trim(), cancellationToken))?.Id;
+            validator.Must(to is not null, "toEmail", "approvalsDelegateUnknown");
+            validator.Must(to != user.UserId, "toEmail", "approvalsDelegateSelf");
         }
         if (request.StartsOn is { } start && request.EndsOn is { } end)
         {
@@ -137,13 +140,13 @@ internal static class DelegationEndpoints
                 validator.Must(end >= Today(http.RequestServices), "endsOn", "approvalsDelegatePast");
             }
         }
-        return validator;
+        return (validator, to);
     }
 
     private static async Task<Results<Created<DelegationRow>, ProblemHttpResult>> Create(
         SaveDelegationRequest request, ApprovalsDbContext db, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
-        var validator = await CheckAsync(request, user, users, http, true, cancellationToken);
+        var (validator, to) = await CheckAsync(request, user, users, http, true, cancellationToken);
         if (!validator.IsValid)
         {
             return validator.ToResult();
@@ -151,7 +154,7 @@ internal static class DelegationEndpoints
         var d = new ApprovalDelegation
         {
             FromUserId = user.UserId,
-            ToUserId = request.ToUser!.Value,
+            ToUserId = to!.Value,
             StartsOn = request.StartsOn!.Value,
             EndsOn = request.EndsOn!.Value,
             IsEnabled = request.IsEnabled!.Value,
@@ -171,14 +174,14 @@ internal static class DelegationEndpoints
         {
             return Problems.NotFound(http);
         }
-        var validator = await CheckAsync(request, user, users, http, false, cancellationToken);
+        var (validator, to) = await CheckAsync(request, user, users, http, false, cancellationToken);
         validator.Required("version", request.Version);
         if (!validator.IsValid)
         {
             return validator.ToResult();
         }
         db.Entry(d).Property(x => x.Version).OriginalValue = request.Version!.Value;
-        d.ToUserId = request.ToUser!.Value;
+        d.ToUserId = to!.Value;
         d.StartsOn = request.StartsOn!.Value;
         d.EndsOn = request.EndsOn!.Value;
         d.IsEnabled = request.IsEnabled!.Value;

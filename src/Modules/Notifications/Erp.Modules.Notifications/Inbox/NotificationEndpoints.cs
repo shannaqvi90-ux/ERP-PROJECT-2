@@ -31,7 +31,10 @@ public sealed record NotificationRow(
 /// <summary>How many of the caller's notifications are unread (the bell's number; capped at 99 for display by the screen).</summary>
 public sealed record UnreadCount(int Count);
 
-/// <summary>How many notifications a "mark all as read" changed.</summary>
+/// <summary>Mark these of the caller's own notifications as read.</summary>
+public sealed record MarkReadRequest(IReadOnlyList<Guid>? Ids);
+
+/// <summary>How many notifications a "mark as read" changed.</summary>
 public sealed record MarkedRead(int Count);
 
 internal static class NotificationEndpoints
@@ -48,10 +51,10 @@ internal static class NotificationEndpoints
             .WithSummary("How many of the caller's notifications are unread.")
             .RequirePermission(NotificationsPermissions.InboxRead);
 
-        group.MapPost("/inbox/{id:guid}/read", MarkRead)
+        group.MapPost("/inbox/mark-read", MarkRead)
             .WithName("notifications.inbox.markRead")
-            .WithSummary("Mark one of the caller's notifications as read (again is no error). Another person's is answered as not found.")
-            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithSummary("Mark some of the caller's own notifications as read, by id (at most 200; again is no error). An id that is not the caller's own, or does not exist, marks nothing and is not told apart.")
+            .ProducesValidationProblem()
             .RequirePermission(NotificationsPermissions.InboxRead);
 
         group.MapPost("/inbox/read-all", MarkAllRead)
@@ -84,23 +87,26 @@ internal static class NotificationEndpoints
         return TypedResults.Ok(new UnreadCount(await db.Notifications.AsNoTracking().CountAsync(n => n.UserId == me && n.ReadAt == null, cancellationToken)));
     }
 
-    private static async Task<Results<Ok<NotificationRow>, ProblemHttpResult>> MarkRead(Guid id, NotificationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<MarkedRead>, ProblemHttpResult>> MarkRead(MarkReadRequest request, NotificationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
+        var validator = new Validator(http);
+        validator.Must(request.Ids is not null, "ids", "required");
+        validator.Must(request.Ids is null || request.Ids.Count <= 200, "ids", "notificationsTooMany");
+        if (!validator.IsValid)
+        {
+            return validator.ToResult();
+        }
         var me = user.UserId;
-        var notification = await db.Notifications.SingleOrDefaultAsync(n => n.Id == id && n.UserId == me, cancellationToken);
-        if (notification is null)
+        var ids = request.Ids!.Distinct().ToList();
+        var mine = await db.Notifications.Where(n => ids.Contains(n.Id) && n.UserId == me && n.ReadAt == null).ToListAsync(cancellationToken);
+        var now = DateTimeOffset.UtcNow;
+        var read = new DateTimeOffset(now.UtcTicks - now.UtcTicks % 10, TimeSpan.Zero);
+        foreach (var n in mine)
         {
-            return Problems.NotFound(http);
+            n.ReadAt = read;
         }
-        if (notification.ReadAt is null)
-        {
-            var now = DateTimeOffset.UtcNow;
-            // To the microsecond, as the database keeps it, so the answer is the same on every call.
-            notification.ReadAt = new DateTimeOffset(now.UtcTicks - now.UtcTicks % 10, TimeSpan.Zero);
-            db.Entry(notification).Property(n => n.UpdatedAt).IsModified = true;
-            await db.SaveChangesAsync(cancellationToken);
-        }
-        return TypedResults.Ok(ToRow(notification));
+        await db.SaveChangesAsync(cancellationToken);
+        return TypedResults.Ok(new MarkedRead(mine.Count));
     }
 
     private static async Task<Ok<MarkedRead>> MarkAllRead(NotificationsDbContext db, ICurrentUser user, CancellationToken cancellationToken)

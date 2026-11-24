@@ -34,7 +34,7 @@ export const rule = () => ({
 export const recordTypes = () => [{ key: "approvals.demo_requests", nameEn: "Purchase request (demo)", nameAr: "طلب شراء (تجريبي)", hasAmount: true, canSubmit: true }];
 
 export const delegationRow = () => ({
-  id: "d1", fromUser: "u1", fromUserName: "Mariam Al Mansoori", toUser: "u2", toUserName: "Fatima Al Zaabi", startsOn: "2026-12-01", endsOn: "2026-12-08", isEnabled: true, isActive: false,
+  id: "d1", fromUser: "u1", fromUserName: "Mariam Al Mansoori", toUser: "u2", toUserName: "Fatima Al Zaabi", toUserEmail: "admin.ar@alnoor.example", startsOn: "2026-12-01", endsOn: "2026-12-08", isEnabled: true, isActive: false,
   delegationNote: "Annual leave", updatedAt: "2026-11-01T00:00:00Z", version: 1, canUpdate: true,
 });
 

@@ -86,7 +86,7 @@ const allRowsChosen = {
 };
 
 /** What anyone who sees their notifications may do: mark them read (opening a notification does, and so does the list's "mark all"). */
-const ownState = (call: Call) => readerMayWrite(call) || (call.method === "POST" && /^\/api\/notifications\/inbox\/([\w-]+\/read|read-all)$/.test(new URL(call.url, "http://localhost").pathname));
+const ownState = (call: Call) => readerMayWrite(call) || (call.method === "POST" && /^\/api\/notifications\/inbox\/(mark-read|read-all)$/.test(new URL(call.url, "http://localhost").pathname));
 
 async function sweep(path: string, permissions = reads, exhaustive = false, allowed = ownState) {
   await open(path, permissions);

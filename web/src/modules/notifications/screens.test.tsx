@@ -31,7 +31,7 @@ async function open(path: string, language: "en" | "ar" = "en") {
     if (url === "/api/auth/session") return { status: 200, body: session(language) };
     if (p === "/api/notifications/inbox/unread-count") return { status: 200, body: { count: 3 } };
     if (p === "/api/notifications/inbox" && method === "GET") return { status: 200, body: { items: [notificationRow()], total: 1, next: null } };
-    if (p === "/api/notifications/inbox/n1/read") return { status: 200, body: { ...notificationRow(), isRead: true } };
+    if (p === "/api/notifications/inbox/mark-read") return { status: 200, body: { count: 1 } };
     if (p === "/api/notifications/preferences") return { status: 200, body: preferences() };
     return { status: 404, body: {} };
   }) as typeof calls;
@@ -53,7 +53,7 @@ describe("the bell", () => {
       view!.container.querySelector<HTMLElement>(".nt-menu")!.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "Enter" }));
     });
     await settleUntilQuiet(() => calls, () => calls.some((c) => c.method === "POST"));
-    expect(calls.find((c) => c.method === "POST")!.url).toBe("/api/notifications/inbox/n1/read");
+    expect(calls.find((c) => c.method === "POST")!.url).toBe("/api/notifications/inbox/mark-read");
     expect(window.location.pathname).toBe("/approvals/inbox/r1");
   });
 

@@ -102,9 +102,10 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         using var giver = await UserHoldingAsync(admin, "aws.giver", ["approvals.delegations.manage", "approvals.delegations.read"]);
         using var reader = await UserHoldingAsync(admin, "aws.delegationreader", ["approvals.delegations.read"]);
         var colleague = await UserIdAsync(admin, Env.Email(Env.TenantA, "admin"));
+        var colleagueEmail = Env.Email(Env.TenantA, "admin");
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var before = await LastAuditIdAsync();
-        using var made = await giver.PostAsJsonAsync("/api/approvals/delegations", new { toUser = colleague, startsOn = today, endsOn = today.AddDays(3), isEnabled = true, note = "aws", fromUser = colleague });
+        using var made = await giver.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = colleagueEmail, startsOn = today, endsOn = today.AddDays(3), isEnabled = true, note = "aws", fromUser = colleague });
         var text = await made.Content.ReadAsStringAsync();
         Assert.True(made.StatusCode == HttpStatusCode.Created, text);
         var row = JsonDocument.Parse(text).RootElement;
@@ -113,12 +114,12 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         var problems = Judge(await WritesSinceAsync(before), Delegate, "approvals.delegations.manage");
         Assert.True(problems.Length == 0, string.Join("\n", problems));
         before = await LastAuditIdAsync();
-        using var off = await giver.PutAsJsonAsync($"/api/approvals/delegations/{row.GetProperty("id").GetGuid()}", new { toUser = colleague, startsOn = today, endsOn = today.AddDays(3), isEnabled = false, note = "aws off", version = row.GetProperty("version").GetUInt32() });
+        using var off = await giver.PutAsJsonAsync($"/api/approvals/delegations/{row.GetProperty("id").GetGuid()}", new { toEmail = colleagueEmail, startsOn = today, endsOn = today.AddDays(3), isEnabled = false, note = "aws off", version = row.GetProperty("version").GetUInt32() });
         Assert.True(off.StatusCode == HttpStatusCode.OK, await off.Content.ReadAsStringAsync());
         problems = Judge(await WritesSinceAsync(before), Delegate, "approvals.delegations.manage");
         Assert.True(problems.Length == 0, string.Join("\n", problems));
         before = await LastAuditIdAsync();
-        using var refused = await reader.PostAsJsonAsync("/api/approvals/delegations", new { toUser = colleague, startsOn = today, endsOn = today, isEnabled = true });
+        using var refused = await reader.PostAsJsonAsync("/api/approvals/delegations", new { toEmail = colleagueEmail, startsOn = today, endsOn = today, isEnabled = true });
         Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
         Assert.DoesNotContain(await WritesSinceAsync(before), w => w.Table.StartsWith("approvals.", StringComparison.Ordinal));
     }

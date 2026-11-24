@@ -11,7 +11,7 @@ import { useShortcut } from "../../kernel/shortcuts";
 import { useLocalized } from "./RequestsPage";
 import type { Approver, DelegationRow } from "./types";
 
-type Draft = { toUser: string; startsOn: string; endsOn: string; isEnabled: boolean; note: string };
+type Draft = { toEmail: string; startsOn: string; endsOn: string; isEnabled: boolean; note: string };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -72,10 +72,10 @@ function DelegationForm({ id, nav, onSaved, onClose }: { id: string | null; nav?
   const form = useRecordForm<DelegationRow, Draft>(
     {
       load: id === null ? undefined : (signal) => api<DelegationRow>("GET", `/api/approvals/delegations/${id}`, undefined, { signal }),
-      initial: (r) => ({ toUser: r?.toUser ?? "", startsOn: r?.startsOn ?? today(), endsOn: r?.endsOn ?? today(), isEnabled: r?.isEnabled ?? true, note: r?.delegationNote ?? "" }),
+      initial: (r) => ({ toEmail: r?.toUserEmail ?? "", startsOn: r?.startsOn ?? today(), endsOn: r?.endsOn ?? today(), isEnabled: r?.isEnabled ?? true, note: r?.delegationNote ?? "" }),
       canEdit: id === null ? can("approvals.delegations.manage") : can("approvals.delegations.manage"),
       save: (d, row) => {
-        const body = { toUser: d.toUser || null, startsOn: d.startsOn || null, endsOn: d.endsOn || null, isEnabled: d.isEnabled, note: d.note.trim() || null };
+        const body = { toEmail: d.toEmail || null, startsOn: d.startsOn || null, endsOn: d.endsOn || null, isEnabled: d.isEnabled, note: d.note.trim() || null };
         return row === null ? api<DelegationRow>("POST", "/api/approvals/delegations", body) : api<DelegationRow>("PUT", `/api/approvals/delegations/${row.id}`, { ...body, version: row.version });
       },
       onSaved: (saved) => onSaved(saved.id),
@@ -84,8 +84,8 @@ function DelegationForm({ id, nav, onSaved, onClose }: { id: string | null; nav?
   );
   const row = form.record;
   const given = row === null || row.canUpdate;
-  const options = colleagues.map((c) => ({ value: c.id, label: `${localized(c.nameEn, c.nameAr)}${c.email ? ` (${c.email})` : ""}` }));
-  if (row && !options.some((o) => o.value === row.toUser)) options.unshift({ value: row.toUser, label: row.toUserName });
+  const options = colleagues.map((c) => ({ value: c.email ?? "", label: `${localized(c.nameEn, c.nameAr)}${c.email ? ` (${c.email})` : ""}` }));
+  if (row && !options.some((o) => o.value === row.toUserEmail)) options.unshift({ value: row.toUserEmail, label: row.toUserName });
   return (
     <RecordForm
       form={form}
@@ -97,7 +97,7 @@ function DelegationForm({ id, nav, onSaved, onClose }: { id: string | null; nav?
       nav={nav}
     >
       <FormSection title={t("approvals.delegation.general")}>
-        <SelectField field={form.bind("toUser")} label={t("approvals.delegation.to")} options={options} empty={t("approvals.delegation.chooseColleague")} searchable disabled={!given} autoFocus={id === null} />
+        <SelectField field={form.bind("toEmail")} label={t("approvals.delegation.to")} options={options} empty={t("approvals.delegation.chooseColleague")} searchable disabled={!given} autoFocus={id === null} />
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label={t("approvals.delegation.findColleague")} placeholder={t("approvals.delegation.findColleague")} hidden={!given} />
         <DateField field={form.bind("startsOn")} label={t("approvals.delegation.startsOn")} />
         <DateField field={form.bind("endsOn")} label={t("approvals.delegation.endsOn")} />

@@ -48,11 +48,11 @@ public sealed class NotificationsTests(NotificationsFixture fixture)
 
         // One person's notification is not found by another, whatever its id.
         var id = mine.First().GetProperty("id").GetGuid();
-        Assert.Equal(HttpStatusCode.NotFound, (await fatima.PostAsync($"/api/notifications/inbox/{id}/read", null)).StatusCode);
-        var read = await Ok(await mariam.PostAsync($"/api/notifications/inbox/{id}/read", null));
-        Assert.True(read.GetProperty("isRead").GetBoolean());
-        Assert.Equal((await Ok(await mariam.PostAsync($"/api/notifications/inbox/{id}/read", null)))
-            .GetProperty("readAt").GetDateTimeOffset(), read.GetProperty("readAt").GetDateTimeOffset());
+        Assert.Equal(0, (await Ok(await fatima.PostAsJsonAsync("/api/notifications/inbox/mark-read", new { ids = new[] { id } }))).GetProperty("count").GetInt32());
+        Assert.Equal(1, (await Ok(await mariam.PostAsJsonAsync("/api/notifications/inbox/mark-read", new { ids = new[] { id } }))).GetProperty("count").GetInt32());
+        Assert.Equal(0, (await Ok(await mariam.PostAsJsonAsync("/api/notifications/inbox/mark-read", new { ids = new[] { id } }))).GetProperty("count").GetInt32());
+        Assert.True((await Rows(mariam, "/api/notifications/inbox?take=100")).First(n => n.GetProperty("id").GetGuid() == id).GetProperty("isRead").GetBoolean());
+        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/notifications/inbox/mark-read", new { })).StatusCode);
         var all = await Ok(await mariam.PostAsync("/api/notifications/inbox/read-all", null));
         Assert.True(all.GetProperty("count").GetInt32() >= 0);
         Assert.Equal(0, (await Ok(await mariam.GetAsync("/api/notifications/inbox/unread-count"))).GetProperty("count").GetInt32());
