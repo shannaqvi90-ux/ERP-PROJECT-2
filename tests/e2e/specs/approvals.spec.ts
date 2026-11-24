@@ -11,8 +11,8 @@ async function signedIn(page: Page, email: string, language: "en" | "ar" = "en")
 const headers = { "X-Erp-Request": "1" };
 
 /** A session of the other administrator, who sends a purchase request above the rule's limit. */
-async function sendRequest(request: APIRequestContext, title: string, amount: number): Promise<{ demo: string; request: string }> {
-  const session = await request.post("/api/auth/sign-in", { headers, data: { email: users.adminArabic, password } });
+async function sendRequest(request: APIRequestContext, title: string, amount: number, sender = users.adminArabic): Promise<{ demo: string; request: string }> {
+  const session = await request.post("/api/auth/sign-in", { headers, data: { email: sender, password } });
   expect(session.status(), await session.text()).toBe(200);
   const demo = await request.post("/api/approvals/demo", { headers, data: { title, amount, currency: "AED", note: "Needed by the end of the month" } });
   expect(demo.status(), await demo.text()).toBe(201);
@@ -81,28 +81,33 @@ test.describe("approvals", () => {
     await menu.locator(".nt-item", { hasText: title }).first().click();
     await expect(page).toHaveURL(new RegExp(`/approvals/inbox/${sent.request}`));
     await expect(page.getByTestId("decide")).toBeVisible();
+    // Decided, so the inbox is left as it was found.
+    await page.getByTestId("approve").click();
+    await expect(page.getByTestId("request-status")).toHaveText("Approved");
     await sender.dispose();
   });
 
   test("in Arabic the inbox, the request and the decision read right to left", async ({ page, playwright, baseURL }) => {
     const title = `Racking ${Date.now().toString(36)}`;
     const sender = await playwright.request.newContext({ baseURL });
-    const sent = await sendRequest(sender, title, 12400);
-    await signedIn(page, users.admin, "ar");
+    const sent = await sendRequest(sender, title, 12400, users.admin);
+    await signedIn(page, users.adminArabic, "ar");
     await page.goto(`/approvals/inbox/${sent.request}`);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     const panel = page.locator(".list-record");
     await expect(panel.getByTestId("decide")).toBeVisible();
     await expect(panel.getByTestId("approve")).toHaveText("موافقة");
     await checkAccessibility(page, "the request in Arabic");
+    await panel.getByTestId("approve").click();
+    await expect(panel.getByTestId("decide")).toHaveCount(0);
     await sender.dispose();
   });
 
   test("a sender recalls a waiting request and the record can be changed again", async ({ page }) => {
-    await signedIn(page, users.adminArabic);
+    await signedIn(page, users.admin);
     await page.goto("/approvals/demo");
     await page.getByRole("button", { name: "New purchase request" }).click();
-    await page.getByLabel("Title").fill(`Racking ${Date.now().toString(36)}`);
+    await page.locator("[name=title]").fill(`Racking ${Date.now().toString(36)}`);
     await page.locator("[name=amount]").fill("8000");
     await page.keyboard.press("Control+s");
     await expect(page.getByRole("button", { name: "Send for approval" })).toBeVisible();
