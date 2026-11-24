@@ -9,5 +9,5 @@ export const preferences = () => [
   { kind: "identity.invitation", nameEn: "Invitation to the workspace", nameAr: "دعوة إلى مساحة العمل", descriptionEn: null, descriptionAr: null, required: true, hasInApp: false, inApp: false, email: true },
 ];
 
-export const mailRow = () => ({ id: "e1", mailSubject: "Approval needed", mailTo: "admin@alnoor.example", mailStatus: "caught", mailKind: "approvals.requested", language: "en", transport: "catcher", sentAt: "2026-11-20T08:00:00Z", version: 1 });
+export const mailRow = () => ({ id: "e1", mailSubject: "Approval needed", mailTo: "admin@alnoor.example", deliveryState: "caught", mailKind: "approvals.requested", language: "en", transport: "catcher", sentAt: "2026-11-20T08:00:00Z", version: 1 });
 export const mail = () => ({ id: "e1", subject: "Approval needed", body: "\"Office chairs\" waits for your approval.", toAddress: "admin@alnoor.example", language: "en", kind: "approvals.requested", status: "caught", transport: "catcher", errorText: null, sentAt: "2026-11-20T08:00:00Z", caught: true });

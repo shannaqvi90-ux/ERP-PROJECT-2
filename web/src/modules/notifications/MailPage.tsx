@@ -33,7 +33,7 @@ export function MailPage() {
         openOnClick
         renderRecord={(id, close) => <MailPanel key={id} id={id} onClose={close} />}
         renderCell={{
-          mailStatus: (r) => t(`notifications.mail.status.${String(r.mailStatus)}`),
+          deliveryState: (r) => t(`notifications.mail.status.${String(r.deliveryState)}`),
           mailTo: (r) => <span dir="ltr">{String(r.mailTo ?? "")}</span>,
           mailKind: (r) => <span dir="ltr">{String(r.mailKind ?? "")}</span>,
           sentAt: (r) => <DateTimeText value={r.sentAt as string} />,

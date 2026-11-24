@@ -25,10 +25,10 @@ public sealed record PreferenceDto(
     bool InApp,
     bool Email);
 
-/// <summary>The caller's choices: one entry per kind to change (a kind left out is not changed).</summary>
+/// <summary>The caller's choices: one entry per kind to change, each with both answers (a kind left out is not changed).</summary>
 public sealed record UpdatePreferencesRequest(IReadOnlyList<PreferenceChange>? Preferences);
 
-public sealed record PreferenceChange([property: ApiExample("approvals.requested")] string? Kind, bool? InApp, bool? Email);
+public sealed record PreferenceChange([property: ApiExample("approvals.requested")] string? Kind, bool InApp, bool Email);
 
 internal static class PreferenceEndpoints
 {
@@ -89,12 +89,11 @@ internal static class PreferenceEndpoints
                 var field = $"preferences[{i}]";
                 var kind = change.Kind is null ? null : kinds.Find(change.Kind);
                 validator.Must(kind is not null, field + ".kind", "notificationsUnknownKind");
-                validator.Must(change.InApp is not null || change.Email is not null, field, "notificationsNothingToChange");
-                if (kind is { Required: true } && (change.InApp == false || change.Email == false))
+                if (kind is { Required: true } && (!change.InApp || !change.Email))
                 {
                     validator.Add(field, "notificationsRequiredKind");
                 }
-                if (kind is { InApp: false } && change.InApp == true)
+                if (kind is { InApp: false } && change.InApp)
                 {
                     validator.Add(field + ".inApp", "notificationsNoInAppForm");
                 }
@@ -115,8 +114,8 @@ internal static class PreferenceEndpoints
                 db.Preferences.Add(row);
                 existing[kind.Key] = row;
             }
-            row.InApp = change.InApp ?? row.InApp;
-            row.Email = change.Email ?? row.Email;
+            row.InApp = change.InApp;
+            row.Email = change.Email;
         }
         await db.SaveChangesAsync(cancellationToken);
         return TypedResults.Ok(await ReadAsync(db, kinds, strings, me, cancellationToken));

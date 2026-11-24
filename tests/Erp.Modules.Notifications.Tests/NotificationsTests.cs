@@ -75,9 +75,9 @@ public sealed class NotificationsTests(NotificationsFixture fixture)
         Assert.False(row.GetProperty("inApp").GetBoolean());
         Assert.True(row.GetProperty("email").GetBoolean());
 
-        var refused = await viewer.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "identity.passwordReset", email = false } } });
+        var refused = await viewer.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "identity.passwordReset", inApp = false, email = false } } });
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await viewer.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "no.such", email = true } } })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await viewer.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "no.such", inApp = true, email = true } } })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await viewer.PutAsJsonAsync("/api/notifications/preferences", new { preferences = new[] { new { kind = "identity.invitation", inApp = true } } })).StatusCode);
     }
 
@@ -93,7 +93,7 @@ public sealed class NotificationsTests(NotificationsFixture fixture)
 
         var mails = await Rows(admin, "/api/notifications/mail?take=50&filter=" + Uri.EscapeDataString($"mailTo eq '{email}'"));
         var invitation = Assert.Single(mails);
-        Assert.Equal("caught", invitation.GetProperty("mailStatus").GetString());
+        Assert.Equal("caught", invitation.GetProperty("deliveryState").GetString());
         Assert.Equal("ar", invitation.GetProperty("language").GetString());
         var full = await Ok(await admin.GetAsync($"/api/notifications/mail/{invitation.GetProperty("id").GetGuid()}"));
         Assert.Contains(code, full.GetProperty("body").GetString());

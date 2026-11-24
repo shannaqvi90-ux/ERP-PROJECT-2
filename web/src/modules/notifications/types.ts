@@ -23,7 +23,7 @@ export type MailRow = {
   id: string;
   mailSubject: string;
   mailTo: string;
-  mailStatus: "caught" | "sent" | "failed";
+  deliveryState: "caught" | "sent" | "failed";
   mailKind: string;
   language: "en" | "ar";
   transport: string;

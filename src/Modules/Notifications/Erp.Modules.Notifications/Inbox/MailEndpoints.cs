@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Modules.Notifications.Inbox;
 
-/// <summary>A row of the sent e-mail list (its keys are the list's column keys: <c>mailSubject</c>, <c>mailTo</c>, <c>mailStatus</c>, <c>mailKind</c>, <c>sentAt</c>).</summary>
-public sealed record MailRow(Guid Id, string MailSubject, string MailTo, string MailStatus, string MailKind, string Language, string Transport, DateTimeOffset SentAt, uint Version);
+/// <summary>A row of the sent e-mail list (its keys are the list's column keys: <c>mailSubject</c>, <c>mailTo</c>, <c>deliveryState</c>, <c>mailKind</c>, <c>sentAt</c>).</summary>
+public sealed record MailRow(Guid Id, string MailSubject, string MailTo, string DeliveryState, string MailKind, string Language, string Transport, DateTimeOffset SentAt, uint Version);
 
 /// <summary>One e-mail with its text.</summary>
 public sealed record MailDto(Guid Id, string Subject, string Body, string ToAddress, string Language, string Kind, string Status, string Transport, string? ErrorText, DateTimeOffset SentAt,

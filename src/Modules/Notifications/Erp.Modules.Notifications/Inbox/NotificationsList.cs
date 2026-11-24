@@ -61,7 +61,7 @@ internal static class MailList
                 [
                     new ListColumn("mailSubject", "notifications.mail.subject", ListColumnType.Text, Sortable: true, Filterable: true, Width: ListColumnWidth.Wide),
                     new ListColumn("mailTo", "notifications.mail.to", ListColumnType.Text, Sortable: true, Filterable: true, Width: ListColumnWidth.Wide),
-                    new ListColumn("mailStatus", "notifications.mail.status", ListColumnType.Choice, Sortable: true, Filterable: true, Groupable: true, Choices: Statuses, Width: ListColumnWidth.Narrow),
+                    new ListColumn("deliveryState", "notifications.mail.status", ListColumnType.Choice, Sortable: true, Filterable: true, Groupable: true, Choices: Statuses, Width: ListColumnWidth.Narrow),
                     new ListColumn("mailKind", "notifications.column.kind", ListColumnType.Text, Sortable: true, Filterable: true, Groupable: true, Hidden: true),
                     new ListColumn("sentAt", "notifications.mail.sentAt", ListColumnType.DateTime, Sortable: true, Filterable: true),
                 ],
@@ -69,13 +69,13 @@ internal static class MailList
                 DefaultSort: "-sentAt",
                 Presets:
                 [
-                    new ListPreset("failed", "notifications.mail.view.failed", Filter: "mailStatus eq 'failed'"),
+                    new ListPreset("failed", "notifications.mail.view.failed", Filter: "deliveryState eq 'failed'"),
                     new ListPreset("byKind", "notifications.view.byKind", GroupBy: "mailKind"),
                 ]),
                 r => r.Id)
             .Column("mailSubject", r => r.Subject)
             .Column("mailTo", r => r.ToAddress)
-            .Column("mailStatus", r => r.Status)
+            .Column("deliveryState", r => r.Status)
             .Column("mailKind", r => r.Kind)
             .Column("sentAt", r => r.CreatedAt);
 }

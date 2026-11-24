@@ -23,7 +23,7 @@ export function PreferencesPage() {
   const change = async (row: Preference, what: "inApp" | "email", value: boolean) => {
     setProblem(null);
     try {
-      const next = await api<Preference[]>("PUT", "/api/notifications/preferences", { preferences: [{ kind: row.kind, [what]: value }] });
+      const next = await api<Preference[]>("PUT", "/api/notifications/preferences", { preferences: [{ kind: row.kind, inApp: what === "inApp" ? value : row.inApp, email: what === "email" ? value : row.email }] });
       setRows(next);
       toast(t("notifications.prefs.saved"), "success");
     } catch (e) {
