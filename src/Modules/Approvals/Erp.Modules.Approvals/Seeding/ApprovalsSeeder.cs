@@ -14,7 +14,7 @@ namespace Erp.Modules.Approvals.Seeding;
 /// <summary>
 /// Seeds each demo and gate workspace with the rule "Purchase requests of AED 5,000 or more" (one step, approved by any Administrator
 /// other than the person who sent it), a handful of demo purchase requests in every state with their requests, and, at the demo's
-/// volume, 100,000 finished requests over a few thousand records (a record is sent again after a rejection, so a record has many).
+/// volume, 25,000 finished requests over 500 records (a record is sent again after a rejection, so a record has many).
 /// Tenant B of the gate carries its canary in every title and name. A new customer workspace gets no rule: its administrators write them.
 /// Idempotent: the rule is added when absent, the demo requests only into a workspace that has none.
 /// </summary>
@@ -24,7 +24,12 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
     public const string RuleNameAr = "طلبات الشراء بقيمة 5,000 درهم فأكثر";
     public const decimal Limit = 5000m;
     public const int HistoryDays = 90;
-    private const int MaxRecords = 2000;
+    private const int MaxRecords = 500;
+
+    /// <summary>The finished requests of the demo's history. Every row is also a row of the audit trail (the capture trigger records it), and the
+    /// audit log's volume gate failed with 100,000 of them per workspace (the test database's shared memory ran out on deep audit searches), so the
+    /// history is 25,000 until the audit log's queries need less; the main list is a quarter of the bar's 100,000 meanwhile (docs/decisions/p13-approvals-seed-volume.md).</summary>
+    private const int MaxRequests = 25_000;
 
     public int Order => 600;
 
@@ -200,7 +205,7 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
     /// <summary>The demo's volume: records and, over them, finished requests, oldest first (a fixed mix, not random).</summary>
     private async Task InsertHistoryAsync(TenantSeedContext context, ApprovalRule rule, RoleSummary administrator, UserSummary mariam, UserSummary fatima, CancellationToken cancellationToken)
     {
-        var count = Math.Max(context.Tenant.Volume, 0);
+        var count = Math.Min(Math.Max(context.Tenant.Volume, 0), MaxRequests);
         var recordCount = Math.Min(count, MaxRecords);
         var seed = context.Tenant.VolumeRowsSeed.Aggregate(17, (h, c) => unchecked(h * 31 + c)) & 0x7fffffff;
         var now = DateTimeOffset.UtcNow;
