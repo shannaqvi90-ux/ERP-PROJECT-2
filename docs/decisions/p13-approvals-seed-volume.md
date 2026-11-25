@@ -21,3 +21,12 @@ screen need a handful of requests, not the history. The seeder's constant names 
 
 The bar's 100,000 per main list is not met by this list until the audit log's deep queries need less shared memory (p07 and p00 own that;
 the queries are theirs). Raising `MaxRequests` back to the volume is one line and a verify.
+
+## Fixer round 1: the test database's shared memory
+
+Cause of the remaining audit-log 500s (53100, "could not resize shared memory segment ... No space left on
+device"): the Testcontainers PostgreSQL in `tests/Erp.Testing/TestDatabaseServer.cs` had Docker's default 64 MB
+of `/dev/shm`, while `compose.yaml`'s db service has had `shm_size: 1gb` since p00 round 14. The fix gives the test
+server the same 1 GB (outside this piece, minimal; nothing in a test, timeout or limit was changed).
+With the 25,000-request seed and before the fix: 2 audit-log answers failed (11 before the seed cut). After the
+fix: `G1ListVolumeTests` 2 of 2 passed (20 m 47 s, load 2 to 5, run through verify-slot.sh, no processor time measured).
