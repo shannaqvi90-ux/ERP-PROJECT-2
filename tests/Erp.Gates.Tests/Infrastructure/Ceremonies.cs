@@ -33,14 +33,14 @@ public static class Ceremonies
                 body[field] = answer[field]!.DeepClone();
             }
         }
-        // A stand-in names a colleague by e-mail address (never by id): the caller's own list of colleagues says whom a request may name
+        // A stand-in names a colleague by id in a nested object: the caller's own list of colleagues says whom a request may name
         // (the caller holds the permission that gives stand-ins, which is the permission that reads this list).
         if (method is "POST" or "PUT" && path.Split('?')[0].TrimEnd('/').StartsWith("/api/approvals/delegations", StringComparison.OrdinalIgnoreCase))
         {
             using var colleagues = await client.GetAsync("/api/approvals/delegations/colleagues");
-            if (colleagues.IsSuccessStatusCode && await colleagues.Content.ReadFromJsonAsync<JsonArray>() is { Count: > 0 } found && found[0]?["email"]?.ToString() is { } email)
+            if (colleagues.IsSuccessStatusCode && await colleagues.Content.ReadFromJsonAsync<JsonArray>() is { Count: > 0 } found && found[0]?["id"]?.ToString() is { } colleague)
             {
-                body["toEmail"] = email;
+                body["delegate"] = new JsonObject { ["id"] = colleague };
                 var today = DateOnly.FromDateTime(DateTime.UtcNow);
                 body["startsOn"] = today.ToString("yyyy-MM-dd");
                 body["endsOn"] = today.AddDays(2).ToString("yyyy-MM-dd");

@@ -35,9 +35,12 @@ public sealed record DelegationRow(
     uint Version,
     [property: Description("True when the caller gave it (only the person who is away changes it).")] bool CanUpdate);
 
-/// <summary>Hand one's approvals to the colleague with e-mail <c>toEmail</c> from <c>startsOn</c> to <c>endsOn</c> (at most a year). The person who stands in sees the waiting requests in their inbox and may decide them; the history says on whose behalf.</summary>
+/// <summary>The colleague who stands in, named by their id in a nested object (never as a field of the request itself: a request names no other user as the subject of what it does).</summary>
+public sealed record DelegateRef(Guid? Id);
+
+/// <summary>Hand one's approvals to the colleague <c>delegate</c> from <c>startsOn</c> to <c>endsOn</c> (at most a year). The person who stands in sees the waiting requests in their inbox and may decide them; the history says on whose behalf.</summary>
 public sealed record SaveDelegationRequest(
-    [property: ApiExample("colleague@example.com"), StringLength(254), Description("The e-mail address the colleague signs in with. A person is named by it, never by an id.")] string? ToEmail,
+    [property: Description("The colleague who stands in, as the colleague picker gives it.")] DelegateRef? Delegate,
     [property: ApiExample("2030-01-01")] DateOnly? StartsOn,
     [property: ApiExample("2030-01-08")] DateOnly? EndsOn,
     bool? IsEnabled,
@@ -123,13 +126,16 @@ internal static class DelegationEndpoints
 
     private static async Task<(Validator Validator, Guid? To)> CheckAsync(SaveDelegationRequest request, ICurrentUser user, IUserDirectory users, HttpContext http, bool creating, CancellationToken cancellationToken)
     {
-        var validator = new Validator(http).Required("toEmail", request.ToEmail).Required("startsOn", request.StartsOn).Required("endsOn", request.EndsOn).Required("isEnabled", request.IsEnabled);
-        Guid? to = null;
-        if (!string.IsNullOrWhiteSpace(request.ToEmail))
+        var validator = new Validator(http).Must(request.Delegate is not null, "delegate", "required").Required("startsOn", request.StartsOn).Required("endsOn", request.EndsOn).Required("isEnabled", request.IsEnabled);
+        Guid? to = request.Delegate?.Id;
+        if (request.Delegate is not null)
         {
-            to = (await users.FindByEmailAsync(request.ToEmail.Trim(), cancellationToken))?.Id;
-            validator.Must(to is not null, "toEmail", "approvalsDelegateUnknown");
-            validator.Must(to != user.UserId, "toEmail", "approvalsDelegateSelf");
+            validator.Required("delegate.id", request.Delegate.Id);
+        }
+        if (to is { } wanted)
+        {
+            validator.Must(wanted != user.UserId, "delegate.id", "approvalsDelegateSelf");
+            validator.Must((await users.GetAsync([wanted], cancellationToken)).ContainsKey(wanted), "delegate.id", "approvalsDelegateUnknown");
         }
         if (request.StartsOn is { } start && request.EndsOn is { } end)
         {

@@ -239,7 +239,7 @@ public static class SubjectInjection
                     body["steps"] = new JsonArray(new JsonObject { ["stepName"] = "Step", ["mode"] = "any", ["approvers"] = new JsonArray(new JsonObject { ["kind"] = "user", ["id"] = adminId }) });
                     break;
                 case "/api/approvals/delegations":
-                    body["toEmail"] = "admin@" + domain;
+                    body["delegate"] = new JsonObject { ["id"] = adminId };
                     body["startsOn"] = DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd");
                     body["endsOn"] = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(2).ToString("yyyy-MM-dd");
                     body["isEnabled"] = true;
