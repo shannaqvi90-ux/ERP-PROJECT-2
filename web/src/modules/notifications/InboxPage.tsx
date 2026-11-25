@@ -22,7 +22,7 @@ export function InboxPage() {
   const [take, setTake] = useState(50);
   const [reload, setReload] = useState(0);
   const [problem, setProblem] = useState<string | null>(null);
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLTableElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -92,17 +92,28 @@ export function InboxPage() {
         </div>
       )}
       {page && page.items.length === 0 && <p className="muted">{t("notifications.empty")}</p>}
-      <ul ref={list} className="nt-rows" aria-label={t("notifications.inbox.title")} onKeyDown={move}>
-        {page?.items.map((n) => (
-          <li key={n.id}>
-            <button type="button" className="nt-row" data-unread={!n.isRead} onClick={() => openOne(n)}>
-              <span className="nt-item-title">{text(n.titleEn, n.titleAr)}</span>
-              <span className="nt-item-body">{text(n.bodyEn, n.bodyAr)}</span>
-              <span className="muted"><DateTimeText value={n.createdAt} /></span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <table ref={list} className="nt-rows" aria-label={t("notifications.inbox.title")} onKeyDown={move}>
+        <thead>
+          <tr>
+            <th scope="col">{t("notifications.column.title")}</th>
+            <th scope="col">{t("notifications.column.body")}</th>
+            <th scope="col">{t("notifications.column.createdAt")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {page?.items.map((n) => (
+            <tr key={n.id} data-unread={!n.isRead}>
+              <td>
+                <button type="button" className="nt-row" data-unread={!n.isRead} onClick={() => openOne(n)}>
+                  <span className="nt-item-title">{text(n.titleEn, n.titleAr)}</span>
+                </button>
+              </td>
+              <td className="nt-item-body">{text(n.bodyEn, n.bodyAr)}</td>
+              <td><DateTimeText value={n.createdAt} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       {page && page.total > page.items.length && (
         <button type="button" className="button" onClick={() => setTake((n) => n + 50)}>
           {t("notifications.showMore", { shown: format.number(page.items.length), total: format.number(page.total) })}

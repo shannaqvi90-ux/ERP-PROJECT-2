@@ -25,7 +25,7 @@ export function InboxPage() {
   const [problem, setProblem] = useState<string | null>(null);
   const [reload, setReload] = useState(0);
   const [openId, setOpenId] = useState<string | null>(() => recordInAddress());
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLTableElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -80,18 +80,30 @@ export function InboxPage() {
           </div>
         )}
         {page && page.items.length === 0 && <p className="muted">{t("approvals.inbox.empty")}</p>}
-        <ul ref={list} className="ap-inbox-items" aria-label={t("approvals.inbox.title")} onKeyDown={move}>
-          {page?.items.map((r) => (
-            <li key={r.id}>
-              <button type="button" className="ap-inbox-item" aria-current={r.id === openId} onClick={() => open(r.id)} data-testid="inbox-item">
-                <strong>{localized(r.recordTitleEn, r.recordTitleAr)}</strong>
-                <span className="muted"> {localized(r.typeNameEn, r.typeNameAr)}</span>
-                {r.requestAmount && <span> <AmountText amount={r.requestAmount} currency={r.requestCurrency} /></span>}
-                <span className="muted"> {localized(r.submittedByEn, r.submittedByAr)} · <DateTimeText value={r.submittedAt} /></span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <table ref={list} className="ap-inbox-items" aria-label={t("approvals.inbox.title")} onKeyDown={move}>
+          <thead>
+            <tr>
+              <th scope="col">{t("approvals.request.record")}</th>
+              <th scope="col">{t("approvals.request.amount")}</th>
+              <th scope="col">{t("approvals.request.submittedBy")}</th>
+              <th scope="col">{t("approvals.request.submittedAt")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {page?.items.map((r) => (
+              <tr key={r.id} aria-selected={r.id === openId}>
+                <td>
+                  <button type="button" className="ap-inbox-item" aria-current={r.id === openId} onClick={() => open(r.id)} data-testid="inbox-item">
+                    <strong>{localized(r.recordTitleEn, r.recordTitleAr)}</strong> <span className="muted">{localized(r.typeNameEn, r.typeNameAr)}</span>
+                  </button>
+                </td>
+                <td><AmountText amount={r.requestAmount} currency={r.requestCurrency} /></td>
+                <td>{localized(r.submittedByEn, r.submittedByAr)}</td>
+                <td><DateTimeText value={r.submittedAt} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         {page && page.total > page.items.length && <p className="muted">{t("approvals.inbox.more", { shown: format.number(page.items.length), total: format.number(page.total) })}</p>}
       </section>
       {openId && (

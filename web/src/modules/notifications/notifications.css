@@ -154,20 +154,26 @@
 }
 
 .nt-rows {
-  list-style: none;
+  inline-size: 100%;
+  border-collapse: collapse;
   margin: 0 0 8px;
-  padding: 0;
+}
+
+.nt-rows th,
+.nt-rows td {
+  padding: 4px 8px;
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
 }
 
 .nt-row {
-  display: grid;
-  gap: 2px;
+  display: block;
   inline-size: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
+  padding: 2px 4px;
+  border: 0;
   border-radius: 4px;
-  margin-block-end: 4px;
-  background: var(--surface);
+  background: transparent;
   color: inherit;
   text-align: start;
   cursor: pointer;
