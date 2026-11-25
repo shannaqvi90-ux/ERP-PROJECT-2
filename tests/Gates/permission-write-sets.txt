@@ -94,10 +94,8 @@ importexport.exports.create jobs.jobs insert *  # the background job that writes
 # are judged by tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs against its own lists, which are as strict as the lines a generic run would need.
 approvals.rules.read lists.saved_views insert,update,delete *  # the reader's own views of the approvals rules list
 approvals.requests.read lists.saved_views insert,update,delete *  # the reader's own views of the approval requests list
-approvals.inbox.read lists.saved_views insert,update,delete *  # the reader's own views of the approvals waiting for the caller list
 approvals.delegations.read lists.saved_views insert,update,delete *  # the reader's own views of the stand-ins list
 approvals.demo.read lists.saved_views insert,update,delete *  # the reader's own views of the demo purchase requests list
-notifications.inbox.read lists.saved_views insert,update,delete *  # the reader's own views of the notifications list
 notifications.mail.inspect lists.saved_views insert,update,delete *  # the reader's own views of the sent e-mail list
 approvals.rules.create approvals.rules insert *  # the new rule (its steps and their approvers are judged by tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs, which names real approvers)
 approvals.rules.update approvals.rules update name,record_type,is_enabled,priority,condition_kind,threshold_value,threshold_currency,note  # the rule's own fields; requests already waiting keep their steps
