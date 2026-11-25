@@ -42,7 +42,7 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
         }
     }
 
-    private static readonly string[] Items =
+    private static readonly System.Collections.Immutable.ImmutableArray<string> Items =
     [
         "Office chairs", "Laptops", "Printer toner", "Safety helmets", "Packing tape", "Forklift service", "Cleaning supplies", "Pallet racking", "Network switches", "Delivery van tyres",
         "Cooling units", "Barcode scanners", "Warehouse lighting", "Fire extinguishers", "Steel brackets", "Shipping labels",
@@ -225,8 +225,6 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
             new("created_at", NpgsqlDbType.TimestampTz), new("updated_at", NpgsqlDbType.TimestampTz),
         ], RecordRows(), cancellationToken);
 
-        var steps = new List<object?[]>(count);
-        var approvers = Approvers(administrator.Id);
         IEnumerable<object?[]> RequestRows()
         {
             for (var i = 0; i < count; i++)
@@ -238,10 +236,9 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
                 var by = bySecond ? fatima : mariam;
                 var other = bySecond ? mariam : fatima;
                 var mix = (int)(h % 100);
-                var (status, stepStatus) = mix switch { < 78 => (RequestStatus.Approved, StepStatuses.Approved), < 92 => (RequestStatus.Rejected, StepStatuses.Rejected), _ => (RequestStatus.Recalled, StepStatuses.Released) };
+                var status = mix switch { < 78 => RequestStatus.Approved, < 92 => RequestStatus.Rejected, _ => RequestStatus.Recalled };
                 var decided = submitted.AddMinutes(20 + h % 3000);
                 var id = Guid.CreateVersion7();
-                steps.Add([Guid.CreateVersion7(), context.Tenant.Id, id, 1, context.Mark("Administrator approval"), StepModes.Any, stepStatus, approvers, submitted, submitted]);
                 yield return
                 [
                     id, context.Tenant.Id, rule.Id, rule.Name, DemoRequest.RecordType, record.Id, context.Mark(record.Title), context.Mark(record.Title),
@@ -261,10 +258,5 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
             new("submitted_by_name_ar", NpgsqlDbType.Varchar), new("submitted_at", NpgsqlDbType.TimestampTz), new("decided_at", NpgsqlDbType.TimestampTz), new("current_position", NpgsqlDbType.Integer),
             new("decision_comment", NpgsqlDbType.Varchar), new("created_at", NpgsqlDbType.TimestampTz), new("updated_at", NpgsqlDbType.TimestampTz),
         ], RequestRows(), cancellationToken);
-        await BulkInsert.InsertAsync(session, ApprovalsDbContext.SchemaName, "request_steps",
-        [
-            new("id", NpgsqlDbType.Uuid), new("tenant_id", NpgsqlDbType.Uuid), new("request_id", NpgsqlDbType.Uuid), new("position", NpgsqlDbType.Integer), new("step_name", NpgsqlDbType.Varchar),
-            new("mode", NpgsqlDbType.Varchar), new("status", NpgsqlDbType.Varchar), new("approvers", NpgsqlDbType.Jsonb), new("created_at", NpgsqlDbType.TimestampTz), new("updated_at", NpgsqlDbType.TimestampTz),
-        ], steps, cancellationToken);
     }
 }

@@ -3,46 +3,6 @@ using Erp.Modules.Notifications.Contracts;
 
 namespace Erp.Modules.Notifications.Inbox;
 
-/// <summary>
-/// The caller's own notifications over <c>notifications.notifications</c> (the endpoint narrows the rows to the
-/// caller's before the list contract runs): newest first; search on the text in both languages; filter by kind,
-/// whether it was read and when it came.
-/// </summary>
-internal static class NotificationsList
-{
-    public const string Key = "notifications.inbox";
-
-    public static ListBinding<Notification> Create() =>
-        ListBinding<Notification>.For(new ListDefinition(
-                Key, "notifications.inbox.title", NotificationsPermissions.InboxRead, "/api/notifications/inbox",
-                [
-                    new ListColumn("titleEn", "notifications.column.title", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "titleAr", Width: ListColumnWidth.Wide),
-                    new ListColumn("titleAr", "notifications.column.titleAr", ListColumnType.Text, Filterable: true, Hidden: true),
-                    new ListColumn("bodyEn", "notifications.column.body", ListColumnType.Text, Filterable: true, ArabicField: "bodyAr", Width: ListColumnWidth.Wide),
-                    new ListColumn("bodyAr", "notifications.column.bodyAr", ListColumnType.Text, Filterable: true, Hidden: true),
-                    new ListColumn("notificationKind", "notifications.column.kind", ListColumnType.Text, Sortable: true, Filterable: true, Groupable: true, Hidden: true),
-                    new ListColumn("isRead", "notifications.column.read", ListColumnType.Boolean, Filterable: true, Groupable: true,
-                        TrueLabelKey: "notifications.read", FalseLabelKey: "notifications.unread", Width: ListColumnWidth.Narrow),
-                    new ListColumn("createdAt", "notifications.column.createdAt", ListColumnType.DateTime, Sortable: true, Filterable: true),
-                ],
-                SearchFields: ["titleEn", "titleAr", "bodyEn", "bodyAr"],
-                DefaultSort: "-createdAt",
-                Presets:
-                [
-                    new ListPreset("unread", "notifications.view.unread", Filter: "isRead eq false"),
-                    new ListPreset("byKind", "notifications.view.byKind", GroupBy: "notificationKind"),
-                ],
-                ArabicSearchFields: ["titleAr", "bodyAr"]),
-                r => r.Id)
-            .Column("titleEn", r => r.TitleEn)
-            .Column("titleAr", r => r.TitleAr)
-            .Column("bodyEn", r => r.BodyEn)
-            .Column("bodyAr", r => r.BodyAr)
-            .Column("notificationKind", r => r.Kind)
-            .Column("isRead", r => r.ReadAt != null)
-            .Column("createdAt", r => r.CreatedAt);
-}
-
 /// <summary>The local mail catcher's list over <c>notifications.mails</c>: newest first; search on subject and address.</summary>
 internal static class MailList
 {

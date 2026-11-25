@@ -1,7 +1,5 @@
 using System.ComponentModel;
 using Erp.Kernel.Http;
-using Erp.Kernel.Lists;
-using Erp.Kernel.Modules;
 using Erp.Kernel.Security;
 using Erp.Modules.Notifications.Contracts;
 using Microsoft.AspNetCore.Builder;
@@ -28,6 +26,9 @@ public sealed record NotificationRow(
     DateTimeOffset? ReadAt,
     uint Version);
 
+/// <summary>A page of the caller's own notifications: how many match, and how many of all are unread.</summary>
+public sealed record NotificationPage(IReadOnlyList<NotificationRow> Items, int Total, int Unread);
+
 /// <summary>How many of the caller's notifications are unread (the bell's number; capped at 99 for display by the screen).</summary>
 public sealed record UnreadCount(int Count);
 
@@ -43,7 +44,8 @@ internal static class NotificationEndpoints
     {
         group.MapGet("/inbox", List)
             .WithName("notifications.inbox.list")
-            .WithSummary("The caller's own notifications, a page at a time: word search on the text, filters (isRead eq false), sort, paging and grouping (the list query contract); newest first by default. Nobody else's are ever listed.")
+            .WithSummary("The caller's own notifications, newest first, a page at a time (take at most 200, skip), only the unread ones with unread=true, narrowed by a word of search. Nobody else's are ever listed.")
+            .ProducesValidationProblem()
             .RequirePermission(NotificationsPermissions.InboxRead);
 
         group.MapGet("/inbox/unread-count", Unread)
@@ -63,19 +65,33 @@ internal static class NotificationEndpoints
             .RequirePermission(NotificationsPermissions.InboxRead);
     }
 
-    private static async Task<Results<Ok<ListPage<NotificationRow>>, ProblemHttpResult>> List(
-        NotificationsDbContext db, ModuleCatalog catalog, [AsParameters] ListRequest request, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<NotificationPage>, ProblemHttpResult>> List(
+        int? take, int? skip, bool? unread, string? search, NotificationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
-        var result = await PageAsync(db, catalog, request, http, cancellationToken);
-        return result.Problem is { } problem ? problem : TypedResults.Ok(result.ToPage(r => r));
-    }
-
-    /// <summary>One page of the caller's notifications exactly as the endpoint serves it (reports print it too).</summary>
-    internal static async Task<ListResult<NotificationRow>> PageAsync(NotificationsDbContext db, ModuleCatalog catalog, ListRequest request, HttpContext http, CancellationToken cancellationToken)
-    {
-        var me = http.RequestServices.GetService(typeof(ICurrentUser)) is ICurrentUser user ? user.UserId : Guid.Empty;
-        var result = await catalog.ListBinding<Notification>(NotificationsList.Key).QueryAsync(db.Notifications.AsNoTracking().Where(n => n.UserId == me), request, http, cancellationToken);
-        return result.Problem is not null ? result.Map(_ => (NotificationRow)null!) : result.Map(ToRow);
+        var validator = new Validator(http);
+        validator.Must(take is null or (>= 1 and <= 200), "take", "notificationsTake");
+        validator.Must(skip is null or (>= 0 and <= 100_000), "skip", "notificationsSkip");
+        if (!validator.IsValid)
+        {
+            return validator.ToResult();
+        }
+        // Only the caller's own rows ever leave the query: nobody lists another person's notifications.
+        var me = user.UserId;
+        var own = db.Notifications.AsNoTracking().Where(n => n.UserId == me);
+        var query = own;
+        if (unread == true)
+        {
+            query = query.Where(n => n.ReadAt == null);
+        }
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var pattern = "%" + search.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
+            query = query.Where(n => EF.Functions.ILike(n.TitleEn, pattern, "\\") || EF.Functions.ILike(n.TitleAr, pattern, "\\") || EF.Functions.ILike(n.BodyEn, pattern, "\\") || EF.Functions.ILike(n.BodyAr, pattern, "\\"));
+        }
+        var total = await query.CountAsync(cancellationToken);
+        var unreadCount = await own.CountAsync(n => n.ReadAt == null, cancellationToken);
+        var rows = await query.OrderByDescending(n => n.CreatedAt).ThenByDescending(n => n.Id).Skip(skip ?? 0).Take(take ?? 50).ToListAsync(cancellationToken);
+        return TypedResults.Ok(new NotificationPage([.. rows.Select(ToRow)], total, unreadCount));
     }
 
     internal static NotificationRow ToRow(Notification n) =>

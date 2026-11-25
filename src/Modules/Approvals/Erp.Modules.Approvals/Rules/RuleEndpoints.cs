@@ -70,7 +70,7 @@ public sealed record StepInput(
     [property: AllowedTextValues(StepModes.Any, StepModes.All), Description("any: one approval completes the step; all: every approver, in parallel, must approve.")] string? Mode,
     IReadOnlyList<ApproverInput>? Approvers);
 
-/// <summary>Add or change a rule. Steps run one after the other in the order given; replacing the steps never changes requests already waiting.</summary>
+/// <summary>Add or change a rule. Steps run one after the other in the order given (a rule with none says "no approval needed": a record that meets it is approved at once, which lets a rule for small amounts sit above a rule for large ones); replacing the steps never changes requests already waiting.</summary>
 public sealed record SaveRuleRequest(
     [property: ApiExample("Purchase requests over 5,000"), StringLength(ApprovalsDbContext.NameLength), RegularExpression(@"^\S(.*\S)?$"), Description("Unique in the workspace; no blank at either end.")] string? RuleName,
     [property: ApiExample("approvals.demo_requests"), StringLength(ApprovalsDbContext.TypeLength)] string? RecordType,
@@ -284,7 +284,7 @@ internal static class RuleEndpoints
         }
         if (request.Steps is { } steps)
         {
-            validator.Must(steps.Count is >= 1 and <= ApprovalsDbContext.MaxSteps, "steps", "approvalsStepCount", ApprovalsDbContext.MaxSteps);
+            validator.Must(steps.Count <= ApprovalsDbContext.MaxSteps, "steps", "approvalsStepCount", ApprovalsDbContext.MaxSteps);
             for (var i = 0; i < Math.Min(steps.Count, ApprovalsDbContext.MaxSteps + 1); i++)
             {
                 var step = steps[i];

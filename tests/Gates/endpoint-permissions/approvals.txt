@@ -20,8 +20,8 @@ POST /api/approvals/requests/{id:guid}/reject approvals.requests.decide # a deci
 POST /api/approvals/requests/{id:guid}/recall approvals.requests.submit # calling one's own request back; the handler requires the caller to be its submitter, 403 approvals.notSubmitter otherwise
 GET /api/approvals/inbox approvals.inbox.read # the requests waiting for the caller (or for someone they stand in for): the caller's own work
 GET /api/approvals/inbox/{id:guid} approvals.inbox.read # one request that waits for the caller; any other is not found
-GET /api/approvals/delegations approvals.delegations.read # the stand-ins the caller gave or received (the endpoint narrows the rows to those)
-GET /api/approvals/delegations/{id:guid} approvals.delegations.read # one stand-in the caller gave or received; any other is not found
+GET /api/approvals/delegations approvals.delegations.read # who stands in for whom (names of the workspace's own users and dates, no record's data)
+GET /api/approvals/delegations/{id:guid} approvals.delegations.read # one stand-in
 POST /api/approvals/delegations approvals.delegations.manage # handing one's own approvals to a colleague (always from the caller: no field names who is away)
 PUT /api/approvals/delegations/{id:guid} approvals.delegations.manage # changing or switching off a stand-in the caller gave
 GET /api/approvals/delegations/colleagues approvals.delegations.manage # the colleagues the caller may choose as a stand-in (names and e-mail addresses of the workspace's own users)

@@ -56,7 +56,7 @@ async function open(path: string, permissions: string[]): Promise<Call[]> {
     if (p === "/api/lists/notifications.inbox/definition") return { status: 200, body: definition("notifications.inbox", "/api/notifications/inbox", "titleEn", "notifications.column.title") };
     if (p === "/api/lists/notifications.mail/definition") return { status: 200, body: definition("notifications.mail", "/api/notifications/mail", "mailSubject", "notifications.mail.subject") };
     if (p.endsWith("/views")) return { status: 200, body: { items: [] } };
-    if (p === "/api/notifications/inbox") return { status: 200, body: { items: [notificationRow()], total: 1, next: null } };
+    if (p === "/api/notifications/inbox") return { status: 200, body: { items: [notificationRow()], total: 1, unread: 1 } };
     if (p === "/api/notifications/inbox/unread-count") return { status: 200, body: { count: 1 } };
     if (p === "/api/notifications/preferences") return { status: 200, body: preferences() };
     if (p === "/api/notifications/mail") return { status: 200, body: { items: [mailRow()], total: 1, next: null } };

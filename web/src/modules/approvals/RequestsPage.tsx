@@ -34,14 +34,11 @@ export function AmountText({ amount, currency }: { amount: string | null | undef
   return amount && currency ? <span className="num" dir="ltr">{format.amount(amount, currency)}</span> : null;
 }
 
-const noDraft = {} as Record<string, never>;
-
 /**
- * Approval requests. <c>inbox</c>: what waits for the caller, the longest waiting first; opening one shows the record, its
- * amount, the steps and who is asked, and offers Approve (Alt+V) and Reject (Alt+X, with a reason). Otherwise: every request
- * of the workspace, with Recall (Alt+T) for the person who sent one that still waits.
+ * Approval requests: every request of the workspace, with Recall (Alt+T) for the person who sent one that still waits. Opening one
+ * shows the record, its amount, the steps and who is asked; a person it waits for also gets Approve (Alt+V) and Reject (Alt+X, with a reason).
  */
-export function RequestsScreen({ inbox }: { inbox: boolean }) {
+export function RequestsScreen() {
   const { can } = useSession();
   const panel = useRecordPanel(false);
   const localized = useLocalized();
@@ -53,16 +50,16 @@ export function RequestsScreen({ inbox }: { inbox: boolean }) {
   return (
     <div className="ap-list">
       <ListView
-        listKey={inbox ? "approvals.inbox" : "approvals.requests"}
-        titleKey={inbox ? "approvals.inbox.title" : "approvals.requests.title"}
-        countKey={inbox ? "approvals.inbox.count" : "approvals.requests.count"}
-        searchPlaceholderKey={inbox ? "approvals.inbox.search" : "approvals.requests.search"}
+        listKey="approvals.requests"
+        titleKey="approvals.requests.title"
+        countKey="approvals.requests.count"
+        searchPlaceholderKey="approvals.requests.search"
         can={can}
         openOnClick
         reloadKey={panel.reload}
         openId={panel.openId}
         onOpenIdChange={panel.onOpenIdChange}
-        renderRecord={(id, close, nav) => <RequestPanel key={id} id={id} inbox={inbox} nav={nav} onChanged={panel.refresh} onClose={close} />}
+        renderRecord={(id, close, nav) => <RequestPanel key={id} id={id} inbox={false} nav={nav} onChanged={panel.refresh} onClose={close} />}
         renderCell={{
           recordTitleEn: (r) => localized(String(r.recordTitleEn ?? ""), String(r.recordTitleAr ?? "")),
           requestType: (r) => localized(String(r.typeNameEn ?? ""), String(r.typeNameAr ?? "")),
@@ -88,7 +85,7 @@ export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: strin
   const form = useRecordForm<ApprovalRequest, Record<string, never>>(
     {
       load: (signal) => api<ApprovalRequest>("GET", inbox ? `/api/approvals/inbox/${id}` : `/api/approvals/requests/${id}`, undefined, { signal }),
-      initial: () => noDraft,
+      initial: () => ({}) as Record<string, never>,
       canEdit: false,
       save: (_draft, record) => Promise.resolve(record as ApprovalRequest),
     },

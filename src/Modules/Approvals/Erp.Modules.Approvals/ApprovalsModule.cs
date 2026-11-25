@@ -60,15 +60,12 @@ public sealed class ApprovalsModule : ErpModule
         module.AuditedRecord(new AuditRecordType("approvals.demo_requests", "approvals.record.demoRequest", ApprovalsPermissions.DemoRead, "/approvals/demo/{id}"));
         module.List(RulesList.Create());
         module.List(RequestsList.Create());
-        module.List(InboxList.Create());
         module.List(DelegationsList.Create());
         module.List(DemoList.Create());
         module.ListRows(RulesList.Key, async (services, request, http, cancellationToken) =>
             (await RuleEndpoints.PageAsync(services.GetRequiredService<ApprovalsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         module.ListRows(RequestsList.Key, async (services, request, http, cancellationToken) =>
             (await RequestEndpoints.PageAsync(services.GetRequiredService<ApprovalsDbContext>(), services.GetRequiredService<ModuleCatalog>(), RequestsList.Key, request, http, cancellationToken)).Map(r => (object)r));
-        module.ListRows(InboxList.Key, async (services, request, http, cancellationToken) =>
-            (await RequestEndpoints.PageAsync(services.GetRequiredService<ApprovalsDbContext>(), services.GetRequiredService<ModuleCatalog>(), InboxList.Key, request, http, cancellationToken)).Map(r => (object)r));
         module.ListRows(DelegationsList.Key, async (services, request, http, cancellationToken) =>
             (await DelegationEndpoints.PageAsync(services.GetRequiredService<ApprovalsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         module.ListRows(DemoList.Key, async (services, request, http, cancellationToken) =>

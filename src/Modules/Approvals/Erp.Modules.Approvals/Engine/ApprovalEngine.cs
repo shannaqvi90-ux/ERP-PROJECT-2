@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Text.Json;
 using Erp.Kernel.Money;
 using Erp.Kernel.Security;
@@ -12,7 +13,7 @@ namespace Erp.Modules.Approvals.Engine;
 /// <summary>The registered kinds of approvable record. Refuses two registrations of one kind at start-up.</summary>
 public sealed class ApprovableTypes
 {
-    private readonly Dictionary<string, ApprovableRegistration> _byKey;
+    private readonly FrozenDictionary<string, ApprovableRegistration> _byKey;
 
     public ApprovableTypes(IEnumerable<ApprovableRegistration> registrations)
     {
@@ -22,7 +23,7 @@ public sealed class ApprovableTypes
         {
             throw new InvalidOperationException($"Approvable record kinds registered twice: {string.Join(", ", duplicates)}");
         }
-        _byKey = list.ToDictionary(r => r.Type.Key, StringComparer.Ordinal);
+        _byKey = list.ToFrozenDictionary(r => r.Type.Key, StringComparer.Ordinal);
         All = [.. list.Select(r => r.Type).OrderBy(t => t.Key, StringComparer.Ordinal)];
     }
 
@@ -111,26 +112,26 @@ public sealed class ApprovalEngine(
             request.SubjectBaseCurrency = amount.BaseCurrency;
         }
 
-        if (rule is null)
+        var ruleSteps = rule is null ? [] : await db.RuleSteps.AsNoTracking().Where(s => s.RuleId == rule.Id).OrderBy(s => s.Position).ToListAsync(cancellationToken);
+        if (rule is null || ruleSteps.Count == 0)
         {
-            // No rule asks for approval of this record: it is approved at once, and the history says why.
+            // No rule asks for approval of this record (or the rule it meets has no steps: "no approval needed from this amount down"): it is
+            // approved at once, and the history says why.
             request.Status = RequestStatus.Approved;
             request.DecidedAt = now;
+            request.RuleId = rule?.Id;
+            request.RuleName = rule?.Name ?? "";
             db.Requests.Add(request);
             AddEvent(request, EventKinds.Submitted, me, null, null, comment);
             AddEvent(request, EventKinds.AutoApproved, null, null, null, null);
             await db.SaveChangesAsync(cancellationToken);
             await handler.ApplyOutcomeAsync(recordId, ApprovalOutcome.Approved, cancellationToken);
-            return new SubmittedRequest(request.Id, request.Status, null);
+            return new SubmittedRequest(request.Id, request.Status, rule?.Id);
         }
 
-        var steps = await db.RuleSteps.AsNoTracking().Where(s => s.RuleId == rule.Id).OrderBy(s => s.Position).ToListAsync(cancellationToken);
+        var steps = ruleSteps;
         var stepIds = steps.Select(s => s.Id).ToList();
         var approvers = await db.RuleApprovers.AsNoTracking().Where(a => stepIds.Contains(a.StepId)).ToListAsync(cancellationToken);
-        if (steps.Count == 0)
-        {
-            throw new ApprovalException("noApprover", rule.Name);
-        }
         db.Requests.Add(request);
         var made = new List<RequestStep>();
         foreach (var step in steps)
@@ -161,7 +162,8 @@ public sealed class ApprovalEngine(
         return new SubmittedRequest(request.Id, request.Status, rule.Id);
     }
 
-    internal static readonly JsonSerializerOptions StepJson = new(JsonSerializerDefaults.Web);
+    /// <summary>The way a step's named approvers are kept (a new set of options each time: nothing process-wide to change).</summary>
+    internal static JsonSerializerOptions StepJson => new(JsonSerializerDefaults.Web);
 
     internal static bool Matches(ApprovalRule rule, Money? amount)
     {

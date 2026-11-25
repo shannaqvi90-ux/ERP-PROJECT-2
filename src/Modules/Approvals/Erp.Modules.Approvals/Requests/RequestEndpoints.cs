@@ -101,7 +101,8 @@ internal static class RequestEndpoints
 
         group.MapGet("/inbox", Inbox)
             .WithName("approvals.inbox.list")
-            .WithSummary("The requests waiting for the caller, or for someone the caller stands in for today, a page at a time (the list query contract); the longest waiting first.")
+            .WithSummary("The requests waiting for the caller, or for someone the caller stands in for today, the longest waiting first, a page at a time (take at most 200, skip), narrowed by a word of search on the record or the sender. Only the caller's own work is ever listed.")
+            .ProducesValidationProblem()
             .RequirePermission(ApprovalsPermissions.InboxRead);
 
         group.MapGet("/requests/{id:guid}", Get)
@@ -157,16 +158,43 @@ internal static class RequestEndpoints
             .RequirePermission(ApprovalsPermissions.RequestsSubmit);
     }
 
-    private static Task<Results<Ok<ListPage<RequestRow>>, ProblemHttpResult>> List(ApprovalsDbContext db, ModuleCatalog catalog, [AsParameters] ListRequest request, HttpContext http, CancellationToken cancellationToken) =>
-        PageResultAsync(db, catalog, RequestsList.Key, request, http, cancellationToken);
-
-    private static Task<Results<Ok<ListPage<RequestRow>>, ProblemHttpResult>> Inbox(ApprovalsDbContext db, ModuleCatalog catalog, [AsParameters] ListRequest request, HttpContext http, CancellationToken cancellationToken) =>
-        PageResultAsync(db, catalog, InboxList.Key, request, http, cancellationToken);
-
-    private static async Task<Results<Ok<ListPage<RequestRow>>, ProblemHttpResult>> PageResultAsync(ApprovalsDbContext db, ModuleCatalog catalog, string key, ListRequest request, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<ListPage<RequestRow>>, ProblemHttpResult>> List(ApprovalsDbContext db, ModuleCatalog catalog, [AsParameters] ListRequest request, HttpContext http, CancellationToken cancellationToken)
     {
-        var result = await PageAsync(db, catalog, key, request, http, cancellationToken);
+        var result = await PageAsync(db, catalog, RequestsList.Key, request, http, cancellationToken);
         return result.Problem is { } problem ? problem : TypedResults.Ok(result.ToPage(r => r));
+    }
+
+    /// <summary>A page of what waits for the caller.</summary>
+    public sealed record InboxPage(IReadOnlyList<RequestRow> Items, int Total);
+
+    private static async Task<Results<Ok<InboxPage>, ProblemHttpResult>> Inbox(
+        int? take, int? skip, string? search, ApprovalsDbContext db, ApprovalEngine engine, ApprovableTypes types, StringCatalog strings, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+    {
+        var validator = new Validator(http);
+        validator.Must(take is null or (>= 1 and <= 200), "take", "approvalsTake");
+        validator.Must(skip is null or (>= 0 and <= 100_000), "skip", "approvalsSkip");
+        if (!validator.IsValid)
+        {
+            return validator.ToResult();
+        }
+        var query = WaitingFor(db, user.UserId, await engine.StandingInForAsync(user.UserId, cancellationToken));
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var pattern = "%" + search.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
+            query = query.Where(r => EF.Functions.ILike(r.RecordTitleEn, pattern, "\\") || EF.Functions.ILike(r.RecordTitleAr, pattern, "\\")
+                || EF.Functions.ILike(r.SubmittedByNameEn, pattern, "\\") || EF.Functions.ILike(r.SubmittedByNameAr, pattern, "\\"));
+        }
+        var total = await query.CountAsync(cancellationToken);
+        var rows = await query.OrderBy(r => r.SubmittedAt).ThenBy(r => r.Id).Skip(skip ?? 0).Take(take ?? 50).ToListAsync(cancellationToken);
+        return TypedResults.Ok(new InboxPage([.. rows.Select(r => ToRow(r, types, strings, user))], total));
+    }
+
+    private static RequestRow ToRow(ApprovalRequest r, ApprovableTypes types, StringCatalog strings, ICurrentUser user)
+    {
+        var type = types.Find(r.RecordType);
+        return new RequestRow(r.Id, r.RecordTitleEn, r.RecordTitleAr, r.RecordType, Rules.RuleEndpoints.Label(strings, type, r.RecordType, Languages.English), Rules.RuleEndpoints.Label(strings, type, r.RecordType, Languages.Arabic),
+            Rules.RuleEndpoints.Dec(r.SubjectAmount), r.SubjectCurrency, r.Status, r.SubmittedByNameEn, r.SubmittedByNameAr, r.SubmittedAt, r.DecidedAt, r.RecordId, r.Version,
+            r.Status == RequestStatus.Pending && r.SubmittedBy == user.UserId);
     }
 
     /// <summary>The requests waiting for <paramref name="me"/>: those with an open task of theirs, or of someone they stand in for today.</summary>
@@ -182,25 +210,14 @@ internal static class RequestEndpoints
     {
         var services = http.RequestServices;
         var user = services.GetRequiredService<ICurrentUser>();
-        var source = db.Requests.AsNoTracking();
-        if (key == InboxList.Key)
-        {
-            source = WaitingFor(db, user.UserId, await services.GetRequiredService<ApprovalEngine>().StandingInForAsync(user.UserId, cancellationToken));
-        }
-        var result = await catalog.ListBinding<ApprovalRequest>(key).QueryAsync(source, request, http, cancellationToken);
+        var result = await catalog.ListBinding<ApprovalRequest>(key).QueryAsync(db.Requests.AsNoTracking(), request, http, cancellationToken);
         if (result.Problem is not null)
         {
             return result.Map(_ => (RequestRow)null!);
         }
         var types = services.GetRequiredService<ApprovableTypes>();
         var strings = services.GetRequiredService<StringCatalog>();
-        return result.Map(r =>
-        {
-            var type = types.Find(r.RecordType);
-            return new RequestRow(r.Id, r.RecordTitleEn, r.RecordTitleAr, r.RecordType, Rules.RuleEndpoints.Label(strings, type, r.RecordType, Languages.English), Rules.RuleEndpoints.Label(strings, type, r.RecordType, Languages.Arabic),
-                Rules.RuleEndpoints.Dec(r.SubjectAmount), r.SubjectCurrency, r.Status, r.SubmittedByNameEn, r.SubmittedByNameAr, r.SubmittedAt, r.DecidedAt, r.RecordId, r.Version,
-                r.Status == RequestStatus.Pending && r.SubmittedBy == user.UserId);
-        });
+        return result.Map(r => ToRow(r, types, strings, user));
     }
 
     private static async Task<Results<Ok<RequestDto>, ProblemHttpResult>> Get(Guid id, ApprovalsDbContext db, ApprovalEngine engine, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)

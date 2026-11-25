@@ -5,7 +5,7 @@
 # broader one, guards the endpoint.
 prefix /api/notifications/
 
-GET /api/notifications/inbox notifications.inbox.read # the caller's own notifications; the endpoint narrows the rows to the caller's id, nobody sees another person's
+GET /api/notifications/inbox notifications.inbox.read # the caller's own notifications, a page at a time; the query is narrowed to the caller's id before anything else, nobody sees another person's
 GET /api/notifications/inbox/unread-count notifications.inbox.read # how many of the caller's own are unread
 POST /api/notifications/inbox/mark-read notifications.inbox.read # marks some of the caller's own notifications as read, by id (another person's id marks nothing); the caller's own state, no business record
 POST /api/notifications/inbox/read-all notifications.inbox.read # marks every notification of the caller's own as read

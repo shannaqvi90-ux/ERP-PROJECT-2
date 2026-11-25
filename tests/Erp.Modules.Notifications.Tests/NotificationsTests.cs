@@ -56,7 +56,7 @@ public sealed class NotificationsTests(NotificationsFixture fixture)
         var all = await Ok(await mariam.PostAsync("/api/notifications/inbox/read-all", null));
         Assert.True(all.GetProperty("count").GetInt32() >= 0);
         Assert.Equal(0, (await Ok(await mariam.GetAsync("/api/notifications/inbox/unread-count"))).GetProperty("count").GetInt32());
-        Assert.DoesNotContain(await Rows(mariam, "/api/notifications/inbox?take=100&filter=" + Uri.EscapeDataString("isRead eq false")), _ => true);
+        Assert.DoesNotContain(await Rows(mariam, "/api/notifications/inbox?take=100&unread=true"), _ => true);
         Assert.Contains(await Rows(fatima, "/api/notifications/inbox?take=100"), n => n.GetProperty("notificationKind").GetString() == "notifications.welcome");
     }
 

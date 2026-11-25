@@ -36,6 +36,11 @@ internal sealed class NotificationsSeeder(NotificationsDbContext db, Delivery.No
                 Link = "/notifications/inbox",
             });
         }
+        // One choice: the first administrator has switched off the e-mail of "approval needed" (the bell still shows it).
+        if (!await db.Preferences.AnyAsync(cancellationToken) && page.Items.OrderBy(u => u.Email, StringComparer.Ordinal).FirstOrDefault() is { } chooser && kinds.Find("approvals.requested") is not null)
+        {
+            db.Preferences.Add(new NotificationPreference { UserId = chooser.Id, Kind = "approvals.requested", InApp = true, Email = false });
+        }
         // One e-mail in the local catcher, so the Sent e-mail screen is not empty (the invitation of the demo's first administrator).
         if (!await db.Mails.AnyAsync(cancellationToken))
         {

@@ -238,9 +238,14 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.True(errors.TryGetProperty("ruleName", out _));
         Assert.True(errors.TryGetProperty("recordType", out _));
         Assert.True(errors.TryGetProperty("thresholdValue", out _));
-        Assert.True(errors.TryGetProperty("steps", out _));
 
         var fatimaId = await UserIdAsync(mariam, Env.Email(Env.TenantA, "admin.ar"));
+        // A rule with no steps says "no approval needed": a record that meets it is approved at once.
+        var exempt = await RuleAsync(mariam, "Small " + Guid.NewGuid().ToString("N")[..6], 2, "amountAtLeast", 77000m, []);
+        var exemptDemo = await NewDemoAsync(fatima, 77100m, "Exempt by its rule");
+        var exempted = await SubmitAsync(fatima, exemptDemo);
+        Assert.Equal("approved", exempted.GetProperty("status").GetString());
+        Assert.Equal(exempt, exempted.GetProperty("ruleId").GetGuid());
         // Fatima is the only approver and also the one who sends: nobody else can approve.
         var onlyFatima = await RuleAsync(mariam, "Only Fatima " + Guid.NewGuid().ToString("N")[..6], 1, "amountAtLeast", 40000m,
             [new { stepName = "Fatima", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } }]);

@@ -50,12 +50,12 @@ internal static class DelegationEndpoints
     {
         group.MapGet("/delegations", List)
             .WithName("approvals.delegations.list")
-            .WithSummary("The stand-ins the caller gave or received, a page at a time (the list query contract); the latest start first.")
+            .WithSummary("Who stands in for whom, a page at a time (the list query contract); the latest start first. Everyone who may read approvals sees who covers whom; only the person who is away changes theirs.")
             .RequirePermission(ApprovalsPermissions.DelegationsRead);
 
         group.MapGet("/delegations/{id:guid}", Get)
             .WithName("approvals.delegations.get")
-            .WithSummary("One stand-in the caller gave or received.")
+            .WithSummary("One stand-in.")
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequirePermission(ApprovalsPermissions.DelegationsRead);
 
@@ -92,7 +92,7 @@ internal static class DelegationEndpoints
         var user = services.GetRequiredService<ICurrentUser>();
         var me = user.UserId;
         var result = await catalog.ListBinding<ApprovalDelegation>(DelegationsList.Key)
-            .QueryAsync(db.Delegations.AsNoTracking().Where(d => d.FromUserId == me || d.ToUserId == me), request, http, cancellationToken);
+            .QueryAsync(db.Delegations.AsNoTracking(), request, http, cancellationToken);
         if (result.Problem is not null)
         {
             return result.Map(_ => (DelegationRow)null!);
@@ -114,7 +114,7 @@ internal static class DelegationEndpoints
     private static async Task<Results<Ok<DelegationRow>, ProblemHttpResult>> Get(Guid id, ApprovalsDbContext db, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
         var me = user.UserId;
-        var d = await db.Delegations.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id && (x.FromUserId == me || x.ToUserId == me), cancellationToken);
+        var d = await db.Delegations.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         return d is null ? Problems.NotFound(http) : TypedResults.Ok(await RowAsync(d, users, user, http, cancellationToken));
     }
 

@@ -174,5 +174,8 @@
   "approvals.record.requestTask": "Approval asked of someone",
   "approvals.record.requestEvent": "Line of a request's history",
   "approvals.record.delegation": "Stand-in",
-  "approvals.record.demoRequest": "Demo purchase request"
+  "approvals.record.demoRequest": "Demo purchase request",
+  "approvals.inbox.loading": "Loading…",
+  "approvals.inbox.empty": "Nothing waits for your approval.",
+  "approvals.inbox.more": "Showing {shown} of {total}. Search to narrow the list."
 }

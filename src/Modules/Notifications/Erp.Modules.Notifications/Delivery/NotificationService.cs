@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using Erp.Kernel.Localization;
 using Erp.Kernel.Security;
 using Erp.Modules.Identity.Contracts;
@@ -9,7 +10,7 @@ namespace Erp.Modules.Notifications.Delivery;
 /// <summary>The registered kinds of notification. Refuses two registrations of one key at start-up.</summary>
 public sealed class NotificationKinds
 {
-    private readonly Dictionary<string, NotificationKind> _byKey;
+    private readonly FrozenDictionary<string, NotificationKind> _byKey;
 
     public NotificationKinds(IEnumerable<NotificationKindRegistration> registrations)
     {
@@ -19,7 +20,7 @@ public sealed class NotificationKinds
         {
             throw new InvalidOperationException($"Notification kinds registered twice: {string.Join(", ", duplicates)}");
         }
-        _byKey = list.ToDictionary(k => k.Key, StringComparer.Ordinal);
+        _byKey = list.ToFrozenDictionary(k => k.Key, StringComparer.Ordinal);
         All = [.. list.OrderBy(k => k.Key, StringComparer.Ordinal)];
     }
 

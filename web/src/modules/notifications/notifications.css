@@ -140,3 +140,43 @@
   border-radius: 4px;
   background: var(--surface);
 }
+
+.nt-list {
+  padding: 8px 12px;
+}
+
+.nt-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 8px;
+}
+
+.nt-rows {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.nt-row {
+  display: grid;
+  gap: 2px;
+  inline-size: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-block-end: 4px;
+  background: var(--surface);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nt-row:hover {
+  background: var(--accent-soft);
+}
+
+.nt-row[data-unread="true"] .nt-item-title {
+  font-weight: 600;
+}

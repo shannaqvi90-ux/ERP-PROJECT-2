@@ -43,10 +43,7 @@ public sealed class NotificationsModule : ErpModule
         module.AuditedRecord(new AuditRecordType("notifications.notifications", "notifications.record.notification", NotificationsPermissions.InboxRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.preferences", "notifications.record.preference", NotificationsPermissions.PreferencesRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.mails", "notifications.record.mail", NotificationsPermissions.MailInspect, "/notifications/mail/{id}"));
-        module.List(NotificationsList.Create());
         module.List(MailList.Create());
-        module.ListRows(NotificationsList.Key, async (services, request, http, cancellationToken) =>
-            (await NotificationEndpoints.PageAsync(services.GetRequiredService<NotificationsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         module.ListRows(MailList.Key, async (services, request, http, cancellationToken) =>
             (await MailEndpoints.PageAsync(services.GetRequiredService<NotificationsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         module.Seeder<NotificationsSeeder>();

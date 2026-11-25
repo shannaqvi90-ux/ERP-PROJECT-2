@@ -14,8 +14,6 @@ import { approvalsChanged, type ApprovalRequest, type Demo, type RecordApproval 
 
 type Draft = { title: string; note: string; amount: string; currency: string };
 
-const currencies = ["AED", "USD", "EUR", "GBP", "SAR", "INR", "PKR"];
-
 /**
  * Demo purchase requests: the kind of record that exercises approvals until business modules arrive. A draft is written here and
  * sent for approval (Alt+S); while it waits it is locked, and once approved or rejected the form says so.
@@ -87,7 +85,7 @@ function DemoForm({ id, nav, onSaved, onClose }: { id: string | null; nav?: Reco
     <RecordForm form={form} record={{ type: "approvals.demo_requests", id }} label={t("approvals.demo.form")} title={demo ? demo.title : t("approvals.demo.new")} subtitle={demo ? <StatusBadge status={demo.status} /> : undefined} readOnlyReason={readOnlyReason} onClose={onClose} nav={nav}>
       <FormSection title={t("approvals.demo.general")}>
         <TextField field={bind("title")} label={t("approvals.demo.name")} maxLength={300} autoFocus={id === null} />
-        <MoneyField amount={bind("amount")} currency={bind("currency")} currencies={currencies} label={t("approvals.demo.total")} />
+        <MoneyField amount={bind("amount")} currency={bind("currency")} currencies={["AED", "USD", "EUR", "GBP", "SAR", "INR", "PKR"]} label={t("approvals.demo.total")} />
         <TextAreaField field={bind("note")} label={t("approvals.demo.note")} rows={2} maxLength={500} />
         {demo && demo.currency !== demo.baseCurrency && (
           <p className="muted">

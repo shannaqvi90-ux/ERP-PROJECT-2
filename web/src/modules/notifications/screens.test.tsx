@@ -30,7 +30,7 @@ async function open(path: string, language: "en" | "ar" = "en") {
     const p = new URL(url, "http://localhost").pathname;
     if (url === "/api/auth/session") return { status: 200, body: session(language) };
     if (p === "/api/notifications/inbox/unread-count") return { status: 200, body: { count: 3 } };
-    if (p === "/api/notifications/inbox" && method === "GET") return { status: 200, body: { items: [notificationRow()], total: 1, next: null } };
+    if (p === "/api/notifications/inbox" && method === "GET") return { status: 200, body: { items: [notificationRow()], total: 1, unread: 1 } };
     if (p === "/api/notifications/inbox/mark-read") return { status: 200, body: { count: 1 } };
     if (p === "/api/notifications/preferences") return { status: 200, body: preferences() };
     return { status: 404, body: {} };

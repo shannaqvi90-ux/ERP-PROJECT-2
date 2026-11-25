@@ -99,5 +99,8 @@ approvals.delegations.read lists.saved_views insert,update,delete *  # the reade
 approvals.demo.read lists.saved_views insert,update,delete *  # the reader's own views of the demo purchase requests list
 notifications.inbox.read lists.saved_views insert,update,delete *  # the reader's own views of the notifications list
 notifications.mail.inspect lists.saved_views insert,update,delete *  # the reader's own views of the sent e-mail list
+approvals.rules.create approvals.rules insert *  # the new rule (its steps and their approvers are judged by tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs, which names real approvers)
+approvals.rules.update approvals.rules update name,record_type,is_enabled,priority,condition_kind,threshold_value,threshold_currency,note  # the rule's own fields; requests already waiting keep their steps
+approvals.delegations.manage approvals.delegations insert,update *  # the stand-in the caller gives (always from the caller) and its changes
 approvals.demo.create approvals.demo_requests insert *  # the new demo purchase request
 approvals.demo.update approvals.demo_requests update,delete *  # a draft or rejected request's own fields, and the delete of a draft (the columns the own gate tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs judges per endpoint)
