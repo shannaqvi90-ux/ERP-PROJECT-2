@@ -1,0 +1,13 @@
+type SELECT name=type label=النوع value=text
+f INPUT name=required label=مطلوب: لا يُحفظ سجل بلا قيمة value=on
+f INPUT name=searchable label=يبحث فيه مربع بحث القائمة value=on
+saved text [ 'تم الحفظ.' ]
+type SELECT name=type label=النوع value=boolean
+f INPUT name=required label=مطلوب: لا يُحفظ سجل بلا قيمة value=on
+f SELECT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=
+default SELECT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=true
+saved bool [ 'تم الحفظ.' ]
+bool element SELECT select-one 
+save [ 'تم الحفظ.' ]
+search TL-R5-771065 [ 'جهة اتصال واحدة', 'جهة اتصال جديدة' ]
+errors []

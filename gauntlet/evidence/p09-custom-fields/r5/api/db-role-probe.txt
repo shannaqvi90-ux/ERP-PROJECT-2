@@ -1,0 +1,107 @@
+BEGIN
+SET
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000001 | 1795903743.225622
+(1 row)
+
+   ?column?   |          current_tenant_id           
+--------------+--------------------------------------
+ bound tenant | 0190a000-0000-7000-8000-000000000001
+(1 row)
+
+        ?column?        | count 
+------------------------+-------
+ A sees own definitions |     7
+(1 row)
+
+       ?column?       | count 
+----------------------+-------
+ A sees B definitions |     0
+(1 row)
+
+    ?column?     | count 
+-----------------+-------
+ A sees B values |     0
+(1 row)
+
+          ?column?           | count 
+-----------------------------+-------
+ value_text on B rows (as A) |     0
+(1 row)
+
+       ?column?       | count 
+----------------------+-------
+ update B values rows |     0
+(1 row)
+
+         ?column?          | count 
+---------------------------+-------
+ delete B definitions rows |     0
+(1 row)
+
+SAVEPOINT
+ERROR:  new row violates row-level security policy for table "definitions"
+ROLLBACK
+ROLLBACK
+BEGIN
+SET
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000002 | 1795903743.233642
+(1 row)
+
+            ?column?            | count 
+--------------------------------+-------
+ control B sees own definitions |     9
+(1 row)
+
+         ?column?          | count 
+---------------------------+-------
+ control B sees own values |  2416
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+             ?column?             | count 
+----------------------------------+-------
+ unbound erp_app sees definitions |     0
+(1 row)
+
+          ?column?           | count 
+-----------------------------+-------
+ unbound erp_app sees values |     0
+(1 row)
+
+ROLLBACK
+         relname         | relrowsecurity | relforcerowsecurity 
+-------------------------+----------------+---------------------
+ __ef_migrations_history | f              | f
+ definitions             | t              | t
+ field_values            | t              | t
+(3 rows)
+
+  schemaname  |  tablename   |    policyname    | permissive |  roles   | cmd 
+--------------+--------------+------------------+------------+----------+-----
+ customfields | definitions  | tenant_isolation | PERMISSIVE | {public} | ALL
+ customfields | field_values | tenant_isolation | PERMISSIVE | {public} | ALL
+(2 rows)
+
+     proname      | prosecdef 
+------------------+-----------
+ match_text       | f
+ match_number     | f
+ match_date       | f
+ match_bool       | f
+ match_ref        | f
+ match_any        | f
+ search_text      | f
+ value_number     | f
+ value_date       | f
+ value_bool       | f
+ value_text       | f
+ value_date_trunc | f
+ history_change   | f
+(13 rows)
+

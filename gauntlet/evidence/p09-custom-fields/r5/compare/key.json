@@ -1,0 +1,88 @@
+{
+  "shots": {
+    "01c6765816048c76.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261128T221350-ff85"
+    },
+    "387719ada02efb17.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261128T221350-ff85"
+    },
+    "add8508df3632262.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261128T221350-ff85"
+    },
+    "01ee61d6a8c89ffd.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261128T221405-d85a"
+    },
+    "3bcd82b32e5aa5a3.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261128T221405-d85a"
+    },
+    "75871e76d7096c0e.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261128T221405-d85a"
+    },
+    "41bf01233674952f.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261128T221442-ef45"
+    },
+    "248a2765abb3a25f.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261128T221442-ef45"
+    },
+    "af731580c1979894.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261128T221442-ef45"
+    },
+    "c0f4432c3be3b8ba.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261128T221457-931f"
+    },
+    "d33aff35bce705fe.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261128T221457-931f"
+    },
+    "604500e9bfaf24a1.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261128T221457-931f"
+    }
+  },
+  "run_order": {
+    "custom-field-filter": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "custom-field-filter": {
+      "odoo": "A",
+      "ours": "B"
+    }
+  }
+}

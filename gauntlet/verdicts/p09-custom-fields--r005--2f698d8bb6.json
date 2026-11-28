@@ -1,0 +1,135 @@
+{
+  "piece": "p09-custom-fields",
+  "round": 5,
+  "commit": "2f698d8bb69535e985ce720f3bd681de11a032a1",
+  "judged_at": "2026-11-28T22:17:09Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p09-custom-fields round 5",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "Clean-clone ./erp verify: all 1230 .NET tests passed, in groups http-0 to http-3, http-judge, ni-0 to ni-2, ni-judge, listvolume, self-http, self-company, self-noninterference, gates-rest and projects (verify-run1/ dotnet-*.status and logs). Web client-isolation e2e specs passed too."
+    },
+    {
+      "gate": "G1 tenant isolation (critic's own attack: API, list filter, sort and group, CSV and XLSX print, import mapping, full tenant export job, record history, audit log, database role)",
+      "status": "pass",
+      "evidence": "api/attack-r5.mjs, attack-r5-out.txt, hist-r5-out.txt, db-role-probe.txt. Tenant B (gulfsteel) made canary text, number and select fields and a contact. As tenant A I sent 26 requests, each with and without X-Tenant headers: 52 answers, all 404, 400, or 200 with no canary, no B id and no B value. The one 'LEAK canary' line is A's own uploaded CSV header echoed back, mapped to nothing. I made a select with the same key in both tenants: A's record history, audit log and audit-log CSV (en and ar) show only A's option labels. A reading B's history gets 404 or an empty answer, and so does B reading A's. Mapping an import column to B's key gives 400, and a lookup to B's contact gives 400. A's full tenant export job succeeded (16.9 MB) with no B canary or id in it (one '987654' is A's own postal data), and B gets 404 on reading or downloading it. Database probe as erp_app bound to A: 0 of B's definitions and 0 of B's values visible, value_text() of a real B value gives nothing, UPDATE and DELETE of B rows touch 0 rows, and INSERT of a B row is refused by RLS. Unbound, erp_app sees 0 rows. RLS is enabled and forced on definitions and field_values, with only the tenant_isolation policy. No customfields function is SECURITY DEFINER."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "attack-r5-out.txt: viewer@alnoor can read fields, record types and the fields print, and can sort contacts by a custom field (200). POST and PUT of a field and the import field list give 403. noaccess@alnoor gets 403 on all 8 requests."
+    },
+    {
+      "gate": "Planted faults on this piece's surface (gate check)",
+      "status": "pass",
+      "evidence": "Planted in a separate copy (plants-L7-P7.diff) and run through the verify slot (plant-run.sh, plant-run.log.gz: 41 tests, 37 passed, 4 failed as expected). L7 makes CustomFieldService's definitions cache a static ConcurrentDictionary keyed only by record type, a process-wide cross-tenant leak that RLS cannot stop. G1ProcessStateTests caught it: 'static Erp.Modules.CustomFields.CustomFieldService._fields: a read-only field that holds a mutable ConcurrentDictionary...'. P7 guards PUT /api/customfields/fields/{id} with customfields.fields.read instead of .manage. Three tests caught it: G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission ('declares customfields.fields.read; the reviewed map customfields.txt says customfields.fields.manage'), G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission, and G2WriteSetTests ('PUT /api/customfields/fields/{id:guid} [required turned] as a user holding exactly [customfields.fields.read, ...]'). The gates reach every surface p09 added."
+    },
+    {
+      "gate": "G3 clean clone (one command: build, migrate, seed, all tests)",
+      "status": "pass",
+      "evidence": "ERP_VERIFY_ALONE=1 ./erp verify through verify-slot.sh on a fresh clone of 2f698d8b. The slot was taken at 19:09:54Z and the run ended at 21:57:42Z. Every test passed: dotnet 1230/1230, web unit 813/813, e2e 180/180, compare 499/499, build 22/22, and 155 of 155 instrument mutations were caught. The run exited non-zero only on the ratchet line verify.cpuSeconds: 32,590 s (dotnet 27,909, web 3,695, e2e 879, timing 107) against a maximum of 27,500. The machine was busy: load peaked at 26.93, and other work took 40,499 s of processor time beside the verify (55.4 % of the machine's). Per the brief, a critic's processor time on a busy machine is reported, not judged, so I counted G3 as passed. Log: verify-critic-p09-custom-fields-r5-run1.log.gz, kept folder verify-run1/."
+    },
+    {
+      "gate": "G3 running seeded demo (one command)",
+      "status": "pass",
+      "evidence": "ERP_PROJECT=c-p09-custom-fields-r5 ERP_HTTP_PORT=20950 ERP_DB_PORT=20951 ERP_SEED_CONTACTS_CSV/USERS_CSV/RATES_CSV=gauntlet/compare/data/out/... ./erp up printed 'The demo is running (320 s): http://localhost:20950' (erp-up.log). The port and project overrides work as documented."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p09-custom-fields-r5 ERP_HTTP_PORT=20950 ERP_DB_PORT=20951 ERP_VERIFY_HTTP_PORT=20960 ERP_VERIFY_DB_PORT=20961 ERP_VERIFY_LOG=<staging>/verify-critic-p09-custom-fields-r5-run1.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2744,
+    "passed": 2744,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 10063
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 10063,
+    "evidence": "Fresh clone of 2f698d8b. All 2744 tests passed: dotnet 1230, web unit 813, e2e 180, compare 499, build 22. The stage times were dotnet 8,675 s, web 5,360 s, e2e 9,765 s and timing 296 s, and they ran side by side. The only ratchet failure was verify.cpuSeconds: 32,590 s against 27,500. It was a busy machine: load peaked at 26.93, and 40,499 s of processor time went to work outside the verify. The run alone sets no maximum; integrators' alone runs do that. ./erp up from the same clone ran the seeded demo in 320 s."
+  },
+  "odoo": [
+    {
+      "task": "custom-field-filter",
+      "winner": "ours",
+      "ours": {
+        "steps": 11,
+        "keystrokes": 39,
+        "seconds": 1.373,
+        "klm_seconds": 28.92
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 61,
+        "seconds": 4.907,
+        "klm_seconds": 53.48
+      },
+      "notes": "Command: COMPARE_OURS_URL=http://localhost:20950 node run.mjs --task custom-field-filter --product both. Ours was my demo, seeded with the shared dataset (100,010 contacts). Odoo was the shared rig on :8069, checked live at 100,000+ rows in 7 main lists; the harness warns that job_runs falls below 100,000 at about 2026-11-30T02:00Z. Both runs were verified in both products, and both gave verdict win, with ours strictly better on every metric. Run 1: ours 11/39/1.373 s/28.92 s (human+wait 29.386 s), Odoo 17/61/4.907 s/53.48 s (54.64 s). Run 2: ours 11/39/1.355 s/28.92 s (29.39 s), Odoo 17/61/4.846 s/53.48 s (54.437 s). Branding was hidden (compare/blind/review.html). No metric was left out. This holds rounds 3 and 4 (11/39 against 17/61)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-lookup-picking.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-lookup-picking.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-new-select-field.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-new-select-field.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-old-contact-required-yes-no-default.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-old-contact-required-yes-no-default.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-old-record-saved-unchanged.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-history-panel.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-audit-log-custom-values.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-filtered-by-custom-select.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/ar-search-by-custom-text.jpg",
+    "gauntlet/evidence/p09-custom-fields/r5/ui/en-date-default-digits.jpg"
+  ],
+  "biggest_gap": {
+    "title": "A lookup custom field cannot tell records with the same name apart: the picker lists 11 identical 'Gulf Glass Co.' rows with no code or other detail",
+    "detail": "Lookup is one of the six field types in the spec, and the main list holds 100,000 contacts, many with the same trading name. kernel/forms/customFields.tsx (case 'lookup') labels each option only by lookupLabelProperty (nameEn, or nameAr in Arabic), through labelOf={(row) => String(row[property] || row[other] || row.id)}. So the picker gives the person no way to choose between same-name contacts: no contact code (C090665), e-mail, emirate or organisation. In Arabic it shows 11 rows of 'شركة الخليج للزجاج'. A UAE trader linking a 'Parent company' or 'Sister concern' to one of several branches with the same name has to guess, then check the record afterwards. This is unchanged since round 3. Everything else in the spec now works end to end in both languages: round 4's yes/no default fault is fixed (API create 201 with the default applied, import of 2 rows completes, an old contact saves unchanged with a required yes/no field in English and Arabic), and audit numbers show the field's decimals. The fix: give each lookup option a second line, or a trailing muted part, with the target record's code and one more identifying column, in both languages, and let typing match the code.",
+    "evidence": "On the demo (./erp up with the shared dataset), api/mklookup.mjs creates the lookup 'Parent company R5' on contacts. Then ui/scripts/u3.mjs: open 'Gulf Glass Co.' (g o, /, type, ArrowDown, Enter), focus customFields.cfParentCompanyR5, type 'Gulf Glass'. The [role=option] texts are 11 × 'Gulf Glass Co.' and 1 × 'Gulf Glass FZE' (u3-en.out, ui/en-lookup-picking.jpg). In Arabic, as admin.ar@alnoor.example, they are 11 × 'شركة الخليج للزجاج' (u3-ar.out, ui/ar-lookup-picking.jpg). Code: web/src/kernel/forms/customFields.tsx lines 136-145."
+  },
+  "evidence_staging": "/home/shan/evidence-staging/p09-custom-fields/r5",
+  "evidence_dir": "gauntlet/evidence/p09-custom-fields/r5",
+  "minor_only": true,
+  "followups": [
+    {
+      "title": "Lookup picker shows only the record's name, so same-name records cannot be told apart",
+      "detail": "web/src/kernel/forms/customFields.tsx (case 'lookup') labels options by name only. Add the record's code and one more identifying detail, in English and Arabic, and let typing match the code.",
+      "evidence": "ui/scripts/u3.mjs on the demo gives 11 × 'Gulf Glass Co.' options (u3-en.out) and 11 × 'شركة الخليج للزجاج' (u3-ar.out). Screenshots: ui/en-lookup-picking.jpg and ui/ar-lookup-picking.jpg."
+    },
+    {
+      "title": "API documentation does not name the workspace's custom fields",
+      "detail": "The spec says new fields appear in 'the API and its documentation'. /api/openapi/v1.json is one cached document for every tenant. ContactDto.customFields has only a generic description and an x-erp-custom-fields pointer to GET /api/customfields/fields. SaveContactRequest.customFields is a plain object, ContactRow lists no cf* property, and a field just added (cfIncotermR5E) is mentioned 0 times. Add a per-workspace description, for example tenant-bound schemas for the custom-field properties served to a signed-in caller, with each field's key, kind, options and decimals. The isolation gates must reach it.",
+      "evidence": "api/oa.mjs, output in api/oa-out.txt: 'size 947272 mentions cfCustomerSegment 1 cfIncotermR5E 0'; 'ContactRow []'; 'SaveContactRequest {\"type\":[\"null\",\"object\"]}'."
+    },
+    {
+      "title": "In Arabic, a select field's 'Default for new records' lists the options by their English labels",
+      "detail": "web/src/modules/customfields/FieldsPage.tsx line 236 builds the default picker with options={selectOptions.map((o) => ({ value: o.labelEn, label: o.labelEn }))}, whatever the language. The Arabic screen shows 'FOB' where it should show 'فوب'. Use optionLabel(o, language) for the label.",
+      "evidence": "ui/scripts/u1.mjs as admin.ar@alnoor.example ar R5A: Alt+N, then a single select with options 'EXW | تسليم المصنع', 'FOB | فوب', 'CIF | سيف'. The default field shows FOB (ui/ar-new-select-field.jpg)."
+    },
+    {
+      "title": "The same English label can be given to two fields of the same kind of record",
+      "detail": "Creating a second contacts field labelled 'Incoterm R5E' succeeds with the key cfIncotermR5Ehjy5dw. The form, column chooser, filters and exports then show two fields with one name. Refuse a label that is already used, in either language, on the same kind of record, with a message in English and Arabic.",
+      "evidence": "api/dup.mjs, output in api/dup-out.txt: 'second field with label Incoterm R5E 201 cfIncotermR5Ehjy5dw' (then switched off)."
+    },
+    {
+      "title": "Custom fields screen: with the field form open, the list clips Status and Type",
+      "detail": "With the side form open, the narrowed grid cuts 'قيد الاستخدام' to 'قيد الاستخ…' and the lookup type 'سجل مرتبط' to 'سجل مرتب…', and English does the same. This breaks the design system's no-clipped-text rule on p09's own screen. Let these columns keep their full width (wrap, or narrow the label column) while the form is open.",
+      "evidence": "ui/ar-new-select-field.jpg: the Status column on the right of the grid shows 'قيد الاستخ…' on every active row while the new-field form is open (ui/scripts/u1.mjs)."
+    }
+  ],
+  "other_findings": [
+    "Fixed since round 4 and verified: (1) Yes/no default. A field 'Key account R5' with default Yes, made by keyboard in Arabic (ui/scripts/u4.mjs), works in three places. POST /api/contacts/contacts without the key gives 201 with {\"cfKeyAccountR5\":true} (api/booldef-out.txt). A contact import with the field present imports 2 rows and skips 1 bad row with 4 field-level issues (api/import-r5-out.txt). With the field required, an old 'Emirates Cables' contact saved unchanged gives 'Saved.' and 'تم الحفظ.' (ui/u7-en.out, u7-ar.out, ui/*-old-contact-required-yes-no-default.jpg). (2) The audit log screen and its CSV print show a 2-decimal custom number as 1,500.25 and 250,000.75 in English and Arabic (api/logprint-out.txt, ui/ar-audit-log-custom-values.jpg).",
+    "Works end to end by keyboard, in English and Arabic: creating text (searchable), yes/no, single select (default FOB), date (default typed as 8 digits, or Arabic-Indic ٣١١٢٢٠٢٧) and required number (2 decimals, default 1500.25 or ١٥٠٠٫٢٥) fields; setting values on an old contact; the History panel (select labels, dd/mm/yyyy dates); Alt+Shift+F filtering on a focused custom select ('Incoterm R5E is CIF' / 'شروط التسليم R5E يساوي سيف'); finding a contact by a custom text value through list search; CSV/XLSX/PDF export of a filtered list with custom columns (Arabic CSV header and option label 'سيف'); import by English or Arabic header.",
+    "Performance over 100,010 contacts (api/timing-out.txt, load about 0.5): filters on select eq 129 ms, text contains 91 ms, date range 104 ms, yes/no 41 ms, number ge 26 ms; sort by a custom date or number 1.1 s; group by select 0.6 s. Group by a custom date per month still takes 9.9 s. It is offered only through the API.",
+    "[route: p18-visual-design] The kernel DateInput still mangles a date typed with separators on p09's date fields: '31/12/2027' becomes '31//12/202' and '2027-12-31' becomes '20/27/-12-'. The placeholder itself says dd/mm/yyyy. Only bare digits work (ui/u1b-en.out, ui/en-date-default-digits.jpg). Unchanged since round 3.",
+    "[route: p07-audit] The Arabic audit-log CSV print names the actor in English ('Mariam Al Mansoori'), while the Arabic screen shows 'مريم المنصوري' and the API carries actorNameAr (api/logprint-out.txt).",
+    "Still open since round 1 (not counted as a gap): a number custom field cannot carry a currency, rate or base amount, so a money-valued custom field could not meet CLAUDE.md rule 2. Values are stored as decimal, never floating point.",
+    "Processor time: my clean-clone alone verify used 32,590 s against the 27,500 s maximum. The machine was busy beside it: 40,499 s (55.4 %) of the machine's processor time went to work outside the verify, and load peaked at 26.93. Every test passed. I did not run a second verify.",
+    "The Odoo rig warning from run.mjs: job_runs (ir.cron.progress) falls below 100,000 rows at about 2026-11-30T02:00Z. The lead should top up the shared rig before then.",
+    "Licences and Odoo: this round's p09 change (a137f923: CustomFieldService default from the field's type, AuditTexts decimals, tests) adds no dependency and copies nothing from Odoo.",
+    "Housekeeping: I removed my demo stack with its volumes and image (compose project c-p09-custom-fields-r5), my clone and plant copy, and the unpacked tenant export. I did not keep the 16.9 MB export zip, which holds demo data. The shared Odoo rig and other agents' containers and images were left alone. No dotnet build server, MSBuild node or test host of mine is left running."
+  ],
+  "gate_gaps": [],
+  "human_gates": []
+}

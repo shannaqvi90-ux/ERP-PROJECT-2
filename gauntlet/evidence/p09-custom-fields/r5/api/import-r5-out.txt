@@ -1,0 +1,18 @@
+fields cfTradeLicence1795903787697 cfCreditCap1795903787697 cfLicenceExpiry1795903787697 cfVATRegistered1795903787697 cfIncoterm1795903787697
+upload 201 [["Name","name","name"],["Kind","kind","name"],["Country","country","name"],["Trade licence 1795903787697","custom.cfTradeLicence1795903787697","name"],["حد الائتمان 1795903787697","custom.cfCreditCap1795903787697","name"],["Licence expiry 1795903787697","custom.cfLicenceExpiry1795903787697","name"],["VAT registered 1795903787697","custom.cfVATRegistered1795903787697","name"],["شروط التسليم 1795903787697","custom.cfIncoterm1795903787697","name"]]
+run {"dryRun":true,"onError":"reject"} 200 
+status checked checked 3 valid 2 imported 0 failed 1 
+  issue row 4 custom.cfCreditCap1795903787697 Credit cap 1795903787697 importNumber Enter a number (digits and one decimal point).
+  issue row 4 custom.cfLicenceExpiry1795903787697 Licence expiry 1795903787697 importDate Enter a date as yyyy-mm-dd or dd/mm/yyyy.
+  issue row 4 custom.cfVATRegistered1795903787697 VAT registered 1795903787697 importBoolean Enter yes or no (true or false, 1 or 0).
+  issue row 4 custom.cfIncoterm1795903787697 Incoterm 1795903787697 importOption This is not one of the field's choices.
+run {"dryRun":false,"onError":"skip"} 200 
+status completed checked 3 valid 2 imported 2 failed 1 
+  issue row 4 custom.cfCreditCap1795903787697 Credit cap 1795903787697 importNumber Enter a number (digits and one decimal point).
+  issue row 4 custom.cfLicenceExpiry1795903787697 Licence expiry 1795903787697 importDate Enter a date as yyyy-mm-dd or dd/mm/yyyy.
+  issue row 4 custom.cfVATRegistered1795903787697 VAT registered 1795903787697 importBoolean Enter yes or no (true or false, 1 or 0).
+  issue row 4 custom.cfIncoterm1795903787697 Incoterm 1795903787697 importOption This is not one of the field's choices.
+Imp One 1795903787697 [["cfTradeLicence","TL-001"],["cfCreditCap","125000.50"],["cfLicenceExpiry","2027-03-31"],["cfVATRegistered",true],["cfIncoterm","FOB"]]
+Imp Two 1795903787697 [["cfTradeLicence","TL-002"],["cfCreditCap","1234.50"],["cfLicenceExpiry","2027-12-31"],["cfVATRegistered",false],["cfIncoterm","CIF"]]
+not found Imp Three 1795903787697
+filter by imported select 200 1
