@@ -1,0 +1,28 @@
+postgres|t|t
+erp_owner|f|f
+erp_app|f|f
+erp_worker|f|f
+erp_auth|f|f
+__ef_migrations_history|f|f
+import_files|t|t
+import_mappings|t|t
+tenant_exports|t|t
+export_files|t|t
+import_sessions|t|t
+4
+1
+1
+erp_app|4
+erp_worker|1
+postgres|1
+0190a000-0000-7000-8000-000000000002|2
+0190a000-0000-7000-8000-000000000001|2
+SET
+no tenant set|0
+no tenant set exp files|0
+no tenant import sessions|0
+ERROR:  new row violates row-level security policy for table "import_mappings"
+SET
+0190a000-0000-7000-8000-000000000001
+A sees tenants|
+UPDATE 0

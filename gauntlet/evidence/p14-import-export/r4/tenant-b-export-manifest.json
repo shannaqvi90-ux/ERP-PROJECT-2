@@ -1,0 +1,423 @@
+{
+  "format": "erp-tenant-export",
+  "version": 1,
+  "generatedAt": "2026-11-28T17:16:40.1270034+00:00",
+  "recordFormat": "csv",
+  "files": [
+    {
+      "path": "data/contacts.contacts.csv",
+      "recordType": "contacts.contacts",
+      "label": {
+        "en": "Contacts",
+        "ar": "\u062C\u0647\u0627\u062A \u0627\u0644\u0627\u062A\u0635\u0627\u0644"
+      },
+      "records": 1006,
+      "columns": [
+        "id",
+        "kind",
+        "organisationId",
+        "code",
+        "nameEn",
+        "nameAr",
+        "jobTitle",
+        "email",
+        "phone",
+        "mobile",
+        "website",
+        "addressLine1",
+        "addressLine2",
+        "area",
+        "city",
+        "emirate",
+        "poBox",
+        "country",
+        "addressAr",
+        "tags",
+        "tradeLicenceNumber",
+        "taxRegistrationNumber",
+        "defaultCurrency",
+        "creditLimitAmount",
+        "creditLimitCurrency",
+        "creditLimitExchangeRate",
+        "creditLimitBaseAmount",
+        "creditLimitBaseCurrency",
+        "notes",
+        "isActive",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy",
+        "custom.cfCustomerSegment",
+        "custom.cfAccountManager",
+        "custom.cfCreditReview",
+        "custom.cfPreferredPartner"
+      ],
+      "sha256": "3a28cebc005ff7a9c9993b8daa630bfdab1cea72d71700d97201d24860dc14bb"
+    },
+    {
+      "path": "data/currency.currencies.csv",
+      "recordType": "currency.currencies",
+      "label": {
+        "en": "Currencies",
+        "ar": "\u0627\u0644\u0639\u0645\u0644\u0627\u062A"
+      },
+      "records": 165,
+      "columns": [
+        "id",
+        "code",
+        "nameEn",
+        "nameAr",
+        "isActive",
+        "maxRateAgeDays",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "6d55dbfb7f9986b095e8677177a098ee9c895a0f50292ea25771614b7fa6a272"
+    },
+    {
+      "path": "data/currency.exchange_rates.csv",
+      "recordType": "currency.exchange_rates",
+      "label": {
+        "en": "Exchange rates",
+        "ar": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0635\u0631\u0641"
+      },
+      "records": 999,
+      "columns": [
+        "id",
+        "currency",
+        "quoteCurrency",
+        "rateDate",
+        "rate",
+        "source",
+        "reference",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "77a13b17366ae5f884a30f1a43b89da9bf99b25d8f6371cbde3e973f29019818"
+    },
+    {
+      "path": "data/customfields.definitions.csv",
+      "recordType": "customfields.definitions",
+      "label": {
+        "en": "Custom field definitions",
+        "ar": "\u062A\u0639\u0631\u064A\u0641\u0627\u062A \u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062E\u0635\u0635\u0629"
+      },
+      "records": 4,
+      "columns": [
+        "id",
+        "recordType",
+        "key",
+        "labelEn",
+        "labelAr",
+        "fieldType",
+        "required",
+        "defaultValue",
+        "decimals",
+        "options",
+        "lookupTarget",
+        "sortOrder",
+        "searchable",
+        "isActive",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "ac3456ff81c2748fbe68d534e8857a0afd7568c9bbf099b8392a20a08905bd64"
+    },
+    {
+      "path": "data/identity.roles.csv",
+      "recordType": "identity.roles",
+      "label": {
+        "en": "Roles",
+        "ar": "\u0627\u0644\u0623\u062F\u0648\u0627\u0631"
+      },
+      "records": 4,
+      "columns": [
+        "id",
+        "nameEn",
+        "nameAr",
+        "permissions",
+        "isSystem",
+        "systemKey",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "dd363c6eff0232bc663c225edd07e867e8a97b19c9de91fa3694299f367415b2"
+    },
+    {
+      "path": "data/identity.user_company_roles.csv",
+      "recordType": "identity.user_company_roles",
+      "label": {
+        "en": "User roles by company",
+        "ar": "\u0623\u062F\u0648\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u064A\u0646 \u062D\u0633\u0628 \u0627\u0644\u0634\u0631\u0643\u0629"
+      },
+      "records": 2,
+      "columns": [
+        "id",
+        "userId",
+        "roleId",
+        "companyId",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "5b3702bbad5248c66949536bdb0ba30a01d253dc982f4f19e4ac2779d1f6bffa"
+    },
+    {
+      "path": "data/identity.user_roles.csv",
+      "recordType": "identity.user_roles",
+      "label": {
+        "en": "User roles",
+        "ar": "\u0623\u062F\u0648\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u064A\u0646"
+      },
+      "records": 4,
+      "columns": [
+        "id",
+        "userId",
+        "roleId",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "5ade627e2d7c77e1464126baf495e200542d2cb247d3ff28892dbb6180d87b99"
+    },
+    {
+      "path": "data/identity.users.csv",
+      "recordType": "identity.users",
+      "label": {
+        "en": "Users",
+        "ar": "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u0648\u0646"
+      },
+      "records": 1005,
+      "columns": [
+        "id",
+        "email",
+        "emailNormalized",
+        "displayName",
+        "displayNameAr",
+        "language",
+        "numerals",
+        "isActive",
+        "lastSignInAt",
+        "signInUnblockedAt",
+        "deviceApprovalUntil",
+        "companyRoleCount",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "dd3b86d67be30ebb92636e1b7f13a5839abb4bb134e276cb1d1b808e6b6a81ee"
+    },
+    {
+      "path": "data/lists.saved_views.csv",
+      "recordType": "lists.saved_views",
+      "label": {
+        "en": "Saved list views",
+        "ar": "\u0627\u0644\u0639\u0631\u0648\u0636 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629 \u0644\u0644\u0642\u0648\u0627\u0626\u0645"
+      },
+      "records": 13,
+      "columns": [
+        "id",
+        "listKey",
+        "name",
+        "ownerUserId",
+        "isShared",
+        "isDefault",
+        "columns",
+        "sort",
+        "filter",
+        "search",
+        "groupBy",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "102170c6dc1620d4dd3550427556afd05451441739a5f6a77c62d0bea67ccb11"
+    },
+    {
+      "path": "data/numbering.sequences.csv",
+      "recordType": "numbering.sequences",
+      "label": {
+        "en": "Number sequences",
+        "ar": "\u062A\u0633\u0644\u0633\u0644\u0627\u062A \u0627\u0644\u062A\u0631\u0642\u064A\u0645"
+      },
+      "records": 22,
+      "columns": [
+        "id",
+        "companyId",
+        "documentType",
+        "prefix",
+        "suffix",
+        "padding",
+        "reset",
+        "gapless",
+        "perBranch",
+        "nameEn",
+        "nameAr",
+        "code",
+        "nextSetFrom",
+        "nextSetTo",
+        "nextSetPeriod",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "49224d1f9c6710efe33fc80dd851dd546beb0e1985afe11154810d875e571ec1"
+    },
+    {
+      "path": "data/tenancy.branches.csv",
+      "recordType": "tenancy.branches",
+      "label": {
+        "en": "Branches",
+        "ar": "\u0627\u0644\u0641\u0631\u0648\u0639"
+      },
+      "records": 3,
+      "columns": [
+        "id",
+        "companyId",
+        "code",
+        "nameEn",
+        "nameAr",
+        "addressLine1",
+        "addressLine2",
+        "city",
+        "emirate",
+        "poBox",
+        "country",
+        "addressAr",
+        "phone",
+        "email",
+        "isActive",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "8a6d6d4a8518b68d66ef4faae8a275e47c189a9f3c55c8386fc582dce50d7e58"
+    },
+    {
+      "path": "data/tenancy.companies.csv",
+      "recordType": "tenancy.companies",
+      "label": {
+        "en": "Companies",
+        "ar": "\u0627\u0644\u0634\u0631\u0643\u0627\u062A"
+      },
+      "records": 2,
+      "columns": [
+        "id",
+        "companyId",
+        "code",
+        "legalNameEn",
+        "legalNameAr",
+        "arabicLegalNameRequired",
+        "tradeLicenceNumber",
+        "tradeLicenceAuthority",
+        "taxRegistrationNumber",
+        "legacyTaxRegistrationNumber",
+        "baseCurrency",
+        "fiscalYearStartMonth",
+        "fiscalYearStartDay",
+        "addressLine1",
+        "addressLine2",
+        "city",
+        "emirate",
+        "poBox",
+        "country",
+        "addressAr",
+        "phone",
+        "email",
+        "website",
+        "logoContentType",
+        "logoHash",
+        "isActive",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "532b8edc21c93507012fd094a92b4eaf3a15ce584b6295195d2695515498da5f"
+    },
+    {
+      "path": "data/tenancy.user_branch_access.csv",
+      "recordType": "tenancy.user_branch_access",
+      "label": {
+        "en": "Users\u0027 branch access",
+        "ar": "\u0648\u0635\u0648\u0644 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u064A\u0646 \u0625\u0644\u0649 \u0627\u0644\u0641\u0631\u0648\u0639"
+      },
+      "records": 1,
+      "columns": [
+        "id",
+        "userId",
+        "companyId",
+        "branchId",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "78b041ceaeb1513e7839eb12e0288f10bc950383ecdf369ebf0a2dabac2081e2"
+    },
+    {
+      "path": "data/tenancy.user_company_access.csv",
+      "recordType": "tenancy.user_company_access",
+      "label": {
+        "en": "Users\u0027 company access",
+        "ar": "\u0648\u0635\u0648\u0644 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u064A\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0631\u0643\u0627\u062A"
+      },
+      "records": 7,
+      "columns": [
+        "id",
+        "userId",
+        "companyId",
+        "allBranches",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "sha256": "cdd2bbf5a42ba159d40012d299c872238734c9d05f5de5f6915db23714cf6e49"
+    },
+    {
+      "path": "data/attachments.csv",
+      "recordType": "attachments.files",
+      "label": {
+        "en": "Attachments",
+        "ar": "\u0627\u0644\u0645\u0631\u0641\u0642\u0627\u062A"
+      },
+      "records": 15,
+      "columns": [
+        "id",
+        "recordType",
+        "recordId",
+        "name",
+        "contentType",
+        "sizeBytes",
+        "sha256",
+        "createdAt",
+        "path"
+      ],
+      "sha256": "50cbe8b616c67a8722d13c73a92b7f2bf5ca0774d95778003928b74ddad0fbb8"
+    }
+  ],
+  "attachments": {
+    "count": 15,
+    "bytes": 3585,
+    "folder": "attachments/"
+  },
+  "notes": {
+    "en": "Every file is UTF-8. CSV: comma separated, a header row, quotes around text with commas or line breaks, dates as ISO 8601, amounts as plain decimals with their currency in the neighbouring columns. JSON: an array of objects keyed by the column names.",
+    "ar": "\u0643\u0644 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0628\u062A\u0631\u0645\u064A\u0632 UTF-8. \u0645\u0644\u0641\u0627\u062A CSV: \u0645\u0641\u0635\u0648\u0644\u0629 \u0628\u0641\u0648\u0627\u0635\u0644 \u0645\u0639 \u0635\u0641 \u0631\u0624\u0648\u0633\u060C \u0648\u0627\u0644\u0646\u0635 \u0627\u0644\u0630\u064A \u064A\u062D\u0648\u064A \u0641\u0648\u0627\u0635\u0644 \u0623\u0648 \u0623\u0633\u0637\u0631\u064B\u0627 \u062C\u062F\u064A\u062F\u0629 \u0628\u064A\u0646 \u0639\u0644\u0627\u0645\u062A\u064A \u0627\u0642\u062A\u0628\u0627\u0633\u060C \u0648\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0628\u0635\u064A\u063A\u0629 ISO 8601\u060C \u0648\u0627\u0644\u0645\u0628\u0627\u0644\u063A \u0623\u0639\u062F\u0627\u062F \u0639\u0634\u0631\u064A\u0629 \u0639\u0627\u062F\u064A\u0629 \u0648\u0639\u0645\u0644\u062A\u0647\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0645\u062F\u0629 \u0627\u0644\u0645\u062C\u0627\u0648\u0631\u0629. \u0645\u0644\u0641\u0627\u062A JSON: \u0645\u0635\u0641\u0648\u0641\u0629 \u0643\u0627\u0626\u0646\u0627\u062A \u0645\u0641\u0627\u062A\u064A\u062D\u0647\u0627 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0623\u0639\u0645\u062F\u0629."
+  }
+}

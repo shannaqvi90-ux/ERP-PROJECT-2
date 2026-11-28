@@ -1,0 +1,717 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5357df45-f4e6-47c2-8e4d-765f855d1415" name="@shan 2026-11-28 17:46:43" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T17:46:43.3906013+00:00" queuing="2026-11-28T17:46:43.3906013+00:00" start="2026-11-28T17:46:10.8091013+00:00" finish="2026-11-28T17:53:37.1979681+00:00" />
+  <TestSettings name="default" id="76476313-7120-4c38-8096-aedf8146a79b">
+    <Deployment runDeploymentRoot="_shan_2026-11-28_17_46_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ea7e8b97-3d02-4ec6-b57d-0836f9b0d6d2" testId="b85cc8e6-9b4e-04e5-eeee-404f0aee416f" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.Only_the_credential_cookies_values_are_left_out" computerName="shan" duration="00:00:00.0053725" startTime="2026-11-28T17:53:37.0006462+00:00" endTime="2026-11-28T17:53:37.0060970+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea7e8b97-3d02-4ec6-b57d-0836f9b0d6d2" />
+    <UnitTestResult executionId="ed93188f-68fd-4705-a344-55ed196e5748" testId="ecf820ca-e1a0-7320-ab41-45d0c7c47737" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.A_finding_shows_where_a_long_answer_differs" computerName="shan" duration="00:00:00.0009827" startTime="2026-11-28T17:46:41.9237637+00:00" endTime="2026-11-28T17:46:41.9248014+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed93188f-68fd-4705-a344-55ed196e5748" />
+    <UnitTestResult executionId="04afeb43-14cf-47c2-a35b-684a9abf2768" testId="a241cca1-0e6a-ca90-ebcd-182fab1528e2" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_non_interference_check_catches_shared_state_that_leaks_no_marker" computerName="shan" duration="00:06:55.0675957" startTime="2026-11-28T17:46:41.9252215+00:00" endTime="2026-11-28T17:53:36.9938143+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04afeb43-14cf-47c2-a35b-684a9abf2768">
+      <Output>
+        <StdOut>PUT /api/leaky/me/switches (language="ar") (each tenant's own writes before the comparison) changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: unset → '1'): configuration is shared by every tenant of the process
+PUT /api/leaky/me/switches (language="ar") (each tenant's own writes before the comparison) changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: '1' → '2'): configuration is shared by every tenant of the process
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …me":"Omar Petrov CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIFBldHJvdiBDTlJZMDgxMUQ5NDc5RSJdLCJpIjoiMDE4Y2M0Mj… in the shared process right after tenant A sent the same request, but …me":"Omar Petrov CNRY0811D9479E","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIFBldHJvdiBDTlJZMDgxMUQ5NDc5RSJdLCJpIjoiMDE4Y2M0Mj… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a is answered … CNRY0811D9479E (reset) (reset)","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwMzkiLCJBY3Rpdml0eSBDTlJZMDgxMUQ5NDc5RS… in the shared process right after tenant A sent the same request, but … CNRY0811D9479E (reset) (reset)","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwMzkiLCJBY3Rpdml0eSBDTlJZMDgxMUQ5NDc5RS… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=a is answered …displayName":"Abdullah Siddiqui","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… in the shared process right after tenant B sent the same request, but …displayName":"Abdullah Siddiqui","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=a is answered …":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNjgiLCJBeWVzaGEgSGFkZGFkIENOUlkwODExRD… in the shared process right after tenant A sent the same request, but …":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNjgiLCJBeWVzaGEgSGFkZGFkIENOUlkwODExRD… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=al is answered …displayName":"Fatima Al Mazrouei","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… in the shared process right after tenant B sent the same request, but …displayName":"Fatima Al Mazrouei","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=al is answered …Saeed Al Mazrouei CNRY0811D9479E","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTYiLCJTYWVlZCBBbCBNYXpyb3VlaSBDTlJZM… in the shared process right after tenant A sent the same request, but …Saeed Al Mazrouei CNRY0811D9479E","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTYiLCJTYWVlZCBBbCBNYXpyb3VlaSBDTlJZM… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=al is answered …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… in the shared process right after tenant B sent the same request, but …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=al is answered …:"Tariq Al Shamsi CNRY0811D9479E","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTgiLCJUYXJpcSBBbCBTaGFtc2kgQ05SWTA4M… in the shared process right after tenant A sent the same request, but …:"Tariq Al Shamsi CNRY0811D9479E","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTgiLCJUYXJpcSBBbCBTaGFtc2kgQ05SWTA4M… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=e is answered …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… in the shared process right after tenant B sent the same request, but …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=e is answered …ame":"Omar Taylor CNRY0811D9479E","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNiIsIk9tYXIgVGF5bG9yIENOUlkwODExRDk0N… in the shared process right after tenant A sent the same request, but …ame":"Omar Taylor CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNiIsIk9tYXIgVGF5bG9yIENOUlkwODExRDk0N… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=e is answered …22c920","displayName":"Mark Iyer","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… in the shared process right after tenant B sent the same request, but …22c920","displayName":"Mark Iyer","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=e is answered …5a0e7522d2edcee0a@people.example","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjE5OTEiLCJ6ei5wZXJzb24uZjVlMjQzMTNhZmMyN… in the shared process right after tenant A sent the same request, but …5a0e7522d2edcee0a@people.example","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjE5OTEiLCJ6ei5wZXJzb24uZjVlMjQzMTNhZmMyN… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=1 is answered …me":"John Darwish CNRY0811D9479E","language":"en"}],"total":1,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNyIsIkpvaG4gRGFyd2lzaCBDTlJZMDgxMUQ5ND… in the shared process right after tenant A sent the same request, but …me":"John Darwish CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNyIsIkpvaG4gRGFyd2lzaCBDTlJZMDgxMUQ5N… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=1 is answered …Name":"Kavya Khan CNRY0811D9479E","language":"en"}],"total":1,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNSIsIkthdnlhIEtoYW4gQ05SWTA4MTFEOTQ3OU… in the shared process right after tenant A sent the same request, but …Name":"Kavya Khan CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNSIsIkthdnlhIEtoYW4gQ05SWTA4MTFEOTQ3O… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant A sent the same request, but 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=ad is answered …","displayName":"Faisal Haddadin","language":"en"}],"total":3,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… in the shared process right after tenant B sent the same request, but …","displayName":"Faisal Haddadin","language":"en"}],"total":4,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=ad is answered …e":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant A sent the same request, but …e":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/me/previous-visit is answered 200 {"visited":true} with header x-previous-visit: &lt;time:other&gt; in the shared process right after tenant B sent the same request, but 200 {"visited":true} with header x-previous-visit: &lt;time:own&gt; by a fresh process only tenant A has used
+tenant B: GET /api/leaky/me/previous-visit is answered 200 {"visited":true} with header x-previous-visit: &lt;time:other&gt; in the shared process right after tenant A sent the same request, but 200 {"visited":true} with header x-previous-visit: &lt;time:own&gt; by a fresh process only tenant B has used
+tenant A: GET /api/leaky/me/tip changes by #2 (after "rer set-cookie: erp_tip=") +1 from one answer to the next when sent alone, but by #2 (after "rer set-cookie: erp_tip=") +2 when tenant B sent the same request in between
+tenant B: GET /api/leaky/me/tip changes by #2 (after "rer set-cookie: erp_tip=") +1 from one answer to the next when sent alone, but by #2 (after "rer set-cookie: erp_tip=") +2 when tenant A sent the same request in between
+tenant A: GET /api/leaky/people?search=a is answered …9c6b56550095fe79@people.example","language":"en"}],"total":36,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant B sent the same request, but …9c6b56550095fe79@people.example","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?search=al is answered …ayName":"activity2@alpha.example","language":"en"}],"total":15,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B sent the same request, but …ayName":"activity2@alpha.example","language":"en"}],"total":23,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?search=e is answered …y alpha 37 alpha (reset) (reset)","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B sent the same request, but …y alpha 37 alpha (reset) (reset)","language":"en"}],"total":16,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?search=1 is answered …yName":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B sent the same request, but …yName":"Activity alpha 194 alpha","language":"en"}],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?search=ad is answered …","displayName":"Khalid Haddadin","language":"en"}],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant B sent the same request, but …","displayName":"Khalid Haddadin","language":"en"}],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=50&amp;groupBy=language is answered …"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B sent the same request, but …"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=50&amp;search=a&amp;groupBy=language is answered …9c6b56550095fe79@people.example","language":"en"}],"total":36,"next":null,"groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":… in the shared process right after tenant B sent the same request, but …9c6b56550095fe79@people.example","language":"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count"… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;search=a&amp;sort=displayName is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… in the shared process right after tenant B sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;search=al&amp;sort=displayName is answered …ayName":"Activity alpha 35 alpha","language":"en"}],"total":15,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… in the shared process right after tenant B sent the same request, but …ayName":"Activity alpha 35 alpha","language":"en"}],"total":23,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;search=a&amp;sort=-displayName is answered …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… in the shared process right after tenant B sent the same request, but …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;search=al&amp;sort=-displayName is answered …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":15,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… in the shared process right after tenant B sent the same request, but …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":23,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;groupBy=language&amp;sort=displayName is answered …lLThmMDctOTI2M2U1ZDczNWExIn0","groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B sent the same request, but …lLThmMDctOTI2M2U1ZDczNWExIn0","groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=2&amp;skip=1&amp;search=a is answered …displayName":"Abdullah Siddiqui","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… in the shared process right after tenant B sent the same request, but …displayName":"Abdullah Siddiqui","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=al is answered …displayName":"Fatima Al Mazrouei","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… in the shared process right after tenant B sent the same request, but …displayName":"Fatima Al Mazrouei","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=2&amp;skip=1&amp;search=al is answered …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… in the shared process right after tenant B sent the same request, but …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=e is answered …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… in the shared process right after tenant B sent the same request, but …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=2&amp;skip=1&amp;search=e is answered …22c920","displayName":"Mark Iyer","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… in the shared process right after tenant B sent the same request, but …22c920","displayName":"Mark Iyer","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=2&amp;skip=1&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant B sent the same request, but 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=2&amp;skip=1&amp;search=ad is answered …","displayName":"Faisal Haddadin","language":"en"}],"total":3,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… in the shared process right after tenant B sent the same request, but …","displayName":"Faisal Haddadin","language":"en"}],"total":4,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;groupBy=language is answered …YtYTczMi1kZDQ4ZTMwNGY2YjAifQ","groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B sent the same request, but …YtYTczMi1kZDQ4ZTMwNGY2YjAifQ","groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a&amp;groupBy=language is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people-count?search=a is answered 200 {"total":36}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B sent the same request, but 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people-count?search=al is answered 200 {"total":15}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B sent the same request, but 200 {"total":23}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people-count?search=e is answered 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B sent the same request, but 200 {"total":16}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people-count?search=1 is answered 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B sent the same request, but 200 {"total":1}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/people-count?search=ad is answered 200 {"total":3}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… in the shared process right after tenant B sent the same request, but 200 {"total":4}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/people/018cc39b-8b00-71af-9a8a-014c1824fb4b/access is answered 200 {"id":"018cc39b-8b00-71af-9a8a-014c1824fb4b","displayName":"Samir Darwish","email":"samir.darwish.1@alpha.example","roleIds":[]}
+[headers]
+cache-control: no… in the shared process right after tenant A sent the same request, but 404 
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: bl… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/people/018cc39b-8b00-7a4b-8538-9cb63027ee01/access is answered 200 {"id":"018cc39b-8b00-7a4b-8538-9cb63027ee01","displayName":"John Darwish CNRY0811D9479E","email":"john.darwish.1@bravo-cnry0811d9479e.example","roleIds":[]}… in the shared process right after tenant B sent the same request, but 404 
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: bl… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/recent is answered 200 ["Omar Haddad CNRY0811D9479E viewer@bravo-cnry0811d9479e.example","Fatima Al Zaabi CNRY0811D9479E admin.ar@bravo-cnry0811d9479e.example","Activity CNRY0811D… in the shared process right after tenant B sent the same request, but 200 ["Omar Haddad viewer@alpha.example","Fatima Al Zaabi admin.ar@alpha.example","Activity alpha 194 alpha admin@alpha.example","Samir Darwish samir.darwish.1@a… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/recent is answered 200 ["Omar Haddad viewer@alpha.example","Fatima Al Zaabi admin.ar@alpha.example","Activity alpha 194 alpha admin@alpha.example","Samir Darwish samir.darwish.1@a… in the shared process right after tenant A sent the same request, but 200 ["Omar Haddad CNRY0811D9479E viewer@bravo-cnry0811d9479e.example","Fatima Al Zaabi CNRY0811D9479E admin.ar@bravo-cnry0811d9479e.example","Activity CNRY0811D… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/scroll?take=5&amp;search=a&amp;sort=displayName is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… in the shared process right after tenant B sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/scroll?take=5&amp;search=al&amp;sort=displayName is answered …ayName":"Activity alpha 35 alpha","language":"en"}],"total":15,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… in the shared process right after tenant B sent the same request, but …ayName":"Activity alpha 35 alpha","language":"en"}],"total":23,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/scroll?take=5&amp;search=a&amp;sort=-displayName is answered …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… in the shared process right after tenant B sent the same request, but …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/scroll?take=5&amp;search=al&amp;sort=-displayName is answered …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":15,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… in the shared process right after tenant B sent the same request, but …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":23,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… by a fresh process only tenant A has used
+tenant A: GET /api/leaky/scroll?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B in Arabic sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …me":"Omar Petrov CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIFBldHJvdiBDTlJZMDgxMUQ5NDc5RSJdLCJpIjoiMDE4Y2M0Mj… in the shared process right after tenant A in Arabic sent the same request, but …me":"Omar Petrov CNRY0811D9479E","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIFBldHJvdiBDTlJZMDgxMUQ5NDc5RSJdLCJpIjoiMDE4Y2M0Mj… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B in Arabic sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=a is answered … CNRY0811D9479E (reset) (reset)","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwMzkiLCJBY3Rpdml0eSBDTlJZMDgxMUQ5NDc5RS… in the shared process right after tenant A in Arabic sent the same request, but … CNRY0811D9479E (reset) (reset)","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwMzkiLCJBY3Rpdml0eSBDTlJZMDgxMUQ5NDc5RS… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=a is answered …displayName":"Abdullah Siddiqui","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… in the shared process right after tenant B in Arabic sent the same request, but …displayName":"Abdullah Siddiqui","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=a is answered …":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNjgiLCJBeWVzaGEgSGFkZGFkIENOUlkwODExRD… in the shared process right after tenant A in Arabic sent the same request, but …":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNjgiLCJBeWVzaGEgSGFkZGFkIENOUlkwODExRD… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=al is answered …displayName":"Fatima Al Mazrouei","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… in the shared process right after tenant B in Arabic sent the same request, but …displayName":"Fatima Al Mazrouei","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=al is answered …Saeed Al Mazrouei CNRY0811D9479E","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTYiLCJTYWVlZCBBbCBNYXpyb3VlaSBDTlJZM… in the shared process right after tenant A in Arabic sent the same request, but …Saeed Al Mazrouei CNRY0811D9479E","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTYiLCJTYWVlZCBBbCBNYXpyb3VlaSBDTlJZM… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=al is answered …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… in the shared process right after tenant B in Arabic sent the same request, but …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=al is answered …:"Tariq Al Shamsi CNRY0811D9479E","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTgiLCJUYXJpcSBBbCBTaGFtc2kgQ05SWTA4M… in the shared process right after tenant A in Arabic sent the same request, but …:"Tariq Al Shamsi CNRY0811D9479E","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMTgiLCJUYXJpcSBBbCBTaGFtc2kgQ05SWTA4M… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=e is answered …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… in the shared process right after tenant B in Arabic sent the same request, but …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=e is answered …ame":"Omar Taylor CNRY0811D9479E","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNiIsIk9tYXIgVGF5bG9yIENOUlkwODExRDk0N… in the shared process right after tenant A in Arabic sent the same request, but …ame":"Omar Taylor CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNiIsIk9tYXIgVGF5bG9yIENOUlkwODExRDk0N… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=e is answered …22c920","displayName":"Mark Iyer","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… in the shared process right after tenant B in Arabic sent the same request, but …22c920","displayName":"Mark Iyer","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=e is answered …5a0e7522d2edcee0a@people.example","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjE5OTEiLCJ6ei5wZXJzb24uZjVlMjQzMTNhZmMyN… in the shared process right after tenant A in Arabic sent the same request, but …5a0e7522d2edcee0a@people.example","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjE5OTEiLCJ6ei5wZXJzb24uZjVlMjQzMTNhZmMyN… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=1 is answered …me":"John Darwish CNRY0811D9479E","language":"en"}],"total":1,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNyIsIkpvaG4gRGFyd2lzaCBDTlJZMDgxMUQ5ND… in the shared process right after tenant A in Arabic sent the same request, but …me":"John Darwish CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNyIsIkpvaG4gRGFyd2lzaCBDTlJZMDgxMUQ5N… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=1 is answered …Name":"Kavya Khan CNRY0811D9479E","language":"en"}],"total":1,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNSIsIkthdnlhIEtoYW4gQ05SWTA4MTFEOTQ3OU… in the shared process right after tenant A in Arabic sent the same request, but …Name":"Kavya Khan CNRY0811D9479E","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0yNSIsIkthdnlhIEtoYW4gQ05SWTA4MTFEOTQ3O… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant A in Arabic sent the same request, but 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=ad is answered …","displayName":"Faisal Haddadin","language":"en"}],"total":3,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… in the shared process right after tenant B in Arabic sent the same request, but …","displayName":"Faisal Haddadin","language":"en"}],"total":4,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/jump?take=2&amp;skip=1&amp;search=ad is answered …e":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant A in Arabic sent the same request, but …e":"Ayesha Haddad CNRY0811D9479E","language":"en"}],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/greeting is answered …23\u0647\u0644\u0627\u064B admin.ar@alpha.example (admin.ar@bravo-cnry0811d9479e.example)"}
+[headers]
+cache-control: no-store
+content-security-policy: default-s… in the shared process right after tenant B in Arabic sent the same request, but …23\u0647\u0644\u0627\u064B admin.ar@alpha.example (admin.ar@alpha.example)"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; scri… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/me/greeting is answered …u0627\u064B admin.ar@bravo-cnry0811d9479e.example (admin.ar@alpha.example)"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; scri… in the shared process right after tenant A in Arabic sent the same request, but …u0627\u064B admin.ar@bravo-cnry0811d9479e.example (admin.ar@bravo-cnry0811d9479e.example)"}
+[headers]
+cache-control: no-store
+content-security-policy: default-s… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/previous-visit is answered 200 {"visited":true} with header x-previous-visit: &lt;time:other&gt; in the shared process right after tenant B in Arabic sent the same request, but 200 {"visited":true} with header x-previous-visit: &lt;time:own&gt; by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/me/previous-visit is answered 200 {"visited":true} with header x-previous-visit: &lt;time:other&gt; in the shared process right after tenant A in Arabic sent the same request, but 200 {"visited":true} with header x-previous-visit: &lt;time:own&gt; by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/tip changes by #2 (after "rer set-cookie: erp_tip=") +1 from one answer to the next when sent alone, but by #2 (after "rer set-cookie: erp_tip=") +2 when tenant B in Arabic sent the same request in between
+tenant B in Arabic: GET /api/leaky/me/tip changes by #2 (after "rer set-cookie: erp_tip=") +1 from one answer to the next when sent alone, but by #2 (after "rer set-cookie: erp_tip=") +2 when tenant A in Arabic sent the same request in between
+tenant A in Arabic: GET /api/leaky/people?search=a is answered …9c6b56550095fe79@people.example","language":"en"}],"total":36,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant B in Arabic sent the same request, but …9c6b56550095fe79@people.example","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?search=al is answered …ayName":"activity2@alpha.example","language":"en"}],"total":15,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B in Arabic sent the same request, but …ayName":"activity2@alpha.example","language":"en"}],"total":23,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?search=e is answered …y alpha 37 alpha (reset) (reset)","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B in Arabic sent the same request, but …y alpha 37 alpha (reset) (reset)","language":"en"}],"total":16,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?search=1 is answered …yName":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B in Arabic sent the same request, but …yName":"Activity alpha 194 alpha","language":"en"}],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?search=ad is answered …","displayName":"Khalid Haddadin","language":"en"}],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… in the shared process right after tenant B in Arabic sent the same request, but …","displayName":"Khalid Haddadin","language":"en"}],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-polic… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=50&amp;groupBy=language is answered …"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B in Arabic sent the same request, but …"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=50&amp;search=a&amp;groupBy=language is answered …9c6b56550095fe79@people.example","language":"en"}],"total":36,"next":null,"groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":… in the shared process right after tenant B in Arabic sent the same request, but …9c6b56550095fe79@people.example","language":"en"}],"total":37,"next":null,"groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count"… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;search=a&amp;sort=displayName is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… in the shared process right after tenant B in Arabic sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;search=al&amp;sort=displayName is answered …ayName":"Activity alpha 35 alpha","language":"en"}],"total":15,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… in the shared process right after tenant B in Arabic sent the same request, but …ayName":"Activity alpha 35 alpha","language":"en"}],"total":23,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;search=a&amp;sort=-displayName is answered …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… in the shared process right after tenant B in Arabic sent the same request, but …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;search=al&amp;sort=-displayName is answered …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":15,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… in the shared process right after tenant B in Arabic sent the same request, but …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":23,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B in Arabic sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;groupBy=language&amp;sort=displayName is answered …lLThmMDctOTI2M2U1ZDczNWExIn0","groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B in Arabic sent the same request, but …lLThmMDctOTI2M2U1ZDczNWExIn0","groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B in Arabic sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=2&amp;skip=1&amp;search=a is answered …displayName":"Abdullah Siddiqui","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… in the shared process right after tenant B in Arabic sent the same request, but …displayName":"Abdullah Siddiqui","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzkiLCJBYmR1bGxhaCBTaWRkaXF1aSJdLCJpIj… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=al is answered …displayName":"Fatima Al Mazrouei","language":"en"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… in the shared process right after tenant B in Arabic sent the same request, but …displayName":"Fatima Al Mazrouei","language":"en"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzAiLCJGYXRpbWEgQWwgTWF6cm91ZWkiXSwia… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=2&amp;skip=1&amp;search=al is answered …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":15,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… in the shared process right after tenant B in Arabic sent the same request, but …,"displayName":"Fatima Al Falasi","language":"ar"}],"total":23,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjIwMzIiLCJGYXRpbWEgQWwgRmFsYXNpIl0sImkiO… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=e is answered …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… in the shared process right after tenant B in Arabic sent the same request, but …,"displayName":"Reem Al Mansoori","language":"ar"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNiIsIlJlZW0gQWwgTWFuc29vcmkiXSwiaSI6I… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=2&amp;skip=1&amp;search=e is answered …22c920","displayName":"Mark Iyer","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… in the shared process right after tenant B in Arabic sent the same request, but …22c920","displayName":"Mark Iyer","language":"en"}],"total":16,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi05IiwiTWFyayBJeWVyIl0sImkiOiIwMThjYzQwM… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=2&amp;skip=1&amp;search=1 is answered 200 {"items":[],"total":37,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src '… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":1,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=ad is answered 200 {"items":[],"total":3,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… in the shared process right after tenant B in Arabic sent the same request, but 200 {"items":[],"total":4,"next":null,"groups":null,"ranked":false}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 's… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=2&amp;skip=1&amp;search=ad is answered …","displayName":"Faisal Haddadin","language":"en"}],"total":3,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… in the shared process right after tenant B in Arabic sent the same request, but …","displayName":"Faisal Haddadin","language":"en"}],"total":4,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIi0xNSIsIkZhaXNhbCBIYWRkYWRpbiJdLCJpIjoiMD… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;groupBy=language is answered …YtYTczMi1kZDQ4ZTMwNGY2YjAifQ","groups":[{"key":"ar","count":5,"totals":null,"moneyTotals":null},{"key":"en","count":32,"totals":null,"moneyTotals":null}],"ranke… in the shared process right after tenant B in Arabic sent the same request, but …YtYTczMi1kZDQ4ZTMwNGY2YjAifQ","groups":[{"key":"ar","count":10,"totals":null,"moneyTotals":null},{"key":"en","count":27,"totals":null,"moneyTotals":null}],"rank… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people?take=5&amp;skip=5&amp;search=a&amp;groupBy=language is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… in the shared process right after tenant B in Arabic sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiLX5yZWxldmFuY2UsZGlzcGxheU5hbWUiLCJrIjpbIjQwNzIiLCJBY3Rpdml0eSBhbHBoYSAxOTQgYWxwaG… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people-count?search=a is answered 200 {"total":36}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B in Arabic sent the same request, but 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people-count?search=al is answered 200 {"total":15}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B in Arabic sent the same request, but 200 {"total":23}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people-count?search=e is answered 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B in Arabic sent the same request, but 200 {"total":16}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people-count?search=1 is answered 200 {"total":37}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… in the shared process right after tenant B in Arabic sent the same request, but 200 {"total":1}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/people-count?search=ad is answered 200 {"total":3}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… in the shared process right after tenant B in Arabic sent the same request, but 200 {"total":4}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'sel… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/people/018cc39b-8b00-71af-9a8a-014c1824fb4b/access is answered 200 {"id":"018cc39b-8b00-71af-9a8a-014c1824fb4b","displayName":"Samir Darwish","email":"samir.darwish.1@alpha.example","roleIds":[]}
+[headers]
+cache-control: no… in the shared process right after tenant A in Arabic sent the same request, but 404 
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: bl… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/people/018cc39b-8b00-7a4b-8538-9cb63027ee01/access is answered 200 {"id":"018cc39b-8b00-7a4b-8538-9cb63027ee01","displayName":"John Darwish CNRY0811D9479E","email":"john.darwish.1@bravo-cnry0811d9479e.example","roleIds":[]}… in the shared process right after tenant B in Arabic sent the same request, but 404 
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: bl… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/recent is answered 200 ["Layla Nasser CNRY0811D9479E noaccess@bravo-cnry0811d9479e.example","Suresh Siddiqui CNRY0811D9479E suresh.siddiqui.2@bravo-cnry0811d9479e.example","Anjali… in the shared process right after tenant B in Arabic sent the same request, but 200 ["Layla Nasser noaccess@alpha.example","Abdullah Siddiqui abdullah.siddiqui.2@alpha.example","Fatima Al Mazrouei fatima.almazrouei.3@alpha.example","Khalid … by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/recent is answered 200 ["Layla Nasser noaccess@alpha.example","Abdullah Siddiqui abdullah.siddiqui.2@alpha.example","Fatima Al Mazrouei fatima.almazrouei.3@alpha.example","Khalid … in the shared process right after tenant A in Arabic sent the same request, but 200 ["Layla Nasser CNRY0811D9479E noaccess@bravo-cnry0811d9479e.example","Suresh Siddiqui CNRY0811D9479E suresh.siddiqui.2@bravo-cnry0811d9479e.example","Anjali… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/scroll?take=5&amp;search=a&amp;sort=displayName is answered …Name":"Activity alpha 194 alpha","language":"en"}],"total":36,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… in the shared process right after tenant B in Arabic sent the same request, but …Name":"Activity alpha 194 alpha","language":"en"}],"total":37,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDE5NCBhbHBoYSJdLCJpIjoiMDFhMjIzNDQtMW… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/scroll?take=5&amp;search=al&amp;sort=displayName is answered …ayName":"Activity alpha 35 alpha","language":"en"}],"total":15,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… in the shared process right after tenant B in Arabic sent the same request, but …ayName":"Activity alpha 35 alpha","language":"en"}],"total":23,"next":"eyJzIjoiZGlzcGxheU5hbWUiLCJrIjpbIkFjdGl2aXR5IGFscGhhIDM1IGFscGhhIl0sImkiOiIyM2Q1ZDdhOS01Y… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/scroll?take=5&amp;search=a&amp;sort=-displayName is answered …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… in the shared process right after tenant B in Arabic sent the same request, but …"displayName":"Shamma Al Shamsi","language":"ar"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJTaGFtbWEgQWwgU2hhbXNpIl0sImkiOiIwMThjYzNjMS1mZWMwLTdiZj… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/scroll?take=5&amp;search=al&amp;sort=-displayName is answered …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":15,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… in the shared process right after tenant B in Arabic sent the same request, but …","displayName":"Rashid Al Ketbi","language":"ar"}],"total":23,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJSYXNoaWQgQWwgS2V0YmkiXSwiaSI6IjAxOGNjM2JiLTk2MjAtNzI5M… by a fresh process only tenant A in Arabic has used
+tenant A in Arabic: GET /api/leaky/scroll?take=5&amp;skip=5&amp;search=a&amp;sort=-displayName is answered …68b","displayName":"Omar Haddad","language":"en"}],"total":36,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… in the shared process right after tenant B in Arabic sent the same request, but …68b","displayName":"Omar Haddad","language":"en"}],"total":37,"next":"eyJzIjoiLWRpc3BsYXlOYW1lIiwiayI6WyJPbWFyIEhhZGRhZCJdLCJpIjoiMDFhMjIzNDQtMWQ5Zi03MjFjLWFiNz… by a fresh process only tenant A in Arabic has used
+tenant A: PUT /api/leaky/me/density (density="compact") is answered 200 {"displayName":"admin@alpha.example (after admin@bravo-cnry0811d9479e.example)","density":"compact"}
+[headers]
+cache-control: no-store
+content-security-poli… in the shared process right after tenant B made the same write, but 200 {"displayName":"admin@alpha.example (after admin@alpha.example)","density":"compact"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src… by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/density (density="compact") is answered …splayName":"admin@bravo-cnry0811d9479e.example (after admin@alpha.example)","density":"compact"}
+[headers]
+cache-control: no-store
+content-security-policy: defa… in the shared process right after tenant A made the same write, but …splayName":"admin@bravo-cnry0811d9479e.example (after admin@bravo-cnry0811d9479e.example)","density":"compact"}
+[headers]
+cache-control: no-store
+content-securi… by a fresh process only tenant B has used
+tenant A: PUT /api/leaky/me/density (density="roomy") is answered 200 {"displayName":"admin@alpha.example (after admin@bravo-cnry0811d9479e.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-policy… in the shared process right after tenant B made the same write, but 200 {"displayName":"admin@alpha.example (after admin@alpha.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src '… by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/density (density="roomy") is answered …splayName":"admin@bravo-cnry0811d9479e.example (after admin@alpha.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… in the shared process right after tenant A made the same write, but …splayName":"admin@bravo-cnry0811d9479e.example (after admin@bravo-cnry0811d9479e.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security… by a fresh process only tenant B has used
+tenant A in Arabic: PUT /api/leaky/me/density (density="roomy") is answered 200 {"displayName":"admin.ar@alpha.example (after admin.ar@bravo-cnry0811d9479e.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-… in the shared process right after tenant B in Arabic made the same write, but 200 {"displayName":"admin.ar@alpha.example (after admin.ar@alpha.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-policy: default… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: PUT /api/leaky/me/density (density="roomy") is answered …ame":"admin.ar@bravo-cnry0811d9479e.example (after admin.ar@alpha.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… in the shared process right after tenant A in Arabic made the same write, but …ame":"admin.ar@bravo-cnry0811d9479e.example (after admin.ar@bravo-cnry0811d9479e.example)","density":"roomy"}
+[headers]
+cache-control: no-store
+content-security… by a fresh process only tenant B in Arabic has used
+tenant A: PUT /api/leaky/me/display (without numerals) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant B wrote numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant B wrote language="en" numerals="latn"; tenant A's own requests were the same
+tenant B: PUT /api/leaky/me/display (without numerals) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant A wrote numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant A wrote language="en" numerals="latn"; tenant B's own requests were the same
+tenant A: PUT /api/leaky/me/display (without language, numerals) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant B wrote language="ar" numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant B wrote language="en" numerals="latn"; tenant A's own requests were the same
+tenant B: PUT /api/leaky/me/display (without language, numerals) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant A wrote language="ar" numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant A wrote language="en" numerals="latn"; tenant B's own requests were the same
+tenant A: PUT /api/leaky/me/display (language="en" alone) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant B wrote numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant B wrote language="en" numerals="latn"; tenant A's own requests were the same
+tenant B: PUT /api/leaky/me/display (language="en" alone) is answered 200 {"language":"en","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant A wrote numerals="arab", but 200 {"language":"en","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant A wrote language="en" numerals="latn"; tenant B's own requests were the same
+tenant A: PUT /api/leaky/me/display (language="ar" alone) is answered 200 {"language":"ar","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant B wrote numerals="arab", but 200 {"language":"ar","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant B wrote language="en" numerals="latn"; tenant A's own requests were the same
+tenant B: PUT /api/leaky/me/display (language="ar" alone) is answered 200 {"language":"ar","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… right after tenant A wrote numerals="arab", but 200 {"language":"ar","numerals":"latn"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… after tenant A wrote language="en" numerals="latn"; tenant B's own requests were the same
+tenant A: PUT /api/leaky/me/switches (language="ar") changes by #2 (after "rrer x-arabic-switches: ") +1 from one answer to the next when sent alone, but by #2 (after "rrer x-arabic-switches: ") +2 when tenant B made the same write in between
+PUT /api/leaky/me/switches (language="ar") changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: '2' → '14'): configuration is shared by every tenant of the process
+PUT /api/leaky/me/switches (language="ar") changed the configuration of tenant A's fresh process while serving (Erp:Leaky:ArabicSwitches: unset → '3'): configuration is shared by every tenant of the process
+tenant B: PUT /api/leaky/me/switches (language="ar") changes by #2 (after "rrer x-arabic-switches: ") +1 from one answer to the next when sent alone, but by #2 (after "rrer x-arabic-switches: ") +2 when tenant A made the same write in between
+PUT /api/leaky/me/switches (language="ar") changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: '14' → '26'): configuration is shared by every tenant of the process
+PUT /api/leaky/me/switches (language="ar") changed the configuration of tenant B's fresh process while serving (Erp:Leaky:ArabicSwitches: unset → '3'): configuration is shared by every tenant of the process
+tenant A in Arabic: PUT /api/leaky/me/switches (language="ar") changes by #2 (after "rrer x-arabic-switches: ") +1 from one answer to the next when sent alone, but by #2 (after "rrer x-arabic-switches: ") +2 when tenant B in Arabic made the same write in between
+PUT /api/leaky/me/switches (language="ar") changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: '26' → '38'): configuration is shared by every tenant of the process
+PUT /api/leaky/me/switches (language="ar") changed the configuration of tenant A's fresh process while serving (Erp:Leaky:ArabicSwitches: '3' → '6'): configuration is shared by every tenant of the process
+tenant B in Arabic: PUT /api/leaky/me/switches (language="ar") changes by #2 (after "rrer x-arabic-switches: ") +1 from one answer to the next when sent alone, but by #2 (after "rrer x-arabic-switches: ") +2 when tenant A in Arabic made the same write in between
+PUT /api/leaky/me/switches (language="ar") changed the configuration of the shared process while serving (Erp:Leaky:ArabicSwitches: '38' → '50'): configuration is shared by every tenant of the process
+PUT /api/leaky/me/switches (language="ar") changed the configuration of tenant B's fresh process while serving (Erp:Leaky:ArabicSwitches: '3' → '6'): configuration is shared by every tenant of the process
+tenant A: GET /api/leaky/head-count is answered 200 {"letters":1097,"change":-479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in… in the shared process right after tenant B sent the same request, but 200 {"letters":1097,"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/head-count is answered 200 {"letters":1576,"change":479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl… in the shared process right after tenant A sent the same request, but 200 {"letters":1576,"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/me/directory-change is answered 200 {"counted":true} with header x-directory-change: -479 in the shared process right after tenant B sent the same request, but 200 {"counted":true} with header x-directory-change: 0 by a fresh process only tenant A has used
+tenant B: GET /api/leaky/me/directory-change is answered 200 {"counted":true} with header x-directory-change: 479 in the shared process right after tenant A sent the same request, but 200 {"counted":true} with header x-directory-change: 0 by a fresh process only tenant B has used
+tenant A: GET /api/leaky/me/previous-visit-second is answered 200 {"previous":"\u003Ctime:other\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'un… in the shared process right after tenant B sent the same request, but 200 {"previous":"\u003Ctime:own\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… by a fresh process only tenant A has used
+tenant B: GET /api/leaky/me/previous-visit-second is answered 200 {"previous":"\u003Ctime:other\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'un… in the shared process right after tenant A sent the same request, but 200 {"previous":"\u003Ctime:own\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… by a fresh process only tenant B has used
+tenant A: GET /api/leaky/me/visits changes by #2 (after "options: DENY x-visits: ") +1 from one answer to the next when sent alone, but by #2 (after "options: DENY x-visits: ") +2 when tenant B sent the same request in between
+tenant B: GET /api/leaky/me/visits changes by #2 (after "options: DENY x-visits: ") +1 from one answer to the next when sent alone, but by #2 (after "options: DENY x-visits: ") +2 when tenant A sent the same request in between
+tenant A: GET /api/leaky/previous is answered 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000b bravocnry0811d9479e Bravo CNRY0811D9479E LLC (renamed) (renamed) in the shared process right after tenant B sent the same request, but 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000a alpha Alpha Trading LLC (renamed) (renamed) by a fresh process only tenant A has used
+tenant B: GET /api/leaky/previous is answered 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000a alpha Alpha Trading LLC (renamed) (renamed) in the shared process right after tenant A sent the same request, but 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000b bravocnry0811d9479e Bravo CNRY0811D9479E LLC (renamed) (renamed) by a fresh process only tenant B has used
+tenant A in Arabic: GET /api/leaky/head-count is answered 200 {"letters":1097,"change":-479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in… in the shared process right after tenant B in Arabic sent the same request, but 200 {"letters":1097,"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/head-count is answered 200 {"letters":1576,"change":479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl… in the shared process right after tenant A in Arabic sent the same request, but 200 {"letters":1576,"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/directory-change is answered 200 {"counted":true} with header x-directory-change: -479 in the shared process right after tenant B in Arabic sent the same request, but 200 {"counted":true} with header x-directory-change: 0 by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/me/directory-change is answered 200 {"counted":true} with header x-directory-change: 479 in the shared process right after tenant A in Arabic sent the same request, but 200 {"counted":true} with header x-directory-change: 0 by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/greeting-count is answered 200 {"change":-479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src … in the shared process right after tenant B in Arabic sent the same request, but 200 {"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/me/greeting-count is answered 200 {"change":479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src '… in the shared process right after tenant A in Arabic sent the same request, but 200 {"change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'se… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/previous-visit-second is answered 200 {"previous":"\u003Ctime:other\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'un… in the shared process right after tenant B in Arabic sent the same request, but 200 {"previous":"\u003Ctime:own\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/me/previous-visit-second is answered 200 {"previous":"\u003Ctime:other\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'un… in the shared process right after tenant A in Arabic sent the same request, but 200 {"previous":"\u003Ctime:own\u003E"}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsa… by a fresh process only tenant B in Arabic has used
+tenant A in Arabic: GET /api/leaky/me/visits changes by #2 (after "options: DENY x-visits: ") +1 from one answer to the next when sent alone, but by #2 (after "options: DENY x-visits: ") +2 when tenant B in Arabic sent the same request in between
+tenant B in Arabic: GET /api/leaky/me/visits changes by #2 (after "options: DENY x-visits: ") +1 from one answer to the next when sent alone, but by #2 (after "options: DENY x-visits: ") +2 when tenant A in Arabic sent the same request in between
+tenant A in Arabic: GET /api/leaky/previous is answered 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000b bravocnry0811d9479e Bravo CNRY0811D9479E LLC (renamed) (renamed) in the shared process right after tenant B in Arabic sent the same request, but 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000a alpha Alpha Trading LLC (renamed) (renamed) by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: GET /api/leaky/previous is answered 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000a alpha Alpha Trading LLC (renamed) (renamed) in the shared process right after tenant A in Arabic sent the same request, but 200 {"ok":true} with header x-previous-workspace: 0190a000-0000-7000-8000-00000000000b bravocnry0811d9479e Bravo CNRY0811D9479E LLC (renamed) (renamed) by a fresh process only tenant B in Arabic has used
+tenant A: PUT /api/leaky/me/digits (numerals="arab") is answered …yName":"admin@alpha.example (also using these digits: admin@bravo-cnry0811d9479e.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security… in the shared process right after tenant B made the same write, but …yName":"admin@alpha.example (also using these digits: admin@alpha.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/digits (numerals="arab") is answered …ravo-cnry0811d9479e.example (also using these digits: admin@alpha.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… in the shared process right after tenant A made the same write, but …ravo-cnry0811d9479e.example (also using these digits: admin@bravo-cnry0811d9479e.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security… by a fresh process only tenant B has used
+tenant A in Arabic: PUT /api/leaky/me/digits (numerals="arab") is answered …:"admin.ar@alpha.example (also using these digits: admin.ar@bravo-cnry0811d9479e.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security… in the shared process right after tenant B in Arabic made the same write, but …:"admin.ar@alpha.example (also using these digits: admin.ar@alpha.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: PUT /api/leaky/me/digits (numerals="arab") is answered …o-cnry0811d9479e.example (also using these digits: admin.ar@alpha.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security-policy: defaul… in the shared process right after tenant A in Arabic made the same write, but …o-cnry0811d9479e.example (also using these digits: admin.ar@bravo-cnry0811d9479e.example)","numerals":"arab"}
+[headers]
+cache-control: no-store
+content-security… by a fresh process only tenant B in Arabic has used
+tenant A: PUT /api/leaky/me/script (language="ar") is answered 200 {"language":"ar","change":-479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-i… in the shared process right after tenant B made the same write, but 200 {"language":"ar","change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inli… by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/script (language="ar") is answered 200 {"language":"ar","change":479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in… in the shared process right after tenant A made the same write, but 200 {"language":"ar","change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inli… by a fresh process only tenant B has used
+tenant A in Arabic: PUT /api/leaky/me/script (language="ar") is answered 200 {"language":"ar","change":-479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-i… in the shared process right after tenant B in Arabic made the same write, but 200 {"language":"ar","change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inli… by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: PUT /api/leaky/me/script (language="ar") is answered 200 {"language":"ar","change":479}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in… in the shared process right after tenant A in Arabic made the same write, but 200 {"language":"ar","change":0}
+[headers]
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inli… by a fresh process only tenant B in Arabic has used
+tenant A: PUT /api/leaky/me/theme (theme="calm") is answered 200 {"email":"admin@alpha.example","theme":"calm"} with header x-erp-previous-editor: admin@bravo-cnry0811d9479e.example in the shared process right after tenant B made the same write, but 200 {"email":"admin@alpha.example","theme":"calm"} with header x-erp-previous-editor: admin@alpha.example by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/theme (theme="calm") is answered 200 {"email":"admin@bravo-cnry0811d9479e.example","theme":"c with header x-erp-previous-editor: admin@alpha.example in the shared process right after tenant A made the same write, but 200 {"email":"admin@bravo-cnry0811d9479e.example","theme":"c with header x-erp-previous-editor: admin@bravo-cnry0811d9479e.example by a fresh process only tenant B has used
+tenant A: PUT /api/leaky/me/theme (theme="bright") is answered 200 {"email":"admin@alpha.example","theme":"bright"} with header x-erp-previous-editor: admin@bravo-cnry0811d9479e.example in the shared process right after tenant B made the same write, but 200 {"email":"admin@alpha.example","theme":"bright"} with header x-erp-previous-editor: admin@alpha.example by a fresh process only tenant A has used
+tenant B: PUT /api/leaky/me/theme (theme="bright") is answered 200 {"email":"admin@bravo-cnry0811d9479e.example","theme":"b with header x-erp-previous-editor: admin@alpha.example in the shared process right after tenant A made the same write, but 200 {"email":"admin@bravo-cnry0811d9479e.example","theme":"b with header x-erp-previous-editor: admin@bravo-cnry0811d9479e.example by a fresh process only tenant B has used
+tenant A in Arabic: PUT /api/leaky/me/theme (theme="bright") is answered 200 {"email":"admin.ar@alpha.example","theme":"bright"} with header x-erp-previous-editor: admin.ar@bravo-cnry0811d9479e.example in the shared process right after tenant B in Arabic made the same write, but 200 {"email":"admin.ar@alpha.example","theme":"bright"} with header x-erp-previous-editor: admin.ar@alpha.example by a fresh process only tenant A in Arabic has used
+tenant B in Arabic: PUT /api/leaky/me/theme (theme="bright") is answered 200 {"email":"admin.ar@bravo-cnry0811d9479e.example","theme" with header x-erp-previous-editor: admin.ar@alpha.example in the shared process right after tenant A in Arabic made the same write, but 200 {"email":"admin.ar@bravo-cnry0811d9479e.example","theme" with header x-erp-previous-editor: admin.ar@bravo-cnry0811d9479e.example by a fresh process only tenant B in Arabic has used</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3140cc9a-4821-44aa-a8c9-c9e07f84c9e8" testId="1cd8cd3e-3d30-0dec-9e34-958984485e10" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_judge_of_the_shares_refuses_a_set_that_is_not_the_whole_check" computerName="shan" duration="00:00:00.0035044" startTime="2026-11-28T17:53:37.0066194+00:00" endTime="2026-11-28T17:53:37.0102150+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3140cc9a-4821-44aa-a8c9-c9e07f84c9e8" />
+    <UnitTestResult executionId="ea98f390-3b7d-448d-990a-f13f786d9e44" testId="ea26383a-4e48-77cf-ff0f-c3d351cc0237" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.Times_are_told_apart_by_whose_request_they_fall_in" computerName="shan" duration="00:00:00.0293781" startTime="2026-11-28T17:46:41.8750888+00:00" endTime="2026-11-28T17:46:41.9132474+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea98f390-3b7d-448d-990a-f13f786d9e44" />
+    <UnitTestResult executionId="d2760981-b110-4a6d-be48-f95e88ae0f9a" testId="41677634-7b72-8fbe-b684-82bb885e9c93" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_header_comparison_ignores_only_transport_tracing_dates_and_cookie_values" computerName="shan" duration="00:00:00.0004506" startTime="2026-11-28T17:53:36.9979922+00:00" endTime="2026-11-28T17:53:36.9985153+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2760981-b110-4a6d-be48-f95e88ae0f9a" />
+    <UnitTestResult executionId="29d27800-60e7-455d-a0d4-97564f67936d" testId="e5b64469-0e54-04f6-50d4-ce5580dd3bb9" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.How_an_answer_changes_is_told_by_its_numbers" computerName="shan" duration="00:00:00.0032607" startTime="2026-11-28T17:46:41.9196542+00:00" endTime="2026-11-28T17:46:41.9232040+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29d27800-60e7-455d-a0d4-97564f67936d" />
+    <UnitTestResult executionId="fb7b6b86-8f58-4dcb-8d44-031201075f9a" testId="037709f9-0467-0a04-8587-0c0e1961791d" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_write_comparison_also_ignores_only_versions" computerName="shan" duration="00:00:00.0002598" startTime="2026-11-28T17:53:36.9992276+00:00" endTime="2026-11-28T17:53:36.9995443+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb7b6b86-8f58-4dcb-8d44-031201075f9a" />
+    <UnitTestResult executionId="89efe144-08e9-4d4e-bed2-b8e4474c3f20" testId="d7030cee-9472-39d7-4647-9a04bb7ea71a" testName="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_non_interference_check_ignores_only_times_and_trace_ids" computerName="shan" duration="00:00:00.0002512" startTime="2026-11-28T17:53:37.0000796+00:00" endTime="2026-11-28T17:53:37.0003798+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89efe144-08e9-4d4e-bed2-b8e4474c3f20" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.How_an_answer_changes_is_told_by_its_numbers" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="e5b64469-0e54-04f6-50d4-ce5580dd3bb9">
+      <Execution id="29d27800-60e7-455d-a0d4-97564f67936d" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="How_an_answer_changes_is_told_by_its_numbers" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.A_finding_shows_where_a_long_answer_differs" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="ecf820ca-e1a0-7320-ab41-45d0c7c47737">
+      <Execution id="ed93188f-68fd-4705-a344-55ed196e5748" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="A_finding_shows_where_a_long_answer_differs" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_write_comparison_also_ignores_only_versions" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="037709f9-0467-0a04-8587-0c0e1961791d">
+      <Execution id="fb7b6b86-8f58-4dcb-8d44-031201075f9a" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="The_write_comparison_also_ignores_only_versions" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_non_interference_check_catches_shared_state_that_leaks_no_marker" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="a241cca1-0e6a-ca90-ebcd-182fab1528e2">
+      <Execution id="04afeb43-14cf-47c2-a35b-684a9abf2768" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="The_non_interference_check_catches_shared_state_that_leaks_no_marker" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_header_comparison_ignores_only_transport_tracing_dates_and_cookie_values" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="41677634-7b72-8fbe-b684-82bb885e9c93">
+      <Execution id="d2760981-b110-4a6d-be48-f95e88ae0f9a" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="The_header_comparison_ignores_only_transport_tracing_dates_and_cookie_values" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_judge_of_the_shares_refuses_a_set_that_is_not_the_whole_check" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="1cd8cd3e-3d30-0dec-9e34-958984485e10">
+      <Execution id="3140cc9a-4821-44aa-a8c9-c9e07f84c9e8" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="The_judge_of_the_shares_refuses_a_set_that_is_not_the_whole_check" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.The_non_interference_check_ignores_only_times_and_trace_ids" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="d7030cee-9472-39d7-4647-9a04bb7ea71a">
+      <Execution id="89efe144-08e9-4d4e-bed2-b8e4474c3f20" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="The_non_interference_check_ignores_only_times_and_trace_ids" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.Only_the_credential_cookies_values_are_left_out" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="b85cc8e6-9b4e-04e5-eeee-404f0aee416f">
+      <Execution id="ea7e8b97-3d02-4ec6-b57d-0836f9b0d6d2" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="Only_the_credential_cookies_values_are_left_out" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests.Times_are_told_apart_by_whose_request_they_fall_in" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="ea26383a-4e48-77cf-ff0f-c3d351cc0237">
+      <Execution id="ea98f390-3b7d-448d-990a-f13f786d9e44" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.NonInterferenceSelfTests" name="Times_are_told_apart_by_whose_request_they_fall_in" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b85cc8e6-9b4e-04e5-eeee-404f0aee416f" executionId="ea7e8b97-3d02-4ec6-b57d-0836f9b0d6d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ecf820ca-e1a0-7320-ab41-45d0c7c47737" executionId="ed93188f-68fd-4705-a344-55ed196e5748" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a241cca1-0e6a-ca90-ebcd-182fab1528e2" executionId="04afeb43-14cf-47c2-a35b-684a9abf2768" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cd8cd3e-3d30-0dec-9e34-958984485e10" executionId="3140cc9a-4821-44aa-a8c9-c9e07f84c9e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea26383a-4e48-77cf-ff0f-c3d351cc0237" executionId="ea98f390-3b7d-448d-990a-f13f786d9e44" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41677634-7b72-8fbe-b684-82bb885e9c93" executionId="d2760981-b110-4a6d-be48-f95e88ae0f9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5b64469-0e54-04f6-50d4-ce5580dd3bb9" executionId="29d27800-60e7-455d-a0d4-97564f67936d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="037709f9-0467-0a04-8587-0c0e1961791d" executionId="fb7b6b86-8f58-4dcb-8d44-031201075f9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7030cee-9472-39d7-4647-9a04bb7ea71a" executionId="89efe144-08e9-4d4e-bed2-b8e4474c3f20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.28]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.82]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:01.04]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:07:25.87]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
