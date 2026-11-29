@@ -42,7 +42,8 @@ public sealed record ImportFieldsDto(
     long MaxFileBytes,
     int MaxRows,
     int MaxColumns,
-    [property: Description("The path of the list of these records.")] string? ListPath);
+    [property: Description("The path of the list of these records.")] string? ListPath,
+    [property: Description("True when the caller may also change records already there, so an import may update them (onDuplicate=update); false: the screen leaves that choice out and a run asking for it is refused with 403.")] bool CanUpdate = false);
 
 /// <summary>One column of the uploaded file and the field it fills.</summary>
 public sealed record ImportColumnDto(
@@ -202,7 +203,8 @@ internal static class ImportEndpoints
         var language = Languages.ForRequest(http);
         var fields = await ImportEngine.FieldsAsync(type, http.RequestServices, cancellationToken);
         return TypedResults.Ok(new ImportFieldsDto([.. fields.Select(f => ToDto(f, language))], type.OneOfRequired ?? [], ["csv", "xlsx"],
-            ImportLimits.MaxFileBytes, ImportLimits.MaxRows, ImportLimits.MaxColumns, type.ListPath));
+            ImportLimits.MaxFileBytes, ImportLimits.MaxRows, ImportLimits.MaxColumns, type.ListPath,
+            type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission)));
     }
 
     private static ImportFieldDto ToDto(ImportFieldInfo f, string language) =>
@@ -428,6 +430,12 @@ internal static class ImportEndpoints
         {
             return validator.ToResult();
         }
+        // Changing records already there is an update: the run endpoint only guards creating, so the record kind's update permission is checked here.
+        var updateAllowed = type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission);
+        if (onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed)
+        {
+            return Problems.Forbidden(http);
+        }
         if (session.Status == ImportStatus.Running)
         {
             return Problems.Conflict(http, "importRunning");
@@ -546,11 +554,11 @@ internal static class ImportEndpoints
         {
             // A small file is processed while the person waits: no background job is needed for a few seconds' work.
             var file = await db.ImportFiles.SingleAsync(f => f.SessionId == id, cancellationToken);
-            await ImportRunner.RunAsync(http.RequestServices, db, session, file, null, cancellationToken);
+            await ImportRunner.RunAsync(http.RequestServices, db, session, file, null, cancellationToken, updateAllowed);
             return TypedResults.Ok(ToDto(type, session, fields, file.ErrorReport is not null, language));
         }
         var label = new JobText(session.FileName, session.FileName);
-        var ticket = await jobs.EnqueueAsync(new JobRequest(ImportJobHandler.TypeKey, new { sessionId = session.Id }, label, Priority: 0, Source: JobSource.Module), cancellationToken);
+        var ticket = await jobs.EnqueueAsync(new JobRequest(ImportJobHandler.TypeKey, new { sessionId = session.Id, updateAllowed }, label, Priority: 0, Source: JobSource.Module), cancellationToken);
         session.JobId = ticket.Id;
         await db.SaveChangesAsync(cancellationToken);
         var hasFile = (await HasErrorFilesAsync(db, [session], cancellationToken)).Contains(id);

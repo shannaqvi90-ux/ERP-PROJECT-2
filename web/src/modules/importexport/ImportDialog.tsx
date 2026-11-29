@@ -258,7 +258,7 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
                   <select value={onDuplicate} onChange={(e) => setOnDuplicate(e.target.value as "create" | "skip" | "update")} disabled={busy || running} data-testid="import-on-duplicate">
                     <option value="create">{t("importexport.import.duplicate.create")}</option>
                     <option value="skip">{t("importexport.import.duplicate.skip")}</option>
-                    <option value="update">{t("importexport.import.duplicate.update")}</option>
+                    {fields?.canUpdate && <option value="update">{t("importexport.import.duplicate.update")}</option>}
                   </select>
                 </label>
               </>

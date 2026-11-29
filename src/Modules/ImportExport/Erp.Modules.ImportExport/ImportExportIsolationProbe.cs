@@ -49,6 +49,19 @@ internal sealed class ImportExportIsolationProbe : IIsolationProbe
             }
             attempts++;
             using var exports = await victim.GetAsync("/api/importexport/tenant-exports", cancellationToken);
+            if (exports.IsSuccessStatusCode)
+            {
+                // Tenant B downloads its own finished export first, so the attack meets a file that has been fetched (a cached copy, a
+                // download count, a stream kept per id) and not only one nobody has opened. The download changes only B's own export.
+                using var document = System.Text.Json.JsonDocument.Parse(await exports.Content.ReadAsStringAsync(cancellationToken));
+                foreach (var item in document.RootElement.GetProperty("items").EnumerateArray()
+                    .Where(i => i.GetProperty("status").GetString() == "succeeded" && i.TryGetProperty("downloadable", out var can) && can.ValueKind == System.Text.Json.JsonValueKind.True).Take(1))
+                {
+                    attempts++;
+                    using var download = await victim.PostAsync($"/api/importexport/tenant-exports/{item.GetProperty("id").GetGuid()}/download", null, cancellationToken);
+                    _ = await download.Content.ReadAsByteArrayAsync(cancellationToken);
+                }
+            }
         }
 
         foreach (var id in context.VictimIds.Append(context.VictimTenantId).Distinct())

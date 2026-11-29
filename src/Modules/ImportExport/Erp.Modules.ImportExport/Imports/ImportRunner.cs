@@ -23,7 +23,7 @@ internal static class ImportRunner
     public const int InlineRows = 5000;
 
     public static async Task RunAsync(IServiceProvider services, ImportExportDbContext db, ImportSession session, ImportFile file,
-        Func<int, JobText, Task>? report, CancellationToken cancellationToken)
+        Func<int, JobText, Task>? report, CancellationToken cancellationToken, bool updateAllowed = false)
     {
         var catalog = services.GetRequiredService<ModuleCatalog>();
         var strings = services.GetRequiredService<StringCatalog>();
@@ -32,6 +32,14 @@ internal static class ImportRunner
         if (type is null)
         {
             await FailAsync(db, session, strings, "importUnknownType", cancellationToken);
+            return;
+        }
+
+        // Updating records already there needs the update permission, which the run endpoint checked and passed on; a run that
+        // asks for it without that is refused here too, before any row is read, so no other way in can change records through a file.
+        if (session.OnDuplicate == ImportOnDuplicate.Update && !session.DryRun && !updateAllowed)
+        {
+            await FailAsync(db, session, strings, "importUpdateDenied", cancellationToken);
             return;
         }
 
