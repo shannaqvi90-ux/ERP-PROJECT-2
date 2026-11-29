@@ -238,6 +238,7 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         Assert.Equal(22, all.Count);
         Assert.Equal(11, all.TakeWhile(r => r.GetProperty("workingCompany").GetBoolean()).Count());
         var order = all.Single(r => r.GetProperty("documentType").GetString() == "purchasing.order" && r.GetProperty("workingCompany").GetBoolean());
+        // The list names the kind of document (the company is its own column); the audit label adds the company.
         Assert.Equal(("Purchase order", "أمر شراء", "PO-{YYYY}-", 5, "yearly", false, false),
             (order.GetProperty("nameEn").GetString(), order.GetProperty("nameAr").GetString(), order.GetProperty("prefix").GetString(), order.GetProperty("padding").GetInt32(),
                 order.GetProperty("reset").GetString(), order.GetProperty("gapless").GetBoolean(), order.GetProperty("perBranch").GetBoolean()));
@@ -327,8 +328,8 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
             "SELECT record_label || ' | ' || record_label_ar FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'counters' AND changes ? 'next_value' ORDER BY occurred_at DESC LIMIT 1");
         Assert.Contains("Supplier bill", label, StringComparison.Ordinal);
         Assert.Contains("فاتورة مورد", label, StringComparison.Ordinal);
-        // Product text only: no company name is copied into the label.
-        Assert.DoesNotContain(" · ", label, StringComparison.Ordinal);
+        // The label names the company too (one sequence per company and document type).
+        Assert.Matches(@"Supplier bill · .+ \| فاتورة مورد · .+", label);
         // The recorded changes hold no name column: the names are for the heading, not data.
         Assert.Equal(0, await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND (changes ? 'name_en' OR changes ? 'name_ar' OR changes ? 'code')"));
     }
