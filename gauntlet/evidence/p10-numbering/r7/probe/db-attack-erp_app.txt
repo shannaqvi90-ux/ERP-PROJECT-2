@@ -1,0 +1,47 @@
+-- no tenant bound
+count
+0
+(1 row)
+count
+0
+(1 row)
+count
+0
+(1 row)
+-- tenant A bound without tx stamp (outside tx)
+set_config
+0190a000-0000-7000-8000-000000000001
+(1 row)
+count
+0
+(1 row)
+-- tenant A bound inside a transaction like the app
+BEGIN
+set_config|set_config|set_config|set_config|set_config|set_config
+0190a000-0000-7000-8000-000000000001|1795908009.076239|all||1795908009.076239|
+(1 row)
+tenant_id|count
+0190a000-0000-7000-8000-000000000001|44
+(1 row)
+tenant_id|count
+0190a000-0000-7000-8000-000000000001|10
+(1 row)
+tenant_id|count
+0190a000-0000-7000-8000-000000000001|33
+(1 row)
+UPDATE 0
+DELETE 0
+ERROR:  permission denied for table issued_numbers
+ROLLBACK
+BEGIN
+set_config|set_config|set_config|set_config|set_config|set_config
+0190a000-0000-7000-8000-000000000001|1795908009.081587|all||1795908009.081587|
+(1 row)
+ERROR:  new row violates row-level security policy for table "sequences"
+ROLLBACK
+BEGIN
+set_config|set_config|set_config|set_config|set_config|set_config
+0190a000-0000-7000-8000-000000000001|1795908009.083681|all||1795908009.083681|
+(1 row)
+ERROR:  permission denied for table issued_numbers
+ROLLBACK

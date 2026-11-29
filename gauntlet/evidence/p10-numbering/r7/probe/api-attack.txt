@@ -1,0 +1,35 @@
+A list 200 44 total 44 | B list 200 22 total 22 | overlap 0
+B companies {'GSF-RAK', 'GSF-SHJ'}
+A GET B accounting.journal 404 PUT 404
+A GET B inventory.delivery 404 PUT 404
+A GET B inventory.receipt 404 PUT 404
+A GET B payments.payment 404 PUT 404
+A GET B payments.receipt 404 PUT 404
+A GET B purchasing.bill 404 PUT 404
+B rows changed by A: 0
+A list companyId=018f6605-b084-7dfc-b078-31a98ef2073a 200 B ids in answer: 0
+A list tenantId=x 200 B ids in answer: 0
+A list filter=companyCode%20eq%20%27GSF-RAK%27 200 B ids in answer: 0
+A list search=GSF-RAK 200 B ids in answer: 0
+A list filter=id%20eq%20%2701a22474-15d9-7316-ad76-0e106ab21a21%27 400 B ids in answer: 0
+header X-Erp-Company GET B id 404 list B ids 0
+header X-Company-Id GET B id 404 list B ids 0
+header X-Erp-Tenant GET B id 404 list B ids 0
+header X-Tenant-Id GET B id 404 list B ids 0
+header X-Erp-Workspace GET B id 404 list B ids 0
+header X-Workspace GET B id 404 list B ids 0
+header X-Erp-Branch GET B id 404 list B ids 0
+export /api/reports/lists/numbering.sequences?format=csv 200 3867 B markers: []
+export /api/reports/lists/numbering.sequences?format=csv&language=ar 200 4940 B markers: []
+export /api/reports/lists/numbering.sequences?format=xlsx 200 4274 B markers: []
+export /api/reports/lists/numbering.sequences?format=xlsx&language=ar 200 4451 B markers: []
+export /api/reports/lists/numbering.sequences?format=pdf 200 18663 B markers: []
+export /api/reports/lists/numbering.sequences?format=pdf&language=ar 200 47271 B markers: []
+export /api/reports/lists/numbering.sequences?format=json 200 16041 B markers: []
+export /api/reports/lists/numbering.sequences?format=json&language=ar 200 17518 B markers: []
+A audit record of B seq 200 | A audit log search B id 200 0
+A audit record of B seq 200 | A audit log search B id 200 0
+A audit record of B seq 200 | A audit log search B id 200 0
+viewer list 200 get 200 put 403 export 200
+noaccess list 403 get 403 put 403 export 403
+anonymous list 401 get 401 put 401 export 401

@@ -1,0 +1,9 @@
+tax invoice AUH: INV-{YYYY}- yearly INV-2026-00094
+literal year never: (200, 'INV-2026-')
+monthly without MM: (400, {'reset': [{'code': 'numberingMonthlyNeedsMonth', 'message': 'Numbers that start again every month need the year and the month in the prefix or suffix ({YYYY} or {YY}, and {MM}).'}]})
+padding 13: (400, {'padding': [{'code': 'numberingPadding', 'message': 'Choose from 1 to 12 digits.'}]})
+bad chars: (400, {'prefix': [{'code': 'numberingCharacters', 'message': 'Use letters A to Z, digits and the separators - / . _ # only.'}], 'reset': [{'code': 'numberingYearlyNeedsYear', 'message': "Numbers that start again every year need the year in the prefix or suffix ({YYYY} or {YY}), or this year's numbers would repeat last year's."}]})
+unknown token: (400, {'prefix': [{'code': 'numberingToken', 'message': 'Use only the tokens {YYYY}, {YY}, {MM} and {BRANCH} between braces.'}], 'reset': [{'code': 'numberingYearlyNeedsYear', 'message': "Numbers that start again every year need the year in the prefix or suffix ({YYYY} or {YY}), or this year's numbers would repeat last year's."}]})
+next below issued (QT DXB): (400, {'nextValue': [{'code': 'numberingNextNumberBelowIssued', 'message': 'Number 411 has already been given. Enter a number above it.'}]})
+stale version: 409
+gapless off on tax: (400, {'gapless': [{'code': 'numberingTaxGapless', 'message': 'A tax invoice or tax credit note sequence never skips a number: this cannot be turned off.'}]})
