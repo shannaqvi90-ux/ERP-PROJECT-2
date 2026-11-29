@@ -1,0 +1,21 @@
+import { open, OUT } from "./lib.mjs";
+const { browser, page, errors } = await open({ colorScheme: "light" });
+await page.goto("http://localhost:8069/web/login");
+await page.fill("input[name=login]", "arabic.reporter"); await page.fill("input[name=password]", "arabic.reporter");
+await page.click("button[type=submit]");
+await page.waitForTimeout(3000);
+await page.goto("http://localhost:8069/odoo/contacts?view_type=list");
+await page.waitForTimeout(6000);
+await page.addStyleTag({ content: ".o_main_navbar .o_menu_brand, .o_navbar_apps_menu, img[src*=logo]{visibility:hidden!important}" });
+const r = await page.evaluate(() => {
+  const cells = [...document.querySelectorAll("td")];
+  const cut = cells.filter(c => c.scrollWidth > c.clientWidth + 1 && c.innerText.trim());
+  return { dir: document.documentElement.dir, lang: document.documentElement.lang, cells: cells.length, cut: cut.length, headers: [...document.querySelectorAll("th")].map(h => h.innerText.trim()).filter(Boolean), url: location.href };
+});
+console.log(JSON.stringify(r), errors);
+await page.screenshot({ path: `${OUT}/odoo-list-ar.jpg`, type: "jpeg", quality: 70 });
+await page.locator("td.o_data_cell").first().click(); await page.waitForTimeout(4000);
+await page.screenshot({ path: `${OUT}/odoo-form-ar.jpg`, type: "jpeg", quality: 70 });
+const f = await page.evaluate(() => ({ cut: [...document.querySelectorAll(".o_form_view input, .o_form_view span, .o_form_view label")].filter(e => e.scrollWidth > e.clientWidth + 1 && (e.value || e.innerText || "").trim()).map(e => (e.value || e.innerText).slice(0, 30)) }));
+console.log(JSON.stringify(f));
+await browser.close();

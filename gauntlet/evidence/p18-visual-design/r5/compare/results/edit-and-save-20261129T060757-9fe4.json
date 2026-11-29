@@ -1,0 +1,1824 @@
+{
+  "schema": 1,
+  "run_id": "edit-and-save-20261129T060757-9fe4",
+  "instrument": 12,
+  "task": "edit-and-save",
+  "task_title": "Edit a record and save it",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Change the contact's phone number to +971 50 555 0199 and save.",
+  "done_when": "The form shows the saved record; the back end holds the new phone number.",
+  "started_at": "2026-11-29T06:07:57.587Z",
+  "finished_at": "2026-11-29T06:08:28.390Z",
+  "environment": {
+    "base_url": "http://localhost:21850",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 2,
+    "keystrokes": 9,
+    "clicks": 1,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 0,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 0.303,
+    "system_wait_seconds": 0.056,
+    "human_seconds": 5.57,
+    "human_plus_wait_seconds": 5.626,
+    "klm_operator_counts": {
+      "K": 9,
+      "P": 1,
+      "B": 2,
+      "H": 1,
+      "M": 1
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "phone field (selects the number after +971)",
+      "keystrokes": 0,
+      "at": 0.041,
+      "took": 0.048,
+      "began": 0.001,
+      "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "type",
+      "label": "new number (its last digit saves)",
+      "keystrokes": 9,
+      "at": 0.1,
+      "took": 0.132,
+      "text": "505550199",
+      "same_field": true,
+      "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+      "chain": true
+    }
+  ],
+  "waits": [
+    {
+      "label": "saved",
+      "at": 0.233,
+      "seconds": 0.056
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "91c69ca43ecde9d3.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p18-visual-design/r5/compare/blind/shots/91c69ca43ecde9d3.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "3eec909062f93d23.jpg",
+      "at": 0.303,
+      "path": "../../evidence-staging/p18-visual-design/r5/compare/blind/shots/3eec909062f93d23.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "saved": "+971 50 555 0199",
+      "shown": "+971 50 555 0199",
+      "record": "company ALN-DXB"
+    }
+  },
+  "path_notes": "national: Click the phone field > type 505550199, the number after the +971 the field keeps (the last digit saves) | compact: Click the phone field > type +971505550199 (the field groups it; the last digit saves) | spaced: Click the phone field > type +971 50 555 0199 as written (the last digit saves) | code: Click the phone field > type 971505550199 (twelve keys, none shifted; the field takes the code typed again and groups it; the last digit saves)",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/edit-and-save.mjs",
+    "sha256": "66ef437d58642014f2a2c6b236c49cf1140d8fce359adc827d5f3b019f07a6b1"
+  },
+  "task_notes": "Clean-up puts the original number back through the back end.",
+  "error": null,
+  "start_state": {
+    "kind": "record",
+    "opened_by_sign_in": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+    "path": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+    "query": "",
+    "fragment": "",
+    "fields": 23,
+    "filled": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "legalNameEn",
+        "password": false,
+        "value_length": 19,
+        "value": "Al Noor Trading LLC"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "legalNameAr",
+        "password": false,
+        "value_length": 24,
+        "value": "شركة النور للتجارة ذ.م.م"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "code",
+        "password": false,
+        "value_length": 7,
+        "value": "ALN-DXB"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "tradeLicenceNumber",
+        "password": false,
+        "value_length": 10,
+        "value": "DED-604112"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "tradeLicenceAuthority",
+        "password": false,
+        "value_length": 39,
+        "value": "Dubai Department of Economy and Tourism"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "taxRegistrationNumber",
+        "password": false,
+        "value_length": 15,
+        "value": "100123456700003"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "baseCurrency",
+        "password": false,
+        "value_length": 3,
+        "value": "AED"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "_r_a_",
+        "password": false,
+        "value_length": 7,
+        "value": "January"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "fiscalYearStartDay",
+        "password": false,
+        "value_length": 1,
+        "value": "1"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "addressLine1",
+        "password": false,
+        "value_length": 35,
+        "value": "Office 1204, Al Maktoum Road, Deira"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "city",
+        "password": false,
+        "value_length": 5,
+        "value": "Dubai"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "poBox",
+        "password": false,
+        "value_length": 5,
+        "value": "11542"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "_r_i_",
+        "password": false,
+        "value_length": 20,
+        "value": "United Arab Emirates"
+      },
+      {
+        "tag": "textarea",
+        "type": "textarea",
+        "name": "addressAr",
+        "password": false,
+        "value_length": 35,
+        "value": "مكتب 1204، شارع آل مكتوم، ديرة، دبي"
+      },
+      {
+        "tag": "input",
+        "type": "tel",
+        "name": "phone",
+        "password": false,
+        "value_length": 15,
+        "value": "+971 4 221 5500"
+      },
+      {
+        "tag": "input",
+        "type": "email",
+        "name": "email",
+        "password": false,
+        "value_length": 27,
+        "value": "accounts.aln-dxb@example.ae"
+      },
+      {
+        "tag": "input",
+        "type": "url",
+        "name": "website",
+        "password": false,
+        "value_length": 22,
+        "value": "https://www.example.ae"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "branchNameEn",
+        "password": false,
+        "value_length": 22,
+        "value": "Al Noor Trading LLC - "
+      }
+    ],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 5,
+      "longest_pause_seconds": 0.003,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.035,
+      "verified": true
+    },
+    {
+      "requests": 5,
+      "longest_pause_seconds": 0.004,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.033,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 2,
+    "first": [
+      "GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 (fetch)",
+      "GET /api/tenancy/companies (fetch)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "33360cc43fabf49b",
+    "elements": 835
+  },
+  "screen_after_verify": {
+    "sha256": "33360cc43fabf49b",
+    "elements": 835,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 2,
+    "requests": 5,
+    "longest_pause_seconds": 0.003,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.04
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 2,
+    "reads_after": 2,
+    "read_both_times": 2,
+    "read_before": [
+      "GET /api/tenancy/companies",
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+    ],
+    "read_after": [
+      "GET /api/tenancy/companies",
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+    ],
+    "changed": [
+      "GET /api/tenancy/companies",
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+    ],
+    "changed_parts": {
+      "GET /api/tenancy/companies": [
+        "items.0.version"
+      ],
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+        "phone",
+        "updatedAt",
+        "version"
+      ]
+    },
+    "gained_entered_value": [
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+    ],
+    "end_state": [
+      "GET /api/tenancy/companies/* [phone]"
+    ],
+    "end_state_changed": {
+      "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+        "phone"
+      ]
+    },
+    "end_state_gained": [
+      "+971 50 555 0199"
+    ],
+    "writes_sent": [
+      "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+    ],
+    "writes_caused": [
+      {
+        "write": "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "at": 0.22758866399999533,
+        "by_step": 2,
+        "browser_record": {
+          "caused": true,
+          "by_step": 2,
+          "chain_seconds": 0.003,
+          "chain": [
+            "input of step 2"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 13,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 0.305,
+      "by_step": 2,
+      "chain": [
+        "a task the page's own task posted",
+        "the answer to GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 after 0.015 s",
+        "a task the page's own task posted",
+        "a task the page's own task posted"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "national",
+  "best_path_per_metric": {
+    "steps": "national",
+    "keystrokes": "national",
+    "machine_seconds": "national",
+    "human_seconds": "national",
+    "human_plus_wait_seconds": "national"
+  },
+  "counts_path": "national",
+  "variants": [
+    {
+      "id": "national",
+      "path": "Click the phone field > type 505550199, the number after the +971 the field keeps (the last digit saves)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 2,
+        "keystrokes": 9,
+        "clicks": 1,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.303,
+        "system_wait_seconds": 0.056,
+        "human_seconds": 5.57,
+        "human_plus_wait_seconds": 5.626,
+        "klm_operator_counts": {
+          "K": 9,
+          "P": 1,
+          "B": 2,
+          "H": 1,
+          "M": 1
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "phone field (selects the number after +971)",
+          "keystrokes": 0,
+          "at": 0.041,
+          "took": 0.048,
+          "began": 0.001,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "new number (its last digit saves)",
+          "keystrokes": 9,
+          "at": 0.1,
+          "took": 0.132,
+          "text": "505550199",
+          "same_field": true,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "saved",
+          "at": 0.233,
+          "seconds": 0.056
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "saved": "+971 50 555 0199",
+          "shown": "+971 50 555 0199",
+          "record": "company ALN-DXB"
+        }
+      },
+      "start_state": {
+        "kind": "record",
+        "opened_by_sign_in": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "path": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "query": "",
+        "fragment": "",
+        "fields": 23,
+        "filled": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameEn",
+            "password": false,
+            "value_length": 19,
+            "value": "Al Noor Trading LLC"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameAr",
+            "password": false,
+            "value_length": 24,
+            "value": "شركة النور للتجارة ذ.م.م"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "code",
+            "password": false,
+            "value_length": 7,
+            "value": "ALN-DXB"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceNumber",
+            "password": false,
+            "value_length": 10,
+            "value": "DED-604112"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceAuthority",
+            "password": false,
+            "value_length": 39,
+            "value": "Dubai Department of Economy and Tourism"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "taxRegistrationNumber",
+            "password": false,
+            "value_length": 15,
+            "value": "100123456700003"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "baseCurrency",
+            "password": false,
+            "value_length": 3,
+            "value": "AED"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_a_",
+            "password": false,
+            "value_length": 7,
+            "value": "January"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "fiscalYearStartDay",
+            "password": false,
+            "value_length": 1,
+            "value": "1"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "addressLine1",
+            "password": false,
+            "value_length": 35,
+            "value": "Office 1204, Al Maktoum Road, Deira"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "city",
+            "password": false,
+            "value_length": 5,
+            "value": "Dubai"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "poBox",
+            "password": false,
+            "value_length": 5,
+            "value": "11542"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_i_",
+            "password": false,
+            "value_length": 20,
+            "value": "United Arab Emirates"
+          },
+          {
+            "tag": "textarea",
+            "type": "textarea",
+            "name": "addressAr",
+            "password": false,
+            "value_length": 35,
+            "value": "مكتب 1204، شارع آل مكتوم، ديرة، دبي"
+          },
+          {
+            "tag": "input",
+            "type": "tel",
+            "name": "phone",
+            "password": false,
+            "value_length": 15,
+            "value": "+971 4 221 5500"
+          },
+          {
+            "tag": "input",
+            "type": "email",
+            "name": "email",
+            "password": false,
+            "value_length": 27,
+            "value": "accounts.aln-dxb@example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "url",
+            "name": "website",
+            "password": false,
+            "value_length": 22,
+            "value": "https://www.example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "branchNameEn",
+            "password": false,
+            "value_length": 22,
+            "value": "Al Noor Trading LLC - "
+          }
+        ],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.035,
+          "verified": true
+        },
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.004,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.033,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 2,
+        "first": [
+          "GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 (fetch)",
+          "GET /api/tenancy/companies (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "33360cc43fabf49b",
+        "elements": 835
+      },
+      "screen_after_verify": {
+        "sha256": "33360cc43fabf49b",
+        "elements": 835,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 2,
+        "requests": 5,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.04
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 2,
+        "reads_after": 2,
+        "read_both_times": 2,
+        "read_before": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "read_after": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed_parts": {
+          "GET /api/tenancy/companies": [
+            "items.0.version"
+          ],
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone",
+            "updatedAt",
+            "version"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "end_state": [
+          "GET /api/tenancy/companies/* [phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone"
+          ]
+        },
+        "end_state_gained": [
+          "+971 50 555 0199"
+        ],
+        "writes_sent": [
+          "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "writes_caused": [
+          {
+            "write": "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+            "at": 0.22758866399999533,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.003,
+              "chain": [
+                "input of step 2"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 13,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.305,
+          "by_step": 2,
+          "chain": [
+            "a task the page's own task posted",
+            "the answer to GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 after 0.015 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "compact",
+      "path": "Click the phone field > type +971505550199 (the field groups it; the last digit saves)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 2,
+        "keystrokes": 14,
+        "clicks": 1,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.329,
+        "system_wait_seconds": 0.024,
+        "human_seconds": 6.97,
+        "human_plus_wait_seconds": 6.994,
+        "klm_operator_counts": {
+          "K": 14,
+          "P": 1,
+          "B": 2,
+          "H": 1,
+          "M": 1
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "phone field (selects the number after +971)",
+          "keystrokes": 0,
+          "at": 0.044,
+          "took": 0.056,
+          "began": 0.001,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "new number (its last digit saves)",
+          "keystrokes": 14,
+          "at": 0.114,
+          "took": 0.179,
+          "text": "+971505550199",
+          "same_field": true,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "saved",
+          "at": 0.294,
+          "seconds": 0.024
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "saved": "+971 50 555 0199",
+          "shown": "+971 50 555 0199",
+          "record": "company ALN-DXB"
+        }
+      },
+      "start_state": {
+        "kind": "record",
+        "opened_by_sign_in": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "path": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "query": "",
+        "fragment": "",
+        "fields": 23,
+        "filled": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameEn",
+            "password": false,
+            "value_length": 19,
+            "value": "Al Noor Trading LLC"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameAr",
+            "password": false,
+            "value_length": 24,
+            "value": "شركة النور للتجارة ذ.م.م"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "code",
+            "password": false,
+            "value_length": 7,
+            "value": "ALN-DXB"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceNumber",
+            "password": false,
+            "value_length": 10,
+            "value": "DED-604112"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceAuthority",
+            "password": false,
+            "value_length": 39,
+            "value": "Dubai Department of Economy and Tourism"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "taxRegistrationNumber",
+            "password": false,
+            "value_length": 15,
+            "value": "100123456700003"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "baseCurrency",
+            "password": false,
+            "value_length": 3,
+            "value": "AED"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_a_",
+            "password": false,
+            "value_length": 7,
+            "value": "January"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "fiscalYearStartDay",
+            "password": false,
+            "value_length": 1,
+            "value": "1"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "addressLine1",
+            "password": false,
+            "value_length": 35,
+            "value": "Office 1204, Al Maktoum Road, Deira"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "city",
+            "password": false,
+            "value_length": 5,
+            "value": "Dubai"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "poBox",
+            "password": false,
+            "value_length": 5,
+            "value": "11542"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_i_",
+            "password": false,
+            "value_length": 20,
+            "value": "United Arab Emirates"
+          },
+          {
+            "tag": "textarea",
+            "type": "textarea",
+            "name": "addressAr",
+            "password": false,
+            "value_length": 35,
+            "value": "مكتب 1204، شارع آل مكتوم، ديرة، دبي"
+          },
+          {
+            "tag": "input",
+            "type": "tel",
+            "name": "phone",
+            "password": false,
+            "value_length": 15,
+            "value": "+971 4 221 5500"
+          },
+          {
+            "tag": "input",
+            "type": "email",
+            "name": "email",
+            "password": false,
+            "value_length": 27,
+            "value": "accounts.aln-dxb@example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "url",
+            "name": "website",
+            "password": false,
+            "value_length": 22,
+            "value": "https://www.example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "branchNameEn",
+            "password": false,
+            "value_length": 22,
+            "value": "Al Noor Trading LLC - "
+          }
+        ],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.039,
+          "verified": true
+        },
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.037,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 2,
+      "requests_in_flight_at_clock": {
+        "count": 1,
+        "first": [
+          "GET /api/tenancy/workplace (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "a8dd20a979748e0f",
+        "elements": 835
+      },
+      "screen_after_verify": {
+        "sha256": "a8dd20a979748e0f",
+        "elements": 835,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 2,
+        "requests": 5,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.037
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 2,
+        "reads_after": 2,
+        "read_both_times": 2,
+        "read_before": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "read_after": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed_parts": {
+          "GET /api/tenancy/companies": [
+            "items.0.version"
+          ],
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone",
+            "updatedAt",
+            "version"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "end_state": [
+          "GET /api/tenancy/companies/* [phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone"
+          ]
+        },
+        "end_state_gained": [
+          "+971 50 555 0199"
+        ],
+        "writes_sent": [
+          "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "writes_caused": [
+          {
+            "write": "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+            "at": 0.2892294980000006,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.002,
+              "chain": [
+                "input of step 2"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 17,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.348,
+          "by_step": 2,
+          "chain": [
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "spaced",
+      "path": "Click the phone field > type +971 50 555 0199 as written (the last digit saves)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 2,
+        "keystrokes": 17,
+        "clicks": 1,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.429,
+        "system_wait_seconds": 0.055,
+        "human_seconds": 7.81,
+        "human_plus_wait_seconds": 7.865,
+        "klm_operator_counts": {
+          "K": 17,
+          "P": 1,
+          "B": 2,
+          "H": 1,
+          "M": 1
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "phone field (selects the number after +971)",
+          "keystrokes": 0,
+          "at": 0.038,
+          "took": 0.065,
+          "began": 0.001,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "new number (its last digit saves)",
+          "keystrokes": 17,
+          "at": 0.113,
+          "took": 0.247,
+          "text": "+971 50 555 0199",
+          "same_field": true,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "saved",
+          "at": 0.361,
+          "seconds": 0.055
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "saved": "+971 50 555 0199",
+          "shown": "+971 50 555 0199",
+          "record": "company ALN-DXB"
+        }
+      },
+      "start_state": {
+        "kind": "record",
+        "opened_by_sign_in": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "path": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "query": "",
+        "fragment": "",
+        "fields": 23,
+        "filled": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameEn",
+            "password": false,
+            "value_length": 19,
+            "value": "Al Noor Trading LLC"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameAr",
+            "password": false,
+            "value_length": 24,
+            "value": "شركة النور للتجارة ذ.م.م"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "code",
+            "password": false,
+            "value_length": 7,
+            "value": "ALN-DXB"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceNumber",
+            "password": false,
+            "value_length": 10,
+            "value": "DED-604112"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceAuthority",
+            "password": false,
+            "value_length": 39,
+            "value": "Dubai Department of Economy and Tourism"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "taxRegistrationNumber",
+            "password": false,
+            "value_length": 15,
+            "value": "100123456700003"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "baseCurrency",
+            "password": false,
+            "value_length": 3,
+            "value": "AED"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_a_",
+            "password": false,
+            "value_length": 7,
+            "value": "January"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "fiscalYearStartDay",
+            "password": false,
+            "value_length": 1,
+            "value": "1"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "addressLine1",
+            "password": false,
+            "value_length": 35,
+            "value": "Office 1204, Al Maktoum Road, Deira"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "city",
+            "password": false,
+            "value_length": 5,
+            "value": "Dubai"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "poBox",
+            "password": false,
+            "value_length": 5,
+            "value": "11542"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_i_",
+            "password": false,
+            "value_length": 20,
+            "value": "United Arab Emirates"
+          },
+          {
+            "tag": "textarea",
+            "type": "textarea",
+            "name": "addressAr",
+            "password": false,
+            "value_length": 35,
+            "value": "مكتب 1204، شارع آل مكتوم، ديرة، دبي"
+          },
+          {
+            "tag": "input",
+            "type": "tel",
+            "name": "phone",
+            "password": false,
+            "value_length": 15,
+            "value": "+971 4 221 5500"
+          },
+          {
+            "tag": "input",
+            "type": "email",
+            "name": "email",
+            "password": false,
+            "value_length": 27,
+            "value": "accounts.aln-dxb@example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "url",
+            "name": "website",
+            "password": false,
+            "value_length": 22,
+            "value": "https://www.example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "branchNameEn",
+            "password": false,
+            "value_length": 22,
+            "value": "Al Noor Trading LLC - "
+          }
+        ],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.036,
+          "verified": true
+        },
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.038,
+          "verified": true,
+          "gap_seconds": 1.1
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 1,
+        "first": [
+          "GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "cc3cd5568c2b212a",
+        "elements": 835
+      },
+      "screen_after_verify": {
+        "sha256": "cc3cd5568c2b212a",
+        "elements": 835,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 2,
+        "requests": 5,
+        "longest_pause_seconds": 0.004,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.047
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 2,
+        "reads_after": 2,
+        "read_both_times": 2,
+        "read_before": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "read_after": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed_parts": {
+          "GET /api/tenancy/companies": [
+            "items.0.version"
+          ],
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone",
+            "updatedAt",
+            "version"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "end_state": [
+          "GET /api/tenancy/companies/* [phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone"
+          ]
+        },
+        "end_state_gained": [
+          "+971 50 555 0199"
+        ],
+        "writes_sent": [
+          "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "writes_caused": [
+          {
+            "write": "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+            "at": 0.35436642900000154,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.003,
+              "chain": [
+                "input of step 2"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 20,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.43,
+          "by_step": 2,
+          "chain": [
+            "a task the page's own task posted",
+            "the answer to GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 after 0.024 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "code",
+      "path": "Click the phone field > type 971505550199 (twelve keys, none shifted; the field takes the code typed again and groups it; the last digit saves)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 2,
+        "keystrokes": 12,
+        "clicks": 1,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.333,
+        "system_wait_seconds": 0.062,
+        "human_seconds": 6.41,
+        "human_plus_wait_seconds": 6.472,
+        "klm_operator_counts": {
+          "K": 12,
+          "P": 1,
+          "B": 2,
+          "H": 1,
+          "M": 1
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "phone field (selects the number after +971)",
+          "keystrokes": 0,
+          "at": 0.036,
+          "took": 0.057,
+          "began": 0.001,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "new number with its code, no + (its last digit saves)",
+          "keystrokes": 12,
+          "at": 0.107,
+          "took": 0.156,
+          "text": "971505550199",
+          "same_field": true,
+          "screen": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "saved",
+          "at": 0.263,
+          "seconds": 0.062
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "saved": "+971 50 555 0199",
+          "shown": "+971 50 555 0199",
+          "record": "company ALN-DXB"
+        }
+      },
+      "start_state": {
+        "kind": "record",
+        "opened_by_sign_in": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "path": "/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+        "query": "",
+        "fragment": "",
+        "fields": 23,
+        "filled": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameEn",
+            "password": false,
+            "value_length": 19,
+            "value": "Al Noor Trading LLC"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "legalNameAr",
+            "password": false,
+            "value_length": 24,
+            "value": "شركة النور للتجارة ذ.م.م"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "code",
+            "password": false,
+            "value_length": 7,
+            "value": "ALN-DXB"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceNumber",
+            "password": false,
+            "value_length": 10,
+            "value": "DED-604112"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "tradeLicenceAuthority",
+            "password": false,
+            "value_length": 39,
+            "value": "Dubai Department of Economy and Tourism"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "taxRegistrationNumber",
+            "password": false,
+            "value_length": 15,
+            "value": "100123456700003"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "baseCurrency",
+            "password": false,
+            "value_length": 3,
+            "value": "AED"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_a_",
+            "password": false,
+            "value_length": 7,
+            "value": "January"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "fiscalYearStartDay",
+            "password": false,
+            "value_length": 1,
+            "value": "1"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "addressLine1",
+            "password": false,
+            "value_length": 35,
+            "value": "Office 1204, Al Maktoum Road, Deira"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "city",
+            "password": false,
+            "value_length": 5,
+            "value": "Dubai"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "poBox",
+            "password": false,
+            "value_length": 5,
+            "value": "11542"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_r_i_",
+            "password": false,
+            "value_length": 20,
+            "value": "United Arab Emirates"
+          },
+          {
+            "tag": "textarea",
+            "type": "textarea",
+            "name": "addressAr",
+            "password": false,
+            "value_length": 35,
+            "value": "مكتب 1204، شارع آل مكتوم، ديرة، دبي"
+          },
+          {
+            "tag": "input",
+            "type": "tel",
+            "name": "phone",
+            "password": false,
+            "value_length": 15,
+            "value": "+971 4 221 5500"
+          },
+          {
+            "tag": "input",
+            "type": "email",
+            "name": "email",
+            "password": false,
+            "value_length": 27,
+            "value": "accounts.aln-dxb@example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "url",
+            "name": "website",
+            "password": false,
+            "value_length": 22,
+            "value": "https://www.example.ae"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "branchNameEn",
+            "password": false,
+            "value_length": 22,
+            "value": "Al Noor Trading LLC - "
+          }
+        ],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.035,
+          "verified": true
+        },
+        {
+          "requests": 5,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.033,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "a60855125e97a514",
+        "elements": 835
+      },
+      "screen_after_verify": {
+        "sha256": "a60855125e97a514",
+        "elements": 835,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 2,
+        "requests": 5,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.038
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 2,
+        "reads_after": 2,
+        "read_both_times": 2,
+        "read_before": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "read_after": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed": [
+          "GET /api/tenancy/companies",
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "changed_parts": {
+          "GET /api/tenancy/companies": [
+            "items.0.version"
+          ],
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone",
+            "updatedAt",
+            "version"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "end_state": [
+          "GET /api/tenancy/companies/* [phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94": [
+            "phone"
+          ]
+        },
+        "end_state_gained": [
+          "+971 50 555 0199"
+        ],
+        "writes_sent": [
+          "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94"
+        ],
+        "writes_caused": [
+          {
+            "write": "PUT /api/tenancy/companies/018dca08-f081-72b5-b21c-f69a49622c94",
+            "at": 0.2572599159999954,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.003,
+              "chain": [
+                "input of step 2"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 16,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.32,
+          "by_step": 2,
+          "chain": [
+            "a task the page's own task posted",
+            "the answer to GET /api/audit/records/018dca08-f081-72b5-b21c-f69a49622c94 after 0.012 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}
