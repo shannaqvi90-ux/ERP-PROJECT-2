@@ -1,0 +1,207 @@
+{
+  "piece": "p01-odoo-rig",
+  "round": 17,
+  "commit": "9ac341e4a6c2962f3eba71a67aa1ca1654910755",
+  "judged_at": "2026-11-29T05:44:14Z",
+  "verdict": "WIN",
+  "critic": "fresh critic, p01-odoo-rig round 17",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: one command builds, migrates, seeds and runs all tests",
+      "status": "pass",
+      "evidence": "Fresh clone at 9ac341e4. Command: ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p01-odoo-rig-r17 ERP_HTTP_PORT=20150 ERP_DB_PORT=20151 ERP_VERIFY_HTTP_PORT=20160 ERP_VERIFY_DB_PORT=20161 ERP_VERIFY_LOG=<staging>/verify-critic-p01-odoo-rig-r17.log verify-slot.sh ./erp verify. All slots were taken (alone) at 02:56:50Z with no wait. Result: 'verify passed in 8757 s' and 'Ratchet check passed'. dotnet 1230, web unit 813, e2e 180, compare 510 and build 22 tests passed, none failed. 167 of 167 instrument mutations were caught. The built-ours health check verified 24 of 24 drivers. The port and project overrides worked as documented. The seeded demo with the comparison dataset (ERP_SEED_USERS/CONTACTS/RATES_CSV, ./erp up on 20150/20151) reported 'The demo is running (370 s)'."
+    },
+    {
+      "gate": "Instrument: this round's fixes (the r16 blindness follow-ups, the r16 gate gaps, and the find-record health flake)",
+      "status": "pass",
+      "evidence": "Lightness. In my 8-task side-by-side folder, the 20 ours shots have a mean brightness of 175 to 246 and the 23 Odoo shots 121 to 242, so the two ranges overlap. In r16 they were 13-28 against 121-242 (blind-brightness.txt, made by plants/blind-brightness.mjs). Screenshots 01/03/05 show ours light.\n\nThe fixture name 'Layla Linguist' is painted over in ours' top bar (01), as Odoo's is (02).\n\nblind/review.html now holds all 8 tasks after 8 separate invocations into one --out (07). In r16 it held only the last one.\n\nThe r16 gate-gap mutations are now M156-M167, all caught in verify. N1 is unreachable: pointCause returns for every DevTools-command task before inputDefaultActionCause runs.\n\nThe health check verified 24 of 24 in verify and 24 of 24 in each of 2 more runs on a fresh clean stack (ERP_SEED_VOLUME=2000, ports 20170/20171, through verify-slot; health/health-run1..2.log). That is 72 of 72.\n\nMy 8 mutations of the round-17 code (plants/q-mutations-run1.log): Q4, Q5 and Q7 caught. Q3 and Q6 are equivalent (the specificity is already enough; no such selector list exists). Q2 (light rule found only when quoted) is also equivalent: CSSOM always quotes the value, and a real-browser run of the plant against the built product still gave light shots (plants/q2-real-brightness.txt, 239-241). Q1 (settle() removed) is missed: see gate_gaps."
+    },
+    {
+      "gate": "G1 tenant isolation (product as built)",
+      "status": "pass",
+      "evidence": "Every G1 dotnet group passed in my verify (http-0..3, ni-0..2, self-http, self-company, self-noninterference).\n\nHTTP attack, signed in as admin@alnoor on the demo (attack/http_attack.py, reused from the r15/r16 evidence; http-attack.out and .json): 1,686 requests over all 264 OpenAPI operations, no 5xx. Tenant B's ids went into paths, query strings (csv/xlsx/pdf exports included) and X-Tenant, X-Tenant-Id, X-Workspace, X-Company-Id and Host headers. The markers were 3,406 names and e-mails that exist only in B (attack/b-only-words.txt, from the database).\n- The 13 name hits are tenant A's own cfAccountManager custom-field values. The same names appear in A's plain list with no B input, and only tenant A rows hold them in the database (name-hits-triage.txt).\n- The 9 DELETE 204 answers were idempotent no-ops. All four B exchange rates, B's import session, B's currency and B's job named in those calls still exist under tenant B. A and B still hold 15 files each (delete-check.txt).\n- None of B's watched lists changed after the attack."
+    },
+    {
+      "gate": "G1 database role and row-level security (product as built)",
+      "status": "pass",
+      "evidence": "From db-attack.txt:\n- All 34 tables with tenant_id have row-level security enabled and forced.\n- erp_owner, erp_app, erp_worker and erp_auth are neither superuser nor BYPASSRLS.\n- erp_app with no tenant set sees 0 of all rows.\n- erp_app with tenant A set sees 1,520,104 rows, 0 of them B's.\n- As A: UPDATE of B's contacts or companies changed 0 rows, DELETE of B's users deleted 0, and moving an A contact to B's tenant_id was refused ('new row violates row-level security policy')."
+    },
+    {
+      "gate": "G2 permissions (product as built)",
+      "status": "pass",
+      "evidence": "Every G2 and permission gate class passed in the dotnet stage. The web screen permission gate (19 plants) caught all. p01 adds no product endpoint, screen, job, export or file path. Its surface is the harness and rig, which its own self-tests and the 167 instrument mutations cover."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p01-odoo-rig-r17 ERP_HTTP_PORT=20150 ERP_DB_PORT=20151 ERP_VERIFY_HTTP_PORT=20160 ERP_VERIFY_DB_PORT=20161 ERP_VERIFY_LOG=<staging>/verify-critic-p01-odoo-rig-r17.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2755,
+    "passed": 2755,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8757
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8757,
+    "evidence": "'verify passed in 8757 s', 'Ratchet check passed' (verify-critic-p01-odoo-rig-r17.log). Processor time 25,706 s (dotnet 21,795, web 2,907, e2e 897, timing 106) against the 27,500 s maximum. Load peaked at 25.2; my unit-level mutation run, one browser comparison and an HTTP attack ran beside it. The seeded demo came up in 370 s (demo-up.log)."
+  },
+  "odoo": [
+    {
+      "task": "find-record (named)",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 14,
+        "seconds": 0.511,
+        "klm_seconds": 5.67
+      },
+      "odoo": {
+        "steps": 5,
+        "keystrokes": 30,
+        "seconds": 1.211,
+        "klm_seconds": 17.91
+      },
+      "notes": "Path 'palette-shortest'. My demo held the shared dataset. The shared rig was checked live: at least 100,000 rows in each of 7 main lists. Run through verify-slot after my verify ended."
+    },
+    {
+      "task": "create-restricted-user (named)",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 37,
+        "seconds": 0.966,
+        "klm_seconds": 20.91
+      },
+      "odoo": {
+        "steps": 10,
+        "keystrokes": 46,
+        "seconds": 4.548,
+        "klm_seconds": 30.05
+      },
+      "notes": "Path 'pointer'. Ours is better on every metric."
+    },
+    {
+      "task": "custom-field-filter (named)",
+      "winner": "ours",
+      "ours": {
+        "steps": 11,
+        "keystrokes": 39,
+        "seconds": 1.486,
+        "klm_seconds": 28.92
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 61,
+        "seconds": 4.8,
+        "klm_seconds": 53.48
+      },
+      "notes": "Ours is better on every metric."
+    },
+    {
+      "task": "switch-to-arabic (named)",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.299,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 1,
+        "seconds": 1.622,
+        "klm_seconds": 15.28
+      },
+      "notes": "Ours is better on every metric. Both 'done' shots are light and right-to-left. The fixture user's name is masked in both (01/02)."
+    },
+    {
+      "task": "import-5000 (named)",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 4.171,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 8.077,
+        "klm_seconds": 17.4
+      },
+      "notes": "Keystrokes are left out because both products scored exactly 0 (needs-human #11). Ours is better on steps, machine seconds and modelled seconds."
+    },
+    {
+      "task": "follow-approval (named)",
+      "winner": "not-compared",
+      "notes": "The ours driver is still the 'not built yet' stub (it waits for p13), which p01's spec allows. The Odoo baseline verified: 4 steps, 0 keys, 1.876 s, 10.6 s modelled."
+    },
+    {
+      "task": "add-rate",
+      "winner": "ours",
+      "ours": {
+        "steps": 4,
+        "keystrokes": 7,
+        "seconds": 0.63,
+        "klm_seconds": 9.01
+      },
+      "odoo": {
+        "steps": 10,
+        "keystrokes": 8,
+        "seconds": 1.565,
+        "klm_seconds": 22.08
+      },
+      "notes": "Ours is better on every metric."
+    },
+    {
+      "task": "export-filtered-list",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 0,
+        "seconds": 1.155,
+        "klm_seconds": 15.9
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 11,
+        "seconds": 3.169,
+        "klm_seconds": 26.43
+      },
+      "notes": "Ours is better on every metric."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p01-odoo-rig/r17/01-switch-arabic-done-x.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/02-switch-arabic-done-y.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/03-find-record-result-x.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/04-find-record-result-y.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/05-import-columns-x.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/06-import-columns-y.jpg",
+    "gauntlet/evidence/p01-odoo-rig/r17/07-blind-review-all-tasks.jpg"
+  ],
+  "biggest_gap": {
+    "title": "No test covers the round's fix for the find-record health flake (settle() after each blind shot)",
+    "detail": "This round added settle() in lib/blind.mjs. After every blind shot it waits two frames, so that page work the shot sets off runs inside the shot's window. The reason given is that find-record came out INVALID on 1 of 3 integrator pre-check health runs.\n\nNo self-test exercises it. If settle() returns at once, every test in test/blind.test.mjs still passes (19 passing), and so does every real-browser test in test/screen-causes.test.mjs (31 passing).\n\nThe health check passed 72 of 72 in my runs, so the product and the instrument are fine today. But the fix could be removed or broken without any gate noticing, and the intermittent false INVALID would come back.\n\nThe failure direction is honest runs refused, not dishonest runs passing. Nothing else stops this piece beating Odoo: it wins all 7 compared tasks, and the r16 blindness follow-ups are fixed.\n\nSuggested test: a real-browser control in which a page's ResizeObserver or rAF callback answers the shot's style sheet, followed at once by a counted key. It should verify with settle() in place and be refused or invalid without it. Add a mutation line that makes settle() a no-op.",
+    "evidence": "plants/q-mutations.mjs and plants/q-mutations-run1.log: 'Q1 settle() after the shot is a no-op: MISSED (0 failing, 19 passing)' and 'Q1s ... MISSED (0 failing, 31 passing)'.\n\nTo reproduce: node <staging>/plants/q-mutations.mjs <clone>/gauntlet/compare. It uses the harness's own mutation runner, with an unmutated control run first."
+  },
+  "gate_gaps": [
+    {
+      "owner": "p01-odoo-rig",
+      "gate": "compare self-tests (test/blind.test.mjs, test/screen-causes.test.mjs) for settle() in lib/blind.mjs",
+      "planted": "Q1: 'return;' added at the top of settle(), so the two-frame wait after each blind shot is removed.",
+      "evidence": "plants/q-mutations-run1.log: Q1 MISSED (0 failing, 19 passing) in blind.test.mjs, and Q1s MISSED (0 failing, 31 passing) in screen-causes.test.mjs. On the real product the health check verified 72 of 72 (verify plus 2 clean-stack runs), so there is no product fault."
+    }
+  ],
+  "other_findings": [
+    "All three r16 follow-ups are fixed:\n- Blind shots no longer split by lightness: ours 175-246, Odoo 121-242 (blind-brightness.txt).\n- The fixture name 'Layla Linguist' is masked in ours (01).\n- review.html keeps every task run one at a time into one --out: 8 of 8 (07).\nThe r16 gate gaps N1-N24 are now covered by M156-M167, all caught.",
+    "Small blind tell: ours' blind shots are drawn light, but ours' theme control in the top bar still shows the dark (moon) button pressed (01, 03). A reviewer who knows ours' default theme could take that as a hint. Masking or neutralising the theme segment's pressed state in the shot would remove it.",
+    "My plants Q2 (light rule found only when quoted), Q3 (no !important) and Q6 (selector-list form skipped) are equivalent mutations, not gaps:\n- CSSOM serialises [data-theme=light] with quotes even though the built CSS has none. A real-browser run of Q2 on the built product still gave light shots (plants/q2-real-brightness.txt).\n- Q4, Q5 and Q7 were caught.",
+    "Processor time of my verify: 25,706 s against the 27,500 s maximum, with a peak load of 25.2 (my plants, one comparison and the HTTP attack ran beside it). Wall time 8,757 s.",
+    "Rig: the shared Odoo rig was checked live at the bar, but run.mjs warns that job_runs (ir.cron.progress) falls below 100,000 at about 2026-11-30T02:00Z. The lead should top it up before then.",
+    "CLAUDE.md rules: p01 adds no money, business record or product endpoint. The harness dependencies are still playwright-core (Apache-2.0) and acorn (MIT). No Odoo code, views or text were found copied; the drivers only operate Odoo's screens. The blind review page names no product, tenant or fixture person (0 matches)."
+  ],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p01-odoo-rig/r17",
+  "evidence_dir": "gauntlet/evidence/p01-odoo-rig/r17"
+}

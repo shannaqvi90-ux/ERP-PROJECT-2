@@ -1,0 +1,1239 @@
+{
+  "schema": 1,
+  "run_id": "add-rate-20261129T052933-19fe",
+  "instrument": 12,
+  "task": "add-rate",
+  "task_title": "Add an exchange rate",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Record today's rate for the euro: 1 EUR = 4.2875 AED.",
+  "done_when": "The rate is saved; the back end holds a EUR rate dated today equal to 4.2875 AED per euro.",
+  "started_at": "2026-11-29T05:29:33.606Z",
+  "finished_at": "2026-11-29T05:30:21.454Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 10,
+    "keystrokes": 8,
+    "clicks": 6,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 4,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 1.565,
+    "system_wait_seconds": 0.696,
+    "human_seconds": 22.08,
+    "human_plus_wait_seconds": 22.776,
+    "klm_operator_counts": {
+      "K": 11,
+      "P": 6,
+      "B": 12,
+      "H": 1,
+      "M": 8
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "apps menu",
+      "keystrokes": 0,
+      "at": 0.014,
+      "took": 0.036,
+      "began": 0.001,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Invoicing app",
+      "keystrokes": 0,
+      "at": 0.113,
+      "took": 0.035,
+      "began": 0.051,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "click",
+      "label": "Configuration menu",
+      "keystrokes": 0,
+      "at": 0.396,
+      "took": 0.037,
+      "began": 0.352,
+      "screen": "/odoo/customer-invoices",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "Currencies",
+      "keystrokes": 0,
+      "at": 0.497,
+      "took": 0.035,
+      "began": 0.434,
+      "screen": "/odoo/customer-invoices",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "open EUR",
+      "keystrokes": 0,
+      "at": 0.763,
+      "took": 0.041,
+      "began": 0.535,
+      "screen": "/odoo/customer-invoices",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "click",
+      "label": "Add a line (date defaults to today)",
+      "keystrokes": 0,
+      "at": 0.947,
+      "took": 0.037,
+      "began": 0.913,
+      "screen": "/odoo/currencies/126",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "key",
+      "label": "next cell 1",
+      "keystrokes": 1,
+      "at": 1.08,
+      "took": 0.007,
+      "chord": "Tab",
+      "screen": "/odoo/currencies/126",
+      "chain": false
+    },
+    {
+      "n": 8,
+      "kind": "key",
+      "label": "next cell 2",
+      "keystrokes": 1,
+      "at": 1.087,
+      "took": 0.003,
+      "chord": "Tab",
+      "screen": "/odoo/currencies/126",
+      "chain": true
+    },
+    {
+      "n": 9,
+      "kind": "key",
+      "label": "next cell 3",
+      "keystrokes": 1,
+      "at": 1.09,
+      "took": 0.005,
+      "chord": "Tab",
+      "screen": "/odoo/currencies/126",
+      "chain": true
+    },
+    {
+      "n": 10,
+      "kind": "type",
+      "label": "AED per unit",
+      "keystrokes": 6,
+      "at": 1.098,
+      "took": 0.012,
+      "text": "4.2875",
+      "same_field": false,
+      "screen": "/odoo/currencies/126",
+      "chain": true
+    },
+    {
+      "n": 11,
+      "kind": "key",
+      "label": "Save (hotkey)",
+      "keystrokes": 2,
+      "at": 1.258,
+      "took": 0.017,
+      "chord": "Alt+s",
+      "screen": "/odoo/currencies/126",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "Invoicing loaded",
+      "at": 0.149,
+      "seconds": 0.202
+    },
+    {
+      "label": "currency list",
+      "at": 0.532,
+      "seconds": 0.002
+    },
+    {
+      "label": "currency form with its rates",
+      "at": 0.805,
+      "seconds": 0.107
+    },
+    {
+      "label": "new rate row",
+      "at": 0.984,
+      "seconds": 0.095
+    },
+    {
+      "label": "AED per unit cell",
+      "at": 1.096,
+      "seconds": 0.002
+    },
+    {
+      "label": "saved",
+      "at": 1.276,
+      "seconds": 0.288
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "30274e4b6a66a4f2.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/30274e4b6a66a4f2.jpg"
+    },
+    {
+      "moment": "rate entered",
+      "file": "f59875ed8e7f936b.jpg",
+      "at": 1.111,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/f59875ed8e7f936b.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "4118629e5f522ef9.jpg",
+      "at": 1.565,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/4118629e5f522ef9.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "date": "2026-11-29",
+      "rates": [
+        {
+          "id": 100132,
+          "inverse_company_rate": 4.2875,
+          "company_rate": 0.23323615160349856,
+          "company_id": [
+            1,
+            "Demo Trading LLC"
+          ]
+        }
+      ]
+    }
+  },
+  "path_notes": "keyboard: Apps menu > Invoicing > Configuration > Currencies > EUR > Add a line > Tab, Tab, Tab (AED per unit, selected) > type > Alt+S | pointer: Apps menu > Invoicing > Configuration > Currencies > EUR > Add a line > click AED per unit > Ctrl+A > type > Save",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/add-rate.mjs",
+    "sha256": "45d96c21c19ee900001b848fdaafd3239daec0a03799a009281d13aa426a2e9e"
+  },
+  "task_notes": "Set-up removes any EUR rate dated today; clean-up deletes the new one. The rig and the dataset hold 100,000 rates.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.009,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.021,
+      "verified": true
+    },
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.009,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.019,
+      "verified": true,
+      "gap_seconds": 1.1
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "461a6f1e03a42b78",
+    "elements": 452
+  },
+  "screen_after_verify": {
+    "sha256": "461a6f1e03a42b78",
+    "elements": 452,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.01,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.021
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 1,
+    "read_both_times": 1,
+    "read_before": [
+      "POST /web/dataset/call_kw/res.currency.rate/search_read"
+    ],
+    "read_after": [
+      "POST /web/dataset/call_kw/res.currency.rate/search_read"
+    ],
+    "changed": [
+      "POST /web/dataset/call_kw/res.currency.rate/search_read"
+    ],
+    "changed_parts": {
+      "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+        "result.0.id",
+        "result.0.inverse_company_rate",
+        "result.0.company_rate",
+        "result.0.company_id.0",
+        "result.0.company_id.1",
+        "result"
+      ]
+    },
+    "gained_entered_value": [
+      "POST /web/dataset/call_kw/res.currency.rate/search_read"
+    ],
+    "end_state": [
+      "POST /web/dataset/call_kw/res.currency.rate/search_read [result.inverse_company_rate, result.company_rate]"
+    ],
+    "end_state_changed": {
+      "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+        "result.0.inverse_company_rate",
+        "result.0.company_rate"
+      ]
+    },
+    "end_state_gained": [
+      "4.2875"
+    ],
+    "writes_sent": [
+      "POST /web/dataset/call_kw/res.currency/web_save",
+      "POST /web/dataset/call_kw/res.currency/get_all_currencies"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /web/dataset/call_kw/res.currency/web_save",
+        "at": 1.4495351699999992,
+        "by_step": 11,
+        "browser_record": {
+          "caused": true,
+          "by_step": 11,
+          "chain_seconds": 0.187,
+          "chain": [
+            "input of step 11",
+            "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/res.currency/get_all_currencies",
+        "at": 1.4832640200000022,
+        "by_step": 11,
+        "browser_record": {
+          "caused": true,
+          "by_step": 11,
+          "chain_seconds": 0.208,
+          "chain": [
+            "input of step 11",
+            "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.02 s"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 85,
+    "not_caused": 11,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.16,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.423,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 3 (a click whose input the browser delivers; the harness's commands only read the page)",
+        "chain": []
+      },
+      {
+        "at": 0.524,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.627,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "the document image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23FFFFFF'/%3e%3c/svg%3e it loaded, whose navigation started before the clock (or no page task started it)",
+        "chain": []
+      },
+      {
+        "at": 0.722,
+        "event": "ScheduleStyleInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.757,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.79,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.973,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 6 (a click whose input the browser delivers; the harness's commands only read the page)",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 1.484,
+      "by_step": 11,
+      "chain": [
+        "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+        "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s",
+        "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.02 s",
+        "an animation frame"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "keyboard",
+  "best_path_per_metric": {
+    "steps": "pointer",
+    "keystrokes": "pointer",
+    "machine_seconds": "keyboard",
+    "human_seconds": "keyboard",
+    "human_plus_wait_seconds": "keyboard"
+  },
+  "variants": [
+    {
+      "id": "keyboard",
+      "path": "Apps menu > Invoicing > Configuration > Currencies > EUR > Add a line > Tab, Tab, Tab (AED per unit, selected) > type > Alt+S",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 11,
+        "keystrokes": 11,
+        "clicks": 6,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 4,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 1.565,
+        "system_wait_seconds": 0.696,
+        "human_seconds": 22.08,
+        "human_plus_wait_seconds": 22.776,
+        "klm_operator_counts": {
+          "K": 11,
+          "P": 6,
+          "B": 12,
+          "H": 1,
+          "M": 8
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.014,
+          "took": 0.036,
+          "began": 0.001,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Invoicing app",
+          "keystrokes": 0,
+          "at": 0.113,
+          "took": 0.035,
+          "began": 0.051,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "click",
+          "label": "Configuration menu",
+          "keystrokes": 0,
+          "at": 0.396,
+          "took": 0.037,
+          "began": 0.352,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "click",
+          "label": "Currencies",
+          "keystrokes": 0,
+          "at": 0.497,
+          "took": 0.035,
+          "began": 0.434,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "click",
+          "label": "open EUR",
+          "keystrokes": 0,
+          "at": 0.763,
+          "took": 0.041,
+          "began": 0.535,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "click",
+          "label": "Add a line (date defaults to today)",
+          "keystrokes": 0,
+          "at": 0.947,
+          "took": 0.037,
+          "began": 0.913,
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "key",
+          "label": "next cell 1",
+          "keystrokes": 1,
+          "at": 1.08,
+          "took": 0.007,
+          "chord": "Tab",
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        },
+        {
+          "n": 8,
+          "kind": "key",
+          "label": "next cell 2",
+          "keystrokes": 1,
+          "at": 1.087,
+          "took": 0.003,
+          "chord": "Tab",
+          "screen": "/odoo/currencies/126",
+          "chain": true
+        },
+        {
+          "n": 9,
+          "kind": "key",
+          "label": "next cell 3",
+          "keystrokes": 1,
+          "at": 1.09,
+          "took": 0.005,
+          "chord": "Tab",
+          "screen": "/odoo/currencies/126",
+          "chain": true
+        },
+        {
+          "n": 10,
+          "kind": "type",
+          "label": "AED per unit",
+          "keystrokes": 6,
+          "at": 1.098,
+          "took": 0.012,
+          "text": "4.2875",
+          "same_field": false,
+          "screen": "/odoo/currencies/126",
+          "chain": true
+        },
+        {
+          "n": 11,
+          "kind": "key",
+          "label": "Save (hotkey)",
+          "keystrokes": 2,
+          "at": 1.258,
+          "took": 0.017,
+          "chord": "Alt+s",
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Invoicing loaded",
+          "at": 0.149,
+          "seconds": 0.202
+        },
+        {
+          "label": "currency list",
+          "at": 0.532,
+          "seconds": 0.002
+        },
+        {
+          "label": "currency form with its rates",
+          "at": 0.805,
+          "seconds": 0.107
+        },
+        {
+          "label": "new rate row",
+          "at": 0.984,
+          "seconds": 0.095
+        },
+        {
+          "label": "AED per unit cell",
+          "at": 1.096,
+          "seconds": 0.002
+        },
+        {
+          "label": "saved",
+          "at": 1.276,
+          "seconds": 0.288
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "date": "2026-11-29",
+          "rates": [
+            {
+              "id": 100132,
+              "inverse_company_rate": 4.2875,
+              "company_rate": 0.23323615160349856,
+              "company_id": [
+                1,
+                "Demo Trading LLC"
+              ]
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.009,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.021,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.009,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.019,
+          "verified": true,
+          "gap_seconds": 1.1
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "461a6f1e03a42b78",
+        "elements": 452
+      },
+      "screen_after_verify": {
+        "sha256": "461a6f1e03a42b78",
+        "elements": 452,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.01,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.021
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+            "result.0.id",
+            "result.0.inverse_company_rate",
+            "result.0.company_rate",
+            "result.0.company_id.0",
+            "result.0.company_id.1",
+            "result"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read [result.inverse_company_rate, result.company_rate]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+            "result.0.inverse_company_rate",
+            "result.0.company_rate"
+          ]
+        },
+        "end_state_gained": [
+          "4.2875"
+        ],
+        "writes_sent": [
+          "POST /web/dataset/call_kw/res.currency/web_save",
+          "POST /web/dataset/call_kw/res.currency/get_all_currencies"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /web/dataset/call_kw/res.currency/web_save",
+            "at": 1.4495351699999992,
+            "by_step": 11,
+            "browser_record": {
+              "caused": true,
+              "by_step": 11,
+              "chain_seconds": 0.187,
+              "chain": [
+                "input of step 11",
+                "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.currency/get_all_currencies",
+            "at": 1.4832640200000022,
+            "by_step": 11,
+            "browser_record": {
+              "caused": true,
+              "by_step": 11,
+              "chain_seconds": 0.208,
+              "chain": [
+                "input of step 11",
+                "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.02 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 85,
+        "not_caused": 11,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.16,
+            "event": "ParseHTML",
+            "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 0.423,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 3 (a click whose input the browser delivers; the harness's commands only read the page)",
+            "chain": []
+          },
+          {
+            "at": 0.524,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.627,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "the document image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23FFFFFF'/%3e%3c/svg%3e it loaded, whose navigation started before the clock (or no page task started it)",
+            "chain": []
+          },
+          {
+            "at": 0.722,
+            "event": "ScheduleStyleInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 0.757,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 0.79,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 0.973,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 6 (a click whose input the browser delivers; the harness's commands only read the page)",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 1.484,
+          "by_step": 11,
+          "chain": [
+            "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.119 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.02 s",
+            "an animation frame"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "pointer",
+      "path": "Apps menu > Invoicing > Configuration > Currencies > EUR > Add a line > click AED per unit > Ctrl+A > type > Save",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 10,
+        "keystrokes": 8,
+        "clicks": 8,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 1,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 1.718,
+        "system_wait_seconds": 0.728,
+        "human_seconds": 24.24,
+        "human_plus_wait_seconds": 24.968,
+        "klm_operator_counts": {
+          "K": 8,
+          "P": 8,
+          "B": 16,
+          "H": 2,
+          "M": 8
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.022,
+          "took": 0.037,
+          "began": 0.001,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Invoicing app",
+          "keystrokes": 0,
+          "at": 0.121,
+          "took": 0.035,
+          "began": 0.059,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "click",
+          "label": "Configuration menu",
+          "keystrokes": 0,
+          "at": 0.372,
+          "took": 0.036,
+          "began": 0.342,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "click",
+          "label": "Currencies",
+          "keystrokes": 0,
+          "at": 0.472,
+          "took": 0.034,
+          "began": 0.408,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "click",
+          "label": "open EUR",
+          "keystrokes": 0,
+          "at": 0.721,
+          "took": 0.042,
+          "began": 0.509,
+          "screen": "/odoo/customer-invoices",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "click",
+          "label": "Add a line (date defaults to today)",
+          "keystrokes": 0,
+          "at": 0.905,
+          "took": 0.037,
+          "began": 0.875,
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "click",
+          "label": "AED per unit cell",
+          "keystrokes": 0,
+          "at": 1.072,
+          "took": 0.034,
+          "began": 1.044,
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        },
+        {
+          "n": 8,
+          "kind": "key",
+          "label": "select the suggested rate",
+          "keystrokes": 2,
+          "at": 1.107,
+          "took": 0.004,
+          "chord": "Control+a",
+          "screen": "/odoo/currencies/126",
+          "chain": true
+        },
+        {
+          "n": 9,
+          "kind": "type",
+          "label": "AED per unit",
+          "keystrokes": 6,
+          "at": 1.111,
+          "took": 0.014,
+          "text": "4.2875",
+          "same_field": false,
+          "screen": "/odoo/currencies/126",
+          "chain": true
+        },
+        {
+          "n": 10,
+          "kind": "click",
+          "label": "Save",
+          "keystrokes": 0,
+          "at": 1.339,
+          "took": 0.047,
+          "began": 1.299,
+          "screen": "/odoo/currencies/126",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Invoicing loaded",
+          "at": 0.157,
+          "seconds": 0.184
+        },
+        {
+          "label": "currency list",
+          "at": 0.506,
+          "seconds": 0.003
+        },
+        {
+          "label": "currency form with its rates",
+          "at": 0.764,
+          "seconds": 0.11
+        },
+        {
+          "label": "new rate row",
+          "at": 0.942,
+          "seconds": 0.101
+        },
+        {
+          "label": "saved",
+          "at": 1.386,
+          "seconds": 0.33
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "date": "2026-11-29",
+          "rates": [
+            {
+              "id": 100133,
+              "inverse_company_rate": 4.2875,
+              "company_rate": 0.23323615160349856,
+              "company_id": [
+                1,
+                "Demo Trading LLC"
+              ]
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.01,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.021,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.009,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.02,
+          "verified": true,
+          "gap_seconds": 1.1
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "89e836c9aa4542a6",
+        "elements": 452
+      },
+      "screen_after_verify": {
+        "sha256": "89e836c9aa4542a6",
+        "elements": 452,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.01,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.02
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+            "result.0.id",
+            "result.0.inverse_company_rate",
+            "result.0.company_rate",
+            "result.0.company_id.0",
+            "result.0.company_id.1",
+            "result"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.currency.rate/search_read [result.inverse_company_rate, result.company_rate]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.currency.rate/search_read": [
+            "result.0.inverse_company_rate",
+            "result.0.company_rate"
+          ]
+        },
+        "end_state_gained": [
+          "4.2875"
+        ],
+        "writes_sent": [
+          "POST /web/dataset/call_kw/res.currency/web_save",
+          "POST /web/dataset/call_kw/res.currency/get_all_currencies"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /web/dataset/call_kw/res.currency/web_save",
+            "at": 1.547617736,
+            "by_step": 10,
+            "browser_record": {
+              "caused": true,
+              "by_step": 10,
+              "chain_seconds": 0.179,
+              "chain": [
+                "input of step 10",
+                "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.121 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.currency/get_all_currencies",
+            "at": 1.5793628250000038,
+            "by_step": 10,
+            "browser_record": {
+              "caused": true,
+              "by_step": 10,
+              "chain_seconds": 0.198,
+              "chain": [
+                "input of step 10",
+                "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.121 s",
+                "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.019 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 93,
+        "not_caused": 11,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.168,
+            "event": "ParseHTML",
+            "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 0.365,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.398,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 3 (a click whose input the browser delivers; the harness's commands only read the page)",
+            "chain": []
+          },
+          {
+            "at": 0.432,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 0.498,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 4 (a click whose input the browser delivers; the harness's commands only read the page)",
+            "chain": []
+          },
+          {
+            "at": 0.931,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 6 (a click whose input the browser delivers; the harness's commands only read the page)",
+            "chain": []
+          },
+          {
+            "at": 1.365,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 1.448,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 1.581,
+          "by_step": 10,
+          "chain": [
+            "the answer to POST /web/dataset/call_kw/res.currency.rate/onchange after 0.046 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/onchange after 0.121 s",
+            "the answer to POST /web/dataset/call_kw/res.currency/web_save after 0.019 s",
+            "an animation frame"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}

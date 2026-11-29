@@ -1,0 +1,9 @@
+Q1 settle() after the shot is a no-op (page work the shot sets off runs after it): MISSED (0 failing, 19 passing)
+Q1s Q1 judged by the real-browser screen-causes tests: MISSED (0 failing, 31 passing)
+Q2 light rule found only when its attribute value is quoted (a minified build drops the quotes): MISSED (0 failing, 19 passing)
+Q3 light look applied with no !important and on :root only: MISSED (0 failing, 19 passing)
+Q4 a not-built task section is not kept on the review page: caught (1 failing, 18 passing)
+Q5 review page shows only the sections of this call (kept ones ignored) but still writes them: caught (1 failing, 18 passing)
+Q6 a light rule inside a selector list with another selector is skipped: MISSED (0 failing, 19 passing)
+Q7 the light look only when <html> says dark (an unthemed dark document left dark): caught (1 failing, 18 passing)
+missed 5 of 8

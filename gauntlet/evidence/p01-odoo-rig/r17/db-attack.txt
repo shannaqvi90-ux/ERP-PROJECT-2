@@ -1,0 +1,53 @@
+== as erp_app, no tenant set
+BEGIN
+SET
+0|0
+ROLLBACK
+== as erp_app, tenant A set (transaction-local)
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795921999.452027
+0|1520104
+== try to write a B row as A
+ERROR:  column "display_name" does not exist
+LINE 1: update contacts.contacts set display_name = display_name whe...
+                                                    ^
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+== as erp_worker, tenant A set
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795921999.945624
+ERROR:  permission denied for schema audit
+LINE 1: ...-0000-7000-8000-000000000002') b, count(*) n from audit.entr...
+                                                             ^
+ROLLBACK
+== write B rows as erp_app with tenant A set
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795922006.046122
+ERROR:  column "name" does not exist
+LINE 1: update contacts.contacts set name = name where tenant_id='01...
+                                            ^
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  column "name" of relation "contacts" does not exist
+LINE 1: insert into contacts.contacts(id, tenant_id, name) values (g...
+                                                     ^
+ROLLBACK
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795922006.048985
+ROLLBACK
+== write B rows as erp_app with tenant A set (update/delete count, insert with B tenant)
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795922012.807748
+UPDATE 0
+DELETE 0
+UPDATE 0
+ROLLBACK
+BEGIN
+SET
+0190a000-0000-7000-8000-000000000001|1795922012.818501
+ERROR:  new row violates row-level security policy for table "contacts"
+ROLLBACK
