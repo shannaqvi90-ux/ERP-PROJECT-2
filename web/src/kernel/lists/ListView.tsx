@@ -582,8 +582,8 @@ export function ListView(props: ListViewProps) {
     const label = t(c.labelKey);
     // A choice column is as wide as its longest choice ("Ras Al Khaimah", "Umm Al Quwain"): the
     // values are known in advance, so no row ever shows one cut.
-    const choiceRoom = c.type === "choice" ? Math.min(16, Math.max(0, ...c.choices.map((ch) => [...t(ch.labelKey)].length)) * 0.56 + 1.75) : 0;
-    return Math.max(minimumWidth(c, label), choiceRoom, Math.max(headNeeds[headNeedKey(c.key, label)] ?? 0, headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+    const choiceRoom = c.type === "choice" && !recordOpen ? Math.min(16, Math.max(0, ...c.choices.map((ch) => [...t(ch.labelKey)].length)) * 0.56 + 1.75) : 0;
+    return Math.max(minimumWidth(c, label), choiceRoom, Math.max(headNeeds[headNeedKey(c.key, label)] ?? 0, fixedShape(c.type) || !recordOpen ? headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0 : 0) / rem);
   };
   const minimums = visible.map(columnMinimum);
   // What the list needs to show every visible column whole: the selection column, the columns and
@@ -1041,7 +1041,7 @@ export function ListView(props: ListViewProps) {
             )}
           </td>
           {visible.map((c, position) => (
-            <td key={c.key} role="gridcell" data-fit={fixedShape(c.type) ? c.key : undefined} className={`list-cell type-${c.type}${position >= shownCount ? " is-waiting" : ""}`} dir={c.type === "reference" && !references?.[c.key] ? "auto" : undefined}>
+            <td key={c.key} role="gridcell" data-fit={fixedShape(c.type) || (freeText(c.type) && !recordOpen) ? c.key : undefined} className={`list-cell type-${c.type}${position >= shownCount ? " is-waiting" : ""}`} dir={c.type === "reference" && !references?.[c.key] ? "auto" : undefined}>
               {row ? textBox(c, props.renderCell?.[c.key]?.(row) ?? formatValue(c, row[c.key], formatters)) : index === range.start ? t("lists.loading") : ""}
             </td>
           ))}
@@ -1727,8 +1727,12 @@ function valueNeedKey(column: string, language: string): string {
 }
 
 /** Values with a fixed shape, which a column always shows whole (free text is cut at its end). */
+function freeText(type: ListColumn["type"]): boolean {
+  return type !== "boolean" && !fixedShape(type);
+}
+
 function fixedShape(type: ListColumn["type"]): boolean {
-  return type !== "boolean";
+  return type === "date" || type === "dateTime" || type === "number" || type === "money";
 }
 
 /** What a view stores; the "modified" mark compares against it. */
