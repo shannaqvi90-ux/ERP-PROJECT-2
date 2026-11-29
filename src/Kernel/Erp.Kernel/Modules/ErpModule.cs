@@ -382,6 +382,10 @@ public sealed class ModuleBuilder
         {
             problems.Add($"import record '{record.Table}': '{record.Permission}' is not a permission key");
         }
+        if (record.UpdatePermission is null || !PermissionDefinition.IsValidKey(record.UpdatePermission) || record.UpdatePermission == record.Permission)
+        {
+            problems.Add($"import record '{record.Table}': needs an update permission (a permission key different from the create permission), which an import that updates records must also hold");
+        }
         if (record.Fields.Count == 0 || record.Fields.Select(f => f.Key).Distinct(StringComparer.Ordinal).Count() != record.Fields.Count || record.Fields.Any(f => f.Key.StartsWith("custom.", StringComparison.Ordinal)))
         {
             problems.Add($"import record '{record.Table}': needs fields with distinct keys that do not start with 'custom.'");

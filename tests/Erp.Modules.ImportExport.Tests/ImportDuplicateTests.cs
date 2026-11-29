@@ -107,4 +107,27 @@ public sealed class ImportDuplicateTests(ImportExportFixture fixture) : IClassFi
         // The Arabic problem names the field by its Arabic label.
         Assert.DoesNotContain("email:", text.Split("\r\n")[1].Split(',').Last());
     }
+
+    [Fact]
+    public async Task A_user_who_may_only_create_contacts_cannot_update_them_through_a_file_and_the_screen_is_told_so()
+    {
+        using var admin = await AdminAsync();
+        var tag = Api.Unique("Guard").Replace(" ", "");
+        var email = $"guard@{tag.ToLowerInvariant()}.example";
+        var made = (await Api.UploadCsvAsync(admin, $"Name,Email,City\r\n{tag} LLC,{email},Dubai\r\n")).GetProperty("id").GetGuid();
+        Assert.Equal(1, (await Api.RunAsync(fixture, admin, made, dryRun: false)).GetProperty("rowsImported").GetInt32());
+
+        using var clerk = await fixture.Env.SignInAsync(await Api.UserHoldingAsync(fixture.Env, admin, "creator", ["contacts.contacts.read", "contacts.contacts.create"]));
+        var fields = await clerk.GetFromJsonAsync<JsonElement>("/api/importexport/contacts.contacts/fields", Cancel);
+        Assert.False(fields.GetProperty("canUpdate").GetBoolean());
+        var session = (await Api.UploadCsvAsync(clerk, $"Name,Email,City\r\n{tag} LLC,{email},Hacked\r\n")).GetProperty("id").GetGuid();
+        using var refused = await clerk.PostAsJsonAsync($"/api/importexport/contacts.contacts/imports/{session}/run", new { dryRun = false, onDuplicate = "update" }, Cancel);
+        Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        var rows = (await ListAsync(admin, tag)).GetProperty("items").EnumerateArray().ToList();
+        var contact = await admin.GetFromJsonAsync<JsonElement>($"/api/contacts/contacts/{rows.Single().GetProperty("id").GetGuid()}", Cancel);
+        Assert.Equal("Dubai", contact.GetProperty("city").GetString());
+        // The file was not touched: it can still be checked, and added or left out.
+        var check = await Api.RunAsync(fixture, clerk, session, dryRun: true, onDuplicate: "update");
+        Assert.Equal(1, check.GetProperty("rowsDuplicate").GetInt32());
+    }
 }

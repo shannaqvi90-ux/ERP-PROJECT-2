@@ -48,6 +48,9 @@ public static class ImportStateKeys
 /// the tenant's custom fields of that kind are offered as fields named <c>custom.&lt;key&gt;</c>.</param>
 /// <param name="ListPath">The API path of the records' list (the screen links the finished import to it).</param>
 /// <param name="OneOfRequired">Fields of which at least one must be mapped (a contact needs a name in English or in Arabic); null: none.</param>
+/// <param name="UpdatePermission">The permission that changes such records. An import run that updates records already there
+/// (<see cref="ImportOnDuplicate.Update"/>) is refused with 403, in the endpoint and again in the run, unless the caller holds it. Required, and
+/// different from <paramref name="Permission"/>: a clerk who may only add records must not be able to change them through a file.</param>
 public sealed record ImportRecordType(
     string Table,
     string LabelKey,
@@ -56,7 +59,8 @@ public sealed record ImportRecordType(
     Func<IServiceProvider, ImportBatch, CancellationToken, Task<IReadOnlyList<ImportIssue>>> Process,
     string? CustomFieldRecord = null,
     string? ListPath = null,
-    IReadOnlyList<string>? OneOfRequired = null);
+    IReadOnlyList<string>? OneOfRequired = null,
+    string? UpdatePermission = null);
 
 /// <summary>One record of a full tenant export: its id and its cells in the order of the type's columns.</summary>
 public sealed record ExportRecord(Guid Id, IReadOnlyList<object?> Cells);

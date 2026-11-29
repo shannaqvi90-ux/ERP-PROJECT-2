@@ -19,7 +19,7 @@ const fields = {
     { key: "email", label: "E-mail", labelEn: "E-mail", labelAr: "البريد الإلكتروني", required: false, custom: false, example: null },
     { key: "custom.cfRegion", label: "Region", labelEn: "Region", labelAr: "المنطقة", required: false, custom: true, example: null },
   ],
-  oneOfRequired: ["name"], formats: ["csv", "xlsx"], maxFileBytes: 26214400, maxRows: 50000, maxColumns: 80, listPath: "/api/contacts/contacts",
+  oneOfRequired: ["name"], formats: ["csv", "xlsx"], maxFileBytes: 26214400, maxRows: 50000, maxColumns: 80, listPath: "/api/contacts/contacts", canUpdate: false,
 };
 
 const session = (over: Partial<ImportSession> = {}): ImportSession => ({
@@ -126,6 +126,19 @@ describe("ImportDialog", () => {
     expect(document.querySelector('[data-testid="import-done"]')?.textContent).toContain("Imported 2 rows");
     await act(async () => button(/Close/).click());
     expect(done).toBe(1);
+  });
+
+  it.each([[false, ["create", "skip"]], [true, ["create", "skip", "update"]]])("offers the update choice only to a user who may also change contacts (canUpdate %s)", async (canUpdate, expected) => {
+    fields.canUpdate = canUpdate;
+    try {
+      serve();
+      await open();
+      await choose();
+      const options = [...document.querySelectorAll('[data-testid="import-on-duplicate"] option')].map((o) => (o as HTMLOptionElement).value);
+      expect(options).toEqual(expected);
+    } finally {
+      fields.canUpdate = false;
+    }
   });
 
   it("asks for a check without writing and shows the problems with their rows", async () => {
