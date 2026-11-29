@@ -430,12 +430,6 @@ internal static class ImportEndpoints
         {
             return validator.ToResult();
         }
-        // Changing records already there is an update: the run endpoint only guards creating, so the record kind's update permission is checked here.
-        var updateAllowed = type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission);
-        if (onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed)
-        {
-            return Problems.Forbidden(http);
-        }
         if (session.Status == ImportStatus.Running)
         {
             return Problems.Conflict(http, "importRunning");
@@ -527,6 +521,12 @@ internal static class ImportEndpoints
         if (!validator.IsValid)
         {
             return validator.ToResult();
+        }
+        // Changing records already there is an update: the run endpoint only guards creating, so the record kind's update permission is checked here.
+        var updateAllowed = type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission);
+        if (onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed)
+        {
+            return Problems.Forbidden(http);
         }
         if (session.Status == ImportStatus.Running)
         {
