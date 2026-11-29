@@ -498,6 +498,31 @@ public sealed class AuditTrailTests(AuditFixture fixture) : IClassFixture<AuditF
     }
 
     [Fact]
+    public async Task An_Arabic_export_names_the_person_who_made_a_change_by_their_Arabic_name_and_an_English_one_by_the_English_name()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var suffix = Guid.NewGuid().ToString("N")[..6];
+        var englishName = $"Exporter Person {suffix}";
+        var arabicName = "مصدّر الدليل " + suffix.Replace('a', 'ا').Replace('b', 'ب').Replace('c', 'ج').Replace('d', 'د').Replace('e', 'ه').Replace('f', 'ف');
+        var editor = await CreateRoleAsync(admin, "Export editor " + suffix, "identity.roles.read", "identity.roles.create", "identity.roles.update");
+        var person = await Json(await admin.PostAsJsonAsync("/api/identity/users", new
+        {
+            email = $"audit.export.{suffix}@{Env.TenantA.EmailDomain}", displayName = englishName, displayNameAr = arabicName, language = "ar",
+            password = ErpTestEnvironment.Password, mustChangePassword = false, roleIds = new[] { editor.GetProperty("id").GetGuid() },
+        }));
+        using var maker = await Env.SignInAsync(person.GetProperty("email").GetString()!);
+        var role = await CreateRoleAsync(maker, "Exported by person " + suffix, "identity.roles.read");
+        var filter = Uri.EscapeDataString($"recordId eq '{role.GetProperty("id").GetGuid()}'");
+
+        var arabic = await admin.GetStringAsync($"/api/reports/lists/audit.log?format=csv&language=ar&filter={filter}");
+        Assert.Contains(arabicName, arabic);
+        Assert.DoesNotContain(englishName, arabic);
+        var english = await admin.GetStringAsync($"/api/reports/lists/audit.log?format=csv&language=en&filter={filter}");
+        Assert.Contains(englishName, english);
+        Assert.DoesNotContain(arabicName, english);
+    }
+
+    [Fact]
     public async Task The_log_prints_and_exports_through_the_report_framework_in_both_languages()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
