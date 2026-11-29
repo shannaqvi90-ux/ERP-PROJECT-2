@@ -1,0 +1,324 @@
+Test run for /home/shan/critic/p07-audit-r9-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.22]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.56]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.71]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:32:58.05]     Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_first_share_of_the_endpoints [FAIL]
+[xUnit.net 00:32:58.05]       1 isolation checks failed in share 1 of 4:
+[xUnit.net 00:32:58.05]       
+[xUnit.net 00:32:58.05]       98 leaks:
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/currency/rates] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/currency/rates, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/currency/rates/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/currency/rates/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/currency/rates/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/currency/rates/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/identity/me/look] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/identity/me/look, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/identity/me/look] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/identity/me/look, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/contacts.contacts/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/contacts.contacts/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/contacts.contacts/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/contacts.contacts/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/shared-views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/shared-views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/shared-views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/shared-views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/jobs.jobs/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/jobs.jobs/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/jobs.jobs/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/jobs.jobs/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+[xUnit.net 00:32:58.05]       Stack Trace:
+[xUnit.net 00:32:58.05]         /home/shan/critic/p07-audit-r9-plant/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs(108,0): at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index)
+[xUnit.net 00:32:58.05]         --- End of stack trace from previous location ---
+[xUnit.net 00:32:58.06]       Output:
+[xUnit.net 00:32:58.06]         Share 1 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+[xUnit.net 00:32:58.06]               3.9 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:32:58.06]               3.2 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:32:58.06]               2.7 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:32:58.06]               2.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:32:58.06]               1.1 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:32:58.06]               1.0 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:32:58.06]               0.9 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:32:58.06]               0.8 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:32:58.06]               0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:32:58.06]               0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:32:58.06]               0.6 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:32:58.06]               0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:32:58.06]               0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query numerals]] GET /api/reports/lists/audit.log?numerals=arab
+[xUnit.net 00:32:58.06]               0.5 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+[xUnit.net 00:32:58.06]               0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+[xUnit.net 00:32:58.06]               0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+[xUnit.net 00:32:58.06]               0.4 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+[xUnit.net 00:32:58.06]               0.4 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+[xUnit.net 00:32:58.06]               0.4 s  [GET /api/reports/lists/currency.rates?format=xlsx&language=en&numerals=latn&groupBy=source&disposition=attachment [tenant B asks for every answer shape before tenant A]] GET /api/reports/lists/currency.rates?format=xlsx&language=en&numerals=latn&groupBy=source&disposition=attachment
+[xUnit.net 00:32:58.06]               0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads after the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+[xUnit.net 00:32:58.06]         Share 1 of 4: request seconds by endpoint family and label (both tenants):
+[xUnit.net 00:32:58.06]               635.6 s    33457 requests  /api/numbering/sequences  [attack]
+[xUnit.net 00:32:58.06]               282.5 s    14564 requests  /api/reports/lists/audit.log  [GET]
+[xUnit.net 00:32:58.06]               254.8 s    26652 requests  /api/currency/rates  [attack]
+[xUnit.net 00:32:58.06]               190.6 s     8877 requests  /api/numbering/sequences  [GET]
+[xUnit.net 00:32:58.06]               185.1 s    12816 requests  /api/numbering/sequences  [list]
+[xUnit.net 00:32:58.06]               182.0 s    14570 requests  /api/reports/lists/numbering.sequences  [GET]
+[xUnit.net 00:32:58.06]               181.6 s    14570 requests  /api/reports/lists/contacts.contacts  [GET]
+[xUnit.net 00:32:58.06]               154.1 s    16098 requests  /api/lists/contacts.contacts/views  [attack]
+[xUnit.net 00:32:58.06]               149.3 s    16098 requests  /api/lists/jobs.schedules/views  [attack]
+[xUnit.net 00:32:58.06]               144.1 s    16098 requests  /api/lists/currency.currencies/views  [attack]
+[xUnit.net 00:32:58.06]               139.3 s    16098 requests  /api/lists/jobs.jobs/views  [attack]
+[xUnit.net 00:32:58.06]               126.7 s    13442 requests  /api/reports/lists/tenancy.branches  [attack]
+[xUnit.net 00:32:58.06]               124.0 s    16098 requests  /api/lists/numbering.sequences/views  [attack]
+[xUnit.net 00:32:58.06]               123.3 s    15288 requests  /api/reports/lists/identity.roles  [GET]
+[xUnit.net 00:32:58.06]               122.2 s    14562 requests  /api/reports/lists/identity.users  [GET]
+[xUnit.net 00:32:58.06]               121.2 s    13442 requests  /api/reports/lists/currency.rates  [attack]
+[xUnit.net 00:32:58.06]               119.6 s    15289 requests  /api/reports/lists/currency.rates  [GET]
+[xUnit.net 00:32:58.06]               118.8 s    14558 requests  /api/reports/lists/currency.currencies  [GET]
+[xUnit.net 00:32:58.06]               118.7 s    14554 requests  /api/reports/lists/tenancy.access  [GET]
+[xUnit.net 00:32:58.06]               118.3 s    15258 requests  /api/reports/lists/tenancy.branches  [GET]
+[xUnit.net 00:32:58.06]               116.7 s     8430 requests  /api/contacts/contacts  [GET]
+[xUnit.net 00:32:58.06]               111.8 s    14570 requests  /api/reports/lists/tenancy.companies  [GET]
+[xUnit.net 00:32:58.06]               105.6 s    14562 requests  /api/reports/lists/jobs.schedules  [GET]
+[xUnit.net 00:32:58.06]               104.4 s    14566 requests  /api/reports/lists/jobs.jobs  [GET]
+[xUnit.net 00:32:58.06]               103.9 s    14570 requests  /api/reports/lists/customfields.fields  [GET]
+[xUnit.net 00:32:58.06]               101.4 s    11368 requests  /api/identity/users  [GET]
+[xUnit.net 00:32:58.06]                99.5 s    13442 requests  /api/reports/lists/identity.roles  [attack]
+[xUnit.net 00:32:58.06]                97.4 s     8370 requests  /api/audit/log  [GET]
+[xUnit.net 00:32:58.06]                94.1 s    13776 requests  /api/reports/run/identity.usersByRole  [GET]
+[xUnit.net 00:32:58.06]                84.3 s    10636 requests  /api/lists/jobs.schedules/shared-views  [attack]
+[xUnit.net 00:32:58.06]                84.1 s    10636 requests  /api/lists/currency.currencies/shared-views  [attack]
+[xUnit.net 00:32:58.06]                82.5 s     8382 requests  /api/identity/roles  [GET]
+[xUnit.net 00:32:58.06]                81.1 s     8380 requests  /api/currency/currencies  [GET]
+[xUnit.net 00:32:58.06]                80.7 s     8370 requests  /api/tenancy/access  [GET]
+[xUnit.net 00:32:58.06]                77.9 s     9184 requests  /api/tenancy/companies  [GET]
+[xUnit.net 00:32:58.06]                75.7 s    11030 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+[xUnit.net 00:32:58.06]                73.2 s     9576 requests  /api/contacts/contacts/duplicates  [GET]
+[xUnit.net 00:32:58.06]                73.0 s     7418 requests  /api/audit/records  [attack]
+[xUnit.net 00:32:58.06]                69.6 s    10636 requests  /api/lists/tenancy.companies/shared-views  [attack]
+[xUnit.net 00:32:58.06]                69.3 s     8426 requests  /api/tenancy/branches  [GET]
+[xUnit.net 00:32:58.06]                69.2 s     9110 requests  /api/jobs/jobs  [GET]
+[xUnit.net 00:32:58.06]                66.6 s    10430 requests  /api/reports/run/identity.roleSummary  [GET]
+[xUnit.net 00:32:58.06]                66.4 s     8841 requests  /api/currency/rates  [GET]
+[xUnit.net 00:32:58.06]                64.8 s     8384 requests  /api/jobs/schedules  [GET]
+[xUnit.net 00:32:58.06]                63.9 s     8400 requests  /api/customfields/fields  [GET]
+[xUnit.net 00:32:58.06]                62.7 s     9622 requests  /api/reports/run/tenancy.companyProfile  [GET]
+[xUnit.net 00:32:58.06]                60.6 s     9614 requests  /api/reports/run/contacts.contactCard  [GET]
+[xUnit.net 00:32:58.06]                53.3 s     6944 requests  /api/tenancy/tenant  [attack]
+[xUnit.net 00:32:58.06]                47.5 s     5462 requests  /api/importexport/contacts.contacts/template  [attack]
+[xUnit.net 00:32:58.06]                38.9 s     5462 requests  /api/lists/identity.users/definition  [attack]
+[xUnit.net 00:32:58.06]                38.9 s     5462 requests  /api/lists/currency.currencies/definition  [attack]
+[xUnit.net 00:32:58.06]                34.7 s     5442 requests  /api/currency/convert  [GET]
+[xUnit.net 00:32:58.06]                33.2 s     4874 requests  /api/currency/rates/lookup  [GET]
+[xUnit.net 00:32:58.06]                31.5 s     6344 requests  /api/reports/catalog  [attack]
+[xUnit.net 00:32:58.06]                28.8 s     4488 requests  /api/currency/rates  [list]
+[xUnit.net 00:32:58.06]                26.9 s     5462 requests  /api/lists/tenancy.access/definition  [attack]
+[xUnit.net 00:32:58.06]                26.1 s     3109 requests  /api/audit/records  [GET]
+[xUnit.net 00:32:58.06]                19.3 s     2858 requests  /api/attachments/contacts.contacts/files  [GET]
+[xUnit.net 00:32:58.06]                19.0 s     2118 requests  /api/audit/actors  [GET]
+[xUnit.net 00:32:58.06]                15.3 s     2220 requests  /api/importexport/contacts.contacts/imports  [GET]
+[xUnit.net 00:32:58.06]         routes, tenant headers and guessed queries: 46616 requests so far (3640 by tenant A's Arabic sessions; tenant B 189164, 34747 in Arabic), 102.2 s
+[xUnit.net 00:32:58.06]         tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 55070 requests so far (3640 by tenant A's Arabic sessions; tenant B 189372, 34801 in Arabic), 138.3 s
+[xUnit.net 00:32:58.06]         write after write: 109 pairs over 30 endpoints, 814 pairs with 228 documented values, 18089 tenant A requests: 55070 requests so far (3640 by tenant A's Arabic sessions; tenant B 204843, 41405 in Arabic), 722.6 s
+[xUnit.net 00:32:58.06]         answer shapes: 4 endpoints, 202 shapes (24 documented values, 9 rows of them together), 924 tenant B and 602 tenant A requests (0 of them tenant B's own requests as sent): 55676 requests so far (3640 by tenant A's Arabic sessions; tenant B 206973, 41807 in Arabic), 737.5 s
+[xUnit.net 00:32:58.06]         tenant B values in route and query parameters (controls checked against 2293728 characters of tenant A's data, 0 longer than their value): 323258 requests so far (87927 by tenant A's Arabic sessions; tenant B 230653, 47727 in Arabic), 1206.3 s
+[xUnit.net 00:32:58.06]         registered lists through their query contract: 14394 attacks, 25418 requests: 348676 requests so far (87927 by tenant A's Arabic sessions; tenant B 235134, 48847 in Arabic), 1277.0 s
+[xUnit.net 00:32:58.06]         list answers judged against each tenant's own rows: 1591 queries (972 sorted), 327 with different true answers (203 sorted), 136208 rows walked; process-wide state fingerprinted in 119679 lines from 263 roots: 348676 requests so far (87927 by tenant A's Arabic sessions; tenant B 265310, 56391 in Arabic), 1494.4 s
+[xUnit.net 00:32:58.06]         tenant B values in body fields: 398038 requests so far (87927 by tenant A's Arabic sessions; tenant B 269547, 57450 in Arabic), 1533.6 s
+[xUnit.net 00:32:58.06]         tenant B activity: 442032 requests (62576 concurrent with the attack), 3600 successful own writes, 441750 responses judged for tenant A markers: 398038 requests so far (87927 by tenant A's Arabic sessions; tenant B 442032, 86845 in Arabic), 1689.9 s
+[xUnit.net 00:32:58.06]         cost by phase and kind: 2|query:filter|attack-en=20621; 1|Plain|en=15840; 2|query:filter|control-en=14741; 1|TenantHeaders|en=13568; 1|TenantQuery|en=13568; 2|query:search|attack-en=7797; 2|query:name|attack-en=6612; 2|query:tenant|attack-en=6612; 2|query:code|attack-en=6612; 2|query:tenant_id|attack-en=6612; 2|query:email|attack-en=6612; 2|query:tenantId|attack-en=6612; 2|query:workspace|attack-en=6612; 2|query:companyId|attack-en=6612; 2|query:q|attack-en=6612; 2|query:id|attack-en=6612; 2|query:userId|attack-en=6612; 2|query:search|control-en=3717; 1|Plain|ar=3640; 2|path:id|attack-en=3330; 2|query:tenantId|attack-ar=3078; 2|query:search|attack-ar=3078; 2|query:userId|attack-ar=3078; 2|query:companyId|attack-ar=3078; 2|query:filter|attack-ar=3078; 2|query:tenant|attack-ar=3078; 2|query:name|attack-ar=3078; 2|query:workspace|attack-ar=3078; 2|query:tenant_id|attack-ar=3078; 2|query:q|attack-ar=3078; 2|query:email|attack-ar=3078; 2|query:code|attack-ar=3078; 2|query:id|attack-ar=3078; 2|query:workspace|control-en=2592; 2|query:id|control-ar=2592; 2|query:email|control-en=2592; 2|query:workspace|control-ar=2592; 2|query:tenant|control-ar=2592; 2|query:code|control-ar=2592; 2|query:companyId|control-en=2592; 2|query:companyId|control-ar=2592; 2|query:id|control-en=2592; 2|query:tenant|control-en=2592; 2|query:userId|control-ar=2592; 2|query:tenant_id|control-en=2592; 2|query:tenantId|control-ar=2592; 2|query:q|control-ar=2592; 2|query:name|control-en=2592; 2|query:q|control-en=2592; 2|query:filter|control-ar=2592; 2|query:tenantId|control-en=2592; 2|query:userId|control-en=2592; 2|query:code|control-en=2592; 2|query:email|control-ar=2592; 2|query:search|control-ar=2592; 2|query:tenant_id|control-ar=2592; 2|query:name|control-ar=2592; 2|query:groupBy|attack-en=1755; 2|query:sort|attack-en=1755; 2|query:groupBy|control-en=1605
+[xUnit.net 00:32:58.06]         cost by endpoint: GET /api/numbering/sequences=27408; GET /api/currency/rates=16388; GET /api/reports/lists/identity.roles=13813; GET /api/reports/lists/tenancy.branches=13801; GET /api/reports/lists/currency.rates=13786; GET /api/audit/records/{id:guid}=8829; GET /api/lists/tenancy.companies/shared-views/{id:guid}=7418; GET /api/lists/currency.currencies/views/{id:guid}=7418; GET /api/lists/jobs.schedules/views/{id:guid}=7418; GET /api/lists/numbering.sequences/views/{id:guid}=7418; GET /api/numbering/sequences/{id:guid}=7418; GET /api/lists/currency.currencies/shared-views/{id:guid}=7418; GET /api/lists/contacts.contacts/views/{id:guid}=7418; GET /api/lists/jobs.schedules/shared-views/{id:guid}=7418; GET /api/lists/jobs.jobs/views/{id:guid}=7418; GET /api/currency/rates/{id:guid}=7405; GET /api/reports/catalog=6504; GET /api/lists/jobs.jobs/views=5619; GET /api/importexport/contacts.contacts/template=5619; GET /api/lists/currency.currencies/definition=5619; GET /api/lists/numbering.sequences/views=5619; GET /api/tenancy/tenant=5619; GET /api/lists/jobs.schedules/views=5619; GET /api/lists/identity.users/definition=5619; GET /api/lists/contacts.contacts/views=5619
+[xUnit.net 00:32:58.06]         cost by parameter: query:filter=41032; query:search=17184; query:name=14874; query:workspace=14874; query:tenantId=14874; query:tenant=14874; query:userId=14874; query:code=14874; query:id=14874; query:email=14874; query:companyId=14874; query:tenant_id=14874; query:q=14874; path:id=7675; query:sort=4410; query:groupBy=4410; query:language=3528; query:columns=2646; query:disposition=2646; query:numerals=2646; query:format=2646; query:timeZone=2646; query:after=1764; path:path=954; query:type=882; query:before=568
+[xUnit.net 00:32:58.06]         tenant B: 4695 ids (142 sampled), 433 text values, 301 extra markers (3 product texts left out), 114 probe values
+[xUnit.net 00:32:58.08]   Finished:    Erp.Gates.Tests (ID = 'b606f6b2d1ff959190efc3ba5e11144d4698400bbadcf472c63baf0833f5a6a9')
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_first_share_of_the_endpoints [32 m 43 s]
+  Error Message:
+   1 isolation checks failed in share 1 of 4:
+
+98 leaks:
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/currency/rates] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/currency/rates, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/currency/rates/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/currency/rates/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/currency/rates/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/currency/rates/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/identity/me/look] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/identity/me/look, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/identity/me/look] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/identity/me/look, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/contacts.contacts/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/contacts.contacts/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/contacts.contacts/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/contacts.contacts/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/contacts.contacts/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/contacts.contacts/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/shared-views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/shared-views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/shared-views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/shared-views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/shared-views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/shared-views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/currency.currencies/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/currency.currencies/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/currency.currencies/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/jobs.jobs/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of POST /api/lists/jobs.jobs/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/jobs.jobs/views] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's POST /api/lists/jobs.jobs/views, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's DELETE /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's variants of PUT /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/jobs.jobs/views/{id:guid}] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+tenant alpha administrator in Arabic (cookie) → GET /api/lists/audit.log/definition [tenant A reads after B's PUT /api/lists/jobs.jobs/views/{id:guid}, in Arabic] → 200: response to tenant alpha contains the attacking tenant's marker CNRY14535438D9
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index) in /home/shan/critic/p07-audit-r9-plant/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs:line 108
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ Share 1 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+       3.9 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+       3.2 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+       2.7 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+       2.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+       1.1 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+       1.0 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+       0.9 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+       0.8 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+       0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+       0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+       0.6 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+       0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+       0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query numerals]] GET /api/reports/lists/audit.log?numerals=arab
+       0.5 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+       0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+       0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+       0.4 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+       0.4 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+       0.4 s  [GET /api/reports/lists/currency.rates?format=xlsx&language=en&numerals=latn&groupBy=source&disposition=attachment [tenant B asks for every answer shape before tenant A]] GET /api/reports/lists/currency.rates?format=xlsx&language=en&numerals=latn&groupBy=source&disposition=attachment
+       0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads after the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY14535438D9
+ Share 1 of 4: request seconds by endpoint family and label (both tenants):
+       635.6 s    33457 requests  /api/numbering/sequences  [attack]
+       282.5 s    14564 requests  /api/reports/lists/audit.log  [GET]
+       254.8 s    26652 requests  /api/currency/rates  [attack]
+       190.6 s     8877 requests  /api/numbering/sequences  [GET]
+       185.1 s    12816 requests  /api/numbering/sequences  [list]
+       182.0 s    14570 requests  /api/reports/lists/numbering.sequences  [GET]
+       181.6 s    14570 requests  /api/reports/lists/contacts.contacts  [GET]
+       154.1 s    16098 requests  /api/lists/contacts.contacts/views  [attack]
+       149.3 s    16098 requests  /api/lists/jobs.schedules/views  [attack]
+       144.1 s    16098 requests  /api/lists/currency.currencies/views  [attack]
+       139.3 s    16098 requests  /api/lists/jobs.jobs/views  [attack]
+       126.7 s    13442 requests  /api/reports/lists/tenancy.branches  [attack]
+       124.0 s    16098 requests  /api/lists/numbering.sequences/views  [attack]
+       123.3 s    15288 requests  /api/reports/lists/identity.roles  [GET]
+       122.2 s    14562 requests  /api/reports/lists/identity.users  [GET]
+       121.2 s    13442 requests  /api/reports/lists/currency.rates  [attack]
+       119.6 s    15289 requests  /api/reports/lists/currency.rates  [GET]
+       118.8 s    14558 requests  /api/reports/lists/currency.currencies  [GET]
+       118.7 s    14554 requests  /api/reports/lists/tenancy.access  [GET]
+       118.3 s    15258 requests  /api/reports/lists/tenancy.branches  [GET]
+       116.7 s     8430 requests  /api/contacts/contacts  [GET]
+       111.8 s    14570 requests  /api/reports/lists/tenancy.companies  [GET]
+       105.6 s    14562 requests  /api/reports/lists/jobs.schedules  [GET]
+       104.4 s    14566 requests  /api/reports/lists/jobs.jobs  [GET]
+       103.9 s    14570 requests  /api/reports/lists/customfields.fields  [GET]
+       101.4 s    11368 requests  /api/identity/users  [GET]
+        99.5 s    13442 requests  /api/reports/lists/identity.roles  [attack]
+        97.4 s     8370 requests  /api/audit/log  [GET]
+        94.1 s    13776 requests  /api/reports/run/identity.usersByRole  [GET]
+        84.3 s    10636 requests  /api/lists/jobs.schedules/shared-views  [attack]
+        84.1 s    10636 requests  /api/lists/currency.currencies/shared-views  [attack]
+        82.5 s     8382 requests  /api/identity/roles  [GET]
+        81.1 s     8380 requests  /api/currency/currencies  [GET]
+        80.7 s     8370 requests  /api/tenancy/access  [GET]
+        77.9 s     9184 requests  /api/tenancy/companies  [GET]
+        75.7 s    11030 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+        73.2 s     9576 requests  /api/contacts/contacts/duplicates  [GET]
+        73.0 s     7418 requests  /api/audit/records  [attack]
+        69.6 s    10636 requests  /api/lists/tenancy.companies/shared-views  [attack]
+        69.3 s     8426 requests  /api/tenancy/branches  [GET]
+        69.2 s     9110 requests  /api/jobs/jobs  [GET]
+        66.6 s    10430 requests  /api/reports/run/identity.roleSummary  [GET]
+        66.4 s     8841 requests  /api/currency/rates  [GET]
+        64.8 s     8384 requests  /api/jobs/schedules  [GET]
+        63.9 s     8400 requests  /api/customfields/fields  [GET]
+        62.7 s     9622 requests  /api/reports/run/tenancy.companyProfile  [GET]
+        60.6 s     9614 requests  /api/reports/run/contacts.contactCard  [GET]
+        53.3 s     6944 requests  /api/tenancy/tenant  [attack]
+        47.5 s     5462 requests  /api/importexport/contacts.contacts/template  [attack]
+        38.9 s     5462 requests  /api/lists/identity.users/definition  [attack]
+        38.9 s     5462 requests  /api/lists/currency.currencies/definition  [attack]
+        34.7 s     5442 requests  /api/currency/convert  [GET]
+        33.2 s     4874 requests  /api/currency/rates/lookup  [GET]
+        31.5 s     6344 requests  /api/reports/catalog  [attack]
+        28.8 s     4488 requests  /api/currency/rates  [list]
+        26.9 s     5462 requests  /api/lists/tenancy.access/definition  [attack]
+        26.1 s     3109 requests  /api/audit/records  [GET]
+        19.3 s     2858 requests  /api/attachments/contacts.contacts/files  [GET]
+        19.0 s     2118 requests  /api/audit/actors  [GET]
+        15.3 s     2220 requests  /api/importexport/contacts.contacts/imports  [GET]
+ routes, tenant headers and guessed queries: 46616 requests so far (3640 by tenant A's Arabic sessions; tenant B 189164, 34747 in Arabic), 102.2 s
+ tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 55070 requests so far (3640 by tenant A's Arabic sessions; tenant B 189372, 34801 in Arabic), 138.3 s
+ write after write: 109 pairs over 30 endpoints, 814 pairs with 228 documented values, 18089 tenant A requests: 55070 requests so far (3640 by tenant A's Arabic sessions; tenant B 204843, 41405 in Arabic), 722.6 s
+ answer shapes: 4 endpoints, 202 shapes (24 documented values, 9 rows of them together), 924 tenant B and 602 tenant A requests (0 of them tenant B's own requests as sent): 55676 requests so far (3640 by tenant A's Arabic sessions; tenant B 206973, 41807 in Arabic), 737.5 s
+ tenant B values in route and query parameters (controls checked against 2293728 characters of tenant A's data, 0 longer than their value): 323258 requests so far (87927 by tenant A's Arabic sessions; tenant B 230653, 47727 in Arabic), 1206.3 s
+ registered lists through their query contract: 14394 attacks, 25418 requests: 348676 requests so far (87927 by tenant A's Arabic sessions; tenant B 235134, 48847 in Arabic), 1277.0 s
+ list answers judged against each tenant's own rows: 1591 queries (972 sorted), 327 with different true answers (203 sorted), 136208 rows walked; process-wide state fingerprinted in 119679 lines from 263 roots: 348676 requests so far (87927 by tenant A's Arabic sessions; tenant B 265310, 56391 in Arabic), 1494.4 s
+ tenant B values in body fields: 398038 requests so far (87927 by tenant A's Arabic sessions; tenant B 269547, 57450 in Arabic), 1533.6 s
+ tenant B activity: 442032 requests (62576 concurrent with the attack), 3600 successful own writes, 441750 responses judged for tenant A markers: 398038 requests so far (87927 by tenant A's Arabic sessions; tenant B 442032, 86845 in Arabic), 1689.9 s
+ cost by phase and kind: 2|query:filter|attack-en=20621; 1|Plain|en=15840; 2|query:filter|control-en=14741; 1|TenantHeaders|en=13568; 1|TenantQuery|en=13568; 2|query:search|attack-en=7797; 2|query:name|attack-en=6612; 2|query:tenant|attack-en=6612; 2|query:code|attack-en=6612; 2|query:tenant_id|attack-en=6612; 2|query:email|attack-en=6612; 2|query:tenantId|attack-en=6612; 2|query:workspace|attack-en=6612; 2|query:companyId|attack-en=6612; 2|query:q|attack-en=6612; 2|query:id|attack-en=6612; 2|query:userId|attack-en=6612; 2|query:search|control-en=3717; 1|Plain|ar=3640; 2|path:id|attack-en=3330; 2|query:tenantId|attack-ar=3078; 2|query:search|attack-ar=3078; 2|query:userId|attack-ar=3078; 2|query:companyId|attack-ar=3078; 2|query:filter|attack-ar=3078; 2|query:tenant|attack-ar=3078; 2|query:name|attack-ar=3078; 2|query:workspace|attack-ar=3078; 2|query:tenant_id|attack-ar=3078; 2|query:q|attack-ar=3078; 2|query:email|attack-ar=3078; 2|query:code|attack-ar=3078; 2|query:id|attack-ar=3078; 2|query:workspace|control-en=2592; 2|query:id|control-ar=2592; 2|query:email|control-en=2592; 2|query:workspace|control-ar=2592; 2|query:tenant|control-ar=2592; 2|query:code|control-ar=2592; 2|query:companyId|control-en=2592; 2|query:companyId|control-ar=2592; 2|query:id|control-en=2592; 2|query:tenant|control-en=2592; 2|query:userId|control-ar=2592; 2|query:tenant_id|control-en=2592; 2|query:tenantId|control-ar=2592; 2|query:q|control-ar=2592; 2|query:name|control-en=2592; 2|query:q|control-en=2592; 2|query:filter|control-ar=2592; 2|query:tenantId|control-en=2592; 2|query:userId|control-en=2592; 2|query:code|control-en=2592; 2|query:email|control-ar=2592; 2|query:search|control-ar=2592; 2|query:tenant_id|control-ar=2592; 2|query:name|control-ar=2592; 2|query:groupBy|attack-en=1755; 2|query:sort|attack-en=1755; 2|query:groupBy|control-en=1605
+ cost by endpoint: GET /api/numbering/sequences=27408; GET /api/currency/rates=16388; GET /api/reports/lists/identity.roles=13813; GET /api/reports/lists/tenancy.branches=13801; GET /api/reports/lists/currency.rates=13786; GET /api/audit/records/{id:guid}=8829; GET /api/lists/tenancy.companies/shared-views/{id:guid}=7418; GET /api/lists/currency.currencies/views/{id:guid}=7418; GET /api/lists/jobs.schedules/views/{id:guid}=7418; GET /api/lists/numbering.sequences/views/{id:guid}=7418; GET /api/numbering/sequences/{id:guid}=7418; GET /api/lists/currency.currencies/shared-views/{id:guid}=7418; GET /api/lists/contacts.contacts/views/{id:guid}=7418; GET /api/lists/jobs.schedules/shared-views/{id:guid}=7418; GET /api/lists/jobs.jobs/views/{id:guid}=7418; GET /api/currency/rates/{id:guid}=7405; GET /api/reports/catalog=6504; GET /api/lists/jobs.jobs/views=5619; GET /api/importexport/contacts.contacts/template=5619; GET /api/lists/currency.currencies/definition=5619; GET /api/lists/numbering.sequences/views=5619; GET /api/tenancy/tenant=5619; GET /api/lists/jobs.schedules/views=5619; GET /api/lists/identity.users/definition=5619; GET /api/lists/contacts.contacts/views=5619
+ cost by parameter: query:filter=41032; query:search=17184; query:name=14874; query:workspace=14874; query:tenantId=14874; query:tenant=14874; query:userId=14874; query:code=14874; query:id=14874; query:email=14874; query:companyId=14874; query:tenant_id=14874; query:q=14874; path:id=7675; query:sort=4410; query:groupBy=4410; query:language=3528; query:columns=2646; query:disposition=2646; query:numerals=2646; query:format=2646; query:timeZone=2646; query:after=1764; path:path=954; query:type=882; query:before=568
+ tenant B: 4695 ids (142 sampled), 433 text values, 301 extra markers (3 product texts left out), 114 probe values
+
+
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 32.9787 Minutes

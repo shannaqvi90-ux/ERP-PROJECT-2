@@ -1,0 +1,7 @@
+group by record type 200 [{"key":"attachments.files","count":15,"totals":null,"moneyTotals":null},{"key":"contacts.contacts","count":100012,"totals":null,"moneyTotals":null},{"key":"currency.currencies","count":165,"totals":null,"moneyTotals":null},{"key":"currency.exchange_rates","count":100000,"totals":null,"moneyTotals":null},{"key":"customfields.definitions","count":4,"totals":null,"moneyTotals":null},{"key":"identity.roles","count":7,"totals":null,"moneyTotals":null},{"key":"identity.sessions","count":52,"totals":null,"moneyTotals":null},{"key":"identity.user_company_roles","count":2,"totals":null,"moneyTotals":null},{"key":"identity.user_credentials","count":100008,"totals":null,"moneyTotals":null},{"key":"identity.user_roles","count":7,"totals":null,"moneyTotals":null},{"key":"identity.users","count":100016,"totals":null,"moneyTotals":null},{"key":"importexport.export_files","count":1,"totals":null,"money
+filter folded kind 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-1d534375e49ececdfe0948fb0d1a12b6-172234495c4c21b0-00","errors":{"filter":[{"co
+recordType choices 31 false
+fields custom choices custom_fields.cfAccountManager=Account manager, custom_fields.cfCreditReview=Credit review date, custom_fields.cfCustomerSegment=Customer segment, custom_fields.cfPreferredPartner=Preferred partner
+fields eq text_value 200 0
+fields eq 'custom_fields.' 400
+log total 520026

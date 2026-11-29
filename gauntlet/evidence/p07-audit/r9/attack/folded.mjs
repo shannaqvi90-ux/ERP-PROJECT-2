@@ -1,0 +1,15 @@
+import { session } from './lib.mjs';
+const A = await session('admin@alnoor.example', 'en');
+const g = await A.get('/api/audit/log?groupBy=recordType&take=1');
+console.log('group by record type', g.s, JSON.stringify(g.j?.groups ?? g.j?.items?.slice(0,1)).slice(0, 900));
+const f = await A.get(`/api/audit/log?take=1&filter=${encodeURIComponent("recordType eq 'customfields.field_values'")}`);
+console.log('filter folded kind', f.s, f.t.slice(0, 200));
+const d = await A.get('/api/lists/audit.log/definition');
+const rt = d.j.columns.find(c => c.key === 'recordType'); const fl = d.j.columns.find(c => c.key === 'fields');
+console.log('recordType choices', rt.choices.length, rt.choices.some(c => c.value.includes('field_values')));
+console.log('fields custom choices', fl.choices.filter(c => c.value.startsWith('custom_fields.')).map(c => c.value + '=' + (d.j.strings?.[c.labelKey]?.en ?? c.labelKey)).join(', '));
+const t = await A.get(`/api/audit/log?take=1&filter=${encodeURIComponent("fields eq 'text_value'")}`);
+console.log('fields eq text_value', t.s, t.j?.total);
+const x = await A.get(`/api/audit/log?take=1&filter=${encodeURIComponent("fields eq 'custom_fields.'")}`);
+console.log("fields eq 'custom_fields.'", x.s);
+const all = await A.get('/api/audit/log?take=1'); console.log('log total', all.j.total);

@@ -1,0 +1,17 @@
+typed 200 4
+  2026-11-29T10:39:00.549241+00:00 Demo data seed insert [{"field":"content_type","old":null,"new":"text/plain; charset=utf-8"},{"field":"id","old":null,"new":"01a226e2-ffb9-7d58-b3ea-be8465092c24"},{"field":"name","old":null,"new":"Delivery note.txt"},{"field
+  2026-11-29T10:39:00.548706+00:00 Demo data seed insert [{"field":"content_type","old":null,"new":"image/png"},{"field":"id","old":null,"new":"01a226e2-ffb9-7928-869e-40523291f429"},{"field":"name","old":null,"new":"company-seal-1.png"},{"field":"record_id","
+  2026-11-29T10:39:00.54667+00:00 Demo data seed insert [{"field":"content_type","old":null,"new":"application/pdf"},{"field":"id","old":null,"new":"01a226e2-ffaf-7b62-bbe8-e2d2d2340be9"},{"field":"name","old":null,"new":"Trade licence TL-2026-70001.pdf"},{"fi
+  2026-11-29T10:36:04.382637+00:00 Demo data seed insert [{"field":"address_line1","old":null,"new":"79 Street 26"},{"field":"city","old":null,"new":"Jeddah"},{"field":"code","old":null,"new":"C096225"},{"field":"country","old":null,"new":"SA"},{"field":"defau
+untyped 200 1
+  2026-11-29T10:36:04.382637+00:00 Demo data insert [{"field":"address_line1","old":null,"new":"79 Street 26"},{"field":"city","old":null,"new":"Jeddah"},{"field":"code","old":null,"new":"C096225"},{"field":"country","old":null,"new":"SA"},{"field":"de
+log rows of the record 200 1
+  contacts.contacts Abdullah Abdullah Al Ameri | [
+  'Address line 1', 'City',
+  'Code',           'Country',
+  'Currency',       'E-mail',
+  'Record id',      'Active',
+  'Type',           'Mobile',
+  'Name in Arabic', 'Name in English',
+  'Organisation',   'Tags'
+] | Address line 1: 79 Street 26; City: Jeddah; Code: C096225; Country: Saudi Arabia; Currency: AED; E-mail: abdullah.al.ameri.96225@mail.example; Active: Yes; Type: Person; Mobile: +971 50 752 6737; Nam…

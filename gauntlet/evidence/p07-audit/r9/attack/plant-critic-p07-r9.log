@@ -1,0 +1,6 @@
+verify-slot: slot 1 of 2 taken at 2026-11-29T10:34:06Z after waiting 0 s; time the run from here
+plant run start 2026-11-29T10:34:06Z load 7.30 3.49 3.40
+== quick exit 0 2026-11-29T10:40:45Z
+== audit module exit 1 2026-11-29T10:41:05Z
+== s0 exit 1 2026-11-29T11:14:04Z
+== stopped by the critic after shard 0 caught plant L9 2026-11-29T11:17:16Z

@@ -1,0 +1,12 @@
+dir rtl title سجل التدقيق
+column button خيارات العمود الحقول
+menu تصفية… توسيع هذا العمود تضييق هذا العمود إخفاء هذا العمود
+195 choices; custom: ["القيمة النصية","مدير الحساب","تاريخ مراجعة الائتمان","شريحة العميل","شريك مفضل"]
+dialog inputs ["checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null"]
+tabs to the choice 193
+last log request /api/audit/log?filter=fields+eq+'custom_fields.cfCustomerSegment'&sort=-occurredAt&take=100
+rows 2
+   29/11/2026, 2:47 م فاطمة الزعابي تعديل جهة اتصال عبدالله جون العامري شريحة العميل شريحة العميل: من حكومي إلى موزع
+   29/11/2026, 2:46 م مريم المنصوري تعديل جهة اتصال عبدالله عمران صديقي شريحة العميل شريحة العميل: من حكومي إلى موزع
+count text undefined
+errors []
