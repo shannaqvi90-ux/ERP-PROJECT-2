@@ -101,6 +101,8 @@ export function valueText(value: unknown, f: ValueFormat, decimals?: number, fie
   if (value === null || value === undefined || value === "") return f.t("audit.value.empty");
   if (value === true) return f.t("audit.value.yes");
   if (value === false) return f.t("audit.value.no");
+  // A calendar year is a plain year, never grouped ("2026", not "2,026").
+  if (typeof value === "number" && field && /(^|_)year$/.test(field) && Number.isInteger(value) && value >= 1000 && value <= 9999) return String(value);
   if (typeof value === "number") {
     // A number keeps its fraction: the decimals a custom field was declared with, else those it has
     // (25000.5 is not 25,001).
