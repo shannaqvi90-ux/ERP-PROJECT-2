@@ -152,7 +152,7 @@ test.describe("design system", () => {
         const rows = page.locator("table[role=grid] tbody tr.list-row");
         await expect(rows.first()).toBeVisible();
         await expect(rows.nth(10)).toBeVisible();
-        await page.waitForTimeout(600); // columns settle after the first measure
+        await page.waitForTimeout(1500); // columns settle after the measures (each cut value asks for its room once)
         const report = await page.evaluate(() => {
           const grid = document.querySelector<HTMLElement>("table[role=grid]")!;
           const frame = grid.parentElement!;
