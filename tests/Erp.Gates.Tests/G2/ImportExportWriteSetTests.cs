@@ -63,6 +63,72 @@ public sealed class ImportExportWriteSetTests(ImportExportWriteSetFixture fixtur
     }
 
     [Fact]
+    public async Task An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing()
+    {
+        // Every way a run treats a row that matches a record already there is classified here. A new way (a merge, a replace) must be added
+        // with the permission that guards what it writes, or this fails: the run endpoint declares only the create permission.
+        var classified = new Dictionary<string, string?>
+        {
+            ["create"] = null, // writes new records only: the create permission the endpoint declares
+            ["skip"] = null, // leaves matching rows out
+            ["update"] = "contacts.contacts.update", // rewrites records already there
+        };
+        Assert.Equal(classified.Keys.Order(), Erp.Kernel.ImportExport.ImportOnDuplicate.All.Order());
+        var catalog = Env.Factory.Services.GetRequiredService<Erp.Kernel.Modules.ModuleCatalog>();
+        Assert.All(catalog.ImportRecordTypes, t => Assert.True(t.UpdatePermission is not null && t.UpdatePermission != t.Permission, $"{t.Table} names no update permission of its own"));
+        Assert.Equal("contacts.contacts.update", catalog.ImportRecordTypes.Single(t => t.Table == "contacts.contacts").UpdatePermission);
+
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        using var clerk = await UserHoldingAsync(admin, "iws.clerk", ["contacts.contacts.read", "contacts.contacts.create"]);
+        using var editor = await UserHoldingAsync(admin, "iws.editor", ["contacts.contacts.read", "contacts.contacts.create", "contacts.contacts.update"]);
+        var tag = Guid.NewGuid().ToString("N")[..10];
+        var email = $"upd{tag}@example.ae";
+        var first = await UploadAsync(admin, $"Name,Email,City\r\nUpdate gate {tag},{email},Dubai\r\n");
+        using (var made = await admin.PostAsJsonAsync($"{Contacts}/imports/{first}/run", new { dryRun = false }))
+        {
+            Assert.True(made.StatusCode == HttpStatusCode.OK, await made.Content.ReadAsStringAsync());
+        }
+        var changed = $"Name,Email,City\r\nUpdate gate {tag},{email},Hacked City\r\n";
+
+        using (var fields = await clerk.GetAsync($"{Contacts}/fields"))
+        {
+            Assert.False((await fields.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("canUpdate").GetBoolean());
+        }
+        var forbidden = await UploadAsync(clerk, changed);
+        var before = await LastAuditIdAsync();
+        using (var refused = await clerk.PostAsJsonAsync($"{Contacts}/imports/{forbidden}/run", new { dryRun = false, onDuplicate = "update" }))
+        {
+            Assert.True(refused.StatusCode == HttpStatusCode.Forbidden, $"a create-only user's update-mode run got {(int)refused.StatusCode}");
+        }
+        Assert.DoesNotContain(await WritesSinceAsync(before), w => w.Table == "contacts.contacts");
+        Assert.Equal("Dubai", await CityAsync(admin, tag));
+        // Adding and leaving out stay open to the same user.
+        using (var skipped = await clerk.PostAsJsonAsync($"{Contacts}/imports/{forbidden}/run", new { dryRun = false, onDuplicate = "skip" }))
+        {
+            Assert.True(skipped.StatusCode == HttpStatusCode.OK, await skipped.Content.ReadAsStringAsync());
+        }
+        Assert.Equal("Dubai", await CityAsync(admin, tag));
+
+        var allowed = await UploadAsync(editor, changed);
+        using (var fields = await editor.GetAsync($"{Contacts}/fields"))
+        {
+            Assert.True((await fields.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("canUpdate").GetBoolean());
+        }
+        using (var updated = await editor.PostAsJsonAsync($"{Contacts}/imports/{allowed}/run", new { dryRun = false, onDuplicate = "update" }))
+        {
+            Assert.True(updated.StatusCode == HttpStatusCode.OK, await updated.Content.ReadAsStringAsync());
+        }
+        Assert.Equal("Hacked City", await CityAsync(admin, tag));
+    }
+
+    private static async Task<string?> CityAsync(HttpClient client, string tag)
+    {
+        var list = await client.GetFromJsonAsync<JsonElement>($"/api/contacts/contacts?search={tag}&take=5");
+        var id = list.GetProperty("items").EnumerateArray().Single().GetProperty("id").GetGuid();
+        return (await client.GetFromJsonAsync<JsonElement>($"/api/contacts/contacts/{id}")).GetProperty("city").GetString();
+    }
+
+    [Fact]
     public async Task Only_the_permission_that_creates_contacts_checks_or_imports_a_file()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));

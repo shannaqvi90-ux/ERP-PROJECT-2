@@ -2,7 +2,7 @@
 
 export type ImportField = { key: string; label: string; labelEn: string; labelAr: string; required: boolean; custom: boolean; example: string | null };
 
-export type ImportFields = { items: ImportField[]; oneOfRequired: string[]; formats: string[]; maxFileBytes: number; maxRows: number; maxColumns: number; listPath: string | null };
+export type ImportFields = { items: ImportField[]; oneOfRequired: string[]; formats: string[]; maxFileBytes: number; maxRows: number; maxColumns: number; listPath: string | null; canUpdate?: boolean };
 
 export type ImportColumn = { index: number; header: string; field: string | null; source: "memory" | "name" | "you" | null; sample: string[] };
 

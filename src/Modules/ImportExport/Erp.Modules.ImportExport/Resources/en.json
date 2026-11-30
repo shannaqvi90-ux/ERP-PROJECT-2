@@ -21,6 +21,7 @@
   "validation.importMappingColumn": "There is no such column in the file.",
   "validation.importMappingField": "There is no such field.",
   "validation.importUnknownType": "This kind of record can no longer be imported.",
+  "validation.importUpdateDenied": "You may add records but not change them, so this file cannot update records already there. Choose to add or to leave them out.",
   "problem.importTooLarge": "The file is larger than {0} MB.",
   "problem.importRunning": "The file is being checked or imported. Wait until it has finished.",
   "problem.exportExpired": "The export file has expired and was removed. Start a new export.",
