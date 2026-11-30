@@ -227,6 +227,8 @@ describe("recorded values", () => {
     expect(valueText("[redacted]", f)).toBe("(hidden)");
     expect(valueText(true, f)).toBe("Yes");
     expect(valueText(3, f)).toBe("n3");
+    expect(valueText(2026, f, undefined, "period_year")).toBe("2026");
+    expect(valueText(2026, f, undefined, "quantity")).toBe("n2026");
     expect(valueText("2026-10-24T10:15:00+04:00", f)).toBe("time(2026-10-24T10:15:00+04:00)");
     expect(valueText([role, "x"], f)).toBe("Sales clerk, x");
     expect(valueText(role, { ...f, language: "ar" })).toBe("موظف مبيعات");

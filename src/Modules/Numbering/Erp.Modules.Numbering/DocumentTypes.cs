@@ -103,7 +103,7 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
             }
         }
         // Sequences made before the audit trail named them are named now (the first seed run after an upgrade).
-        foreach (var unnamed in await db.Sequences.Where(s => companyIds.Contains(s.CompanyId) && s.NameEn == null).ToListAsync(cancellationToken))
+        foreach (var unnamed in await db.Sequences.Where(s => companyIds.Contains(s.CompanyId) && (s.NameEn == null || !s.NameEn.Contains(" · "))).ToListAsync(cancellationToken))
         {
             SequenceLabels.Apply(unnamed, byId[unnamed.CompanyId], types);
             db.Entry(unnamed).Property(s => s.UpdatedAt).IsModified = true;
@@ -129,16 +129,24 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
 }
 
 /// <summary>The audit trail's name for a sequence (and so for its counters, which the database names from it):
-/// the kind of document, in English and Arabic. It is product text only: the company's name is never copied
-/// into a numbering row (the company is a column of the sequence and shown beside it), so no tenant-entered
-/// text is stored a second time.</summary>
+/// the kind of document and the company's legal name, in English and Arabic ("Purchase order · Al Noor
+/// Trading LLC"). Every company has one sequence per document type, so the type alone cannot tell the
+/// audit log's rows apart. The name is kept with the row (as it was called when the change happened).</summary>
 internal static class SequenceLabels
 {
     public static void Apply(NumberSequence sequence, Tenancy.Contracts.CompanyInfo? company, DocumentTypeCatalog types)
     {
-        sequence.NameEn = Clip(types.Name(sequence.DocumentType, "en"));
-        sequence.NameAr = Clip(types.Name(sequence.DocumentType, "ar"));
+        sequence.NameEn = Join(types.Name(sequence.DocumentType, "en"), company?.LegalNameEn);
+        sequence.NameAr = Join(types.Name(sequence.DocumentType, "ar"), string.IsNullOrWhiteSpace(company?.LegalNameAr) ? company?.LegalNameEn : company?.LegalNameAr);
         sequence.Code = sequence.DocumentType;
+    }
+
+    private static string Join(string type, string? company)
+    {
+        // The company is clipped, never the type, so a long legal name cannot cut the kind of document.
+        var room = NumberingDbContext.LabelLength - type.Length - 3;
+        var tail = string.IsNullOrWhiteSpace(company) || room < 1 ? "" : " · " + (company.Length <= room ? company : company[..room]);
+        return Clip(type + tail);
     }
 
     private static string Clip(string text) =>
