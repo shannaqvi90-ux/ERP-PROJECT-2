@@ -1,0 +1,30 @@
+          occurred_at          |            actor            | table_name | action |                                       fields                                        |         record_label         
+-------------------------------+-----------------------------+------------+--------+-------------------------------------------------------------------------------------+------------------------------
+ 2026-11-30 16:35:55.340617+00 | Mariam Al Mansoori          | contacts   | insert | {city,country,default_currency,email,id,is_active,kind,name_ar,name_en,notes,phone} | Victim R51796056554821 LLC
+ 2026-11-30 16:35:55.919114+00 | Create only R51796056554821 | contacts   | insert | {city,country,default_currency,email,id,is_active,kind,name_ar,name_en,notes}       | Victim R51796056554821 LLC
+ 2026-11-30 16:36:09.714803+00 | Mariam Al Mansoori          | contacts   | insert | {city,country,default_currency,email,id,is_active,kind,name_ar,name_en,notes}       | Positive P51796056569594 LLC
+ 2026-11-30 16:36:09.850611+00 | Updater P51796056569594     | contacts   | update | {city}                                                                              | Positive P51796056569594 LLC
+(4 rows)
+
+          occurred_at          |       actor        |   table_name    | action |                                                                                     fields                                                                                     
+-------------------------------+--------------------+-----------------+--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-11-30 16:43:16.200938+00 | Mariam Al Mansoori | import_sessions | update | {finished_at,rows_checked,rows_duplicate,rows_imported,rows_valid,status}
+ 2026-11-30 16:43:11.279807+00 | Mariam Al Mansoori | import_files    | insert | {id,session_id,size_bytes}
+ 2026-11-30 16:43:11.250111+00 | Mariam Al Mansoori | import_sessions | insert | {dry_run,file_name,format,id,mapping,on_duplicate,on_error,record_type,row_count,rows_checked,rows_duplicate,rows_failed,rows_imported,rows_updated,rows_valid,sources,status}
+ 2026-11-30 16:42:59.259956+00 | Mariam Al Mansoori | import_sessions | update | {finished_at,rows_checked,rows_duplicate,rows_imported,rows_valid,status}
+ 2026-11-30 16:42:54.452001+00 | Mariam Al Mansoori | import_files    | insert | {id,session_id,size_bytes}
+ 2026-11-30 16:42:54.423266+00 | Mariam Al Mansoori | import_sessions | insert | {dry_run,file_name,format,id,mapping,on_duplicate,on_error,record_type,row_count,rows_checked,rows_duplicate,rows_failed,rows_imported,rows_updated,rows_valid,sources,status}
+ 2026-11-30 16:41:45.948758+00 | Mariam Al Mansoori | import_sessions | update | {finished_at,rows_checked,rows_duplicate,rows_imported,rows_valid,status}
+ 2026-11-30 16:41:41.750787+00 | Mariam Al Mansoori | import_files    | insert | {id,session_id,size_bytes}
+(8 rows)
+
+          occurred_at          |       actor        | action |                                   fields                                    
+-------------------------------+--------------------+--------+-----------------------------------------------------------------------------
+ 2026-11-30 16:39:05.639892+00 | Fatima Al Zaabi    | update | {download_count,downloaded_at,downloaded_by}
+ 2026-11-30 16:39:03.841093+00 | Fatima Al Zaabi    | update | {byte_size,expires_at,file_count,finished_at,record_counts,status}
+ 2026-11-30 16:38:59.461334+00 | Fatima Al Zaabi    | insert | {byte_size,download_count,file_count,format,id,job_id,record_counts,status}
+ 2026-11-30 16:38:57.663661+00 | Mariam Al Mansoori | update | {download_count,downloaded_at,downloaded_by}
+ 2026-11-30 16:38:56.86942+00  | Mariam Al Mansoori | update | {byte_size,expires_at,file_count,finished_at,record_counts,status}
+ 2026-11-30 16:38:51.462171+00 | Mariam Al Mansoori | insert | {byte_size,download_count,file_count,format,id,job_id,record_counts,status}
+(6 rows)
+

@@ -1,0 +1,20 @@
+en header buttons ["Options for the column Name","Options for the column Type","Options for the column Organisation","Options for the column E-mail","Options for the column City","Options for the column Emirate","Options for the column Tags","Options for the column Status"]
+en menu items ["Filter…","Make this column wider","Make this column narrower","Hide this column"]
+en focused before Enter: Filter… filter item index 0
+en tag choices offered 8 ["Government","Supplier","Distributor","Export","Contractor","Retail","Customer","VIP"]
+en focused in editor: SELECT  
+en after typing Gov ["Government","Supplier","Distributor","Export","Contractor","Retail","Customer","VIP"]
+en reached the Government choice by keyboard: true focused Government
+en rows before 1 after 100014
+en export menu ["PDF in English","PDF in Arabic","CSV in English","CSV in Arabic","Excel in English","Excel in Arabic"]
+en csv Contacts 2026-11-30.csv data rows 6581 header ﻿Name,Type,Organisation,E-mail,Mobile,Phone,City,Emirate,Tags,Status csv item index 2
+ar header buttons ["خيارات العمود الاسم","خيارات العمود النوع","خيارات العمود الجهة","خيارات العمود البريد الإلكتروني","خيارات العمود المدينة","خيارات العمود الإمارة","خيارات العمود الوسوم","خيارات العمود الحالة"]
+ar menu items ["تصفية…","توسيع هذا العمود","تضييق هذا العمود","إخفاء هذا العمود"]
+ar focused before Enter: تصفية… filter item index 0
+ar tag choices offered 8 ["Government","Supplier","Distributor","Export","Contractor","Retail","Customer","VIP"]
+ar focused in editor: SELECT  
+ar after typing Gov ["Government","Supplier","Distributor","Export","Contractor","Retail","Customer","VIP"]
+ar reached the Government choice by keyboard: true focused Government
+ar rows before 1 after 100014
+ar export menu ["PDF بالعربية","PDF بالإنجليزية","CSV بالعربية","CSV بالإنجليزية","Excel بالعربية","Excel بالإنجليزية"]
+ar csv جهات الاتصال 2026-11-30.csv data rows 6581 header ﻿الاسم,النوع,الجهة,البريد الإلكتروني,الهاتف المتحرك,الهاتف,المدينة,الإمارة,الوسوم,الحالة csv item index 2

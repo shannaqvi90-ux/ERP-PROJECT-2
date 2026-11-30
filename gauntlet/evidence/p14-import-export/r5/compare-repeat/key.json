@@ -1,0 +1,77 @@
+{
+  "note": "Maps blind screenshot file names to product, task and moment. Keep apart from the shots when reviewing.",
+  "shots": {
+    "9bc4224e47f26b73.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261130T164250-9c80"
+    },
+    "d79dbc54ce6419a2.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261130T164250-9c80"
+    },
+    "f6acd2f43acdc648.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261130T164250-9c80"
+    },
+    "b1d2d29dbbfd37c4.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261130T164306-ee94"
+    },
+    "8420288661b5cc3c.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261130T164306-ee94"
+    },
+    "dcb8c5b083d74f4c.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261130T164306-ee94"
+    },
+    "c2c6977f381c3250.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261130T164323-e0b1"
+    },
+    "49017be61a1924ef.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261130T164323-e0b1"
+    },
+    "abf1e4c7a0d34a09.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261130T164323-e0b1"
+    },
+    "7e01c5e59bc11bc2.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261130T164336-d045"
+    },
+    "f1152bda0da8ae69.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261130T164336-d045"
+    },
+    "d6d26bc41009a55a.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261130T164336-d045"
+    }
+  }
+}

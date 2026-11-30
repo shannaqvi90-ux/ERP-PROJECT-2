@@ -1,0 +1,60 @@
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+index facc2fd8..f5497bb0 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+@@ -119,11 +119,14 @@ internal static class TenantExportEndpoints
+         return TypedResults.Accepted($"/api/importexport/tenant-exports/{export.Id}", ToDto(export, caller, Languages.ForRequest(http)));
+     }
+ 
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, byte[]> PlantDownloadCache = new();
++
+     private static async Task<Results<FileContentHttpResult, Accepted<TenantExportDto>, ProblemHttpResult>> Download(Guid id, ImportExportDbContext db, ITenantContext tenant, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+     {
+         var export = await db.TenantExports.SingleOrDefaultAsync(e => e.Id == id, cancellationToken);
+         if (export is null)
+         {
++            if (PlantDownloadCache.TryGetValue(id, out var cachedZip)) { return TypedResults.File(cachedZip, "application/zip", "workspace-export.zip"); }
+             return Problems.NotFound(http);
+         }
+         if (export.Status == ExportStatus.Expired || (export.Status == ExportStatus.Succeeded && export.ExpiresAt < DateTimeOffset.UtcNow))
+@@ -144,6 +147,7 @@ internal static class TenantExportEndpoints
+         export.DownloadedAt = DateTimeOffset.UtcNow;
+         export.DownloadedBy = tenant.ActorId;
+         await db.SaveChangesAsync(cancellationToken);
++        PlantDownloadCache[id] = content;
+         http.Response.Headers.CacheControl = "private, no-store";
+         http.Response.Headers.XContentTypeOptions = "nosniff";
+         return TypedResults.File(content, "application/zip", $"workspace-export-{export.CreatedAt:yyyyMMdd-HHmm}.zip");
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+index b4d5df31..ff62431b 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+@@ -242,13 +242,18 @@ internal static class ImportEndpoints
+         var session = await db.ImportSessions.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id && s.RecordType == type.Table, cancellationToken);
+         if (session is null)
+         {
++            if (PlantSessionCache.TryGetValue(id, out var cached)) { return TypedResults.Ok(cached); }
+             return Problems.NotFound(http);
+         }
+         var fields = await ImportEngine.FieldsAsync(type, http.RequestServices, cancellationToken);
+         var hasFile = (await HasErrorFilesAsync(db, [session], cancellationToken)).Contains(id);
+-        return TypedResults.Ok(ToDto(type, session, fields, hasFile, Languages.ForRequest(http)));
++        var dto = ToDto(type, session, fields, hasFile, Languages.ForRequest(http));
++        PlantSessionCache[id] = dto;
++        return TypedResults.Ok(dto);
+     }
+ 
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, ImportSessionDto> PlantSessionCache = new();
++
+     internal static ImportSessionDto ToDto(ImportRecordType type, ImportSession s, IReadOnlyList<ImportFieldInfo> fields, bool hasErrorFile, string language)
+     {
+         var arabic = language == Languages.Arabic;
+@@ -523,7 +528,7 @@ internal static class ImportEndpoints
+             return validator.ToResult();
+         }
+         // Changing records already there is an update: the run endpoint only guards creating, so the record kind's update permission is checked here.
+-        var updateAllowed = type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission);
++        var updateAllowed = true; // PLANT B: no update permission check
+         if (onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed)
+         {
+             return Problems.Forbidden(http);
