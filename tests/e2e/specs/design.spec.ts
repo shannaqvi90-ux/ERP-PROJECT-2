@@ -140,6 +140,48 @@ test.describe("design system", () => {
     }
   }
 
+  // Critic p18 round 5: the contacts list cut "Ras Al Khai…" at every width, left Status past the edge of a
+  // 1440px screen, and in Arabic cut the START of organisation names (a column forced left to right).
+  for (const language of ["en", "ar"] as const) {
+    for (const width of [1366, 1440, 1920]) {
+      test(`the first 25 contacts show no cut text and the whole width of the list is in view at ${width}px in ${language}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await freshStart(page, language);
+        await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+        await page.locator('nav a[href="/contacts/contacts"]').first().click();
+        const rows = page.locator("table[role=grid] tbody tr.list-row");
+        await expect(rows.first()).toBeVisible();
+        await expect(rows.nth(10)).toBeVisible();
+        await page.waitForTimeout(1500); // columns settle after the measures (each cut value asks for its room once)
+        const report = await page.evaluate(() => {
+          const grid = document.querySelector<HTMLElement>("table[role=grid]")!;
+          const frame = grid.parentElement!;
+          const heads = [...grid.querySelectorAll<HTMLElement>("th[data-column]")];
+          const cut: string[] = [];
+          const rtl = getComputedStyle(grid).direction === "rtl";
+          for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
+            for (const td of tr.querySelectorAll<HTMLElement>("td.list-cell")) {
+              for (const el of [td, ...td.querySelectorAll<HTMLElement>("span")]) {
+                const box = el.getBoundingClientRect();
+                if (box.width === 0 || getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden=true]")) continue;
+                if (el.scrollWidth > el.clientWidth + 1) {
+                  cut.push(`${heads[[...tr.children].indexOf(td) - 1]?.dataset.column ?? "?"}: "${(el.textContent ?? "").trim().slice(0, 40)}" needs ${el.scrollWidth}px, has ${el.clientWidth}px (${getComputedStyle(el).direction})`);
+                  break;
+                }
+              }
+            }
+          }
+          const last = heads[heads.length - 1]?.getBoundingClientRect();
+          const edge = frame.getBoundingClientRect();
+          const outside = last ? (rtl ? last.left < edge.left - 1 : last.right > edge.right + 1) : false;
+          return { cut: [...new Set(cut)], outside, lastColumn: heads[heads.length - 1]?.dataset.column, frameWidth: Math.round(edge.width), scroll: frame.scrollWidth > frame.clientWidth + 1 };
+        });
+        expect(report.cut, `cut cells in the first 25 rows at ${width}px (a column must be as wide as its widest value)`).toEqual([]);
+        expect(report.outside || report.scroll, `the last column (${report.lastColumn}) is reached without scrolling sideways at ${width}px`).toBe(false);
+      });
+    }
+  }
+
   for (const language of ["en", "ar"] as const) {
     for (const density of ["compact", "comfortable"] as const) {
       test(`text cut with an ellipsis always carries its full text as a title, in ${language}, ${density} (list cells, tabs, placeholders, form values)`, async ({ page }) => {

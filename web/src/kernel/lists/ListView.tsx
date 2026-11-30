@@ -474,18 +474,24 @@ export function ListView(props: ListViewProps) {
     }
     // A value of a fixed shape (a date, a time, an amount) is never cut: its column takes the room
     // the widest one on screen needs (critic p04 round 10: the Arabic sign-in dates read "…1:43 ,2026/10/22").
-    // Free text (names, e-mails) is still cut at its own end with an ellipsis.
+    // Free text (names, e-mails, organisations) takes the same room up to 24rem, as seen so far on this
+    // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
+    // its own end with an ellipsis and a title.
     for (const td of table.querySelectorAll<HTMLElement>("tr.list-row > td[data-fit]")) {
-      const short = td.scrollWidth - td.clientWidth;
+      // The cut may be the cell's own text or the text box inside it (a span, a link).
+      let short = td.scrollWidth - td.clientWidth;
+      for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
       if (short <= 0) continue;
-      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(16 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
+      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(24 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
     }
     if (found.length === 0) return;
     setHeadNeeds((needs) => {
-      const wider = found.filter(([key, need]) => need > (needs[key] ?? 0));
-      return wider.length ? { ...needs, ...Object.fromEntries(wider) } : needs;
+      // Every cut row asks: the widest ask of a column is the one kept (not the last row's).
+      const widest: Record<string, number> = {};
+      for (const [key, need] of found) if (need > (needs[key] ?? 0) && need > (widest[key] ?? 0)) widest[key] = need;
+      return Object.keys(widest).length ? { ...needs, ...widest } : needs;
     });
-  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey]);
+  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey, headNeeds]);
 
   // Escape closes the open record wherever the focus is on the screen: a record opened from its
   // address or from the command palette leaves the focus on the page, not in the list or the
@@ -574,7 +580,10 @@ export function ListView(props: ListViewProps) {
   const rem = rootFontPixels();
   const columnMinimum = (c: ListColumn) => {
     const label = t(c.labelKey);
-    return Math.max(minimumWidth(c, label), Math.max(headNeeds[headNeedKey(c.key, label)] ?? 0, headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+    // A choice column is as wide as its longest choice ("Ras Al Khaimah", "Umm Al Quwain"): the
+    // values are known in advance, so no row ever shows one cut.
+    const choiceRoom = c.type === "choice" && !recordOpen ? Math.min(16, Math.max(0, ...c.choices.map((ch) => [...t(ch.labelKey)].length)) * 0.56 + 1.75) : 0;
+    return Math.max(minimumWidth(c, label), choiceRoom, Math.max(headNeeds[headNeedKey(c.key, label)] ?? 0, fixedShape(c.type) || !recordOpen ? headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0 : 0) / rem);
   };
   const minimums = visible.map(columnMinimum);
   // What the list needs to show every visible column whole: the selection column, the columns and
@@ -1032,7 +1041,7 @@ export function ListView(props: ListViewProps) {
             )}
           </td>
           {visible.map((c, position) => (
-            <td key={c.key} role="gridcell" data-fit={fixedShape(c.type) ? c.key : undefined} className={`list-cell type-${c.type}${position >= shownCount ? " is-waiting" : ""}`} dir={c.type === "reference" && !references?.[c.key] ? "ltr" : undefined}>
+            <td key={c.key} role="gridcell" data-fit={fixedShape(c.type) || (freeText(c.type) && !recordOpen) ? c.key : undefined} className={`list-cell type-${c.type}${position >= shownCount ? " is-waiting" : ""}`} dir={c.type === "reference" && !references?.[c.key] ? "auto" : undefined}>
               {row ? textBox(c, props.renderCell?.[c.key]?.(row) ?? formatValue(c, row[c.key], formatters)) : index === range.start ? t("lists.loading") : ""}
             </td>
           ))}
@@ -1718,6 +1727,10 @@ function valueNeedKey(column: string, language: string): string {
 }
 
 /** Values with a fixed shape, which a column always shows whole (free text is cut at its end). */
+function freeText(type: ListColumn["type"]): boolean {
+  return type !== "boolean" && !fixedShape(type);
+}
+
 function fixedShape(type: ListColumn["type"]): boolean {
   return type === "date" || type === "dateTime" || type === "number" || type === "money";
 }

@@ -878,3 +878,12 @@
   background: var(--accent);
   width: 2px;
 }
+
+/* On a screen of 1,440px or less the list takes the room the workspace's side padding would waste:
+   with the 232px navigation pane the contacts list otherwise needs sideways scrolling to reach Status
+   (critic p18 round 5). */
+@media (max-width: 1440px) {
+  .workspace:has(.list-screen) {
+    padding-inline: var(--sp-3);
+  }
+}
