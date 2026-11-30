@@ -8,8 +8,7 @@ and "Umm Al Quwain" in English and Arabic.
 Reference columns with no reference source (the contacts Organisation column) use dir="auto" instead of
 "ltr": an Arabic name is laid out right to left and is cut, if at all, at its end.
 
-Phone and Tags are hidden by default on the contacts list (still in the column chooser, filterable, and
-searchable). Mobile stays. With them gone, the visible columns fit a 1366 px screen, so Status is in view.
+Kind, Mobile, City and Emirate are hidden by default on the contacts list (still in the column chooser and filterable). Phone (narrow) and Tags (narrow) stay visible: the comparison task export-filtered-list needs the Tags column menu and a Phone column in the export (r6 integrator pre-check). Emirate was hidden to make room; choice columns still size to their longest label when shown.
 
 Reason: the round 5 critic found the first screen cut 66 cells and Arabic organisation names lost their first word.
 
