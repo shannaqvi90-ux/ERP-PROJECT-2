@@ -258,7 +258,8 @@ function Preview({ sequence, draft }: { sequence: Sequence; draft: Draft }) {
   const value = typed ?? counter?.nextValue ?? 1;
   const number = (n: number, date = today) => formatNumber(draft.prefix.trim(), draft.suffix.trim(), padding, date, branch?.code ?? null, n);
   // A document number inside a sentence keeps its own left-to-right order on an Arabic screen.
-  const isolated = (n: number, date = today) => `\u2066${number(n, date)}\u2069`;
+  // A word joiner after each hyphen keeps the number whole: no line break inside it.
+  const isolated = (n: number, date = today) => `\u2066${number(n, date).replace(/-/g, "-\u2060")}\u2069`;
   const start = nextStart(draft.reset, today);
   return (
     <section className="nb-preview" aria-label={t("numbering.preview.title")} aria-live="polite">
