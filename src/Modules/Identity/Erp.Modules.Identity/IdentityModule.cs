@@ -445,7 +445,7 @@ internal sealed class IdentityDbContextDesignFactory : IDesignTimeDbContextFacto
     }
 }
 
-internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog) : IUserDirectory
+internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog, ModuleSwitchState switches) : IUserDirectory
 {
     public async Task<IReadOnlyDictionary<Guid, UserSummary>> GetAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken)
     {
@@ -506,7 +506,9 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog)
         var grants = await GrantQueries.ForUserAsync(db, userId, catalog, ownRows: false, cancellationToken);
         // Roles held in companies outside the current scope grant what nobody here can see: the
         // user counts as holding everything, so only someone who holds everything acts on them.
-        return grants.Hidden > 0 ? catalog.PermissionKeys.ToHashSet(StringComparer.Ordinal) : grants.Anywhere();
+        var held = grants.Hidden > 0 ? catalog.PermissionKeys.ToHashSet(StringComparer.Ordinal) : grants.Anywhere();
+        // A module the workspace has off grants nothing, to the caller (whose session leaves it out) or to this user (p17).
+        return (await switches.AvailableAsync(held, cancellationToken)).ToHashSet(StringComparer.Ordinal);
     }
 
     public async Task<UserSummary?> FindByEmailAsync(string email, CancellationToken cancellationToken)
