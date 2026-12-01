@@ -1662,7 +1662,7 @@ function columnWidth(column: ListColumn): { min: number; share: number } {
     return { min: 6, share: 0.6 };
   }
   if (column.width === "wide") {
-    return { min: 12, share: 2.2 };
+    return { min: 14, share: 2.2 };
   }
   switch (column.type) {
     case "boolean":

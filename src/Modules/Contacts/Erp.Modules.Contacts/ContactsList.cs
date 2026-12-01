@@ -29,7 +29,7 @@ internal static class ContactsList
         ListBinding<Contact>.For(new ListDefinition(
                 Key, "contacts.contacts.title", ContactsPermissions.ContactsRead, "/api/contacts/contacts",
                 [
-                    new ListColumn("nameEn", "contacts.contact.name", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "nameAr", Width: ListColumnWidth.Wide),
+                    new ListColumn("nameEn", "contacts.contact.name", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "nameAr"),
                     new ListColumn("nameAr", "contacts.contact.nameAr", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Wide),
                     new ListColumn("kind", "contacts.contact.kind", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Kinds, Hidden: true),
                     new ListColumn("organisationId", "contacts.contact.organisation", ListColumnType.Reference, Filterable: true, LabelField: "organisationName"),

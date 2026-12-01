@@ -48,12 +48,15 @@ async function measureGrid(page: Page) {
           const heads = [...grid.querySelectorAll<HTMLElement>("th[data-column]")];
           const cut: string[] = [];
           const rtl = getComputedStyle(grid).direction === "rtl";
+          const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
           for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
             for (const td of tr.querySelectorAll<HTMLElement>("td.list-cell")) {
               for (const el of [td, ...td.querySelectorAll<HTMLElement>("span")]) {
                 const box = el.getBoundingClientRect();
                 if (box.width === 0 || getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden=true]")) continue;
-                if (el.scrollWidth > el.clientWidth + 1) {
+                // A value longer than 40rem (an audit line listing every changed field) is the one thing a column
+                // does not make room for: it is cut at its own end and carries its full text as a title (tested below).
+                if (el.scrollWidth > el.clientWidth + 1 && el.scrollWidth <= 40 * rem) {
                   cut.push(`${heads[[...tr.children].indexOf(td) - 1]?.dataset.column ?? "?"}: "${(el.textContent ?? "").trim().slice(0, 40)}" needs ${el.scrollWidth}px, has ${el.clientWidth}px (${getComputedStyle(el).direction})`);
                   break;
                 }
@@ -108,10 +111,12 @@ test.describe("design system", () => {
     await signIn(page, users.admin);
     const row = async () => Number.parseFloat(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--row-h")));
     try {
+      // Waiting for the save starts before the click: on a quick machine the answer arrives before a later wait begins.
+      const saved = page.waitForResponse((r) => r.url().includes("/api/identity/me/look") && r.request().method() === "PUT" && (r.request().postData() ?? "").includes("comfortable"));
       await page.getByRole("button", { name: "Light", exact: true }).click();
       await page.getByRole("button", { name: "Comfortable" }).click();
       expect(await theme(page)).toBe("light");
-      await page.waitForResponse((r) => r.url().includes("/api/identity/me/look") && r.request().method() === "PUT");
+      await saved;
       await page.getByRole("button", { name: "Sign out" }).click();
       await expect(page.locator('input[name="email"]')).toBeFocused();
       // Somebody else signs in on this browser: the default, not the previous person's choice.
