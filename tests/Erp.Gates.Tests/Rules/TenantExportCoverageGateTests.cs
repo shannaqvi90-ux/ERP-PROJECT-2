@@ -18,7 +18,7 @@ public sealed class TenantExportCoverageGateTests(GateFixture fixture)
 {
     private ErpTestEnvironment Env => fixture.Env;
 
-    private static readonly Regex SecretColumn = new("password|secret|token|hash|salt|credential|private", RegexOptions.IgnoreCase);
+    private static readonly Regex SecretColumn = new("password|secret|token|salt|credential|private", RegexOptions.IgnoreCase);
 
     [Fact]
     public async Task Every_tenant_table_is_in_a_modules_export_contribution_or_reviewed_as_left_out()
