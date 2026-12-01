@@ -109,7 +109,7 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
         var manifest = JsonDocument.Parse(Text(zip, "manifest.json")).RootElement;
         var files = manifest.GetProperty("files").EnumerateArray().ToDictionary(f => f.GetProperty("recordType").GetString()!, f => f.GetProperty("records").GetInt64());
-        foreach (var table in new[] { "contacts.contacts", "identity.users", "identity.roles", "identity.user_roles", "tenancy.companies", "tenancy.branches", "currency.currencies", "currency.exchange_rates", "numbering.sequences", "customfields.definitions", "lists.saved_views", "attachments.files" })
+        foreach (var table in new[] { "contacts.contacts", "identity.users", "identity.roles", "identity.user_roles", "tenancy.companies", "tenancy.branches", "currency.currencies", "currency.exchange_rates", "numbering.sequences", "numbering.counters", "numbering.issued_numbers", "customfields.definitions", "lists.saved_views", "attachments.files" })
         {
             Assert.True(files.ContainsKey(table), $"the export has no file for {table}: {string.Join(", ", files.Keys)}");
         }

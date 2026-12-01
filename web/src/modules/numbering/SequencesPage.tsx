@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ClipboardEvent } from "react";
 import { api } from "../../kernel/api";
 import { BooleanField, Field, replaceOnEntry, SelectField, TextField } from "../../kernel/forms/fields";
 import { FormSection, RecordForm, type RecordNavigation } from "../../kernel/forms/RecordForm";
@@ -258,11 +258,19 @@ function Preview({ sequence, draft }: { sequence: Sequence; draft: Draft }) {
   const value = typed ?? counter?.nextValue ?? 1;
   const number = (n: number, date = today) => formatNumber(draft.prefix.trim(), draft.suffix.trim(), padding, date, branch?.code ?? null, n);
   // A document number inside a sentence keeps its own left-to-right order on an Arabic screen.
-  // A word joiner after each hyphen keeps the number whole: no line break inside it.
+  // A word joiner after each hyphen keeps the number whole: no line break inside it. Copying strips these
+  // invisible marks again (onCopy below), so a copied number pastes into search as typed.
   const isolated = (n: number, date = today) => `\u2066${number(n, date).replace(/-/g, "-\u2060")}\u2069`;
+  const copyPlain = (event: ClipboardEvent) => {
+    const selected = window.getSelection()?.toString() ?? "";
+    if (/[\u2060\u2066-\u2069]/.test(selected)) {
+      event.clipboardData.setData("text/plain", selected.replace(/[\u2060\u2066-\u2069]/g, ""));
+      event.preventDefault();
+    }
+  };
   const start = nextStart(draft.reset, today);
   return (
-    <section className="nb-preview" aria-label={t("numbering.preview.title")} aria-live="polite">
+    <section className="nb-preview" onCopy={copyPlain} aria-label={t("numbering.preview.title")} aria-live="polite">
       <h3>{t("numbering.preview.title")}</h3>
       {problems.length > 0 ? (
         <p className="muted">{t("numbering.preview.invalid")}</p>
