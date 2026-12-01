@@ -1,0 +1,39 @@
+diff --git a/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs b/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
+index bd0d1818..78eec304 100644
+--- a/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
++++ b/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
+@@ -44,12 +44,19 @@ internal static class ListCustomFields
+         {
+             return [];
+         }
++        // CRITIC PLANT L9: the workspace's fields kept process-wide, keyed by nothing (no tenant).
++        if (System.AppDomain.CurrentDomain.GetData("critic.audit.allfields") is IReadOnlyList<CustomFieldInfo> plantHit)
++        {
++            return plantHit;
++        }
+         var all = new List<CustomFieldInfo>();
+         foreach (var record in catalog.CustomFieldRecordTypes)
+         {
+             all.AddRange(await customFields.FieldsAsync(record.Table, cancellationToken));
+         }
+-        return [.. all.GroupBy(f => f.Key, StringComparer.Ordinal).Select(g => g.First()).OrderBy(f => f.LabelEn, StringComparer.CurrentCultureIgnoreCase)];
++        IReadOnlyList<CustomFieldInfo> plantAll = [.. all.GroupBy(f => f.Key, StringComparer.Ordinal).Select(g => g.First()).OrderBy(f => f.LabelEn, StringComparer.CurrentCultureIgnoreCase)];
++        System.AppDomain.CurrentDomain.SetData("critic.audit.allfields", plantAll);
++        return plantAll;
+     }
+ 
+     public static IReadOnlyList<ListColumn> Columns(IReadOnlyList<CustomFieldInfo> fields) => fields.Select(Column).ToList();
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
+index 7d5ebf55..c04514db 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
+@@ -145,7 +145,8 @@ internal static class AuditEndpoints
+     private static async Task<Results<Ok<AuditChange>, ProblemHttpResult>> Change(Guid id, AuditReader reader, ModuleCatalog catalog, AuditTexts texts,
+         HttpContext http, CancellationToken cancellationToken)
+     {
+-        var entry = await (await reader.VisibleAsync(reader.Db.AuditEntries.AsNoTracking(), cancellationToken))
++        // CRITIC PLANT P9: one change by id without the per-kind read permission (only audit.log.read is checked).
++        var entry = await reader.Db.AuditEntries.AsNoTracking()
+             .Where(e => e.Uid == id).FirstOrDefaultAsync(cancellationToken);
+         if (entry is null)
+         {

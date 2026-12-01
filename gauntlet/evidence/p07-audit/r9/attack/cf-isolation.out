@@ -1,0 +1,10 @@
+sign-in 200 200
+B fields before 200 cfCustomerSegment=Customer segment, cfAccountManager=Account manager, cfCreditReview=Credit review date, cfPreferredPartner=Preferred partner
+B create field 201 cfZqxvGulfMarkerMx1pix8o {"id":"01a226e3-6628-723b-849c-757e9aaf9ade","recordType":"contacts.contacts","key":"cfZqxvGulfMarkerMx1pix8o","labelEn":"Zqxv Gulf Marker mx1pix8o","labelAr":"علامة الخليج 1pix8o","type":"text","requ
+B set value 200 {"id":"018876f9-9c50-73b6-bda9-c28f6fbc737e","kind":"person","code":"C000644","nameEn":"Abdullah Aisha Al Shamsi","nameAr":"عبدالله عائشة الشامسي","organisation
+B own log by its field 200 1 {"id":"538ad181-4745-4c7a-99cf-7a9d1a2b5fc8","occurredAt":"2026-11-29T10:39:27.117188+00:00","actorId":"01a226e3-00b1-71b6-99e1-c5d6326afdd3","actorName":"Mariam Al Mansoori","actorNameAr":"مريم المنصوري","actorKind":"user","action":"update","recordType":"contacts.contacts","record":"Abdullah Aisha 
+A export csv 200 69
+A export xlsx 200 2257
+A export pdf 200 11618
+requests 17, leaks 0, statuses {"200":12,"400":2,"404":3}
+B field deactivated 200

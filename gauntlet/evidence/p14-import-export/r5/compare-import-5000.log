@@ -1,0 +1,7 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+import-5000              odoo  verified  steps 7  keys 0  machine 10.314s  human 17.4s  human+wait 26.556s  -> ../../evidence-staging/p14-import-export/r5/compare/results/import-5000-20261130T164021-a4be.json
+import-5000              ours  verified  steps 5  keys 0  machine 4.743s  human 12.1s  human+wait 16.035s  -> ../../evidence-staging/p14-import-export/r5/compare/results/import-5000-20261130T164137-18cb.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p14-import-export/r5/compare/blind/review.html
+output: ../../../../evidence-staging/p14-import-export/r5/compare

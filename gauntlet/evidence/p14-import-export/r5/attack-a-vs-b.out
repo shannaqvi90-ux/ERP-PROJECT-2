@@ -1,0 +1,106 @@
+tenant A alnoor tenant B gulfsteel 0190a000-0000-7000-8000-000000000002
+B upload 201 01a22d51-1bfe-7418-b9fd-74d220f014b4
+B dry run 200 checked issues 2 hasErrorFile true
+B export start 202 01a22d51-1c1a-7d9e-b1ae-39b5a45790ea queued
+B export succeeded {
+  'identity.roles': 4,
+  'identity.users': 1005,
+  'tenancy.branches': 3,
+  'attachments.files': 15,
+  'contacts.contacts': 1007,
+  'lists.saved_views': 13,
+  'tenancy.companies': 2,
+  'currency.currencies': 165,
+  'identity.user_roles': 4,
+  'numbering.sequences': 22,
+  'currency.exchange_rates': 999,
+  'customfields.definitions': 4,
+  'tenancy.user_branch_access': 1,
+  'identity.user_company_roles': 2,
+  'tenancy.user_company_access': 7
+} 174767
+B own download 200 174767 bytes
+B tagged contact 201
+B sees its tag true B tags 10
+A export succeeded {"identity.roles":7,"identity.users":100008,"tenancy.branches":12,"attachments.files":15,"contacts.contacts":100009,"lists.saved_views":13,"tenancy.companies":4,"currency.currencies":165,"identity.user_roles":7,"numbering.sequences":44,"currency.exchange_rates":100000,"customfields.definitions":4,"tenancy.user_branch_access":2,"identity.user_company_roles":2,"tenancy.user_company_access":11} 21337938 
+A download 200 21337938 bytes, Content-Disposition attachment; filename=workspace-export-20261130-1637.zip; filename*=UTF-8''workspace-export-20261130-1637.zip
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/errors [plain] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/mapping [plain] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/run [plain] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [plain] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [plain] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4/download [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/errors [header] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/mapping [header] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/run [header] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [header] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4 [header] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4/download [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/errors?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/mapping?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4/run?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1bfe-7418-b9fd-74d220f014b4?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1bfe-7418-b9fd-74d220f014b4/download?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/errors [plain] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/mapping [plain] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/run [plain] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [plain] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [plain] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/download [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/errors [header] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/mapping [header] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/run [header] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [header] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea [header] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/download [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/errors?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/mapping?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/run?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 204 0b
+GET /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/tenant-exports/01a22d51-1c1a-7d9e-b1ae-39b5a45790ea/download?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002 [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/errors [plain] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/mapping [plain] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/run [plain] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002 [plain] -> 204 0b
+GET /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002 [plain] -> 404 170b
+POST /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002/download [plain] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002 [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/errors [header] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/mapping [header] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/run [header] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002 [header] -> 204 0b
+GET /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002 [header] -> 404 170b
+POST /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002/download [header] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/errors?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+PUT /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/mapping?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002/run?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+DELETE /api/importexport/contacts.contacts/imports/0190a000-0000-7000-8000-000000000002?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 204 0b
+GET /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+POST /api/importexport/tenant-exports/0190a000-0000-7000-8000-000000000002/download?tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel [query] -> 404 170b
+GET /api/contacts/contacts/tags  -> 200 87b
+GET /api/contacts/contacts/tags?tenantId=0190a000-0000-7000-8000-000000000002  -> 200 87b
+GET /api/contacts/contacts/tags X-Tenant-Id -> 200 87b
+GET /api/contacts/contacts/tags?tenantId=0190a000-0000-7000-8000-000000000002 X-Tenant-Id -> 200 87b
+GET /api/importexport/contacts.contacts/imports?take=30 (A own) checked
+GET /api/importexport/tenant-exports (A own) checked
+B own list export finds its canary: 200 true
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=csv&language=en&numerals=latn  -> 200 6031077b
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=csv&language=en&numerals=latn&tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel X-Tenant-Id -> 200 6031077b
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=xlsx&language=en&numerals=latn  -> 200 2352710b
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=xlsx&language=en&numerals=latn&tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel X-Tenant-Id -> 200 2352710b
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=json&language=en&numerals=latn  -> 200 384436b
+GET /api/reports/lists/contacts.contacts?q=CANARYB1796056620024&columns=nameEn,email,phone&format=json&language=en&numerals=latn&tenantId=0190a000-0000-7000-8000-000000000002&tenant=gulfsteel X-Tenant-Id -> 200 384436b
+CANARIES CANARYB1796056620024 TagBCANARYB1796056620024
+LEAKS: none
+xlsx bytes text 35670504 False True
+note: 'gulfsteel' in tenant A's xlsx is tenant A's own dataset contacts ('Gulf Steel Industries Co.', 47 rows owned by alnoor in the database); no tenant B canary

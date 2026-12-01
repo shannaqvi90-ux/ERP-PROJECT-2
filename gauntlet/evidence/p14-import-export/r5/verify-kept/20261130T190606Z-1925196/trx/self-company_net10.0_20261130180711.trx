@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ac4376c7-972b-45ef-a2f8-3f1075cd1d8b" name="@shan 2026-11-30 17:59:15" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T17:59:15.5476610+00:00" queuing="2026-11-30T17:59:15.5476611+00:00" start="2026-11-30T17:58:22.3241278+00:00" finish="2026-11-30T18:07:11.8433601+00:00" />
+  <TestSettings name="default" id="ebc99d7f-1125-4923-aab8-eb734f65890c">
+    <Deployment runDeploymentRoot="_shan_2026-11-30_17_59_15" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7667a08b-9d6c-4499-8d9f-8c6fdce08bfb" testId="42af779c-0568-fc4d-1b82-008b8862c8f7" testName="Erp.Gates.Tests.SelfTests.GateSelfTests.The_branch_attack_catches_reads_and_writes_that_ignore_the_branch_limits" computerName="shan" duration="00:00:26.4117301" startTime="2026-11-30T17:58:49.0970641+00:00" endTime="2026-11-30T17:59:15.5187094+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7667a08b-9d6c-4499-8d9f-8c6fdce08bfb" />
+    <UnitTestResult executionId="69fe21ff-4841-45eb-9ad2-97433e606f3c" testId="141ce4c7-bc47-5c47-c3cb-88db8cd2c615" testName="Erp.Gates.Tests.SelfTests.GateSelfTests.The_company_attack_catches_an_endpoint_that_widens_the_company_scope" computerName="shan" duration="00:07:55.9734361" startTime="2026-11-30T17:59:15.5309499+00:00" endTime="2026-11-30T18:07:11.5047788+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69fe21ff-4841-45eb-9ad2-97433e606f3c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.GateSelfTests.The_branch_attack_catches_reads_and_writes_that_ignore_the_branch_limits" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="42af779c-0568-fc4d-1b82-008b8862c8f7">
+      <Execution id="7667a08b-9d6c-4499-8d9f-8c6fdce08bfb" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.GateSelfTests" name="The_branch_attack_catches_reads_and_writes_that_ignore_the_branch_limits" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.SelfTests.GateSelfTests.The_company_attack_catches_an_endpoint_that_widens_the_company_scope" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="141ce4c7-bc47-5c47-c3cb-88db8cd2c615">
+      <Execution id="69fe21ff-4841-45eb-9ad2-97433e606f3c" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.SelfTests.GateSelfTests" name="The_company_attack_catches_an_endpoint_that_widens_the_company_scope" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="42af779c-0568-fc4d-1b82-008b8862c8f7" executionId="7667a08b-9d6c-4499-8d9f-8c6fdce08bfb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="141ce4c7-bc47-5c47-c3cb-88db8cd2c615" executionId="69fe21ff-4841-45eb-9ad2-97433e606f3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.24]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.67]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.84]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:08:49.06]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

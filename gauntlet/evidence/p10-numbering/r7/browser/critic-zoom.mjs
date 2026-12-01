@@ -1,0 +1,23 @@
+import { chromium } from "@playwright/test";
+const OUT = "/home/shan/evidence-staging/p10-numbering/r7/browser";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+await page.goto("http://localhost:21050/");
+await page.evaluate(() => { localStorage.clear(); localStorage.setItem("erp.language", "ar"); });
+await page.goto("http://localhost:21050/");
+await page.waitForSelector('input[name="email"]:focus');
+await page.keyboard.type("admin.ar@alnoor.example"); await page.keyboard.press("Tab"); await page.keyboard.type("Demo-Pass-2026"); await page.keyboard.press("Enter");
+await page.waitForSelector("main h1");
+await page.goto("http://localhost:21050/numbering/sequences");
+await page.waitForSelector("table[role=grid] tbody tr");
+const cells = await page.evaluate(() => [...document.querySelectorAll("table[role=grid] tbody tr:nth-child(2) td")].map(td => { const r = td.getBoundingClientRect(); const s = getComputedStyle(td); return `${td.innerText}|dir=${s.direction}|ub=${s.unicodeBidi}|w=${Math.round(r.width)}|clip=${td.scrollWidth > td.clientWidth}|innerclip=${[...td.querySelectorAll('*')].some(e=>e.scrollWidth>e.clientWidth)}`; }));
+console.log(cells.join("\n"));
+await page.locator("table[role=grid] tbody tr").nth(1).click();
+await page.waitForSelector('.list-record input[name="prefix"]');
+await page.waitForTimeout(800);
+await page.screenshot({ path: `${OUT}/w-ar-06-delivery-note-open.jpg`, type: "jpeg", quality: 60 });
+console.log((await page.locator(".nb-preview").innerText()).replace(/\s+/g," "));
+// clipped text check across the record panel
+const clipped = await page.evaluate(() => [...document.querySelectorAll(".list-record *, table[role=grid] td")].filter(e => e.children.length === 0 && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== "visible").map(e => e.tagName + ":" + e.textContent.slice(0, 60)));
+console.log("clipped:", JSON.stringify(clipped.slice(0, 20)));
+await browser.close();

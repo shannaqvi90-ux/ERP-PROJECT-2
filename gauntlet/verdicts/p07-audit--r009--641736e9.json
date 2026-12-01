@@ -1,0 +1,124 @@
+{
+  "piece": "p07-audit",
+  "round": 9,
+  "commit": "641736e9",
+  "judged_at": "2026-11-29T11:18:32Z",
+  "critic": "fresh critic, p07-audit round 9",
+  "verdict": "LOSS",
+  "minor_only": false,
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "Every G1 group passed in the clean-clone verify: http-0 to http-3, ni-0 to ni-2, self-http, self-company, self-noninterference, listvolume, gates-rest, http-judge and ni-judge. Log: logs/verify-critic-p07-audit-r9.log."
+    },
+    {
+      "gate": "G1 tenant isolation (critic's own attack on the running demo)",
+      "status": "pass",
+      "evidence": "attack/attack-audit.mjs (r8's script, unchanged) sent 903 requests as tenant A (Al Noor) at tenant B (Gulf Steel) across /api/audit/log, /log/{id}, /records/{id}?type=, before=, the actorId/recordId/search filters, /api/audit/actors, tenant headers and the CSV/XLSX export. Statuses: 723 x 200, 120 x 400, 60 x 404. No id of tenant B came back. The 53 text hits are 26 names plus one seed file name that tenant A also holds. verify-hits.out: 31 rows are tenant A's own, 0 are tenant B's. seal.out: the file name has a different row id in each tenant. New surface, attack/cf-isolation.mjs: tenant B made a custom field with a marker label and set it on a contact. Tenant A's audit.log and contacts definitions (en and ar), the filter fields eq 'custom_fields.<B key>', search, grouping, history, change-by-id and the CSV/XLSX/PDF export never showed the marker, key or value: 17 requests, 0 leaks. Database (attack/db-app.out, db-role.out): erp_app sees 0 audit rows with no tenant bound. INSERT, UPDATE, DELETE and TRUNCATE on audit.entries are all denied. audit.capture() cannot be executed. A capture row cannot be pushed into tenant B (RLS refuses it)."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "G2 classes passed in the verify. attack/perms.out: noaccess gets 403 and anonymous gets 401 on all five audit routes. A role with only identity.roles.read and audit.log.read gets 404 on a user's change by id, an empty history for a user, and no actors when searching by e-mail domain."
+    },
+    {
+      "gate": "G3 clean clone (one command: build, migrate, seed, all tests, then the demo)",
+      "status": "pass",
+      "evidence": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p07-audit-r9 ERP_HTTP_PORT=20750 ERP_DB_PORT=20751 verify-slot.sh ./erp verify --clean-clone. Slot taken at 2026-11-29T08:14:03Z. 'verify passed in 8302 s', 'Ratchet check passed', then ./erp up in the clean clone and the demo sign-in returned HTTP 200: 'G3 passed' at about 10:33:09Z. Processor time 25,436 s (dotnet 21,582, web 2,864, e2e 884, timing 106) against a maximum of 27,500 s. Load was 1 to 21. The ratchet noted 34,874 s of other machine work beside the run."
+    },
+    {
+      "gate": "Gate self-test on p07's surface (planted faults in the critic's clone)",
+      "status": "pass",
+      "evidence": "attack/plants-L9-P9.diff. L9, a tenant leak in this round's new code: ListCustomFields.AllAsync, the source of the Fields filter's custom-field choices, cached in AppDomain data with no tenant key. The G1 HTTP attack caught it: share 0 failed with 98 leaks, e.g. 'tenant alpha administrator (cookie) -> GET /api/lists/audit.log/definition ... contains the attacking tenant's marker CNRY14535438D9' (plant-http-s0.log). The critic stopped the run by PID after that share. P9, a missing permission check: GET /api/audit/log/{id} reads audit.entries without AuditReader.VisibleAsync, so only audit.log.read is checked and not the record kind's read permission. The piece's own test caught it: AuditTrailTests.A_change_of_a_kind_of_record_the_reader_may_not_read_is_not_found_by_its_id_while_one_they_may_read_is_served failed (plant-audit-module.log), so ./erp verify fails on it. The G2 classes and G1ProcessStateTests (104 tests, plant-quick.log) all passed with both plants in place."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p07-audit-r9 ERP_HTTP_PORT=20750 ERP_DB_PORT=20751 ERP_VERIFY_KEEP_DIR=/home/shan/evidence-staging/p07-audit/r9/keep ERP_VERIFY_LOG=/home/shan/evidence-staging/p07-audit/r9/logs/verify-critic-p07-audit-r9.log gauntlet/tools/verify-slot.sh ./erp verify --clean-clone",
+    "total": 2770,
+    "passed": 2770,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8302
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8346,
+    "evidence": "Slot taken 08:14:03Z; G3 passed at about 10:33:09Z. Counts: dotnet 1,233, web unit 824, e2e 181, compare harness 510 (167 of 167 instrument mutations caught), build 22, all passing. None fell below round 8 (1,217 / 811 / 180 / 494 / 22). Ports and project were overridable as documented (ERP_PROJECT, ERP_HTTP_PORT, ERP_DB_PORT); G3 used 20780 and 20790. The critic's own ./erp up with the comparison dataset CSVs was ready in 349 s: Al Noor seeded in 317 s, 100,000 users and 100,000 contacts, 760,177 audit rows for Al Noor (520,026 shown in the log) and 9,115 for Gulf Steel."
+  },
+  "odoo": [
+    {
+      "task": "who-changed-field",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 14,
+        "seconds": 0.493,
+        "klm_seconds": 5.67
+      },
+      "odoo": {
+        "steps": 5,
+        "keystrokes": 30,
+        "seconds": 1.186,
+        "klm_seconds": 18.5
+      },
+      "notes": "Run on the shared rig :8069; the live volume check passed for 7 lists. Ours is judged on its whole path 'palette-shortest' and wins all 5 metrics: human+wait 5.98 s against 19.291 s, nothing left out. The ours driver in the repo is still the p00 stub (built: false). The critic reused the round 4/8 critic's driver (driver/clone-changes.diff, ours-who-changed-field.mjs, fixtures.ours: []). The change looked for (Noor Editor changes the e-mail) was made just before the run with attack/prechange.mjs and restored afterwards (attack/restore.out). The harness ran in the erp-toolbox:pw1.63.0-net10 container. Not worse than round 8 (3 steps / 14 keystrokes)."
+    },
+    {
+      "task": "who-renamed-user",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 2,
+        "seconds": 0.722,
+        "klm_seconds": 8.01
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 4,
+        "seconds": 1.961,
+        "klm_seconds": 10.07
+      },
+      "notes": "Shared rig. Ours is judged on its whole path 'initials' and wins all 5 metrics: human+wait 8.47 s against 11.844 s, nothing left out. Same as round 8 (3 steps / 2 keystrokes)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p07-audit/r9/browser/en-01-fields-filter-custom.jpg",
+    "gauntlet/evidence/p07-audit/r9/browser/ar-01-fields-filter-custom.jpg",
+    "gauntlet/evidence/p07-audit/r9/browser/en-02-edit-history.jpg",
+    "gauntlet/evidence/p07-audit/r9/browser/ar-02-edit-history.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-changed-field/blind/shots/74f6a712a87b17d8.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-changed-field/blind/shots/b84e66896a2bc741.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-changed-field/blind/shots/162273ccff5653b7.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-changed-field/blind/shots/15e27ddc2e26dc7b.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-renamed-user/blind/shots/4cffa88891c7e08d.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-renamed-user/blind/shots/7ba8e13b4deb5db5.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-renamed-user/blind/shots/52906cc399acddae.jpg",
+    "gauntlet/evidence/p07-audit/r9/compare/who-renamed-user/blind/shots/0af195004ffa57a8.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The Arabic audit-log export and print still name every person in English, while the Arabic screen names them in Arabic",
+    "detail": "CLAUDE.md rule 5 asks for English and Arabic including printed documents, and the spec includes export of the log. On the Arabic audit log the 'بواسطة' column shows 'فاطمة الزعابي' and 'مريم المنصوري' (ar-01-fields-filter-custom.jpg). The Arabic CSV and XLSX of the same rows put 'Fatima Al Zaabi' and 'Mariam Al Mansoori' in that column. Every other column is Arabic: headers, the change kind 'تعديل', the record type 'جهة اتصال', record names and field names. The XLSX sheet holds the English name and no Arabic one. The people have Arabic names (the API's actorNameAr), and the screen uses them. The same finding was made in rounds 6, 7 and 8 and is still unchanged. For a UAE company that hands an Arabic audit trail to an auditor or the FTA, the exported document does not match the screen. Fix: use the actor's Arabic name (actorNameAr, falling back to the English one) in Arabic prints and exports, as the list rows already do.",
+    "evidence": "On ./erp up with ERP_SEED_*_CSV, attack/export.mjs signs in as admin.ar@alnoor.example and calls GET /api/reports/lists/audit.log?format=csv|xlsx|pdf&filter=recordType eq 'contacts.contacts' and actorKind eq 'user'. export-ar.out gives the header 'الوقت,بواسطة,التغيير,نوع السجل,السجل,الحقول,القيم القديمة والجديدة' and the row '2026-11-29 14:47:19,Fatima Al Zaabi,تعديل,جهة اتصال,عبدالله جون العامري,شريحة العميل,...'. Inside export-ar.xlsx, xl/worksheets/sheet1.xml contains 'Fatima Al Zaabi' and not 'فاطمة الزعابي'. The Arabic screen shows 'فاطمة الزعابي' for the same row (browser/fields.mjs ar, fields-ar.out)."
+  },
+  "other_findings": [
+    "Fixed since round 8 and kept fixed: custom fields are now first-class in the global log. The Fields filter offers the workspace's fields: 'Account manager', 'Credit review date', 'Customer segment', 'Preferred partner' in English and 'مدير الحساب', 'تاريخ مراجعة الائتمان', 'شريحة العميل', 'شريك مفضل' in Arabic. The definition's choices are custom_fields.<key> with the tenant's labels. Choosing one sends filter=fields eq 'custom_fields.cfCustomerSegment' and lists exactly the contact rows 'Customer segment: from Government to Distributor' / 'شريحة العميل: من حكومي إلى موزع' (browser/fields-en.out, fields-ar.out; en-01/ar-01 screenshots). The 'Custom field value' kind is gone from the log, from its record-type choices (31, none field_values) and from grouping. recordType eq 'customfields.field_values' answers 400. The log fell from 760,177 to 520,026 shown rows, still above 100,000 (attack/folded.out). In the database, user-made field_values rows (3) equal contact rows carrying custom_fields.* (3), so nothing a person changed is lost from the log.",
+    "Fixed since round 8: an emoji or other non-BMP search no longer gives 500. /api/audit/actors, /api/audit/log (search, and record contains), /api/identity/users and /api/contacts/contacts answer 200 in en and ar for 'Ali 😀', '😀', '𝓐li' and 'فاطمة 😀' (attack/emoji.out).",
+    "The Fields filter is a dialog of 196 checkboxes (195 in Arabic) holding every column name of every module: 'Algorithm', 'Backed up', 'Size in bytes' and so on. It has no find box and no type-ahead. Typing 'Cust', End or ArrowDown leaves the focus on the first box. By keyboard, 'Customer segment' takes 194 Tab presses in English and 193 in Arabic (browser/fields.mjs, dlg-en.out). The job works, but in a keyboard-first product it is the slowest way to ask 'who changed this field'. A find box in the choice filter dialog, or a field picker like the 'Changed by' one, would fix it. [route: p05-list-search] if the dialog is the shared list filter.",
+    "One save makes two changes. Saving a contact's job title and Customer segment together by Ctrl+S writes two log rows, 12 ms apart: 'Job title: from (empty) to Sales lead' and 'Customer segment: from Government to Distributor'. The history counts them as two changes, and the record's log filter shows 3 rows for one create and one save (attack/hist-en.out). The latest-change line under the heading joins them into one ('Customer segment ...; Job title ...').",
+    "The Arabic wording of created-record values is unchanged. 'audit.value.set' in ar.json is 'الحقل {field}: {new}' where English is '{field}: {new}', so creation rows read 'الحقل ...: ...؛ الحقل ...' (rounds 7 and 8 found the same).",
+    "Contact form, side column (both languages): the History panel still sits at the bottom, below Attachments, with only its header in view. Above the record's heading, a field label ('Credit review date') is cut off by the sticky header (en-02-edit-history.jpg).",
+    "The whole-log export still stops at 200,000 of 520,026 rows, with a notice row, in English and Arabic (CSV in about 9 s). Filtered exports take 0.15 to 0.16 s each for CSV, XLSX and PDF (attack/export-en.out, export-ar.out).",
+    "[route: p07-audit] The ours driver for who-changed-field is still the p00 stub (built: false) at this commit. The comparison ran only because the critic reused the round 4/8 critic's driver (driver/). The piece should own and commit it.",
+    "[route: p14-import-export] Import and export audit rows (importexport.import_sessions, import_files, export_files, import_mappings) are readable with audit.log.read alone. That is the kind's registered read permission. Their record name is null in the log. A role with only identity.roles.read and audit.log.read sees file names, the column mapping and the TRN or licence column headers of a contacts import, without contacts or import permissions (attack/ierows.out). Metadata only, no contact data.",
+    "Gate note, no gap for this surface: plant P9 (the change-by-id endpoint without per-kind visibility) passed every G2 class. It was caught only by the piece's own AuditTrailTests. G2 does not test per-kind visibility of /api/audit/log/{id}. [route: p00-foundation] A G2 differential (a reader with audit.log.read but not a kind's read permission must get 404 on that kind's change by id) would make the gate catch it on its own.",
+    "[route: p00-foundation] As in round 8, G1ProcessStateTests and G1OutsideProcessStateTests passed with process-wide state kept in AppDomain.SetData/GetData (plant L9). The dynamic G1 HTTP attack caught it.",
+    "The Arabic audit log's shared view tab 'Team view' is still in English (routed to p05 in round 7).",
+    "Verified in both languages by keyboard: history (Alt+Y, with Escape giving focus back) on the 12 main forms reached by G plus a letter (browser/forms-en.out, forms-ar.out). Keyboard edit, Ctrl+S, the latest-change line and history in en and ar (edit-en.out, edit-ar.out). The only tenant table without the capture trigger is still identity.sign_in_attempts."
+  ],
+  "gate_gaps": [],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p07-audit/r9",
+  "evidence_dir": "gauntlet/evidence/p07-audit/r9",
+  "followups": []
+}

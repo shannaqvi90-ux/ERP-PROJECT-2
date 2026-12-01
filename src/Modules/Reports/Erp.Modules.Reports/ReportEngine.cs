@@ -366,10 +366,12 @@ public sealed class ReportEngine(WebStrings webStrings, TimeProvider time, ICurr
                 values[spec.Key] = null;
                 continue;
             }
+            var inArabic = false;
             if (language == Languages.Arabic && column.ArabicField is { } arabic && row.TryGetProperty(arabic, out var ar)
                 && ar.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(ar.GetString()))
             {
                 element = ar;
+                inArabic = true;
             }
             values[spec.Key] = column.Type switch
             {
@@ -393,6 +395,8 @@ public sealed class ReportEngine(WebStrings webStrings, TimeProvider time, ICurr
                 // Without the names: how many there are, those held in one company included.
                 ListColumnType.Choice when element.ValueKind == JsonValueKind.Array =>
                     element.EnumerateArray().Select(e => e.ToString()).Concat(InCompanyValues(column, row).Select(v => v.Value)).ToList(),
+                // A reference with an Arabic name (a person's) prints that name in an Arabic document.
+                ListColumnType.Reference when inArabic => element.GetString(),
                 ListColumnType.Reference when column.LabelField is { } labelField && row.TryGetProperty(labelField, out var label) && label.ValueKind == JsonValueKind.String => label.GetString(),
                 // A list of records (the companies a user may work in): their names or codes, not
                 // the JSON they arrive in.

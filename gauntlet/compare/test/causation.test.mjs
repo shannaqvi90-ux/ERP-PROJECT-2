@@ -950,3 +950,277 @@ test('causation (round 14): a message task that begins the microsecond the step\
   assert.equal(v.caused, true, v.why);
   assert.equal(v.step, 1);
 });
+
+// -- round 15: the health-check fault (the browser's own follow-ups of a step, linked by flow ids) -----
+
+const flowFrom = (at, id) => ({ ph: 's', name: 'SequenceManager PostTask', cat: 'toplevel.flow', at, id });
+const flowTo = (at, id) => ({ ph: 'f', name: 'SequenceManager PostTask', cat: 'toplevel.flow', at, id, bp: 'e' });
+const FOCUS_TASK = 'document.cc:ClearFocusedElementIfNeeded';
+const focusCleared = (id = 7) => [flowTo(0.5, id), X('EventDispatch', 0.8, 0.2, { type: 'blur' }), change(1, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'BUTTON' })];
+
+test('causation (round 15): a task the page\'s own task posted is judged by the poster, through the browser\'s flow ids', () => {
+  // The browser clears the focus of a control the click's handler removed: a task the click's task posted.
+  const click1 = screens([task(101, INPUT, [...click(), flowFrom(3, 7)]), task(110, FOCUS_TASK, focusCleared())]);
+  assert.equal(click1.length, 1);
+  assert.equal(click1[0].caused, true, click1[0].why);
+  assert.equal(click1[0].step, 1);
+  assert.ok(click1[0].chain.some(c => /posted/.test(c)), JSON.stringify(click1[0].chain));
+  // The same task posted by a timer the page armed before the clock: no step's, and the poster is named.
+  const timer = screens([task(101, INPUT, click()), task(90, TIMER, [fire(1, 2), flowFrom(3, 7)]), task(110, FOCUS_TASK, focusCleared())]);
+  assert.equal(timer.length, 1);
+  assert.equal(timer[0].caused, false);
+  assert.match(timer[0].why, /posted by a task no step caused/);
+  assert.match(timer[0].why, /armed before the clock/);
+  // The flow id of another task (ids that differ) links nothing: it is judged as before (the click's task ran just before it).
+  const other = screens([task(101, INPUT, [...click(), flowFrom(3, 8)]), task(110, FOCUS_TASK, focusCleared(7))]);
+  assert.equal(other.length, 1);
+  assert.match(other[0].chain.join(' '), /followed at once/);
+  // A poster that is a DevTools command (the harness reading the page during a click) caused nothing.
+  const read = screens([task(101, INPUT, click()), task(105, IPC, [X('DevToolsSession::DispatchProtocolCommand', 1, 3), flowFrom(2, 7)]), task(110, FOCUS_TASK, focusCleared())]);
+  assert.equal(read.length, 1);
+  assert.equal(read[0].caused, false);
+  // An id used twice names no poster.
+  const twice = screens([task(101, INPUT, [...click(), flowFrom(3, 7)]), task(105, TIMER, [fire(1, 2), flowFrom(2, 7)]), task(110, FOCUS_TASK, focusCleared())]);
+  assert.equal(twice[0].caused, false);
+});
+
+const hoverChange = (at = 1) => change(at, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':hover', nodeName: 'BUTTON' });
+const MOVES = [X('EventDispatch', 2, 0.5, { type: 'pointerover' }), X('EventDispatch', 2.6, 0.5, { type: 'mousemove' })];
+
+test('causation (round 15): the :hover the browser sets for a step\'s pointer move, inside the frame that delivers it, is the step\'s', () => {
+  const QUEUE = 'main_thread_event_queue.cc:SetNeedsMainFrame';
+  // A task of the input queue handed the page the move since the frame before: the step's pointer.
+  const moved = screens([task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [hoverChange(), ...MOVES])]);
+  assert.equal(moved.length, 1);
+  assert.equal(moved[0].caused, true, moved[0].why);
+  assert.equal(moved[0].step, 1);
+  // No task of the input queue since the frame before: the events are the boundary events of a pointer the
+  // page moved content under, and the hover follows a change the page made (judged where it was made).
+  const under = screens([task(30, TIMER, [fire(1, 2)]), task(103, FRAME, [hoverChange(), ...MOVES])]);
+  assert.equal(under.length, 1);
+  assert.equal(under[0].caused, false);
+  // An input-queue task older than the frame before does not count.
+  const old = screens([task(101, QUEUE, [], { dur: 1 }), task(102, FRAME, [X('FireAnimationFrame', 1, 0.5)], { dur: 1.5 }), task(104, FRAME, [hoverChange(), ...MOVES])]);
+  assert.equal(old.find(c => c.event === 'StyleRecalcInvalidationTracking' && c.at > 0.104).caused, false);
+  // A state class the page's own script set (inside a timer's call) is the timer's.
+  const scripted = screens([task(101, QUEUE, [], { dur: 1 }), task(103, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), hoverChange(1.5)])]);
+  assert.equal(scripted.length, 1);
+  assert.equal(scripted[0].caused, false);
+  // A move before every step is no step's; a change of another kind (a node inserted) in the same frame is not covered.
+  assert.equal(screens([task(51, QUEUE, [], { dur: 1 }), task(53, FRAME, [hoverChange(), ...MOVES])])[0].caused, false);
+  const inserted = screens([task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [change(1), ...MOVES])]);
+  assert.equal(inserted[0].caused, false);
+  // The hover after the pointer events were dispatched (a layout that moved content under the pointer) is not covered.
+  const late = screens([task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [...MOVES, hoverChange(3.5)])]);
+  assert.equal(late[0].caused, false);
+});
+
+// -- round 16: the health-check fault again (what a harness read, or a frame's own update, carries out) -----
+
+const READ = (at, extra = [], dur = 2) => task(at, IPC, [X('DevToolsSession::DispatchProtocolCommand', 0.2, 1), ...extra], { dur });
+const staleMark = (at, name = 'ScheduleStyleInvalidationTracking') => I(name, at, { nodeName: 'DIV' });
+/** The frame's own update of style and layout, then the post of the focus-clearing task (flow id 7). */
+const UPDATE = (at = 5, id = 7) => [X('UpdateLayoutTree', at, 1), X('Layout', at + 1.1, 0.4), flowFrom(at + 1.6, id)];
+const keyEnter = [X('EventDispatch', 1, 3.5, { type: 'keydown' }), X('FunctionCall', 1.2, 2.5, { url: 'http://p/' }), staleMark(2), staleMark(2.5, 'ScheduleStyleRecalculation')];
+
+test('causation (round 16): a task a frame\'s own update of style and layout posted is judged by who made the style stale, never by a harness read before the frame', () => {
+  // The Enter's handler made style stale; the frame that delivered the key updated style and layout and
+  // posted the focus-clearing task. A command of the harness (a read) ran just before the frame.
+  const own = screens([READ(100.2), task(103, FRAME, [...keyEnter, ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(own.filter(c => !c.caused).length, 0, JSON.stringify(own.map(c => [c.at, c.event, c.caused, c.why])));
+  const follow = own.find(c => c.at > 0.111);
+  assert.equal(follow.step, 1);
+  assert.ok(follow.chain.some(c => /stale|updated with the frame/.test(c)), JSON.stringify(follow.chain));
+  // The same frame, but what made style stale was a timer the page armed before the clock (a harness read
+  // then forces nothing the step did): not caused, and the timer is named.
+  const timer = screens([task(90, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), staleMark(2)]), task(101, INPUT, click(), { dur: 3 }),
+    READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())], [[100, 10, 'click']]);
+  assert.equal(timer.find(c => c.at > 0.111).caused, false);
+  assert.match(timer.find(c => c.at > 0.111).why, /no step made stale|posted by work no step caused/);
+  assert.match(timer.find(c => c.at > 0.111).why, /armed before the clock/);
+  // One of two makers of stale style was the timer: the work is not the step's.
+  const mixed = screens([task(90, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), staleMark(2)]), task(103, FRAME, [...keyEnter, ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(mixed.find(c => c.at > 0.111).caused, false);
+  // No mark of stale style to be found: nothing is claimed, the older rules judge it (the harness read before it).
+  const none = screens([READ(100.2), task(103, FRAME, [X('EventDispatch', 1, 3.5, { type: 'keydown' }), ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(none.find(c => c.at > 0.111).caused, false);
+  // An update a script (an observer's callback, run by the frame) forced from inside its own call is not this rule's:
+  // the older rules judge it (the harness read before the frame).
+  const forced = screens([READ(100.2), task(103, FRAME, [X('EventDispatch', 1, 1, { type: 'keydown' }), staleMark(1.5), X('FunctionCall', 3, 4, { url: 'http://p/' }),
+    X('Layout', 4.6, 0.4), flowFrom(5.2, 7)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(forced.find(c => c.at > 0.111).caused, false);
+  // Style the step made stale in an earlier task, updated by a frame no input reached: still the step's.
+  const earlier = screens([task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }), task(106, FRAME, UPDATE(1), { dur: 4 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(earlier.find(c => c.at > 0.111).caused, true);
+  assert.equal(earlier.find(c => c.at > 0.111).step, 1);
+});
+
+test('causation (round 16): a read of the harness that forces the update posts nothing the harness is the cause of (the page\'s pending work is judged)', () => {
+  // The command's own layout read forced the update; the style was made stale by the click's handler: the step's.
+  const byClick = screens([task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }), READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  const f1 = byClick.find(c => c.at > 0.111);
+  assert.equal(f1.caused, true, f1.why);
+  assert.equal(f1.step, 1);
+  // The same read forcing what a timer armed before the clock made stale: not the step's.
+  const byTimer = screens([task(90, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), staleMark(2)]), task(101, INPUT, click(), { dur: 3 }), READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(byTimer.find(c => c.at > 0.111).caused, false);
+  // Stale before the previous update was done by that update: only what was marked after it counts.
+  const cleaned = screens([task(90, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), staleMark(2)]), task(95, FRAME, [X('UpdateLayoutTree', 1, 1)], { dur: 3 }),
+    task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }), READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(cleaned.find(c => c.at > 0.111).caused, true);
+});
+
+test('causation (round 16): the press and focus state the browser sets for a click, in the task that delivered it, is the click\'s', () => {
+  const press = [X('EventDispatch', 1, 1, { type: 'mousedown' }), change(2.2, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'INPUT' }), X('EventDispatch', 2.6, 0.2, { type: 'blur' })];
+  const moved = screens([READ(100.2), task(103, FRAME, press, { dur: 5 })]);
+  assert.equal(moved.length, 1);
+  assert.equal(moved[0].caused, true, moved[0].why);
+  assert.equal(moved[0].step, 1);
+  // The press sets :active before pointerdown is dispatched, with none of the page's code in between.
+  const active = [change(0.5, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':active', nodeName: 'BUTTON' }), X('EventDispatch', 1, 1, { type: 'pointerdown' })];
+  const pressed = screens([READ(100.2), task(103, FRAME, active, { dur: 5 })]);
+  assert.equal(pressed[0].caused, true, pressed[0].why);
+  assert.equal(pressed[0].step, 1);
+  // ... but not when the page's own code ran between the state and the event (a script moved it), with no input in
+  // the task, or for a change of another kind.
+  assert.equal(screens([READ(100.2), task(103, FRAME, [active[0], X('FunctionCall', 0.7, 0.2, { url: 'http://p/' }), active[1]], { dur: 5 })])[0].caused, false);
+  assert.equal(screens([task(30, TIMER, [fire(1, 2)]), task(103, FRAME, [change(2.2, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'INPUT' }), X('EventDispatch', 2.6, 0.2, { type: 'blur' })], { dur: 5 })])[0].caused, false);
+  assert.equal(screens([READ(100.2), task(103, FRAME, [X('EventDispatch', 1, 1, { type: 'mousedown' }), change(2.2), X('EventDispatch', 2.6, 0.2, { type: 'blur' })], { dur: 5 })])[0].caused, false);
+  // A focus a script of the page moved (an observer's callback the frame ran after the dispatch) is not the input's.
+  const scripted = screens([READ(100.2), task(103, FRAME, [X('EventDispatch', 1, 1, { type: 'mousedown' }), X('FunctionCall', 2, 2, { url: 'http://p/' }),
+    change(2.5, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'INPUT' })], { dur: 5 })]);
+  assert.equal(scripted[0].caused, false);
+  // A state the page's own script set (inside its call), followed by an input's dispatch in the same frame, is the script's.
+  const inside = screens([task(30, TIMER, [fire(1, 2)]), task(103, FRAME, [X('FunctionCall', 0.5, 1, { url: 'http://p/' }), change(1, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'INPUT' }),
+    X('EventDispatch', 2, 1, { type: 'mousedown' })], { dur: 5 })]);
+  assert.equal(inside.find(c => c.event === 'StyleRecalcInvalidationTracking').caused, false);
+  // A focus change after the page's own code ran after the dispatch (a handler's script, then the change) is not the input's.
+  const after = screens([READ(100.2), task(103, FRAME, [X('EventDispatch', 1, 1, { type: 'mousedown' }), X('FunctionCall', 2.2, 0.5, { url: 'http://p/' }),
+    change(3, 'StyleRecalcInvalidationTracking', { reason: 'PseudoClass', extraData: ':focus', nodeName: 'INPUT' })], { dur: 5 })]);
+  assert.equal(after.find(c => c.at > 0.1055).caused, false);
+  // An input before every step is no step's.
+  assert.equal(screens([task(51, FRAME, press, { dur: 5 })])[0].caused, false);
+});
+
+// -- round 16: the round-15 rules held to their edges (gate backlog rows 24 and 25: the critic's mutations K1-K10) -----
+
+test('causation (round 16): a task posted from another thread, or by an id two tasks used, links nothing (round 15 edges)', () => {
+  // The compositor's task posted it (another thread, as the browser's frame scheduling does): only the page's main thread
+  // links. The click's task ran just before: the older rule judges it.
+  const fromWorker = screens([task(101, INPUT, click(), { dur: 3 }), task(105, 'scheduler.cc:PostPendingBeginFrameTask', [flowFrom(1, 7)], { tid: 72 }), task(110, FOCUS_TASK, focusCleared(7))]);
+  assert.equal(fromWorker.find(c => c.at > 0.109).caused, true, fromWorker.find(c => c.at > 0.109).why);
+  assert.doesNotMatch(fromWorker.find(c => c.at > 0.109).chain.join(' '), /posted/);
+  // An id two posts used (the second the click's, a timer in between is uncaused): no link, and the older rule sees the timer.
+  const twice = screens([task(90, TIMER, [fire(1, 2), flowFrom(3, 7)]), task(101, INPUT, [...click(), flowFrom(3, 7)], { dur: 3 }), task(106, TIMER, [fire(1, 4)], { dur: 2 }), task(110, FOCUS_TASK, focusCleared(7))]);
+  assert.equal(twice.find(c => c.at > 0.109).caused, false);
+  assert.doesNotMatch(twice.find(c => c.at > 0.109).why, /posted by a task/);
+});
+
+test('causation (round 16): the :hover rule at its edges (round 15 mutations K2-K10)', () => {
+  const QUEUE = 'main_thread_event_queue.cc:SetNeedsMainFrame';
+  const state = (extraData, reason = 'PseudoClass', at = 1) => change(at, 'StyleRecalcInvalidationTracking', { reason, extraData, nodeName: 'BUTTON' });
+  const timer = task(30, TIMER, [fire(1, 2)]);
+  // In a script's call (a frame that also ran one): the script's, not the pointer's.
+  const inScript = screens([timer, task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [X('FunctionCall', 0.5, 2, { url: 'http://p/' }), state(':hover', 'PseudoClass', 1), ...MOVES])]);
+  assert.equal(inScript.find(c => c.at > 0.102).caused, false);
+  // A task that is not a frame's (a message's) does not deliver the pointer.
+  const message = screens([timer, task(101, QUEUE, [], { dur: 1 }), task(103, IPC, [state(':hover'), ...MOVES])]);
+  assert.equal(message.find(c => c.at > 0.102).caused, false);
+  // Another pseudo-class (:checked, :target) and another reason are not the pointer's state.
+  assert.equal(screens([timer, task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [state(':checked'), ...MOVES])]).find(c => c.at > 0.102).caused, false);
+  assert.equal(screens([timer, task(101, QUEUE, [], { dur: 1 }), task(103, FRAME, [state(':hover', 'Attribute'), ...MOVES])]).find(c => c.at > 0.102).caused, false);
+  // A task between the frames that is not the input queue's (a timer's) is no pointer input.
+  const notQueue = screens([task(101, TIMER, [fire(1, 5)], { dur: 1 }), task(103, FRAME, [state(':hover'), ...MOVES])]);
+  assert.equal(notQueue.find(c => c.at > 0.102).caused, false);
+  // The step is the one the pointer input follows, not the one running when the frame ends.
+  const early = screens([task(101, QUEUE, [], { dur: 1 }), task(160, FRAME, [state(':hover'), ...MOVES])], [[100, 10], [150, 10]]);
+  const hover = early.find(c => c.at > 0.159);
+  assert.equal(hover.caused, true, hover.why);
+  assert.equal(hover.step, 1);
+});
+
+// -- round 17: the round-16 rules held to their edges (the r16 critic's mutations N2, N3, N9, N10, N11, N16, N18, N19, N24; N1 was a dead condition, removed) -----
+
+const pseudo = (at, extraData, name = 'StyleRecalcInvalidationTracking') => I(name, at, { nodeName: 'INPUT', reason: 'PseudoClass', extraData });
+const PRESS = [X('EventDispatch', 1, 1, { type: 'mousedown' })];
+
+test('causation (round 17): only the browser\'s focus and press states are an input\'s; every one of them is (N2)', () => {
+  // :focus, :focus-visible, :focus-within and :active, in the task that delivered a click, are the click's.
+  for (const state of [':focus', ':focus-visible', ':focus-within', ':active']) {
+    const v = screens([READ(100.2), task(103, FRAME, [...PRESS, pseudo(2.2, state)], { dur: 5 })]);
+    assert.equal(v[0].caused, true, `${state}: ${v[0].why}`);
+    assert.equal(v[0].step, 1);
+  }
+  // :hover (a layout moved content under the pointer), :checked and :target are not: the harness's read before is all there is.
+  for (const state of [':hover', ':checked', ':target', ':disabled', ':focus2', 'focus']) {
+    const v = screens([READ(100.2), task(103, FRAME, [...PRESS, pseudo(2.2, state)], { dur: 5 })]);
+    assert.equal(v[0].caused, false, `${state} was credited to the step`);
+  }
+});
+
+test('causation (round 17): a browser state is credited to the step before the task began, never to the step running when it ended (N3)', () => {
+  const v = screens([READ(100.2), task(103, FRAME, [...PRESS, pseudo(2.2, ':focus')], { dur: 12 })], [[100, 3], [108, 3]]);
+  assert.equal(v[0].caused, true, v[0].why);
+  assert.equal(v[0].step, 1);
+});
+
+test('causation (round 17): the rule is for the state change itself, not for any mark that carries a pseudo-class reason (N24)', () => {
+  // A mark of stale style (not the recalculation) with a :focus reason, made after the press by no step's code, then the
+  // frame's update and the task it posted: the mark is judged on its own (a harness read before it) and is not the step's.
+  for (const name of ['ScheduleStyleInvalidationTracking', 'ScheduleStyleRecalculation']) {
+    const v = screens([READ(100.2), task(103, FRAME, [...PRESS, pseudo(2.2, ':focus', name), ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+    assert.equal(v.find(c => c.at > 0.111).caused, false, `${name}: ${v.find(c => c.at > 0.111).why}`);
+  }
+});
+
+test('causation (round 17): style made stale is judged for every maker, the earliest or the latest (N9)', () => {
+  // The step's own handler made style stale first; a timer armed before the clock made it stale after: not the step's.
+  const v = screens([task(100, INPUT, [...click(), staleMark(1.5)], { dur: 2 }), task(102.5, TIMER, [fire(0.1, 2), X('FunctionCall', 0.2, 1.5, { url: 'http://p/' }), staleMark(0.5)], { dur: 2 }),
+    READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(v.find(c => c.at > 0.111).caused, false, JSON.stringify(v.map(c => [c.at, c.caused, c.why])));
+  assert.match(v.find(c => c.at > 0.111).why, /armed before the clock/);
+  // And the other way round (the timer's mark first).
+  const w = screens([task(90, TIMER, [fire(1, 2), X('FunctionCall', 1.2, 2, { url: 'http://p/' }), staleMark(2)]), task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }),
+    READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(w.find(c => c.at > 0.111).caused, false);
+});
+
+test('causation (round 17): an update a page script forced inside a harness command is not carried out by the command (N10)', () => {
+  // The command's evaluation ran page code (an observer's callback) that read the layout: the update was forced by the page.
+  // The click's handler had made style stale. The older rules judge it: a command of the harness during a click.
+  const v = screens([task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }),
+    task(105, IPC, [X('DevToolsSession::DispatchProtocolCommand', 0.2, 3.5), X('FunctionCall', 0.5, 3, { url: 'http://p/' }), X('UpdateLayoutTree', 1, 1), X('Layout', 2.1, 0.4), flowFrom(3, 7)], { dur: 4 }),
+    task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(v.find(c => c.at > 0.111).caused, false, JSON.stringify(v.map(c => [c.at, c.caused, c.why])));
+  // The same update forced by the harness's own evaluation (no page code in it) carries out the click's pending work: the step's.
+  const w = screens([task(101, INPUT, [...click(), staleMark(3)], { dur: 3 }),
+    task(105, IPC, [X('DevToolsSession::DispatchProtocolCommand', 0.2, 3.5), X('EvaluateScript', 0.5, 3), X('UpdateLayoutTree', 1, 1), X('Layout', 2.1, 0.4), flowFrom(3, 7)], { dur: 4 }),
+    task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(w.find(c => c.at > 0.111).caused, true, w.find(c => c.at > 0.111).why);
+});
+
+test('causation (round 17): a task a harness command posted with no stale style behind it is not the step\'s (N11, the reverse of the round-15 fault)', () => {
+  // The command's read updated layout (nothing stale, no mark anywhere) and posted a task: the harness's read caused nothing.
+  const v = screens([task(101, INPUT, click(), { dur: 3 }), READ(105, UPDATE(0.5), 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(v.find(c => c.at > 0.111).caused, false, v.find(c => c.at > 0.111).why);
+  // The same with no update in the command at all.
+  const w = screens([task(101, INPUT, click(), { dur: 3 }), READ(105, [flowFrom(2, 7)], 4), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(w.find(c => c.at > 0.111).caused, false, w.find(c => c.at > 0.111).why);
+});
+
+test('causation (round 17): the update is the last one before the point, and only the page code at its edges decides (N16, N18, N19)', () => {
+  const keydown = [X('EventDispatch', 0.5, 0.5, { type: 'keydown' }), staleMark(0.7)];
+  // Control: the step's handler made style stale; the frame's update, then the post: the step's.
+  const base = screens([READ(100.2), task(103, FRAME, [...keydown, ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(base.find(c => c.at > 0.111).caused, true, base.find(c => c.at > 0.111).why);
+  // N16: a second update AFTER the post, with a page script's mark between the two, is not what the post carried out.
+  const later = screens([READ(100.2), task(103, FRAME, [...keydown, ...UPDATE(5), X('FunctionCall', 8, 1, { url: 'http://p/' }), staleMark(8.2), X('UpdateLayoutTree', 9, 1)], { dur: 12 }), task(117, FOCUS_TASK, focusCleared())]);
+  assert.equal(later.find(c => c.at > 0.116).caused, true, later.find(c => c.at > 0.116).why);
+  // N18: page code ran between the update and the post: the post is that code's, not the update's.
+  const between = screens([READ(100.2), task(103, FRAME, [...keydown, X('UpdateLayoutTree', 5, 1), X('Layout', 6.1, 0.4), X('FunctionCall', 7, 0.5, { url: 'http://p/' }), flowFrom(8, 7)], { dur: 9 }), task(113, FOCUS_TASK, focusCleared())]);
+  assert.equal(between.find(c => c.at > 0.112).caused, false, between.find(c => c.at > 0.112).why);
+  // N19: page code ran between two steps of the update (UpdateLayoutTree, then script, then the next frame step): what the
+  // script made stale is pending too; it is a script no step caused here, so the work is not the step's.
+  const split = screens([READ(100.2), task(103, FRAME, [...keydown, X('UpdateLayoutTree', 2, 1), X('FunctionCall', 3.5, 1, { url: 'http://p/' }), staleMark(3.8), ...UPDATE(5)], { dur: 8 }), task(112, FOCUS_TASK, focusCleared())]);
+  assert.equal(split.find(c => c.at > 0.111).caused, false, split.find(c => c.at > 0.111).why);
+});

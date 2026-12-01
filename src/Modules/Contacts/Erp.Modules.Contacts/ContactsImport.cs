@@ -61,7 +61,8 @@ internal static class ContactsImport
     ];
 
     public static ImportRecordType Type { get; } = new(Table, "contacts.menu.contacts.server", ContactsPermissions.ContactsCreate, Fields, ProcessAsync,
-        CustomFieldRecord: ContactsModule.RecordType, ListPath: "/api/contacts/contacts", OneOfRequired: ["name", "nameEn", "nameAr"]);
+        CustomFieldRecord: ContactsModule.RecordType, ListPath: "/api/contacts/contacts", OneOfRequired: ["name", "nameEn", "nameAr"],
+        UpdatePermission: ContactsPermissions.ContactsUpdate);
 
     private sealed record Built(SaveContactRequest Request, Guid? OrganisationName, string? OrganisationText);
 

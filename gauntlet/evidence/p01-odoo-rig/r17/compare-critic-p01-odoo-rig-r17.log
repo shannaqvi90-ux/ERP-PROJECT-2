@@ -1,0 +1,58 @@
+verify-slot: slot 1 of 2 taken at 2026-11-29T05:23:04Z after waiting 0 s; time the run from here
+== find-record 05:23:04
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+find-record              odoo  verified  steps 5  keys 30  machine 1.211s  human 17.91s  human+wait 18.729s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/find-record-20261129T052308-fd47.json
+find-record              ours  verified  steps 3  keys 14  machine 0.511s  human 5.67s  human+wait 5.902s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/find-record-20261129T052353-28e8.json
+find-record              verdict win (ours judged on its whole path 'palette-shortest')
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== create-restricted-user 05:24:33
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+create-restricted-user   ours  verified  steps 5  keys 37  machine 0.966s  human 20.91s  human+wait 21.298s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/create-restricted-user-20261129T052437-508c.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 4.548s  human 30.05s  human+wait 34.122s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/create-restricted-user-20261129T052454-0314.json
+create-restricted-user   verdict win (ours judged on its whole path 'pointer')
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== custom-field-filter 05:26:20
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 4.8s  human 53.48s  human+wait 54.426s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/custom-field-filter-20261129T052624-db1e.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 1.486s  human 28.92s  human+wait 29.593s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/custom-field-filter-20261129T052654-fccd.json
+custom-field-filter      verdict win
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== switch-to-arabic 05:27:06
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+switch-to-arabic         odoo  verified  steps 6  keys 1  machine 1.622s  human 15.28s  human+wait 16.195s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/switch-to-arabic-20261129T052710-d9de.json
+switch-to-arabic         ours  verified  steps 1  keys 0  machine 0.299s  human 2.65s  human+wait 2.651s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/switch-to-arabic-20261129T052739-9033.json
+switch-to-arabic         verdict win
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== import-5000 05:27:48
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+import-5000              odoo  verified  steps 7  keys 0  machine 8.077s  human 17.4s  human+wait 24.64s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/import-5000-20261129T052751-4e54.json
+import-5000              ours  verified  steps 5  keys 0  machine 4.171s  human 12.1s  human+wait 15.614s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/import-5000-20261129T052841-e466.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== follow-approval 05:28:53
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+follow-approval          ours  not_built  (not built yet: waits for p13 (approval flows))  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/follow-approval-20261129T052857-614a.json
+follow-approval          odoo  verified  steps 4  keys 0  machine 1.876s  human 10.6s  human+wait 11.609s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/follow-approval-20261129T052857-1390.json
+follow-approval          verdict not_built
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== add-rate 05:29:22
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+add-rate                 ours  verified  steps 4  keys 7  machine 0.63s  human 9.01s  human+wait 9.215s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/add-rate-20261129T052926-5be3.json
+add-rate                 odoo  verified  steps 10  keys 8  machine 1.565s  human 22.08s  human+wait 22.776s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/add-rate-20261129T052933-19fe.json
+add-rate                 verdict win
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare
+== export-filtered-list 05:30:21
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+export-filtered-list     ours  verified  steps 6  keys 0  machine 1.155s  human 15.9s  human+wait 16.337s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/export-filtered-list-20261129T053025-dff5.json
+export-filtered-list     odoo  verified  steps 9  keys 11  machine 3.169s  human 26.43s  human+wait 28.073s  -> ../../evidence-staging/p01-odoo-rig/r17/compare/results/export-filtered-list-20261129T053033-376c.json
+export-filtered-list     verdict win
+blind review page: ../../../../evidence-staging/p01-odoo-rig/r17/compare/blind/review.html
+output: ../../../../evidence-staging/p01-odoo-rig/r17/compare

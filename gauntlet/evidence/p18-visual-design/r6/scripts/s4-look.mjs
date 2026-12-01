@@ -1,0 +1,26 @@
+import { open, signIn } from "./lib.mjs";
+const look = (page) => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, density: document.documentElement.dataset.density, attrs: [...document.documentElement.attributes].map(a => `${a.name}=${a.value}`).join(" ") }));
+const a = await open();
+await signIn(a.page, "admin@alnoor.example");
+console.log("admin start", await look(a.page));
+const btns = await a.page.evaluate(() => [...document.querySelectorAll("header button")].map(b => b.getAttribute("aria-label") || b.title || b.innerText).slice(0, 12));
+console.log(btns);
+await a.page.getByRole("button", { name: /light/i }).first().click();
+await a.page.getByRole("button", { name: /comfortable/i }).first().click();
+await a.page.waitForTimeout(1500);
+console.log("admin after choose", await look(a.page));
+await a.page.getByRole("button", { name: /sign out/i }).click();
+await a.page.waitForTimeout(2000);
+console.log("sign-in screen after admin", await look(a.page));
+await signIn(a.page, "viewer@alnoor.example");
+console.log("viewer same browser", await look(a.page));
+await a.browser.close();
+const b = await open();
+await signIn(b.page, "admin@alnoor.example");
+console.log("admin fresh browser", await look(b.page));
+// restore
+await b.page.getByRole("button", { name: /dark/i }).first().click();
+await b.page.getByRole("button", { name: /compact/i }).first().click();
+await b.page.waitForTimeout(1500);
+console.log("restored", await look(b.page), a.errors, b.errors);
+await b.browser.close();

@@ -1,0 +1,26 @@
+new focus INPUT name=labelEn label=Label (English) value=
+f SELECT name=recordType label=Added to value=contacts.contacts
+f SELECT name=type label=Type value=text
+type SELECT name=type label=Type value=select
+f TEXTAREA name=options label=Options value=
+f INPUT name=required label=Required: a record cannot be saved without a value value=on
+f SELECT name=defaultValue label=Default for new records value=
+default SELECT name=defaultValue label=Default for new records value=FOB
+saved select [ '15 custom fields', 'Saved.' ]
+type SELECT name=type label=Type value=date
+f INPUT name=required label=Required: a record cannot be saved without a value value=on
+f INPUT name=defaultValue label=Default for new records value=
+date default INPUT name=defaultValue label=Default for new records value=31/12/2027
+saved date [ '16 custom fields', 'Saved.' ]
+type SELECT name=type label=Type value=number
+decimals INPUT name=decimals label=Decimals (0 to 8) value=2
+f INPUT name=required label=Required: a record cannot be saved without a value value=on
+f INPUT name=defaultValue label=Default for new records value=
+saved number [ '17 custom fields', 'Saved.' ]
+[["cfTradeLicenceNoR5","Trade licence no R5","text",false],["cfKeyAccountR5","Key account R5","boolean",true],["cfIncotermR5E","Incoterm R5E","select",false],["cfLicenceExpiryR5E","Licence expiry R5E","date",false],["cfCreditCapR5E","Credit cap R5E","number",true]]
+cfTradeLicenceNoR5 text default= null options= []
+cfKeyAccountR5 boolean default= true options= []
+cfIncotermR5E select default= FOB options= [{"value":"EXW","labelEn":"EXW","labelAr":"تسليم المصنع"},{"value":"FOB","labelEn":"FOB","labelAr":"فوب"},{"value":"CIF","labelEn":"CIF","labelAr":"سيف"}]
+cfLicenceExpiryR5E date default= 2027-12-31 options= []
+cfCreditCapR5E number default= 1500.25 options= []
+errors []

@@ -1,0 +1,7 @@
+start 202 {'id': '01a22475-c0f3-7b3b-ae9a-d1612736dabb', 'status': 'queued', 'format': 'csv', 'jobId': '01a22475-c10b-73b8-8ba4-508ecf861bc7', 'fileCount': 0, 'byteSize': 0, 'recordCounts': {}, 'failure': None,
+state None {'id': '01a22475-c0f3-7b3b-ae9a-d1612736dabb', 'status': 'succeeded', 'format': 'csv', 'jobId': '01a22475-c10b-73b8-8ba4-508ecf861bc7', 'fileCount': 32, 'byteSize': 14938917, 'recordCounts': {'identity.roles': 4, 'identity.users': 100005, 'tenancy.branches': 12, 'attachments.files': 15, 'contacts.contacts': 100006, 'lists.saved_views': 13, 'tenancy.companies': 4, 'currency.currencies': 165, 'ident
+download 200 14938917
+numbering files ['data/numbering.sequences.csv']
+data/numbering.sequences.csv rows 44 B ids 0 B companies 0 B tenant False
+﻿id,companyId,documentType,prefix,suffix,padding,reset,gapless,perBranch,nameEn,nameAr,code,nextSetFrom,nextSetTo,nextSetPeriod,createdAt,createdBy,updatedAt,updatedBy
+any B seq id anywhere: 0 B tenant id anywhere: False

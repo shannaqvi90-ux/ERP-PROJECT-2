@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d3f50a2a-cad3-4e00-bb6e-c614298a5f7e" name="@shan 2026-11-28 20:36:09" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T20:36:09.6067228+00:00" queuing="2026-11-28T20:36:09.6067228+00:00" start="2026-11-28T19:50:56.7560470+00:00" finish="2026-11-28T20:36:09.8165961+00:00" />
+  <TestSettings name="default" id="2babc9a6-4a40-4335-911c-d8616d1795fb">
+    <Deployment runDeploymentRoot="_shan_2026-11-28_20_36_09" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="28c852e2-0414-4926-a37e-a1a68a43ef19" testId="b30ac545-2c41-7cfc-f3cb-94bf77f9eee6" testName="Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_fourth_share_of_the_endpoints" computerName="shan" duration="00:44:53.6363100" startTime="2026-11-28T19:51:15.5339913+00:00" endTime="2026-11-28T20:36:09.1852344+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28c852e2-0414-4926-a37e-a1a68a43ef19">
+      <Output>
+        <StdOut>Share 4 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+      5.4 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      3.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      3.7 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      3.1 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      1.7 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      1.6 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      1.6 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      1.5 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.9 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.9 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.6 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+      0.6 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=actorKind
+      0.6 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=action
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=recordType
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+      0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY956D44D2BC
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=actorKind
+      0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+Share 4 of 4: request seconds by endpoint family and label (both tenants):
+      491.0 s    59607 requests  /api/identity/users  [attack]
+      402.8 s    33154 requests  /api/contacts/contacts  [attack]
+      355.8 s    14680 requests  /api/reports/lists/audit.log  [GET]
+      278.5 s    34625 requests  /api/jobs/jobs  [attack]
+      255.5 s    13348 requests  /api/reports/lists/numbering.sequences  [attack]
+      254.9 s    13871 requests  /api/reports/run/identity.usersByRole  [attack]
+      249.5 s    27710 requests  /api/tenancy/branches  [attack]
+      229.2 s    15507 requests  /api/reports/lists/numbering.sequences  [GET]
+      197.1 s    14686 requests  /api/reports/lists/contacts.contacts  [GET]
+      189.8 s     8808 requests  /api/numbering/sequences  [GET]
+      150.8 s    14678 requests  /api/reports/lists/identity.users  [GET]
+      146.7 s    14670 requests  /api/reports/lists/tenancy.access  [GET]
+      141.6 s    13348 requests  /api/reports/lists/jobs.jobs  [attack]
+      140.0 s     9375 requests  /api/contacts/contacts  [GET]
+      134.4 s    14948 requests  /api/identity/users  [GET]
+      134.1 s    14674 requests  /api/reports/lists/identity.roles  [GET]
+      132.9 s    15429 requests  /api/reports/lists/jobs.jobs  [GET]
+      127.8 s    14678 requests  /api/reports/lists/jobs.schedules  [GET]
+      127.0 s    14686 requests  /api/reports/lists/tenancy.branches  [GET]
+      127.0 s    14682 requests  /api/reports/lists/currency.rates  [GET]
+      124.8 s    15916 requests  /api/identity/me/passkeys  [attack]
+      124.2 s    14674 requests  /api/reports/lists/currency.currencies  [GET]
+      123.7 s    15916 requests  /api/lists/tenancy.access/views  [attack]
+      123.5 s    14686 requests  /api/reports/lists/customfields.fields  [GET]
+      122.5 s    15916 requests  /api/lists/audit.log/views  [attack]
+      118.5 s    15916 requests  /api/lists/identity.roles/views  [attack]
+      117.3 s    14686 requests  /api/reports/lists/tenancy.companies  [GET]
+      110.6 s     8782 requests  /api/audit/log  [GET]
+      103.7 s    14224 requests  /api/reports/run/identity.usersByRole  [GET]
+       99.8 s    13354 requests  /api/attachments/contacts.contacts/files  [attack]
+       94.3 s     8794 requests  /api/identity/roles  [GET]
+       90.4 s     8792 requests  /api/currency/currencies  [GET]
+       87.8 s     8664 requests  /api/contacts/contacts  [list]
+       84.9 s     9740 requests  /api/contacts/contacts/duplicates  [GET]
+       84.2 s    10630 requests  /api/jobs/jobs  [GET]
+       83.5 s     8782 requests  /api/tenancy/access  [GET]
+       79.4 s     8798 requests  /api/currency/rates  [GET]
+       76.6 s     9832 requests  /api/tenancy/companies  [GET]
+       76.5 s    10506 requests  /api/lists/contacts.contacts/shared-views  [attack]
+       75.3 s    10506 requests  /api/lists/tenancy.branches/shared-views  [attack]
+       74.5 s    11182 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+       72.4 s     9367 requests  /api/tenancy/branches  [GET]
+       72.4 s     8812 requests  /api/customfields/fields  [GET]
+       71.7 s     8796 requests  /api/jobs/schedules  [GET]
+       69.6 s    10506 requests  /api/lists/identity.users/shared-views  [attack]
+       68.9 s    10506 requests  /api/lists/jobs.jobs/shared-views  [attack]
+       68.6 s     6866 requests  /api/tenancy/workplace  [attack]
+       66.4 s    11240 requests  /api/reports/run/tenancy.companyProfile  [attack]
+       64.9 s    10584 requests  /api/reports/run/identity.roleSummary  [GET]
+       58.2 s     9778 requests  /api/reports/run/contacts.contactCard  [GET]
+       57.7 s     6696 requests  /api/tenancy/branches  [list]
+       57.3 s     9974 requests  /api/reports/run/tenancy.companyProfile  [GET]
+       56.2 s    10820 requests  /api/openapi/v1.json  [attack]
+       52.5 s     7368 requests  /api/jobs/jobs  [list]
+       41.6 s     5642 requests  /api/currency/convert  [GET]
+       41.0 s     4808 requests  /api/identity/users  [list]
+       39.1 s     5074 requests  /api/currency/rates/lookup  [GET]
+       37.1 s     5410 requests  /api/lists/identity.roles/definition  [attack]
+       36.3 s     5410 requests  /api/identity/permissions  [attack]
+       35.4 s     5410 requests  /api/lists/currency.currencies/definition  [attack]
+routes, tenant headers and guessed queries: 72983 requests so far (5424 by tenant A's Arabic sessions; tenant B 194472, 36803 in Arabic), 198.3 s
+tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 85233 requests so far (5424 by tenant A's Arabic sessions; tenant B 194762, 36879 in Arabic), 250.7 s
+write after write: 156 pairs over 46 endpoints, 612 pairs with 182 documented values, 22008 tenant A requests: 85233 requests so far (5424 by tenant A's Arabic sessions; tenant B 214018, 45488 in Arabic), 1033.2 s
+answer shapes: 4 endpoints, 238 shapes (24 documented values, 9 rows of them together), 904 tenant B and 557 tenant A requests (35 of them tenant B's own requests as sent): 85795 requests so far (5424 by tenant A's Arabic sessions; tenant B 216062, 45868 in Arabic), 1057.3 s
+tenant B values in route and query parameters (controls checked against 2836446 characters of tenant A's data, 0 longer than their value): 486866 requests so far (125543 by tenant A's Arabic sessions; tenant B 250436, 54461 in Arabic), 1839.4 s
+registered lists through their query contract: 22555 attacks, 40307 requests: 527173 requests so far (125543 by tenant A's Arabic sessions; tenant B 255635, 55761 in Arabic), 1898.0 s
+list answers judged against each tenant's own rows: 2700 queries (1520 sorted), 1224 with different true answers (774 sorted), 88468 rows walked; process-wide state fingerprinted in 119455 lines from 261 roots: 527173 requests so far (125543 by tenant A's Arabic sessions; tenant B 291008, 64604 in Arabic), 2141.1 s
+tenant B values in body fields: 603535 requests so far (125543 by tenant A's Arabic sessions; tenant B 298222, 66408 in Arabic), 2221.5 s
+tenant B activity: 469234 requests (82164 concurrent with the attack), 3528 successful own writes, 468922 responses judged for tenant A markers: 603535 requests so far (125543 by tenant A's Arabic sessions; tenant B 469234, 95312 in Arabic), 2429.2 s
+cost by phase and kind: 2|query:filter|attack-en=31280; 1|Plain|en=24839; 2|query:filter|control-en=22846; 1|TenantQuery|en=21360; 1|TenantHeaders|en=21360; 2|query:search|attack-en=11172; 2|query:workspace|attack-en=9520; 2|query:q|attack-en=9520; 2|query:tenantId|attack-en=9520; 2|query:userId|attack-en=9520; 2|query:email|attack-en=9520; 2|query:tenant|attack-en=9520; 2|query:companyId|attack-en=9520; 2|query:tenant_id|attack-en=9520; 2|query:code|attack-en=9520; 2|query:id|attack-en=9520; 2|query:name|attack-en=9520; 2|path:id|attack-en=5439; 1|Plain|ar=5424; 2|query:search|control-en=5319; 2|query:email|attack-ar=4368; 2|query:search|attack-ar=4368; 2|query:id|attack-ar=4368; 2|query:tenantId|attack-ar=4368; 2|query:workspace|attack-ar=4368; 2|query:tenant_id|attack-ar=4368; 2|query:companyId|attack-ar=4368; 2|query:name|attack-ar=4368; 2|query:q|attack-ar=4368; 2|query:filter|attack-ar=4368; 2|query:code|attack-ar=4368; 2|query:tenant|attack-ar=4368; 2|query:userId|attack-ar=4368; 2|query:workspace|control-ar=3744; 2|query:email|control-en=3744; 2|query:search|control-ar=3744; 2|query:workspace|control-en=3744; 2|query:name|control-en=3744; 2|query:name|control-ar=3744; 2|query:tenant|control-en=3744; 2|query:code|control-ar=3744; 2|query:id|control-en=3744; 2|query:userId|control-ar=3744; 2|query:userId|control-en=3744; 2|query:tenant_id|control-ar=3744; 2|query:q|control-ar=3744; 2|query:q|control-en=3744; 2|query:tenant_id|control-en=3744; 2|query:filter|control-ar=3744; 2|query:email|control-ar=3744; 2|query:id|control-ar=3744; 2|query:code|control-en=3744; 2|query:companyId|control-ar=3744; 2|query:tenantId|control-en=3744; 2|query:tenant|control-ar=3744; 2|query:tenantId|control-ar=3744; 2|query:companyId|control-en=3744; 2|query:groupBy|attack-en=2784; 2|query:groupBy|control-en=2568; 2|path:id|control-ar=2556
+cost by endpoint: GET /api/contacts/contacts=21855; GET /api/tenancy/branches=19519; GET /api/jobs/jobs=19005; GET /api/identity/users=16408; GET /api/reports/run/identity.usersByRole=14090; GET /api/reports/lists/numbering.sequences=13746; GET /api/reports/lists/jobs.jobs=13692; GET /api/reports/run/tenancy.companyProfile=11469; GET /api/openapi/v1.json=10975; GET /api/tenancy/branches/{id:guid}=7366; GET /api/lists/tenancy.branches/shared-views/{id:guid}=7366; GET /api/identity/users/{id:guid}/default-company=7366; GET /api/jobs/jobs/{id:guid}/output=7366; GET /api/jobs/jobs/{id:guid}=7366; GET /api/identity/users/{id:guid}=7366; GET /api/lists/jobs.jobs/shared-views/{id:guid}=7366; GET /api/lists/audit.log/views/{id:guid}=7366; GET /api/identity/me/passkeys/{id:guid}=7366; GET /api/identity/users/{id:guid}/access=7366; GET /api/lists/contacts.contacts/shared-views/{id:guid}=7366; GET /api/identity/users/{id:guid}/sign-ins=7366; GET /api/identity/users/{id:guid}/passkeys=7366; GET /api/lists/identity.users/shared-views/{id:guid}=7366; GET /api/lists/tenancy.access/views/{id:guid}=7366; GET /api/lists/identity.roles/views/{id:guid}=7366
+cost by parameter: query:filter=62238; query:search=24603; query:workspace=21376; query:q=21376; query:tenantId=21376; query:userId=21376; query:email=21376; query:name=21376; query:tenant=21376; query:companyId=21376; query:id=21376; query:code=21376; query:tenant_id=21376; path:id=12549; query:groupBy=7016; query:sort=5262; query:numerals=3508; query:format=3508; query:disposition=3508; query:after=3508; query:language=3508; query:timeZone=3508; query:columns=1754; query:status=877; query:userLanguage=877; query:signedInSince=877; query:company=568; query:role=568; query:passkeyId=142
+tenant B: 4683 ids (142 sampled), 429 text values, 300 extra markers (3 product texts left out), 112 probe values</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_fourth_share_of_the_endpoints" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="b30ac545-2c41-7cfc-f3cb-94bf77f9eee6">
+      <Execution id="28c852e2-0414-4926-a37e-a1a68a43ef19" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G1.G1HttpIsolationShardTests" name="Tenant_A_attacks_its_fourth_share_of_the_endpoints" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b30ac545-2c41-7cfc-f3cb-94bf77f9eee6" executionId="28c852e2-0414-4926-a37e-a1a68a43ef19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.28]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.92]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:01.13]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:45:12.10]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

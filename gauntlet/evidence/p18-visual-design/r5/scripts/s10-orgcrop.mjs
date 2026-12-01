@@ -1,0 +1,12 @@
+import { open, signIn, OUT } from "./lib.mjs";
+const { browser, page } = await open({ colorScheme: "light" });
+await signIn(page, "admin.ar@alnoor.example");
+await page.keyboard.press("g"); await page.keyboard.press("o");
+await page.waitForSelector("[role=gridcell]"); await page.waitForTimeout(1500);
+const cell = page.locator("main [role=row]").nth(1).locator("[role=gridcell]").nth(3);
+const full = await cell.evaluate(e => e.textContent);
+await cell.hover(); await page.waitForTimeout(400);
+const title = await cell.evaluate(e => (e.closest("[title]") ?? e.querySelector("[title]"))?.getAttribute("title"));
+console.log({ full, title });
+await page.screenshot({ path: `${OUT}/09-ar-organisation-start-cut.jpg`, type: "jpeg", quality: 80, clip: { x: 540, y: 230, width: 640, height: 260 } });
+await browser.close();

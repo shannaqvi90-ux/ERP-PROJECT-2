@@ -1,0 +1,27 @@
+opened http://localhost:20950/contacts/contacts/01893d81-3bf8-7069-96db-949fb5623b7c?q=Gulf+Glass
+before [["customFields.cfCustomerSegment","wholesale"],["customFields.cfAccountManager","Khalid Al Shamsi"],["customFields.cfCreditReview",""],["customFields.cfPreferredPartner",""],["customFields.cfTradeLicenceNoR5",""],["customFields.cfKeyAccountR5","true"],["customFields.cfIncotermR5E",""],["customFields.cfLicenceExpiryR5E",""],["customFields.cfCreditCapR5E",""]]
+save unchanged old record: [ 'Saved.' ]
+select SELECT name=customFields.cfIncotermR5E label=Incoterm R5E value=EXW
+date INPUT name=customFields.cfLicenceExpiryR5E label=Licence expiry R5E value=31/12/2027
+num INPUT name=customFields.cfCreditCapR5E label=Credit cap R5E * value=250000.75
+save 1 [ 'Saved.' ]
+select SELECT name=customFields.cfIncotermR5E label=Incoterm R5E value=CIF
+save 2 [ 'Saved.' ]
+after [["customFields.cfCustomerSegment","wholesale"],["customFields.cfAccountManager","Khalid Al Shamsi"],["customFields.cfCreditReview",""],["customFields.cfPreferredPartner",""],["customFields.cfTradeLicenceNoR5",""],["customFields.cfKeyAccountR5","true"],["customFields.cfIncotermR5E","CIF"],["customFields.cfLicenceExpiryR5E","01/06/2028"],["customFields.cfCreditCapR5E","250000.75"]]
+Changed by Mariam Al Mansoori · 29/11/2026, 2:11 AM · Licence expiry R5E: from 31/12/2027 to 01/06/2028; Incoterm R5E: from EXW to CIF
+Trade licence no R5
+Key account R5 *
+Incoterm R5E
+EXW
+FOB
+CIF
+Licence expiry R5E
+Credit cap R5E *
+Licence expiry R5E	31/12/2027	01/06/2028
+Incoterm R5E	EXW	CIF
+Licence expiry R5E	(empty)	31/12/2027
+Incoterm R5E	(empty)	EXW
+Credit cap R5E	1,500.25	250,000.75
+Key account R5	(empty)	Yes
+Credit cap R5E	(empty)	1,500.25
+errors []

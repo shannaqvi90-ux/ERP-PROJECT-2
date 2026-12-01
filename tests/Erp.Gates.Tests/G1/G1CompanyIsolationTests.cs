@@ -360,7 +360,7 @@ public static class CompanyAttack
         // victim's can reach their own records (critic p02 round 6, plants B1, B3 and B3b).
         var ownReads = await OwnScopeReads.RunAsync(env, openApi, endpoints, attackers, x, branchLayer ? ownBranch : null, before, victimName);
         var yIds = before.Ids.Select(i => i.ToString()).ToList();
-        var yValues = yIds.Take(25).Concat(before.Strings.Take(25)).ToList();
+        var yValues = yIds.Take(25).Concat(before.Sample()).ToList();
         var attacked = 0;
 
         // Write oracles inside the tenant, before the attack writes anything of its own (critic p02 round 2: an administrator of company X alone
@@ -518,7 +518,7 @@ public static class CompanyAttack
                 {
                     foreach (var field in openApi.StringLeaves(bodySchema))
                     {
-                        foreach (var value in before.Strings.Take(25))
+                        foreach (var value in before.Sample())
                         {
                             // A body that passes validation in the attacker's own company, with Y's text in one
                             // field: the write is judged, not refused for a malformed address.
@@ -725,7 +725,7 @@ public static class CompanyAttack
     {
         "string" when format == "uuid" => yIds[n % yIds.Count],
         "string" when format == "date-time" => DateTimeOffset.UtcNow.ToString("O"),
-        "string" => $"company-attack-{n}",
+        "string" => $"company-attack-{AttackNames.RunToken}-{AttackNames.Letters(n, 1)}",
         "integer" => 1,
         "number" => "1",
         "boolean" => true,
@@ -953,6 +953,32 @@ public sealed class CompanySnapshot
 {
     public required IReadOnlyList<Guid> Ids { get; init; }
     public required IReadOnlyList<string> Strings { get; init; }
+
+    /// <summary>The victim's unique texts the attack sends as values: the first of every column name
+    /// first, so a module that holds dozens of unique texts in table order (numbering's sequence names
+    /// carry the company name) cannot use up all the slots before a later column (a PO box) gets one;
+    /// then the rest in table order up to <paramref name="count"/> values. Never fewer than the first
+    /// <paramref name="count"/> of <see cref="Strings"/> would have given when the columns are few.</summary>
+    public IReadOnlyList<string> Sample(int count = 25)
+    {
+        var unique = new HashSet<string>(Strings, StringComparer.Ordinal);
+        var sample = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var values in Columns.Values)
+        {
+            if (values.FirstOrDefault(v => unique.Contains(v) && !seen.Contains(v)) is { } first)
+            {
+                seen.Add(first);
+                sample.Add(first);
+            }
+        }
+        foreach (var value in Strings)
+        {
+            if (sample.Count >= count) break;
+            if (seen.Add(value)) sample.Add(value);
+        }
+        return sample;
+    }
     public required IReadOnlyDictionary<string, string> Checksums { get; init; }
 
     /// <summary>Company Y's values by column name (snake case), in every company table.</summary>

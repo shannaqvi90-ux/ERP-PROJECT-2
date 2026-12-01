@@ -1,0 +1,10 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+configure-sequence       odoo  verified  steps 17  keys 32  machine 3.963s  human 40.72s  human+wait 41.626s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025303-a1e3.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 3.913s  human 40.72s  human+wait 41.588s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025358-572e.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 3.916s  human 40.72s  human+wait 41.593s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025451-9966.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.753s  human 12.04s  human+wait 12.194s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025544-6b2f.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.714s  human 12.04s  human+wait 12.166s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025554-3765.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.745s  human 12.04s  human+wait 12.171s  -> ../../evidence-staging/p10-numbering/r8/compare/results/configure-sequence-20261201T025603-0030.json
+configure-sequence       verdict win
+blind review page: ../../../../evidence-staging/p10-numbering/r8/compare/blind/review.html
+output: ../../../../evidence-staging/p10-numbering/r8/compare

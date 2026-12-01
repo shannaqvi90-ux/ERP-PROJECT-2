@@ -1,0 +1,14 @@
+200 129 ms total=20170 groups=- filter=cfCustomerSegment eq 'government'  
+200 91 ms total=8292 groups=- filter=cfAccountManager contains 'ah'  
+200 104 ms total=7476 groups=- filter=cfCreditReview ge '2026-01-01' and cfCreditReview le '2026-06-30'  
+200 41 ms total=10068 groups=- filter=cfPreferredPartner eq true  
+200 193 ms total=4033 groups=- filter=cfCustomerSegment in ('retail','wholesale') and cfPreferredPartner eq true  
+200 1136 ms total=100010 groups=- sort=-cfCreditReview  first="2026-12-31"
+200 700 ms total=100010 groups=- sort=cfAccountManager&skip=50000  
+200 9893 ms total=100010 groups=25 groupBy=cfCreditReview.month  
+200 597 ms total=100010 groups=6 groupBy=cfCustomerSegment  
+200 101 ms total=0 groups=- search=Critic en  
+200 26 ms total=1 groups=- filter=cfCreditCapR5E ge 1000  
+200 1104 ms total=100010 groups=- sort=-cfCreditCapR5E  first=undefined
+200 19 ms total=1 groups=- filter=cfIncotermR5E eq 'CIF'  
+200 565 ms total=100010 groups=2 groupBy=cfIncotermR5E  

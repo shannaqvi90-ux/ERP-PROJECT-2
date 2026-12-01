@@ -1,0 +1,18 @@
+--- en csv 200
+2026-11-29 02:11:11,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Licence expiry R5E,Licence expiry R5E: from 31/12/2027 to 01/06/2028
+2026-11-29 02:11:11,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Incoterm R5E,Incoterm R5E: from EXW to CIF
+2026-11-29 02:11:09,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Licence expiry R5E,Licence expiry R5E: from (empty) to 31/12/2027
+2026-11-29 02:11:09,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Incoterm R5E,Incoterm R5E: from (empty) to EXW
+2026-11-29 02:11:09,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Credit cap R5E,"Credit cap R5E: from 1,500.25 to 250,000.75"
+2026-11-29 02:11:07,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Key account R5,Key account R5: from (empty) to Yes
+2026-11-29 02:11:07,Mariam Al Mansoori,Changed,Contact,Gulf Glass Co.,Credit cap R5E,"Credit cap R5E: from (empty) to 1,500.25"
+--- ar csv 200
+2026-11-29 02:11:11,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,انتهاء الرخصة R5E,انتهاء الرخصة R5E: من 31/12/2027 إلى 01/06/2028
+2026-11-29 02:11:11,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,شروط التسليم R5E,شروط التسليم R5E: من تسليم المصنع إلى سيف
+2026-11-29 02:11:09,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,انتهاء الرخصة R5E,انتهاء الرخصة R5E: من (فارغ) إلى 31/12/2027
+2026-11-29 02:11:09,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,شروط التسليم R5E,شروط التسليم R5E: من (فارغ) إلى تسليم المصنع
+2026-11-29 02:11:09,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,سقف الائتمان R5E,"سقف الائتمان R5E: من 1,500.25 إلى 250,000.75"
+2026-11-29 02:11:07,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,حساب رئيسي R5,حساب رئيسي R5: من (فارغ) إلى نعم
+2026-11-29 02:11:07,Mariam Al Mansoori,تعديل,جهة اتصال,شركة الخليج للزجاج,سقف الائتمان R5E,"سقف الائتمان R5E: من (فارغ) إلى 1,500.25"
+--- log api
+[{"id":"ec0fa378-b841-4a7a-8923-1cb6638e0ef9","occurredAt":"2026-11-28T22:11:11.57394+00:00","actorId":"01a2242a-c922-7361-95f2-e0e24f7d6f94","actorName":"Mariam Al Mansoori","actorNameAr":"مريم المنصوري","actorKind":"user","action":"update","recordType":"contacts.contacts","record":"Gulf Glass Co.","recordAr":"شركة الخليج للزجاج","recordCode":"info@gulfglass90665.example","recordId":"01893d81-3bf8-7069-96db-949fb5623b7c","recordRoute":"/contacts/contacts/01893d81-3bf8-7069-96db-949fb5623b7c","fields":["custom_fields.cfLicenceExpiryR5E"],"fieldNames":["Licence expiry R5E"],"changes":"Licence expiry R5E: from 31/12/2027 to 01/06/2028"},{"id":"62c975fa-7f84-4d6a-a727-8996ca0cb4ff","occurredAt":"2026-11-28T22:11:11.572337+00:00","actorId":"01a2242a-c922-7361-95f2-e0e24f7d6f94","actorName":"Mariam Al Mansoori","actorNameAr":"مريم المنصوري","actorKind":"user","action":"update","recordType":"c

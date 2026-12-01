@@ -74,12 +74,14 @@ internal sealed class DocumentTypeCatalog
 /// defaults: for every company when a workspace is seeded, and for a new company when it is created.</summary>
 internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalog types)
 {
-    public async Task<int> AddMissingAsync(IReadOnlyCollection<Guid> companyIds, CancellationToken cancellationToken)
+    public async Task<int> AddMissingAsync(IReadOnlyCollection<Tenancy.Contracts.CompanyInfo> companies, CancellationToken cancellationToken)
     {
-        if (companyIds.Count == 0)
+        if (companies.Count == 0)
         {
             return 0;
         }
+        var companyIds = companies.Select(c => c.Id).ToList();
+        var byId = companies.ToDictionary(c => c.Id);
         var held = await db.Sequences.AsNoTracking().Where(s => companyIds.Contains(s.CompanyId))
             .Select(s => new { s.CompanyId, s.DocumentType }).ToListAsync(cancellationToken);
         var have = held.Select(h => (h.CompanyId, h.DocumentType)).ToHashSet();
@@ -93,13 +95,20 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
             foreach (var type in types.All.Where(t => !have.Contains((company, t.Key))))
             {
                 var sequence = FromDefaults(company, type);
+                SequenceLabels.Apply(sequence, byId[company], types);
                 clock = clock.AddMilliseconds(1);
                 sequence.Id = Guid.CreateVersion7(clock);
                 db.Sequences.Add(sequence);
                 added++;
             }
         }
-        if (added > 0)
+        // Sequences made before the audit trail named them are named now (the first seed run after an upgrade).
+        foreach (var unnamed in await db.Sequences.Where(s => companyIds.Contains(s.CompanyId) && (s.NameEn == null || !s.NameEn.Contains(" · "))).ToListAsync(cancellationToken))
+        {
+            SequenceLabels.Apply(unnamed, byId[unnamed.CompanyId], types);
+            db.Entry(unnamed).Property(s => s.UpdatedAt).IsModified = true;
+        }
+        if (added > 0 || db.ChangeTracker.HasChanges())
         {
             await db.SaveChangesAsync(cancellationToken);
         }
@@ -119,9 +128,34 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
     };
 }
 
+/// <summary>The audit trail's name for a sequence (and so for its counters, which the database names from it):
+/// the kind of document and the company's legal name, in English and Arabic ("Purchase order · Al Noor
+/// Trading LLC"). Every company has one sequence per document type, so the type alone cannot tell the
+/// audit log's rows apart. The name is kept with the row (as it was called when the change happened).</summary>
+internal static class SequenceLabels
+{
+    public static void Apply(NumberSequence sequence, Tenancy.Contracts.CompanyInfo? company, DocumentTypeCatalog types)
+    {
+        sequence.NameEn = Join(types.Name(sequence.DocumentType, "en"), company?.LegalNameEn);
+        sequence.NameAr = Join(types.Name(sequence.DocumentType, "ar"), string.IsNullOrWhiteSpace(company?.LegalNameAr) ? company?.LegalNameEn : company?.LegalNameAr);
+        sequence.Code = sequence.DocumentType;
+    }
+
+    private static string Join(string type, string? company)
+    {
+        // The company is clipped, never the type, so a long legal name cannot cut the kind of document.
+        var room = NumberingDbContext.LabelLength - type.Length - 3;
+        var tail = string.IsNullOrWhiteSpace(company) || room < 1 ? "" : " · " + (company.Length <= room ? company : company[..room]);
+        return Clip(type + tail);
+    }
+
+    private static string Clip(string text) =>
+        text.Length <= NumberingDbContext.LabelLength ? text : text[..NumberingDbContext.LabelLength];
+}
+
 /// <summary>A new company gets a sequence for every document type, in the transaction that creates it.</summary>
 internal sealed class NewCompanySequences(DefaultSequences defaults) : Tenancy.Contracts.ICompanyCreatedHandler
 {
     public async Task CompanyCreatedAsync(Tenancy.Contracts.CompanyInfo company, CancellationToken cancellationToken) =>
-        await defaults.AddMissingAsync([company.Id], cancellationToken);
+        await defaults.AddMissingAsync([company], cancellationToken);
 }

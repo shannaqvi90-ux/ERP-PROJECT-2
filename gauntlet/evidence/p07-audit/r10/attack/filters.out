@@ -1,0 +1,12 @@
+en 200 13ms total 59 | actorId eq '01a22e68-5639-7ffc-9ac0-adb178a5a6c6' | Expires: 1 Dec 2026, 2:07 PM; Address (IP): 172.21.0.1; Session key: (hidden); Browser: node; User: Mariam Al 
+en 200 109ms total 100014 | recordType eq 'contacts.contacts' | Customer segment: from Government to Distributor
+en 200 31ms total 2950 | record contains 'Al Romaithi' | Customer segment: from Government to Distributor
+en 200 16ms total 6 | fields eq 'job_title' | Job title: from (empty) to مدير المبيعات
+en 200 20ms total 64 | occurredAt ge '2026-11-30T21:49:00Z' and occurredAt le '2026-11-30T22:00:00Z' | Expires: 1 Dec 2026, 1:57 PM; Address (IP): 172.21.0.1; Session key: (hidden); Browser: node; User: Mariam Al 
+en 200 21ms total 2 | actorId eq '01a22e68-5639-7ffc-9ac0-adb178a5a6c6' and recordType eq 'contacts.contacts' and fields eq 'job_title' | Job title: from (empty) to Sales lead
+ar 200 12ms total 11 | actorId eq '01a22e68-565d-737c-96d6-ec3bcd3f621b' | الحقل ينتهي في: 01‏/12‏/2026، 2:07 م؛ الحقل عنوان الشبكة (IP): 172.21.0.1؛ الحقل مفتاح الجلسة: (مخفي)؛ الحقل ا
+ar 200 112ms total 100014 | recordType eq 'contacts.contacts' | شريحة العميل: من حكومي إلى موزع
+ar 200 32ms total 2950 | record contains 'Al Romaithi' | شريحة العميل: من حكومي إلى موزع
+ar 200 16ms total 6 | fields eq 'job_title' | المسمى الوظيفي: من (فارغ) إلى مدير المبيعات
+ar 200 13ms total 64 | occurredAt ge '2026-11-30T21:49:00Z' and occurredAt le '2026-11-30T22:00:00Z' | الحقل ينتهي في: 01‏/12‏/2026، 1:57 م؛ الحقل عنوان الشبكة (IP): 172.21.0.1؛ الحقل مفتاح الجلسة: (مخفي)؛ الحقل ا
+ar 200 11ms total 2 | actorId eq '01a22e68-565d-737c-96d6-ec3bcd3f621b' and recordType eq 'contacts.contacts' and fields eq 'job_title' | المسمى الوظيفي: من (فارغ) إلى مدير المبيعات

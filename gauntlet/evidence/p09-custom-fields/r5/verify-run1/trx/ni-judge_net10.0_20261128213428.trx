@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ea3f3931-e1f0-430b-8739-3f58bc27813f" name="@shan 2026-11-28 21:34:28" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:34:28.9094615+00:00" queuing="2026-11-28T21:34:28.9094616+00:00" start="2026-11-28T21:34:18.1854850+00:00" finish="2026-11-28T21:34:28.9130970+00:00" />
+  <TestSettings name="default" id="3a2f9597-830b-4240-8edf-00389e66b9b6">
+    <Deployment runDeploymentRoot="_shan_2026-11-28_21_34_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="39f34bd2-6305-404b-a52b-d7d419fdbc61" testId="4740f566-51a1-26f9-5808-71ac832be86e" testName="Erp.Gates.Tests.G1.G1NonInterferenceTests.What_tenant_A_is_answered_never_depends_on_what_tenant_B_did" computerName="shan" duration="00:00:00.0214416" startTime="2026-11-28T21:34:28.6723225+00:00" endTime="2026-11-28T21:34:28.6996554+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39f34bd2-6305-404b-a52b-d7d419fdbc61">
+      <Output>
+        <StdOut>Share 1 of 3: 6908 comparisons over 37 endpoints (395 with different answers per tenant), 778 write comparisons over 19 endpoints and 332 body variants, 31612 requests, 2 unstable; in Arabic: 3454 comparisons (1259 answered in Arabic), 40 write comparisons (2 between the workspace-wide Arabic administrators); 61234 response header lines compared, 2 changing answers judged by how they change, 225 configuration keys watched; 28896 times attributed to a request (0 ambiguous, 0 paced re-runs), 0 cookie values compared; 154 partial-body write comparisons, 32 partial bodies judged against the other tenant's choice
+unstable: tenant A in Arabic: POST /api/jobs/jobs/{id:guid}/rerun answers differently from one write to the next (201 {"id":"01a223c2-5f36-789a-be2e-23bcfa499022","type":"jobs.selfCheck","typeNameEn":"Self-check of the job queue","typeNameAr":"\u0641\u062D\u0635 \u0630\u062… / 201 {"id":"01a223c2-5f50-792d-9b54-51c4324296e0","type":"jobs.selfCheck","typeNameEn":"Self-check of the job queue","typeNameAr":"\u0641\u062D\u0635 \u0630\u062…)
+unstable: tenant B in Arabic: POST /api/jobs/jobs/{id:guid}/rerun answers differently from one write to the next (201 {"id":"01a223c2-5f8f-7627-a460-e67a56960490","type":"jobs.selfCheck","typeNameEn":"Self-check of the job queue","typeNameAr":"\u0641\u062D\u0635 \u0630\u062… / 201 {"id":"01a223c2-5fa7-74ee-8e57-31d473abbb4a","type":"jobs.selfCheck","typeNameEn":"Self-check of the job queue","typeNameAr":"\u0641\u062D\u0635 \u0630\u062…)
+Share 2 of 3: 5612 comparisons over 29 endpoints (282 with different answers per tenant), 506 write comparisons over 13 endpoints and 218 body variants, 24996 requests, 0 unstable; in Arabic: 2806 comparisons (968 answered in Arabic), 30 write comparisons (4 between the workspace-wide Arabic administrators); 48794 response header lines compared, 0 changing answers judged by how they change, 225 configuration keys watched; 6156 times attributed to a request (0 ambiguous, 0 paced re-runs), 0 cookie values compared; 126 partial-body write comparisons, 14 partial bodies judged against the other tenant's choice
+Share 3 of 3: 8636 comparisons over 43 endpoints (407 with different answers per tenant), 612 write comparisons over 24 endpoints and 250 body variants, 38008 requests, 12 unstable; in Arabic: 4318 comparisons (1668 answered in Arabic), 50 write comparisons (2 between the workspace-wide Arabic administrators); 73836 response header lines compared, 12 changing answers judged by how they change, 225 configuration keys watched; 40434 times attributed to a request (0 ambiguous, 0 paced re-runs), 0 cookie values compared; 154 partial-body write comparisons, 14 partial bodies judged against the other tenant's choice
+unstable: tenant A: POST /api/attachments/contacts.contacts/{id:guid}/files answers differently from one write to the next (201 {"id":"01a223e3-3e0c-7a93-bce3-8a23c29fb35c","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31… / 201 {"id":"01a223e3-3e2a-7f58-aff4-b061980400d4","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31…)
+unstable: tenant B: POST /api/attachments/contacts.contacts/{id:guid}/files answers differently from one write to the next (201 {"id":"01a223e3-3e5e-728e-bc79-930fcd38a6ae","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31… / 201 {"id":"01a223e3-3e74-7cf5-91d5-e275e8d6a652","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31…)
+unstable: tenant A in Arabic: POST /api/attachments/contacts.contacts/{id:guid}/files answers differently from one write to the next (201 {"id":"01a223e3-3ea4-760e-9e87-263a56604703","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31… / 201 {"id":"01a223e3-3eba-70e2-ab48-5812caaf4dd1","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31…)
+unstable: tenant B in Arabic: POST /api/attachments/contacts.contacts/{id:guid}/files answers differently from one write to the next (201 {"id":"01a223e3-3ee3-7acf-b1b7-8a5ac8416603","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31… / 201 {"id":"01a223e3-3ef3-72ee-91ee-3e8d50db4aa1","name":"licence-copy.txt","contentType":"text/plain; charset=utf-8","sizeBytes":13,"sha256":"947d19557338446a31…)
+unstable: tenant A: POST /api/identity/roles/{id:guid}/copy answers differently from one write to the next (201 {"id":"01a223e3-4cbd-754d-8e7e-62401f6f4628","nameEn":"Activity alpha 136 alpha","nameAr":"\u0646\u0634\u0627\u0637 alpha 136 alpha","permissions":["audit.l… / 201 {"id":"01a223e3-4ccf-77ea-bab9-70b4dc4dff6c","nameEn":"Activity alpha 138 alpha","nameAr":"\u0646\u0634\u0627\u0637 alpha 138 alpha","permissions":["audit.l…)
+unstable: tenant B: POST /api/identity/roles/{id:guid}/copy answers differently from one write to the next (201 {"id":"01a223e3-4d02-7ced-9982-d72dcc2a43f8","nameEn":"Activity CNRY878E8BF33F 138 CNRY878E8BF33F","nameAr":"\u0646\u0634\u0627\u0637 CNRY878E8BF33F 138 CNR… / 201 {"id":"01a223e3-4d16-702e-9f1a-f3e58db05136","nameEn":"Activity CNRY878E8BF33F 140 CNRY878E8BF33F","nameAr":"\u0646\u0634\u0627\u0637 CNRY878E8BF33F 140 CNR…)
+unstable: tenant A in Arabic: POST /api/identity/roles/{id:guid}/copy answers differently from one write to the next (201 {"id":"01a223e3-4d40-75c0-83b2-02deddedb47c","nameEn":"Activity alpha 146 alpha","nameAr":"\u0646\u0634\u0627\u0637 alpha 146 alpha","permissions":["identit… / 201 {"id":"01a223e3-4d51-76d1-9033-a7ca49bf5dd5","nameEn":"Activity alpha 148 alpha","nameAr":"\u0646\u0634\u0627\u0637 alpha 148 alpha","permissions":["identit…)
+unstable: tenant B in Arabic: POST /api/identity/roles/{id:guid}/copy answers differently from one write to the next (201 {"id":"01a223e3-4d7e-725d-8238-336309700c18","nameEn":"Activity CNRY878E8BF33F 148 CNRY878E8BF33F","nameAr":"\u0646\u0634\u0627\u0637 CNRY878E8BF33F 148 CNR… / 201 {"id":"01a223e3-4d90-78da-87bb-19deadfa222c","nameEn":"Activity CNRY878E8BF33F 150 CNRY878E8BF33F","nameAr":"\u0646\u0634\u0627\u0637 CNRY878E8BF33F 150 CNR…)
+unstable: tenant A: POST /api/identity/users/{id:guid}/password (without password) answers differently from one write to the next (200 {"mustChangePassword":true,"setupCode":"FQDR-9E6W-AK7X","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr… / 200 {"mustChangePassword":true,"setupCode":"SB7M-KPZP-M68R","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr…)
+unstable: tenant B: POST /api/identity/users/{id:guid}/password (without password) answers differently from one write to the next (200 {"mustChangePassword":true,"setupCode":"3N7M-65DY-7R5P","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr… / 200 {"mustChangePassword":true,"setupCode":"N4RY-QH6C-8CBR","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr…)
+unstable: tenant A: POST /api/identity/users/{id:guid}/password (without password, mustChangePassword, removePasskeys) answers differently from one write to the next (200 {"mustChangePassword":true,"setupCode":"GSFX-J8UV-6B7S","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr… / 200 {"mustChangePassword":true,"setupCode":"YURS-FUKQ-TYE9","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr…)
+unstable: tenant B: POST /api/identity/users/{id:guid}/password (without password, mustChangePassword, removePasskeys) answers differently from one write to the next (200 {"mustChangePassword":true,"setupCode":"GVFD-R24Z-SB7Q","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr… / 200 {"mustChangePassword":true,"setupCode":"326D-YRTN-JUHR","setupCodeExpiresAt":"\u003Ctime\u003E","sessionsEnded":0,"passkeysRemoved":0}
+[headers]
+cache-contr…)
+All shares: 21156 comparisons over 109 endpoints (1084 with different answers per tenant), 1896 write comparisons over 56 endpoints and 800 body variants, 94616 requests, 14 unstable; in Arabic: 10578 comparisons (3895 answered in Arabic), 120 write comparisons (8 between the workspace-wide Arabic administrators); 183864 response header lines compared, 14 changing answers judged by how they change, 225 configuration keys watched; 75486 times attributed to a request (0 ambiguous, 0 paced re-runs), 0 cookie values compared; 434 partial-body write comparisons, 60 partial bodies judged against the other tenant's choice</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.G1.G1NonInterferenceTests.What_tenant_A_is_answered_never_depends_on_what_tenant_B_did" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="4740f566-51a1-26f9-5808-71ac832be86e">
+      <Execution id="39f34bd2-6305-404b-a52b-d7d419fdbc61" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G1.G1NonInterferenceTests" name="What_tenant_A_is_answered_never_depends_on_what_tenant_B_did" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4740f566-51a1-26f9-5808-71ac832be86e" executionId="39f34bd2-6305-404b-a52b-d7d419fdbc61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.43]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.54]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:10.45]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

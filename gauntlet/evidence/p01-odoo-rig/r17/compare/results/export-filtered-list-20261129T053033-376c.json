@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "run_id": "export-filtered-list-20261129T053033-376c",
+  "instrument": 12,
+  "task": "export-filtered-list",
+  "task_title": "Export a filtered list",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Export every contact tagged \"Government\" to a spreadsheet with at least their name, e-mail and phone.",
+  "done_when": "The product hands over a spreadsheet file; it holds one row per contact tagged \"Government\" (every one of them, not just the first page) with name, e-mail and phone columns.",
+  "started_at": "2026-11-29T05:30:33.519Z",
+  "finished_at": "2026-11-29T05:31:00.275Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 9,
+    "keystrokes": 11,
+    "clicks": 8,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 0,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 3.169,
+    "system_wait_seconds": 1.643,
+    "human_seconds": 26.43,
+    "human_plus_wait_seconds": 28.073,
+    "klm_operator_counts": {
+      "K": 11,
+      "P": 8,
+      "B": 16,
+      "H": 2,
+      "M": 9
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "apps menu",
+      "keystrokes": 0,
+      "at": 0.028,
+      "took": 0.036,
+      "began": 0.001,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Contacts app",
+      "keystrokes": 0,
+      "at": 0.128,
+      "took": 0.034,
+      "began": 0.065,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "type",
+      "label": "tag",
+      "keystrokes": 11,
+      "at": 0.252,
+      "took": 0.041,
+      "text": "Government",
+      "same_field": false,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "Search Tag for",
+      "keystrokes": 0,
+      "at": 0.526,
+      "took": 0.086,
+      "began": 0.297,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "select the page",
+      "keystrokes": 0,
+      "at": 1,
+      "took": 0.19,
+      "began": 0.949,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "click",
+      "label": "Select all",
+      "keystrokes": 0,
+      "at": 1.268,
+      "took": 0.069,
+      "began": 1.223,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "click",
+      "label": "Actions",
+      "keystrokes": 0,
+      "at": 1.382,
+      "took": 0.053,
+      "began": 1.337,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 8,
+      "kind": "click",
+      "label": "Export",
+      "keystrokes": 0,
+      "at": 1.48,
+      "took": 0.085,
+      "began": 1.436,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 9,
+      "kind": "click",
+      "label": "Export (download)",
+      "keystrokes": 0,
+      "at": 1.992,
+      "took": 0.055,
+      "began": 1.925,
+      "screen": "/odoo/contacts",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "Contacts loaded",
+      "at": 0.164,
+      "seconds": 0.078
+    },
+    {
+      "label": "contact list, search focused",
+      "at": 0.242,
+      "seconds": 0.003
+    },
+    {
+      "label": "search options",
+      "at": 0.294,
+      "seconds": 0.003
+    },
+    {
+      "label": "filtered list",
+      "at": 0.614,
+      "seconds": 0.335
+    },
+    {
+      "label": "select-all offer",
+      "at": 1.191,
+      "seconds": 0.032
+    },
+    {
+      "label": "export dialog",
+      "at": 1.566,
+      "seconds": 0.072
+    },
+    {
+      "label": "file received",
+      "at": 2.047,
+      "seconds": 1.12
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "75d05d055697f1af.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/75d05d055697f1af.jpg"
+    },
+    {
+      "moment": "export options chosen",
+      "file": "af9d9d9aa59b9fb1.jpg",
+      "at": 1.638,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/af9d9d9aa59b9fb1.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "8e045bf190a7e8d3.jpg",
+      "at": 3.169,
+      "path": "../../evidence-staging/p01-odoo-rig/r17/compare/blind/shots/8e045bf190a7e8d3.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "file": "Contact (res.partner).xlsx",
+      "header": [
+        "Avatar 128",
+        "Display Name",
+        "Email",
+        "Phone",
+        "Activities",
+        "Country",
+        "Stats"
+      ],
+      "rows": 6581,
+      "expected_rows": 6581
+    }
+  },
+  "path_notes": "Apps menu > Contacts > type the tag > choose \"Search Tag for\" > header check box > Select all > Actions > Export > Export (the dialog proposes the list's columns: name, e-mail, phone and more).",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/export-filtered-list.mjs",
+    "sha256": "70b21c5526724ddba17bba5d6878531b3ab2461aef7ef2334fed0c2dbb1120b9"
+  },
+  "task_notes": "Thousands of contacts carry the tag, so the export must cover more than the page on screen. The verification reads the file.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.041,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.041,
+      "verified": true
+    },
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.04,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.04,
+      "verified": true,
+      "gap_seconds": 0.094
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "359c75cdc6dd1573",
+    "elements": 3219
+  },
+  "screen_after_verify": {
+    "sha256": "359c75cdc6dd1573",
+    "elements": 3219,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 0,
+    "requests": 0,
+    "longest_pause_seconds": 0,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0
+  },
+  "set_up_writes_waited": 0,
+  "screen_changes": {
+    "judged": 197,
+    "not_caused": 64,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.174,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.402,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.541,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/171959/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.542,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/149073/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.543,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/113478/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.544,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/101218/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.545,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/96687/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 0.546,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/134985/avatar_128, which no step caused: a timer armed before the clock started",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 3.172,
+      "by_step": 9,
+      "chain": [
+        "the answer to POST /web/export/xlsx after 1.055 s",
+        "a timer of 0.066 s",
+        "a task that followed at once (a message or an observer)",
+        "style that step made stale, updated with the frame"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

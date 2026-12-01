@@ -1,0 +1,102 @@
+canary CANARYB1795903443906
+B fields cfSecretCANARYB1795903443906 cfScoreCANARYB1795903443906 cfTierCANARYB1795903443906
+B contact 201 01a2242f-d484-71cf-a44f-70d1d1a42e2c
+B same-key value 200
+A same-label key cfProbe1795903444280 SAME KEY
+A GET /api/customfields/fields/01a2242f-d3d3-7770-999e-d53cd95f2b57     404 clean
+A GET /api/customfields/fields/01a2242f-d3d3-7770-999e-d53cd95f2b57 hdr 404 clean
+A PUT /api/customfields/fields/01a2242f-d3d3-7770-999e-d53cd95f2b57     404 clean
+A PUT /api/customfields/fields/01a2242f-d3d3-7770-999e-d53cd95f2b57 hdr 404 clean
+A GET /api/customfields/fields?search=CANARYB1795903443906     200 clean
+A GET /api/customfields/fields?search=CANARYB1795903443906 hdr 200 clean
+A GET /api/customfields/fields?pageSize=500     200 clean
+A GET /api/customfields/fields?pageSize=500 hdr 200 clean
+A GET /api/customfields/record-types     200 clean
+A GET /api/customfields/record-types hdr 200 clean
+A GET /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c     404 clean
+A GET /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c hdr 404 clean
+A PUT /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c     400 clean
+A PUT /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c hdr 400 clean
+A GET /api/contacts/contacts?filter=cfSecretCANARYB1795903443906%20eq%20'CANARYB1795903443906'     400 clean
+A GET /api/contacts/contacts?filter=cfSecretCANARYB1795903443906%20eq%20'CANARYB1795903443906' hdr 400 clean
+A GET /api/contacts/contacts?filter=cfScoreCANARYB1795903443906%20gt%200&take=5     400 clean
+A GET /api/contacts/contacts?filter=cfScoreCANARYB1795903443906%20gt%200&take=5 hdr 400 clean
+A GET /api/contacts/contacts?sort=-cfScoreCANARYB1795903443906&take=5     400 clean
+A GET /api/contacts/contacts?sort=-cfScoreCANARYB1795903443906&take=5 hdr 400 clean
+A GET /api/contacts/contacts?groupBy=cfTierCANARYB1795903443906     400 clean
+A GET /api/contacts/contacts?groupBy=cfTierCANARYB1795903443906 hdr 400 clean
+A GET /api/contacts/contacts?search=CANARYB1795903443906     200 clean
+A GET /api/contacts/contacts?search=CANARYB1795903443906 hdr 200 clean
+A GET /api/contacts/contacts?filter=cfProbe1795903444280%20contains%20'CANARY'&take=5     200 clean
+A GET /api/contacts/contacts?filter=cfProbe1795903444280%20contains%20'CANARY'&take=5 hdr 200 clean
+A GET /api/contacts/contacts?sort=-cfProbe1795903444280&take=5     200 clean
+A GET /api/contacts/contacts?sort=-cfProbe1795903444280&take=5 hdr 200 clean
+A GET /api/contacts/contacts?groupBy=cfProbe1795903444280     200 clean
+A GET /api/contacts/contacts?groupBy=cfProbe1795903444280 hdr 200 clean
+A GET /api/reports/lists/contacts.contacts?format=csv&columns=nameEn,cfSecretCANARYB1795903443906,cfScoreCANARYB1795903443906&filter=cfSecretCANAR     400 clean
+A GET /api/reports/lists/contacts.contacts?format=csv&columns=nameEn,cfSecretCANARYB1795903443906,cfScoreCANARYB1795903443906&filter=cfSecretCANAR hdr 400 clean
+A GET /api/reports/lists/contacts.contacts?format=csv&columns=nameEn,cfProbe1795903444280&sort=-cfProbe1795903444280&limit=20&language=en&numerals     200 clean
+A GET /api/reports/lists/contacts.contacts?format=csv&columns=nameEn,cfProbe1795903444280&sort=-cfProbe1795903444280&limit=20&language=en&numerals hdr 200 clean
+A GET /api/reports/lists/contacts.contacts?format=xlsx&columns=nameEn,cfProbe1795903444280&groupBy=cfProbe1795903444280&limit=200&language=en&nume     200 clean
+A GET /api/reports/lists/contacts.contacts?format=xlsx&columns=nameEn,cfProbe1795903444280&groupBy=cfProbe1795903444280&limit=200&language=en&nume hdr 200 clean
+A GET /api/lists/contacts.contacts/definition     200 clean
+A GET /api/lists/contacts.contacts/definition hdr 200 clean
+A GET /api/openapi/v1.json     200 clean
+A GET /api/openapi/v1.json hdr 200 clean
+A GET /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c/history     404 clean
+A GET /api/contacts/contacts/01a2242f-d484-71cf-a44f-70d1d1a42e2c/history hdr 404 clean
+A GET /api/audit/log?search=CANARYB1795903443906     200 clean
+A GET /api/audit/log?search=CANARYB1795903443906 hdr 200 clean
+A GET /api/audit/log?filter=recordId%20eq%20'01a2242f-d484-71cf-a44f-70d1d1a42e2c'     200 clean
+A GET /api/audit/log?filter=recordId%20eq%20'01a2242f-d484-71cf-a44f-70d1d1a42e2c' hdr 200 clean
+A GET /api/search?q=CANARYB1795903443906     404 clean
+A GET /api/search?q=CANARYB1795903443906 hdr 404 clean
+A GET /api/importexport/contacts.contacts/fields     200 clean
+A GET /api/importexport/contacts.contacts/fields hdr 200 clean
+A GET /api/importexport/contacts.contacts/template     200 clean
+A GET /api/importexport/contacts.contacts/template hdr 200 clean
+same-key select cfGrade1795903553314 cfGrade1795903553314 SAME KEY
+B sets select 200
+A changes own select 200 
+A own history en /api/contacts/contacts/01a22431-7f49-79bd-ba50-08863bf7395e/history 404 clean no A label 
+A own history ar /api/contacts/contacts/01a22431-7f49-79bd-ba50-08863bf7395e/history 404 clean no A label 
+A own history en /api/audit/log?filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08863bf7395e' 200 clean shows A label 
+A own history ar /api/audit/log?filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08863bf7395e' 200 clean shows A label 
+A own history en /api/reports/lists/audit.log?format=csv&filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08 200 clean shows A label 
+A own history ar /api/reports/lists/audit.log?format=csv&filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08 200 clean shows A label 
+A own history en /api/reports/lists/audit.log?format=csv&filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08 200 clean shows A label 
+A own history ar /api/reports/lists/audit.log?format=csv&filter=recordId%20eq%20'01a22431-7f49-79bd-ba50-08 200 clean shows A label 
+A reads B history 404 clean
+A import upload 201 [["Name","name"],["Kind","kind"],["Country","country"],["custom.cfSecretCANARYB17959034",null],["Secret CANARYB1795903443906",null],["custom.cfProbe1795903444280","custom.cfProbe1795903444280"]] LEAK canary
+A map a column to B key 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-349586134038e1b2cc7e2964e75eaff5-c7b4b9f79952627b-00","errors":{"columns":[{"c clean
+A delete session 204
+A start tenant export 202 {"id":"01a22431-8066-752f-9c57-93b3fd6213f7","status":"queued","format":"csv","jobId":"01a22431-8076-7b8d-b59e-85de5c44d8d1","fileCount":0,"byteSize":0,"recordC
+A export status 200 succeeded 
+A download 200 16875466 bytes
+B reads A export 404
+B downloads A export 404 170
+A contact with lookup to B contact 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-18fd7ea2aed410aaabfe177c7b9ec8c3-d840d clean
+viewer GET /api/customfields/fields 200
+viewer GET /api/customfields/fields/01a2242f-d581-7aa9-913f-0fef22f01b58 200
+viewer GET /api/customfields/record-types 200
+viewer POST /api/customfields/fields 403
+viewer PUT /api/customfields/fields/01a22431-a909-74f4-a821-f8da260507cd 403
+viewer GET /api/reports/lists/customfields.fields?format=csv 200
+viewer GET /api/contacts/contacts?sort=cfProbe1795903444280&take=2 200
+viewer GET /api/importexport/contacts.contacts/fields 403
+noaccess GET /api/customfields/fields 403
+noaccess GET /api/customfields/fields/01a2242f-d581-7aa9-913f-0fef22f01b58 403
+noaccess GET /api/customfields/record-types 403
+noaccess POST /api/customfields/fields 403
+noaccess PUT /api/customfields/fields/01a22431-a909-74f4-a821-f8da260507cd 403
+noaccess GET /api/reports/lists/customfields.fields?format=csv 403
+noaccess GET /api/contacts/contacts?sort=cfProbe1795903444280&take=2 403
+noaccess GET /api/importexport/contacts.contacts/fields 403
+A switch off cfPartnerLink1795903564039 200
+A switch off cfProbe1795903444280 200
+B switch off cfSecretCANARYB1795903443906 200
+B switch off cfScoreCANARYB1795903443906 200
+B switch off cfTierCANARYB1795903443906 200
+B switch off cfProbe1795903444280 200
+A switch off cfGrade1795903553314 200
+B switch off cfGrade1795903553314 200

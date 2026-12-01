@@ -1,0 +1,35 @@
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+index 18f08d4f..909b2975 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+@@ -133,7 +133,8 @@ internal static class SequenceEndpoints
+             .ProducesValidationProblem()
+             .ProducesProblem(StatusCodes.Status403Forbidden)
+             .ProducesProblem(StatusCodes.Status409Conflict)
+-            .RequirePermission(NumberingPermissions.SequencesUpdate);
++            // PLANT P1: signed in is enough; no permission is required.
++            .RequireAuthorization();
+     }
+ 
+     private static async Task<Results<Ok<ListPage<SequenceRow>>, ProblemHttpResult>> List(
+@@ -242,9 +243,20 @@ internal static class SequenceEndpoints
+         return result;
+     }
+ 
++    // PLANT L1: a process-wide cache of sequence details, shared by every tenant.
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, SequenceDto> PlantCache = new();
++
+     private static async Task<Results<Ok<SequenceDto>, ProblemHttpResult>> Get(Guid id, NumberingDbContext db, HttpContext http, CancellationToken cancellationToken)
+     {
++        if (PlantCache.TryGetValue(id, out var cached))
++        {
++            return TypedResults.Ok(cached);
++        }
+         var dto = await ToDtoAsync(db, http, id, cancellationToken);
++        if (dto is not null)
++        {
++            PlantCache[id] = dto;
++        }
+         return dto is null ? Problems.NotFound(http) : TypedResults.Ok(dto);
+     }
+ 

@@ -1,0 +1,7 @@
+200 {"items":[{"id":"da4eba8e-3b65-417f-92fe-f8e5cd33287d","occurredAt":"2026-11-29T10:39:00.671977+00:00","actorId":null,"actorName":"Demo data","actorNameAr":"بيانات تجريبية","actorKind":"seed","action"
+importexport.import_files | null | Imported file: 01a226e2-ffe1-7e5e-9375-27bab0f7156d; Size in bytes: 86
+importexport.export_files | null | Export: 01a226e3-000b-7bb3-b840-8b6289a7bca8; Size in bytes: 150
+importexport.import_sessions | null | Check only: No; File name: customers-import.csv; Finished: 5 Feb 2024, 1:00 PM; Format: CSV; Column mapping: name, email, phone; Rows matching an existing record: Add them as new records; Rows with p…
+importexport.import_mappings | null | Field: taxRegistrationNumber; Column header: customertrnnumber; Last used: 5 Feb 2024, 1:00 PM; Kind of record: Contact; Times used: 3
+importexport.import_mappings | null | Field: tradeLicenceNumber; Column header: customerlicenceno; Last used: 5 Feb 2024, 1:00 PM; Kind of record: Contact; Times used: 3
+importexport.import_mappings | null | Field: addressLine1; Column header: customerstreetaddress; Last used: 5 Feb 2024, 1:00 PM; Kind of record: Contact; Times used: 3

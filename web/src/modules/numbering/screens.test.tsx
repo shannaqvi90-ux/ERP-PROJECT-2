@@ -65,7 +65,7 @@ async function open(path: string, permissions = all, override?: (method: string,
 const cells = () => Array.from(view!.container.querySelectorAll("table[role=grid] tbody tr td")).map((td) => td.textContent ?? "");
 const field = (name: string) => view!.container.querySelector<HTMLInputElement>(`.list-record [name="${name}"]`)!;
 /** Text without the invisible marks that keep a document number left to right inside a sentence. */
-const plain = (text: string | null | undefined) => (text ?? "").replace(/[\u2066-\u2069]/g, "");
+const plain = (text: string | null | undefined) => (text ?? "").replace(/[\u2060\u2066-\u2069]/g, "");
 const preview = () => view!.container.querySelector("[data-testid=next-number]")?.textContent;
 
 async function wait(ms = 50) {

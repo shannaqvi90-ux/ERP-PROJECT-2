@@ -1,0 +1,39 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+switch-company           odoo  verified  steps 2  keys 0  machine 0.6s  human 5.3s  human+wait 5.69s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/switch-company-20261201T051827-2b30.json
+switch-company           ours  verified  steps 1  keys 0  machine 0.115s  human 2.65s  human+wait 2.702s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/switch-company-20261201T051848-686a.json
+switch-company           verdict win (ours judged on its whole path 'pointer')
+switch-company           left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+edit-and-save            odoo  verified  steps 3  keys 12  machine 0.389s  human 8.72s  human+wait 8.918s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/edit-and-save-20261201T051858-c0ea.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.251s  human 5.57s  human+wait 5.63s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/edit-and-save-20261201T051945-ef7c.json
+edit-and-save            verdict win (ours judged on its whole path 'national')
+switch-to-arabic         odoo  verified  steps 6  keys 1  machine 2.389s  human 15.28s  human+wait 16.617s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/switch-to-arabic-20261201T052011-2b89.json
+switch-to-arabic         ours  verified  steps 1  keys 0  machine 0.322s  human 2.65s  human+wait 2.658s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/switch-to-arabic-20261201T052047-9e9b.json
+switch-to-arabic         verdict win
+reach-screen-keyboard    odoo  verified  steps 3  keys 8  machine 0.792s  human 3.99s  human+wait 4.705s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/reach-screen-keyboard-20261201T052055-db81.json
+reach-screen-keyboard    ours  verified  steps 2  keys 2  machine 0.237s  human 3.66s  human+wait 3.822s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/reach-screen-keyboard-20261201T052118-6334.json
+reach-screen-keyboard    verdict win (ours judged on its whole path 'goTo')
+find-record              ours  verified  steps 3  keys 14  machine 0.771s  human 5.67s  human+wait 5.944s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/find-record-20261201T052140-9465.json
+find-record              odoo  verified  steps 5  keys 30  machine 2.067s  human 17.91s  human+wait 19.214s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/find-record-20261201T052232-4385.json
+find-record              verdict win (ours judged on its whole path 'palette-shortest')
+find-user                ours  verified  steps 3  keys 8  machine 1.498s  human 6.64s  human+wait 7.502s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/find-user-20261201T052326-1fcd.json
+find-user                odoo  verified  steps 6  keys 5  machine 2.169s  human 10.35s  human+wait 12.008s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/find-user-20261201T052526-0fd6.json
+find-user                verdict win (ours judged on its whole path 'initials')
+attach-file              ours  verified  steps 2  keys 0  machine 0.17s  human 4.15s  human+wait 4.236s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/attach-file-20261201T052835-0610.json
+attach-file              odoo  verified  steps 3  keys 0  machine 0.318s  human 6.8s  human+wait 6.882s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/attach-file-20261201T052841-fbf6.json
+attach-file              verdict win
+attach-file              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+new-user-keyboard        odoo  verified  steps 4  keys 10  machine 1.314s  human 5.9s  human+wait 7.117s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/new-user-keyboard-20261201T052905-84bf.json
+new-user-keyboard        ours  verified  steps 3  keys 8  machine 0.335s  human 3.99s  human+wait 4.035s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/new-user-keyboard-20261201T052929-aae1.json
+new-user-keyboard        verdict win (ours judged on its whole path 'goTo')
+open-third-user-keyboard odoo  verified  steps 8  keys 13  machine 1.365s  human 6.74s  human+wait 7.921s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/open-third-user-keyboard-20261201T052955-7756.json
+open-third-user-keyboard ours  verified  steps 6  keys 6  machine 0.455s  human 6.13s  human+wait 6.343s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/open-third-user-keyboard-20261201T053019-3951.json
+open-third-user-keyboard verdict win
+import-5000              odoo  verified  steps 7  keys 0  machine 12.467s  human 17.4s  human+wait 28.451s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/import-5000-20261201T053027-157e.json
+import-5000              ours  verified  steps 5  keys 0  machine 4.216s  human 12.1s  human+wait 15.615s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/import-5000-20261201T053154-5b2b.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+keyboard-navigation      ours  not_built  (not built yet: waits for p04 (English/Arabic app shell) with p16 (contacts))  -> ../../evidence-staging/p18-visual-design/r6/compare/results/keyboard-navigation-20261201T053207-2597.json
+keyboard-navigation      odoo  verified  steps 9  keys 10  machine 1.023s  human 7.25s  human+wait 8.135s  -> ../../evidence-staging/p18-visual-design/r6/compare/results/keyboard-navigation-20261201T053207-44e5.json
+keyboard-navigation      verdict not_built
+blind review page: ../../../../evidence-staging/p18-visual-design/r6/compare/blind/review.html
+output: ../../../../evidence-staging/p18-visual-design/r6/compare

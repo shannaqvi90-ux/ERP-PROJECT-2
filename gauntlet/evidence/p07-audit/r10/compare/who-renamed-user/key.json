@@ -1,0 +1,40 @@
+{
+  "shots": {
+    "2d552133e21c5cc6.jpg": {
+      "product": "ours",
+      "task": "who-renamed-user",
+      "moment": "start",
+      "run_id": "who-renamed-user-20261130T215204-9110"
+    },
+    "a0988e18ee21aadc.jpg": {
+      "product": "ours",
+      "task": "who-renamed-user",
+      "moment": "done",
+      "run_id": "who-renamed-user-20261130T215204-9110"
+    },
+    "148aba6cf2b3ef8e.jpg": {
+      "product": "odoo",
+      "task": "who-renamed-user",
+      "moment": "start",
+      "run_id": "who-renamed-user-20261130T215240-9131"
+    },
+    "5850c69be228b895.jpg": {
+      "product": "odoo",
+      "task": "who-renamed-user",
+      "moment": "done",
+      "run_id": "who-renamed-user-20261130T215240-9131"
+    }
+  },
+  "run_order": {
+    "who-renamed-user": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "who-renamed-user": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

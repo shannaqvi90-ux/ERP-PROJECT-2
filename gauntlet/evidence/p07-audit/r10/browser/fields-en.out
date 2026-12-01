@@ -1,0 +1,12 @@
+dir ltr title Audit log
+column button Options for the column Fields
+menu Filter… Make this column wider Make this column narrower Hide this column
+196 choices; custom: ["Text value","Account manager","Credit review date","Customer segment","Preferred partner"]
+dialog inputs ["checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null"]
+tabs to the choice 194
+last log request /api/audit/log?filter=fields+eq+'custom_fields.cfCustomerSegment'&sort=-occurredAt&take=100
+rows 2
+   01/12/2026, 1:56 AM Fatima Al Zaabi Changed Contact Abdullah Amal Al Dhaheri Customer segment Customer segment: from Government to Distributor
+   01/12/2026, 1:56 AM Mariam Al Mansoori Changed Contact Shamma Waleed Al Romaithi Customer segment Customer segment: from Government to Distributor
+count text 2 changes
+errors []

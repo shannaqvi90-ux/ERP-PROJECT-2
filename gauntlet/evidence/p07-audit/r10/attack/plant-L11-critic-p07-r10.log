@@ -1,0 +1,6 @@
+verify-slot: slot 1 of 2 taken at 2026-12-01T00:14:22Z after waiting 0 s; time the run from here
+plant run start 2026-12-01T00:14:22Z load 0.86 2.91 3.23
+== build exit 0 2026-12-01T00:14:35Z
+== quick exit 1 2026-12-01T00:20:49Z
+== audit module exit 0 2026-12-01T00:21:07Z
+plant run end 2026-12-01T00:21:07Z load 1.38 2.84 3.22

@@ -1,0 +1,32 @@
+== rows behind the 9 DELETE 204 answers (id, tenant, still present / archived state)
+ERROR:  relation "currency.rates" does not exist
+LINE 1: select 'currency.rates', id, tenant_id from currency.rates w...
+                                                    ^
+ERROR:  relation "importexport.imports" does not exist
+LINE 1: select 'importexport.imports', id, tenant_id from importexpo...
+                                                          ^
+currency.__ef_migrations_history
+currency.currencies
+currency.exchange_rates
+attachments.__ef_migrations_history
+attachments.files
+importexport.__ef_migrations_history
+importexport.import_files
+importexport.import_mappings
+importexport.tenant_exports
+importexport.export_files
+importexport.import_sessions
+currency.exchange_rates|01a22548-79cb-7183-9737-dd21106be089|0190a000-0000-7000-8000-000000000002|f
+currency.exchange_rates|01a22548-79cb-7196-a56a-aa6c2de9659e|0190a000-0000-7000-8000-000000000002|f
+currency.exchange_rates|01a22548-79cb-71c4-bb5f-8951a257aa93|0190a000-0000-7000-8000-000000000002|f
+currency.exchange_rates|01a22548-79cb-7258-98ed-16a2824aa458|0190a000-0000-7000-8000-000000000002|f
+importexport.import_sessions|01a22548-8357-748d-a488-1aebd1a106f3|0190a000-0000-7000-8000-000000000002|f
+id currency quote_currency rate_date rate source reference tenant_id created_at created_by updated_at updated_by
+id record_type record_id name content_type size_bytes sha256 storage_key tenant_id created_at created_by updated_at updated_by
+0188759c-2378-73a8-a5d4-eb29919f073a: contacts
+018cd0ec-f780-7299-b4a9-e2098880b48c: users
+01a22548-7981-7d90-ba02-f9d4f840c8cb: 
+01a22548-7ba2-778b-8c86-ee9f734533f6: 
+0190a000-0000-7000-8000-000000000002|15
+0190a000-0000-7000-8000-000000000001|15
+DO

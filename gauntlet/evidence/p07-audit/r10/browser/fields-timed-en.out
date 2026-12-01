@@ -1,0 +1,68 @@
+dir ltr title Audit log
+column button Options for the column Fields
+menu Filter… Make this column wider Make this column narrower Hide this column
+196 choices; custom: ["Text value","Account manager","Credit review date","Customer segment","Preferred partner"]
+dialog inputs ["checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null","checkbox|null|null|null"]
+tabs to the choice 194
+195ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5700 (resp 2046ms)
+203ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5600 (resp 2078ms)
+205ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5400 (resp 2115ms)
+221ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5500 (resp 2097ms)
+293ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5800 (resp 2141ms)
+493ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=5900 (resp 2307ms)
+578ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=6200 (resp 2341ms)
+600ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=6100 (resp 2361ms)
+658ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=6300 (resp 2387ms)
+734ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7400 (resp 2367ms)
+765ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7300 (resp 2400ms)
+929ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7600 (resp 2456ms)
+967ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7800 (resp 2462ms)
+1008ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7500 (resp 2602ms)
+1072ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8200 (resp 2467ms)
+1147ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8100 (resp 2595ms)
+1240ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=7900 (resp 2733ms)
+1300ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8300 (resp 2667ms)
+1333ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8400 (resp 2653ms)
+1393ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8500 (resp 2712ms)
+1513ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8700 (resp 2760ms)
+1564ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=8600 (resp 2843ms)
+1700ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9300 (resp 2870ms)
+1801ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9200 (resp 3003ms)
+1808ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9500 (resp 2944ms)
+1828ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9400 (resp 2995ms)
+1995ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9600 (resp 3102ms)
+2065ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9900 (resp 3131ms)
+2111ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=9800 (resp 3180ms)
+2242ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10300 (resp 3244ms)
+2254ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10200 (resp 3260ms)
+2318ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10000 (resp 3348ms)
+2382ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10500 (resp 3353ms)
+2428ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10600 (resp 3399ms)
+2608ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10800 (resp 3511ms)
+2615ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10700 (resp 3550ms)
+2699ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=11000 (resp 3564ms)
+2823ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=11100 (resp 3648ms)
+2835ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=10900 (resp 3700ms)
+2838ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=11900 (resp 3606ms)
+3028ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=12000 (resp 3795ms)
+3131ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=12200 (resp 3810ms)
+3149ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=12100 (resp 3871ms)
+3175ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=12300 (resp 3857ms)
+3217ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=12700 (resp 3846ms)
+3359ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=13100 (resp 3938ms)
+3401ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=13200 (resp 3980ms)
+3567ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=14400 (resp 3992ms)
+3567ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=14600 (resp 3943ms)
+3584ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=13500 (resp 4107ms)
+3673ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=13800 (resp 4149ms)
+3788ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=14800 (resp 4109ms)
+3807ms done GET /api/audit/log?filter=fields+eq+'custom_fields.cfCustomerSegment'&sort=-occurredAt&take=100 (resp 3797ms)
+3815ms done GET /brand/bizora-app-icon.svg (resp 3782ms)
+3905ms done GET /api/audit/log?sort=-occurredAt&take=100&skip=14900 (resp 4186ms)
+ms from Enter to the 2 rows shown 3910 load 18.90 19.21 14.53 15/1668 2887146
+last log request /api/audit/log?filter=fields+eq+'custom_fields.cfCustomerSegment'&sort=-occurredAt&take=100
+rows 2
+   01/12/2026, 1:56 AM Fatima Al Zaabi Changed Contact Abdullah Amal Al Dhaheri Customer segment Customer segment: from Government to Distributor
+   01/12/2026, 1:56 AM Mariam Al Mansoori Changed Contact Shamma Waleed Al Romaithi Customer segment Customer segment: from Government to Distributor
+count text 2 changes
+errors []

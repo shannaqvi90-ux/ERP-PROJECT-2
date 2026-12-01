@@ -38,7 +38,8 @@ internal sealed class ImportJobHandler : IJobHandler
         {
             throw new JobFailure("importexport.import.gone", new JobText("The file was discarded before it was imported.", "تم تجاهل الملف قبل استيراده."), retry: false);
         }
-        await ImportRunner.RunAsync(services, db, session, file, context.ReportAsync, context.Cancellation);
+        await ImportRunner.RunAsync(services, db, session, file, context.ReportAsync, context.Cancellation,
+            updateAllowed: context.Payload.TryGetProperty("updateAllowed", out var allowed) && allowed.ValueKind == JsonValueKind.True);
         if (session.Status != ImportStatus.Failed || session.FailureCode == "importRowsRejected")
         {
             context.SetResult(new { session.RecordType, rows = session.RowCount, valid = session.RowsValid, imported = session.RowsImported, updated = session.RowsUpdated, duplicates = session.RowsDuplicate, failed = session.RowsFailed, dryRun = session.DryRun });

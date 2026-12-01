@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Erp.Kernel.Audit;
 using Erp.Kernel.Data;
 using Erp.Kernel.Hosting;
@@ -100,6 +101,13 @@ public sealed class User : TenantEntity
 
     /// <summary>Digits on Arabic screens: latn (0123) or arab (٠١٢٣). See <see cref="Erp.Kernel.Localization.NumeralSystems"/>.</summary>
     public string Numerals { get; set; } = "latn";
+
+    /// <summary>The look this user chose for their screens: system, light, dark or hc (high contrast). Null until
+    /// the user has chosen one (the screen then follows the system).</summary>
+    public string? Theme { get; set; }
+
+    /// <summary>How dense lists and forms are for this user: compact or comfortable. Null until chosen.</summary>
+    public string? Density { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTimeOffset? LastSignInAt { get; set; }
 
@@ -302,6 +310,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             {
                 t.HasCheckConstraint("ck_users_language", "language IN ('en', 'ar')");
                 t.HasCheckConstraint("ck_users_numerals", "numerals IN ('latn', 'arab')");
+                t.HasCheckConstraint("ck_users_theme", "theme IS NULL OR theme IN ('system', 'light', 'dark', 'hc')");
+                t.HasCheckConstraint("ck_users_density", "density IS NULL OR density IN ('compact', 'comfortable')");
                 t.HasCheckConstraint("ck_users_email_normalized", "email_normalized = lower(btrim(email))");
                 t.HasCheckConstraint("ck_users_company_role_count", "company_role_count >= 0");
                 t.HasCheckConstraint("ck_users_device_approval",
@@ -314,6 +324,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             e.Property(x => x.Language).HasMaxLength(2);
             // Bulk seeding copies rows without this column; the database fills the default.
             e.Property(x => x.Numerals).HasMaxLength(4).HasDefaultValue("latn");
+            e.Property(x => x.Theme).HasMaxLength(8);
+            e.Property(x => x.Density).HasMaxLength(12);
             e.HasIndex(x => new { x.TenantId, x.EmailNormalized }).IsUnique();
             // Sign-in looks a user up by e-mail before the tenant is known.
             e.HasIndex(x => x.EmailNormalized);
@@ -451,18 +463,36 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog)
             .ToDictionaryAsync(u => u.Id, cancellationToken);
     }
 
-    public async Task<UserSummaryPage> SearchAsync(string? search, int skip, int take, CancellationToken cancellationToken)
+    public async Task<UserSummaryPage> SearchAsync(string? search, int skip, int take, CancellationToken cancellationToken, string? language = null)
     {
         var query = db.Users.AsNoTracking();
-        if (!string.IsNullOrWhiteSpace(search))
+        var arabic = string.Equals(language, "ar", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(search))
         {
-            var pattern = "%" + ListBinding<User>.EscapeLike(search.Trim().ToLowerInvariant()) + "%";
-            query = query.Where(u => EF.Functions.ILike(u.EmailNormalized, pattern, "\\") || EF.Functions.ILike(u.DisplayName, pattern, "\\")
-                || (u.DisplayNameAr != null && EF.Functions.ILike(u.DisplayNameAr, pattern, "\\")));
+            var all = arabic ? query.OrderBy(u => u.DisplayNameAr ?? u.DisplayName) : query.OrderBy(u => u.DisplayName);
+            return await PageAsync(all.ThenBy(u => u.Id), await query.CountAsync(cancellationToken), skip, take, cancellationToken);
         }
+        var text = search.Trim().ToLowerInvariant();
+        var pattern = "%" + ListBinding<User>.EscapeLike(text) + "%";
+        var startsWith = ListBinding<User>.EscapeLike(text) + "%";
+        var equalTo = ListBinding<User>.EscapeLike(text);
+        var contains = NameMatch.Pattern(text, NameMatch.Position.Anywhere);
+        var starts = NameMatch.Pattern(text, NameMatch.Position.Start);
+        var exact = NameMatch.Pattern(text, NameMatch.Position.Whole);
+        query = query.Where(u => EF.Functions.ILike(u.EmailNormalized, pattern, "\\") || EF.Functions.ILike(u.DisplayName, pattern, "\\")
+            || (u.DisplayNameAr != null && Regex.IsMatch(u.DisplayNameAr, contains)));
         var total = await query.CountAsync(cancellationToken);
-        var items = await query.OrderBy(u => u.DisplayName).ThenBy(u => u.Id)
-            .Skip(Math.Max(0, skip)).Take(Math.Clamp(take, 1, UserEndpoints.MaxPageSize))
+        var ranked = query.OrderBy(u => EF.Functions.ILike(u.DisplayName, equalTo, "\\") || EF.Functions.ILike(u.EmailNormalized, equalTo, "\\")
+                || (u.DisplayNameAr != null && Regex.IsMatch(u.DisplayNameAr, exact)) ? 0
+            : EF.Functions.ILike(u.DisplayName, startsWith, "\\") || EF.Functions.ILike(u.EmailNormalized, startsWith, "\\")
+                || (u.DisplayNameAr != null && Regex.IsMatch(u.DisplayNameAr, starts)) ? 1 : 2);
+        ranked = arabic ? ranked.ThenBy(u => u.DisplayNameAr ?? u.DisplayName) : ranked.ThenBy(u => u.DisplayName);
+        return await PageAsync(ranked.ThenBy(u => u.Id), total, skip, take, cancellationToken);
+    }
+
+    private static async Task<UserSummaryPage> PageAsync(IOrderedQueryable<User> ordered, int total, int skip, int take, CancellationToken cancellationToken)
+    {
+        var items = await ordered.Skip(Math.Max(0, skip)).Take(Math.Clamp(take, 1, UserEndpoints.MaxPageSize))
             .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language))
             .ToListAsync(cancellationToken);
         return new UserSummaryPage(items, total);

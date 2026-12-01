@@ -21,6 +21,7 @@
   "validation.importMappingColumn": "لا يوجد هذا العمود في الملف.",
   "validation.importMappingField": "لا يوجد هذا الحقل.",
   "validation.importUnknownType": "لم يعد ممكنًا استيراد هذا النوع من السجلات.",
+  "validation.importUpdateDenied": "يمكنك إضافة السجلات ولكن ليس تعديلها، لذلك لا يمكن لهذا الملف تحديث السجلات الموجودة. اختر الإضافة أو تركها.",
   "problem.importTooLarge": "حجم الملف أكبر من {0} ميغابايت.",
   "problem.importRunning": "الملف قيد الفحص أو الاستيراد. انتظر حتى ينتهي.",
   "problem.exportExpired": "انتهت صلاحية ملف التصدير وتمت إزالته. ابدأ تصديرًا جديدًا.",

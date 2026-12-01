@@ -1,0 +1,151 @@
+{
+  "piece": "p07-audit",
+  "round": 10,
+  "commit": "58c26974",
+  "judged_at": "2026-12-01T00:21:55Z",
+  "critic": "fresh critic, p07-audit round 10",
+  "verdict": "LOSS",
+  "minor_only": true,
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "In the clean-clone ./erp verify every G1 class passed, including the HTTP attack shares http-0 to http-3, the ni-0 to ni-2 shares, the http and ni judges, and self-http, self-company and self-noninterference (logs/verify-critic-p07-audit-r10.log, lines 1554-1561 and 3175-3206)."
+    },
+    {
+      "gate": "G1 tenant isolation (critic's own attack, API, exports, DB role, files)",
+      "status": "pass",
+      "evidence": "attack/attack-audit.mjs signed in as tenant A (Al Noor) and sent 903 requests against tenant B (Gulf Steel) markers: /api/audit/log/{id}, /records/{id} with every type, recordId/actorId filters, search, record contains, /api/audit/actors (e-mail, domain, id, tenant headers) and CSV/XLSX exports. Results: 0 real leaks and no 5xx (statuses 200: 723, 400: 120, 404: 60). The script flagged 53 matches on 26 texts. attack/owncheck.mjs and a DB lookup show every one is tenant A's own seeded record (alnoor tenant 0190a000-...0001): 12 attachments, 3 contacts, 4 custom field definitions and 9 users. The demo seeds the same file names and name pool in both tenants. Round 9 saw the same 53. attack/cf-isolation.out: 17 requests, 0 leaks. attack/db-app.out, run as erp_app: with no tenant bound, 0 audit rows are visible. Bound to B, only B's 9,115 rows. INSERT, UPDATE, DELETE and TRUNCATE on audit.entries are denied, audit.capture() cannot be executed, and moving a row to tenant B is refused by RLS. attack/db-role.out: forced RLS; the app and worker roles cannot CREATE in any schema."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "Every G2 class passed in the verify. attack/perms.out: noaccess gets 403 and anonymous gets 401 on /api/audit/log, /log/{id}, /records/{id}, /actors and the log export. A role with only identity.roles.read and audit.log.read sees only the Role and import/export kinds in the log (13 rows) and in its CSV export (attack/auditor-export.out: Role 7, import/export 6). It gets 404 for a user change by id and an empty history for a user."
+    },
+    {
+      "gate": "G3 clean clone, one command",
+      "status": "pass",
+      "evidence": "ERP_VERIFY_ALONE=1 ... verify-slot.sh ./erp verify --clean-clone took its slot at 21:40:40Z. 'verify passed in 8682 s', then 'G3 passed: clean clone verified and demo running with seeded data.' at 00:06:01Z (8,721 s)."
+    },
+    {
+      "gate": "Planted faults on this piece's surface (gate self-check)",
+      "status": "pass",
+      "evidence": "Four plants, all in the clone's src/Modules/Audit (diffs in attack/). P10 (/api/audit/records/{id} given RequireAuthorization() instead of RequirePermission): the host refuses to start, 'Endpoint authorisation is incomplete: GET /api/audit/records/{id:guid} => History: declares no permission' (plant-P10-quick.log). L10 (a static ConcurrentDictionary caching the /api/audit/actors answer keyed by search only, no tenant): caught by G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed (plant-L10P11-quick.log). L11 (the same cache as an instance field of the AuditTexts singleton): caught by the same test, 'singleton Erp.Modules.Audit.AuditTexts.PlantPeople ...' (plant-L11-quick.log). P11 (actors answer e-mails without identity.users.read): missed by all 116 quick gate tests, caught only by the piece's own AuditTrailTests (see gate_gaps)."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p07-audit-r10 ERP_HTTP_PORT=20750 ERP_DB_PORT=20751 ERP_VERIFY_KEEP_DIR=/home/shan/evidence-staging/p07-audit/r10/keep ERP_VERIFY_LOG=/home/shan/evidence-staging/p07-audit/r10/logs/verify-critic-p07-audit-r10.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify --clean-clone",
+    "total": 2775,
+    "passed": 2775,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8682
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8721,
+    "evidence": "Slot taken at 21:40:40Z (alone); G3 passed at 00:06:01Z. Counts, all passing and none below round 9 (1,233 / 824 / 181 / 510 / 22): dotnet 1,236, web unit 826, e2e 181, comparison harness 510 (167 of 167 instrument mutations caught), build 22. Stages: dotnet 7,287 s, web 4,933 s, e2e 8,391 s, timing 287 s (wall times, run in parallel). Processor time 25,743 s against a maximum of 27,500 (dotnet 21,854, web 2,909, e2e 878, timing 102). My own demo stack and browser runs worked beside it: 'other work beside the verify 37,860 s', with load peaks of 18 to 23. Ports and the compose project are overridable as documented (ERP_PROJECT, ERP_HTTP_PORT, ERP_DB_PORT); G3 used 20780/20781 and 20790/20791. My own ./erp up with the comparison dataset CSVs was ready in 428 s (Al Noor seeded in 396 s): 100,000 users, 100,000 contacts and an audit log showing 519,949 rows."
+  },
+  "odoo": [
+    {
+      "task": "who-changed-field",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 14,
+        "seconds": 0.508,
+        "klm_seconds": 5.67
+      },
+      "odoo": {
+        "steps": 5,
+        "keystrokes": 30,
+        "seconds": 1.245,
+        "klm_seconds": 18.5
+      },
+      "notes": "Run on the shared rig :8069; the live volume check passed for 7 lists. The harness ran in the erp-toolbox:pw1.63.0-net10 container against my ./erp up on 20750. Ours is judged on its whole path 'palette-shortest' and wins all 5 metrics: human+wait 5.976 s against 19.338 s, nothing left out. In the repository the ours driver is still the p00 stub (built: false). I applied the round 4/8/9 critic's driver (driver/clone-changes.diff: ours-who-changed-field.mjs, fixtures.ours: []). The change looked for (Noor Editor changes the needle contact's e-mail) was made just before the run with attack/prechange.mjs and restored afterwards (attack/restore.out). Same as round 9 (3 steps / 14 keystrokes)."
+    },
+    {
+      "task": "who-renamed-user",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 2,
+        "seconds": 0.698,
+        "klm_seconds": 8.01
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 4,
+        "seconds": 2.06,
+        "klm_seconds": 10.07
+      },
+      "notes": "Shared rig. Ours is judged on its whole path 'initials' and wins all 5 metrics: human+wait 8.471 s against 12.249 s, nothing left out. Same as round 9."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p07-audit/r10/browser/en-01-edit-history.jpg",
+    "gauntlet/evidence/p07-audit/r10/browser/ar-01-edit-history.jpg",
+    "gauntlet/evidence/p07-audit/r10/browser/en-02-log-fields.jpg",
+    "gauntlet/evidence/p07-audit/r10/browser/ar-02-log-fields.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-changed-field/blind/shots/1142991210a70b81.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-changed-field/blind/shots/07fd428c023ac49b.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-changed-field/blind/shots/096ee09b6221e895.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-changed-field/blind/shots/c3db2dce79c2c19c.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-renamed-user/blind/shots/a0988e18ee21aadc.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-renamed-user/blind/shots/148aba6cf2b3ef8e.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-renamed-user/blind/shots/5850c69be228b895.jpg",
+    "gauntlet/evidence/p07-audit/r10/compare/who-renamed-user/blind/shots/2d552133e21c5cc6.jpg"
+  ],
+  "biggest_gap": {
+    "title": "Asking the audit log 'who changed this field' by keyboard takes 194 Tabs through 196 checkboxes, and each Tab scrolls the 520,000-row log behind the dialog",
+    "detail": "The spec asks for a global log filtered by field, in a keyboard-first product. The log's Fields filter is a dialog of 196 checkboxes in English (195 in Arabic) holding every column name of every module ('Algorithm', 'Backed up', 'Size in bytes' and so on). It has no find box and no type-ahead. Reaching 'Customer segment' takes 194 Tab presses (193 in Arabic). Round 9 found this; it is unchanged. New this round: the dialog is rendered inside the grid's scroll container ('[role=grid] [role=dialog]' exists). Tabbing through the checkboxes scrolls the log behind it to scrollTop 427,861 and fires 67 page requests of the unfiltered 520,000-row log (skip=200 ... 15300). After Enter, the filtered request waits behind them: the 2 matching rows appear 3.9 to 4.7 s after Enter (load about 18), although the API answers that filter in 26 ms. The job works, but it is the slowest way to ask who changed a field, and it loads the server for nothing. Fix: a find box or type-ahead in the choice dialog, or a field picker like the 'Changed by' one, limited to fields of the chosen record type. Render the dialog outside the list's scroll container (or stop focus from scrolling it). If the dialog is the shared list filter, the second half belongs to p05-list-search.",
+    "evidence": "browser/fields.mjs en|ar (fields-en.out, fields-ar.out): '196 choices', 'tabs to the choice 194' (Arabic 195 / 193). The dialog's inputs are all checkboxes, with no text box. browser/tabscroll.mjs en (tabscroll-en.out): 'after 194 Tabs in the dialog 67 more log requests; skips 200,300,...,15300', 'scroll after DIV.list-scroll top=427861', 'dialog in grid? true'. browser/fields-timed.mjs (fields-timed-en.out): 'ms from Enter to the 2 rows shown 3910', with 55 unfiltered page requests (2 to 4 s each) still finishing ahead of the filtered one. attack/timing.mjs: filter=fields eq 'custom_fields.cfCustomerSegment' answers 200 in 26 ms (total 2). Screenshots en-02-log-fields.jpg and ar-02-log-fields.jpg show the filtered result once it settles."
+  },
+  "followups": [
+    {
+      "title": "Fields filter: no find box, 194 Tabs, and the dialog scrolls and loads the log behind it",
+      "detail": "See biggest_gap. Add a find box or type-ahead (or a field picker limited to the chosen record type). Render the dialog outside the list's scroll container so focus does not scroll the grid and fire page requests. The second half may be p05's shared dialog.",
+      "evidence": "browser/fields.mjs, tabscroll.mjs, fields-timed.mjs and their .out files: on the audit log (g l), open the Fields column menu (Enter, Enter), focus the first checkbox, Tab to 'Customer segment' (194 Tabs), Space, then submit."
+    },
+    {
+      "title": "One save shows as two changes in the history and the log",
+      "detail": "Saving a contact's job title and Customer segment together with Ctrl+S writes two contacts rows in audit.entries: 'job_title', then 'custom_fields.cfCustomerSegment', 8 ms apart. Both carry transaction_id 1059 and the same correlation id. The history counts them as two changes (one create, two e-mail edits and one save show as '5 changes'). The latest-change line already joins them. Group rows of one transaction into one change in the history and the log.",
+      "evidence": "browser/edit.mjs en 'Shamma Waleed Al Romaithi' (edit-en.out; en-01-edit-history.jpg shows '5 changes'). SQL: select occurred_at, table_name, transaction_id from audit.entries where occurred_at between '2026-11-30 21:56:18.38' and '2026-11-30 21:56:18.40' returns contacts 1059, field_values 1059, contacts 1059."
+    },
+    {
+      "title": "Arabic wording of created-record values reads 'الحقل X: value'",
+      "detail": "audit.value.set in Arabic is 'الحقل {field}: {new}' where English is '{field}: {new}'. Creation rows therefore read 'الحقل ينتهي في: ...؛ الحقل عنوان الشبكة (IP): ...'. Rounds 7 to 9 found the same.",
+      "evidence": "attack/filters.mjs (filters.out): the ar rows for actorId and occurredAt filters begin 'الحقل ينتهي في: 01/12/2026، 2:07 م؛ الحقل عنوان الشبكة (IP)'."
+    },
+    {
+      "title": "The ours driver for who-changed-field is still the p00 stub",
+      "detail": "gauntlet/compare/drivers/ours/who-changed-field.mjs at 58c26974 is 'built: false'. The comparison runs only with the critics' driver (driver/clone-changes.diff, round 4, reused in rounds 8 to 10). The piece should commit and own it, with its fixtures.ours: [] and healthFixtures, so anyone can reproduce the win.",
+      "evidence": "git show 58c26974:gauntlet/compare/drivers/ours/who-changed-field.mjs (10 lines, 'not built yet'); driver/clone-changes.diff in this evidence folder."
+    },
+    {
+      "title": "Contact form side column: History sits below Attachments with only its header in view, and a field label is clipped",
+      "detail": "In both languages the History panel is at the bottom of the side column. Only its header and the first change's heading are in view until Alt+Y. Above the record heading, the label 'Credit review date' is cut off by the sticky header. Same as round 9.",
+      "evidence": "en-01-edit-history.jpg and ar-01-edit-history.jpg (browser/edit.mjs en|ar)."
+    }
+  ],
+  "gate_gaps": [
+    {
+      "owner": "p00-foundation",
+      "gate": "G2 permission gates (G2PermissionTests and every other G2 class)",
+      "planted": "P11 in src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs, Actors: 'var mayReadEmails = true;'. /api/audit/actors then answers every person's e-mail to a caller with audit.log.read but without identity.users.read. Diff: attack/plants-L10-P11.diff.",
+      "evidence": "attack/plant-L10P11-quick.log: 116 quick gate tests (G1ProcessState, G1OutsideProcessState, every G2 class, the audit gate). The only failure is the separate L10 plant; none named the e-mail exposure. The piece's own Erp.Modules.Audit.Tests AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email failed on it (attack/plant-L10P11-audit-module.log), so a full verify would not pass and the fault cannot ship. The gates themselves have no field-level check that an answer's fields need their own read permission. Round 9's P9 showed the same pattern on /api/audit/log/{id}."
+    }
+  ],
+  "other_findings": [
+    "Fixed since round 9 and verified: Arabic prints and exports of the audit log now name people in Arabic. attack/export.mjs signs in as admin.ar and requests format=csv|xlsx|pdf with filter recordType eq 'contacts.contacts' and actorKind eq 'user'. The CSV rows read 'مريم المنصوري' and 'فاطمة الزعابي'. The XLSX sheet holds 'فاطمة الزعابي' and 'مريم المنصوري' with no English names, and rightToLeft=\"1\". The PDF text (pdftotext) carries both Arabic names. A person with no Arabic name ('Noor Editor') falls back to English (export-ar.out, export-ar.csv/.xlsx/.pdf). English exports are unchanged.",
+    "Kept fixed: emoji and other non-BMP searches answer 200 on every audit, users and contacts search tried, 40 of 40 (attack/emoji.out). The exact person ranks first in the Arabic and English 'Changed by' search (/api/audit/actors?search=فاطمة الزعابي returns Fatima Al Zaabi first). Custom fields are offered in the Fields filter in both languages and narrow the log to exactly the 2 'Customer segment' rows.",
+    "Scope verified in both languages by keyboard. Alt+Y opens history on all 12 main forms reached by G plus a letter, and Escape gives focus back (forms-en.out, forms-ar.out). Keyboard edit, Ctrl+S, the latest-change line and the history work in en and ar (edit-en.out, edit-ar.out). Filters by user, record type, record, field and date each answer 200 in 11 to 112 ms in en and ar (attack/filters.out). The OpenAPI document has only GET operations under /api/audit. The custom-field change and the contact change share transaction_id 1059, so they are captured in the same transaction. The only tenant table without the capture trigger is still identity.sign_in_attempts.",
+    "The whole-log export still stops at 200,000 of 519,963 rows with a notice row in English and Arabic (CSV in about 10 to 12 s). Filtered exports take 0.17 to 0.24 s. I treat this as a stated limit, not a gap: it names the limit and how to narrow the export.",
+    "[route: p05-list-search] The Arabic list tabs still show the shared view 'Team view' in English (contacts and audit log; ar-01-edit-history.jpg, ar-02-log-fields.jpg). The Fields dialog being rendered inside the grid's scroll container (biggest gap, second half) is likely the shared list filter dialog too.",
+    "[route: p14-import-export] Unchanged from round 9: import and export audit rows (import_sessions, import_files, export_files, import_mappings) are readable with audit.log.read alone. A roles-only auditor's export holds 6 such rows (attack/auditor-export.out).",
+    "Load note: my verify ran beside my own demo stack, browser runs and the comparison harness. Processor time 25,743 s (maximum 27,500), other work beside it 37,860 s, load peaks about 23. No test failed."
+  ],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p07-audit/r10",
+  "evidence_dir": "gauntlet/evidence/p07-audit/r10"
+}

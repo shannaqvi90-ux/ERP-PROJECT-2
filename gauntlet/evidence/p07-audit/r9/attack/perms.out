@@ -1,0 +1,22 @@
+noaccess /api/audit/log?take=5 403
+noaccess /api/audit/log/bc21dc00-2586-4323-86a9-8f274246b9dc 403
+noaccess /api/audit/records/01a226e8-1d36-71f9-94a3-3dae9e9a5e73 403
+noaccess /api/reports/lists/audit.log?format=csv&take=5 403
+noaccess /api/audit/actors?search=a 403
+viewer /api/audit/log?take=5 200
+viewer /api/audit/log/bc21dc00-2586-4323-86a9-8f274246b9dc 404
+viewer /api/audit/records/01a226e8-1d36-71f9-94a3-3dae9e9a5e73 200
+viewer /api/reports/lists/audit.log?format=csv&take=5 200
+viewer /api/audit/actors?search=a 200
+anonymous /api/audit/log?take=5 401
+anonymous /api/audit/log/bc21dc00-2586-4323-86a9-8f274246b9dc 401
+anonymous /api/audit/records/01a226e8-1d36-71f9-94a3-3dae9e9a5e73 401
+anonymous /api/reports/lists/audit.log?format=csv 401
+anonymous /api/audit/actors?search=a 401
+auditor sign-in true
+auditor GET user change by id 404
+auditor history of a user {"recordType":null,"items":[],"next":null,"names":{},"fields":{}}
+auditor log kinds identity.roles,importexport.import_files,importexport.export_files,importexport.import_sessions,importexport.import_mappings total 11
+auditor actors by e-mail domain []
+auditor actors empty search [{"id":"018ce1bf-9b80-7073-8976-0caf6828d64b","name":"Abdullah Abdullah Al Ameri","nameAr":"عبدالله عبدالله العامري","email":null},{"id":"01918fbf-88e0-7f50-899c-d47ad62d874d","name":"Abdullah Abdullah Al Ameri","nameAr":"عبدالله عبدالله العامري","email":null},{"id":"0193ccac-d8a0-71b6-88af-7abf95bd
+admin actors noor [{"id":"01a226de-2bba-78da-944f-059e97a1d434","name":"Fatima Al Zaabi","nameAr":"فاطمة الزعابي","email":"admin.ar@alnoor.example"},{"id":"01a226de-2bba-7d81-98b7-9ca88b3962ab","name":"Hessa Al Suwaidi","nameAr":"حصة السويدي","email":"accountant@alnoor.example"},{"id":"01a226de-2bba-7f1e-ad7d-4c79586

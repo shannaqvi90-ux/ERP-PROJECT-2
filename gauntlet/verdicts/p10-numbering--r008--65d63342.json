@@ -1,0 +1,112 @@
+{
+  "piece": "p10-numbering",
+  "round": 8,
+  "commit": "65d63342",
+  "judged_at": "2026-12-01T04:49:04Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p10-numbering round 8",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (suites)",
+      "status": "pass",
+      "evidence": "Full alone verify in a fresh clone: the dotnet groups http-0..3, ni-0..2, self-http, self-company, self-noninterference, listvolume, gates-rest, http-judge and ni-judge all passed (verify-critic-p10-numbering-r8.log). The HTTP attack reaches GET /api/numbering/sequences (28,087 requests), GET /api/numbering/sequences/{id} (7,574), the PUT and the numbering list prints (plant-L2-P3-gates.log cost lines)."
+    },
+    {
+      "gate": "G1 tenant isolation (own attack: API, DB role, exports, audit)",
+      "status": "pass",
+      "evidence": "probe/api-attack.txt: tenant A gets 404 on GET and PUT of 6 of tenant B's sequences, and B has 0 rows changed. Query, filter, search and 7 tenant/company headers return 0 of B's ids. CSV/XLSX/PDF/JSON list prints in EN and AR hold none of B's markers. probe/audit-cross.txt: after B and then A edit a sequence, A's audit log holds none of B's 4 company legal names (the new label stores the company name). /api/audit/records/<B seq> returns empty. probe/db-attack-erp_app.txt: as erp_app with tenant A bound, 0 of B's rows are readable, UPDATE affects 0 rows, an INSERT of a B row into issued_numbers is refused by RLS, a stale tx stamp gives 0 rows, and DISABLE RLS is refused. probe/tenant-export-check.txt: A's full export holds no B id or tenant id."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "The verify passed. probe/api-attack.txt: viewer gets list 200, get 200, PUT 403. noaccess gets 403 everywhere. Anonymous gets 401 everywhere. In the browser the viewer's prefix field is disabled with no Save button, and noaccess sees 'No access'."
+    },
+    {
+      "gate": "G3 clean clone builds, migrates, seeds, passes all tests with one command",
+      "status": "pass",
+      "evidence": "git clone + checkout 65d63342, then ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p10-numbering-r8 ERP_HTTP_PORT=21050 ERP_DB_PORT=21051 ERP_VERIFY_HTTP_PORT=21060 ERP_VERIFY_DB_PORT=21061 verify-slot.sh ./erp verify. Result: 'verify passed in 8461 s' and 'Ratchet check passed'. ./erp up brought up the seeded demo in 336 s on port 21050."
+    },
+    {
+      "gate": "Planted faults on p10's surface (gate self-check)",
+      "status": "pass",
+      "evidence": "plant-L2-P3.diff, plant-L2-P3-gates.log. L2 is a process-wide 'last company named' static, so a sequence's audit label takes the previous caller's company from any tenant. G1HttpIsolationTests caught it: 72 leaks, the static fingerprint 'PlantLastCompany.LegalNameEn: was Bravo Trading CNRY8E409FFF49', and B's marker seen in A's report and list prints. P3 is PUT /api/numbering/sequences/{id} guarded by numbering.sequences.read. 5 tests caught it: G2PermissionTests No_endpoint_that_changes_data_is_guarded_by_a_read_permission, Every_endpoint_under_a_reviewed_prefix..., Every_declared_permission_is_in_the_catalogue..., and NumberingWriteSetTests x2. Totals: 48 tests, 6 failed, as planned."
+    },
+    {
+      "gate": "Audit of every business record",
+      "status": "pass",
+      "evidence": "Every sequence and counter change shows in the audit log and the record's History, with who, when and old/new values, in EN and AR (browser/audit-screen.txt, probe/auditlog-latest.txt). issued_numbers is append-only for erp_app: UPDATE and DELETE get 'permission denied' (probe/db-append-only.txt)."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p10-numbering-r8 ERP_HTTP_PORT=21050 ERP_DB_PORT=21051 ERP_VERIFY_HTTP_PORT=21060 ERP_VERIFY_DB_PORT=21061 ERP_VERIFY_LOG=<staging>/verify-critic-p10-numbering-r8.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2775,
+    "passed": 2775,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8461
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8461,
+    "evidence": "Fresh clone at 65d63342: './erp verify' passed in 8461 s. Counts: dotnet 1236, web 826, e2e 181, compare 510, build 22, all passing. Processor time was 26,193 s (dotnet 22,424, web 2,797, e2e 870, timing 102). The clone's ratchet maximum is 27,500 s, so it is within it. Load peaked at 27.68, and 57.9 % of the machine's processor time was other work. './erp up' gave a running seeded demo in 336 s. Ports were overridable through ERP_HTTP_PORT, ERP_DB_PORT and ERP_VERIFY_* as documented."
+  },
+  "odoo": [
+    {
+      "task": "configure-sequence",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 13,
+        "seconds": 0.745,
+        "klm_seconds": 12.04
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 32,
+        "seconds": 3.916,
+        "klm_seconds": 40.72
+      },
+      "notes": "Command: COMPARE_OURS_URL=http://localhost:21050 node run.mjs --task configure-sequence --product both --repeat 3. Run against the shared rig on :8069, whose live volume check passed (at least 100,000 rows in each of 7 main lists). All 6 runs were verified and the harness verdict is win (compare/, compare-run.log). Medians: machine 0.745 s against 3.916 s, human+wait 12.17 s against 41.59 s. Ours is strictly better on every metric and no metric was left out. I checked the spec's yearly reset and preview by hand, by keyboard, in EN and AR. G N, /, ArrowDown, Enter puts focus on prefix. Tab moves through digits, suffix and 'Starts again'. One arrow key switches Every year, Every month or Never. The live preview shows the next three numbers and the date and number the count starts again (w-en-02, w-en-03, w-ar-03)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-02-preview-yearly.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-03-preview-monthly.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-05-history.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-08-viewer-read-only.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-09-audit-log-numbering.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-en-10-audit-counter-row.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-03-preview-monthly.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-04-saved.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-05-history.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-06-delivery-note-open.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-09-audit-log-numbering.jpg",
+    "gauntlet/evidence/p10-numbering/r8/browser/w-ar-10-audit-counter-row.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The tenant's full export leaves out the numbering counters and the issued-number register, so a tenant that leaves loses the record of which number went to which document",
+    "detail": "Round 7's biggest gap is fixed. Audit rows of a sequence and its counters now read 'Purchase order · Al Noor Trading LLC' ('أمر شراء · شركة النور للتجارة ذ.م.م'), so the log tells companies apart. The largest remaining hole is in the data a UAE company keeps for the tax authority. The full export (owner decision #44: all of the tenant's data in open formats) holds only numbering.sequences. It leaves out numbering.counters (where each period's count stands) and numbering.issued_numbers. issued_numbers is the append-only register of every number given, with document date, period and gapless flag. It is the proof that tax invoices and credit notes were numbered without gaps, and it is kept append-only under owner rule 2. A tenant that exports and leaves cannot show its numbering history or restart its counters elsewhere. The cause: NumberingModule.cs registers an export only for numbering.sequences (line 47, module.ExportRecord). counters and issued_numbers are registered only as audited records (lines 48-49). Round 7 reported the same gap and it was not worked.",
+    "evidence": "Demo (./erp up), signed in as admin@alnoor.example: POST /api/importexport/tenant-exports {format:'csv'}, wait for status 'succeeded', then POST .../download. The zip's numbering files are ['data/numbering.sequences.csv'] (44 rows) and nothing else (probe/tenant-export-check.txt, script probe/tenant_export.py). The database holds 33 of tenant A's issued_numbers rows and its counters (probe/db-attack-erp_app.txt: 'SELECT count(*) AS a_issued' -> 33). Code: src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs:46-49."
+  },
+  "other_findings": [
+    "Round 7's gaps fixed and holding: the audit name now carries the company in EN and AR, and the log rows tell companies apart (w-en-09, w-ar-09). In the Arabic list at 1440 px, numbers and prefixes are no longer clipped and the preview sentence no longer breaks a number at a hyphen (w-ar-06; browser critic-zoom output: clip=false on every cell, clipped: []).",
+    "The counter year is still shown as a quantity in the audit log list, its API 'changes' text and so its prints: 'Month: 12; Year: 2,026' (EN) and 'الحقل السنة: 2,026' (AR) (probe/auditlog-latest.txt, browser/audit-screen.txt). Only the opened record panel shows 'Year: 2026' (w-en-10, w-ar-10). Round 7 named this, and it is half fixed. An all-periods counter reads 'Month: 0; Year: 0'.",
+    "New this round: the preview joins each hyphen with an invisible word joiner (U+2060) inside LRI/PDI marks (SequencesPage.tsx Preview). A number copied from the preview sentence carries these characters, and pasting it into the product's own search finds nothing: search 'PO-2026-12-000700' gives total 1, the same text with U+2060 gives 0 (probe/copy-paste-probe.txt; walk-en.txt 'copied preview has U+2060: true').",
+    "Still open from round 7: 'Last numbers given' (GET /api/numbering/sequences/{id} 'recent') lists numbers given at the same moment out of order (INV-2026-01202, 01199, 01197, 01201, 01198). The seeded counter's lastIssuedAt (00:50Z) is 2 h before the same number's issuedAt in the register (02:50Z) (probe/detail-probe.txt).",
+    "Still open from round 7: a tax invoice sequence accepts a literal year with no reset (prefix 'INV-2026-', reset never: PUT 200, probe/edge-probes.txt), so documents dated 2027 would read INV-2026-.... Every other check holds: monthly reset without {MM}, padding 13, bad characters, unknown token, a next number below one already given and a stale version are all refused, and gapless cannot be turned off on a tax document.",
+    "Audit log in English with a record panel open at 1440 px: the Record column cuts every numbering row to 'Purchase order · Al Noor …', and all four demo companies' legal names start with 'Al Noor'. The company the new label adds is therefore not visible there (w-en-10). With the panel closed, only 2-3 letters tell the companies apart ('Al Noor Tra…', 'Al Noor Ind…'). The company code (ALN-DXB) would be shorter and different for each company. The record header's latest-change line is also cut with an ellipsis (w-en-05, w-ar-06).",
+    "The period in history and the log reads in ISO form ('Set for the period: from (empty) to 2026-12') on screens that otherwise use dd/mm/yyyy.",
+    "Holding: every main job works by keyboard in EN and AR with no 5xx or page error: G N, /, ArrowDown, Enter, Tab through the pattern, 'Starts again' by arrow, live preview, set next number, Ctrl+S, Alt+Y to History (browser/walk-en.txt, walk-ar.txt: 'errors: none'). Licences: p10 adds no new third-party package, and nothing in its screens or text is copied from Odoo. Money is outside numbering's scope. Design system: shared shell, grid and form, dd/mm/yyyy dates. The only design breaks are the clipping and period format above.",
+    "[route: p00-foundation] Round 8 changed p00's G1CompanyIsolationTests: CompanySnapshot.Sample() replaces 'before.Strings.Take(25)'. It sends the first value of every column name, then fills to 25. With more than 25 column names, it sends more values but may drop some of the first 25 strings the old sample sent. p00 should check that this only broadens the attack."
+  ],
+  "human_gates": [
+    {
+      "gate": "Tax / statutory calculation rule",
+      "what": "The tax-document numbering rules (gapless for tax invoices and credit notes, no repeated number on a pattern change) are the owner's decision #32, already signed off, and still enforced. This round reached no new statutory rule."
+    }
+  ],
+  "minor_only": false,
+  "gate_gaps": [],
+  "evidence_staging": "/home/shan/evidence-staging/p10-numbering/r8",
+  "evidence_dir": "gauntlet/evidence/p10-numbering/r8"
+}

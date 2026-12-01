@@ -1,0 +1,260 @@
+{
+  "piece": "p18-visual-design",
+  "round": 5,
+  "commit": "0ec264ba",
+  "judged_at": "2026-11-29T08:10:51Z",
+  "critic": "fresh critic, p18-visual-design round 5",
+  "verdict": "LOSS",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (HTTP shares, company, noninterference, list volume, client state, browser client isolation)",
+      "status": "pass",
+      "evidence": "Clean-clone alone verify: every dotnet group passed (http-0..3, ni-0..2, self-http, self-company, self-noninterference, judges), and the web clientIsolation and e2e client-isolation specs passed. G1's endpoint inventory is read from the running app (EndpointInventory.From), so p18's one new endpoint, PUT /api/identity/me/look, is attacked with the rest. My own attack on the demo: as admin@gulfsteel (tenant B), PUT /api/identity/me/look with tenant A admin's id in the body (userId, id, tenantId), in the query string and in an X-Tenant-Id header answered 200 and changed only B's own row. A's theme stayed 'dark'. B got 404 for A's user by id. noaccess@alnoor got 403 and anonymous got 401 on the look endpoint. GET /api/contacts/contacts/tags answered each tenant from its own rows. Database: identity.users, contacts.contacts and lists.saved_views have row-level security enabled and forced. As erp_app with no tenant, 0 users are visible. Bound to tenant A, the role sees 100,006 users, 0 of them B's, and UPDATE of B's admin changes 0 rows (scripts/attack.sh)."
+    },
+    {
+      "gate": "G1 gates catch a planted leak on p18's surface",
+      "status": "pass",
+      "evidence": "Plant L1 (plants/L1.diff): a module-level 'export let lastLookAnswer' in web/src/modules/identity/LookSync.tsx keeps the look endpoint's answer, which holds the user's e-mail and name. It was caught by G1ClientStateTests.Every_piece_of_module_level_state_in_the_web_sources_is_reviewed ('LookSync.tsx:14 let lastLookAnswer ... can carry one tenant's data to the next person'; plants/run-L1.log). Plant L2 (plants/L2.diff): UpdateLook reads db.Users.IgnoreQueryFilters(). It was caught by G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work ([ignore-tenant-filter], plants/run-L2.log). Both runs went through verify-slot."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "G2 groups passed in the full verify. Plant P1 (plants/P1.diff) removed RequirePermission from PUT /api/identity/me/look. The host refused to start ('Endpoint authorisation is incomplete: HTTP: PUT /api/identity/me/look => UpdateLook: declares no permission'), and all 39 tests of G2PermissionTests and G1ClientStateTests failed (plants/run-L1-P1.log). Plant P2 (plants/P2.diff) let the look endpoint act on a user named by ?userId=. It was caught by G2SubjectTests.An_action_on_the_caller_never_acts_on_another_user_the_request_names: 'PUT /api/identity/me/look [Query]: a caller holding [identity.profile.update] named another user of the tenant and that user's rows in identity.users changed' (plants/run-P2.log)."
+    },
+    {
+      "gate": "G3 clean clone: one command builds, migrates, seeds and passes all tests; one command brings up the seeded demo",
+      "status": "pass",
+      "evidence": "Command: ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p18-visual-design-r5 ERP_HTTP_PORT=21850 ERP_DB_PORT=21851 ERP_VERIFY_HTTP_PORT=21860 ERP_VERIFY_DB_PORT=21861 verify-slot.sh ./erp verify, on a fresh clone of 0ec264ba. Slot taken at 05:47:09Z. 'verify passed in 8393 s', 'Ratchet check passed'. The built-ours harness health check verified all 24 built tasks, import-5000 among them. That was r3's blocking failure, and it is now fixed. Processor time was 25,796 s (dotnet 21,870 s, web 2,931 s, e2e 889 s, timing 106 s) against the 27,500 s maximum. Load peaked at 24.85, because my demo and comparison runs shared the machine for part of the run. './erp up' with the comparison dataset brought up the seeded demo in 432 s on ports 21850/21851, and the port and project overrides worked. Log: verify-critic-p18-visual-design-r5.log.gz."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p18-visual-design-r5 ERP_HTTP_PORT=21850 ERP_DB_PORT=21851 ERP_VERIFY_HTTP_PORT=21860 ERP_VERIFY_DB_PORT=21861 ERP_VERIFY_LOG=<scratch>/verify-critic-p18-visual-design-r5.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2768,
+    "passed": 2768,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8393
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8393,
+    "evidence": "Fresh clone of 0ec264ba: ./erp verify passed in 8393 s with every suite at or above its ratchet minimum (dotnet 1231, web 824, e2e 181, compare 510, build 22). './erp up' brought up the seeded demo in 432 s (dataset users, contacts and rates)."
+  },
+  "odoo": [
+    {
+      "task": "design-checklist (the piece's own comparison: the 100,000-contact list with a contact open, the contact form and the settings lists, in English and Arabic, light/dark/high contrast)",
+      "winner": "odoo",
+      "notes": "Same screens at 1440x900, Odoo branding hidden. Ours is at least as good, and mostly better, on: spacing and alignment, type hierarchy, one clear primary action, icons, locale formats (dd/mm/yyyy, AED), contrast (0 texts under WCAG AA on contacts, companies and home in light, dark and high contrast; Odoo has only light), and an empty state that guides the next step. Every cut cell on 17 screens in English and Arabic now has a title (only screen-reader text and the scroll container remain), down from 36 untitled in r3. Odoo is still strictly better on two items. (1) No clipped text: Odoo's same list cuts 0 cells in English and in Arabic (odoo1.mjs, odoo2.mjs). Ours cuts 66 cells in the first screen at 1440 px, 53 at 1920 and 73 at 1366. The Emirate column is fixed at 93 px, so 'Ras Al Khai…' and 'Umm Al Qu…' are cut at every width, while the mostly empty Phone and Tags columns take 130 to 179 px each. Status starts at x=1418 of 1440 and needs horizontal scrolling. (2) Right-to-left correctness: in the Arabic list the Organisation column is forced dir=ltr (ListView.tsx:1035, a reference column with no reference source). Arabic organisation names therefore lose their FIRST word, with the ellipsis on the wrong side: 'الفضي للأثاث ش.م.ح' shows as 'ضي للأثاث ش.م.ح…', and 17 of the 23 Arabic organisation names on the first page start mid-word (s9-rtl.mjs, screenshot 09). The spec requires ours to be at least as good on every item, so the task is lost. It is not a known-loss candidate, because both faults can be fixed in ours."
+    },
+    {
+      "task": "switch-company",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.138,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.577,
+        "klm_seconds": 5.3
+      },
+      "notes": "Path 'pointer'. Keystrokes left out (0 in both). Same counts as r3, so no worse."
+    },
+    {
+      "task": "edit-and-save",
+      "winner": "ours",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 9,
+        "seconds": 0.303,
+        "klm_seconds": 5.57
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 12,
+        "seconds": 0.51,
+        "klm_seconds": 8.72
+      },
+      "notes": "Path 'national'. Same as r3."
+    },
+    {
+      "task": "switch-to-arabic",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.516,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 1,
+        "seconds": 2.812,
+        "klm_seconds": 15.28
+      },
+      "notes": "Same as r3."
+    },
+    {
+      "task": "reach-screen-keyboard",
+      "winner": "ours",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 2,
+        "seconds": 0.232,
+        "klm_seconds": 3.66
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 8,
+        "seconds": 0.979,
+        "klm_seconds": 3.99
+      },
+      "notes": "Path goTo. Same as r3."
+    },
+    {
+      "task": "find-record",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 14,
+        "seconds": 0.815,
+        "klm_seconds": 5.67
+      },
+      "odoo": {
+        "steps": 5,
+        "keystrokes": 30,
+        "seconds": 2.218,
+        "klm_seconds": 17.91
+      },
+      "notes": "Path palette-shortest, with the comparison dataset seeded. Same as r3."
+    },
+    {
+      "task": "find-user",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 3,
+        "seconds": 1.082,
+        "klm_seconds": 8.29
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 5,
+        "seconds": 2.216,
+        "klm_seconds": 10.35
+      },
+      "notes": "Judged path 'initials'. Same as r3."
+    },
+    {
+      "task": "attach-file",
+      "winner": "ours",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.195,
+        "klm_seconds": 4.15
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 0,
+        "seconds": 0.334,
+        "klm_seconds": 6.8
+      },
+      "notes": "Keystrokes left out (0 in both). Same as r3."
+    },
+    {
+      "task": "new-user-keyboard",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 4,
+        "seconds": 0.386,
+        "klm_seconds": 5.57
+      },
+      "odoo": {
+        "steps": 4,
+        "keystrokes": 10,
+        "seconds": 1.537,
+        "klm_seconds": 5.9
+      },
+      "notes": "Path goTo. Same as r3."
+    },
+    {
+      "task": "open-third-user-keyboard",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 6,
+        "seconds": 0.385,
+        "klm_seconds": 6.13
+      },
+      "odoo": {
+        "steps": 8,
+        "keystrokes": 13,
+        "seconds": 1.405,
+        "klm_seconds": 6.74
+      },
+      "notes": "Same as r3."
+    },
+    {
+      "task": "import-5000",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 6.172,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 12.929,
+        "klm_seconds": 17.4
+      },
+      "notes": "Verified on my demo. The verify stack's health run was also verified this time (r3's page-change failure is gone). Keystrokes left out (0 in both)."
+    },
+    {
+      "task": "keyboard-navigation",
+      "winner": "not-compared",
+      "notes": "The harness still reports ours not_built ('waits for p04 with p16'), as in r1 and r3. Odoo measured 9 steps, 10 keys, 7.25 s. Routed to p01."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p18-visual-design/r5/01-contacts-list-en.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/01-contacts-list-ar.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/02-contacts-1920.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/04-home-ar.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/05-palette-record-actions-en.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/06-contact-open-en-dark.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/07-contact-open-ar-light.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/08-contact-open-ar-hc.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/09-ar-organisation-start-cut.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/12-ar-settings-sequences-light.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/odoo-list.jpg",
+    "gauntlet/evidence/p18-visual-design/r5/odoo-list-ar.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The 100,000-contact list still clips text that Odoo shows whole: Arabic organisation names lose their first word, and the Emirate column is cut at every width",
+    "detail": "The design checklist is the only task still lost, on two items. (1) Right-to-left correctness. In the Arabic contacts list the Organisation column is rendered dir=\"ltr\" (web/src/kernel/lists/ListView.tsx:1035 gives that direction to any reference column that has no reference source, which the contacts Organisation column does not have). Its Arabic labels are therefore laid out left to right and overflow on the wrong side: the START of the name is hidden and the ellipsis sits at the left. 'الأفق للمنتجات الورقية م.م.ح' shows as '…تجات الورقية م.م.ح' and 'الفضي للأثاث ش.م.ح' as '…ضي للأثاث ش.م.ح'. The words that tell one company from another are the ones cut. A title on hover holds the full name, but what is on screen is misleading. (2) No clipped text. The column widths waste space while text is cut: Emirate is fixed at 93 px, so Ras Al Khaimah and Umm Al Quwain are cut at 1366, 1440 and 1920 px, while the mostly empty Phone and Tags columns get 130 to 179 px each, and Status falls off a 1440 px screen. Odoo's same list cuts nothing in English or Arabic. A builder should drop dir=ltr for reference labels (use dir=auto as the Name column does), size columns to their content (Emirate at least as wide as 'Ras Al Khaimah', empty columns narrower or hidden by default), and extend design.spec.ts to fail on a cell whose text starts outside its box in right to left.",
+    "evidence": "Demo (./erp up with the comparison dataset). Sign in as admin.ar@alnoor.example, press G then O. In the Organisation column, row 1 reads '…تجات الورقية م.م.ح'. In the console: [...document.querySelectorAll('main [dir=ltr]')].filter(e=>/[؀-ۿ]/.test(e.textContent)) gives 23 cells, 17 of them cut. In row 1 the first character's x (906) lies outside the cell's right edge (872) (scripts/s8-bidi.mjs, s9-rtl.mjs, screenshot 09-ar-organisation-start-cut.jpg). Clipping: scripts/s3-wide.mjs gives 53 of 274 cells cut at 1920 px and 73 at 1366, with Emirate 93 px wide and Phone 179 px. Odoo, same list in English and as arabic.reporter in Arabic: 0 cut cells (scripts/odoo1.mjs, odoo2.mjs; screenshots odoo-list.jpg, odoo-list-ar.jpg)."
+  },
+  "gate_gaps": [],
+  "other_findings": [
+    "Fixed since r3, confirmed in the product, and must stay fixed. G3: import-5000 and all 24 built harness tasks are verified in the clean-clone health check. Cut text: every cut cell or inner span on the 17 navigation screens in English and Arabic now carries a title (scripts/s2-sweep.mjs). DateInput: '15/06/2027' and '2027-06-15' are kept as typed, and '15/06/2027' saves ('Saved.'; s5-date.mjs). Theme and density now belong to the user: users.theme and users.density are set via PUT /api/identity/me/look and applied at sign-in. viewer on the same browser got the default dark/compact after admin chose light/comfortable, and admin on a fresh browser got light/comfortable (s4-look.mjs). The changes are audited (audit.entries rows with theme and density old and new values). Also still fixed from r3: 10 column resize handles, toasts, palette '>' and '#', AED beside amounts.",
+    "Still open from r3, scope against direction G and the spec. The home screen says '108,014 things need you today' because 100,002 users who never signed in count as work, also in Arabic (screenshot 04). No sparkline appears on the home cards. SkeletonRows is still used by no screen, so lists have no loading skeleton. Palette Tab on a record still offers only 'Open' and 'Copy the name' (screenshot 05). The record command bar has no overflow menu, and Print and Archive have no icons. 10 native <select> elements remain. In Arabic, the Tags and Status columns are off screen at 1440 px.",
+    "Arabic top bar: with five companies, the workspace name 'شركة النور للتجارة ذ.م.م' is cut, and its title reads 'مساحة العمل' (Workspace) instead of the full name. The Arabic brand subtitle span 'نظام تخطيط الموارد' is cut with no title.",
+    "Demo data: the seeded shared saved view on every list is named 'Team view' in English only (ListsSeeder, ListsModule.cs:118), so the Arabic view tabs show English text.",
+    "Keyboard in Arabic works end to end: G O focuses the search, Arrow and Enter open a contact, Tab reaches the fields, and Ctrl+S saves with the toast 'تم الحفظ.'. Reaching the first field of the opened record from the list takes 25 Tab presses.",
+    "[route: p01-odoo-rig] The harness's keyboard-navigation task still reports ours not_built ('waits for p04 with p16'), so it is never compared (also seen in r1 and r3).",
+    "CLAUDE.md rules. p18 adds two nullable text columns to identity.users, covered by RLS (forced) and audited, with names in audit en/ar. No money or ledger data. Fonts are OFL as approved. No Odoo or Microsoft marks: the Odoo branding was hidden in my reference screenshots. Arabic is right to left on every screen apart from the Organisation-column fault above.",
+    "Verify numbers: 8,393 s wall time and 25,796 s processor time against the 27,500 s maximum. My demo and comparison runs shared the machine for part of the run (load peaked at 24.85; 'other work beside the verify' was 36,444 s). Plant runs took a few seconds to 36 s each, through verify-slot after the verify.",
+    "While testing, my own script saved a cut English name on contact C096225 (an audit row at 06:22:58Z). I restored it through the UI. The demo stack has since been deleted."
+  ],
+  "human_gates": [],
+  "minor_only": false,
+  "evidence_staging": "/home/shan/evidence-staging/p18-visual-design/r5",
+  "evidence_dir": "gauntlet/evidence/p18-visual-design/r5"
+}

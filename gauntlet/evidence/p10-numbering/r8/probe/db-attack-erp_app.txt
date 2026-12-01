@@ -1,0 +1,24 @@
+SET
+-- no tenant bound
+0
+0
+0
+-- tenant A bound in a transaction, try to read/write tenant B rows
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796093900.725935|all|1796093900.725935
+0190a000-0000-7000-8000-000000000001|44
+0
+UPDATE 0
+UPDATE 0
+33
+ERROR:  new row violates row-level security policy for table "issued_numbers"
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+-- tenant tx stamp forged with a stale epoch
+BEGIN
+0190a000-0000-7000-8000-000000000002|1
+0
+ROLLBACK
+-- erp_app trying to turn RLS off
+ERROR:  must be owner of table sequences

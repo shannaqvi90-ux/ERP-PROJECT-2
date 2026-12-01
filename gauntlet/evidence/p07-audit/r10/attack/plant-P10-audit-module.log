@@ -1,0 +1,1497 @@
+Test run for /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/bin/Release/net10.0/Erp.Modules.Audit.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.13]   Discovering: Erp.Modules.Audit.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Erp.Modules.Audit.Tests
+[xUnit.net 00:00:00.39]   Starting:    Erp.Modules.Audit.Tests
+[xUnit.net 00:00:04.29]     Erp.Modules.Audit.Tests.AuditTrailTests.A_change_of_a_kind_of_record_the_reader_may_not_read_is_not_found_by_its_id_while_one_they_may_read_is_served [FAIL]
+[xUnit.net 00:00:04.29]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.29]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.29]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.29]       Stack Trace:
+[xUnit.net 00:00:04.29]         
+[xUnit.net 00:00:04.29]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.29]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.29]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.29]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.29]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.29]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.29]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.29]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.29]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.29]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.29]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.29]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.29]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.29]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.A_contacts_emirate_kind_country_date_and_amount_are_shown_as_its_own_screen_shows_them_in_both_languages [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.A_choice_shows_the_chosen_options_label_in_both_languages_never_its_code [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.A_number_custom_field_is_shown_with_its_own_decimals_not_the_stored_eight [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.A_page_far_down_the_log_is_the_same_rows_the_pages_before_it_walk_past [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.The_field_filter_is_exact_and_the_coded_field_text_matches_the_names_the_row_records [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.The_database_shows_a_companys_audit_rows_only_inside_that_companys_scope [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.The_database_keeps_custom_fields_field_by_field_and_names_the_record_and_its_company [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.30]     Erp.Modules.Audit.Tests.AuditTrailTests.The_log_prints_and_exports_through_the_report_framework_in_both_languages [FAIL]
+[xUnit.net 00:00:04.30]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.30]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.30]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.30]       Stack Trace:
+[xUnit.net 00:00:04.30]         
+[xUnit.net 00:00:04.30]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.30]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.30]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.30]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.30]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.30]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_change_of_a_kind_of_record_the_reader_may_not_read_is_not_found_by_its_id_while_one_they_may_read_is_served [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_contacts_emirate_kind_country_date_and_amount_are_shown_as_its_own_screen_shows_them_in_both_languages [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_choice_shows_the_chosen_options_label_in_both_languages_never_its_code [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_number_custom_field_is_shown_with_its_own_decimals_not_the_stored_eight [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_page_far_down_the_log_is_the_same_rows_the_pages_before_it_walk_past [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_field_filter_is_exact_and_the_coded_field_text_matches_the_names_the_row_records [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_database_shows_a_companys_audit_rows_only_inside_that_companys_scope [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_database_keeps_custom_fields_field_by_field_and_names_the_record_and_its_company [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_prints_and_exports_through_the_report_framework_in_both_languages [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.An_Arabic_export_names_the_person_who_made_a_change_by_their_Arabic_name_and_an_English_one_by_the_English_name [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_limited_to_some_branches_of_a_company_sees_the_history_of_those_branches_only [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_whose_permission_is_held_in_one_company_sees_only_that_companys_records [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.Readers_see_only_the_kinds_of_records_their_roles_let_them_read [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.Ids_in_values_read_as_the_names_of_the_records_they_name [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.The_application_role_cannot_write_update_or_delete_an_audit_row_only_the_trigger_writes_them [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.A_time_in_a_value_reads_as_a_date_and_time_in_the_language [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.The_log_names_each_recorded_field_once_in_the_language_and_prints_the_names_not_a_count [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.An_Arabic_export_names_the_person_who_made_a_change_by_their_Arabic_name_and_an_English_one_by_the_English_name [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_limited_to_some_branches_of_a_company_sees_the_history_of_those_branches_only [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_whose_permission_is_held_in_one_company_sees_only_that_companys_records [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.Readers_see_only_the_kinds_of_records_their_roles_let_them_read [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.Ids_in_values_read_as_the_names_of_the_records_they_name [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_application_role_cannot_write_update_or_delete_an_audit_row_only_the_trigger_writes_them [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_time_in_a_value_reads_as_a_date_and_time_in_the_language [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_names_each_recorded_field_once_in_the_language_and_prints_the_names_not_a_count [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+[xUnit.net 00:00:04.31]     Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_picker_ranks_the_exact_name_first_then_names_that_start_with_it_in_either_language [FAIL]
+[xUnit.net 00:00:04.31]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.31]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.31]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.31]       Stack Trace:
+[xUnit.net 00:00:04.31]         
+[xUnit.net 00:00:04.31]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.31]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.31]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.31]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.31]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.31]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.A_search_with_an_emoji_is_answered_not_an_error_by_the_people_search_and_the_log [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_filter_finds_people_by_name_in_either_language_and_filters_the_log_by_the_one_chosen [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.The_log_lists_changes_newest_first_with_filters_by_field_record_type_person_and_change_and_a_search_by_name [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.A_history_needs_the_audit_permission_and_shows_only_kinds_of_records_the_reader_may_read [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.A_long_history_reads_page_by_page_and_only_its_own_changes_continue_it [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     Erp.Modules.Audit.Tests.AuditTrailTests.A_records_history_shows_each_change_field_by_field_newest_first_with_who_and_when [FAIL]
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+[xUnit.net 00:00:04.32]       ---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+[xUnit.net 00:00:04.32]       HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(296,0): at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs(249,0): at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs(8,0): at Program.<Main>$(String[] args)
+[xUnit.net 00:00:04.32]            at Program.<Main>(String[] args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:04.32]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+[xUnit.net 00:00:04.32]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(148,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(158,0): at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(91,0): at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(171,0): at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext()
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs(176,0): at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs(88,0): at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings)
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(16,0): at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync()
+[xUnit.net 00:00:04.32]     [Test Class Cleanup Failure (Erp.Modules.Audit.Tests.AuditTrailTests)] Xunit.Sdk.TestPipelineException
+[xUnit.net 00:00:04.32]       Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in DisposeAsync
+[xUnit.net 00:00:04.32]       ---- System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:04.32]       Stack Trace:
+[xUnit.net 00:00:04.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.32]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:04.32]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(18,0): at Erp.Modules.Audit.Tests.AuditFixture.DisposeAsync()
+[xUnit.net 00:00:04.32]   Finished:    Erp.Modules.Audit.Tests (ID = '663d6a425cfe1efc60b3ff20e9bb5790455c321d41173882e02b852c3db0e437')
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_picker_ranks_the_exact_name_first_then_names_that_start_with_it_in_either_language [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_search_with_an_emoji_is_answered_not_an_error_by_the_people_search_and_the_log [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_filter_finds_people_by_name_in_either_language_and_filters_the_log_by_the_one_chosen [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_lists_changes_newest_first_with_filters_by_field_record_type_person_and_change_and_a_search_by_name [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_history_needs_the_audit_permission_and_shows_only_kinds_of_records_the_reader_may_read [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_long_history_reads_page_by_page_and_only_its_own_changes_continue_it [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_records_history_shows_each_change_field_by_field_newest_first_with_who_and_when [1 ms]
+  Error Message:
+   Class fixture type 'Erp.Modules.Audit.Tests.AuditFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: GET /api/audit/records/{id:guid} => History: declares no permission
+  Stack Trace:
+  
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 296
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p07-audit-r10-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 249
+   at Program.<Main>$(String[] args) in /home/shan/critic/p07-audit-r10-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Modules.Audit.Tests.AuditFixture.InitializeAsync() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 16
+
+Test Run Failed.
+Total tests: 25
+     Failed: 25
+ Total time: 4.6172 Seconds

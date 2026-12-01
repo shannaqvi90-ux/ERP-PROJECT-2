@@ -1,0 +1,121 @@
+{
+  "piece": "p14-import-export",
+  "round": 5,
+  "commit": "576f3d38",
+  "judged_at": "2026-11-30T21:38:02Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p14-import-export round 5",
+  "hard_gates": [
+    {
+      "gate": "G2 permissions (every action denied unless a role grants it)",
+      "status": "pass",
+      "evidence": "The round 4 product fault is fixed. I created a user whose role holds only contacts.contacts.read and contacts.contacts.create. That user's direct PUT /api/contacts/contacts/{id} gets 403. The same user's import run with onDuplicate=update now also gets 403: on a 1-row file (inline path) and on a 5,201-row file (the background-job path, refused before the job is queued). The contact stays 'Dubai' / 'original notes', and the audit trail holds no update by that user (perm-import-update.out, audit-check.out). A dry run in update mode is still allowed and only reports the match (status checked, dup 1, updated 0). GET /fields gives canUpdate=false to that user and true to an administrator. A user who does hold contacts.contacts.update still updates through the import ('updated 1', city Dubai -> Fujairah, audited under that user; updater-positive.out). In the browser, the create-only user is offered only 'Add them as new records anyway' and 'Leave them out' (ui-createonly-update.out, 07-en-create-only-user-duplicate-choices.jpg). Import jobs have RunPermission null, so POST /api/jobs/jobs and rerun cannot replay an import job with a forged updateAllowed payload."
+    },
+    {
+      "gate": "G1 tenant isolation",
+      "status": "pass",
+      "evidence": "Every G1 group passed in both clean-clone verifies (http-0..3, ni-0..2, judges, self-http, self-company, self-noninterference, listvolume). My own attack as tenant A (alnoor) against tenant B (gulfsteel), in attack-a-vs-b.out: I tried B's import id, B's export id and B's tenant id on every import and full-export action (read, errors, mapping, run, discard, download), plain, with X-Tenant-Id/X-Tenant and with tenantId/tenant query values. Every answer was 404, or 204 for the idempotent DELETE. LEAKS: none. A's list export (/api/reports/lists/contacts.contacts as csv, xlsx and json, with B's tenant header and query) never held B's canary; the xlsx was unzipped and searched. The 'Gulf Steel Industries' rows in A's export are 47 of A's own dataset contacts (checked in the database). Database: the app connects as erp_app/erp_worker, which are not superusers and have no BYPASSRLS. All 5 importexport tables have row-level security enabled and forced. As erp_app with no tenant set, 0 rows are visible (db-role-check.txt). B's full export holds only B's 1,007 contacts, 15 files and so on (tenant-b-export-manifest.json)."
+    },
+    {
+      "gate": "G3 clean clone (one command builds, migrates, seeds, all tests)",
+      "status": "pass",
+      "evidence": "Fresh clone at 576f3d38. Both runs used ERP_VERIFY_ALONE=1 through verify-slot.sh. Run 1 (slot taken 16:26:48Z) had a quiet e2e stage (load 0.75 to 5). Three e2e tests of p18's design.spec.ts failed: :78 'the look belongs to the user' (page.waitForResponse for PUT /api/identity/me/look timed out after 51 s), then :124 'no clipped control ... en, light' (theme expected light, got dark) and 'en, dark' (expected dark, got light). Everything else passed: dotnet 1223/1223, web 826, compare 510, build 22, e2e 178/181. The timed stage did not run because the e2e stage failed. Run 2 (slot taken 19:14:04Z) passed in 8,607 s: 2,774 tests, 0 failed (dotnet 1235, web 826, e2e 181, compare 510, build 22). 'Ratchet check passed'. Processor time was 27,204 s against 27,500 (dotnet 23,097, web 3,134, e2e 873, timing 101), with load peak 28.82 and 56.8 % of the machine's processor time used by other work. One full passing verify, as the round requires. Demo: ./erp up with the comparison dataset on 21450/21451 under project c-p14-import-export-r5 was seeded and served in 441 s."
+    },
+    {
+      "gate": "Planted faults on p14's surface (gate self-check)",
+      "status": "pass",
+      "evidence": "plants.diff. Plant A, a tenant leak: a process-wide ConcurrentDictionary cache of import sessions by id in ImportEndpoints.GetAsync, served when the database finds nothing. G1ImportExportAttackTests caught it with 37 leaks ('GET .../imports/{B id} → 200: response contains tenant B marker'), and G1ProcessStateTests caught it too. Plant B, no permission check: the run endpoint's updateAllowed forced true, so update-mode runs skip the contacts.contacts.update check in the endpoint and in the runner. ImportExportWriteSetTests caught it: \"a create-only user's update-mode run got 200\". Plant C: a by-id cache of full-export downloads served across tenants. G1ImportExportAttackTests did not catch it, because the probe never downloads a finished tenant B file. G1ProcessStateTests caught it as an unreviewed mutable static. So the suite caught all three plants. The run took 5 m 17 s through the slot (plant-gates-critic-p14-r5.log.gz, plant.trx)."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p14-import-export-r5 ERP_HTTP_PORT=21450 ERP_DB_PORT=21451 ERP_VERIFY_HTTP_PORT=21460 ERP_VERIFY_DB_PORT=21461 ERP_VERIFY_LOG=<staging>/verify2-critic-p14-import-export-r5.log gauntlet/tools/verify-slot.sh ./erp verify (fresh clone at 576f3d38; second run, the first failed 3 p18 e2e tests, see hard gates)",
+    "total": 2774,
+    "passed": 2774,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8607
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8607,
+    "evidence": "One command took a fresh clone at 576f3d38 through build, migrate, seed and all 2,774 tests with 0 failures in the second alone run. 'Ratchet check passed'. Processor time was 27,204 s against 27,500. The first alone run failed 3 e2e tests in p18's design.spec.ts; they passed in run 2. Both logs and run 1's kept folder are in staging (verify-critic-p14-import-export-r5.log.gz, verify-kept/, verify2-critic-p14-import-export-r5.log.gz). The demo (./erp up with the users, contacts and rates CSVs) came up seeded in 441 s. Project and ports were overridden through the documented ERP_* variables."
+  },
+  "odoo": [
+    {
+      "task": "import-5000",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 4.743,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 10.314,
+        "klm_seconds": 17.4
+      },
+      "notes": "Shared rig on :8069; the volume check passed live (7 main lists at 100,000 or more). Both runs verified. Keystrokes are 0 on both sides, so that metric is left out (owner rule #11). Ours is strictly better on steps, machine seconds and modelled seconds (human+wait 16.0 against 26.6). Two more runs of ours verified at 5 steps, 5.55 s (compare-repeat). The harness driver was used as it is."
+    },
+    {
+      "task": "export-filtered-list",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 0,
+        "seconds": 1.475,
+        "klm_seconds": 15.9
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 11,
+        "seconds": 5.709,
+        "klm_seconds": 26.43
+      },
+      "notes": "Both runs verified. Ours is strictly better on every metric. Two more runs of ours verified (6 steps, 0 keys, 2.0 to 2.1 s). The keyboard walk reached the Tags pick list and the filtered CSV export (6,581 rows) in English and in Arabic (walk-tags-export.out). The filter is applied on screen as well: 6,581 contacts, every row tagged Government (screen-filter-check.out, 08-en-tags-filter-applied.jpg)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p14-import-export/r5/01-en-import-mapping.jpg",
+    "gauntlet/evidence/p14-import-export/r5/02-en-import-check-report.jpg",
+    "gauntlet/evidence/p14-import-export/r5/03-en-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r5/04-ar-import-mapping.jpg",
+    "gauntlet/evidence/p14-import-export/r5/05-ar-import-check-report.jpg",
+    "gauntlet/evidence/p14-import-export/r5/05b-ar-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r5/05b-en-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r5/06b-ar-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r5/07-en-create-only-user-duplicate-choices.jpg",
+    "gauntlet/evidence/p14-import-export/r5/08-en-tags-filter-applied.jpg",
+    "gauntlet/evidence/p14-import-export/r5/w-en-tags-pick-list.jpg",
+    "gauntlet/evidence/p14-import-export/r5/w-ar-tags-pick-list.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The full tenant export still leaves out the audit trail and other tenant data, so it is not 'all of the tenant's data'",
+    "detail": "Owner decision #44 requires a full tenant export of all of the tenant's data in open formats. Rounds 2 and 4 already named this gap, and round 5 changed nothing in the export. The export holds 15 kinds of record plus attachments. Custom field values are included as custom.* columns of contacts. The export does not contain the audit trail (audit.entries, the 'who changed what, when' history that CLAUDE.md rule 4 requires for every business record). It also leaves out document numbering counters and issued numbers (numbering.counters, numbering.issued_numbers), background jobs, their attempts and schedules (jobs.*), the workspace's own record and settings (tenancy.tenants), users' workplaces (tenancy.user_workplaces) and the import history (import sessions, files and remembered mappings). A UAE trading company that leaves the service, or must hand its records to an auditor, cannot take its change history or its issued-number record with it. Credentials, sessions and sign-in attempts are rightly left out. Fix: add these record kinds to the export (the audit trail streamed in pages at its volume of about 400,000 to 740,000 rows per tenant), list them in the manifest and README, and add a test that every tenant-owned table is either exported or on a reviewed exclusion list with a reason.",
+    "evidence": "export-missing-tables.txt: every table with a tenant_id column (tenant-tables.txt, from information_schema), compared with the manifest of tenant B's full export (tenant-b-export-manifest.json, 15 files). NOT IN EXPORT: audit.entries, customfields.field_values (folded into contact columns), identity.passkeys, identity.sessions, identity.sign_in_attempts, identity.user_credentials, importexport.* (5), jobs.job_attempts, jobs.jobs, jobs.schedules, numbering.counters, numbering.issued_numbers, tenancy.tenants, tenancy.user_company_totals, tenancy.user_workplaces. To reproduce: ./erp up, sign in as admin@gulfsteel.example, go to Settings > Full export > Start full export, download the zip and read manifest.json, or POST /api/importexport/tenant-exports then POST .../{id}/download (attack-a-vs-b.mjs does this)."
+  },
+  "evidence_staging": "/home/shan/evidence-staging/p14-import-export/r5",
+  "evidence_dir": "gauntlet/evidence/p14-import-export/r5",
+  "minor_only": false,
+  "followups": [],
+  "gate_gaps": [],
+  "other_findings": [
+    "Why LOSS: gates hold, every test passed in one full alone verify, and both Odoo tasks are wins. The full tenant export is still incomplete (biggest gap), so the piece's scope is not complete. minor_only is false: leaving the audit trail out of the tenant's full export is an audit gap under CLAUDE.md rule 4 and an incomplete main job of the spec, not a polish item.",
+    "Fixed since round 4 (product fault): an update-mode import now needs the record kind's update permission. The endpoint and the runner both check it, the screen hides the choice from users without it, and a gate case covers it (planted removal caught by ImportExportWriteSetTests). It holds on the inline path and on the background-job path (5,201 rows).",
+    "[route: p18-visual-design] First clean-clone alone verify, quiet e2e stage (load 0.75 to 5). tests/e2e/specs/design.spec.ts:78 'the look belongs to the user...' timed out at line 86: page.waitForResponse for PUT /api/identity/me/look, registered only after the Light and Comfortable clicks and the theme read, so the PUT may finish before the wait starts. The next tests, :124 'no clipped control ... en, light' and 'en, dark', then failed at line 129 (theme 'dark' where 'light' was expected, and the reverse). The admin user's saved look is shared state across specs, and a look the server stores can arrive after showLook. All three passed in the second run. Log: verify-critic-p14-import-export-r5.log.gz and verify-kept/ (e2e.log lines 238-241, 388+).",
+    "[route: p14-import-export] ImportExportIsolationProbe still never downloads a finished tenant B export before the attack. A planted by-id download cache (plant C) was not caught by G1ImportExportAttackTests. G1ProcessStateTests caught it because it was a static field. A cache kept somewhere that gate does not fingerprint would rely on module tests alone. Not a gate gap this round, because the suite caught it.",
+    "The demo still seeds a fake 'Ready' full export per tenant: 150 bytes, holding only README.txt ('Export of the demo workspace'), expiring 2036-11-27. The list shows it beside the real 7-day exports as 'Ready, 1 file, 0 MB', and it downloads (db-exports.txt, 06b-ar-export-ready.jpg).",
+    "Design system (p18): the full export screen has a native select and no command bar (exports-walk-en/ar.out: native selects 1, command bar 0). The import mapping and the duplicate choice also use native selects, and in Arabic the duplicate choice row is partly hidden behind the dialog footer (04-ar-import-mapping.jpg). The full export list shows only Waiting / Ready, with no percentage.",
+    "The Tags filter pick list still opens with focus on the condition select, so typing 'Gov' does not narrow the 8 choices. An arrow then Tab reaches the choice and Enter applies it, in both languages (walk-tags-export.out).",
+    "Import and export audit rows (importexport.import_sessions, import_files, export_files, import_mappings) are still registered with audit.log.read as their read permission (ImportExportModule.cs:40-43), unchanged since p09 r4's verdict routed it.",
+    "The scope works end to end: CSV import by keyboard in English and Arabic (Alt+I, mapping with memory ('as before'), Check only, bilingual error file, skip and import, custom field values validated: import-walk-*.out). An XLSX import of the list's own Excel export (6,581 rows, mapped by header, every row found as a duplicate: bg-and-xlsx.out). A 5,600-row import through the background job finished in 5.1 s. The filtered list exports as CSV and XLSX with its filter and columns. The full export is in CSV and JSON with attachments, a manifest and SHA-256 checksums, and its download is permission-checked, expires after 7 days and is audited (download_count, downloaded_at, downloaded_by in audit.entries).",
+    "Processor time: 27,204 s against the 27,500 s maximum in the passing alone run, with load peak 28.82 and 56.8 % of machine CPU used by other work (no stack or browser of mine was up during run 2). Run 1's dotnet stage measured 25,879 s. Reported, not judged."
+  ],
+  "human_gates": [
+    {
+      "gate": "Retention period and tenant closing (needs-human #44 / #64)",
+      "what": "The operator's path to the full export while a tenant is being closed still waits on p17 and the human-gated retention period. This round did not reach it and there is nothing new to sign off."
+    }
+  ]
+}

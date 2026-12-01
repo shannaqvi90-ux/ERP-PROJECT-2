@@ -1,0 +1,6 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+export-filtered-list     ours  verified  steps 6  keys 0  machine 1.475s  human 15.9s  human+wait 16.509s  -> ../../evidence-staging/p14-import-export/r5/compare/results/export-filtered-list-20261130T164202-ca56.json
+export-filtered-list     odoo  verified  steps 9  keys 11  machine 5.709s  human 26.43s  human+wait 29.85s  -> ../../evidence-staging/p14-import-export/r5/compare/results/export-filtered-list-20261130T164212-b176.json
+export-filtered-list     verdict win
+blind review page: ../../../../evidence-staging/p14-import-export/r5/compare/blind/review.html
+output: ../../../../evidence-staging/p14-import-export/r5/compare

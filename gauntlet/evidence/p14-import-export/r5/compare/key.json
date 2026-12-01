@@ -1,0 +1,96 @@
+{
+  "shots": {
+    "80543e616ed874dd.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261130T164021-a4be"
+    },
+    "370de162487a1fd7.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261130T164021-a4be"
+    },
+    "35d1500355d26893.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261130T164021-a4be"
+    },
+    "78113eb213ad775b.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261130T164137-18cb"
+    },
+    "ae5a02cb0f8a024a.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261130T164137-18cb"
+    },
+    "5698b18d5abca652.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261130T164137-18cb"
+    },
+    "aad235f26e4cb778.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261130T164202-ca56"
+    },
+    "c895345873a09721.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261130T164202-ca56"
+    },
+    "a7fd96b72850ef09.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261130T164202-ca56"
+    },
+    "1ed2bf9a045c6ab8.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261130T164212-b176"
+    },
+    "23285d4250480396.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261130T164212-b176"
+    },
+    "79c4e3dc27f7d6b1.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261130T164212-b176"
+    }
+  },
+  "run_order": {
+    "import-5000": [
+      "odoo",
+      "ours"
+    ],
+    "export-filtered-list": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "import-5000": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "export-filtered-list": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

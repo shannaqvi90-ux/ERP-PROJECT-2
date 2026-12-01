@@ -1,0 +1,8 @@
+list xlsx export 200 273145 bytes
+xlsx upload 201 rows 6581 columns Name->name, Type->kind, E-mail->email, Phone->phone, City->city, Tags->tags
+xlsx dry run 202 checked checked 6581 valid 6581 duplicates 6581 failed 0
+big upload 201 rows 5600
+big run answer 202 running job 01a22d58-8010-7ab1-823b-aa5738cf03e4
+big run states seen running:0: completed:5600:
+big run end completed imported 5600 failed 0 seconds 5.1
+contacts found with the tag 5600

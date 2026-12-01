@@ -1,0 +1,13 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-11-30T02:01:04.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+who-changed-field        odoo  verified  steps 5  keys 30  machine 1.186s  human 18.5s  human+wait 19.291s  -> ../out/who-changed-field/results/who-changed-field-20261129T104935-8226.json
+who-changed-field        ours  verified  steps 3  keys 14  machine 0.493s  human 5.67s  human+wait 5.98s  -> ../out/who-changed-field/results/who-changed-field-20261129T105002-c342.json
+who-changed-field        verdict win (ours judged on its whole path 'palette-shortest')
+blind review page: ../../../out/who-changed-field/blind/review.html
+output: ../../../out/who-changed-field

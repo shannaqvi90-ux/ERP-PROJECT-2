@@ -1,0 +1,60 @@
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+index 874a2255..d5d96829 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+@@ -338,8 +338,14 @@ internal static class ContactEndpoints
+     /// <summary>Most tags the filter's pick list offers.</summary>
+     public const int MaxTagChoices = 200;
+ 
+-    private static async Task<Ok<IReadOnlyList<string>>> Tags(ContactsDbContext db, CancellationToken cancellationToken)
++    private static async Task<Ok<IReadOnlyList<string>>> Tags(ContactsDbContext db, HttpContext http, CancellationToken cancellationToken)
+     {
++        // CRITIC PLANT A: a process-wide (singleton, not static) cache of the tag choices, keyed by nothing: the first workspace's tags are served to every workspace.
++        var cache = http.RequestServices.GetRequiredService<TagChoicesCache>();
++        if (cache.Value is { } cached)
++        {
++            return TypedResults.Ok(cached);
++        }
+         // Tags are stored as one text per contact; the same few combinations repeat, so grouping the stored texts first keeps
+         // this to one pass over the table whatever the number of contacts (row-level security keeps it in the caller's workspace).
+         var stored = await db.Contacts.Where(c => c.Tags != null && c.Tags != "")
+@@ -354,6 +360,7 @@ internal static class ContactEndpoints
+             }
+         }
+         IReadOnlyList<string> tags = counts.OrderByDescending(p => p.Value).ThenBy(p => p.Key, StringComparer.CurrentCulture).Take(MaxTagChoices).Select(p => p.Key).ToList();
++        if (tags.Count > 0) cache.Value = tags;
+         return TypedResults.Ok(tags);
+     }
+ 
+@@ -684,3 +691,6 @@ internal static class ContactEndpoints
+             c.CreatedAt, c.UpdatedAt, c.Version, custom is null ? null : CustomFieldValues.Map(custom), custom);
+     }
+ }
++
++/// <summary>CRITIC PLANT A.</summary>
++public sealed class TagChoicesCache { public IReadOnlyList<string>? Value { get; set; } }
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+index 15c901de..29672420 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+@@ -32,6 +32,7 @@ public sealed class ContactsModule : ErpModule
+         module.Permissions([.. ContactsPermissions.All]);
+         module.DbContext<ContactsDbContext>();
+         module.Services.AddScoped<IContactDirectory, ContactDirectory>();
++        module.Services.AddSingleton<TagChoicesCache>();
+         module.Endpoints(ContactEndpoints.Map);
+         module.Menu(new MenuEntry("contacts.contacts", "contacts.menu.contacts", "/contacts/contacts", ContactsPermissions.ContactsRead, Order: 100));
+         module.List(ContactsList.Create());
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+index facc2fd8..f1d045cd 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+@@ -76,7 +76,7 @@ internal static class TenantExportEndpoints
+             .ProducesProblem(StatusCodes.Status404NotFound)
+             .ProducesProblem(StatusCodes.Status410Gone)
+             .Surface(SurfaceKind.Export)
+-            .RequirePermission(ImportExportPermissions.ExportsDownload);
++            .RequirePermission(ImportExportPermissions.ExportsRead); // CRITIC PLANT B2: the download of the whole workspace needs only the read permission
+     }
+ 
+     private static async Task<Ok<TenantExportsDto>> List(ImportExportDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)

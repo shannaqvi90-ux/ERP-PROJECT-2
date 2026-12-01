@@ -1,0 +1,116 @@
+{
+ "lang": "ar",
+ "theme": "light",
+ "res": [
+  {
+   "href": "/contacts/contacts",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/reports/catalog",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/identity/users",
+   "cut": 1,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/identity/roles",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/tenancy/access",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/tenancy/companies",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/tenancy/branches",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/currency/currencies",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/currency/rates",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/numbering/sequences",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/customfields/fields",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/jobs/jobs",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/jobs/schedules",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/tenancy/tenant",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/importexport/exports",
+   "cut": 1,
+   "untitled": 1,
+   "sample": [
+    {
+     "tag": "SPAN",
+     "cls": "ie-sr",
+     "txt": "الإجراءات",
+     "titled": false
+    }
+   ]
+  },
+  {
+   "href": "/audit/log",
+   "cut": 62,
+   "untitled": 0,
+   "sample": []
+  },
+  {
+   "href": "/identity/me",
+   "cut": 0,
+   "untitled": 0,
+   "sample": []
+  }
+ ],
+ "errors": []
+}

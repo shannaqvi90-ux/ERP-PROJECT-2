@@ -1,0 +1,4 @@
+checked: Checked: 1 row is valid and 0 rows have problems. Nothing was imported yet.
+duplicate choices offered to the create-only user: ["Add them as new records anyway","Leave them out","Update the existing record with the file's values"]
+done: Imported 0 rows. 1 existing record was updated.
+200 {"recordType":"contacts.contacts","items":[{"id":"0704528e-6e3f-4f1a-9565-76104ed56dae","occurredAt":"2026-11-28T17:24:04.446113+00:00","actorId":"01a22328-4072-7b16-8a86-15b7c665b60f","actorName":"Create only R41795886170190","actorNameAr":null,"actorKind":"user","action":"update","changes":[{"field":"city","old":"Hacked City","new":"Changed In Browser"},{"field":"name_en","old":"Victim R41795886170190 LLC","new":"Whatever"}]},{"id":"5cfbb079-020b-4314-9e1f-25e497cdbfea","occurredAt":"2026-

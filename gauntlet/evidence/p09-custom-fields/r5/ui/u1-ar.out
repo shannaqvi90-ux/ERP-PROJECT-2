@@ -1,0 +1,30 @@
+new focus INPUT name=labelEn label=التسمية (بالإنجليزية) value=
+f SELECT name=recordType label=يُضاف إلى value=contacts.contacts
+f SELECT name=type label=النوع value=text
+type SELECT name=type label=النوع value=select
+f TEXTAREA name=options label=الخيارات value=
+f INPUT name=required label=مطلوب: لا يُحفظ سجل بلا قيمة value=on
+f SELECT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=
+default SELECT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=FOB
+saved select [ '19 حقلاً مخصصاً', 'تم الحفظ.' ]
+type SELECT name=type label=النوع value=date
+f INPUT name=required label=مطلوب: لا يُحفظ سجل بلا قيمة value=on
+f INPUT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=
+date default INPUT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=31/12/2027
+saved date [ '20 حقلاً مخصصاً', 'تم الحفظ.' ]
+type SELECT name=type label=النوع value=number
+decimals INPUT name=decimals label=المنازل العشرية (من 0 إلى 8) value=2
+f INPUT name=required label=مطلوب: لا يُحفظ سجل بلا قيمة value=on
+f INPUT name=defaultValue label=القيمة الافتراضية للسجلات الجديدة value=
+saved number [ '21 حقلاً مخصصاً', 'تم الحفظ.' ]
+[["cfTradeLicenceNoR5","Trade licence no R5","text",false],["cfKeyAccountR5","Key account R5","boolean",true],["cfIncotermR5E","Incoterm R5E","select",false],["cfLicenceExpiryR5E","Licence expiry R5E","date",false],["cfCreditCapR5E","Credit cap R5E","number",true],["cfParentCompanyR5","Parent company R5","lookup",false],["cfIncotermR5A","Incoterm R5A","select",false],["cfLicenceExpiryR5A","Licence expiry R5A","date",false],["cfCreditCapR5A","Credit cap R5A","number",true]]
+cfTradeLicenceNoR5 text default= null options= []
+cfKeyAccountR5 boolean default= true options= []
+cfIncotermR5E select default= FOB options= [{"value":"EXW","labelEn":"EXW","labelAr":"تسليم المصنع"},{"value":"FOB","labelEn":"FOB","labelAr":"فوب"},{"value":"CIF","labelEn":"CIF","labelAr":"سيف"}]
+cfLicenceExpiryR5E date default= 2027-12-31 options= []
+cfCreditCapR5E number default= 1500.25 options= []
+cfParentCompanyR5 lookup default= null options= []
+cfIncotermR5A select default= FOB options= [{"value":"EXW","labelEn":"EXW","labelAr":"تسليم المصنع"},{"value":"FOB","labelEn":"FOB","labelAr":"فوب"},{"value":"CIF","labelEn":"CIF","labelAr":"سيف"}]
+cfLicenceExpiryR5A date default= 2027-12-31 options= []
+cfCreditCapR5A number default= 1500.25 options= []
+errors []

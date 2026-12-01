@@ -1,0 +1,21 @@
+// Critic p07 r10: does tabbing through the Fields filter dialog scroll the audit log behind it and fetch pages? node tabscroll.mjs <en|ar>
+import { open, txt } from './common.mjs';
+const [lang] = process.argv.slice(2);
+const { browser, page, errors } = await open(lang);
+const reqs = []; page.on('request', r => { const u = decodeURIComponent(r.url()); if (u.includes('/api/audit/log')) reqs.push(u.replace(/^https?:\/\/[^/]+/, '')); });
+await page.keyboard.press('g'); await page.keyboard.press('l');
+await page.waitForSelector('[role="grid"] [role="row"] >> nth=3', { timeout: 30000 });
+await page.waitForTimeout(1500);
+const scrollers = () => page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 50 && getComputedStyle(e).overflowY.match(/auto|scroll/)).map(e => `${e.tagName}.${(e.className || '').toString().slice(0, 30)} top=${Math.round(e.scrollTop)}`).join(' | '));
+console.log('before', reqs.length, 'requests;', await scrollers());
+const head = page.locator(`[aria-label$=" ${lang === 'ar' ? 'الحقول' : 'Fields'}"]`).first();
+await head.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForSelector('[role="dialog"]');
+const n0 = reqs.length;
+await page.locator('[role="dialog"] input').first().focus();
+for (let i = 0; i < 194; i++) await page.keyboard.press('Tab');
+await page.waitForTimeout(1500);
+console.log('after 194 Tabs in the dialog', reqs.length - n0, 'more log requests; skips', reqs.slice(n0).map(u => u.match(/skip=(\d+)/)?.[1] ?? '0').join(','));
+console.log('scroll after', await scrollers());
+console.log('dialog in grid?', await page.evaluate(() => !!document.querySelector('[role="grid"] [role="dialog"]')), 'focus', await page.evaluate(() => document.activeElement?.closest('label')?.innerText?.trim()));
+console.log('errors', JSON.stringify(errors.slice(0, 5)));
+await browser.close();

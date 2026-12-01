@@ -1,0 +1,21 @@
+typed 200 3
+  2026-11-29T10:46:44.645193+00:00 Mariam Al Mansoori user update [{"field":"custom_fields.cfCustomerSegment","old":"government","new":"distributor"}]
+  2026-11-29T10:46:44.633336+00:00 Mariam Al Mansoori user update [{"field":"job_title","old":null,"new":"Sales lead"}]
+  2026-11-29T10:36:04.508038+00:00 Demo data seed insert [{"field":"address_line1","old":null,"new":"65 Avenue 24"},{"field":"area","old":null,"new":"Al Quoz"},{"field":"city","old":null,"new":"Dubai"},{"field":"code","old":null,"new":"C096504"},{"field":"country","old":null,"new":"AE"},{"field":"default_currency","old":null,"new":"AED"},{"field":"email",
+untyped 200 3
+  2026-11-29T10:46:44.645193+00:00 Mariam Al Mansoori update [{"field":"custom_fields.cfCustomerSegment","old":"government","new":"distributor"}]
+  2026-11-29T10:46:44.633336+00:00 Mariam Al Mansoori update [{"field":"job_title","old":null,"new":"Sales lead"}]
+  2026-11-29T10:36:04.508038+00:00 Demo data insert [{"field":"address_line1","old":null,"new":"65 Avenue 24"},{"field":"area","old":null,"new":"Al Quoz"},{"field":"city","old":null,"new":"Dubai"},{"field":"code","old":null,"new":"C096504"},{"field":"c
+log rows of the record 200 3
+  contacts.contacts Abdullah Imran Siddiqui | [ 'Customer segment' ] | Customer segment: from Government to Distributor
+  contacts.contacts Abdullah Imran Siddiqui | [ 'Job title' ] | Job title: from (empty) to Sales lead
+  contacts.contacts Abdullah Imran Siddiqui | [
+  'Address line 1', 'Area',
+  'City',           'Code',
+  'Country',        'Currency',
+  'E-mail',         'Emirate',
+  'Record id',      'Active',
+  'Type',           'Mobile',
+  'Name in Arabic', 'Name in English',
+  'P.O. Box'
+] | Address line 1: 65 Avenue 24; Area: Al Quoz; City: Dubai; Code: C096504; Country: United Arab Emirates; Currency: AED; E-mail: abdullah.siddiqui.96504@mail.example; Emirate: Dubai; Active: Yes; Type:…

@@ -227,6 +227,8 @@ describe("recorded values", () => {
     expect(valueText("[redacted]", f)).toBe("(hidden)");
     expect(valueText(true, f)).toBe("Yes");
     expect(valueText(3, f)).toBe("n3");
+    expect(valueText(2026, f, undefined, "period_year")).toBe("2026");
+    expect(valueText(2026, f, undefined, "quantity")).toBe("n2026");
     expect(valueText("2026-10-24T10:15:00+04:00", f)).toBe("time(2026-10-24T10:15:00+04:00)");
     expect(valueText([role, "x"], f)).toBe("Sales clerk, x");
     expect(valueText(role, { ...f, language: "ar" })).toBe("موظف مبيعات");
@@ -243,6 +245,17 @@ describe("recorded values", () => {
     expect(valueText("yearly", g, undefined, "prefix")).toBe("yearly");
     expect(valueText("yearly", { ...g, recordType: "contacts.contacts" }, undefined, "reset")).toBe("yearly");
     expect(valueText("yearly", g)).toBe("yearly");
+  });
+
+  it("a sequence's stored 'starts again' codes (0, 1, 2) and its kinds of document read as the labels of the audit strings, in both languages", async () => {
+    const en = (await import("./i18n/en.json")).default as Record<string, string>;
+    const ar = (await import("./i18n/ar.json")).default as Record<string, string>;
+    for (const [texts, language, expected] of [[en, "en", ["Never", "Every year", "Every month"]], [ar, "ar", ["أبدًا", "كل سنة", "كل شهر"]]] as const) {
+      const g: ValueFormat = { ...f, language, t: (key) => texts[key] ?? key, recordType: "numbering.sequences" };
+      expect([0, 1, 2].map((code) => valueText(code, g, undefined, "reset"))).toEqual(expected);
+      expect(valueText("sales.order", g, undefined, "document_type")).not.toBe("sales.order");
+      expect(fieldName("reset", (key) => texts[key] ?? key)).toBe(language === "en" ? "Starts again" : "يبدأ من جديد");
+    }
   });
 
   it("a list cell holding several of its column's values shows their labels; ids of other records are counted", () => {

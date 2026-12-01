@@ -1,0 +1,19 @@
+role 201 01a22d50-1db1-7da7-b0fa-371a1b073006 [ 'contacts.contacts.create', 'contacts.contacts.read' ]
+user 201 01a22d50-1e16-7806-b380-74b74eba7763
+victim contact 201 01a22d50-1eb3-7914-a02a-8a1a9d15391b Victim R51796056554821 LLC Dubai original notes
+create-only user, direct PUT /api/contacts/contacts/{id}: 403
+create-only user, upload 201 01a22d50-2085-7b12-9b81-9fd1891c8850 4
+create-only user, run onDuplicate=update: 403 status 403 imported undefined updated undefined dup undefined failed undefined
+victim after (read by admin): Victim R51796056554821 LLC | city Dubai | notes original notes | updatedBy undefined | user id 01a22d50-1e16-7806-b380-74b74eba7763
+RESULT: not changed
+create-only user, fields canUpdate: 200 false
+admin, fields canUpdate: 200 true
+create-only user, DRY run onDuplicate=update: 200 status checked updated 0 dup 1
+create-only user, real run after the update dry run, onDuplicate omitted: 200 imported 1 updated 0 dup 1
+create-only user, big upload 201 5201
+create-only user, BIG run onDuplicate=update: 403 {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-044256da12579f110d830b5e4daf586e-01aaecf92b8fe35f-00"}
+victim after all create-only attempts: Victim R51796056554821 LLC | city Dubai | notes original notes
+RESULT r5: UNCHANGED (refused)
+updater, fields canUpdate: 200 true
+updater, run onDuplicate=update: 200 updated 0
+victim after the updater: Dubai

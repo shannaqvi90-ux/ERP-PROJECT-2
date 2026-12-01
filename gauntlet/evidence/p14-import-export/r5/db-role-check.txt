@@ -1,0 +1,36 @@
+  rolname   | rolsuper | rolbypassrls 
+------------+----------+--------------
+ erp_owner  | f        | f
+ erp_app    | f        | f
+ erp_worker | f        | f
+ erp_auth   | f        | f
+(4 rows)
+
+         relname         | relrowsecurity | relforcerowsecurity 
+-------------------------+----------------+---------------------
+ __ef_migrations_history | f              | f
+ import_files            | t              | t
+ import_mappings         | t              | t
+ tenant_exports          | t              | t
+ export_files            | t              | t
+ import_sessions         | t              | t
+(6 rows)
+
+  usename   | count 
+------------+-------
+ erp_app    |     4
+ erp_worker |     1
+ postgres   |     1
+(3 rows)
+
+SET
+ no_tenant_rows 
+----------------
+              0
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+

@@ -1,0 +1,8 @@
+role 201 01a22328-405a-7f71-94a9-0c9e269d3aba [ 'contacts.contacts.create', 'contacts.contacts.read' ]
+user 201 01a22328-4072-7b16-8a86-15b7c665b60f
+victim contact 201 01a22328-40f6-7625-b756-903e33b02844 Victim R41795886170190 LLC Dubai original notes
+create-only user, direct PUT /api/contacts/contacts/{id}: 403
+create-only user, upload 201 01a22328-4220-78a4-966e-9f4ebb487d97 4
+create-only user, run onDuplicate=update: 200 status completed imported 0 updated 1 dup 1 failed 0
+victim after (read by admin): Victim R41795886170190 LLC | city Hacked City | notes changed by an import of a user without contacts.contacts.update | updatedBy undefined | user id 01a22328-4072-7b16-8a86-15b7c665b60f
+RESULT: CHANGED by a user who may not update contacts

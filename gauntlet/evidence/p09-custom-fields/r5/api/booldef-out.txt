@@ -1,0 +1,3 @@
+bool field cfPreferredPartner required false default null
+bool field cfKeyAccountR5 required false default "true"
+POST contact without the field 201 {"cfKeyAccountR5":true}
