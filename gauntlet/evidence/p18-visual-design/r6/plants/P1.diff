@@ -1,0 +1,12 @@
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:21:43.674869842 +0400
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:22:04.890251364 +0400
+@@ -52,8 +52,7 @@
+         group.MapPut("/me/look", UpdateLook)
+             .WithName("identity.me.look")
+             .WithSummary("Change the signed-in user's own look (theme and density of the screens).")
+-            .ProducesValidationProblem()
+-            .RequirePermission(IdentityPermissions.ProfileUpdate);
++            .ProducesValidationProblem();
+     }
+ 
+     private static async Task<Results<Ok<SessionUser>, ProblemHttpResult>> UpdateLook(

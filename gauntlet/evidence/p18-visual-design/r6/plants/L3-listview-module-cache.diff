@@ -1,0 +1,22 @@
+diff --git a/web/src/kernel/lists/ListView.tsx b/web/src/kernel/lists/ListView.tsx
+index 07bda2bb..e7c6e26f 100644
+--- a/web/src/kernel/lists/ListView.tsx
++++ b/web/src/kernel/lists/ListView.tsx
+@@ -120,6 +120,9 @@ const searchDelay = 150;
+  * actions, and opening a record from the keyboard. The state lives in the address, so a link or a
+  * reload opens the same list.
+  */
++/** Rows seen on any list, kept for a quick redraw. */
++const rowsSeen = new Map<string, unknown>();
++
+ export function ListView(props: ListViewProps) {
+   useOverflowTitles();
+   const { listKey, titleKey, countKey, searchPlaceholderKey } = props;
+@@ -241,6 +244,7 @@ export function ListView(props: ListViewProps) {
+   // A stable query object: rebuilt only when the rows it selects change.
+   const query = useMemo(() => (current ? queryOf(current) : null), [currentKey]);
+   const rows = useListRows(definition?.endpoint ?? null, query, current?.groupBy ?? null);
++  rowsSeen.set(definition?.endpoint ?? "", rows);
+   const expectedKey = definition && query ? `${definition.endpoint}?${query.toString()}|${current?.groupBy ?? ""}` : null;
+   const total = rows.total ?? 0;
+   const grouped = Boolean(current?.groupBy);

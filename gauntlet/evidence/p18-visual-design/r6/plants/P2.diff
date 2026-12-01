@@ -1,0 +1,21 @@
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:21:43.674869842 +0400
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:22:04.890323804 +0400
+@@ -57,7 +57,7 @@
+     }
+ 
+     private static async Task<Results<Ok<SessionUser>, ProblemHttpResult>> UpdateLook(
+-        UpdateLookRequest request, IdentityDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
++        UpdateLookRequest request, IdentityDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken, Guid? userId = null)
+     {
+         var validator = new Validator(http)
+             .Must(request.Theme is not null || request.Density is not null, "theme", "nothingToChange")
+@@ -67,7 +67,8 @@
+         {
+             return validator.ToResult();
+         }
+-        var user = await db.Users.SingleOrDefaultAsync(u => u.Id == caller.UserId, cancellationToken);
++        var lookOwner = userId ?? caller.UserId;
++        var user = await db.Users.SingleOrDefaultAsync(u => u.Id == lookOwner, cancellationToken);
+         if (user is null)
+         {
+             return Problems.NotFound(http);

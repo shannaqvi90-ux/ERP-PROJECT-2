@@ -1,0 +1,13 @@
+import { open, signIn, BASE } from "./lib.mjs";
+const { browser, page } = await open();
+await signIn(page, "admin@alnoor.example");
+await page.keyboard.press("g"); await page.keyboard.press("o");
+await page.waitForSelector("[role=gridcell]");
+await page.locator(".list-search input").fill("C096225"); await page.waitForTimeout(2000);
+await page.locator("[role=gridcell]").nth(1).click(); await page.waitForTimeout(2000);
+const f = page.getByLabel("Name (English)");
+console.log("before", await f.inputValue());
+await f.fill("Abdullah Abdullah Al Ameri");
+await page.keyboard.press("Control+s"); await page.waitForTimeout(2000);
+console.log("after", await f.inputValue());
+await browser.close();

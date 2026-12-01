@@ -1,0 +1,11 @@
+A sign-in 200
+{"authenticated":true,"user":{"id":"01a22ff9-9683-7791-aabe-f5189922bf89","email":"admin@alnoor.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":null,"density":null},"tenant":{"id":"0190a000-0000-7000-8000-000000000001"
+B sign-in 200
+A user id 01a22ff9-9683-7791-aabe-f5189922bf89  A tenant 0190a000-0000-7000-8000-000000000001
+B PUT look {"theme":"hc","userId":"01a22ff9-9683-7791-aabe-f5189922bf89"} -> 200 {"id":"01a22ffe-649d-756c-8b74-aabc831cde9a","email":"admin@gulfsteel.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":
+B PUT look {"theme":"hc","id":"01a22ff9-9683-7791-aabe-f5189922bf89","tenantId":"0190a000-0000-7000-8000-000000000001"} -> 200 {"id":"01a22ffe-649d-756c-8b74-aabc831cde9a","email":"admin@gulfsteel.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":
+B GET A's user -> 404
+B tags: ["Export","Contractor","Government","Customer","Retail","Supplier","Distributor","VIP"]
+A tags: ["Government","Supplier","Distributor","Export","Contractor","Retail","Customer","VIP"]
+noaccess PUT look -> 403
+anon PUT look -> 401

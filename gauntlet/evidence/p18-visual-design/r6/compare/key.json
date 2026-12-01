@@ -1,0 +1,380 @@
+{
+  "shots": {
+    "8abb647bb07715f3.jpg": {
+      "product": "odoo",
+      "task": "switch-company",
+      "moment": "start",
+      "run_id": "switch-company-20261201T051827-2b30"
+    },
+    "db679ae67d6516fb.jpg": {
+      "product": "odoo",
+      "task": "switch-company",
+      "moment": "done",
+      "run_id": "switch-company-20261201T051827-2b30"
+    },
+    "18f8ec0259f2da70.jpg": {
+      "product": "ours",
+      "task": "switch-company",
+      "moment": "start",
+      "run_id": "switch-company-20261201T051848-686a"
+    },
+    "c5788be1c9380a08.jpg": {
+      "product": "ours",
+      "task": "switch-company",
+      "moment": "done",
+      "run_id": "switch-company-20261201T051848-686a"
+    },
+    "148662c264cfcc37.jpg": {
+      "product": "odoo",
+      "task": "edit-and-save",
+      "moment": "start",
+      "run_id": "edit-and-save-20261201T051858-c0ea"
+    },
+    "6f575d975d3f8e8c.jpg": {
+      "product": "odoo",
+      "task": "edit-and-save",
+      "moment": "done",
+      "run_id": "edit-and-save-20261201T051858-c0ea"
+    },
+    "ec4f073a80b42ad9.jpg": {
+      "product": "ours",
+      "task": "edit-and-save",
+      "moment": "start",
+      "run_id": "edit-and-save-20261201T051945-ef7c"
+    },
+    "d396125e1689f2b2.jpg": {
+      "product": "ours",
+      "task": "edit-and-save",
+      "moment": "done",
+      "run_id": "edit-and-save-20261201T051945-ef7c"
+    },
+    "f2e47bdac50178cf.jpg": {
+      "product": "odoo",
+      "task": "switch-to-arabic",
+      "moment": "start",
+      "run_id": "switch-to-arabic-20261201T052011-2b89"
+    },
+    "c7c6958b5faeffe8.jpg": {
+      "product": "odoo",
+      "task": "switch-to-arabic",
+      "moment": "done",
+      "run_id": "switch-to-arabic-20261201T052011-2b89"
+    },
+    "e845da2027a572a2.jpg": {
+      "product": "ours",
+      "task": "switch-to-arabic",
+      "moment": "start",
+      "run_id": "switch-to-arabic-20261201T052047-9e9b"
+    },
+    "059d4f1c0bcff9c0.jpg": {
+      "product": "ours",
+      "task": "switch-to-arabic",
+      "moment": "done",
+      "run_id": "switch-to-arabic-20261201T052047-9e9b"
+    },
+    "d7df1b5f594d78c0.jpg": {
+      "product": "odoo",
+      "task": "reach-screen-keyboard",
+      "moment": "start",
+      "run_id": "reach-screen-keyboard-20261201T052055-db81"
+    },
+    "b3e97103c847b120.jpg": {
+      "product": "odoo",
+      "task": "reach-screen-keyboard",
+      "moment": "done",
+      "run_id": "reach-screen-keyboard-20261201T052055-db81"
+    },
+    "2321071cd17c689e.jpg": {
+      "product": "ours",
+      "task": "reach-screen-keyboard",
+      "moment": "start",
+      "run_id": "reach-screen-keyboard-20261201T052118-6334"
+    },
+    "f726b54c1bc233e8.jpg": {
+      "product": "ours",
+      "task": "reach-screen-keyboard",
+      "moment": "done",
+      "run_id": "reach-screen-keyboard-20261201T052118-6334"
+    },
+    "0cf52d7e95eec02e.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261201T052140-9465"
+    },
+    "897dabe2866b129a.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261201T052140-9465"
+    },
+    "27462515d4ba1103.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261201T052140-9465"
+    },
+    "db0e76dc061ce299.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261201T052232-4385"
+    },
+    "43165308a5351c26.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261201T052232-4385"
+    },
+    "cb9ac4d60dd5f9cb.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261201T052232-4385"
+    },
+    "3a987a0fd18b3c1f.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "start",
+      "run_id": "find-user-20261201T052326-1fcd"
+    },
+    "0f2748dc775db05e.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "result list",
+      "run_id": "find-user-20261201T052326-1fcd"
+    },
+    "8871eadf1d2add47.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "done",
+      "run_id": "find-user-20261201T052326-1fcd"
+    },
+    "4efcb5db91d3a6a7.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "start",
+      "run_id": "find-user-20261201T052526-0fd6"
+    },
+    "9a19d8ad93b0b087.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "result list",
+      "run_id": "find-user-20261201T052526-0fd6"
+    },
+    "dc6124d648e9565d.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "done",
+      "run_id": "find-user-20261201T052526-0fd6"
+    },
+    "b6c3d83fcb038afe.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261201T052835-0610"
+    },
+    "85ed1cc3f35d7dc9.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261201T052835-0610"
+    },
+    "68843684ca3180e7.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261201T052841-fbf6"
+    },
+    "a22de54ea740e540.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261201T052841-fbf6"
+    },
+    "571545258d5ce6e9.jpg": {
+      "product": "odoo",
+      "task": "new-user-keyboard",
+      "moment": "start",
+      "run_id": "new-user-keyboard-20261201T052905-84bf"
+    },
+    "d36786f583145c61.jpg": {
+      "product": "odoo",
+      "task": "new-user-keyboard",
+      "moment": "done",
+      "run_id": "new-user-keyboard-20261201T052905-84bf"
+    },
+    "4be38c693ff25fbf.jpg": {
+      "product": "ours",
+      "task": "new-user-keyboard",
+      "moment": "start",
+      "run_id": "new-user-keyboard-20261201T052929-aae1"
+    },
+    "12e5795d1a7eb965.jpg": {
+      "product": "ours",
+      "task": "new-user-keyboard",
+      "moment": "done",
+      "run_id": "new-user-keyboard-20261201T052929-aae1"
+    },
+    "73da48efa6166213.jpg": {
+      "product": "odoo",
+      "task": "open-third-user-keyboard",
+      "moment": "start",
+      "run_id": "open-third-user-keyboard-20261201T052955-7756"
+    },
+    "19c8b5c7f76f6675.jpg": {
+      "product": "odoo",
+      "task": "open-third-user-keyboard",
+      "moment": "done",
+      "run_id": "open-third-user-keyboard-20261201T052955-7756"
+    },
+    "110440764271a462.jpg": {
+      "product": "ours",
+      "task": "open-third-user-keyboard",
+      "moment": "start",
+      "run_id": "open-third-user-keyboard-20261201T053019-3951"
+    },
+    "f502e09400b0ff2f.jpg": {
+      "product": "ours",
+      "task": "open-third-user-keyboard",
+      "moment": "done",
+      "run_id": "open-third-user-keyboard-20261201T053019-3951"
+    },
+    "401525fa6d053904.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261201T053027-157e"
+    },
+    "763ab5a7b3644a4b.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261201T053027-157e"
+    },
+    "386b2b39328dfdef.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261201T053027-157e"
+    },
+    "7bd4747e280bff35.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261201T053154-5b2b"
+    },
+    "ca3c8727e64b7dd3.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261201T053154-5b2b"
+    },
+    "aa392338faa4fdc6.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261201T053154-5b2b"
+    },
+    "db8ff1650d8a14c2.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261201T053207-44e5"
+    },
+    "2b52d304d3561de7.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261201T053207-44e5"
+    }
+  },
+  "run_order": {
+    "switch-company": [
+      "odoo",
+      "ours"
+    ],
+    "edit-and-save": [
+      "odoo",
+      "ours"
+    ],
+    "switch-to-arabic": [
+      "odoo",
+      "ours"
+    ],
+    "reach-screen-keyboard": [
+      "odoo",
+      "ours"
+    ],
+    "find-record": [
+      "ours",
+      "odoo"
+    ],
+    "find-user": [
+      "ours",
+      "odoo"
+    ],
+    "attach-file": [
+      "ours",
+      "odoo"
+    ],
+    "new-user-keyboard": [
+      "odoo",
+      "ours"
+    ],
+    "open-third-user-keyboard": [
+      "odoo",
+      "ours"
+    ],
+    "import-5000": [
+      "odoo",
+      "ours"
+    ],
+    "keyboard-navigation": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "switch-company": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "edit-and-save": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "switch-to-arabic": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "reach-screen-keyboard": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "find-record": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "find-user": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "attach-file": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "new-user-keyboard": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "open-third-user-keyboard": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "import-5000": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

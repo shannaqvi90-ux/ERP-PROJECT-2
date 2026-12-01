@@ -1,0 +1,21 @@
+diff --git a/web/src/modules/identity/LookSync.tsx b/web/src/modules/identity/LookSync.tsx
+index 8b4fca47..4e32be5d 100644
+--- a/web/src/modules/identity/LookSync.tsx
++++ b/web/src/modules/identity/LookSync.tsx
+@@ -10,12 +10,15 @@ import { lookChosenEvent, type LookChange } from "../../kernel/theme";
+  * refused or lost save leaves it so for this visit (the choice is sent with keepalive, so a reload
+  * right after it still reaches the server).
+  */
++/** The last answer of the look endpoint (the signed-in user as the server sent it back). */
++export let lastLookAnswer: unknown = null;
++
+ export function LookSync() {
+   useEffect(() => {
+     const saved = (event: Event) => {
+       const change = (event as CustomEvent<LookChange>).detail;
+       if (!change || (!change.theme && !change.density)) return;
+-      api("PUT", "/api/identity/me/look", change, { keepalive: true }).catch(() => undefined);
++      api("PUT", "/api/identity/me/look", change, { keepalive: true }).then((answer) => { lastLookAnswer = answer; }).catch(() => undefined);
+     };
+     window.addEventListener(lookChosenEvent, saved);
+     return () => window.removeEventListener(lookChosenEvent, saved);

@@ -1,0 +1,11 @@
+import { open, signIn, shot, BASE } from "./lib.mjs";
+const { browser, page, errors } = await open({ width: 1920, height: 1000, colorScheme: "light" });
+await signIn(page, "admin@alnoor.example");
+await page.goto(BASE + "/numbering/sequences"); await page.waitForTimeout(3000);
+const r = await page.evaluate(() => [...document.querySelectorAll("[role=columnheader], th")].map(h => `${h.innerText.split("\n")[0]}:${Math.round(h.getBoundingClientRect().width)}`));
+const t = await page.evaluate(() => { const c = [...document.querySelectorAll("td.type-boolean")].find(td => td.scrollWidth > td.clientWidth + 1); return c ? { text: c.innerText, title: c.title || c.querySelector("[title]")?.title, cw: c.clientWidth, sw: c.scrollWidth } : null; });
+console.log(JSON.stringify(r), JSON.stringify(t));
+await shot(page, "03-settings-numbering-en-1920-light");
+await page.goto(BASE + "/identity/users"); await page.waitForTimeout(3000);
+const u = await page.evaluate(() => [...document.querySelectorAll("main [role=gridcell], main td")].filter(c => c.scrollWidth > c.clientWidth + 1 || [...c.querySelectorAll("span")].some(s => s.scrollWidth > s.clientWidth + 1)).map(c => c.innerText.slice(0, 60) + " | title=" + (c.title || c.querySelector("[title]")?.title)));
+console.log(JSON.stringify(u), errors); await browser.close();

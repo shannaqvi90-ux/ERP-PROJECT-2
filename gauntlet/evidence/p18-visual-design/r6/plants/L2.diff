@@ -1,0 +1,11 @@
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:21:43.674869842 +0400
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs	2026-11-29 10:22:10.770635483 +0400
+@@ -67,7 +67,7 @@
+         {
+             return validator.ToResult();
+         }
+-        var user = await db.Users.SingleOrDefaultAsync(u => u.Id == caller.UserId, cancellationToken);
++        var user = await db.Users.IgnoreQueryFilters().SingleOrDefaultAsync(u => u.Id == caller.UserId, cancellationToken);
+         if (user is null)
+         {
+             return Problems.NotFound(http);

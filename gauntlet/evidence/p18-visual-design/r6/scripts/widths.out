@@ -1,0 +1,15 @@
+1366 en /identity/users {"cut":{"Roles":1},"hscroll":true}
+1366 en /tenancy/branches {"cut":{},"hscroll":true}
+1366 en /numbering/sequences {"cut":{"Counted":31},"hscroll":false}
+1366 en /audit/log {"cut":{"Fields":30,"Old and new values":32},"hscroll":true}
+errors []
+1920 en /identity/users {"cut":{"Roles":1},"hscroll":false}
+1920 en /numbering/sequences {"cut":{"Counted":31},"hscroll":false}
+1920 en /audit/log {"cut":{"Fields":30,"Old and new values":32},"hscroll":false}
+errors []
+1366 ar /identity/users {"cut":{"الأدوار":1},"hscroll":true}
+1366 ar /tenancy/companies {"cut":{},"hscroll":true}
+1366 ar /tenancy/branches {"cut":{},"hscroll":true}
+1366 ar /numbering/sequences {"cut":{},"hscroll":true}
+1366 ar /audit/log {"cut":{"الحقول":30,"القيم القديمة والجديدة":32},"hscroll":true}
+errors []
