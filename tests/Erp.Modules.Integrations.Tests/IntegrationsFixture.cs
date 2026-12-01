@@ -72,6 +72,22 @@ public sealed class IntegrationsFixture : IAsyncLifetime
         return scalar is DateTime moment && typeof(T) == typeof(DateTimeOffset) ? (T)(object)new DateTimeOffset(DateTime.SpecifyKind(moment, DateTimeKind.Utc)) : (T)scalar;
     }
 
+    /// <summary>The tables the audit trail shows changed in a workspace since a moment, sorted.</summary>
+    public async Task<IReadOnlyList<string>> TablesWrittenAsync(Guid tenant, DateTimeOffset since)
+    {
+        await using var admin = await Env.OpenAdminAsync();
+        await using var command = new NpgsqlCommand("SELECT DISTINCT table_schema || '.' || table_name FROM audit.entries WHERE tenant_id = @t AND occurred_at > @since ORDER BY 1", admin);
+        command.Parameters.AddWithValue("t", tenant);
+        command.Parameters.AddWithValue("since", since);
+        var tables = new List<string>();
+        await using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            tables.Add(reader.GetString(0));
+        }
+        return tables;
+    }
+
     public async Task ExecuteAsync(string sql, params (string Name, object Value)[] parameters)
     {
         await using var admin = await Env.OpenAdminAsync();

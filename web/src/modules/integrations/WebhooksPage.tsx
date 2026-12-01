@@ -76,7 +76,7 @@ function WebhookSecretNotice({ secret, onDone }: { secret: WebhookSecret; onDone
   }
   return (
     <div className="ig-secret" role="alert">
-      <p>{t("integrations.webhook.secretOnce", { name: secret.webhook.webhookName })}</p>
+      <p>{t("integrations.webhook.secretOnce", { name: secret.webhookName })}</p>
       <code dir="ltr" className="ig-secret-value" data-testid="webhook-secret">
         {secret.secret}
       </code>
@@ -113,7 +113,7 @@ function WebhookForm({ id, nav, onSaved, onClose, onSecret }: { id: string | nul
         if (webhook === null) {
           const created = await api<WebhookSecret>("POST", "/api/integrations/webhooks", body);
           onSecret(created);
-          return created.webhook;
+          return created;
         }
         return api<Webhook>("PUT", `/api/integrations/webhooks/${webhook.id}`, { ...body, version: webhook.version });
       },
@@ -151,7 +151,7 @@ function WebhookForm({ id, nav, onSaved, onClose, onSecret }: { id: string | nul
     run(async () => {
       if (!webhook) return;
       const rotated = await api<WebhookSecret>("POST", `/api/integrations/webhooks/${webhook.id}/rotate-secret`);
-      form.adopt(rotated.webhook);
+      form.adopt(rotated);
       onSecret(rotated);
     });
   const ping = () =>

@@ -1,0 +1,62 @@
+# p15 — Webhooks: thin events, signed, retried by the job system, never to a private address
+
+Date: 2026-12-01. Piece: p15-api-docs. Status: accepted (owner decision 2026-11-12, needs-human #44).
+
+## Decision
+
+- **Events.** A module registers the kinds of event it publishes with `services.AddWebhookEvent(...)`
+  (`Erp.Modules.Integrations.Contracts`) and publishes with `IWebhookEvents.PublishAsync(kind, recordId)` inside its own unit
+  of work (`serviceProvider.PublishWebhookAsync(...)` does nothing in a host without the module). Contacts publishes
+  `contacts.contact.created|updated|archived|restored`, currency `currency.rate.created|updated|deleted`, integrations
+  `integrations.webhook.ping`. An event carries **no business data**: its id, kind, moment, workspace, actor, and the record's
+  type, id and route. The receiver reads the record through the API with its own token, so what it sees is decided by that
+  token's permissions. A subscription may ask only for events whose records its maker may read (the event itself tells that
+  such a record changed).
+- **Subscriptions and deliveries** (`integrations.webhook_subscriptions`, `webhook_deliveries`, `webhook_attempts`, all with
+  `tenant_id`, forced row-level security, the audit trigger; attempts the application can only insert and read). Publishing inserts one delivery per active subscription that wants the event and queues one background job per
+  delivery, in the same transaction: nothing is sent for a rolled-back request.
+- **Signing.** `X-Erp-Signature: v1=<hex>` is HMAC-SHA256 over `<X-Erp-Timestamp>.<body>` with the subscription's secret. The
+  secret is **not stored**: it is `whsec_` + HMAC(deployment key, workspace | subscription | version), shown when the
+  subscription is made and when it is rotated (rotating adds one to the version; the old secret stops signing at once).
+  The deployment key is `Erp:Integrations:SigningKey` (compose passes `ERP_INTEGRATIONS_SIGNING_KEY`; the default in
+  `compose.yaml` is for the demo only; the tests have a test key). Without a key the endpoints that need a secret answer 503
+  `integrations.signingKeyMissing` and deliveries fail with `signingKeyMissing`. A real deployment's key is a human gate
+  (a real credential): see needs-human.
+- **Retries.** The job `integrations.deliverWebhook` sends once, records the try (status, time taken, the first 1,000
+  characters of the answer), and on failure queues its own next run with the back-off wait (1 min, 5 min, 30 min, 2 h, 6 h,
+  12 h, 24 h; eight tries). The retry is a new job run, not a failed one, because a failed run rolls back what it wrote
+  (the try's record). A redirect is a failure and is not followed. Replay (`POST /deliveries/{id}/replay`) makes a new
+  delivery of the same event (same event id and body) to the same, active subscription; a delivery still being tried
+  cannot be replayed.
+- **Server-side request forgery.** `AddressPolicy` refuses, when a subscription is registered or changed and again on every
+  send: a scheme other than https; an address with user information or a fragment; a host that is `localhost`, `*.local`,
+  `*.internal`, `*.lan`, `*.home.arpa`, a name with no dot or a numeric form (`2130706433`, `0x7f.1`); an IP literal that is
+  loopback, private (10/8, 172.16/12, 192.168/16), link-local (169.254/16 including the metadata address), carrier-grade NAT,
+  multicast, reserved, documentation or benchmarking space, or IPv6 loopback, link-local, unique-local, documentation, 6to4,
+  Teredo, NAT64, or an IPv4-mapped IPv6 address of any of those; and at registration a name that resolves to any such
+  address. `WebhookSender` resolves the name itself, refuses it if **any** of its addresses is not public, and connects to
+  that very address (a `ConnectCallback`), so a name cannot answer a public address to the check and a private one to the
+  connection (DNS rebinding); no proxy is used and redirects are not followed.
+- **Tests never reach a real service.** `Erp:Integrations:AllowPrivateAddresses` lets webhook tests deliver to a receiver on this
+  machine; the application **refuses to start** with it set outside the Testing environment. The isolation and permission
+  gates run without it, so they see the real policy.
+- **Permissions.** `integrations.webhooks.read|create|update|delete`, `integrations.deliveries.read|replay`,
+  `integrations.tokens.read|create|revoke`; rotating a secret and sending a test event are `webhooks.update`, replay is its
+  own permission (it repeats an outgoing request). Reviewed in `tests/Gates/endpoint-permissions/integrations.txt`.
+- **Isolation.** `IntegrationsIsolationProbe` attacks every endpoint with tenant B's ids, headers and filters; the module tests
+  prove with two local receivers that one workspace's events never reach the other's address and that each workspace
+  reads only its own log.
+
+## Audit
+
+All four tables carry the audit trigger (the gate's exemption list may not grow: `rules.auditExemptTables`). A webhook attempt is
+written once by the delivery job and the application role may only insert and read it (UPDATE and DELETE are revoked), so its
+audit row is its creation. `token_hint` and `secret_version` are recorded redacted: the audit trail shows that a secret was
+rotated, never the value.
+
+## Not done, and why
+
+- Events for the other modules' records: each module adds `AddWebhookEvent` and one `PublishWebhookAsync` call where it saves
+  (two modules are wired as the pattern; the others publish nothing yet and have no events to subscribe to).
+- A per-subscription automatic switch-off after many failures: a person sees failures in the log and acts; an automatic
+  switch-off is a policy for the owner.

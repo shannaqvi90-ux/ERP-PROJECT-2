@@ -44,7 +44,7 @@ public sealed class IntegrationsModule : ErpModule
         module.Services.AddScoped<ISessionPermissionScope>(sp => sp.GetRequiredService<ApiTokenScope>());
         module.Services.AddJobType<WebhookDeliveryJob>(WebhookDeliveryJob.Type);
         module.Services.AddWebhookEvent(new WebhookEventType(WebhookEventKinds.Ping, "webhook.event.integrations.webhook.ping",
-            IntegrationsPermissions.WebhooksRead, "integrations.webhook", "/api/integrations/webhooks/{id}"));
+            null, "integrations.webhook", "/api/integrations/webhooks/{id}"));
         module.Endpoints(group =>
         {
             TokenEndpoints.Map(group);
@@ -58,6 +58,7 @@ public sealed class IntegrationsModule : ErpModule
         module.AuditedRecord(new AuditRecordType("integrations.api_tokens", "integrations.record.token", IntegrationsPermissions.TokensRead, "/integrations/tokens/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_subscriptions", "integrations.record.webhook", IntegrationsPermissions.WebhooksRead, "/integrations/webhooks/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_deliveries", "integrations.record.delivery", IntegrationsPermissions.DeliveriesRead, "/integrations/deliveries/{id}"));
+        module.AuditedRecord(new AuditRecordType("integrations.webhook_attempts", "integrations.record.attempt", IntegrationsPermissions.DeliveriesRead, null));
         module.List(TokensList.Create());
         module.List(WebhooksList.Create());
         module.List(DeliveriesList.Create());

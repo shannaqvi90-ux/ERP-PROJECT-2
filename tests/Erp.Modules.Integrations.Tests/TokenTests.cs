@@ -17,7 +17,7 @@ public sealed class TokenTests(IntegrationsFixture fixture)
         var response = await client.PostAsJsonAsync("/api/integrations/tokens", new { tokenName = name, permissions, expiresInDays = days }, Cancel);
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync(Cancel));
         var body = await IntegrationsFixture.Json(response);
-        return (body.GetProperty("token"), body.GetProperty("secret").GetString()!);
+        return (body, body.GetProperty("secret").GetString()!);
     }
 
     [Fact]

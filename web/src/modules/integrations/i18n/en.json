@@ -139,6 +139,7 @@
   "integrations.api.responses": "Answers",
   "integrations.api.answer": "Example answer {status}",
   "integrations.api.try": "Try it with my session",
-  "integrations.api.curl": "curl",
-  "integrations.token.bearerHint": "Send it as the header Authorization: Bearer followed by the secret."
+  "integrations.api.curl": "Example with curl",
+  "integrations.token.bearerHint": "Send it as the header Authorization: Bearer followed by the secret.",
+  "integrations.record.attempt": "Webhook try"
 }

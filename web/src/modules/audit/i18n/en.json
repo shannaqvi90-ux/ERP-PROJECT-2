@@ -423,5 +423,11 @@
   "audit.choice.integrations.webhook_deliveries.status.pending": "Waiting",
   "audit.choice.integrations.webhook_deliveries.status.retrying": "Trying again",
   "audit.choice.integrations.webhook_deliveries.status.delivered": "Delivered",
-  "audit.choice.integrations.webhook_deliveries.status.failed": "Failed"
+  "audit.choice.integrations.webhook_deliveries.status.failed": "Failed",
+  "audit.field.delivery_id": "Delivery",
+  "audit.field.duration_ms": "Took (ms)",
+  "audit.field.status_code": "Answer",
+  "audit.field.error": "Error",
+  "audit.field.response_excerpt": "Start of the answer",
+  "audit.kind.integrations.webhook_attempts": "Webhook try"
 }

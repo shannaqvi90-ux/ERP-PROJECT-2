@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Text.Json.Nodes;
 using Erp.Kernel.Security;
 using Microsoft.AspNetCore.Http;
@@ -54,7 +55,7 @@ internal static class ApiDocumentation
         },
     };
 
-    private static readonly Dictionary<string, string> ParameterTexts = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly System.Collections.Frozen.FrozenDictionary<string, string> ParameterTexts = new Dictionary<string, string>
     {
         ["id"] = "The record's id (a GUID).",
         ["search"] = "Words to look for: every word must be found, in any order, in the list's search columns.",
@@ -71,7 +72,7 @@ internal static class ApiDocumentation
         ["removePasskeys"] = "True: also remove every passkey of the user (a lost or stolen device).",
         ["passkeyId"] = "Remove only this passkey (its id, a GUID); left out: every passkey of the user.",
         ["version"] = "The version of the record read; the change is refused with 409 when the record has moved on.",
-    };
+    }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Description, standard error answers and parameter texts of one operation.</summary>
     public static void Describe(OpenApiOperation operation, OpenApiOperationTransformerContext context, string? permission, string? anonymousReason)

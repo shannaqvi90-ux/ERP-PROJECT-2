@@ -297,12 +297,13 @@ namespace Erp.Modules.Integrations.Migrations
         
             // Row-level security on every table (forced, for the owner too), the application role's grants and the audit
             // trigger. A webhook attempt is written once by the delivery job and never changed (the application role may
-            // only insert and read it; the delivery's own audit rows tell how it ended): it is left out of the audit trail.
+            // only insert and read it).
             migrationBuilder.GrantSchemaUsage("integrations");
-            migrationBuilder.ProtectTenantTable("integrations", "api_tokens");
-            migrationBuilder.ProtectTenantTable("integrations", "webhook_subscriptions");
+            // The last four characters of a secret and the number of the signing secret in use are recorded as changed, never with their values.
+            migrationBuilder.ProtectTenantTable("integrations", "api_tokens", redact: ["token_hint"]);
+            migrationBuilder.ProtectTenantTable("integrations", "webhook_subscriptions", redact: ["secret_version"]);
             migrationBuilder.ProtectTenantTable("integrations", "webhook_deliveries");
-            migrationBuilder.ProtectTenantTable("integrations", "webhook_attempts", audited: false);
+            migrationBuilder.ProtectTenantTable("integrations", "webhook_attempts");
             migrationBuilder.Sql("REVOKE UPDATE, DELETE ON integrations.webhook_attempts FROM erp_app;");
         }
 

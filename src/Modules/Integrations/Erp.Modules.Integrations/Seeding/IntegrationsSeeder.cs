@@ -16,7 +16,7 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
 {
     public int Order => 140;
 
-    private static readonly (string Name, string Host, string[] Events)[] Subscriptions =
+    private static readonly System.Collections.Immutable.ImmutableArray<(string Name, string Host, System.Collections.Immutable.ImmutableArray<string> Events)> Subscriptions =
     [
         ("Warehouse system", "warehouse", ["contacts.contact.created", "contacts.contact.updated"]),
         ("Accounting export", "accounts", ["currency.rate.created", "currency.rate.updated", "currency.rate.deleted"]),
@@ -71,7 +71,7 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
             {
                 Name = context.Mark(name),
                 Url = $"https://{host}.{context.Tenant.Code}.example/erp-hooks",
-                Events = events,
+                Events = [.. events],
                 IsActive = true,
             };
             made.Add(subscription);

@@ -22,7 +22,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var response = await client.PostAsJsonAsync("/api/integrations/webhooks", new { webhookName = Unique("Hook"), url, events, isActive = true }, Cancel);
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync(Cancel));
         var body = await IntegrationsFixture.Json(response);
-        return (body.GetProperty("webhook").GetProperty("id").GetGuid(), body.GetProperty("secret").GetString()!);
+        return (body.GetProperty("id").GetGuid(), body.GetProperty("secret").GetString()!);
     }
 
     private static async Task<Guid> CreateContactAsync(HttpClient client, string name)
@@ -182,7 +182,11 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
 
         // Replay: a new delivery of the same event, now to a recovered address.
         receiver.Status = 200;
+        var before = await fixture.ScalarAsync<DateTimeOffset>("SELECT coalesce(max(occurred_at), now() - interval '1 day') FROM audit.entries WHERE tenant_id = @t", ("t", fixture.Env.TenantA.Id));
         var replay = await admin.PostAsync($"/api/integrations/deliveries/{id}/replay", null, Cancel);
+        // What the request wrote, from the audit trail: a new delivery and the job that sends it, nothing else.
+        var written = await fixture.TablesWrittenAsync(fixture.Env.TenantA.Id, before);
+        Assert.Equal(["integrations.webhook_deliveries", "jobs.jobs"], written);
         Assert.Equal(HttpStatusCode.OK, replay.StatusCode);
         var replayId = (await IntegrationsFixture.Json(replay)).GetProperty("deliveryId").GetGuid();
         await fixture.RunJobsAsync();
@@ -222,7 +226,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var body = await IntegrationsFixture.Json(rotated);
         var fresh = body.GetProperty("secret").GetString()!;
         Assert.NotEqual(secret, fresh);
-        Assert.Equal(2, body.GetProperty("webhook").GetProperty("secretVersion").GetInt32());
+        Assert.Equal(2, body.GetProperty("secretVersion").GetInt32());
         await CreateContactAsync(admin, Unique("Rotated Trading"));
         await fixture.RunJobsAsync();
         var sent = Assert.Single(receiver.Requests);

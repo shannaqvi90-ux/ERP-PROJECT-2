@@ -30,7 +30,7 @@ export type Token = {
   canRevoke: boolean;
 };
 
-export type CreatedToken = { token: Token; secret: string };
+export type CreatedToken = Token & { secret: string };
 
 export type GrantablePermission = { key: string; module: string; label: string; moduleLabel: string; resource: string; action: string; resourceLabel: string };
 
@@ -48,7 +48,7 @@ export type Webhook = {
   canDelete: boolean;
 };
 
-export type WebhookSecret = { webhook: Webhook; secret: string };
+export type WebhookSecret = Webhook & { secret: string };
 
 export type WebhookEvent = { key: string; label: string; readPermission: string; recordType: string; recordRoute: string; canSubscribe: boolean };
 

@@ -36,21 +36,35 @@ public sealed record WebhookDto(
 
 /// <summary>A webhook subscription and its signing secret, in the answer to making it or rotating the secret only.</summary>
 public sealed record WebhookSecretDto(
-    WebhookDto Webhook,
-    [property: Description("Sign check: HMAC-SHA256 of '<X-Erp-Timestamp>.<body>' with this secret, hex, equals X-Erp-Signature (after 'v1=').")] string Secret);
+    Guid Id,
+    string WebhookName,
+    string Url,
+    IReadOnlyList<string> Events,
+    bool IsActive,
+    int SecretVersion,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset UpdatedAt,
+    uint Version,
+    bool CanUpdate,
+    bool CanDelete,
+    [property: Description("Check a delivery: HMAC-SHA256 of '<X-Erp-Timestamp>.<body>' with this secret, in hex, equals X-Erp-Signature (after 'v1='). Shown now only.")] string Secret)
+{
+    public static WebhookSecretDto Of(WebhookDto w, string secret) =>
+        new(w.Id, w.WebhookName, w.Url, w.Events, w.IsActive, w.SecretVersion, w.CreatedAt, w.UpdatedAt, w.Version, w.CanUpdate, w.CanDelete, secret);
+}
 
 /// <summary>Register a webhook address.</summary>
 public sealed record CreateWebhookRequest(
     [property: ApiExample("Warehouse system"), StringLength(IntegrationsDbContext.NameLength), RegularExpression(@"^\S(.*\S)?$"), Description("Unique in the workspace; no blank at either end.")] string? WebhookName,
     [property: ApiExample("https://hooks.example.com/erp"), StringLength(IntegrationsDbContext.UrlLength), Description("An https address on the public internet: never a private, loopback or link-local address.")] string? Url,
-    [property: Description("The event kinds to send, for example [\"contacts.contact.created\"]: at least one, each one the caller may read the records of.")] IReadOnlyList<string>? Events,
+    [property: ApiItemExample("integrations.webhook.ping"), Description("The event kinds to send, for example [\"contacts.contact.created\"]: at least one, each one the caller may read the records of (GET /api/integrations/webhooks/events lists them).")] IReadOnlyList<string>? Events,
     bool? IsActive);
 
 /// <summary>Change a webhook subscription. The version is the one read.</summary>
 public sealed record UpdateWebhookRequest(
     [property: ApiExample("Warehouse system"), StringLength(IntegrationsDbContext.NameLength), RegularExpression(@"^\S(.*\S)?$")] string? WebhookName,
     [property: ApiExample("https://hooks.example.com/erp"), StringLength(IntegrationsDbContext.UrlLength)] string? Url,
-    [property: Description("The event kinds to send, for example [\"contacts.contact.created\"].")] IReadOnlyList<string>? Events,
+    [property: ApiItemExample("integrations.webhook.ping"), Description("The event kinds to send, for example [\"contacts.contact.created\"].")] IReadOnlyList<string>? Events,
     bool? IsActive,
     uint? Version);
 
@@ -58,7 +72,7 @@ public sealed record UpdateWebhookRequest(
 public sealed record WebhookEventDto(
     [property: ApiExample("contacts.contact.created")] string Key,
     string Label,
-    [property: Description("The permission needed to subscribe to the event: the one that reads its records.")] string ReadPermission,
+    [property: Description("The permission needed to subscribe to the event: the one that reads its records; null for a test event.")] string? ReadPermission,
     string RecordType,
     [property: Description("The route that reads one record of the event; {id} is the record's id.")] string RecordRoute,
     bool CanSubscribe);
@@ -151,7 +165,7 @@ internal static class WebhookEndpoints
     {
         var language = Languages.ForRequest(http);
         return TypedResults.Ok(types.OrderBy(t => t.Key, StringComparer.Ordinal)
-            .Select(t => new WebhookEventDto(t.Key, strings.Get(t.LabelKey, language), t.ReadPermission, t.RecordType, t.RecordRoute, user.Has(t.ReadPermission)))
+            .Select(t => new WebhookEventDto(t.Key, strings.Get(t.LabelKey, language), t.ReadPermission, t.RecordType, t.RecordRoute, t.ReadPermission is null || user.Has(t.ReadPermission)))
             .ToList());
     }
 
@@ -177,7 +191,7 @@ internal static class WebhookEndpoints
         {
             var known = types.ToDictionary(t => t.Key, StringComparer.Ordinal);
             validator.Must(chosen.All(known.ContainsKey), "events", "unknownIds");
-            if (validator.IsValid && chosen.Any(e => !user.Has(known[e].ReadPermission)))
+            if (validator.IsValid && chosen.Any(e => known[e].ReadPermission is { } needed && !user.Has(needed)))
             {
                 // The event tells that a record of that kind changed: only someone who may read them may ask for it.
                 refused = Problems.Forbidden(http, "integrations.eventNotAllowed");
@@ -212,7 +226,7 @@ internal static class WebhookEndpoints
         db.Subscriptions.Add(subscription);
         await db.SaveChangesAsync(cancellationToken);
         var secret = signing.Secret(subscription.TenantId, subscription.Id, subscription.SecretVersion);
-        return TypedResults.Created($"/api/integrations/webhooks/{subscription.Id}", new WebhookSecretDto(ToDto(subscription, user), secret));
+        return TypedResults.Created($"/api/integrations/webhooks/{subscription.Id}", WebhookSecretDto.Of(ToDto(subscription, user), secret));
     }
 
     private static async Task<Results<Ok<WebhookDto>, ProblemHttpResult>> Update(
@@ -276,7 +290,7 @@ internal static class WebhookEndpoints
         subscription.SecretVersion++;
         db.Entry(subscription).Property(s => s.UpdatedAt).IsModified = true;
         await db.SaveChangesAsync(cancellationToken);
-        return TypedResults.Ok(new WebhookSecretDto(ToDto(subscription, user), signing.Secret(subscription.TenantId, subscription.Id, subscription.SecretVersion)));
+        return TypedResults.Ok(WebhookSecretDto.Of(ToDto(subscription, user), signing.Secret(subscription.TenantId, subscription.Id, subscription.SecretVersion)));
     }
 
     private static async Task<Results<Ok<PingDto>, ProblemHttpResult>> Ping(

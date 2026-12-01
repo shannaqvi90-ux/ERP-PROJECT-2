@@ -59,13 +59,28 @@ public sealed record TokenDto(
 
 /// <summary>A new API token. The secret is in the answer to this request only: it cannot be read again.</summary>
 public sealed record CreatedTokenDto(
-    TokenDto Token,
-    [property: Description("The secret. Send it as Authorization: Bearer <secret>. Shown once.")] string Secret);
+    Guid Id,
+    string TokenName,
+    string TokenHint,
+    string State,
+    DateTimeOffset ExpiresAt,
+    DateTimeOffset? RevokedAt,
+    Guid UserId,
+    string? UserName,
+    IReadOnlyList<string> Permissions,
+    DateTimeOffset CreatedAt,
+    uint Version,
+    bool CanRevoke,
+    [property: Description("The secret. Send it as Authorization: Bearer <secret>. Shown once.")] string Secret)
+{
+    public static CreatedTokenDto Of(TokenDto t, string secret) =>
+        new(t.Id, t.TokenName, t.TokenHint, t.State, t.ExpiresAt, t.RevokedAt, t.UserId, t.UserName, t.Permissions, t.CreatedAt, t.Version, t.CanRevoke, secret);
+}
 
 /// <summary>Make an API token.</summary>
 public sealed record CreateTokenRequest(
     [property: ApiExample("Warehouse sync"), StringLength(IntegrationsDbContext.NameLength), RegularExpression(@"^\S(.*\S)?$"), Description("What the token is for, unique in the workspace; no blank at either end.")] string? TokenName,
-    [property: Description("The permissions the token holds, for example [\"contacts.contacts.read\"]: at least one, each one the caller holds too (GET /api/integrations/tokens/permissions lists them).")] IReadOnlyList<string>? Permissions,
+    [property: ApiItemExample("integrations.tokens.create"), Description("The permissions the token holds, for example [\"contacts.contacts.read\"]: at least one, each one the caller holds too (GET /api/integrations/tokens/permissions lists them).")] IReadOnlyList<string>? Permissions,
     [property: ApiExample("90"), Range(1, TokenEndpoints.MaxDays), Description("How many days it works, 1 to 365 (90 when left out).")] int? ExpiresInDays);
 
 /// <summary>A permission the caller may give a token.</summary>
@@ -213,7 +228,7 @@ internal static class TokenEndpoints
         };
         db.Tokens.Add(token);
         await db.SaveChangesAsync(cancellationToken);
-        return TypedResults.Created($"/api/integrations/tokens/{token.Id}", new CreatedTokenDto(await ToDtoAsync(token, http, cancellationToken), issued.Token));
+        return TypedResults.Created($"/api/integrations/tokens/{token.Id}", CreatedTokenDto.Of(await ToDtoAsync(token, http, cancellationToken), issued.Token));
     }
 
     private static async Task<Results<Ok<TokenDto>, ProblemHttpResult>> Revoke(Guid id, IntegrationsDbContext db, IApiSessions sessions, TimeProvider time, HttpContext http, CancellationToken cancellationToken)

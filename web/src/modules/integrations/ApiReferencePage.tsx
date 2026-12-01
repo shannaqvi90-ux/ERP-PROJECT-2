@@ -22,9 +22,8 @@ type Document = { info?: { title?: string; description?: string }; paths: Record
 
 type Entry = { id: string; method: string; path: string; op: Operation; tag: string };
 
-const methods = ["get", "post", "put", "patch", "delete"];
-
 function entriesOf(document: Document): Entry[] {
+  const methods = ["get", "post", "put", "patch", "delete"];
   const found: Entry[] = [];
   for (const [path, item] of Object.entries(document.paths)) {
     for (const method of methods) {

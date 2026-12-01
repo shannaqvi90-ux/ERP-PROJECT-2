@@ -110,7 +110,7 @@ public static class WebhookBackoff
 {
     public const int MaxAttempts = 8;
 
-    private static readonly TimeSpan[] Waits =
+    private static readonly System.Collections.Immutable.ImmutableArray<TimeSpan> Waits =
         [TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(30), TimeSpan.FromHours(2), TimeSpan.FromHours(6), TimeSpan.FromHours(12), TimeSpan.FromHours(24)];
 
     /// <summary>The wait after <paramref name="attemptsMade"/> tries (1 to 7); null when no more tries remain.</summary>

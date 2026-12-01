@@ -56,10 +56,11 @@ public static class IntegrationsLists
 /// <param name="Key"><c>module.record.what</c> in lower camel case (for example <c>contacts.contact.created</c>).</param>
 /// <param name="LabelKey">Server string key of the event's name, in English and Arabic.</param>
 /// <param name="ReadPermission">The permission that lets a person read the record: a subscription may name
-/// the event only when its maker holds it (the event tells that such a record changed).</param>
+/// the event only when its maker holds it (the event tells that such a record changed). Null for an event that
+/// tells nothing about a record (a test event).</param>
 /// <param name="RecordType">Kind of record, for example <c>contacts.contact</c>.</param>
 /// <param name="RecordRoute">The route that reads one record, <c>{id}</c> standing for its id.</param>
-public sealed record WebhookEventType(string Key, string LabelKey, string ReadPermission, string RecordType, string RecordRoute)
+public sealed record WebhookEventType(string Key, string LabelKey, string? ReadPermission, string RecordType, string RecordRoute)
 {
     private static readonly Regex KeyRegex = new("^[a-z][a-zA-Z0-9]*\\.[a-z][a-zA-Z0-9]*\\.[a-z][a-zA-Z0-9]*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
@@ -71,9 +72,9 @@ public sealed record WebhookEventType(string Key, string LabelKey, string ReadPe
         {
             yield return $"webhook event '{Key}': the key must look like 'module.record.what' (lower camel case, at most 80 characters)";
         }
-        if (string.IsNullOrWhiteSpace(LabelKey) || string.IsNullOrWhiteSpace(ReadPermission) || string.IsNullOrWhiteSpace(RecordType) || !RecordRoute.Contains("{id}", StringComparison.Ordinal))
+        if (string.IsNullOrWhiteSpace(LabelKey) || ReadPermission is { Length: 0 } || string.IsNullOrWhiteSpace(RecordType) || !RecordRoute.Contains("{id}", StringComparison.Ordinal))
         {
-            yield return $"webhook event '{Key}': needs a label key, a read permission, a record type and a record route with {{id}}";
+            yield return $"webhook event '{Key}': needs a label key, a record type (and a read permission or none) and a record route with {{id}}";
         }
     }
 }

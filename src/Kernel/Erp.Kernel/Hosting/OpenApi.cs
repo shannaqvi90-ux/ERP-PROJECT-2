@@ -17,6 +17,14 @@ public sealed class ApiExampleAttribute(string value) : Attribute
     public string Value { get; } = value;
 }
 
+/// <summary>An example for each item of a list property (for example one event key in a list of event keys), so the documented
+/// example request holds a valid item.</summary>
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+public sealed class ApiItemExampleAttribute(string value) : Attribute
+{
+    public string Value { get; } = value;
+}
+
 /// <summary>Marks the property that carries a record's tenant-defined custom field values as
 /// properties named by the field's key (a JSON extension-data property): the API document describes
 /// what such a property holds, though the keys are per tenant and so not in the document (p15 reads
@@ -76,6 +84,11 @@ internal static class OpenApiSetup
                         .OfType<ApiExampleAttribute>().FirstOrDefault() is { } example)
                 {
                     schema.Examples = [JsonValue.Create(example.Value)];
+                }
+                if (context.JsonPropertyInfo?.AttributeProvider?.GetCustomAttributes(typeof(ApiItemExampleAttribute), true)
+                        .OfType<ApiItemExampleAttribute>().FirstOrDefault() is { } itemExample && schema.Items is OpenApiSchema items)
+                {
+                    items.Examples = [JsonValue.Create(itemExample.Value)];
                 }
                 if (context.JsonPropertyInfo is null && type.GetCustomAttributes(typeof(CustomFieldValuesAttribute), true).Length > 0)
                 {

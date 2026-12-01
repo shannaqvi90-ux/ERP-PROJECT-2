@@ -84,7 +84,7 @@ function SecretNotice({ created, onDone }: { created: CreatedToken; onDone: () =
   }
   return (
     <div className="ig-secret" role="alert">
-      <p>{t("integrations.token.secretOnce", { name: created.token.tokenName })}</p>
+      <p>{t("integrations.token.secretOnce", { name: created.tokenName })}</p>
       <code dir="ltr" className="ig-secret-value" data-testid="token-secret">
         {created.secret}
       </code>
@@ -123,7 +123,7 @@ function TokenForm({ id, nav, onSaved, onClose, onCreated }: { id: string | null
           expiresInDays: Number(draft.days),
         });
         onCreated(created);
-        return created.token;
+        return created;
       },
       onSaved: (saved) => onSaved(saved.id),
     },

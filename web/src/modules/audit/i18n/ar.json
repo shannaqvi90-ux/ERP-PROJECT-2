@@ -423,5 +423,11 @@
   "audit.choice.integrations.webhook_deliveries.status.pending": "في الانتظار",
   "audit.choice.integrations.webhook_deliveries.status.retrying": "تعاد المحاولة",
   "audit.choice.integrations.webhook_deliveries.status.delivered": "سُلّم",
-  "audit.choice.integrations.webhook_deliveries.status.failed": "فشل"
+  "audit.choice.integrations.webhook_deliveries.status.failed": "فشل",
+  "audit.field.delivery_id": "التسليم",
+  "audit.field.duration_ms": "استغرقت (مللي ثانية)",
+  "audit.field.status_code": "الرد",
+  "audit.field.error": "الخطأ",
+  "audit.field.response_excerpt": "بداية الرد",
+  "audit.kind.integrations.webhook_attempts": "محاولة إرسال خطاف ويب"
 }

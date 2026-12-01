@@ -25,9 +25,14 @@ internal sealed class ApiSessions(IdentityDbContext db, ICurrentUser caller, Tim
 
     public async Task<bool> EndAsync(Guid sessionId, CancellationToken cancellationToken)
     {
-        var now = time.GetUtcNow();
-        return await db.Sessions.Where(s => s.Id == sessionId && s.RevokedAt == null)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken) > 0;
+        var session = await db.Sessions.SingleOrDefaultAsync(s => s.Id == sessionId && s.RevokedAt == null, cancellationToken);
+        if (session is null)
+        {
+            return false;
+        }
+        session.RevokedAt = time.GetUtcNow();
+        await db.SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     public async Task<IReadOnlySet<Guid>> LiveAsync(IReadOnlyCollection<Guid> sessionIds, CancellationToken cancellationToken)

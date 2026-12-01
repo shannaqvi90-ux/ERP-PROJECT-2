@@ -139,6 +139,7 @@
   "integrations.api.responses": "الردود",
   "integrations.api.answer": "مثال على الرد {status}",
   "integrations.api.try": "جرّبها بجلستي",
-  "integrations.api.curl": "curl",
-  "integrations.token.bearerHint": "أرسله في الترويسة Authorization: Bearer متبوعًا بالسر."
+  "integrations.api.curl": "مثال باستخدام curl",
+  "integrations.token.bearerHint": "أرسله في الترويسة Authorization: Bearer متبوعًا بالسر.",
+  "integrations.record.attempt": "محاولة إرسال خطاف ويب"
 }
