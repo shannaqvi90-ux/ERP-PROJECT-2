@@ -63,6 +63,24 @@ internal static class Api
         return client.PostAsync(Root(contact), content, Cancel);
     }
 
+    /// <summary>Attaches a file to a record of any kind (<paramref name="root"/> is <c>/api/attachments/{table}</c>); returns the file's id,
+    /// or with <paramref name="expectCreated"/> false the raw response (as a <c>Task</c> of its own through the overload below).</summary>
+    public static async Task<Guid> UploadAnyAsync(HttpClient client, string root, Guid record, string name, byte[] bytes)
+    {
+        using var response = await UploadAnyAsync(client, root, record, name, bytes, expectCreated: false);
+        var text = await response.Content.ReadAsStringAsync(Cancel);
+        Assert.True(response.StatusCode == HttpStatusCode.Created, $"{root}: {(int)response.StatusCode} {text}");
+        return JsonDocument.Parse(text).RootElement.GetProperty("id").GetGuid();
+    }
+
+    public static async Task<HttpResponseMessage> UploadAnyAsync(HttpClient client, string root, Guid record, string name, byte[] bytes, bool expectCreated)
+    {
+        var content = new ByteArrayContent(bytes);
+        content.Headers.ContentType = new("application/octet-stream");
+        content.Headers.Add("X-File-Name", Uri.EscapeDataString(name));
+        return await client.PostAsync($"{root}/{record}/files", content, Cancel);
+    }
+
     public static async Task<JsonElement> UploadedAsync(HttpClient client, Guid contact, string name, byte[] bytes)
     {
         using var response = await UploadAsync(client, contact, name, bytes);

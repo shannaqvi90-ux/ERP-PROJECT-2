@@ -90,6 +90,63 @@ public sealed class AttachmentGateTests(GateFixture fixture)
         Assert.True(checks >= Ratchet.Min("rules.attachmentChecks"), $"{checks} attachment checks; ratchet minimum {Ratchet.Min("rules.attachmentChecks")}");
     }
 
+    /// <summary>Every kind of record that takes files is wired on the screen as well (p11 round 4, owner direction: files on every record, not
+    /// only contacts): the web's table of kinds (RecordFiles.tsx) names the same permissions and the record's screen as the server's
+    /// registration, the kind's label has English and Arabic text, and the kind is an audited kind of record (its history shows its files).</summary>
+    [Fact]
+    public void Every_kind_of_record_with_files_is_wired_in_the_web_with_the_same_permissions_and_a_label_in_both_languages()
+    {
+        var catalog = fixture.Env.Factory.Services.GetRequiredService<ModuleCatalog>();
+        var source = File.ReadAllText(Repo.PathOf("web", "src", "modules", "attachments", "RecordFiles.tsx"));
+        var kinds = Regex.Matches(source, "\"([a-z_]+\\.[a-z_]+)\": \\{ read: \"([a-z_.]+)\", write: \"([a-z_.]+)\" \\}").ToDictionary(m => m.Groups[1].Value, m => (Read: m.Groups[2].Value, Write: m.Groups[3].Value));
+        var routes = Regex.Matches(source, "\"([a-z_]+\\.[a-z_]+)\": \"(/[a-z/_-]+)\"").ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+        var strings = new Dictionary<string, HashSet<string>> { ["en"] = [], ["ar"] = [] };
+        foreach (var language in strings.Keys)
+        {
+            foreach (var file in Directory.EnumerateFiles(Repo.PathOf("web", "src", "modules"), language + ".json", SearchOption.AllDirectories))
+            {
+                foreach (var key in System.Text.Json.JsonDocument.Parse(File.ReadAllText(file)).RootElement.EnumerateObject().Select(p => p.Name))
+                {
+                    strings[language].Add(key);
+                }
+            }
+        }
+        var problems = new List<string>();
+        foreach (var kind in catalog.AttachmentRecordTypes)
+        {
+            if (!kinds.TryGetValue(kind.Table, out var web))
+            {
+                problems.Add($"{kind.Table}: registered on the server but not in the web's attachmentKinds (no paperclip, no files panel)");
+                continue;
+            }
+            if (web.Read != kind.ReadPermission || web.Write != kind.WritePermission)
+            {
+                problems.Add($"{kind.Table}: the web names {web.Read}/{web.Write}, the server {kind.ReadPermission}/{kind.WritePermission}");
+            }
+            var audited = catalog.FindAuditRecordType(kind.Table);
+            if (audited is null)
+            {
+                problems.Add($"{kind.Table}: not an audited kind of record, its files' history would show nowhere");
+            }
+            else if (audited.Route is null || !routes.TryGetValue(kind.Table, out var route) || audited.Route.Replace("/{id}", "") != route)
+            {
+                problems.Add($"{kind.Table}: the web's record route ({routes.GetValueOrDefault(kind.Table)}) is not the audit route ({audited.Route})");
+            }
+            foreach (var (language, keys) in strings)
+            {
+                if (!keys.Contains(kind.LabelKey))
+                {
+                    problems.Add($"{kind.Table}: label '{kind.LabelKey}' has no {language} text");
+                }
+            }
+        }
+        foreach (var extra in kinds.Keys.Where(k => !catalog.AttachmentRecordTypes.Any(t => t.Table == k)))
+        {
+            problems.Add($"{extra}: in the web's attachmentKinds but not registered on the server");
+        }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
     [Fact]
     public void Only_the_store_touches_the_file_system_and_it_builds_paths_only_from_names_it_made()
     {
