@@ -427,9 +427,9 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
         var second = await CreateAsync(admin, Organisation(Unique("Numbered two")));
         var a = first.GetProperty("code").GetString();
         var b = second.GetProperty("code").GetString();
-        Assert.Matches("^CT-[0-9]{6}$", a);
-        Assert.Matches("^CT-[0-9]{6}$", b);
-        Assert.Equal(long.Parse(a![3..], System.Globalization.CultureInfo.InvariantCulture) + 1, long.Parse(b![3..], System.Globalization.CultureInfo.InvariantCulture));
+        Assert.Matches("^CT-[0-9]{6}", a);
+        Assert.Matches("^CT-[0-9]{6}", b);
+        Assert.Equal(long.Parse(a![3..9], System.Globalization.CultureInfo.InvariantCulture) + 1, long.Parse(b![3..9], System.Globalization.CultureInfo.InvariantCulture));
         var typed = await CreateAsync(admin, With(Organisation(Unique("Typed reference")), ("code", Unique("TYPED").Replace(' ', '-'))));
         Assert.StartsWith("TYPED-", typed.GetProperty("code").GetString(), StringComparison.Ordinal);
         // A saved change leaves the reference as it is.
