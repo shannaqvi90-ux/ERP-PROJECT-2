@@ -18,6 +18,12 @@ type Plan = {
   retentionUntil: string | null;
 };
 
+/** Bytes as gigabytes with two decimals, as a decimal string (whole-number arithmetic: no floating point). */
+function gigabytes(bytes: number): string {
+  const hundredths = (BigInt(Math.round(bytes)) * 100n) / 1073741824n;
+  return `${hundredths / 100n}.${String(hundredths % 100n).padStart(2, "0")}`;
+}
+
 /** The workspace's modules, its plan and its use against the plan's limits (read only: an operator changes them). */
 export function PlanPage() {
   const { t, language, format } = useI18n();
@@ -44,7 +50,7 @@ export function PlanPage() {
   if (failed) return <p role="alert">{t("platform.plan.failed")}</p>;
   if (!modules || !plan) return <SkeletonRows label={t("platform.plan.loading")} />;
   const name = (m: { nameEn: string; nameAr: string }) => (language === "ar" ? m.nameAr : m.nameEn);
-  const amount = (limit: string, value: number) => (limit === "storage" ? t("platform.limit.storageValue", { size: format.decimal((value / 1073741824).toFixed(2), 2) }) : format.number(value));
+  const amount = (limit: string, value: number) => (limit === "storage" ? t("platform.limit.storageValue", { size: format.decimal(gigabytes(value), 2) }) : format.number(value));
   const switchable = modules.filter((m) => !m.core);
   const core = modules.filter((m) => m.core);
 

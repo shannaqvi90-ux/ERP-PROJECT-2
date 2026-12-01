@@ -47,7 +47,7 @@ public static class PlanLimitProblems
 {
     /// <summary>The 403 answer for a refusal, in the request's language (<c>plan.limit.users</c>, <c>plan.limit.storage</c>).</summary>
     public static ProblemHttpResult Result(HttpContext http, LimitRefusal refusal) =>
-        Problems.Result(http, StatusCodes.Status403Forbidden, "plan.limit." + refusal.Limit, null, refusal.Max, refusal.Used);
+        Problems.Result(http, StatusCodes.Status403Forbidden, refusal.Limit == PlanLimit.Users ? "plan.limit.users" : "plan.limit.storage", null, refusal.Max, refusal.Used);
 }
 
 public static class PlanChecks

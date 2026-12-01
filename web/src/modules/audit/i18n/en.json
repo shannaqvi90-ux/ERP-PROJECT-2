@@ -417,5 +417,12 @@
   "audit.field.licence_valid_until": "Licence valid until",
   "audit.field.licence_grace_days": "Licence grace period (days)",
   "audit.field.title": "Title",
-  "audit.field.body": "Note"
+  "audit.field.body": "Note",
+  "audit.kind.platform.tenant_plans": "Plan",
+  "audit.kind.demo.notes": "Team note",
+  "audit.choice.platform.tenant_plans.source.licence": "Licence file",
+  "audit.choice.platform.tenant_plans.source.operator": "Chosen by the platform operator",
+  "audit.choice.platform.tenant_plans.state.active": "Active",
+  "audit.choice.platform.tenant_plans.state.closing": "Closed, data kept",
+  "audit.choice.platform.tenant_plans.state.suspended": "Suspended"
 }

@@ -9,7 +9,6 @@ using Erp.Modules.Platform.Plans;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Npgsql;
 
 namespace Erp.Modules.Platform;
 
@@ -86,24 +85,42 @@ internal static partial class PlatformCommand
         var code = Required(options, "code").Trim().ToLowerInvariant();
         var operatorName = Operator(options);
         var id = await FindAsync(services, code, cancellationToken) ?? throw new CommandException($"no workspace with code '{code}'.");
-        await using var scope = services.CreateAsyncScope();
-        var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
-        session.CorrelationId = $"operator:{operatorName}:platform-{action}";
-        await session.BeginAsync(id, null, "system", cancellationToken);
         try
         {
-            var message = await change(scope.ServiceProvider.GetRequiredService<PlanService>(), scope.ServiceProvider.GetRequiredService<IConfiguration>());
-            await session.CommitAsync(cancellationToken);
+            var message = await InTenantAsync(services, id, $"operator:{operatorName}:platform-{action}", commit: true,
+                async scope => await change(scope.GetRequiredService<PlanService>(), scope.GetRequiredService<IConfiguration>()), cancellationToken);
             Console.WriteLine($"Workspace '{code}': {message}");
             return 0;
         }
         catch (PlatformException refusal)
         {
-            await session.RollbackAsync(CancellationToken.None);
             var strings = services.GetRequiredService<StringCatalog>();
             await Console.Error.WriteLineAsync($"platform {action}: {strings.Get("problem.platform." + refusal.Code, Languages.English, refusal.Args)}");
             await Console.Error.WriteLineAsync($"platform {action}: {strings.Get("problem.platform." + refusal.Code, Languages.Arabic, refusal.Args)}");
             return 1;
+        }
+    }
+
+    /// <summary>Runs <paramref name="work"/> as system work bound to one workspace (row-level security and the audit trail apply);
+    /// committed when <paramref name="commit"/>, else only read.</summary>
+    private static async Task<T> InTenantAsync<T>(IServiceProvider services, Guid tenantId, string correlation, bool commit, Func<IServiceProvider, Task<T>> work, CancellationToken cancellationToken)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
+        session.CorrelationId = correlation;
+        await session.BeginAsync(tenantId, null, "system", cancellationToken);
+        try
+        {
+            var result = await work(scope.ServiceProvider);
+            if (commit)
+            {
+                await session.CommitAsync(cancellationToken);
+            }
+            else
+            {
+                await session.RollbackAsync(CancellationToken.None);
+            }
+            return result;
         }
         catch
         {
@@ -124,21 +141,11 @@ internal static partial class PlatformCommand
     private static async Task<int> ListAsync(IServiceProvider services, CancellationToken cancellationToken)
     {
         var tenants = await services.GetRequiredService<IOperatorTenantDirectory>().ListAsync(cancellationToken);
-        var plans = new Dictionary<Guid, (string State, string Plan, string Modules)>();
-        await using (var connection = await OpenAdminAsync(services, cancellationToken))
-        await using (var command = new NpgsqlCommand("SELECT tenant_id, state, plan_key, array_to_string(modules, ',') FROM platform.tenant_plans", connection))
-        await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
-        {
-            while (await reader.ReadAsync(cancellationToken))
-            {
-                plans[reader.GetGuid(0)] = (reader.GetString(1), reader.GetString(2), reader.GetString(3));
-            }
-        }
         Console.WriteLine("code\tstate\tplan\tmodules");
         foreach (var (id, code, _) in tenants)
         {
-            var (state, plan, modules) = plans.GetValueOrDefault(id, ("active", "none", ""));
-            Console.WriteLine($"{code}\t{state}\t{plan}\t{modules}");
+            var plan = await InTenantAsync(services, id, "operator:list:platform-list", commit: false, async scope => await scope.GetRequiredService<PlanService>().GetAsync(cancellationToken), cancellationToken);
+            Console.WriteLine($"{code}\t{plan.State}\t{plan.PlanKey}\t{string.Join(",", plan.Modules)}");
         }
         return 0;
     }
@@ -184,17 +191,6 @@ internal static partial class PlatformCommand
 
     private static Task<Guid?> FindAsync(IServiceProvider services, string code, CancellationToken cancellationToken) =>
         services.GetRequiredService<IOperatorTenantDirectory>().FindAsync(code, cancellationToken);
-
-    private static async Task<NpgsqlConnection> OpenAdminAsync(IServiceProvider services, CancellationToken cancellationToken)
-    {
-        var configuration = services.GetRequiredService<IConfiguration>();
-        var admin = configuration.GetConnectionString(ConnectionNames.Admin)
-                    ?? throw new CommandException("needs ConnectionStrings:Admin (the database administrator connection); run it through ./erp platform.");
-        var app = new NpgsqlConnectionStringBuilder(configuration.GetConnectionString(ConnectionNames.App));
-        var connection = new NpgsqlConnection(new NpgsqlConnectionStringBuilder(admin) { Database = app.Database }.ConnectionString);
-        await connection.OpenAsync(cancellationToken);
-        return connection;
-    }
 
     private static string Operator(IReadOnlyDictionary<string, string> options)
     {

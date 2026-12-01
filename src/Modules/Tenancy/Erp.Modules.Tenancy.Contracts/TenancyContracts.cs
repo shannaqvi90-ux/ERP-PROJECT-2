@@ -23,7 +23,7 @@ public interface ITenantLifecycle
 }
 
 /// <summary>Finds workspaces across tenants for platform operators' commands. Needs the database administrator
-/// connection (<c>ConnectionStrings:Admin</c>), which only the operator's command line has, never the web application.</summary>
+/// connection, which only the operator's command line has, never the web application.</summary>
 public interface IOperatorTenantDirectory
 {
     /// <summary>The id of the workspace with this code, or null.</summary>
