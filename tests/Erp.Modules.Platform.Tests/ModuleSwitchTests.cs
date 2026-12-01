@@ -126,6 +126,22 @@ public sealed class ModuleSwitchTests(PlatformFixture fixture)
     }
 
     [Fact]
+    public async Task A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started()
+    {
+        using var off = await fixture.Env.SignInAsync(fixture.Email(fixture.B));
+        var (_, types) = await SendAsync(off, HttpMethod.Get, "/api/jobs/types");
+        Assert.DoesNotContain(types.EnumerateArray(), t => t.GetProperty("key").GetString() == "demo.digest");
+        var (status, body) = await SendAsync(off, HttpMethod.Post, "/api/jobs/jobs", new { type = "demo.digest" });
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal("validation", Code(body));
+        using var on = await fixture.Env.SignInAsync(fixture.Email(fixture.A));
+        var (_, onTypes) = await SendAsync(on, HttpMethod.Get, "/api/jobs/types");
+        Assert.Contains(onTypes.EnumerateArray(), t => t.GetProperty("key").GetString() == "demo.digest");
+        var (started, _) = await SendAsync(on, HttpMethod.Post, "/api/jobs/jobs", new { type = "demo.digest" });
+        Assert.Equal(HttpStatusCode.Created, started);
+    }
+
+    [Fact]
     public async Task The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module()
     {
         var core = await Assert.ThrowsAsync<PlatformException>(() => fixture.OperateAsync(fixture.B, services => services.GetRequiredService<PlanService>().SetModuleAsync("contacts", true, CancellationToken.None)));
