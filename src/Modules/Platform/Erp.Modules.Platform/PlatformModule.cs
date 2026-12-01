@@ -32,6 +32,7 @@ public sealed class PlatformModule : ErpModule
         module.DbContext<PlatformDbContext>();
         module.Services.AddScoped<TenantPlanSource>();
         module.Services.AddScoped<ITenantPlanSource>(sp => sp.GetRequiredService<TenantPlanSource>());
+        module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<TenantPlanSource>());
         module.Services.AddScoped<IPlanLimits, PlanLimits>();
         module.Services.AddSingleton<PlanCatalog>();
         module.Services.AddScoped<IPlanUsageReader, PlanUsageReader>();
