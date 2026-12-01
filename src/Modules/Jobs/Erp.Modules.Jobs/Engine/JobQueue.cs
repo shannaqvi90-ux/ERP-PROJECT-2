@@ -9,12 +9,12 @@ namespace Erp.Modules.Jobs.Engine;
 /// <see cref="IJobQueue"/>: jobs are rows of <c>jobs.jobs</c> written through the caller's own unit
 /// of work (the request's or the module's), so they exist only if that unit commits.
 /// </summary>
-internal sealed class JobQueue(JobsDbContext db, IJobTypes types, StringCatalog strings, TimeProvider clock) : IJobQueue
+internal sealed class JobQueue(JobsDbContext db, IJobTypes types, StringCatalog strings, TimeProvider clock, Erp.Kernel.Modules.ModuleSwitchState switches) : IJobQueue
 {
     public async Task<JobTicket> EnqueueAsync(JobRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var type = types.Find(request.Type ?? "") ?? throw new JobRequestException("unknownType", $"'{request.Type}' is not a registered kind of job.");
+        var type = await types.FindOnAsync(switches, request.Type ?? "", cancellationToken) ?? throw new JobRequestException("unknownType", $"'{request.Type}' is not a registered kind of job.");
         var payload = SerializePayload(request.Payload);
         var now = clock.GetUtcNow();
         if (request.RunAt is { } far && far > now + JobsLimits.FarthestRunAt)

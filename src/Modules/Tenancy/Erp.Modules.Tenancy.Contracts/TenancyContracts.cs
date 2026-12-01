@@ -15,6 +15,24 @@ public interface ITenantDirectory
     Task<TenantInfo?> GetCurrentAsync(CancellationToken cancellationToken);
 }
 
+/// <summary>Stops and restarts every sign-in and session of the tenant the unit of work is bound to
+/// (the platform module's suspend, close and reactivate use it).</summary>
+public interface ITenantLifecycle
+{
+    Task SetSuspendedAsync(bool suspended, CancellationToken cancellationToken);
+}
+
+/// <summary>Finds workspaces across tenants for platform operators' commands. Needs the database administrator
+/// connection (<c>ConnectionStrings:Admin</c>), which only the operator's command line has, never the web application.</summary>
+public interface IOperatorTenantDirectory
+{
+    /// <summary>The id of the workspace with this code, or null.</summary>
+    Task<Guid?> FindAsync(string code, CancellationToken cancellationToken);
+
+    /// <summary>Every workspace's id, code and name, by code.</summary>
+    Task<IReadOnlyList<(Guid Id, string Code, string NameEn)>> ListAsync(CancellationToken cancellationToken);
+}
+
 /// <summary>Public facts about a company other modules may use (for example the base currency
 /// amounts are converted to, or the fiscal year a posting falls in).</summary>
 public sealed record CompanyInfo(

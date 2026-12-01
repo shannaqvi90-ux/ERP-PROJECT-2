@@ -36,6 +36,8 @@ public sealed class TenancyModule : ErpModule
         module.DbContext<TenancyDbContext>();
         module.Services.AddScoped<TenantDirectory>();
         module.Services.AddScoped<ITenantDirectory>(sp => sp.GetRequiredService<TenantDirectory>());
+        module.Services.AddScoped<ITenantLifecycle, TenantLifecycle>();
+        module.Services.AddSingleton<IOperatorTenantDirectory, Provisioning.OperatorTenantDirectory>();
         module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<TenantDirectory>());
         module.Services.AddScoped<ICompanyDirectory, CompanyDirectory>();
         module.Services.AddScoped<IBranchDirectory, BranchDirectory>();
@@ -520,6 +522,16 @@ public sealed class TenancyBranchScope
 
     /// <summary>True when the user holds every branch of the company.</summary>
     public bool HoldsEveryBranch(Guid companyId) => !LimitedCompanyIds.Contains(companyId);
+}
+
+internal sealed class TenantLifecycle(TenancyDbContext db) : ITenantLifecycle
+{
+    public async Task SetSuspendedAsync(bool suspended, CancellationToken cancellationToken)
+    {
+        var tenant = await db.Tenants.SingleAsync(cancellationToken);
+        tenant.Status = suspended ? TenantStatus.Suspended : TenantStatus.Active;
+        await db.SaveChangesAsync(cancellationToken);
+    }
 }
 
 /// <summary>The bound workspace, if it is active. Every authenticated request asks (the session

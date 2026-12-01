@@ -29,6 +29,7 @@ public sealed class IdentityModule : ErpModule
         module.DbContext<IdentityDbContext>();
         module.Services.AddOptions<AuthOptions>().Bind(module.Configuration.GetSection("Erp:Auth"));
         module.Services.AddScoped<ISessionResolver, SessionResolver>();
+        module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, ActiveUsersUsage>();
         module.Services.AddScoped<SessionGrants>();
         module.Services.AddScoped<ISessionPermissionScope>(sp => sp.GetRequiredService<SessionGrants>());
         module.Services.AddScoped<ISessionCompanyGrants>(sp => sp.GetRequiredService<SessionGrants>());
@@ -578,4 +579,13 @@ public sealed class AuthOptions
 
     /// <summary>Passkeys one user may hold.</summary>
     public int PasskeysPerUser { get; set; } = 20;
+}
+
+/// <summary>What the workspace uses of the plan's limit of active users (p17).</summary>
+internal sealed class ActiveUsersUsage(IdentityDbContext db) : Erp.Modules.Platform.Contracts.IPlanUsage
+{
+    public string Limit => Erp.Modules.Platform.Contracts.PlanLimit.Users;
+
+    public async Task<long> UsedAsync(CancellationToken cancellationToken) =>
+        await db.Users.AsNoTracking().CountAsync(u => u.IsActive, cancellationToken);
 }

@@ -1,0 +1,8 @@
+{
+  "module.demo": "Team notes",
+  "resource.demo.notes": "Team notes",
+  "permission.demo.notes.read": "Read team notes",
+  "permission.demo.notes.create": "Write team notes",
+  "job.type.demo.digest": "Count team notes",
+  "job.type.demo.digest.description": "Counts the team's notes and keeps the count as the job's result."
+}

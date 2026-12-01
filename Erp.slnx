@@ -51,6 +51,13 @@
     <Project Path="src/Modules/Reports/Erp.Modules.Reports.Contracts/Erp.Modules.Reports.Contracts.csproj" />
     <Project Path="src/Modules/Reports/Erp.Modules.Reports/Erp.Modules.Reports.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Platform/">
+    <Project Path="src/Modules/Platform/Erp.Modules.Platform.Contracts/Erp.Modules.Platform.Contracts.csproj" />
+    <Project Path="src/Modules/Platform/Erp.Modules.Platform/Erp.Modules.Platform.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Demo/">
+    <Project Path="src/Modules/Demo/Erp.Modules.Demo/Erp.Modules.Demo.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Tenancy/">
     <Project Path="src/Modules/Tenancy/Erp.Modules.Tenancy.Contracts/Erp.Modules.Tenancy.Contracts.csproj" />
     <Project Path="src/Modules/Tenancy/Erp.Modules.Tenancy/Erp.Modules.Tenancy.csproj" />

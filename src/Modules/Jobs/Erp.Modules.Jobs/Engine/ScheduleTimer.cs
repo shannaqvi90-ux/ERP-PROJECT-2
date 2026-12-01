@@ -20,10 +20,12 @@ internal sealed class ScheduleTimer(JobsDbContext db, JobTypes types, TimeProvid
     public static DateTimeOffset? Next(string cron, string? timeZone, DateTimeOffset after) =>
         CronSchedule.Parse(cron).NextAfter(after, ZoneOf(timeZone));
 
-    public async Task<int> QueueDueAsync(string? timeZone, CancellationToken cancellationToken)
+    public async Task<int> QueueDueAsync(string? timeZone, IReadOnlyList<string> offModules, CancellationToken cancellationToken)
     {
         var due = await db.Schedules.FromSqlRaw(
-                "SELECT *, xmin FROM jobs.schedules WHERE is_enabled AND next_run_at <= now() ORDER BY next_run_at LIMIT 20 FOR UPDATE SKIP LOCKED")
+                "SELECT *, xmin FROM jobs.schedules WHERE is_enabled AND next_run_at <= now() AND split_part(type, '.', 1) <> ALL(@off) ORDER BY next_run_at LIMIT 20 FOR UPDATE SKIP LOCKED",
+                // A module the tenant has off keeps its schedules untouched until it is on again (p17).
+                new Npgsql.NpgsqlParameter("off", offModules.ToArray()))
             .ToListAsync(cancellationToken);
         if (due.Count == 0)
         {
