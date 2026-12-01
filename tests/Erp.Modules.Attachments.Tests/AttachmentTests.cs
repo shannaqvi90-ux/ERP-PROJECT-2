@@ -63,8 +63,7 @@ internal static class Api
         return client.PostAsync(Root(contact), content, Cancel);
     }
 
-    /// <summary>Attaches a file to a record of any kind (<paramref name="root"/> is <c>/api/attachments/{table}</c>); returns the file's id,
-    /// or with <paramref name="expectCreated"/> false the raw response (as a <c>Task</c> of its own through the overload below).</summary>
+    /// <summary>Attaches a file to a record of any kind (<c>root</c> is <c>/api/attachments/{table}</c>); returns the file's id.</summary>
     public static async Task<Guid> UploadAnyAsync(HttpClient client, string root, Guid record, string name, byte[] bytes)
     {
         using var response = await UploadAnyAsync(client, root, record, name, bytes, expectCreated: false);
@@ -98,11 +97,18 @@ internal static class Api
     public static async Task<string> UserHoldingAsync(ErpTestEnvironment env, HttpClient admin, string local, params string[] permissions)
     {
         var email = $"{local}-{Guid.NewGuid().ToString("N")[..6]}@{env.TenantA.EmailDomain}";
-        var role = await admin.PostAsJsonAsync("/api/identity/roles", new { nameEn = "Files " + local, nameAr = "ملفات " + local, permissions }, Cancel);
+        var role = await admin.PostAsJsonAsync("/api/identity/roles", new { nameEn = "Files " + local + " " + email[..email.IndexOf('@')][^6..], nameAr = "ملفات " + local + " " + email[..email.IndexOf('@')][^6..], permissions }, Cancel);
         Assert.Equal(HttpStatusCode.Created, role.StatusCode);
         var roleId = (await role.Content.ReadFromJsonAsync<JsonElement>(Cancel)).GetProperty("id").GetGuid();
         var user = await admin.PostAsJsonAsync("/api/identity/users", new { email, displayName = "Files " + local, language = "en", password = ErpTestEnvironment.Password, roleIds = new[] { roleId } }, Cancel);
         Assert.Equal(HttpStatusCode.Created, user.StatusCode);
+        // Records of a company are seen by those who work in it: the user works in every company (contacts do not depend on it).
+        var userId = (await user.Content.ReadFromJsonAsync<JsonElement>(Cancel)).GetProperty("id").GetGuid();
+        var companies = (await admin.GetFromJsonAsync<JsonElement>("/api/tenancy/companies", Cancel)).GetProperty("items").EnumerateArray().Select(c => c.GetProperty("id").GetGuid()).ToList();
+        var version = (await admin.GetFromJsonAsync<JsonElement>($"/api/tenancy/access/{userId}", Cancel)).GetProperty("version").GetUInt32();
+        using var access = await admin.PutAsJsonAsync($"/api/tenancy/access/{userId}",
+            new { companies = companies.Select(c => new { companyId = c, allBranches = true, branchIds = Array.Empty<Guid>() }), version }, Cancel);
+        Assert.True(access.IsSuccessStatusCode, await access.Content.ReadAsStringAsync(Cancel));
         return email;
     }
 }
