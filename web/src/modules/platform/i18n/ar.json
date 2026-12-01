@@ -31,16 +31,5 @@
   "platform.modules.core": "مفعّلة دائمًا",
   "platform.modules.on": "مفعّلة",
   "platform.modules.off": "معطّلة",
-  "platform.record.plan": "الخطة",
-  "audit.field.plan_key": "الخطة",
-  "audit.field.modules": "الوحدات",
-  "audit.field.max_users": "عدد المستخدمين النشطين المسموح",
-  "audit.field.max_storage_bytes": "مساحة الملفات المسموحة (بايت)",
-  "audit.field.state": "الحالة",
-  "audit.field.closed_at": "أُغلقت في",
-  "audit.field.retention_until": "تُحفظ البيانات حتى",
-  "audit.field.licence_id": "الترخيص",
-  "audit.field.licence_holder": "صاحب الترخيص",
-  "audit.field.licence_valid_until": "الترخيص ساري حتى",
-  "audit.field.licence_grace_days": "مهلة السماح للترخيص (أيام)"
+  "platform.record.plan": "الخطة"
 }

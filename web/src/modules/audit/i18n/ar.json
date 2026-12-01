@@ -404,5 +404,18 @@
   "audit.field.rows_updated": "السجلات المحدّثة",
   "audit.choice.importexport.import_sessions.on_duplicate.create": "إضافتها كسجلات جديدة",
   "audit.choice.importexport.import_sessions.on_duplicate.skip": "استبعادها",
-  "audit.choice.importexport.import_sessions.on_duplicate.update": "تحديث السجل الموجود"
+  "audit.choice.importexport.import_sessions.on_duplicate.update": "تحديث السجل الموجود",
+  "audit.field.plan_key": "الخطة",
+  "audit.field.modules": "الوحدات",
+  "audit.field.max_users": "عدد المستخدمين النشطين المسموح",
+  "audit.field.max_storage_bytes": "مساحة الملفات المسموحة (بايت)",
+  "audit.field.state": "الحالة",
+  "audit.field.closed_at": "أُغلقت في",
+  "audit.field.retention_until": "تُحفظ البيانات حتى",
+  "audit.field.licence_id": "الترخيص",
+  "audit.field.licence_holder": "صاحب الترخيص",
+  "audit.field.licence_valid_until": "الترخيص ساري حتى",
+  "audit.field.licence_grace_days": "مهلة السماح للترخيص (أيام)",
+  "audit.field.title": "العنوان",
+  "audit.field.body": "الملاحظة"
 }

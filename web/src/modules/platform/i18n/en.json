@@ -31,16 +31,5 @@
   "platform.modules.core": "Always on",
   "platform.modules.on": "On",
   "platform.modules.off": "Off",
-  "platform.record.plan": "Plan",
-  "audit.field.plan_key": "Plan",
-  "audit.field.modules": "Modules",
-  "audit.field.max_users": "Active users allowed",
-  "audit.field.max_storage_bytes": "File storage allowed (bytes)",
-  "audit.field.state": "State",
-  "audit.field.closed_at": "Closed at",
-  "audit.field.retention_until": "Data kept until",
-  "audit.field.licence_id": "Licence",
-  "audit.field.licence_holder": "Licence holder",
-  "audit.field.licence_valid_until": "Licence valid until",
-  "audit.field.licence_grace_days": "Licence grace period (days)"
+  "platform.record.plan": "Plan"
 }
