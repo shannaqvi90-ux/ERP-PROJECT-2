@@ -256,7 +256,9 @@
     "rules.auditRecordTypesChecked": 17,
     "rules.auditFieldsNamed": 134,
     "rules.auditSecretsChecked": 3,
-    "rules.attachmentChecks": 5
+    "rules.attachmentChecks": 5,
+    "rules.exportCoveredTables": 34,
+    "rules.exportColumnsChecked": 100
   },
   "maximums": {
     "g1.securityDefinerFunctions": 2,

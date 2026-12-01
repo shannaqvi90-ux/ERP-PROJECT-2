@@ -86,6 +86,9 @@ public sealed class ModuleDescriptor
 
     /// <summary>The kinds of records of this module that a full tenant export writes (p14).</summary>
     public List<Erp.Kernel.ImportExport.ExportRecordType> ExportRecordTypes { get; } = [];
+
+    /// <summary>The tables of this module the full tenant export leaves out, each with its reviewed reason (p14).</summary>
+    public List<Erp.Kernel.ImportExport.ExportOmission> ExportOmissions { get; } = [];
 }
 
 /// <summary>A command-line verb a module adds to the host (<c>Erp.Host &lt;verb&gt; …</c>), for
@@ -422,6 +425,35 @@ public sealed class ModuleBuilder
         return this;
     }
 
+    /// <summary>Declare that a tenant-owned table of this module is left out of the full tenant export, and why (p14). A table is either
+    /// contributed with <see cref="ExportRecord"/> or omitted here; the coverage gate fails on any other.</summary>
+    public ModuleBuilder ExportOmitted(string table, string kind, string reason)
+    {
+        var problems = new List<string>();
+        if (!table.StartsWith(_descriptor.Schema + ".", StringComparison.Ordinal))
+        {
+            problems.Add($"export omission '{table}': must look like '{_descriptor.Schema}.table'");
+        }
+        if (!Erp.Kernel.ImportExport.ExportOmissionKinds.All.Contains(kind))
+        {
+            problems.Add($"export omission '{table}': the kind is one of {string.Join(", ", Erp.Kernel.ImportExport.ExportOmissionKinds.All)}");
+        }
+        if (reason.Trim().Length < 20)
+        {
+            problems.Add($"export omission '{table}': say why nothing is lost (at least a sentence)");
+        }
+        if (_descriptor.ExportOmissions.Any(o => o.Table == table) || _descriptor.ExportRecordTypes.Any(r => r.Table == table))
+        {
+            problems.Add($"export omission '{table}': the table is already contributed or omitted");
+        }
+        if (problems.Count > 0)
+        {
+            throw new InvalidOperationException(string.Join("\n", problems));
+        }
+        _descriptor.ExportOmissions.Add(new Erp.Kernel.ImportExport.ExportOmission(table, kind, reason));
+        return this;
+    }
+
     /// <summary>Register an attack the tenant-isolation gate runs against a surface that is not a
     /// plain HTTP data endpoint (exports, jobs, files).</summary>
     public ModuleBuilder IsolationProbe<TProbe>() where TProbe : class, IIsolationProbe
@@ -476,6 +508,9 @@ public sealed class ModuleCatalog
 
     /// <summary>Every kind of record a full tenant export writes (p14).</summary>
     public IEnumerable<Erp.Kernel.ImportExport.ExportRecordType> ExportRecordTypes => _modules.SelectMany(m => m.ExportRecordTypes);
+
+    /// <summary>Every tenant-owned table the full tenant export leaves out, with its reviewed reason (p14).</summary>
+    public IEnumerable<Erp.Kernel.ImportExport.ExportOmission> ExportOmissions => _modules.SelectMany(m => m.ExportOmissions);
 
     /// <summary>The registered kind of audited record of this <c>schema.table</c>, or null.</summary>
     public AuditRecordType? FindAuditRecordType(string table) => AuditRecordTypes.FirstOrDefault(r => r.Table == table);

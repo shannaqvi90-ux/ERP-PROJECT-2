@@ -81,6 +81,31 @@ public sealed record ExportRecordType(
     Func<IServiceProvider, CancellationToken, IAsyncEnumerable<ExportRecord>> Rows,
     string? CustomFieldRecord = null);
 
+/// <summary>
+/// A tenant-owned table a module deliberately leaves out of the full tenant export (p14), with the reason a reviewer accepted.
+/// Only three reasons are accepted: the table holds secrets (hashes, tokens), it is derived (rebuilt by a trigger from rows that are
+/// exported) or it is written by another path of the export (the attachments' files). The gate
+/// <c>TenantExportCoverageGateTests</c> fails when a table with a <c>tenant_id</c> is neither exported nor omitted here.
+/// </summary>
+/// <param name="Table"><c>schema.table</c> of the omitted table (the declaring module's schema).</param>
+/// <param name="Kind"><see cref="ExportOmissionKinds"/>.</param>
+/// <param name="Reason">One sentence: why nothing is lost by leaving it out.</param>
+public sealed record ExportOmission(string Table, string Kind, string Reason);
+
+public static class ExportOmissionKinds
+{
+    /// <summary>Holds credentials, hashes, keys or live sign-in state; never leaves the service.</summary>
+    public const string Secret = "secret";
+
+    /// <summary>Rebuilt by the database from rows that are exported.</summary>
+    public const string Derived = "derived";
+
+    /// <summary>Written by another path of the export (see the reason).</summary>
+    public const string WrittenElsewhere = "writtenElsewhere";
+
+    public static readonly IReadOnlyList<string> All = [Secret, Derived, WrittenElsewhere];
+}
+
 /// <summary>What the import does with rows that match a record already there.</summary>
 public static class ImportOnDuplicate
 {
