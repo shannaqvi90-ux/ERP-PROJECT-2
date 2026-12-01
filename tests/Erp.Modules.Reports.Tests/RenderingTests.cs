@@ -596,7 +596,12 @@ public sealed class RenderingTests(FontsFixture fixture) : IClassFixture<FontsFi
     [Fact]
     public void Csv_writes_an_international_phone_number_as_it_is_and_still_defuses_other_text_starting_with_a_plus()
     {
-        var text = Encoding.UTF8.GetString(Exports.Csv(Sample("en", 4, grouped: false)));
+        var sample = Sample("en", 2, grouped: false);
+        var rows = sample.Groups.Select(g => g with
+        {
+            Rows = [new ReportDocumentRow([new ReportCell("+971 4 555 0142", "+971 4 555 0142"), new ReportCell("+1+cmd|' /C calc'!A0", "+1+cmd|' /C calc'!A0"), new ReportCell("1", "1")])],
+        }).ToList();
+        var text = Encoding.UTF8.GetString(Exports.Csv(sample with { Groups = rows }));
         Assert.Contains("+971 4 555 0142", text, StringComparison.Ordinal);
         Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
         Assert.Contains("'+1+cmd|", text, StringComparison.Ordinal);
@@ -783,8 +788,7 @@ public sealed class RenderingTests(FontsFixture fixture) : IClassFixture<FontsFi
         }
         var data = Enumerable.Range(1, rows).Select(i => new ReportDocumentRow(
             [
-                new ReportCell(i == 2 ? "=HYPERLINK(1)" : i == 3 ? "+971 4 555 0142" : i == 4 ? "+1+cmd|' /C calc'!A0" : $"C{i:000}",
-                    i == 2 ? "=HYPERLINK(1)" : i == 3 ? "+971 4 555 0142" : i == 4 ? "+1+cmd|' /C calc'!A0" : $"C{i:000}"),
+                new ReportCell(i == 2 ? "=HYPERLINK(1)" : $"C{i:000}", i == 2 ? "=HYPERLINK(1)" : $"C{i:000}"),
                 new ReportCell("Al Noor Trading LLC", i == 1 ? "Al Noor Trading LLC" : ar ? $"الصف {i}" : $"Row {i}"),
                 new ReportCell("1234.50", f.Decimal(1234.5m, 2)),
                 .. Enumerable.Range(3, Math.Max(0, columns - 3)).Select(c => new ReportCell("x", $"A rather long value number {c} for the column")),

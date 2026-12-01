@@ -403,6 +403,21 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
     }
 
     [Fact]
+    public async Task The_english_list_export_names_a_contact_that_has_only_an_arabic_name_and_writes_phone_numbers_as_they_are()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var arabic = "مؤسسة النخيل " + new string(Guid.NewGuid().ToString("N")[..6].Select(c => (char)('ا' + (c % 20))).ToArray());
+        var contact = new Dictionary<string, object?>(Organisation("", arabic)) { ["phone"] = "+971 4 555 0142" };
+        await CreateAsync(admin, contact);
+        var csv = await admin.GetAsync($"/api/reports/lists/contacts.contacts?format=csv&language=en&search={Uri.EscapeDataString(arabic)}", Cancel);
+        Assert.Equal(HttpStatusCode.OK, csv.StatusCode);
+        var text = await csv.Content.ReadAsStringAsync(Cancel);
+        Assert.Contains(arabic, text, StringComparison.Ordinal);
+        Assert.Contains("+971 4 555 0142", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Each_gate_workspace_is_seeded_with_its_own_named_and_generated_contacts()
     {
         foreach (var tenant in new[] { Env.TenantA, Env.TenantB })
