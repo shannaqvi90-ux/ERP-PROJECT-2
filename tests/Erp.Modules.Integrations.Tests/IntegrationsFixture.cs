@@ -68,7 +68,8 @@ public sealed class IntegrationsFixture : IAsyncLifetime
         {
             command.Parameters.AddWithValue(name, value);
         }
-        return (T)(await command.ExecuteScalarAsync())!;
+        var scalar = (await command.ExecuteScalarAsync())!;
+        return scalar is DateTime moment && typeof(T) == typeof(DateTimeOffset) ? (T)(object)new DateTimeOffset(DateTime.SpecifyKind(moment, DateTimeKind.Utc)) : (T)scalar;
     }
 
     public async Task ExecuteAsync(string sql, params (string Name, object Value)[] parameters)

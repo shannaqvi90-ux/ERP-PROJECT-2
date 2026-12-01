@@ -27,7 +27,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
 
     private static async Task<Guid> CreateContactAsync(HttpClient client, string name)
     {
-        var response = await client.PostAsJsonAsync("/api/contacts/contacts", new { kind = "organisation", nameEn = name, nameAr = "شركة " + name }, Cancel);
+        var response = await client.PostAsJsonAsync("/api/contacts/contacts", new { kind = "organisation", nameEn = name, nameAr = "شركة " + name, country = "AE", defaultCurrency = "AED" }, Cancel);
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync(Cancel));
         return (await IntegrationsFixture.Json(response)).GetProperty("id").GetGuid();
     }
@@ -84,7 +84,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         Assert.Empty(receiver.Requests);
 
         var read = await IntegrationsFixture.Json(await admin.GetAsync($"/api/contacts/contacts/{contact}", Cancel));
-        var update = await admin.PutAsJsonAsync($"/api/contacts/contacts/{contact}", new { kind = "organisation", nameEn = read.GetProperty("nameEn").GetString() + " Ltd", nameAr = read.GetProperty("nameAr").GetString(), version = read.GetProperty("version").GetUInt32() }, Cancel);
+        var update = await admin.PutAsJsonAsync($"/api/contacts/contacts/{contact}", new { kind = "organisation", nameEn = read.GetProperty("nameEn").GetString() + " Ltd", nameAr = read.GetProperty("nameAr").GetString(), country = "AE", defaultCurrency = "AED", version = read.GetProperty("version").GetUInt32() }, Cancel);
         Assert.Equal(HttpStatusCode.OK, update.StatusCode);
         await fixture.RunJobsAsync();
         Assert.Single(receiver.Requests);
@@ -94,7 +94,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var off = await admin.PutAsJsonAsync($"/api/integrations/webhooks/{hook}", new { webhookName = webhook.GetProperty("webhookName").GetString(), url = webhook.GetProperty("url").GetString(), events = new[] { "contacts.contact.updated" }, isActive = false, version = webhook.GetProperty("version").GetUInt32() }, Cancel);
         Assert.Equal(HttpStatusCode.OK, off.StatusCode);
         var again = await IntegrationsFixture.Json(await admin.GetAsync($"/api/contacts/contacts/{contact}", Cancel));
-        await admin.PutAsJsonAsync($"/api/contacts/contacts/{contact}", new { kind = "organisation", nameEn = again.GetProperty("nameEn").GetString() + "!", nameAr = again.GetProperty("nameAr").GetString(), version = again.GetProperty("version").GetUInt32() }, Cancel);
+        await admin.PutAsJsonAsync($"/api/contacts/contacts/{contact}", new { kind = "organisation", nameEn = again.GetProperty("nameEn").GetString() + "!", nameAr = again.GetProperty("nameAr").GetString(), country = "AE", defaultCurrency = "AED", version = again.GetProperty("version").GetUInt32() }, Cancel);
         await fixture.RunJobsAsync();
         Assert.Single(receiver.Requests);
         Assert.Equal(HttpStatusCode.Conflict, (await admin.PostAsync($"/api/integrations/webhooks/{hook}/ping", null, Cancel)).StatusCode);
@@ -279,7 +279,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var codes = currencies.GetProperty("items").EnumerateArray().Select(c => c.GetProperty("code").GetString()!).ToList();
         var (from, to) = (codes.First(c => c != "AED"), "AED");
         var date = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-Random.Shared.Next(4000, 9000)).ToString("yyyy-MM-dd");
-        var created = await admin.PostAsJsonAsync("/api/currency/rates", new { baseCurrency = from, quoteCurrency = to, rateDate = date, rate = "3.6725" }, Cancel);
+        var created = await admin.PostAsJsonAsync("/api/currency/rates", new { currency = from, quoteCurrency = to, rateDate = date, rate = "3.6725" }, Cancel);
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync(Cancel));
         var id = (await IntegrationsFixture.Json(created)).GetProperty("id").GetGuid();
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"/api/currency/rates/{id}", Cancel)).StatusCode);
