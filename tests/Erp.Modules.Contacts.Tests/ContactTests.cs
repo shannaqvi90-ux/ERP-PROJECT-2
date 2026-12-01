@@ -418,4 +418,25 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
             }
         }
     }
+
+    [Fact]
+    public async Task A_new_contact_without_a_reference_gets_the_next_number_of_the_companys_contacts_sequence_and_a_typed_one_is_kept()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var first = await CreateAsync(admin, Organisation(Unique("Numbered one")));
+        var second = await CreateAsync(admin, Organisation(Unique("Numbered two")));
+        var a = first.GetProperty("code").GetString();
+        var b = second.GetProperty("code").GetString();
+        Assert.Matches("^CT-[0-9]{6}$", a);
+        Assert.Matches("^CT-[0-9]{6}$", b);
+        Assert.Equal(long.Parse(a![3..], System.Globalization.CultureInfo.InvariantCulture) + 1, long.Parse(b![3..], System.Globalization.CultureInfo.InvariantCulture));
+        var typed = await CreateAsync(admin, With(Organisation(Unique("Typed reference")), ("code", Unique("TYPED").Replace(' ', '-'))));
+        Assert.StartsWith("TYPED-", typed.GetProperty("code").GetString(), StringComparison.Ordinal);
+        // A saved change leaves the reference as it is.
+        var edit = Editable(first);
+        edit["jobTitle"] = null;
+        edit["notes"] = "changed";
+        using var put = await admin.PutAsJsonAsync($"/api/contacts/contacts/{first.GetProperty("id").GetGuid()}", edit, Cancel);
+        Assert.Equal(a, (await Json(put)).GetProperty("code").GetString());
+    }
 }

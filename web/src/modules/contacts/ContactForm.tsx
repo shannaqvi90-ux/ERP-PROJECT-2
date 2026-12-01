@@ -442,7 +442,7 @@ function DuplicateWarning({ draft, except, onOpen, active }: { draft: Draft; exc
               {contactName(d, language)}
             </a>{" "}
             <span className="muted">
-              {[d.code, d.isActive ? null : t("contacts.status.archived"), d.matches.map((m) => t(`contacts.duplicates.match.${m}`)).join(", ")]
+              {[d.code, d.isActive ? null : t("contacts.status.archived"), d.matches.map((m) => t(`contacts.duplicates.match.${m}`)).join(language === "ar" ? "\u060C " : ", ")]
                 .filter(Boolean)
                 .join(" · ")}
             </span>
