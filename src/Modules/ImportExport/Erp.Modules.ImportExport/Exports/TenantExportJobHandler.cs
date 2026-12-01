@@ -217,11 +217,15 @@ internal sealed class TenantExportJobHandler : IJobHandler
         "manifest.json lists every file with its columns, record count and SHA-256 checksum.\r\n" +
         $"data/ holds one {format.ToUpperInvariant()} file per kind of record (named schema.table); the workspace's custom fields are the columns that start with custom.\r\n" +
         "attachments/ holds the attached files; data/attachments." + format + " says which record each belongs to.\r\n" +
+        "data/audit.entries holds the audit trail: who changed what, and when, field by field (the changes column is JSON). data/numbering.counters and data/numbering.issued_numbers hold the document number counters and every number issued.\r\n" +
+        "Left out on purpose: password hashes, sign-in sessions, passkeys and sign-in attempt counters (secrets), and copies of earlier exports.\r\n" +
         "All text is UTF-8. Dates are ISO 8601. Amounts are plain decimals; their currency, exchange rate and base-currency amount are in neighbouring columns.\r\n\r\n" +
         "تصدير كامل لمساحة العمل\r\n======================\r\n" +
         "يسرد manifest.json كل ملف مع أعمدته وعدد سجلاته ورمز SHA-256.\r\n" +
         $"يحوي المجلد data ملف {format.ToUpperInvariant()} واحدًا لكل نوع من السجلات (باسم schema.table)، والحقول المخصصة هي الأعمدة التي تبدأ بـ custom.\r\n" +
         "يحوي المجلد attachments الملفات المرفقة، ويبيّن data/attachments." + format + " السجل الذي يخص كل ملف.\r\n" +
+        "يحوي data/audit.entries سجل التدقيق: من غيّر ماذا ومتى حقلًا بحقل (عمود changes بصيغة JSON). ويحوي data/numbering.counters عدادات الترقيم وdata/numbering.issued_numbers كل رقم صدر.\r\n" +
+        "مستبعد عمدًا: تجزئات كلمات المرور وجلسات الدخول ومفاتيح المرور وعدادات محاولات الدخول (أسرار)، ونسخ التصديرات السابقة.\r\n" +
         "كل النصوص بترميز UTF-8 والتواريخ بصيغة ISO 8601 والمبالغ أعداد عشرية عادية وعملتها وسعر الصرف والمبلغ بالعملة الأساسية في الأعمدة المجاورة.\r\n";
 
     private static async Task<long> WriteRecordsAsync(ExportRecordType type, IReadOnlyList<string> columns, IReadOnlyList<CustomFieldInfo> custom, ICustomFields? customFields,

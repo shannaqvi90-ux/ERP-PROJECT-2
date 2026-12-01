@@ -21,7 +21,7 @@
     "rules.npmLockfilesChecked": 3,
     "suite.dotnetTests": 1249,
     "suite.webUnitTests": 850,
-    "suite.e2eTests": 192,
+    "suite.e2eTests": 193,
     "g1.victimValues": 190,
     "g1.parameterAttacks": 65000,
     "g1.bodyValueAttacks": 20000,
@@ -256,7 +256,9 @@
     "rules.auditRecordTypesChecked": 17,
     "rules.auditFieldsNamed": 134,
     "rules.auditSecretsChecked": 3,
-    "rules.attachmentChecks": 5
+    "rules.attachmentChecks": 5,
+    "rules.exportCoveredTables": 34,
+    "rules.exportColumnsChecked": 100
   },
   "maximums": {
     "g1.securityDefinerFunctions": 2,

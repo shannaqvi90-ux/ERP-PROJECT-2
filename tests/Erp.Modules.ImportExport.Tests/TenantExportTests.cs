@@ -109,7 +109,7 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
         var manifest = JsonDocument.Parse(Text(zip, "manifest.json")).RootElement;
         var files = manifest.GetProperty("files").EnumerateArray().ToDictionary(f => f.GetProperty("recordType").GetString()!, f => f.GetProperty("records").GetInt64());
-        foreach (var table in new[] { "contacts.contacts", "identity.users", "identity.roles", "identity.user_roles", "tenancy.companies", "tenancy.branches", "currency.currencies", "currency.exchange_rates", "numbering.sequences", "customfields.definitions", "lists.saved_views", "attachments.files" })
+        foreach (var table in new[] { "contacts.contacts", "identity.users", "identity.roles", "identity.user_roles", "tenancy.companies", "tenancy.branches", "currency.currencies", "currency.exchange_rates", "numbering.sequences", "numbering.counters", "numbering.issued_numbers", "customfields.definitions", "lists.saved_views", "attachments.files" })
         {
             Assert.True(files.ContainsKey(table), $"the export has no file for {table}: {string.Join(", ", files.Keys)}");
         }
@@ -124,6 +124,42 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         // The roles' permissions come out as a JSON list, the exchange rates keep their rate and currency.
         Assert.Contains("[\"", Text(zip, "data/identity.roles.csv").Replace("\"\"", "\""));
         Assert.Contains("rate", Text(zip, "data/currency.exchange_rates.csv").Split("\r\n")[0], StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task A_full_export_holds_the_audit_trail_the_number_registers_and_the_workspace_settings_of_the_workspace_only()
+    {
+        using var admin = await AdminAsync();
+        long before;
+        await using (var check = await Env.OpenAdminAsync())
+        await using (var count = new Npgsql.NpgsqlCommand("SELECT count(*) FROM audit.entries WHERE tenant_id = @t", check))
+        {
+            count.Parameters.AddWithValue("t", Env.TenantA.Id);
+            before = (long)(await count.ExecuteScalarAsync(Cancel))!;
+        }
+        Assert.True(before > 0);
+        var export = await ExportAsync(admin);
+        using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
+        var manifest = JsonDocument.Parse(Text(zip, "manifest.json")).RootElement;
+        var files = manifest.GetProperty("files").EnumerateArray().ToDictionary(f => f.GetProperty("recordType").GetString()!, f => f);
+        foreach (var table in new[] { "audit.entries", "numbering.counters", "numbering.issued_numbers", "tenancy.tenants", "tenancy.user_workplaces", "jobs.jobs", "jobs.job_attempts", "jobs.schedules", "customfields.field_values", "importexport.import_sessions", "importexport.import_mappings" })
+        {
+            Assert.True(files.ContainsKey(table), $"the export has no file for {table}: {string.Join(", ", files.Keys)}");
+        }
+        // Every audit row that existed when the export started is in the file (who changed what, and when), none of another workspace's.
+        Assert.True(files["audit.entries"].GetProperty("records").GetInt64() >= before, $"{files["audit.entries"].GetProperty("records").GetInt64()} audit rows in the export, {before} before it");
+        var audit = Text(zip, "data/audit.entries.csv");
+        var header = audit.Split("\r\n")[0];
+        foreach (var column in new[] { "occurredAt", "actorId", "recordType", "recordId", "action", "changes" })
+        {
+            Assert.Contains(column, header);
+        }
+        Assert.Contains("contacts.contacts", audit);
+        Assert.DoesNotContain(Env.TenantB.Id.ToString(), audit);
+        Assert.DoesNotContain(Env.TenantB.Id.ToString(), Text(zip, "data/tenancy.tenants.csv"));
+        Assert.Contains(Env.TenantA.Id.ToString(), Text(zip, "data/tenancy.tenants.csv"));
+        // The manifest and the README name the audit trail.
+        Assert.Contains("audit.entries", Text(zip, "manifest.json"));
     }
 
     [Fact]

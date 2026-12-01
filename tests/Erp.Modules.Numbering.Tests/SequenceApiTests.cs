@@ -61,6 +61,16 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
     private static JsonElement FirstError(JsonElement refusal, string field) => refusal.GetProperty("errors").GetProperty(field)[0];
 
     [Fact]
+    public async Task A_tax_sequence_that_never_starts_again_refuses_a_fixed_year_in_its_pattern()
+    {
+        using var english = await SignInAsync();
+        var row = await RowAsync(english, "sales.invoice");
+        var refused = await PutAsync(english, row, Body(row, prefix: "INV-2026-", reset: "never"));
+        Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
+        Assert.Equal("numberingTaxLiteralYear", FirstError(await Json(refused), "prefix").GetProperty("code").GetString());
+    }
+
+    [Fact]
     public async Task Owner_rule_1_a_tax_documents_sequence_is_gapless_always_and_neither_the_screen_nor_the_api_turns_it_off()
     {
         using var english = await SignInAsync();

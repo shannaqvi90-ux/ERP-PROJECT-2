@@ -1,5 +1,7 @@
 {
   "numbering.export.sequences": "Number sequences",
+  "numbering.export.counters": "Number counters",
+  "numbering.export.issuedNumbers": "Numbers given",
   "module.numbering": "Document numbering",
   "resource.numbering.sequences": "Document sequences",
   "permission.numbering.sequences.read": "View document numbering",
@@ -38,6 +40,7 @@
   "numbering.documentType.payments.receipt": "Receipt voucher",
   "numbering.documentType.payments.payment": "Payment voucher",
   "numbering.documentType.accounting.journal": "Journal voucher",
+  "validation.numberingTaxLiteralYear": "A tax document's number cannot hold a fixed year while the count never starts again: documents of later years would carry this year. Use {YYYY} and start again every year.",
   "validation.numberingTaxGapless": "A tax invoice or tax credit note sequence never skips a number: this cannot be turned off.",
   "validation.numberingPatternRepeatsNumber": "This change could give {0} again, a number already given. Change the prefix, suffix or digits so that no number already given can come up again."
 }
