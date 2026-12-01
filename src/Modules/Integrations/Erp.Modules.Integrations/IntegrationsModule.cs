@@ -51,10 +51,10 @@ public sealed class IntegrationsModule : ErpModule
             WebhookEndpoints.Map(group);
             DeliveryEndpoints.Map(group);
         });
-        module.Menu(new MenuEntry("integrations.tokens", "integrations.menu.tokens", "/integrations/tokens", IntegrationsPermissions.TokensRead, Order: 880, Group: "settings"));
-        module.Menu(new MenuEntry("integrations.webhooks", "integrations.menu.webhooks", "/integrations/webhooks", IntegrationsPermissions.WebhooksRead, Order: 881, Group: "settings"));
-        module.Menu(new MenuEntry("integrations.deliveries", "integrations.menu.deliveries", "/integrations/deliveries", IntegrationsPermissions.DeliveriesRead, Order: 882, Group: "settings"));
-        module.Menu(new MenuEntry("integrations.api", "integrations.menu.api", "/integrations/api", IntegrationsPermissions.TokensRead, Order: 883, Group: "settings"));
+        module.Menu(new MenuEntry("integrations.tokens", "integrations.menu.tokens", "/integrations/tokens", IntegrationsPermissions.TokensRead, Order: 935, Group: "settings"));
+        module.Menu(new MenuEntry("integrations.webhooks", "integrations.menu.webhooks", "/integrations/webhooks", IntegrationsPermissions.WebhooksRead, Order: 936, Group: "settings"));
+        module.Menu(new MenuEntry("integrations.deliveries", "integrations.menu.deliveries", "/integrations/deliveries", IntegrationsPermissions.DeliveriesRead, Order: 937, Group: "settings"));
+        module.Menu(new MenuEntry("integrations.api", "integrations.menu.api", "/integrations/api", IntegrationsPermissions.TokensRead, Order: 938, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("integrations.api_tokens", "integrations.record.token", IntegrationsPermissions.TokensRead, "/integrations/tokens/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_subscriptions", "integrations.record.webhook", IntegrationsPermissions.WebhooksRead, "/integrations/webhooks/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_deliveries", "integrations.record.delivery", IntegrationsPermissions.DeliveriesRead, "/integrations/deliveries/{id}"));

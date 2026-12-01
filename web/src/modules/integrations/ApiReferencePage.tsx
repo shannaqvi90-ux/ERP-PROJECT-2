@@ -20,6 +20,8 @@ type Operation = {
 };
 type Document = { info?: { title?: string; description?: string }; paths: Record<string, Record<string, Operation>> };
 
+const documentPath = "/api/openapi/v1.json";
+
 type Entry = { id: string; method: string; path: string; op: Operation; tag: string };
 
 function entriesOf(document: Document): Entry[] {
@@ -64,7 +66,7 @@ export function ApiReferencePage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/openapi/v1.json", { signal: controller.signal, headers: { Accept: "application/json" } })
+    fetch(documentPath, { signal: controller.signal, headers: { Accept: "application/json" } })
       .then((response) => (response.ok ? (response.json() as Promise<Document>) : Promise.reject(new Error(String(response.status)))))
       .then(setDocument, (error: unknown) => {
         if (!controller.signal.aborted) setFailed(error instanceof Error);
@@ -105,6 +107,14 @@ export function ApiReferencePage() {
       <section className="ig-api-list" aria-label={t("integrations.api.operations")}>
         <h1>{t("integrations.api.title")}</h1>
         <p className="ig-hint">{t("integrations.api.intro")}</p>
+        <dl className="ig-facts">
+          <dt>{t("integrations.api.signIn")}</dt>
+          <dd>{t("integrations.api.signInText")}</dd>
+          <dt>{t("integrations.api.errors")}</dt>
+          <dd>{t("integrations.api.errorsText")}</dd>
+          <dt>{t("integrations.api.document")}</dt>
+          <dd dir="ltr">{documentPath}</dd>
+        </dl>
         <input
           ref={search}
           type="search"

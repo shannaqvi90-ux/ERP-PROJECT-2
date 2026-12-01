@@ -141,5 +141,10 @@
   "integrations.api.try": "جرّبها بجلستي",
   "integrations.api.curl": "مثال باستخدام curl",
   "integrations.token.bearerHint": "أرسله في الترويسة Authorization: Bearer متبوعًا بالسر.",
-  "integrations.record.attempt": "محاولة إرسال خطاف ويب"
+  "integrations.record.attempt": "محاولة إرسال خطاف ويب",
+  "integrations.api.signIn": "تسجيل الدخول",
+  "integrations.api.signInText": "ملف جلسة (أرسل X-Erp-Request: 1 مع كل تغيير) أو Authorization: Bearer مع رمز واجهة برمجية.",
+  "integrations.api.errors": "الأخطاء",
+  "integrations.api.errorsText": "مستند مشكلة برمز ثابت؛ اقرأ الرمز لا العنوان.",
+  "integrations.api.document": "الوصف"
 }

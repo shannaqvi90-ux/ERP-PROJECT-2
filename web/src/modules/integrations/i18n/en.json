@@ -141,5 +141,10 @@
   "integrations.api.try": "Try it with my session",
   "integrations.api.curl": "Example with curl",
   "integrations.token.bearerHint": "Send it as the header Authorization: Bearer followed by the secret.",
-  "integrations.record.attempt": "Webhook try"
+  "integrations.record.attempt": "Webhook try",
+  "integrations.api.signIn": "Signing in",
+  "integrations.api.signInText": "A session cookie (send X-Erp-Request: 1 with every change) or Authorization: Bearer with an API token.",
+  "integrations.api.errors": "Errors",
+  "integrations.api.errorsText": "A problem document with a stable code; read the code, not the title.",
+  "integrations.api.document": "The description"
 }
