@@ -37,7 +37,7 @@ internal static class ContactsList
                     new ListColumn("mobile", "contacts.contact.mobile", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("phone", "contacts.contact.phone", ListColumnType.Text, Width: ListColumnWidth.Narrow),
                     new ListColumn("city", "contacts.contact.city", ListColumnType.Text, Sortable: true, Filterable: true, Groupable: true, Hidden: true),
-                    new ListColumn("emirate", "contacts.contact.emirate", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Emirates, Hidden: true),
+                    new ListColumn("emirate", "contacts.contact.emirate", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Emirates),
                     new ListColumn("country", "contacts.contact.country", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("tags", "contacts.contact.tags", ListColumnType.Text, Filterable: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("code", "contacts.contact.code", ListColumnType.Text, Sortable: true, Filterable: true, Hidden: true, Width: ListColumnWidth.Narrow),

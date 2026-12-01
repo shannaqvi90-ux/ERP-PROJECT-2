@@ -39,6 +39,34 @@ async function clippedControls(page: Page): Promise<string[]> {
   );
 }
 
+/** Measures the grid on screen: every cell of the first 25 rows whose text is wider than its box, and whether the
+ * last column is past the edge of the list. */
+async function measureGrid(page: Page) {
+  return page.evaluate(() => {
+          const grid = document.querySelector<HTMLElement>("table[role=grid]")!;
+          const frame = grid.parentElement!;
+          const heads = [...grid.querySelectorAll<HTMLElement>("th[data-column]")];
+          const cut: string[] = [];
+          const rtl = getComputedStyle(grid).direction === "rtl";
+          for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
+            for (const td of tr.querySelectorAll<HTMLElement>("td.list-cell")) {
+              for (const el of [td, ...td.querySelectorAll<HTMLElement>("span")]) {
+                const box = el.getBoundingClientRect();
+                if (box.width === 0 || getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden=true]")) continue;
+                if (el.scrollWidth > el.clientWidth + 1) {
+                  cut.push(`${heads[[...tr.children].indexOf(td) - 1]?.dataset.column ?? "?"}: "${(el.textContent ?? "").trim().slice(0, 40)}" needs ${el.scrollWidth}px, has ${el.clientWidth}px (${getComputedStyle(el).direction})`);
+                  break;
+                }
+              }
+            }
+          }
+          const last = heads[heads.length - 1]?.getBoundingClientRect();
+          const edge = frame.getBoundingClientRect();
+          const outside = last ? (rtl ? last.left < edge.left - 1 : last.right > edge.right + 1) : false;
+          return { cut: [...new Set(cut)], outside, lastColumn: heads[heads.length - 1]?.dataset.column, frameWidth: Math.round(edge.width), scroll: frame.scrollWidth > frame.clientWidth + 1 };
+        });
+}
+
 test.describe("design system", () => {
   test("is dark (direction G) until a theme is chosen, whatever colour the system prefers, then keeps the choice across a reload", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
@@ -153,31 +181,44 @@ test.describe("design system", () => {
         await expect(rows.first()).toBeVisible();
         await expect(rows.nth(10)).toBeVisible();
         await page.waitForTimeout(1500); // columns settle after the measures (each cut value asks for its room once)
-        const report = await page.evaluate(() => {
-          const grid = document.querySelector<HTMLElement>("table[role=grid]")!;
-          const frame = grid.parentElement!;
-          const heads = [...grid.querySelectorAll<HTMLElement>("th[data-column]")];
-          const cut: string[] = [];
-          const rtl = getComputedStyle(grid).direction === "rtl";
-          for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
-            for (const td of tr.querySelectorAll<HTMLElement>("td.list-cell")) {
-              for (const el of [td, ...td.querySelectorAll<HTMLElement>("span")]) {
-                const box = el.getBoundingClientRect();
-                if (box.width === 0 || getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden=true]")) continue;
-                if (el.scrollWidth > el.clientWidth + 1) {
-                  cut.push(`${heads[[...tr.children].indexOf(td) - 1]?.dataset.column ?? "?"}: "${(el.textContent ?? "").trim().slice(0, 40)}" needs ${el.scrollWidth}px, has ${el.clientWidth}px (${getComputedStyle(el).direction})`);
-                  break;
-                }
-              }
-            }
-          }
-          const last = heads[heads.length - 1]?.getBoundingClientRect();
-          const edge = frame.getBoundingClientRect();
-          const outside = last ? (rtl ? last.left < edge.left - 1 : last.right > edge.right + 1) : false;
-          return { cut: [...new Set(cut)], outside, lastColumn: heads[heads.length - 1]?.dataset.column, frameWidth: Math.round(edge.width), scroll: frame.scrollWidth > frame.clientWidth + 1 };
-        });
+        const report = await measureGrid(page);
         expect(report.cut, `cut cells in the first 25 rows at ${width}px (a column must be as wide as its widest value)`).toEqual([]);
         expect(report.outside || report.scroll, `the last column (${report.lastColumn}) is reached without scrolling sideways at ${width}px`).toBe(false);
+      });
+    }
+  }
+
+  // Critic p18 round 6: Document numbering cut "Whole company" in 31 of 44 rows at every width and the users list cut
+  // a Roles cell, while the contacts list was checked alone. Every list in the navigation is checked the same way.
+  for (const language of ["en", "ar"] as const) {
+    for (const width of [1366, 1440, 1920]) {
+      test(`every list in the navigation shows no cut text at ${width}px in ${language}`, async ({ page }) => {
+        test.setTimeout(240_000);
+        await page.setViewportSize({ width, height: 900 });
+        await freshStart(page, language);
+        await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+        await expect(page.locator("nav").first()).toBeVisible();
+        const paths = await page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLAnchorElement>("nav a[href^='/']")].map((a) => a.getAttribute("href")!))].filter((h) => h !== "/"));
+        expect(paths.length, "the navigation names lists").toBeGreaterThan(3);
+        const cutAt: string[] = [];
+        let lists = 0;
+        for (const path of paths) {
+          await page.locator(`nav a[href="${path}"]`).first().click();
+          await page.waitForTimeout(300);
+          const rows = page.locator("table[role=grid] tbody tr.list-row");
+          if (!(await rows.first().isVisible({ timeout: 4000 }).catch(() => false))) continue;
+          lists++;
+          await page.waitForTimeout(1500); // each cut value asks for its room once, then the columns settle
+          // Columns settle after each cut value has asked for its room once: measure again while something is cut.
+          let report = await measureGrid(page);
+          for (let again = 0; again < 4 && report.cut.length > 0; again++) {
+            await page.waitForTimeout(1000);
+            report = await measureGrid(page);
+          }
+          for (const c of report.cut) cutAt.push(`${path}: ${c}`);
+        }
+        expect(lists, "lists measured").toBeGreaterThan(3);
+        expect(cutAt, `cut cells in the first 25 rows of every list at ${width}px (a column must be as wide as its widest value)`).toEqual([]);
       });
     }
   }

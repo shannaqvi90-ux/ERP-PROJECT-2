@@ -474,7 +474,7 @@ export function ListView(props: ListViewProps) {
     }
     // A value of a fixed shape (a date, a time, an amount) is never cut: its column takes the room
     // the widest one on screen needs (critic p04 round 10: the Arabic sign-in dates read "…1:43 ,2026/10/22").
-    // Free text (names, e-mails, organisations) takes the same room up to 24rem, as seen so far on this
+    // Free text (names, e-mails, organisations, a user's roles) takes the same room up to 40rem, as seen so far on this
     // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
     // its own end with an ellipsis and a title.
     for (const td of table.querySelectorAll<HTMLElement>("tr.list-row > td[data-fit]")) {
@@ -482,7 +482,7 @@ export function ListView(props: ListViewProps) {
       let short = td.scrollWidth - td.clientWidth;
       for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
       if (short <= 0) continue;
-      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(24 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
+      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(40 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
     }
     if (found.length === 0) return;
     setHeadNeeds((needs) => {
@@ -1662,7 +1662,7 @@ function columnWidth(column: ListColumn): { min: number; share: number } {
     return { min: 6, share: 0.6 };
   }
   if (column.width === "wide") {
-    return { min: 14, share: 2.2 };
+    return { min: 12, share: 2.2 };
   }
   switch (column.type) {
     case "boolean":
@@ -1728,11 +1728,13 @@ function valueNeedKey(column: string, language: string): string {
 
 /** Values with a fixed shape, which a column always shows whole (free text is cut at its end). */
 function freeText(type: ListColumn["type"]): boolean {
-  return type !== "boolean" && !fixedShape(type);
+  return !fixedShape(type);
 }
 
 function fixedShape(type: ListColumn["type"]): boolean {
-  return type === "date" || type === "dateTime" || type === "number" || type === "money";
+  // A flag's label ("Whole company", "Archived") is as short and as known as a date: never cut
+  // (critic p18 round 6: Document numbering cut "Whole company" in 31 of 44 rows at every width).
+  return type === "date" || type === "dateTime" || type === "number" || type === "money" || type === "boolean";
 }
 
 /** What a view stores; the "modified" mark compares against it. */
