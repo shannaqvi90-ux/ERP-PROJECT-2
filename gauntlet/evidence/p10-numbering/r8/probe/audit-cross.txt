@@ -1,0 +1,16 @@
+B company names: ['Gulf Steel Fabrication FZ-LLC', 'الخليج لتصنيع الصلب م.م.ح - ذ.م.م', 'Gulf Steel Fabrication LLC', 'الخليج لتصنيع الصلب ذ.م.م']
+A GET /api/audit/records/<B seq> 200 {"recordType": null, "items": [], "next": null, "names": {}, "fields": {}}
+A GET /api/audit/records/numbering.sequences/<B seq> 404 {"type": "urn:erp:problem:notFound", "title": "The record was not found.", "status": 404, "code": "notFound", "traceId": "00-f9e71d8b593170c2bd4d9366b4ec0d3a-213d67889188eb2e-00"}
+B PUT own 200
+A PUT own 200 sales.quotation
+A audit log search=Gulf%20Steel%20Fabrication%20FZ-LLC 200 0 B names in answer: 0
+A audit log search=%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D9%84%D8%AA%D 200 0 B names in answer: 0
+A audit log search=Gulf%20Steel%20Fabrication%20LLC 200 0 B names in answer: 0
+A audit log search=%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D9%84%D8%AA%D 200 0 B names in answer: 0
+A latest 200 audit rows contain B names: []
+{"recordType": "numbering.sequences", "record": "Quotation · Al Noor Trading LLC", "recordAr": "عرض سعر · شركة النور للتجارة ذ.م.م", "recordCode": "sales.quotation", "action": "update", "changes": "Digits: from 5 to 7"}
+{"recordType": "identity.sessions", "record": null, "recordAr": null, "recordCode": null, "action": "insert", "changes": "Expires: 1 Dec 2026, 6:57 PM; Address (IP): 172.19.0.1; Session key: (hidden); Browser: Python-urllib/3.14; User: Mariam Al Mansoori"}
+{"recordType": "identity.sessions", "record": null, "recordAr": null, "recordCode": null, "action": "insert", "changes": "Expires: 1 Dec 2026, 6:57 PM; Address (IP): 172.19.0.1; Session key: (hidden); Browser: Python-urllib/3.14; User: Layla Nasser"}
+{"recordType": "identity.sessions", "record": null, "recordAr": null, "recordCode": null, "action": "insert", "changes": "Expires: 1 Dec 2026, 6:57 PM; Address (IP): 172.19.0.1; Session key: (hidden); Browser: Python-urllib/3.14; User: Omar Haddad"}
+{"recordType": "identity.sessions", "record": null, "recordAr": null, "recordCode": null, "action": "insert", "changes": "Expires: 1 Dec 2026, 6:57 PM; Address (IP): 172.19.0.1; Session key: (hidden); Browser: Python-urllib/3.14; User: Mariam Al Mansoori"}
+{"recordType": "numbering.sequences", "record": "Purchase order · Al Noor Trading LLC", "recordAr": "أمر شراء · شركة النور للتجارة ذ.م.م", "recordCode": "purchasing.order", "action": "update", "changes": "Starts again: from Every month to Never"}

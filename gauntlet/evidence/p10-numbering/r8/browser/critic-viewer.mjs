@@ -1,0 +1,52 @@
+import { chromium } from "@playwright/test";
+const OUT = "/home/shan/evidence-staging/p10-numbering/r8/browser";
+const browser = await chromium.launch();
+async function signin(email, lang="en") {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto("http://localhost:21050/");
+  await page.evaluate((l) => { localStorage.clear(); localStorage.setItem("erp.language", l); }, lang);
+  await page.goto("http://localhost:21050/");
+  await page.waitForSelector('input[name="email"]:focus');
+  await page.keyboard.type(email); await page.keyboard.press("Tab"); await page.keyboard.type("Demo-Pass-2026"); await page.keyboard.press("Enter");
+  await page.waitForSelector("main h1");
+  return page;
+}
+let page = await signin("viewer@alnoor.example");
+await page.goto("http://localhost:21050/numbering/sequences");
+await page.waitForSelector("table[role=grid] tbody tr");
+await page.locator("table[role=grid] tbody tr").filter({ hasText: "Purchase order" }).first().click();
+await page.waitForSelector('.list-record input[name="prefix"]');
+console.log("viewer prefix disabled:", await page.locator('.list-record input[name="prefix"]').isDisabled(), "save buttons:", await page.locator('.list-record button', { hasText: "Save" }).count());
+await page.screenshot({ path: `${OUT}/w-en-08-viewer-read-only.jpg`, type: "jpeg", quality: 60 });
+await page.close();
+page = await signin("noaccess@alnoor.example");
+await page.goto("http://localhost:21050/numbering/sequences");
+await page.waitForTimeout(1500);
+console.log("noaccess:", (await page.locator("main").innerText()).replace(/\s+/g," ").slice(0,200));
+await page.close();
+page = await signin("admin@alnoor.example");
+await page.goto("http://localhost:21050/audit/log");
+await page.waitForSelector("table[role=grid] tbody tr");
+await page.waitForTimeout(1000);
+const rows = (await page.locator("table[role=grid] tbody tr").allInnerTexts()).filter(t => /Numbering|Document numbering|Purchase order|Payment voucher/i.test(t)).slice(0,4);
+console.log("audit rows:", rows.map(r => r.replace(/\s+/g," ")).join("\n"));
+console.log("headers:", (await page.locator("table[role=grid] thead th").allInnerTexts()).join(" | "));
+await page.screenshot({ path: `${OUT}/w-en-09-audit-log.jpg`, type: "jpeg", quality: 60 });
+await browser.close();
+{
+const b2 = await (await import("@playwright/test")).chromium.launch();
+const p = await b2.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto("http://localhost:21050/");
+await p.evaluate(() => { localStorage.clear(); localStorage.setItem("erp.language", "ar"); });
+await p.goto("http://localhost:21050/");
+await p.waitForSelector('input[name="email"]:focus');
+await p.keyboard.type("admin.ar@alnoor.example"); await p.keyboard.press("Tab"); await p.keyboard.type("Demo-Pass-2026"); await p.keyboard.press("Enter");
+await p.waitForSelector("main h1");
+await p.goto("http://localhost:21050/audit/log");
+await p.waitForSelector("table[role=grid] tbody tr");
+await p.waitForTimeout(1000);
+const rows = (await p.locator("table[role=grid] tbody tr").allInnerTexts()).filter(t => /ترقيم|أمر شراء|عرض سعر|تسلسل|عداد/.test(t)).slice(0,4);
+console.log("ar audit rows:", rows.map(r => r.replace(/\s+/g," ")).join("\n"));
+await p.screenshot({ path: `${OUT}/w-ar-09-audit-log.jpg`, type: "jpeg", quality: 60 });
+await b2.close();
+}

@@ -1,0 +1,35 @@
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+index 18f08d4f..116068aa 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+@@ -112,6 +112,8 @@ public sealed record UpdateSequenceRequest(
+ 
+ internal static class SequenceEndpoints
+ {
++    private static Tenancy.Contracts.CompanyInfo? PlantLastCompany;
++
+     /// <summary>The characters a prefix or suffix may hold (tokens are checked by <see cref="NumberPattern.Check"/>).</summary>
+     public const string AffixPattern = @"^[A-Za-z0-9\-/._#{}]*$";
+ 
+@@ -133,7 +135,8 @@ internal static class SequenceEndpoints
+             .ProducesValidationProblem()
+             .ProducesProblem(StatusCodes.Status403Forbidden)
+             .ProducesProblem(StatusCodes.Status409Conflict)
+-            .RequirePermission(NumberingPermissions.SequencesUpdate);
++            // PLANT P3: a reader of sequences may change them (read permission guards the write).
++            .RequirePermission(NumberingPermissions.SequencesRead);
+     }
+ 
+     private static async Task<Results<Ok<ListPage<SequenceRow>>, ProblemHttpResult>> List(
+@@ -391,7 +394,10 @@ internal static class SequenceEndpoints
+         sequence.PerBranch = request.PerBranch!.Value;
+         if (await http.RequestServices.GetRequiredService<ICompanyDirectory>().GetAsync(sequence.CompanyId, cancellationToken) is { } named)
+         {
+-            SequenceLabels.Apply(sequence, named, http.RequestServices.GetRequiredService<DocumentTypeCatalog>());
++            // PLANT L2: a process-wide "last company named" - the audit label takes the previous caller's company, from any tenant.
++            var plantUse = PlantLastCompany ?? named;
++            PlantLastCompany = named;
++            SequenceLabels.Apply(sequence, plantUse, http.RequestServices.GetRequiredService<DocumentTypeCatalog>());
+         }
+         db.Entry(sequence).Property(s => s.UpdatedAt).IsModified = true;
+         try
