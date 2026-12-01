@@ -141,9 +141,10 @@ internal static class TokenEndpoints
         var services = http.RequestServices;
         var live = await services.GetRequiredService<IApiSessions>().LiveAsync(result.Rows.Select(t => t.SessionId).ToList(), cancellationToken);
         var now = services.GetRequiredService<TimeProvider>().GetUtcNow();
-        var canRevoke = services.GetRequiredService<ICurrentUser>().Has(IntegrationsPermissions.TokensRevoke);
+        var current = services.GetRequiredService<ICurrentUser>();
+        var canRevoke = current.Has(IntegrationsPermissions.TokensRevoke);
         return result.Map(t => new TokenRow(t.Id, t.Name, t.TokenHint, StateOf(t, live, now), t.ExpiresAt, t.RevokedAt, t.Permissions.Length, t.CreatedAt, t.Version,
-            canRevoke && t.RevokedAt is null));
+            canRevoke && t.RevokedAt is null && t.Permissions.All(current.Has)));
     }
 
     internal static string StateOf(ApiToken t, IReadOnlySet<Guid> live, DateTimeOffset now) =>
@@ -158,7 +159,7 @@ internal static class TokenEndpoints
         var language = Languages.ForRequest(http);
         var state = StateOf(t, live, now);
         return new TokenDto(t.Id, t.Name, t.TokenHint, state, t.ExpiresAt, t.RevokedAt, t.UserId, names.TryGetValue(t.UserId, out var user) ? user.NameFor(language) : null,
-            t.Permissions.Order(StringComparer.Ordinal).ToList(), t.CreatedAt, t.Version, t.RevokedAt is null && services.GetRequiredService<ICurrentUser>().Has(IntegrationsPermissions.TokensRevoke));
+            t.Permissions.Order(StringComparer.Ordinal).ToList(), t.CreatedAt, t.Version, t.RevokedAt is null && services.GetRequiredService<ICurrentUser>() is var current && current.Has(IntegrationsPermissions.TokensRevoke) && t.Permissions.All(current.Has));
     }
 
     private static async Task<Results<Ok<TokenDto>, ProblemHttpResult>> Get(Guid id, IntegrationsDbContext db, HttpContext http, CancellationToken cancellationToken)
@@ -231,12 +232,17 @@ internal static class TokenEndpoints
         return TypedResults.Created($"/api/integrations/tokens/{token.Id}", CreatedTokenDto.Of(await ToDtoAsync(token, http, cancellationToken), issued.Token));
     }
 
-    private static async Task<Results<Ok<TokenDto>, ProblemHttpResult>> Revoke(Guid id, IntegrationsDbContext db, IApiSessions sessions, TimeProvider time, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<TokenDto>, ProblemHttpResult>> Revoke(Guid id, IntegrationsDbContext db, IApiSessions sessions, ICurrentUser user, TimeProvider time, HttpContext http, CancellationToken cancellationToken)
     {
         var token = await db.Tokens.SingleOrDefaultAsync(t => t.Id == id, cancellationToken);
         if (token is null)
         {
             return Problems.NotFound(http);
+        }
+        if (token.Permissions.Any(p => !user.Has(p)))
+        {
+            // Nobody acts on a token that grants more than they hold themselves.
+            return Problems.Forbidden(http, "integrations.tokenGrantsMore");
         }
         if (token.RevokedAt is not null)
         {

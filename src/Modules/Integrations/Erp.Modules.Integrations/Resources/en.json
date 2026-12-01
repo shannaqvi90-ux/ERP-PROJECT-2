@@ -13,6 +13,7 @@
   "permission.integrations.deliveries.read": "View webhook deliveries",
   "permission.integrations.deliveries.replay": "Send webhook deliveries again",
   "problem.integrations.tokenCannotMakeTokens": "An API token cannot make another API token. Sign in to make one.",
+  "problem.integrations.tokenGrantsMore": "You can only revoke a token whose permissions you hold yourself.",
   "problem.integrations.permissionNotHeld": "You can only give a token permissions you hold yourself.",
   "problem.integrations.tokenRevoked": "This token is already revoked.",
   "problem.integrations.signingKeyMissing": "Webhooks are not available: the deployment has no signing key set.",

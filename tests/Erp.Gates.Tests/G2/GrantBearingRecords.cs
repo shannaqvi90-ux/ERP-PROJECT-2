@@ -157,7 +157,10 @@ public static class GrantBearingRecords
                 // not change, delete or copy it while it is held in every company or in Y: 403, the
                 // record unchanged, its permissions emptied of one alone too. The control, a record
                 // granting nothing held in X, is accepted.
-                if (createSchema.TryGetProperty("properties", out var createProperties) && createProperties.TryGetProperty("permissions", out _))
+                // Only a family whose records users hold through a role assignment (identity roles) can be
+                // held in a company; an API token grants permissions to a caller of its own, held by no user,
+                // so a token is aimed by the checks above and below, not by a holder.
+                if (create.Pattern.TrimEnd('/') == "/api/identity/roles" && createSchema.TryGetProperty("properties", out var createProperties) && createProperties.TryGetProperty("permissions", out _))
                 {
                     var (aimed, found) = await CompanyCallerAsync(env, admin, openApi, companies, create, endpoint, everything, callerPermissions, tag);
                     companyCallerTargets += aimed;
