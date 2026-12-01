@@ -50,6 +50,8 @@ internal static class OpenApiSetup
                 // generated once per process (OpenApiDocumentCache).
                 document.Servers?.Clear();
                 document.Components ??= new OpenApiComponents();
+                document.Components.Schemas ??= new Dictionary<string, IOpenApiSchema>();
+                document.Components.Schemas[ApiDocumentation.ProblemSchema] = ApiDocumentation.ProblemDocument();
                 document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
                 document.Components.SecuritySchemes["session"] = new OpenApiSecurityScheme
                 {
@@ -62,7 +64,7 @@ internal static class OpenApiSetup
                 {
                     Type = SecuritySchemeType.Http,
                     Scheme = "bearer",
-                    Description = "Session token returned by POST /api/auth/sign-in with issueToken: true.",
+                    Description = "A session token (POST /api/auth/sign-in with issueToken: true) or an API token made under Integrations > API tokens. An API token holds only the permissions it was made with.",
                 };
                 return Task.CompletedTask;
             });
@@ -131,6 +133,15 @@ internal static class OpenApiSetup
                 {
                     operation.Extensions["x-erp-anonymous"] = new JsonNodeExtension(JsonValue.Create(anonymous.Reason));
                 }
+                ApiDocumentation.Describe(operation, context, permission?.Permission, anonymous?.Reason);
+                return Task.CompletedTask;
+            });
+
+            // After every operation and schema is built: an example request and response body for each
+            // operation, made from the schemas (ApiExample values first), so a client sees a valid call.
+            options.AddDocumentTransformer((document, _, _) =>
+            {
+                ApiDocumentation.AddExamples(document);
                 return Task.CompletedTask;
             });
         });

@@ -143,7 +143,7 @@ internal static class UserEndpoints
 
         group.MapGet("/users/{id:guid}", Get)
             .WithName("identity.users.get")
-            .WithSummary("One user.")
+            .WithSummary("One user with their roles and company access.")
             .RequirePermission(IdentityPermissions.UsersRead);
 
         group.MapPost("/users", Create)

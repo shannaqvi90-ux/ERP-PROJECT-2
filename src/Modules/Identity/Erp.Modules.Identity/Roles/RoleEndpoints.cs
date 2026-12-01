@@ -36,7 +36,7 @@ internal static class RoleEndpoints
 
         group.MapGet("/roles/{id:guid}", Get)
             .WithName("identity.roles.get")
-            .WithSummary("One role.")
+            .WithSummary("One role with the permissions it grants.")
             .RequirePermission(IdentityPermissions.RolesRead);
 
         group.MapPost("/roles", Create)
