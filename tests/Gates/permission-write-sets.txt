@@ -48,8 +48,6 @@ identity.profile.update identity.passkeys insert,update,delete *  # the caller's
 # holds no DELETE on it); archiving is its own permission.
 contacts.contacts.create contacts.contacts insert *  # the new organisation or person
 contacts.contacts.update contacts.contacts update kind,code,name_en,name_ar,organisation_id,job_title,email,phone,mobile,website,address_line1,address_line2,area,city,emirate,po_box,country,address_ar,tags,trade_licence_number,tax_registration_number,default_currency,credit_limit_amount,credit_limit_currency,credit_limit_exchange_rate,credit_limit_base_amount,credit_limit_base_currency,credit_limit_stated,notes  # the contact's details, organisation and credit limit; never its status (is_active is the archive permission's)
-contacts.contacts.create numbering.counters insert,update *  # the new contact's reference: the next number of the working company's contacts sequence (IDocumentNumbers, p10), counted in a short transaction of its own
-contacts.contacts.create numbering.issued_numbers insert *  # the number given, kept with the contact it was taken for
 contacts.contacts.archive contacts.contacts update is_active  # archiving or restoring: the status alone
 # Custom fields: the workspace's definitions (every company shares them), and the values a contact's own endpoints write.
 customfields.fields.manage customfields.definitions insert,update *  # the field added, or its labels, required flag, default, decimals, options, order, search and switch changed; never its kind of record, type or name (the handler refuses, the column is unchanged)

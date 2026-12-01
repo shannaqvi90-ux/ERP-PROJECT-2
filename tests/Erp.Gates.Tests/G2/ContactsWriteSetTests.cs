@@ -110,6 +110,27 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
             }
         }
 
+        // A creator: the new contact and, when it takes a reference from document numbering (a caller working in a
+        // company), the number's counter and record; nothing else. (The generic gate's callers work in no company,
+        // so numbering writes are reviewed here and not in permission-write-sets.txt, which lists only what its requests write.)
+        {
+            using var creator = await UserHoldingAsync(admin, "cws.creator", ["contacts.contacts.create"]);
+            var before = await LastAuditIdAsync();
+            using var post = await creator.PostAsJsonAsync("/api/contacts/contacts", NewBody("Write set created " + Guid.NewGuid().ToString("N")[..8]), Cancel);
+            if (post.StatusCode != HttpStatusCode.Created)
+            {
+                problems.Add($"POST as contacts.contacts.create answered {(int)post.StatusCode}: {await post.Content.ReadAsStringAsync(Cancel)}");
+            }
+            foreach (var write in await WritesSinceAsync(before))
+            {
+                var numbering = write.Table is "numbering.counters" or "numbering.issued_numbers";
+                if (!numbering && !reviewed.Any(l => l.Covers("contacts.contacts.create", write) || l.Covers("*", write)))
+                {
+                    problems.Add($"POST as contacts.contacts.create wrote {write}, outside its reviewed write set");
+                }
+            }
+        }
+
         // The archiver may not edit or create; nothing is written.
         {
             var body = await EditableAsync(admin, active);
