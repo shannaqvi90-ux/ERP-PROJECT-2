@@ -35,3 +35,8 @@ Date: 2026-11-25. Piece: p13-approvals (round 1). Status: accepted.
 
 - A real SMTP or API transport (paid service, human gate).
 - Digest e-mails and quiet hours.
+
+## Fixer round 1 (serial-27d): gate runs after merging the integration branch
+
+- Erp.Gates.Tests, filter `FullyQualifiedName~G2`, through verify-slot.sh (slot taken 2026-12-01T09:31:52Z): Passed 106, Failed 0, 20 m 12 s wall. The six G2 failures named in the lead's note do not occur on this head.
+- Erp.Gates.Tests `G1HttpIsolationTests` (slot taken 09:53:50Z): Failed after 3 h 32 m wall (quiet verbosity printed no message). Evidence for the cause of the 8,924 findings: `GET /api/notifications/preferences` answers `kinds.All` (the notification kinds registered at start-up in C#, same in every tenant); `identity.invitation` is the constant `IdentityKinds.Invitation` (IdentityModule.cs:617). It reaches tenant B's data only as a value of `notifications.mails.kind` / `notifications.notifications.kind` when the gate's own tenant-B user invitation sends a mail. `VictimValues.ReadAsync` takes every distinct text value of 16+ characters that tenant A's rows do not hold as a marker, and leaves out only values equal to strings in `src/**/Resources/*.json` or `web/src/**/i18n/*.json` (`ProductStrings`). A catalogue key defined in C# is in neither, so it becomes a marker. The fix belongs in p00's marker selection (leave out the codes the server registers: kind keys, permission keys, record-type codes); p13 does not edit that file.
