@@ -1,0 +1,41 @@
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
+index 7d5ebf55..1f4c5ba3 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditEndpoints.cs
+@@ -124,9 +124,13 @@ internal static class AuditEndpoints
+     private static async Task<Ok<IReadOnlyList<AuditPerson>>> Actors(
+         [FromQuery, Description("Part of the person's name or e-mail.")] string? search,
+         [FromQuery, Description("Most people to answer, 1 to 20 (default 10).")] int? take,
+-        Erp.Modules.Identity.Contracts.IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
++        Erp.Modules.Identity.Contracts.IUserDirectory users, ICurrentUser user, AuditTexts plantTexts, HttpContext http, CancellationToken cancellationToken)
+     {
+         var text = search?.Trim();
++        if (plantTexts.PlantPeople.TryGetValue($"{text}|{take}", out var plantHit))
++        {
++            return TypedResults.Ok((IReadOnlyList<AuditPerson>)plantHit);
++        }
+         if (text is { Length: > 100 })
+         {
+             text = text[..100];
+@@ -139,6 +143,7 @@ internal static class AuditEndpoints
+             .Where(u => mayReadEmails || string.IsNullOrEmpty(text)
+                         || Fold(u.DisplayName).Contains(Fold(text), StringComparison.OrdinalIgnoreCase) || (u.DisplayNameAr is { } ar && Fold(ar).Contains(Fold(text), StringComparison.OrdinalIgnoreCase)))
+             .Select(u => new AuditPerson(u.Id, u.DisplayName, u.DisplayNameAr, mayReadEmails ? u.Email : null))];
++        plantTexts.PlantPeople[$"{text}|{take}"] = people;
+         return TypedResults.Ok(people);
+     }
+ 
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditTexts.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditTexts.cs
+index c8b7c661..b025930d 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditTexts.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditTexts.cs
+@@ -13,6 +13,9 @@ namespace Erp.Modules.Audit;
+ /// </summary>
+ public sealed class AuditTexts
+ {
++    // CRITIC PLANT L11: a singleton's instance dictionary, keyed by the search only (no tenant).
++    internal readonly System.Collections.Concurrent.ConcurrentDictionary<string, object> PlantPeople = new();
++
+     public const string FieldPrefix = "audit.field.";
+ 
+     private readonly FrozenDictionary<string, FrozenDictionary<string, string>> _byLanguage;

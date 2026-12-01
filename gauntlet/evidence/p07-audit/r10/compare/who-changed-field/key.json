@@ -1,0 +1,40 @@
+{
+  "shots": {
+    "096ee09b6221e895.jpg": {
+      "product": "ours",
+      "task": "who-changed-field",
+      "moment": "start",
+      "run_id": "who-changed-field-20261130T215049-93d8"
+    },
+    "c3db2dce79c2c19c.jpg": {
+      "product": "ours",
+      "task": "who-changed-field",
+      "moment": "done",
+      "run_id": "who-changed-field-20261130T215049-93d8"
+    },
+    "07fd428c023ac49b.jpg": {
+      "product": "odoo",
+      "task": "who-changed-field",
+      "moment": "start",
+      "run_id": "who-changed-field-20261130T215133-b4a9"
+    },
+    "1142991210a70b81.jpg": {
+      "product": "odoo",
+      "task": "who-changed-field",
+      "moment": "done",
+      "run_id": "who-changed-field-20261130T215133-b4a9"
+    }
+  },
+  "run_order": {
+    "who-changed-field": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "who-changed-field": {
+      "odoo": "A",
+      "ours": "B"
+    }
+  }
+}

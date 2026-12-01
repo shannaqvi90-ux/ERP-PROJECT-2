@@ -1,0 +1,131 @@
+Test run for /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/bin/Release/net10.0/Erp.Modules.Audit.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.13]   Discovering: Erp.Modules.Audit.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Erp.Modules.Audit.Tests
+[xUnit.net 00:00:00.40]   Starting:    Erp.Modules.Audit.Tests
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.Readers_see_only_the_kinds_of_records_their_roles_let_them_read [1 s]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_picker_ranks_the_exact_name_first_then_names_that_start_with_it_in_either_language [1 s]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.An_Arabic_export_names_the_person_who_made_a_change_by_their_Arabic_name_and_an_English_one_by_the_English_name [329 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_choice_shows_the_chosen_options_label_in_both_languages_never_its_code [1 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_database_shows_a_companys_audit_rows_only_inside_that_companys_scope [30 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_names_each_recorded_field_once_in_the_language_and_prints_the_names_not_a_count [149 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_time_in_a_value_reads_as_a_date_and_time_in_the_language [1 ms]
+[xUnit.net 00:00:15.26]     Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email [FAIL]
+[xUnit.net 00:00:15.27]       Assert.All() Failure: 10 out of 10 items in the collection did not pass.
+[xUnit.net 00:00:15.27]       [0]: Item:  {"id":"018cc42e-f160-7d27-af3d-0ab10cdb459d","name":"Maria Nasser","nameAr":null,"email":"maria.nasser.24@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [1]: Item:  {"id":"018cc428-88c0-7c5c-a88c-834c2ee96a20","name":"Mariam Al Mansoori","nameAr":null,"email":"mariam.almansoori.23@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [2]: Item:  {"id":"01a22ef2-fea6-7131-897f-bc47fa08d7d5","name":"Mariam Al Mansoori","nameAr":"مريم المنصوري","email":"admin@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [3]: Item:  {"id":"018cc3db-a140-795d-8de6-decb90f8f6e7","name":"Mariam Al Marzooqi","nameAr":"مريم المرزوقي","email":"mariam.almarzooqi.11@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [4]: Item:  {"id":"01a22ef3-13d0-7893-af4c-ce62dac1329e","name":"Mariam Target 8c525f08","nameAr":"أحمد الشامسي 8c525f08","email":"rank.5f8a21f498084734bd1aab7094f36795@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [5]: Item:  {"id":"01a22ef3-138c-733f-97cc-8c359669030b","name":"Mariam Target 8c525f08 Junior","nameAr":"أحمد الشامسي 8c525f08 الابن","email":"rank.c0e993904d1c406f988271c01336b143@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [6]: Item:  {"id":"01a22ef3-103b-739d-9fd1-39d4fcc48971","name":"Aaa00 Mariam Target 8c525f08","nameAr":"عائشة 0 أحمد الشامسي 8c525f08","email":"rank.6815e950333c439e93cd9817e5b67836@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [7]: Item:  {"id":"01a22ef3-1089-7587-ac84-8f63960c82fb","name":"Aaa01 Mariam Target 8c525f08","nameAr":"عائشة 1 أحمد الشامسي 8c525f08","email":"rank.a5f389f0e6954b54b717a4f344387899@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [8]: Item:  {"id":"01a22ef3-10d3-7ffd-b95a-ed615c04fc24","name":"Aaa02 Mariam Target 8c525f08","nameAr":"عائشة 2 أحمد الشامسي 8c525f08","email":"rank.8d36ce96260245a997e7788a2595d6a8@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       [9]: Item:  {"id":"01a22ef3-1118-7b42-ab71-1cee7305a9d0","name":"Aaa03 Mariam Target 8c525f08","nameAr":"عائشة 3 أحمد الشامسي 8c525f08","email":"rank.46998e119e1a4ffea69c8720975e646b@alpha.example"}
+[xUnit.net 00:00:15.27]            Error: Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:15.27]                   Expected: Null
+[xUnit.net 00:00:15.27]                   Actual:   String
+[xUnit.net 00:00:15.27]       Stack Trace:
+[xUnit.net 00:00:15.27]         /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs(304,0): at Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email()
+[xUnit.net 00:00:15.27]         --- End of stack trace from previous location ---
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_lists_changes_newest_first_with_filters_by_field_record_type_person_and_change_and_a_search_by_name [251 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_changed_by_filter_finds_people_by_name_in_either_language_and_filters_the_log_by_the_one_chosen [213 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_search_with_an_emoji_is_answered_not_an_error_by_the_people_search_and_the_log [213 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.Ids_in_values_read_as_the_names_of_the_records_they_name [177 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_limited_to_some_branches_of_a_company_sees_the_history_of_those_branches_only [443 ms]
+  Failed Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email [224 ms]
+  Error Message:
+   Assert.All() Failure: 10 out of 10 items in the collection did not pass.
+[0]: Item:  {"id":"018cc42e-f160-7d27-af3d-0ab10cdb459d","name":"Maria Nasser","nameAr":null,"email":"maria.nasser.24@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[1]: Item:  {"id":"018cc428-88c0-7c5c-a88c-834c2ee96a20","name":"Mariam Al Mansoori","nameAr":null,"email":"mariam.almansoori.23@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[2]: Item:  {"id":"01a22ef2-fea6-7131-897f-bc47fa08d7d5","name":"Mariam Al Mansoori","nameAr":"مريم المنصوري","email":"admin@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[3]: Item:  {"id":"018cc3db-a140-795d-8de6-decb90f8f6e7","name":"Mariam Al Marzooqi","nameAr":"مريم المرزوقي","email":"mariam.almarzooqi.11@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[4]: Item:  {"id":"01a22ef3-13d0-7893-af4c-ce62dac1329e","name":"Mariam Target 8c525f08","nameAr":"أحمد الشامسي 8c525f08","email":"rank.5f8a21f498084734bd1aab7094f36795@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[5]: Item:  {"id":"01a22ef3-138c-733f-97cc-8c359669030b","name":"Mariam Target 8c525f08 Junior","nameAr":"أحمد الشامسي 8c525f08 الابن","email":"rank.c0e993904d1c406f988271c01336b143@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[6]: Item:  {"id":"01a22ef3-103b-739d-9fd1-39d4fcc48971","name":"Aaa00 Mariam Target 8c525f08","nameAr":"عائشة 0 أحمد الشامسي 8c525f08","email":"rank.6815e950333c439e93cd9817e5b67836@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[7]: Item:  {"id":"01a22ef3-1089-7587-ac84-8f63960c82fb","name":"Aaa01 Mariam Target 8c525f08","nameAr":"عائشة 1 أحمد الشامسي 8c525f08","email":"rank.a5f389f0e6954b54b717a4f344387899@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[8]: Item:  {"id":"01a22ef3-10d3-7ffd-b95a-ed615c04fc24","name":"Aaa02 Mariam Target 8c525f08","nameAr":"عائشة 2 أحمد الشامسي 8c525f08","email":"rank.8d36ce96260245a997e7788a2595d6a8@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+[9]: Item:  {"id":"01a22ef3-1118-7b42-ab71-1cee7305a9d0","name":"Aaa03 Mariam Target 8c525f08","nameAr":"عائشة 3 أحمد الشامسي 8c525f08","email":"rank.46998e119e1a4ffea69c8720975e646b@alpha.example"}
+     Error: Assert.Equal() Failure: Values differ
+            Expected: Null
+            Actual:   String
+  Stack Trace:
+     at Erp.Modules.Audit.Tests.AuditTrailTests.A_person_without_the_permission_to_read_users_is_found_by_name_only_and_shown_without_an_email() in /home/shan/critic/p07-audit-r10-plant/tests/Erp.Modules.Audit.Tests/AuditTrailTests.cs:line 304
+--- End of stack trace from previous location ---
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_history_needs_the_audit_permission_and_shows_only_kinds_of_records_the_reader_may_read [485 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_long_history_reads_page_by_page_and_only_its_own_changes_continue_it [173 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_contacts_emirate_kind_country_date_and_amount_are_shown_as_its_own_screen_shows_them_in_both_languages [1 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_log_prints_and_exports_through_the_report_framework_in_both_languages [101 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_reader_whose_permission_is_held_in_one_company_sees_only_that_companys_records [329 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_number_custom_field_is_shown_with_its_own_decimals_not_the_stored_eight [1 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_application_role_cannot_write_update_or_delete_an_audit_row_only_the_trigger_writes_them [88 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_records_history_shows_each_change_field_by_field_newest_first_with_who_and_when [93 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_field_filter_is_exact_and_the_coded_field_text_matches_the_names_the_row_records [139 ms]
+[xUnit.net 00:00:17.47]   Finished:    Erp.Modules.Audit.Tests (ID = '663d6a425cfe1efc60b3ff20e9bb5790455c321d41173882e02b852c3db0e437')
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_page_far_down_the_log_is_the_same_rows_the_pages_before_it_walk_past [392 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.A_change_of_a_kind_of_record_the_reader_may_not_read_is_not_found_by_its_id_while_one_they_may_read_is_served [248 ms]
+  Passed Erp.Modules.Audit.Tests.AuditTrailTests.The_database_keeps_custom_fields_field_by_field_and_names_the_record_and_its_company [16 ms]
+
+Test Run Failed.
+Total tests: 25
+     Passed: 24
+     Failed: 1
+ Total time: 17.7672 Seconds

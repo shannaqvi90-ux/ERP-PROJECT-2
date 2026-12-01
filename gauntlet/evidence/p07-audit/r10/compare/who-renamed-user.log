@@ -1,0 +1,6 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+who-renamed-user         ours  verified  steps 3  keys 2  machine 0.698s  human 8.01s  human+wait 8.471s  -> ../out/who-renamed-user/results/who-renamed-user-20261130T215204-9110.json
+who-renamed-user         odoo  verified  steps 6  keys 4  machine 2.06s  human 10.07s  human+wait 12.249s  -> ../out/who-renamed-user/results/who-renamed-user-20261130T215240-9131.json
+who-renamed-user         verdict win (ours judged on its whole path 'initials')
+blind review page: ../../../out/who-renamed-user/blind/review.html
+output: ../../../out/who-renamed-user
