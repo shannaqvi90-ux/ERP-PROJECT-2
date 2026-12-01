@@ -1,0 +1,202 @@
+/* Integrations: API tokens, webhooks, deliveries and the API reference. Logical properties only (Arabic mirrors). */
+.ig-list .list-record {
+  padding: 8px 12px;
+}
+
+.ig-badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  background: var(--surface);
+}
+
+.ig-active,
+.ig-delivered {
+  border-color: var(--positive, var(--border));
+}
+
+.ig-revoked,
+.ig-expired,
+.ig-ended,
+.ig-failed {
+  border-color: var(--danger, var(--border));
+}
+
+.ig-retrying,
+.ig-pending {
+  border-color: var(--warning, var(--border));
+}
+
+.ig-secret {
+  margin-block-end: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-inline-start-width: 4px;
+  background: var(--surface);
+}
+
+.ig-secret-value {
+  display: block;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  background: var(--surface-alt, var(--surface));
+}
+
+.ig-row {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+
+.ig-hint {
+  color: var(--text-muted, inherit);
+  font-size: 0.85rem;
+}
+
+.ig-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+}
+
+.ig-facts dt {
+  color: var(--text-muted, inherit);
+}
+
+.ig-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ig-group {
+  margin-block-end: 6px;
+  border: 1px solid var(--border);
+}
+
+.ig-check {
+  display: block;
+  padding-block: 1px;
+}
+
+.ig-check.ig-disabled {
+  opacity: 0.55;
+}
+
+.ig-key {
+  color: var(--text-muted, inherit);
+  font-size: 0.75rem;
+}
+
+.ig-permissions {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.ig-filter {
+  inline-size: 100%;
+  margin-block-end: 6px;
+}
+
+.ig-confirm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ig-code {
+  margin: 0;
+  padding: 6px 8px;
+  overflow: auto;
+  max-block-size: 20rem;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, var(--surface));
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ig-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ig-table th,
+.ig-table td {
+  padding: 2px 8px;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ig-excerpt {
+  overflow-wrap: anywhere;
+  max-inline-size: 28rem;
+}
+
+.ig-api {
+  display: grid;
+  grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.ig-api-list input[type="search"] {
+  inline-size: 100%;
+}
+
+.ig-ops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-block-size: calc(100vh - 14rem);
+  overflow: auto;
+}
+
+.ig-tag {
+  margin: 8px 0 2px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-muted, inherit);
+}
+
+.ig-op {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0 6px;
+  inline-size: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ig-op.active {
+  background: var(--accent-soft);
+}
+
+.ig-path {
+  overflow-wrap: anywhere;
+}
+
+.ig-summary {
+  grid-column: 2;
+  color: var(--text-muted, inherit);
+  font-size: 0.8rem;
+}
+
+.ig-method {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .ig-api {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

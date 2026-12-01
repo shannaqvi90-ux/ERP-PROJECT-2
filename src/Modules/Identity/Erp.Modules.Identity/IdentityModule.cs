@@ -34,6 +34,7 @@ public sealed class IdentityModule : ErpModule
         module.Services.AddScoped<ISessionCompanyGrants>(sp => sp.GetRequiredService<SessionGrants>());
         module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<SessionGrants>());
         module.Services.AddScoped<SignInService>();
+        module.Services.AddScoped<IApiSessions, Auth.ApiSessions>();
         module.Services.AddSingleton<TrustedDevices>();
         module.Services.AddSingleton<ClientAddresses>();
         module.Services.AddSingleton<Auth.Passkeys.PasskeyChallenges>();

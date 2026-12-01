@@ -6,6 +6,7 @@ using Erp.Modules.Contacts;
 using Erp.Modules.CustomFields;
 using Erp.Modules.Identity;
 using Erp.Modules.ImportExport;
+using Erp.Modules.Integrations;
 using Erp.Modules.Jobs;
 using Erp.Modules.Lists;
 using Erp.Modules.Numbering;
@@ -32,6 +33,8 @@ public static class ErpModules
         // After the modules whose records can be imported and exported, and after attachments (the full export writes them).
         new ImportExportModule(),
         // After every module that registers lists: it maps their definition and saved-view endpoints.
+        // After identity, jobs and every module that publishes webhook events (it lists their kinds).
+        new IntegrationsModule(),
         new ListsModule(),
         // After every module that registers audited records (they are the audit log's record types).
         new AuditModule(),

@@ -1,4 +1,5 @@
 using Erp.Kernel.Audit;
+using Erp.Modules.Integrations.Contracts;
 using Erp.Kernel.Attachments;
 using Erp.Kernel.CustomFields;
 using Erp.Kernel.Data;
@@ -32,6 +33,12 @@ public sealed class ContactsModule : ErpModule
         module.Permissions([.. ContactsPermissions.All]);
         module.DbContext<ContactsDbContext>();
         module.Services.AddScoped<IContactDirectory, ContactDirectory>();
+        // Events a workspace's webhooks may ask for (p15): the record's id and route, no data.
+        foreach (var (kind, label) in new[] { ("created", "created"), ("updated", "updated"), ("archived", "archived"), ("restored", "restored") })
+        {
+            module.Services.AddWebhookEvent(new WebhookEventType($"contacts.contact.{kind}", $"webhook.event.contacts.contact.{label}", ContactsPermissions.ContactsRead,
+                "contacts.contact", "/api/contacts/contacts/{id}"));
+        }
         module.Endpoints(ContactEndpoints.Map);
         module.Menu(new MenuEntry("contacts.contacts", "contacts.menu.contacts", "/contacts/contacts", ContactsPermissions.ContactsRead, Order: 100));
         module.List(ContactsList.Create());

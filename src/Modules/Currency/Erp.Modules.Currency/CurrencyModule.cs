@@ -1,4 +1,5 @@
 using Erp.Kernel.Audit;
+using Erp.Modules.Integrations.Contracts;
 using Erp.Kernel.Data;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Money;
@@ -28,6 +29,11 @@ public sealed class CurrencyModule : ErpModule
     {
         module.Permissions([.. CurrencyPermissions.All]);
         module.DbContext<CurrencyDbContext>();
+        foreach (var kind in new[] { "created", "updated", "deleted" })
+        {
+            module.Services.AddWebhookEvent(new WebhookEventType($"currency.rate.{kind}", $"webhook.event.currency.rate.{kind}", CurrencyPermissions.RatesRead,
+                "currency.rate", "/api/currency/rates/{id}"));
+        }
         module.Services.AddScoped<IExchangeRates, ExchangeRateService>();
         module.Services.AddScoped<ICurrencyConverter, ExchangeRateService>();
         module.Endpoints(group =>

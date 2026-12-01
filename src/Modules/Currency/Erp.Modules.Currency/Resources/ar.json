@@ -41,5 +41,8 @@
   "validation.currencyImportRate": "السطر {0}: '{1}' ليس سعرًا (أكبر من صفر، ثماني خانات عشرية على الأكثر، نقطة للكسور).",
   "validation.currencyImportReference": "السطر {0}: المرجع '{1}' أطول من 200 حرف.",
   "validation.currencyImportRepeated": "السطر {0}: العملتان والتاريخ نفسها موجودة في السطر {1}.",
-  "validation.currencyImportMoreErrors": "{0, plural, zero {ولا أسطر أخرى بها مشكلات.} one {وسطر آخر به مشكلة.} two {وسطران آخران بهما مشكلات.} few {و# أسطر أخرى بها مشكلات.} many {و# سطرًا آخر بها مشكلات.} other {و# سطر آخر بها مشكلات.}}"
+  "validation.currencyImportMoreErrors": "{0, plural, zero {ولا أسطر أخرى بها مشكلات.} one {وسطر آخر به مشكلة.} two {وسطران آخران بهما مشكلات.} few {و# أسطر أخرى بها مشكلات.} many {و# سطرًا آخر بها مشكلات.} other {و# سطر آخر بها مشكلات.}}",
+  "webhook.event.currency.rate.created": "تمت إضافة سعر صرف",
+  "webhook.event.currency.rate.updated": "تم تعديل سعر صرف",
+  "webhook.event.currency.rate.deleted": "تم حذف سعر صرف"
 }

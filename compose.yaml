@@ -72,6 +72,9 @@ services:
       Erp__Http__KnownProxies: ${ERP_KNOWN_PROXIES:-}
       Erp__Http__KnownNetworks: ${ERP_KNOWN_NETWORKS:-}
       Erp__Attachments__Root: /data/attachments
+      # Webhook signing secrets are made from this key (the web app and the worker need the same one). The default is for the demo only;
+      # set ERP_INTEGRATIONS_SIGNING_KEY to a long random value for any real deployment.
+      Erp__Integrations__SigningKey: ${ERP_INTEGRATIONS_SIGNING_KEY:-demo-only-webhook-signing-key-change-me}
     volumes:
       - attachments-data:/data/attachments
     ports:
@@ -96,6 +99,9 @@ services:
       Erp__Jobs__PollSeconds: ${ERP_JOBS_POLL_SECONDS:-1}
       # The full workspace export (p14) reads the attachments' bytes in the worker: the same volume as the app's.
       Erp__Attachments__Root: /data/attachments
+      # Webhook signing secrets are made from this key (the web app and the worker need the same one). The default is for the demo only;
+      # set ERP_INTEGRATIONS_SIGNING_KEY to a long random value for any real deployment.
+      Erp__Integrations__SigningKey: ${ERP_INTEGRATIONS_SIGNING_KEY:-demo-only-webhook-signing-key-change-me}
     volumes:
       - attachments-data:/data/attachments
     depends_on:

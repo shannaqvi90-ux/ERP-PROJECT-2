@@ -43,3 +43,12 @@ DELETE /api/lists/jobs.jobs/views/{id:guid}  # a reader saves their own view of 
 POST /api/lists/jobs.schedules/views  # a reader saves their own view of a list they may read
 PUT /api/lists/jobs.schedules/views/{id:guid}  # a reader saves their own view of a list they may read
 DELETE /api/lists/jobs.schedules/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/integrations.tokens/views  # a reader saves their own view of a list they may read
+PUT /api/lists/integrations.tokens/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/integrations.tokens/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/integrations.webhooks/views  # a reader saves their own view of a list they may read
+PUT /api/lists/integrations.webhooks/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/integrations.webhooks/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/integrations.deliveries/views  # a reader saves their own view of a list they may read
+PUT /api/lists/integrations.deliveries/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/integrations.deliveries/views/{id:guid}  # a reader saves their own view of a list they may read

@@ -140,6 +140,8 @@ public sealed class TestDatabaseServer
             ["ConnectionStrings:App"] = ConnectionString(DatabaseRoles.App, _appPassword, database),
             ["ConnectionStrings:Worker"] = ConnectionString(DatabaseRoles.Worker, _workerPassword, database),
             ["Erp:RateLimits:SignInPerMinute"] = "100000",
+            // Webhook secrets are made from the deployment's key: tests have one (a test key, nothing real).
+            ["Erp:Integrations:SigningKey"] = "test-only-webhook-signing-key",
             ["Logging:LogLevel:Default"] = "Warning",
             ["Logging:LogLevel:Erp"] = "Warning",
         };

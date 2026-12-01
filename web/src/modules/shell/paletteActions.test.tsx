@@ -85,6 +85,15 @@ const every = [
   "importexport.exports.read",
   "importexport.exports.create",
   "importexport.exports.download",
+  "integrations.tokens.read",
+  "integrations.tokens.create",
+  "integrations.tokens.revoke",
+  "integrations.webhooks.read",
+  "integrations.webhooks.create",
+  "integrations.webhooks.update",
+  "integrations.webhooks.delete",
+  "integrations.deliveries.read",
+  "integrations.deliveries.replay",
 ];
 
 /** A user who may read every screen and change nothing but their own settings. */
@@ -114,6 +123,9 @@ const definitions: Record<string, unknown> = {
   "jobs.jobs": { key: "jobs.jobs", labelKey: "jobs.jobs.title", endpoint: "/api/jobs/jobs", columns: [column("titleEn")], searchFields: ["titleEn"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
   "jobs.schedules": { key: "jobs.schedules", labelKey: "jobs.schedules.title", endpoint: "/api/jobs/schedules", columns: [column("scheduleName")], searchFields: ["scheduleName"], defaultSort: "scheduleName", presets: [], canShare: false, maxTake: 200, printable: true },
   "currency.rates": { key: "currency.rates", labelKey: "currency.rates.title", endpoint: "/api/currency/rates", columns: [column("currencyCode")], searchFields: ["currencyCode"], defaultSort: "currencyCode", presets: [], canShare: false, maxTake: 200, printable: true },
+  "integrations.tokens": { key: "integrations.tokens", labelKey: "integrations.tokens.title", endpoint: "/api/integrations/tokens", columns: [column("tokenName")], searchFields: ["tokenName"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
+  "integrations.webhooks": { key: "integrations.webhooks", labelKey: "integrations.webhooks.title", endpoint: "/api/integrations/webhooks", columns: [column("webhookName")], searchFields: ["webhookName"], defaultSort: "webhookName", presets: [], canShare: false, maxTake: 200, printable: true },
+  "integrations.deliveries": { key: "integrations.deliveries", labelKey: "integrations.deliveries.title", endpoint: "/api/integrations/deliveries", columns: [column("eventType")], searchFields: ["eventType"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
   "contacts.contacts": { key: "contacts.contacts", labelKey: "contacts.contacts.title", endpoint: "/api/contacts/contacts", columns: [column("nameEn")], searchFields: ["nameEn"], defaultSort: "nameEn", presets: [], canShare: false, maxTake: 200, printable: true },
 };
 
@@ -212,6 +224,11 @@ async function open(
     if (p === "/api/currency/currencies/cur1") return { status: 200, body: { ...currencyRow, number: 978, isBaseCurrency: false, createdAt: "2026-10-01T00:00:00Z", updatedAt: "2026-10-01T00:00:00Z", everyCompany: true, isoPublished: "2026-09-17" } };
     if (p === "/api/currency/rates") return { status: 200, body: { items: [rateRow], total: 1, next: null } };
     if (p === "/api/currency/rates/rate1") return { status: 200, body: { id: "rate1", rateDate: "2026-10-23", currency: "EUR", rate: "4.2875", quoteCurrency: "AED", inverseRate: "0.23323615", source: "manual", reference: null, createdAt: "2026-10-23T08:00:00Z", updatedAt: "2026-10-23T08:00:00Z", version: 1, everyCompany: true } };
+    if (p === "/api/integrations/tokens") return { status: 200, body: { items: [{ id: "t1", tokenName: "Warehouse sync", tokenHint: "a1B2", state: "active", expiresAt: "2026-12-30T08:00:00Z", revokedAt: null, permissionCount: 1, createdAt: "2026-10-01T08:00:00Z", version: 1, canRevoke: true }], total: 1, next: null } };
+    if (p === "/api/integrations/tokens/permissions") return { status: 200, body: [] };
+    if (p === "/api/integrations/webhooks") return { status: 200, body: { items: [{ id: "w1", webhookName: "Warehouse system", webhookUrl: "https://hooks.example.com/erp", eventCount: 1, isActive: true, createdAt: "2026-10-01T08:00:00Z", version: 1, canUpdate: true }], total: 1, next: null } };
+    if (p === "/api/integrations/webhooks/events") return { status: 200, body: [] };
+    if (p === "/api/integrations/deliveries") return { status: 200, body: { items: [], total: 0, next: null } };
     return { status: 404, body: {} };
   });
   view = await render(<App language={options.language ?? "en"} />);
