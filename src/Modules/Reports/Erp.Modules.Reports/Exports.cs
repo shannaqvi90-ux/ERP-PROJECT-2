@@ -84,12 +84,18 @@ public static class Exports
     /// prefixed with an apostrophe so a spreadsheet never runs it (CSV injection).</summary>
     private static string Quote(string value)
     {
-        if (value.Length > 0 && "=+-@\t\r".Contains(value[0]) && !decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out _))
+        if (value.Length > 0 && "=+-@\t\r".Contains(value[0]) && !decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out _) && !IsPhoneNumber(value))
         {
             value = "'" + value;
         }
         return value.IndexOfAny([',', '"', '\r', '\n']) >= 0 ? "\"" + value.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"" : value;
     }
+
+    /// <summary>An international phone number ("+971 4 555 0142": a plus, then digits with spaces, hyphens or
+    /// brackets only). It holds no letter, function or reference a spreadsheet could run, so it is written as it is.</summary>
+    private static bool IsPhoneNumber(string value) =>
+        value.Length is >= 6 and <= 30 && value[0] == '+' && char.IsAsciiDigit(value[1]) && value.All(c => char.IsAsciiDigit(c) || c is '+' or ' ' or '-' or '(' or ')')
+        && value.Count(char.IsAsciiDigit) >= 5;
 
     public static byte[] Xlsx(ReportDocument document)
     {
