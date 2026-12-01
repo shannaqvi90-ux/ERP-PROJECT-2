@@ -109,7 +109,8 @@ public sealed class AuditTexts
             case JsonValueKind.False:
                 return Get("audit.value.no", language);
             case JsonValueKind.Number:
-                return Number(v.GetRawText());
+                // A year is a label, not a quantity: 2026, never 2,026.
+                return field is "period_year" || field?.EndsWith("_year", StringComparison.Ordinal) == true ? v.GetRawText() : Number(v.GetRawText());
             case JsonValueKind.String:
                 var text = v.GetString() ?? "";
                 if (text == AuditValues.Redacted)

@@ -1,7 +1,7 @@
 {
-  "numbering.export.counters": "عدادات الترقيم",
-  "numbering.export.issuedNumbers": "أرقام المستندات الصادرة",
   "numbering.export.sequences": "تسلسلات الترقيم",
+  "numbering.export.counters": "عدّادات الترقيم",
+  "numbering.export.issuedNumbers": "الأرقام الصادرة",
   "module.numbering": "ترقيم المستندات",
   "resource.numbering.sequences": "تسلسلات المستندات",
   "permission.numbering.sequences.read": "عرض ترقيم المستندات",
@@ -40,6 +40,7 @@
   "numbering.documentType.payments.receipt": "سند قبض",
   "numbering.documentType.payments.payment": "سند صرف",
   "numbering.documentType.accounting.journal": "قيد يومية",
+  "validation.numberingTaxLiteralYear": "لا يجوز أن يحمل رقم المستند الضريبي سنة ثابتة ما دام العدّ لا يبدأ من جديد، وإلا حملت مستندات السنوات اللاحقة هذه السنة. استخدم {YYYY} وابدأ من جديد كل سنة.",
   "validation.numberingTaxGapless": "تسلسل الفواتير الضريبية والإشعارات الدائنة الضريبية لا يتخطى أي رقم، ولا يمكن إيقاف ذلك.",
   "validation.numberingPatternRepeatsNumber": "قد يعطي هذا التغيير الرقم {0} مرة أخرى وقد سبق إعطاؤه. غيّر البادئة أو اللاحقة أو عدد الخانات بحيث لا يمكن أن يتكرر رقم سبق إعطاؤه."
 }
