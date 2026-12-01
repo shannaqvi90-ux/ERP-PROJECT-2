@@ -247,3 +247,32 @@ test.describe("attachments", () => {
     expect(refused.status()).toBe(403);
   });
 });
+
+test.describe("attachments on every kind of record", () => {
+  test("a company takes files like a contact: add by keyboard, find by name under the heading, delete", async ({ page }) => {
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    await page.locator('nav a[href="/tenancy/companies"]').click();
+    await expect(listRows(page).first()).toBeVisible();
+    await listRows(page).first().click();
+    await page.keyboard.press("Enter");
+    await expect(section(page)).toBeVisible();
+    const id = /\/tenancy\/companies\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
+    expect(id).not.toBe("");
+    const name = `e2e-company-${Date.now() % 1000000}-licence.pdf`;
+    try {
+      await section(page).locator('input[type="file"]').setInputFiles([{ name, mimeType: "application/pdf", buffer: pdf }]);
+      await expect(files(page).filter({ hasText: name })).toHaveCount(1);
+      await expect(page.locator('[data-testid="attachments-names"]')).toContainText(name);
+      // The paperclip counts it and Alt+A goes to the files.
+      await expect(page.locator('[data-record-panel="attachments.files"]')).toBeVisible();
+      await page.keyboard.press("Alt+KeyA");
+      await expect(section(page).locator("tbody tr .button.link, tbody tr a").first()).toBeFocused();
+    } finally {
+      const list = (await (await page.request.get(`/api/attachments/tenancy.companies/${id}/files`)).json()) as { items: { id: string; name: string }[] };
+      for (const file of list.items.filter((f) => f.name === name)) {
+        await page.request.delete(`/api/attachments/tenancy.companies/files/${file.id}`, { headers: { "X-Erp-Request": "1" } });
+      }
+    }
+  });
+});
