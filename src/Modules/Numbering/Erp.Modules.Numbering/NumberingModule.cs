@@ -45,6 +45,8 @@ public sealed class NumberingModule : ErpModule
         // The audit trail shows these records' history to whoever may read them (p07).
         module.AuditedRecord(new AuditRecordType("numbering.sequences", "numbering.record.sequence", NumberingPermissions.SequencesRead, "/numbering/sequences/{id}"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, NumberSequence>("numbering.sequences", "numbering.export.sequences"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, NumberCounter>("numbering.counters", "numbering.export.counters"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, IssuedDocumentNumber>("numbering.issued_numbers", "numbering.export.issuedNumbers"));
         module.AuditedRecord(new AuditRecordType("numbering.counters", "numbering.record.counter", NumberingPermissions.SequencesRead, null));
         module.AuditedRecord(new AuditRecordType("numbering.issued_numbers", "numbering.record.issuedNumber", NumberingPermissions.SequencesRead, null));
         module.Seeder<NumberingSeeder>();
