@@ -31,7 +31,7 @@ public sealed class DemoModule : ErpModule
         module.Endpoints(NoteEndpoints.Map);
         module.Menu(new MenuEntry("demo.notes", "demo.menu.notes", "/demo/notes", DemoPermissions.NotesRead, Order: 200));
         module.Services.AddJobType<DigestJobHandler>(DigestJobHandler.Type);
-        module.AuditedRecord(new AuditRecordType("demo.notes", "demo.record.note", DemoPermissions.NotesRead, "/demo/notes"));
+        module.AuditedRecord(new AuditRecordType("demo.notes", "demo.record.note", DemoPermissions.NotesRead, null));
         module.Seeder<DemoSeeder>();
     }
 }
