@@ -275,7 +275,7 @@
 
 .list-cell {
   min-width: 0;
-  padding-inline: 8px;
+  padding-inline: 6px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -287,7 +287,7 @@
 .list-grid .list-cell {
   border-block-end: 0;
   padding-block: 0;
-  padding-inline: 8px;
+  padding-inline: 6px;
 }
 
 /* A text value takes its own direction, so a Latin e-mail in an Arabic list (or an Arabic name in
