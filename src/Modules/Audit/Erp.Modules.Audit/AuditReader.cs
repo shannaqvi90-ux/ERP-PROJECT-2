@@ -115,6 +115,9 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
     /// <summary>The kinds of company records whose files' changes <see cref="VisibleAsync"/> leaves out of the trail at large.</summary>
     public bool IsRestrictedKind(string kind) => restrictedParents.ContainsKey(kind);
 
+    /// <summary>Those kinds (see <see cref="IsRestrictedKind"/>).</summary>
+    public IReadOnlyCollection<string> RestrictedKinds => restrictedParents.Keys;
+
     /// <summary>The audit rows among <paramref name="source"/> the caller may read (see the class).</summary>
     public async Task<IQueryable<AuditEntry>> VisibleAsync(IQueryable<AuditEntry> source, CancellationToken cancellationToken)
     {
