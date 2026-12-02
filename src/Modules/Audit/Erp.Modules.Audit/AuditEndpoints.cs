@@ -204,7 +204,11 @@ internal static class AuditEndpoints
                 var added = Pattern("new");
                 var removed = Pattern("old");
                 var table = child.Table;
-                rows = rows.Concat(visible.Where(e => e.RecordType == table && (EF.Functions.JsonContains(e.Changes, added) || EF.Functions.JsonContains(e.Changes, removed))));
+                // A kind of company records read in some companies only: the record's own files, when the record is one the caller may read.
+                var source = reader.IsRestrictedKind(kind.Table) && await reader.MayReadFilesOfAsync(kind.Table, id, cancellationToken)
+                    ? reader.Db.AuditEntries.AsNoTracking()
+                    : visible;
+                rows = rows.Concat(source.Where(e => e.RecordType == table && (EF.Functions.JsonContains(e.Changes, added) || EF.Functions.JsonContains(e.Changes, removed))));
             }
         }
         if (before is { } cursor)
