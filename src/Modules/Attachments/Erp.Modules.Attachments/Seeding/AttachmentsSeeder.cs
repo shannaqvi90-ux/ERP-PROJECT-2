@@ -56,7 +56,7 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
                 }
                 else
                 {
-                    var title = context.Mark($"Supporting document {number}");
+                    var title = context.Mark("Supporting document");
                     files.Add((title + ".pdf", "application/pdf", Pdf(title), administrator));
                     files.Add((context.Mark("Delivery note") + ".txt", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(context.Mark("Delivery note: filed with the record.") + "\n"), accountant));
                 }
