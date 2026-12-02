@@ -10,6 +10,7 @@ using Erp.Kernel.Modules;
 using Erp.Kernel.Money;
 using Erp.Kernel.Security;
 using Erp.Modules.Contacts.Contracts;
+using Erp.Modules.Numbering.Contracts;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -427,6 +428,7 @@ internal static class ContactEndpoints
         {
             return checks;
         }
+        await NumberAsync(db, companies, contact, http, cancellationToken);
         db.Contacts.Add(contact);
         await db.SaveChangesAsync(cancellationToken);
         // After the contact itself, so the values' history follows the contact's creation; a refused
@@ -436,6 +438,38 @@ internal static class ContactEndpoints
             return custom;
         }
         return TypedResults.Created($"/api/contacts/contacts/{contact.Id}", await ToDtoAsync(db, contact, http, cancellationToken));
+    }
+
+    /// <summary>Most numbers tried for a reference no other contact of the workspace holds (companies
+    /// count on their own, so two of them can reach the same number).</summary>
+    private const int MaxNumberAttempts = 5;
+
+    /// <summary>A new contact saved without a reference gets the next number of the working company's contacts
+    /// sequence (document numbering, p10). Without the numbering module, a working company or a sequence the
+    /// contact is saved without a reference, as before.</summary>
+    internal static async Task NumberAsync(ContactsDbContext db, ICompanyDirectory companies, Contact contact, HttpContext http, CancellationToken cancellationToken)
+    {
+        if (contact.Code is not null || http.RequestServices.GetService<IDocumentNumbers>() is not { } numbers
+            || await companies.GetWorkingAsync(cancellationToken) is not { } working)
+        {
+            return;
+        }
+        for (var attempt = 0; attempt < MaxNumberAttempts; attempt++)
+        {
+            try
+            {
+                var issued = await numbers.TakeAsync(new NumberRequest(ContactsModule.DocumentType, working.Id, DateOnly.FromDateTime(DateTime.UtcNow), null, contact.Id), cancellationToken);
+                if (!await db.Contacts.AnyAsync(c => c.Code == issued.Number, cancellationToken))
+                {
+                    contact.Code = issued.Number;
+                    return;
+                }
+            }
+            catch (NumberingException)
+            {
+                return;
+            }
+        }
     }
 
     private static async Task<Results<Ok<ContactDto>, ProblemHttpResult>> Update(

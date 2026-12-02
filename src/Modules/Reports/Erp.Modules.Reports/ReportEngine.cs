@@ -361,17 +361,22 @@ public sealed class ReportEngine(WebStrings webStrings, TimeProvider time, ICurr
         foreach (var spec in columns)
         {
             var column = list.Column(spec.Key)!;
-            if (!row.TryGetProperty(column.Key, out var element) || element.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined)
-            {
-                values[spec.Key] = null;
-                continue;
-            }
+            var hasValue = row.TryGetProperty(column.Key, out var element) && element.ValueKind is not (JsonValueKind.Null or JsonValueKind.Undefined);
             var inArabic = false;
-            if (language == Languages.Arabic && column.ArabicField is { } arabic && row.TryGetProperty(arabic, out var ar)
+            // A record that has only an Arabic value (a contact named only in Arabic) prints that value in an
+            // English document too, so its name column is never empty.
+            var onlyArabic = !hasValue || (column.Type == ListColumnType.Text && element.ValueKind == JsonValueKind.String && string.IsNullOrWhiteSpace(element.GetString()));
+            if ((language == Languages.Arabic || onlyArabic) && column.ArabicField is { } arabic && row.TryGetProperty(arabic, out var ar)
                 && ar.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(ar.GetString()))
             {
                 element = ar;
                 inArabic = true;
+                hasValue = true;
+            }
+            if (!hasValue)
+            {
+                values[spec.Key] = null;
+                continue;
             }
             values[spec.Key] = column.Type switch
             {
