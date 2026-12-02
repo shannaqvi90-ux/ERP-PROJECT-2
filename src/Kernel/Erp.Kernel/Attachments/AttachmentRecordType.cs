@@ -20,6 +20,8 @@ namespace Erp.Kernel.Attachments;
 /// <param name="CompanyOf">The company a record belongs to (null: none, the record is the workspace's). A file keeps it
 /// (<c>company_id</c>), so the audit trail of the file is as private as the record: shown only in the companies where the
 /// reader holds the record kind's read permission.</param>
+/// <param name="SeedEvery">The demo's files go on every record of the kind, not the first few (companies: each company holds
+/// files of its own, as it holds its own sequences and branches).</param>
 /// <param name="ListPath">The API path of a GET that lists the records, answering <c>items</c> with an
 /// <c>id</c> each (the list contract): the isolation gate's probe finds the caller's own record there.</param>
 public sealed record AttachmentRecordType(
@@ -30,4 +32,5 @@ public sealed record AttachmentRecordType(
     Func<IServiceProvider, Guid, CancellationToken, Task<bool>> Exists,
     Func<IServiceProvider, int, CancellationToken, Task<IReadOnlyList<Guid>>>? FirstIds = null,
     string? ListPath = null,
-    Func<IServiceProvider, Guid, CancellationToken, Task<Guid?>>? CompanyOf = null);
+    Func<IServiceProvider, Guid, CancellationToken, Task<Guid?>>? CompanyOf = null,
+    bool SeedEvery = false);

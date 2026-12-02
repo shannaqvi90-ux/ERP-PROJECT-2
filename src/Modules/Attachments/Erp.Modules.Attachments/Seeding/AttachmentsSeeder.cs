@@ -42,7 +42,7 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
         foreach (var record in catalog.AttachmentRecordTypes.Where(r => r.FirstIds is not null).OrderBy(r => r.Table, StringComparer.Ordinal))
         {
             var contacts = record.Table == ContactsTable;
-            var ids = await record.FirstIds!(context.Services, contacts ? (demo ? 5 : 3) : (demo ? 2 : 1), cancellationToken);
+            var ids = await record.FirstIds!(context.Services, contacts ? (demo ? 5 : 3) : record.SeedEvery ? 200 : (demo ? 2 : 1), cancellationToken);
             var number = 0;
             foreach (var recordId in ids)
             {

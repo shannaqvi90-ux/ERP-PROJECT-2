@@ -14,7 +14,7 @@ namespace Erp.Kernel.Attachments;
 /// </summary>
 public static class AttachmentEntities
 {
-    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder, Expression<Func<TEntity, Guid?>>? company = null)
+    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder, Expression<Func<TEntity, Guid?>>? company = null, bool seedEvery = false)
         where TContext : DbContext
         where TEntity : TenantEntity =>
         new(table, labelKey, readPermission, writePermission,
@@ -23,5 +23,6 @@ public static class AttachmentEntities
                 .OrderBy(seedOrder).ThenBy(e => e.Id).Select(e => e.Id).Take(count).ToListAsync(cancellationToken),
             ListPath: listPath,
             CompanyOf: company is null ? null : async (services, id, cancellationToken) =>
-                await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking().Where(e => e.Id == id).Select(company).FirstOrDefaultAsync(cancellationToken));
+                await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking().Where(e => e.Id == id).Select(company).FirstOrDefaultAsync(cancellationToken),
+            SeedEvery: seedEvery);
 }
