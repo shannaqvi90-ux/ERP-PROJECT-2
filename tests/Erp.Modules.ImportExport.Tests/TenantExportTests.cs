@@ -45,6 +45,38 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    public async Task A_full_export_holds_the_files_of_every_kind_of_record_with_their_kind_and_record()
+    {
+        using var admin = await AdminAsync();
+        var companies = await admin.GetFromJsonAsync<JsonElement>("/api/tenancy/companies", Cancel);
+        var company = companies.GetProperty("items")[0].GetProperty("id").GetGuid();
+        var roles = await admin.GetFromJsonAsync<JsonElement>("/api/identity/roles", Cancel);
+        var role = roles.GetProperty("items")[0].GetProperty("id").GetGuid();
+        var bytes = Encoding.UTF8.GetBytes("Tenancy contract of the head office, 2026\n");
+        foreach (var (kind, record, name) in new[] { ("tenancy.companies", company, "tenancy-contract-2026.txt"), ("identity.roles", role, "role-policy-2026.txt") })
+        {
+            var file = new ByteArrayContent(bytes);
+            file.Headers.Add("X-File-Name", name);
+            using var upload = await admin.PostAsync($"/api/attachments/{kind}/{record}/files", file, Cancel);
+            Assert.Equal(HttpStatusCode.Created, upload.StatusCode);
+        }
+        var export = await ExportAsync(admin);
+        using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
+        var index = Text(zip, "data/attachments.csv");
+        Assert.Contains("tenancy-contract-2026.txt", index);
+        Assert.Contains("tenancy.companies", index);
+        Assert.Contains(company.ToString(), index);
+        Assert.Contains("role-policy-2026.txt", index);
+        Assert.Contains("identity.roles", index);
+        foreach (var name in new[] { "tenancy-contract-2026.txt", "role-policy-2026.txt" })
+        {
+            var entry = zip.Entries.Single(e => e.FullName.StartsWith("attachments/") && e.FullName.EndsWith(name));
+            using var reader = new StreamReader(entry.Open());
+            Assert.Equal("Tenancy contract of the head office, 2026\n", await reader.ReadToEndAsync(Cancel));
+        }
+    }
+
+    [Fact]
     public async Task A_full_export_holds_a_manifest_the_contacts_and_the_attachments_of_the_workspace_only()
     {
         using var admin = await AdminAsync();

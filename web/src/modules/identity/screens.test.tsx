@@ -838,7 +838,8 @@ describe("screens hide exactly what a missing permission refuses", () => {
     for (const target of [administrator, manager]) {
       const buttons = await openUser(clerkOnly, target, []);
       for (const hidden of ["Save", "Sign out everywhere"]) expect(buttons).not.toContain(hidden);
-      expect([...view!.container.querySelectorAll("aside input:not([type=checkbox]):not([disabled]):not([readonly])")].length).toBe(0);
+      // The files panel (p11) answers the kind's own update permission, which this clerk holds: its picker is the only extra input.
+      expect([...view!.container.querySelectorAll("aside input:not([type=checkbox]):not([type=file]):not([disabled]):not([readonly])")].length).toBe(0);
       view?.unmount();
       view = undefined;
     }
