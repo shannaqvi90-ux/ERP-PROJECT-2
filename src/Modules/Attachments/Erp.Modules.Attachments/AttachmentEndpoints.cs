@@ -242,6 +242,7 @@ public static class AttachmentEndpoints
         {
             RecordType = record.Table,
             RecordId = id,
+            CompanyId = record.CompanyOf is null ? null : await record.CompanyOf(http.RequestServices, id, cancellationToken),
             Name = name!,
             ContentType = kind.ContentType,
             SizeBytes = blob.Size,

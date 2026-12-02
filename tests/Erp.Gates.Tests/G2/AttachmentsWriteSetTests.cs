@@ -87,6 +87,66 @@ public sealed class AttachmentsWriteSetTests(AttachmentsWriteSetFixture fixture)
         Assert.DoesNotContain(await WritesSinceAsync(before), w => w.Table.StartsWith("attachments.", StringComparison.Ordinal));
     }
 
+    public static TheoryData<string, string, string> OtherKinds => new()
+    {
+        { "tenancy.companies", "/api/tenancy/companies", "tenancy.companies.update" },
+        { "tenancy.branches", "/api/tenancy/branches", "tenancy.branches.update" },
+        { "identity.users", "/api/identity/users", "identity.users.update" },
+        { "identity.roles", "/api/identity/roles", "identity.roles.update" },
+        { "currency.currencies", "/api/currency/currencies", "currency.currencies.update" },
+        { "numbering.sequences", "/api/numbering/sequences", "numbering.sequences.update" },
+    };
+
+    /// <summary>The other kinds of record that take files (round 4): the generic gate cannot name their records in {id} either (the
+    /// records are made by other modules, or seeded), so each is listed in write-set-unexercised.txt and judged here: a user holding
+    /// exactly the kind's update permission attaches and deletes one file and writes that one row and nothing else; the kind's
+    /// read permission alone is refused with nothing written.</summary>
+    [Theory]
+    [MemberData(nameof(OtherKinds))]
+    public async Task Attaching_and_deleting_a_file_of_any_other_kind_write_only_the_file_row(string kind, string listPath, string update)
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var page = await admin.GetFromJsonAsync<JsonElement>($"{listPath}?take=1");
+        var record = page.GetProperty("items")[0].GetProperty("id").GetGuid();
+        var local = "aws." + kind.Replace('.', '-');
+        using var writer = await UserHoldingAsync(admin, local + ".w", [update]);
+        using var reader = await UserHoldingAsync(admin, local + ".r", [kind + ".read"]);
+
+        var before = await LastAuditIdAsync();
+        var content = new ByteArrayContent(Pdf);
+        content.Headers.Add("X-File-Name", Uri.EscapeDataString("write-set.pdf"));
+        using var uploaded = await writer.PostAsync($"/api/attachments/{kind}/{record}/files", content);
+        var text = await uploaded.Content.ReadAsStringAsync();
+        Assert.True(uploaded.StatusCode == HttpStatusCode.Created, $"{kind}: {text}");
+        var file = JsonDocument.Parse(text).RootElement.GetProperty("id").GetGuid();
+        Assert.Equal([("attachments.files", "insert", (Guid?)file)], (await WritesSinceAsync(before)).Select(w => (w.Table, w.Action, w.Record)));
+
+        before = await LastAuditIdAsync();
+        using var removed = await writer.DeleteAsync($"/api/attachments/{kind}/files/{file}");
+        Assert.Equal(HttpStatusCode.NoContent, removed.StatusCode);
+        Assert.Equal([("attachments.files", "delete", (Guid?)file)], (await WritesSinceAsync(before)).Select(w => (w.Table, w.Action, w.Record)));
+
+        using var seeded = await admin.PostAsync($"/api/attachments/{kind}/{record}/files", Copy());
+        var kept = (await seeded.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+        before = await LastAuditIdAsync();
+        var refused = new ByteArrayContent(Pdf);
+        refused.Headers.Add("X-File-Name", "refused.pdf");
+        using var add = await reader.PostAsync($"/api/attachments/{kind}/{record}/files", refused);
+        Assert.Equal(HttpStatusCode.Forbidden, add.StatusCode);
+        using var delete = await reader.DeleteAsync($"/api/attachments/{kind}/files/{kept}");
+        Assert.Equal(HttpStatusCode.Forbidden, delete.StatusCode);
+        using var listed = await reader.GetAsync($"/api/attachments/{kind}/{record}/files");
+        Assert.True(listed.IsSuccessStatusCode, $"{kind}: the reader's listing got {(int)listed.StatusCode}");
+        Assert.Empty(await WritesSinceAsync(before));
+    }
+
+    private static ByteArrayContent Copy()
+    {
+        var copy = new ByteArrayContent(Pdf);
+        copy.Headers.Add("X-File-Name", Uri.EscapeDataString("kept.pdf"));
+        return copy;
+    }
+
     private async Task<HttpClient> UserHoldingAsync(HttpClient admin, string local, string[] permissions)
     {
         using var role = await admin.PostAsJsonAsync("/api/identity/roles", new { nameEn = $"Role {local}", nameAr = $"دور {local}", permissions });

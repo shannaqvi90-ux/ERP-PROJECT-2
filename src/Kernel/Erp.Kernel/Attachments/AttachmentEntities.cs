@@ -14,12 +14,14 @@ namespace Erp.Kernel.Attachments;
 /// </summary>
 public static class AttachmentEntities
 {
-    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder)
+    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder, Expression<Func<TEntity, Guid?>>? company = null)
         where TContext : DbContext
         where TEntity : TenantEntity =>
         new(table, labelKey, readPermission, writePermission,
             Exists: async (services, id, cancellationToken) => await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking().AnyAsync(e => e.Id == id, cancellationToken),
             FirstIds: async (services, count, cancellationToken) => await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking()
                 .OrderBy(seedOrder).ThenBy(e => e.Id).Select(e => e.Id).Take(count).ToListAsync(cancellationToken),
-            ListPath: listPath);
+            ListPath: listPath,
+            CompanyOf: company is null ? null : async (services, id, cancellationToken) =>
+                await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking().Where(e => e.Id == id).Select(company).FirstOrDefaultAsync(cancellationToken));
 }

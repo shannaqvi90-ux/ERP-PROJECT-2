@@ -72,6 +72,7 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
                     {
                         RecordType = record.Table,
                         RecordId = recordId,
+                        CompanyId = record.CompanyOf is null ? null : await record.CompanyOf(context.Services, recordId, cancellationToken),
                         Name = name.Length > AttachmentLimits.MaxNameLength ? name[..(AttachmentLimits.MaxNameLength - 4)] + name[^4..] : name,
                         ContentType = contentType,
                         SizeBytes = blob.Size,
