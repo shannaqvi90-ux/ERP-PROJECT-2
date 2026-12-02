@@ -36,3 +36,27 @@ Date: 2026-12-01. Status: accepted. Source: the round 3 verdict (e63bb601, BLOCK
 
 Seven kinds x five endpoints: 30 more endpoints for the G1 and G2 gates (small answers, no list volume). Seeding adds about 12 files per
 workspace. Processor time of the gates added: expected a few minutes in G1HttpIsolationTests; not measured by the builder (decision #41).
+
+## Round 4 integration fixes (2026-12-02)
+
+The integrator's alone verify of r4 failed on three things; each is fixed at its cause.
+
+- **A file's audit rows leaked across companies.** The audit rows of `attachments.files` name the record the file belongs to
+  (`record_type`, `record_id`) but no company, so a reader who may read the parent kind saw the rows of company Y's company and branch
+  records (the audit log, its reports, the log detail and the record history). A `company_id` column on the file table was tried and
+  rejected: the table then counts as a company-owned table for the company gates (company write policies, marker uniqueness over rows
+  that have a company), which a workspace-wide kind (users, roles, currencies) cannot meet. Decision: `AttachmentRecordType.IdsInCompanies`
+  (kernel; set through `AttachmentEntities.For(..., company: e => e.CompanyId)` by tenancy.companies and tenancy.branches only). For a
+  reader who holds such a kind's read permission in some companies only, or whose scope is not the whole workspace, `AuditReader`
+  limits that kind's file rows to the ids of the records the reader may read (read through the module's own context, so row-level
+  security and the company scope apply). Cost: for such a reader two small id queries per audit request (companies, branches), and a
+  `record_id` extraction in the audit query only for the file kind; G1CompanyIsolationTests went from about 7 to about 10 minutes of wall
+  time in the fixer's runs. Tried and rejected: hiding these rows from the log at large (G1ListVolumeTests: the log must list every
+  row of the tenant for a reader who may see them all).
+- **Write-set gate could not reach the new routes.** The other six kinds are listed in `tests/Gates/write-set-unexercised.txt` the way
+  contacts.contacts is (12 lines), each with the reason, and `AttachmentsWriteSetTests` now sends the upload and the delete for each
+  kind as a user holding exactly the kind's update permission and requires one `attachments.files` row and nothing else, and refusal of
+  the read-only permission with nothing written. No gate was loosened.
+- **Client isolation self-test (P9, P9-scoped).** The palette now asks one file search per kind; the fake server of
+  `clientIsolation.test.tsx` answered 404 to those, so the plant never saw them answered. The fake server answers
+  `GET /api/attachments/<kind>/files` with an empty match list. `node web/scripts/plant-self-test.mjs`: 13 plants, all caught.
