@@ -47,6 +47,10 @@ public sealed class NumberingModule : ErpModule
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, NumberSequence>("numbering.sequences", "numbering.export.sequences"));
         // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<NumberingDbContext, NumberSequence, string>("numbering.sequences", "numbering.menu.sequences", NumberingPermissions.SequencesRead, NumberingPermissions.SequencesUpdate, "/api/numbering/sequences", e => e.Prefix));
+        // The counters and the register of numbers given leave with the tenant: the register is the proof
+        // that tax documents were numbered without gaps, and the counters let a numbering restart elsewhere.
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, NumberCounter>("numbering.counters", "numbering.export.counters"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, IssuedDocumentNumber>("numbering.issued_numbers", "numbering.export.issuedNumbers"));
         module.AuditedRecord(new AuditRecordType("numbering.counters", "numbering.record.counter", NumberingPermissions.SequencesRead, null));
         module.AuditedRecord(new AuditRecordType("numbering.issued_numbers", "numbering.record.issuedNumber", NumberingPermissions.SequencesRead, null));
         module.Seeder<NumberingSeeder>();

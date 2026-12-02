@@ -31,6 +31,11 @@ public sealed class ImportExportModule : ErpModule
     {
         module.Permissions([.. ImportExportPermissions.All]);
         module.DbContext<ImportExportDbContext>();
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportSession>("importexport.import_sessions", "importexport.export.imports"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportFile>("importexport.import_files", "importexport.export.importFiles"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportMapping>("importexport.import_mappings", "importexport.export.mappings"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, TenantExport>("importexport.tenant_exports", "importexport.export.exports"));
+        module.ExportOmitted("importexport.export_files", Erp.Kernel.ImportExport.ExportOmissionKinds.Derived, "The bytes of earlier exports (zip files of this same data, kept seven days); writing them into a new export would nest every export in the next.");
         module.Services.AddScoped<ITenantExports, TenantExports>();
         module.Endpoints(ImportEndpoints.Map);
         module.Endpoints(TenantExportEndpoints.Map);

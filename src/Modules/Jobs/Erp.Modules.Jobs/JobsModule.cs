@@ -31,6 +31,9 @@ public sealed class JobsModule : ErpModule
     {
         module.Permissions([.. JobsPermissions.All]);
         module.DbContext<JobsDbContext>();
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<JobsDbContext, Job>("jobs.jobs", "jobs.export.jobs"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<JobsDbContext, JobAttempt>("jobs.job_attempts", "jobs.export.attempts"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<JobsDbContext, JobSchedule>("jobs.schedules", "jobs.export.schedules"));
         module.Services.AddScoped<IJobQueue, JobQueue>();
         module.Services.AddSingleton<JobTypes>();
         module.Services.AddSingleton<IJobTypes>(services => services.GetRequiredService<JobTypes>());
