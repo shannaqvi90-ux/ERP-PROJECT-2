@@ -14,7 +14,7 @@ namespace Erp.Kernel.Attachments;
 /// </summary>
 public static class AttachmentEntities
 {
-    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder, Expression<Func<TEntity, Guid?>>? company = null, bool seedEvery = false)
+    public static AttachmentRecordType For<TContext, TEntity, TKey>(string table, string labelKey, string readPermission, string writePermission, string listPath, Expression<Func<TEntity, TKey>> seedOrder, Expression<Func<TEntity, Guid>>? company = null)
         where TContext : DbContext
         where TEntity : TenantEntity =>
         new(table, labelKey, readPermission, writePermission,
@@ -22,7 +22,15 @@ public static class AttachmentEntities
             FirstIds: async (services, count, cancellationToken) => await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking()
                 .OrderBy(seedOrder).ThenBy(e => e.Id).Select(e => e.Id).Take(count).ToListAsync(cancellationToken),
             ListPath: listPath,
-            CompanyOf: company is null ? null : async (services, id, cancellationToken) =>
-                await services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking().Where(e => e.Id == id).Select(company).FirstOrDefaultAsync(cancellationToken),
-            SeedEvery: seedEvery);
+            IdsInCompanies: company is null ? null : async (services, companies, cancellationToken) =>
+            {
+                var records = services.GetRequiredService<TContext>().Set<TEntity>().AsNoTracking();
+                if (companies is not null)
+                {
+                    var held = companies.ToArray();
+                    records = records.Where(Expression.Lambda<Func<TEntity, bool>>(
+                        Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains), [typeof(Guid)], Expression.Constant(held), company.Body), company.Parameters));
+                }
+                return await records.Select(e => e.Id).ToListAsync(cancellationToken);
+            });
 }

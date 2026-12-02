@@ -42,7 +42,7 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
         foreach (var record in catalog.AttachmentRecordTypes.Where(r => r.FirstIds is not null).OrderBy(r => r.Table, StringComparer.Ordinal))
         {
             var contacts = record.Table == ContactsTable;
-            var ids = await record.FirstIds!(context.Services, contacts ? (demo ? 5 : 3) : record.SeedEvery ? 200 : (demo ? 2 : 1), cancellationToken);
+            var ids = await record.FirstIds!(context.Services, contacts ? (demo ? 5 : 3) : (demo ? 2 : 1), cancellationToken);
             var number = 0;
             foreach (var recordId in ids)
             {
@@ -56,7 +56,7 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
                 }
                 else
                 {
-                    var title = context.Mark("Supporting document");
+                    var title = context.Mark($"Supporting document {number}");
                     files.Add((title + ".pdf", "application/pdf", Pdf(title), administrator));
                     files.Add((context.Mark("Delivery note") + ".txt", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(context.Mark("Delivery note: filed with the record.") + "\n"), accountant));
                 }
@@ -72,7 +72,6 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
                     {
                         RecordType = record.Table,
                         RecordId = recordId,
-                        CompanyId = record.CompanyOf is null ? null : await record.CompanyOf(context.Services, recordId, cancellationToken),
                         Name = name.Length > AttachmentLimits.MaxNameLength ? name[..(AttachmentLimits.MaxNameLength - 4)] + name[^4..] : name,
                         ContentType = contentType,
                         SizeBytes = blob.Size,

@@ -50,10 +50,6 @@ public sealed class AttachedFile : TenantEntity
 
     public Guid RecordId { get; set; }
 
-    /// <summary>The company of the record the file is attached to (none for a record of the whole workspace). The audit trail
-    /// keeps it, so who may read a file's changes follows who may read the record in that company.</summary>
-    public Guid? CompanyId { get; set; }
-
     /// <summary>The name shown and offered when downloading: cleaned of folders and control characters,
     /// never used to find or make a file.</summary>
     public string Name { get; set; } = "";

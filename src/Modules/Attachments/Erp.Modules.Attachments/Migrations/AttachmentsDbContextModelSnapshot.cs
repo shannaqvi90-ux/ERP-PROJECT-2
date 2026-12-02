@@ -30,10 +30,6 @@ namespace Erp.Modules.Attachments.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.Property<Guid?>("CompanyId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("company_id");
-
                     b.Property<string>("ContentType")
                         .IsRequired()
                         .HasMaxLength(100)

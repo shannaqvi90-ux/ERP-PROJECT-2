@@ -35,7 +35,7 @@ public sealed record AuditActor(Guid? Id, string Kind, string? Name, string? Nam
 /// record of a company only in a company where they hold it (<see cref="VisibleAsync"/>): the
 /// history of a record tells everything it ever held.
 /// </summary>
-public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurrentUser user, ICompanyPermissions places, IUserDirectory users, ICompanyContext scope)
+public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurrentUser user, ICompanyPermissions places, IUserDirectory users, ICompanyContext scope, IServiceProvider services)
 {
     public KernelDbContext Db => db;
 
@@ -58,11 +58,18 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
             {
                 // A row that belongs to a record of another kind (a file attached to it) is as private as that record:
                 // readable when the caller may read some kind of record that takes files, then only for those kinds.
-                // Of a kind readable only in some companies, it is readable only there (the row keeps its record's company).
                 var parents = ReadableParents(type);
                 foreach (var parent in catalog.AttachmentRecordTypes.Where(r => parents.Contains(r.Table)))
                 {
-                    parentCompanies[parent.Table] = await places.CompaniesAsync(parent.ReadPermission, cancellationToken);
+                    // A kind of company records the caller reads only in some companies: the files shown are those of its records in
+                    // those companies. (Assumes the files' record column is record_id, as the attachments module registers it.)
+                    // Also a reader who holds it everywhere but works in some companies only (the scope): the records of the
+                    // others are not theirs, nor are the changes of those records' files (the file row names no company).
+                    var held = await places.CompaniesAsync(parent.ReadPermission, cancellationToken);
+                    if (parent.IdsInCompanies is { } idsIn && (held is not null || !scope.AllCompanies))
+                    {
+                        parentRecords[parent.Table] = [.. (await idsIn(services, held, cancellationToken)).Select(i => i.ToString())];
+                    }
                 }
                 if (parents.Count > 0)
                 {
@@ -84,12 +91,12 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
     private List<string> ReadableParents(AuditRecordType type) =>
         type.ParentKindField is null ? [] : [.. catalog.AttachmentRecordTypes.Where(r => user.Has(r.ReadPermission)).Select(r => r.Table)];
 
-    /// <summary>For each readable kind of record that takes files, the companies where the caller may read it (null: everywhere);
-    /// filled by <see cref="ReadableTypesAsync"/>.</summary>
-    private readonly Dictionary<string, IReadOnlySet<Guid>?> parentCompanies = [];
+    /// <summary>For each readable kind of record that takes files and is read only in some companies: the ids of its records
+    /// the caller may read (as text); filled by <see cref="ReadableTypesAsync"/>.</summary>
+    private readonly Dictionary<string, string[]> parentRecords = [];
 
     private bool AllParentsReadable(AuditRecordType type) =>
-        ReadableParents(type) is var parents && parents.Count == catalog.AttachmentRecordTypes.Count() && parents.All(p => parentCompanies.GetValueOrDefault(p) is null);
+        ReadableParents(type) is var parents && parents.Count == catalog.AttachmentRecordTypes.Count() && parents.All(p => !parentRecords.ContainsKey(p));
 
     /// <summary>The audit rows among <paramref name="source"/> the caller may read (see the class).</summary>
     public async Task<IQueryable<AuditEntry>> VisibleAsync(IQueryable<AuditEntry> source, CancellationToken cancellationToken)
@@ -127,13 +134,13 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
                         new Dictionary<string, object> { [type.ParentKindField!] = new Dictionary<string, object> { [state] = parent } });
                     Expression<Func<AuditEntry, bool>> has = e => EF.Functions.JsonContains(e.Changes, pattern);
                     Expression named = new ParameterReplacer(has.Parameters[0], row).Visit(has.Body);
-                    if (parentCompanies.GetValueOrDefault(parent) is { } held)
+                    if (parentRecords.TryGetValue(parent, out var records))
                     {
-                        // A record of a company: its file's changes are readable only in the companies where its kind is.
-                        var ids = held.Select(c => (Guid?)c).ToArray();
-                        named = Expression.AndAlso(named, Expression.OrElse(
-                            Expression.Equal(company, Expression.Constant(null, typeof(Guid?))),
-                            Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains), [typeof(Guid?)], Captured(ids), company)));
+                        // A record of a company: its file's changes are readable only for the records the caller may read.
+                        Expression<Func<AuditEntry, bool>> of = state == "new"
+                            ? e => records.Contains(e.Changes.RootElement.GetProperty("record_id").GetProperty("new").GetString()!)
+                            : e => records.Contains(e.Changes.RootElement.GetProperty("record_id").GetProperty("old").GetString()!);
+                        named = Expression.AndAlso(named, new ParameterReplacer(of.Parameters[0], row).Visit(of.Body));
                     }
                     parents = Expression.OrElse(parents, named);
                 }
