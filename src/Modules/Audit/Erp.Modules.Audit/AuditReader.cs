@@ -59,16 +59,16 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
                 // A row that belongs to a record of another kind (a file attached to it) is as private as that record:
                 // readable when the caller may read some kind of record that takes files, then only for those kinds.
                 var parents = ReadableParents(type);
-                foreach (var parent in catalog.AttachmentRecordTypes.Where(r => parents.Contains(r.Table) && r.IdsInCompanies is not null))
+                foreach (var parent in catalog.AttachmentRecordTypes.Where(r => parents.Contains(r.Table)))
                 {
-                    // A kind of company records (a company, a branch): the changes of a file say which record it belongs to but name no
-                    // company, so they are not listed in the trail at large for a caller who reads the kind in some companies only
-                    // (the permission) or works in some only (the scope); they show in the history of the record, which is checked
-                    // against the records the caller may read (<see cref="MayReadFilesOfAsync"/>).
+                    // A kind of company records the caller reads only in some companies: the files shown are those of its records in
+                    // those companies. (Assumes the files' record column is record_id, as the attachments module registers it.)
+                    // Also a reader who holds it everywhere but works in some companies only (the scope): the records of the
+                    // others are not theirs, nor are the changes of those records' files (the file row names no company).
                     var held = await places.CompaniesAsync(parent.ReadPermission, cancellationToken);
-                    if (held is not null || !scope.AllCompanies)
+                    if (parent.IdsInCompanies is { } idsIn && (held is not null || !scope.AllCompanies))
                     {
-                        restrictedParents[parent.Table] = held;
+                        parentRecords[parent.Table] = [.. (await idsIn(services, held, cancellationToken)).Select(i => i.ToString())];
                     }
                 }
                 if (parents.Count > 0)
@@ -91,32 +91,12 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
     private List<string> ReadableParents(AuditRecordType type) =>
         type.ParentKindField is null ? [] : [.. catalog.AttachmentRecordTypes.Where(r => user.Has(r.ReadPermission)).Select(r => r.Table)];
 
-    /// <summary>The kinds of company records that take files which the caller reads in some companies only (the companies, null: all
-    /// those of their scope); filled by <see cref="ReadableTypesAsync"/>.</summary>
-    private readonly Dictionary<string, IReadOnlySet<Guid>?> restrictedParents = [];
+    /// <summary>For each readable kind of record that takes files and is read only in some companies: the ids of its records
+    /// the caller may read (as text); filled by <see cref="ReadableTypesAsync"/>.</summary>
+    private readonly Dictionary<string, string[]> parentRecords = [];
 
     private bool AllParentsReadable(AuditRecordType type) =>
-        ReadableParents(type) is var parents && parents.Count == catalog.AttachmentRecordTypes.Count() && restrictedParents.Count == 0;
-
-    /// <summary>Whether the caller may read the changes of the files of one record of a kind that takes files: the kind's
-    /// records the caller may read (in the companies they hold its permission in, within their scope) include it. False for a kind that is
-    /// not restricted (its files' changes are read through <see cref="VisibleAsync"/>).</summary>
-    public async Task<bool> MayReadFilesOfAsync(string kind, Guid id, CancellationToken cancellationToken)
-    {
-        await ReadableTypesAsync(cancellationToken);
-        if (!restrictedParents.TryGetValue(kind, out var held))
-        {
-            return false;
-        }
-        var parent = catalog.AttachmentRecordTypes.First(r => r.Table == kind);
-        return (await parent.IdsInCompanies!(services, held, cancellationToken)).Contains(id);
-    }
-
-    /// <summary>The kinds of company records whose files' changes <see cref="VisibleAsync"/> leaves out of the trail at large.</summary>
-    public bool IsRestrictedKind(string kind) => restrictedParents.ContainsKey(kind);
-
-    /// <summary>Those kinds (see <see cref="IsRestrictedKind"/>).</summary>
-    public IReadOnlyCollection<string> RestrictedKinds => restrictedParents.Keys;
+        ReadableParents(type) is var parents && parents.Count == catalog.AttachmentRecordTypes.Count() && parents.All(p => !parentRecords.ContainsKey(p));
 
     /// <summary>The audit rows among <paramref name="source"/> the caller may read (see the class).</summary>
     public async Task<IQueryable<AuditEntry>> VisibleAsync(IQueryable<AuditEntry> source, CancellationToken cancellationToken)
@@ -153,11 +133,15 @@ public sealed class AuditReader(KernelDbContext db, ModuleCatalog catalog, ICurr
                     var pattern = System.Text.Json.JsonSerializer.Serialize(
                         new Dictionary<string, object> { [type.ParentKindField!] = new Dictionary<string, object> { [state] = parent } });
                     Expression<Func<AuditEntry, bool>> has = e => EF.Functions.JsonContains(e.Changes, pattern);
-                    if (restrictedParents.ContainsKey(parent))
-                    {
-                        continue;
-                    }
                     Expression named = new ParameterReplacer(has.Parameters[0], row).Visit(has.Body);
+                    if (parentRecords.TryGetValue(parent, out var records))
+                    {
+                        // A record of a company: its file's changes are readable only for the records the caller may read.
+                        Expression<Func<AuditEntry, bool>> of = state == "new"
+                            ? e => records.Contains(e.Changes.RootElement.GetProperty("record_id").GetProperty("new").GetString()!)
+                            : e => records.Contains(e.Changes.RootElement.GetProperty("record_id").GetProperty("old").GetString()!);
+                        named = Expression.AndAlso(named, new ParameterReplacer(of.Parameters[0], row).Visit(of.Body));
+                    }
                     parents = Expression.OrElse(parents, named);
                 }
             }

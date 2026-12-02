@@ -190,27 +190,6 @@ internal static class AuditEndpoints
             var table = kind.Table;
             rows = visible.Where(e => e.RecordType == table && e.RecordId == id);
         }
-        if (kind is { ParentKindField: { } parentKind, OwnerField: { } ownerColumn })
-        {
-            // The files of one record, asked for as the file kind: those of a company's or a branch's record the caller may read
-            // are not in the trail at large (see AuditReader.VisibleAsync); they are here, for that record.
-            foreach (var parent in reader.RestrictedKinds.Where(k => !string.IsNullOrEmpty(k)).ToList())
-            {
-                if (!await reader.MayReadFilesOfAsync(parent, id, cancellationToken))
-                {
-                    continue;
-                }
-                var table = kind.Table;
-                string Held(string state) => System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
-                {
-                    [parentKind] = new Dictionary<string, object> { [state] = parent },
-                    [ownerColumn] = new Dictionary<string, object> { [state] = id },
-                });
-                var added = Held("new");
-                var removed = Held("old");
-                rows = rows.Concat(reader.Db.AuditEntries.AsNoTracking().Where(e => e.RecordType == table && (EF.Functions.JsonContains(e.Changes, added) || EF.Functions.JsonContains(e.Changes, removed))));
-            }
-        }
         if (kind is not null)
         {
             // Rows of kinds that name a parent record (an attachment names the record it is attached to):
@@ -225,11 +204,7 @@ internal static class AuditEndpoints
                 var added = Pattern("new");
                 var removed = Pattern("old");
                 var table = child.Table;
-                // A kind of company records read in some companies only: the record's own files, when the record is one the caller may read.
-                var source = reader.IsRestrictedKind(kind.Table) && await reader.MayReadFilesOfAsync(kind.Table, id, cancellationToken)
-                    ? reader.Db.AuditEntries.AsNoTracking()
-                    : visible;
-                rows = rows.Concat(source.Where(e => e.RecordType == table && (EF.Functions.JsonContains(e.Changes, added) || EF.Functions.JsonContains(e.Changes, removed))));
+                rows = rows.Concat(visible.Where(e => e.RecordType == table && (EF.Functions.JsonContains(e.Changes, added) || EF.Functions.JsonContains(e.Changes, removed))));
             }
         }
         if (before is { } cursor)
