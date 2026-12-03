@@ -74,3 +74,13 @@ the job type key names the kind like the import/export keys do.
 Runs: G2ReportDataTests 6 m 9 s; Gates G2, source, audit, client-state and Rules classes 182 passed (9 m 3 s);
 Integrations tests 101 passed; Reports tests 67 passed; web unit tests 852 passed; Playwright integrations and
 sign-in specs 19 passed. Load about 1 to 2. Processor time added: none measurable.
+
+## Integration fix 3 (G1 attack shares)
+
+The integrator's alone verify failed G1HttpIsolationShardTests and the judge on two checks. Causes and fixes:
+
+- Replay: the gate takes the first own id of the table named like the route (`deliveries` becomes `delivery`) when a route has no GET at the same pattern. The table `webhook_deliveries` does not contain `delivery`, so the gate sent another table's id (404). The table is now `integrations.webhook_delivery_log` (the Initial migration is edited in place: the piece is not integrated yet; the foreign key name stays within 63 characters). A gate workspace is seeded with no delivery being retried: the gate replays the first delivery by id and a delivery in flight answers 409 (ids made in one millisecond have no order).
+- Revoke: the gate repeats every write, and a second revoke answered 409. A repeated revoke now answers 200 with the token as it is (like a job's cancel); `integrations.tokenRevoked` is gone. TokenTests asserts the 200, the state and the unchanged revoke moment (a changed expectation, stricter than before: it also checks nothing changed).
+- Token hint: the hint is the last four characters of the secret, which were base64url (mixed case). The G1 sort attack sends tenant B's value (`FkLQ`) and a control of the same length drawn in lower case; the list answered `list.sortSyntax` to the first and `list.unknownColumn` to the second. API token secrets are now `erpt_` plus 38 lower-case letters (`SessionTokens.GenerateApi`), so the hint has one shape. The control drawing is p00's; it is not changed. Note for p00: Corpus.ControlFor does not keep letter case.
+
+Runs (loads 1 to 10, slot taken): G1HttpIsolationTests and the shards with the first fixes: 3 h 53 m, 5 failed (hint shape, replay in flight); shards, IntegrationsWriteSet, SessionTokens and StringGate classes after all fixes: 11 passed, 4 h 14 m wall. Integrations tests 101 passed.
