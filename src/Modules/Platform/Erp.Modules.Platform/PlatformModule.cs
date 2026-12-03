@@ -1,5 +1,6 @@
 using Erp.Kernel.Audit;
 using Erp.Kernel.Data;
+using Erp.Kernel.ImportExport;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Shell;
 using Erp.Modules.Platform.Contracts;
@@ -41,6 +42,8 @@ public sealed class PlatformModule : ErpModule
         module.Endpoints(PlatformEndpoints.Map);
         module.Menu(new MenuEntry("platform.plan", "platform.menu.plan", "/platform/plan", PlatformPermissions.PlanRead, Order: 910, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("platform.tenant_plans", "platform.record.plan", PlatformPermissions.PlanRead, null));
+        // The full tenant export (p14) holds the workspace's plan record.
+        module.ExportRecord(PlatformExport.Type);
         module.Seeder<PlatformSeeder>();
         module.Command(PlatformCommand.Definition);
     }
@@ -126,6 +129,33 @@ public sealed class PlatformDbContext(DbContextOptions<PlatformDbContext> option
             // One plan per tenant.
             e.HasIndex(x => x.TenantId).IsUnique();
         });
+    }
+}
+
+/// <summary>The plan record's part of the full tenant export (p14).</summary>
+internal static class PlatformExport
+{
+    public static readonly IReadOnlyList<string> Columns =
+    [
+        "id", "planKey", "modules", "maxUsers", "maxStorageBytes", "state", "closedAt", "retentionUntil", "source",
+        "licenceId", "licenceHolder", "licenceValidUntil", "licenceGraceDays", "createdAt", "createdBy", "updatedAt", "updatedBy",
+    ];
+
+    public static ExportRecordType Type { get; } = new("platform.tenant_plans", "resource.platform.plan", Columns, RowsAsync);
+
+    private static async IAsyncEnumerable<ExportRecord> RowsAsync(IServiceProvider services, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        var db = services.GetRequiredService<PlatformDbContext>();
+        // One plan per tenant; row-level security limits the read to the workspace.
+        var plans = await db.Plans.AsNoTracking().OrderBy(p => p.Id).ToListAsync(cancellationToken);
+        foreach (var p in plans)
+        {
+            yield return new ExportRecord(p.Id,
+            [
+                p.Id, p.PlanKey, string.Join(",", p.Modules), p.MaxUsers, p.MaxStorageBytes, p.State, p.ClosedAt, p.RetentionUntil, p.Source,
+                p.LicenceId, p.LicenceHolder, p.LicenceValidUntil, p.LicenceGraceDays, p.CreatedAt, p.CreatedBy, p.UpdatedAt, p.UpdatedBy,
+            ]);
+        }
     }
 }
 

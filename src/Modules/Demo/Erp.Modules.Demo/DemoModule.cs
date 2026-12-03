@@ -1,11 +1,13 @@
 using Erp.Kernel.Audit;
 using Erp.Kernel.Data;
+using Erp.Kernel.ImportExport;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Shell;
 using Erp.Modules.Demo.Seeding;
 using Erp.Modules.Jobs.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Modules.Demo;
 
@@ -32,6 +34,8 @@ public sealed class DemoModule : ErpModule
         module.Menu(new MenuEntry("demo.notes", "demo.menu.notes", "/demo/notes", DemoPermissions.NotesRead, Order: 200));
         module.Services.AddJobType<DigestJobHandler>(DigestJobHandler.Type);
         module.AuditedRecord(new AuditRecordType("demo.notes", "demo.record.note", DemoPermissions.NotesRead, null));
+        // The full tenant export (p14) holds every note, also while the module is off (turning it off keeps the notes).
+        module.ExportRecord(DemoExport.Type);
         module.Seeder<DemoSeeder>();
     }
 }
@@ -69,6 +73,33 @@ public sealed class DemoDbContext(DbContextOptions<DemoDbContext> options, ITena
             e.Property(x => x.Body).HasMaxLength(BodyLength);
             e.HasIndex(x => new { x.TenantId, x.CreatedAt });
         });
+    }
+}
+
+/// <summary>The notes' part of the full tenant export (p14).</summary>
+internal static class DemoExport
+{
+    public static readonly IReadOnlyList<string> Columns = ["id", "title", "body", "createdAt", "createdBy", "updatedAt", "updatedBy"];
+
+    public static ExportRecordType Type { get; } = new("demo.notes", "resource.demo.notes", Columns, RowsAsync);
+
+    private static async IAsyncEnumerable<ExportRecord> RowsAsync(IServiceProvider services, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        var db = services.GetRequiredService<DemoDbContext>();
+        Guid last = Guid.Empty;
+        while (true)
+        {
+            var page = await db.Notes.AsNoTracking().Where(n => n.Id.CompareTo(last) > 0).OrderBy(n => n.Id).Take(1000).ToListAsync(cancellationToken);
+            if (page.Count == 0)
+            {
+                yield break;
+            }
+            foreach (var n in page)
+            {
+                yield return new ExportRecord(n.Id, [n.Id, n.Title, n.Body, n.CreatedAt, n.CreatedBy, n.UpdatedAt, n.UpdatedBy]);
+            }
+            last = page[^1].Id;
+        }
     }
 }
 
