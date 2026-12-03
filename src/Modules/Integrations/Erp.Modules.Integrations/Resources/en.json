@@ -32,5 +32,10 @@
   "validation.integrationsWebhookNameTaken": "Another webhook has this name.",
   "job.type.integrations.deliverWebhook": "Send a webhook",
   "job.type.integrations.deliverWebhook.description": "Sends one event to a registered address, signed, and tries again with a growing wait when the address does not accept it.",
-  "webhook.event.integrations.webhook.ping": "Test event"
+  "webhook.event.integrations.webhook.ping": "Test event",
+  "integrations.export.tokens": "API tokens",
+  "integrations.export.webhooks": "Webhooks",
+  "integrations.export.deliveries": "Webhook deliveries",
+  "integrations.export.attempts": "Webhook delivery attempts",
+  "job.type.key.integrations.deliverWebhook": "integrations.deliverWebhook"
 }

@@ -118,6 +118,15 @@
   overflow-wrap: anywhere;
 }
 
+/* The payload is a read-only text box so the keyboard can reach it and scroll it. */
+.ig-code-field {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  resize: none;
+  font-family: inherit;
+}
+
 .ig-table {
   inline-size: 100%;
   border-collapse: collapse;

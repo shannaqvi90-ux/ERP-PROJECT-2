@@ -149,7 +149,7 @@ internal sealed class CompanyScopeBinder(ErpDbSession session, TenancyBranchScop
     // BindAsync, right after the session is resolved; never kept for a later request.
     private List<(Guid CompanyId, bool AllBranches)>? _prefetched;
 
-    NpgsqlBatchCommand ISessionPrefetch.Command(Guid tenantId, Guid userId)
+    NpgsqlBatchCommand? ISessionPrefetch.Command(Guid tenantId, Guid userId)
     {
         var command = new NpgsqlBatchCommand(AccessStatement);
         command.Parameters.AddWithValue("tenant", tenantId);

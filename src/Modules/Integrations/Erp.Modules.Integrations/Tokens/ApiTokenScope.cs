@@ -12,17 +12,25 @@ namespace Erp.Modules.Integrations.Tokens;
 /// a ceiling: of the permissions the user holds in the working company, the request keeps only those the
 /// token lists, so granting a token a permission the user loses later grants nothing.
 /// The user's tokens are read in the same round trip that binds the workspace (<see cref="ISessionPrefetch"/>),
-/// so an ordinary session pays no extra trip.
+/// and only when the request presents an API token's secret (they start with <see cref="SessionTokens.ApiPrefix"/>), so an
+/// ordinary session pays no extra statement.
 /// </summary>
-internal sealed class ApiTokenScope(IntegrationsDbContext db) : ISessionPrefetch, ISessionPermissionScope
+internal sealed class ApiTokenScope(IntegrationsDbContext db, Microsoft.AspNetCore.Http.IHttpContextAccessor? http = null) : ISessionPrefetch, ISessionPermissionScope
 {
     private Dictionary<Guid, string[]>? _tokens;
 
     /// <summary>The token the request is signed in with, or null for an ordinary session.</summary>
     public Guid? CurrentTokenSession { get; private set; }
 
-    NpgsqlBatchCommand ISessionPrefetch.Command(Guid tenantId, Guid userId)
+    NpgsqlBatchCommand? ISessionPrefetch.Command(Guid tenantId, Guid userId)
     {
+        // A token's secret starts with SessionTokens.ApiPrefix (only API sessions are issued with it), so a request that presents
+        // any other secret is an ordinary sign-in with no ceiling: nothing to read, no statement sent.
+        if (http?.HttpContext is { } request && !SessionTokens.IsApi(SessionTokenCarriers.Read(request.Request)))
+        {
+            _tokens = [];
+            return null;
+        }
         var command = new NpgsqlBatchCommand("SELECT session_id, permissions FROM integrations.api_tokens WHERE tenant_id = @tenant AND user_id = @user AND revoked_at IS NULL");
         command.Parameters.AddWithValue("tenant", tenantId);
         command.Parameters.AddWithValue("user", userId);

@@ -58,6 +58,15 @@ public static class SessionTokens
 {
     public static string Generate() => Base64Url(RandomNumberGenerator.GetBytes(32));
 
+    /// <summary>The secrets of API tokens start with this, so a request can tell, without a query, whether the session it
+    /// presents can be an API token's (and so has a permission ceiling to read) or is an ordinary sign-in.</summary>
+    public const string ApiPrefix = "erpt_";
+
+    /// <summary>A secret for an API token's session: <see cref="ApiPrefix"/> and 224 random bits, 43 characters in all.</summary>
+    public static string GenerateApi() => ApiPrefix + Base64Url(RandomNumberGenerator.GetBytes(28));
+
+    public static bool IsApi(string? token) => token is not null && token.StartsWith(ApiPrefix, StringComparison.Ordinal);
+
     public static byte[] Hash(string token) => SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(token));
 
     /// <summary>Tokens are 43 base64url characters; anything else is rejected before any lookup.</summary>
@@ -204,6 +213,9 @@ public static class SessionTokenCarriers
         request.Cookies.TryGetValue(SessionAuthenticationDefaults.CookieName, out var cookie) ? cookie : null);
 
     public static IReadOnlyList<SessionTokenCarrier> All { get; } = [Bearer, Cookie];
+
+    /// <summary>The session token the request presents (the Bearer header wins over the cookie), or null.</summary>
+    public static string? Read(HttpRequest request) => SessionAuthenticationHandler.ReadToken(request);
 }
 
 /// <summary>Reads the session token from the <c>erp_session</c> cookie or an

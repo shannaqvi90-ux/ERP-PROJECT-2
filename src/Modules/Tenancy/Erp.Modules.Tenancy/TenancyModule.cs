@@ -541,7 +541,7 @@ internal sealed class TenantDirectory(ErpDbSession session) : ITenantDirectory, 
     private bool _prefetched;
     private TenantInfo? _prefetchedTenant;
 
-    NpgsqlBatchCommand ISessionPrefetch.Command(Guid tenantId, Guid userId)
+    NpgsqlBatchCommand? ISessionPrefetch.Command(Guid tenantId, Guid userId)
     {
         var command = new NpgsqlBatchCommand(Statement);
         command.Parameters.AddWithValue("tenant", tenantId);

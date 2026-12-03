@@ -59,6 +59,10 @@ public sealed class IntegrationsModule : ErpModule
         module.AuditedRecord(new AuditRecordType("integrations.webhook_subscriptions", "integrations.record.webhook", IntegrationsPermissions.WebhooksRead, "/integrations/webhooks/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_deliveries", "integrations.record.delivery", IntegrationsPermissions.DeliveriesRead, "/integrations/deliveries/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_attempts", "integrations.record.attempt", IntegrationsPermissions.DeliveriesRead, null));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, ApiToken>("integrations.api_tokens", "integrations.export.tokens"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookSubscription>("integrations.webhook_subscriptions", "integrations.export.webhooks"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookDelivery>("integrations.webhook_deliveries", "integrations.export.deliveries"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookAttempt>("integrations.webhook_attempts", "integrations.export.attempts"));
         module.List(TokensList.Create());
         module.List(WebhooksList.Create());
         module.List(DeliveriesList.Create());
@@ -106,7 +110,7 @@ public sealed class ApiToken : TenantEntity
 
     public DateTimeOffset? RevokedAt { get; set; }
 
-    /// <summary>The last four characters of the secret, to tell tokens apart.</summary>
+    /// <summary>The last four characters of the secret in lower case, to tell tokens apart (lower case so the hint is not a value whose letter case changes how a list reads it).</summary>
     public string TokenHint { get; set; } = "";
 }
 

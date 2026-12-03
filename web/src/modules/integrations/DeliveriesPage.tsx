@@ -61,6 +61,7 @@ function DeliveryForm({ id, nav, onChanged, onClose }: { id: string; nav?: Recor
     id,
   );
   const delivery = form.record;
+  const payloadText = delivery ? JSON.stringify(delivery.payload, null, 2) : "";
 
   async function replay() {
     if (!delivery) return;
@@ -128,7 +129,15 @@ function DeliveryForm({ id, nav, onChanged, onClose }: { id: string; nav?: Recor
             </dl>
           </FormSection>
           <FormSection title={t("integrations.delivery.payload")}>
-            <pre className="ig-code" dir="ltr">{JSON.stringify(delivery.payload, null, 2)}</pre>
+            <textarea
+              key={delivery.id}
+              className="ig-code ig-code-field"
+              dir="ltr"
+              readOnly
+              rows={Math.min(14, Math.max(3, payloadText.split("\n").length))}
+              value={payloadText}
+              aria-label={t("integrations.delivery.payload")}
+            />
           </FormSection>
           <FormSection title={t("integrations.delivery.attempts")}>
             {delivery.attempts.length === 0 ? (

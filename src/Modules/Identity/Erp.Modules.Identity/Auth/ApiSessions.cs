@@ -10,7 +10,7 @@ internal sealed class ApiSessions(IdentityDbContext db, ICurrentUser caller, Tim
 {
     public async Task<IssuedSession> IssueForCallerAsync(DateTimeOffset expiresAt, CancellationToken cancellationToken)
     {
-        var token = SessionTokens.Generate();
+        var token = SessionTokens.GenerateApi();
         var row = new Session
         {
             UserId = caller.UserId,
