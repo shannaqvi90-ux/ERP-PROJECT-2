@@ -60,3 +60,17 @@ rotated, never the value.
   (two modules are wired as the pattern; the others publish nothing yet and have no events to subscribe to).
 - A per-subscription automatic switch-off after many failures: a person sees failures in the log and acts; an automatic
   switch-off is a policy for the owner.
+
+## Round 1, fix 2: cells of a PDF row stay apart (2026-12-03)
+
+The G2 report gate flagged '20002' and then '10001' in the Arabic PDF of two lists: PdfPig and other
+readers join page letters in the order written and put a space only where the file has one, so a number ending
+a cell ('100', '1' + '200') and a date starting the next ('01/11/2026', '02/12/2026') read as one number.
+Cells are written left to right in both languages (bf134188) and now a real space glyph follows each cell's text
+(`PdfPage.Space`, drawn with the cell's own embedded face; no new font). Test: `PdfCellSeparationTests`, both languages.
+The gate is unchanged. Also: token hint and secret version are left out of the tenant export (secret-looking
+columns), the token hint is the last four characters as they are (the token tests assert that), and the Arabic of
+the job type key names the kind like the import/export keys do.
+Runs: G2ReportDataTests 6 m 9 s; Gates G2, source, audit, client-state and Rules classes 182 passed (9 m 3 s);
+Integrations tests 101 passed; Reports tests 67 passed; web unit tests 852 passed; Playwright integrations and
+sign-in specs 19 passed. Load about 1 to 2. Processor time added: none measurable.
