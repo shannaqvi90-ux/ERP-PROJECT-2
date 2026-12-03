@@ -403,6 +403,21 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
     }
 
     [Fact]
+    public async Task The_english_list_export_names_a_contact_that_has_only_an_arabic_name_and_writes_phone_numbers_as_they_are()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var arabic = "مؤسسة النخيل " + new string(Guid.NewGuid().ToString("N")[..6].Select(c => (char)('ا' + (c % 20))).ToArray());
+        var contact = new Dictionary<string, object?>(Organisation("", arabic)) { ["phone"] = "+971 4 555 0142" };
+        await CreateAsync(admin, contact);
+        var csv = await admin.GetAsync($"/api/reports/lists/contacts.contacts?format=csv&language=en&search={Uri.EscapeDataString(arabic)}", Cancel);
+        Assert.Equal(HttpStatusCode.OK, csv.StatusCode);
+        var text = await csv.Content.ReadAsStringAsync(Cancel);
+        Assert.Contains(arabic, text, StringComparison.Ordinal);
+        Assert.Contains("+971 4 555 0142", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Each_gate_workspace_is_seeded_with_its_own_named_and_generated_contacts()
     {
         foreach (var tenant in new[] { Env.TenantA, Env.TenantB })
@@ -417,5 +432,26 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
                 Assert.Contains(canary, row.GetProperty("nameEn").GetString(), StringComparison.Ordinal);
             }
         }
+    }
+
+    [Fact]
+    public async Task A_new_contact_without_a_reference_gets_the_next_number_of_the_companys_contacts_sequence_and_a_typed_one_is_kept()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var first = await CreateAsync(admin, Organisation(Unique("Numbered one")));
+        var second = await CreateAsync(admin, Organisation(Unique("Numbered two")));
+        var a = first.GetProperty("code").GetString();
+        var b = second.GetProperty("code").GetString();
+        Assert.Matches("^CT-[0-9]{6}", a);
+        Assert.Matches("^CT-[0-9]{6}", b);
+        Assert.Equal(long.Parse(a![3..9], System.Globalization.CultureInfo.InvariantCulture) + 1, long.Parse(b![3..9], System.Globalization.CultureInfo.InvariantCulture));
+        var typed = await CreateAsync(admin, With(Organisation(Unique("Typed reference")), ("code", Unique("TYPED").Replace(' ', '-'))));
+        Assert.StartsWith("TYPED-", typed.GetProperty("code").GetString(), StringComparison.Ordinal);
+        // A saved change leaves the reference as it is.
+        var edit = Editable(first);
+        edit["jobTitle"] = null;
+        edit["notes"] = "changed";
+        using var put = await admin.PutAsJsonAsync($"/api/contacts/contacts/{first.GetProperty("id").GetGuid()}", edit, Cancel);
+        Assert.Equal(a, (await Json(put)).GetProperty("code").GetString());
     }
 }

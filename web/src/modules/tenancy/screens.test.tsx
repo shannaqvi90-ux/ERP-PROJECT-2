@@ -185,6 +185,9 @@ function controls(): string[] {
   return [...out].sort();
 }
 
+/** The record's files panel (p11): Add files and its picker need the kind's update permission. */
+const isFiles = (c: string) => c === "button:Add files" || c === "file:undefined";
+
 const without = (permission: string) => all.filter((p) => p !== permission);
 
 /** What disappears from each screen when one permission is taken away (everything else stays).
@@ -195,7 +198,7 @@ const needs: Record<Screen, Record<string, (c: string) => boolean>> = {
     // The company form's fields, Save, and the logo's upload and remove (plant U1).
     "tenancy.companies.update": (c) =>
       c === "button:Save" || c === "file:Upload logo" || c === "button:Remove logo" ||
-      (c.startsWith("field:") && !c.startsWith("field:branch")),
+      isFiles(c) || (c.startsWith("field:") && !c.startsWith("field:branch")),
     // The company's branch section, and with it the branch line.
     "tenancy.branches.read": (c) => c.startsWith("field:branch") || c === "form:Add branch" || c === "button:Add branch",
     // The branch line (plant U2).
@@ -206,7 +209,7 @@ const needs: Record<Screen, Record<string, (c: string) => boolean>> = {
     "tenancy.branches.create": (c) => c === "button:New",
     // A new branch is added to a company the user picks from the companies they may read.
     "tenancy.companies.read": (c) => c === "button:New",
-    "tenancy.branches.update": (c) => c === "button:Save" || c.startsWith("field:"),
+    "tenancy.branches.update": (c) => c === "button:Save" || isFiles(c) || c.startsWith("field:"),
   },
   access: {
     "tenancy.access.update": (c) => c === "button:Save" || c.startsWith("field:"),

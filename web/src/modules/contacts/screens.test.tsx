@@ -79,7 +79,7 @@ function mockServer(permissions: string[], options: Options) {
     if (path === "/api/contacts/contacts/defaults") return { status: 200, body: { country: "AE", defaultCurrency: "AED", baseCurrency: "AED" } };
     if (path === "/api/contacts/contacts/duplicates") {
       const body = options.duplicates && parsed.searchParams.get("sameName")?.toLowerCase().startsWith("falcon")
-        ? [{ id: duplicateId, kind: "organisation", code: "C-OLD", nameEn: "Falcon Building Materials L.L.C.", nameAr: "", email: null, phone: null, mobile: null, taxRegistrationNumber: null, isActive: false, matches: ["name"] }]
+        ? [{ id: duplicateId, kind: "organisation", code: "C-OLD", nameEn: "Falcon Building Materials L.L.C.", nameAr: "", email: null, phone: null, mobile: null, taxRegistrationNumber: null, isActive: false, matches: options.language === "ar" ? ["name", "email"] : ["name"] }]
         : [];
       return { status: 200, body };
     }
@@ -218,6 +218,18 @@ describe("the contact form", () => {
     expect(warning?.textContent).toContain("Falcon Building Materials L.L.C.");
     expect(warning?.textContent).toContain("same name");
     expect(controls()).toContain("button:Save");
+  });
+
+  it("in Arabic the reasons of a possible duplicate are joined with the Arabic comma", async () => {
+    await open(all, { path: "/contacts/contacts?open=new", duplicates: true, language: "ar" });
+    setInput(shown().container.querySelector<HTMLInputElement>('input[name="nameEn"]')!, "Falcon building materials");
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    });
+    await settle();
+    const text = shown().container.querySelector(".ct-duplicates")?.textContent ?? "";
+    expect(text).toContain("الاسم نفسه\u060C البريد نفسه");
+    expect(text).not.toContain("الاسم نفسه, البريد نفسه");
   });
 
   it("a saved contact opened as it is asks no duplicate check; changing its name asks", async () => {
