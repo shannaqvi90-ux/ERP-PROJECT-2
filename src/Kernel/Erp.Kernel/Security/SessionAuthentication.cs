@@ -62,8 +62,10 @@ public static class SessionTokens
     /// presents can be an API token's (and so has a permission ceiling to read) or is an ordinary sign-in.</summary>
     public const string ApiPrefix = "erpt_";
 
-    /// <summary>A secret for an API token's session: <see cref="ApiPrefix"/> and 224 random bits, 43 characters in all.</summary>
-    public static string GenerateApi() => ApiPrefix + Base64Url(RandomNumberGenerator.GetBytes(28));
+    /// <summary>A secret for an API token's session: <see cref="ApiPrefix"/> and 38 random lower-case letters (about 178 bits),
+    /// 43 characters in all. Lower case only, so the hint kept of it (its last four characters) has one shape: a list that shows
+    /// the hint is searched and sorted like any other text, and a control value of the same shape is told apart from it by nothing.</summary>
+    public static string GenerateApi() => ApiPrefix + RandomNumberGenerator.GetString("abcdefghijklmnopqrstuvwxyz", 38);
 
     public static bool IsApi(string? token) => token is not null && token.StartsWith(ApiPrefix, StringComparison.Ordinal);
 
