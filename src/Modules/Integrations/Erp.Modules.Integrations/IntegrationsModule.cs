@@ -110,7 +110,7 @@ public sealed class ApiToken : TenantEntity
 
     public DateTimeOffset? RevokedAt { get; set; }
 
-    /// <summary>The last four characters of the secret in lower case, to tell tokens apart (lower case so the hint is not a value whose letter case changes how a list reads it).</summary>
+    /// <summary>The last four characters of the secret, to tell tokens apart.</summary>
     public string TokenHint { get; set; } = "";
 }
 

@@ -225,7 +225,7 @@ internal static class TokenEndpoints
             SessionId = issued.SessionId,
             Permissions = permissions!.Order(StringComparer.Ordinal).ToArray(),
             ExpiresAt = expiresAt,
-            TokenHint = issued.Token[^4..].ToLowerInvariant(),
+            TokenHint = issued.Token[^4..],
         };
         db.Tokens.Add(token);
         await db.SaveChangesAsync(cancellationToken);
