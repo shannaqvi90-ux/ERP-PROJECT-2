@@ -291,6 +291,11 @@ public sealed class PdfReportRenderer(PdfFonts fonts)
                     var offset = end ? _widths[c] - CellPadX - line.Width : CellPadX;
                     _page.Text(line, X(start + offset, line.Width), _y - CellPadY - size * 1.05m - l * lineHeight);
                 }
+                if (k < wrapped.Count - 1 && wrapped[c].Count > 0)
+                {
+                    // A space after the cell's text (see PdfPage.Space): the next cell's text starts after it.
+                    _page.Space(wrapped[c][0], X(start + _widths[c] - CellPadX, 2), _y - CellPadY - size * 1.05m);
+                }
             }
             _y -= height;
             _page.Line(Margin, _y, Margin + Available, _y, 0.82m, 0.4m);
