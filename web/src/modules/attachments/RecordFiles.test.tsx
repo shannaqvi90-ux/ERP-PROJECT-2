@@ -8,6 +8,7 @@ import { ShortcutProvider } from "../../kernel/shortcuts";
 import { mockFetch, render, settle, type Rendered } from "../../test/render";
 import { extensions as audit } from "../audit/extensions";
 import { extensions as files } from "./extensions";
+import { attachmentKinds } from "./RecordFiles";
 
 let view: Rendered | undefined;
 const id = "0190a000-0000-7000-8000-0000000000c1";
@@ -148,10 +149,32 @@ describe("the files of a record, away from their section", () => {
     expect(none.container.querySelector('[data-record-panel="attachments.files"]')).toBeNull();
     expect(none.container.querySelector('[data-testid="attachments"]')).toBeNull();
     view?.unmount();
-    serve(["identity.users.read", "contacts.contacts.read"]);
-    const other = await show("en", "identity.users");
+    serve(["jobs.jobs.read", "contacts.contacts.read"]);
+    const other = await show("en", "jobs.jobs");
     expect(other.container.querySelector('[data-record-panel="attachments.files"]')).toBeNull();
     expect(other.container.querySelector('[data-testid="attachments"]')).toBeNull();
+  });
+
+  it("gives the paperclip, the names and the files to every kind of record the server registered, under that kind's own permissions", async () => {
+    for (const [type, kind] of Object.entries(attachmentKinds)) {
+      serve([kind.read, kind.write]);
+      const shown = await show("en", type);
+      expect(shown.container.querySelector('[data-record-panel="attachments.files"]'), type).not.toBeNull();
+      expect(shown.container.querySelector('[data-testid="attachments"]'), type).not.toBeNull();
+      expect(shown.container.textContent).toContain("Add files");
+      view?.unmount();
+      // The record's read permission alone shows the files but offers no adding; another kind's permission shows nothing.
+      serve([kind.read]);
+      const reader = await show("en", type);
+      expect(reader.container.querySelector('[data-testid="attachments"]'), type).not.toBeNull();
+      expect(reader.container.textContent).not.toContain("Add files");
+      view?.unmount();
+      serve([type === "contacts.contacts" ? "identity.users.read" : "contacts.contacts.read"]);
+      const denied = await show("en", type);
+      expect(denied.container.querySelector('[data-testid="attachments"]'), type).toBeNull();
+      view?.unmount();
+    }
+    expect(Object.keys(attachmentKinds).length).toBeGreaterThanOrEqual(7);
   });
 
   it("speaks Arabic: the button's name, the count and the section", async () => {

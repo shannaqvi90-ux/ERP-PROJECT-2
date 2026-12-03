@@ -50,6 +50,8 @@ public sealed class CurrencyModule : ErpModule
         module.AuditedRecord(new AuditRecordType("currency.currencies", "currency.record.currency", CurrencyPermissions.CurrenciesRead, "/currency/currencies/{id}"));
         module.AuditedRecord(new AuditRecordType("currency.exchange_rates", "currency.record.rate", CurrencyPermissions.RatesRead, "/currency/rates/{id}"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<CurrencyDbContext, EnabledCurrency>("currency.currencies", "currency.export.currencies"));
+        // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<CurrencyDbContext, EnabledCurrency, string>("currency.currencies", "currency.menu.currencies", CurrencyPermissions.CurrenciesRead, CurrencyPermissions.CurrenciesUpdate, "/api/currency/currencies", e => e.Code));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<CurrencyDbContext, ExchangeRate>("currency.exchange_rates", "currency.export.rates"));
         // Reports print both lists exactly as their screens show them.
         module.ListRows(CurrenciesList.Key, async (services, request, http, cancellationToken) =>

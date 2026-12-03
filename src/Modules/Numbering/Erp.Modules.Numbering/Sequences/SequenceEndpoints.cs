@@ -288,6 +288,11 @@ internal static class SequenceEndpoints
             // Owner decision #32, rule 1: a tax document's sequence never skips; nothing switches it off.
             return new Validator(http).Add("gapless", "numberingTaxGapless").ToResult();
         }
+        if (tax && request.Reset == NumberReset.Never && System.Text.RegularExpressions.Regex.IsMatch(prefix + suffix, @"(?<!\d)(19|20|21)\d{2}(?!\d)"))
+        {
+            // A fixed year in a pattern that never starts again would stamp next year's documents with this year.
+            return new Validator(http).Add("prefix", "numberingTaxLiteralYear").ToResult();
+        }
         // A role given in another company grants nothing here, and every branch of the company shares
         // its sequences: the endpoint refuses first (the kernel refuses the write as well).
         if (!session.PermitsCompany(sequence.CompanyId))
@@ -521,7 +526,7 @@ internal static class SequenceEndpoints
             .OrderByDescending(c => c.PeriodYear).ThenByDescending(c => c.PeriodMonth).ThenBy(c => c.BranchId).Take(24)
             .ToListAsync(cancellationToken);
         var recent = await db.Issued.AsNoTracking().Where(i => i.SequenceId == id)
-            .OrderByDescending(i => i.CreatedAt).ThenByDescending(i => i.Id).Take(10)
+            .OrderByDescending(i => i.CreatedAt).ThenByDescending(i => i.Value).ThenByDescending(i => i.Id).Take(10)
             .Select(i => new SequenceIssued(i.Number, i.DocumentDate, i.CreatedAt, i.Gapless))
             .ToListAsync(cancellationToken);
         var branch = s.PerBranch ? PreviewBranch(context, s.CompanyId, branches) : null;

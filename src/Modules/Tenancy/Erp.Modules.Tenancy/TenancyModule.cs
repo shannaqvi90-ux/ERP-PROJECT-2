@@ -69,8 +69,14 @@ public sealed class TenancyModule : ErpModule
         module.AuditedRecord(new AuditRecordType("tenancy.user_company_totals", "tenancy.record.companyTotals", TenancyPermissions.AccessRead));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Company>("tenancy.companies", "tenancy.export.companies"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Branch>("tenancy.branches", "tenancy.export.branches"));
+        // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Company, string>("tenancy.companies", "tenancy.menu.companies", TenancyPermissions.CompaniesRead, TenancyPermissions.CompaniesUpdate, "/api/tenancy/companies", e => e.LegalNameEn, e => e.Id));
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserCompanyAccess>("tenancy.user_company_access", "tenancy.export.companyAccess"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserBranchAccess>("tenancy.user_branch_access", "tenancy.export.branchAccess"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Tenant>("tenancy.tenants", "tenancy.export.tenant"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserWorkplace>("tenancy.user_workplaces", "tenancy.export.workplaces"));
+        module.ExportOmitted("tenancy.user_company_totals", Erp.Kernel.ImportExport.ExportOmissionKinds.Derived, "A count of each user's company access rows, kept by a trigger from tenancy.user_company_access, which is exported.");
         // The access list's rows are identity's users: identity's users list serves its query.
         module.List(AccessList.Definition, servedBy: IdentityLists.Users);
         // Reports print the three lists exactly as their screens show them.

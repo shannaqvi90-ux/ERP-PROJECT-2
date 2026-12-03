@@ -17,6 +17,10 @@ namespace Erp.Kernel.Attachments;
 /// <param name="FirstIds">The ids of the first records of the workspace in the order the kind's list shows
 /// them (seeding the demo's files on the records a person sees first, and the ones the isolation probe finds on
 /// the list's first page); null when the kind offers none.</param>
+/// <param name="IdsInCompanies">The ids of the records of the kind the caller may reach that belong to the given companies (null
+/// companies: those of every company in the caller's scope; the delegate itself null: the kind is not company-scoped, its records
+/// belong to the workspace). The audit trail uses it for a reader who holds the kind's read
+/// permission in some companies only: the changes of a file of a record are as private as the record.</param>
 /// <param name="ListPath">The API path of a GET that lists the records, answering <c>items</c> with an
 /// <c>id</c> each (the list contract): the isolation gate's probe finds the caller's own record there.</param>
 public sealed record AttachmentRecordType(
@@ -26,4 +30,5 @@ public sealed record AttachmentRecordType(
     string WritePermission,
     Func<IServiceProvider, Guid, CancellationToken, Task<bool>> Exists,
     Func<IServiceProvider, int, CancellationToken, Task<IReadOnlyList<Guid>>>? FirstIds = null,
-    string? ListPath = null);
+    string? ListPath = null,
+    Func<IServiceProvider, IReadOnlyCollection<Guid>?, CancellationToken, Task<IReadOnlyList<Guid>>>? IdsInCompanies = null);

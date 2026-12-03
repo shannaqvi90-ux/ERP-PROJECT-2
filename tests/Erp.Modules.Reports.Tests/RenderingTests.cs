@@ -594,6 +594,20 @@ public sealed class RenderingTests(FontsFixture fixture) : IClassFixture<FontsFi
     }
 
     [Fact]
+    public void Csv_writes_an_international_phone_number_as_it_is_and_still_defuses_other_text_starting_with_a_plus()
+    {
+        var sample = Sample("en", 2, grouped: false);
+        var rows = sample.Groups.Select(g => g with
+        {
+            Rows = [new ReportDocumentRow([new ReportCell("+971 4 555 0142", "+971 4 555 0142"), new ReportCell("+1+cmd|' /C calc'!A0", "+1+cmd|' /C calc'!A0"), new ReportCell("1", "1")])],
+        }).ToList();
+        var text = Encoding.UTF8.GetString(Exports.Csv(sample with { Groups = rows }));
+        Assert.Contains("+971 4 555 0142", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
+        Assert.Contains("'+1+cmd|", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Xlsx_has_a_right_to_left_sheet_with_numbers_as_numbers()
     {
         var bytes = Exports.Xlsx(Sample("ar", 2, grouped: false));
