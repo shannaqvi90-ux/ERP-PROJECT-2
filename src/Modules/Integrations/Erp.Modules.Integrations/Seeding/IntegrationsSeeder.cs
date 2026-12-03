@@ -90,7 +90,9 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
             var created = anchor.AddMinutes(-(i * 37 % (30 * 24 * 60)));
             // Mostly delivered; one in seven failed after its tries; one in eleven still being retried.
             var failed = i % 7 == 3;
-            var retrying = !failed && i % 11 == 5 && created > anchor.AddDays(-2);
+            // A gate workspace has none being retried: the gate replays the first delivery it finds, and a delivery still
+            // being tried cannot be replayed (the ids of a batch seeded in one millisecond have no order of their own).
+            var retrying = context.Plan.Profile == SeedProfile.Demo && !failed && i % 11 == 5 && created > anchor.AddDays(-2);
             var tries = failed ? WebhookBackoff.MaxAttempts : retrying ? 2 : i % 5 == 0 ? 2 : 1;
             var delivery = new WebhookDelivery
             {
