@@ -100,7 +100,7 @@ namespace Erp.Modules.Integrations.Migrations
                     table.CheckConstraint("ck_webhook_delivery_log_attempts", "attempts BETWEEN 0 AND 20");
                     table.CheckConstraint("ck_webhook_delivery_log_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
                     table.ForeignKey(
-                        name: "fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscrip",
+                        name: "fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscr",
                         columns: x => new { x.tenant_id, x.subscription_id },
                         principalSchema: "integrations",
                         principalTable: "webhook_subscriptions",

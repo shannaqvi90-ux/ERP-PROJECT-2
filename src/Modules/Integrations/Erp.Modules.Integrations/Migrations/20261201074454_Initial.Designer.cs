@@ -473,7 +473,7 @@ namespace Erp.Modules.Integrations.Migrations
                         .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscrip");
+                        .HasConstraintName("fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscr");
                 });
 #pragma warning restore 612, 618
         }

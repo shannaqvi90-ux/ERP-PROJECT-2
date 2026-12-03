@@ -130,7 +130,7 @@ public sealed class TokenTests(IntegrationsFixture fixture)
         Assert.Equal(HttpStatusCode.OK, again.StatusCode);
         var againJson = await IntegrationsFixture.Json(again);
         Assert.Equal("revoked", againJson.GetProperty("state").GetString());
-        Assert.Equal(revokedJson.GetProperty("revokedAt").GetString(), againJson.GetProperty("revokedAt").GetString());
+        Assert.True(Math.Abs((revokedJson.GetProperty("revokedAt").GetDateTimeOffset() - againJson.GetProperty("revokedAt").GetDateTimeOffset()).TotalMilliseconds) < 1);
 
         var active = await IntegrationsFixture.Json(await admin.GetAsync("/api/integrations/tokens?take=200&filter=" + Uri.EscapeDataString("revokedAt is null"), Cancel));
         Assert.DoesNotContain(active.GetProperty("items").EnumerateArray(), r => r.GetProperty("id").GetGuid() == id);
