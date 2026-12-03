@@ -122,10 +122,15 @@ public sealed class TokenTests(IntegrationsFixture fixture)
 
         var revoke = await admin.PostAsync($"/api/integrations/tokens/{id}/revoke", null, Cancel);
         Assert.Equal(HttpStatusCode.OK, revoke.StatusCode);
-        Assert.Equal("revoked", (await IntegrationsFixture.Json(revoke)).GetProperty("state").GetString());
+        var revokedJson = await IntegrationsFixture.Json(revoke);
+        Assert.Equal("revoked", revokedJson.GetProperty("state").GetString());
         Assert.Equal(HttpStatusCode.Unauthorized, (await bearer.GetAsync("/api/contacts/contacts?take=1", Cancel)).StatusCode);
-        // Revoking again is a conflict, not a second change.
-        Assert.Equal(HttpStatusCode.Conflict, (await admin.PostAsync($"/api/integrations/tokens/{id}/revoke", null, Cancel)).StatusCode);
+        // Revoking again is safe: the answer is the token as it is, with the moment of the first revoke.
+        var again = await admin.PostAsync($"/api/integrations/tokens/{id}/revoke", null, Cancel);
+        Assert.Equal(HttpStatusCode.OK, again.StatusCode);
+        var againJson = await IntegrationsFixture.Json(again);
+        Assert.Equal("revoked", againJson.GetProperty("state").GetString());
+        Assert.Equal(revokedJson.GetProperty("revokedAt").GetString(), againJson.GetProperty("revokedAt").GetString());
 
         var active = await IntegrationsFixture.Json(await admin.GetAsync("/api/integrations/tokens?take=200&filter=" + Uri.EscapeDataString("revokedAt is null"), Cancel));
         Assert.DoesNotContain(active.GetProperty("items").EnumerateArray(), r => r.GetProperty("id").GetGuid() == id);

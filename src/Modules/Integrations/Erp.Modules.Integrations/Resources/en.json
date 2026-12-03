@@ -15,7 +15,6 @@
   "problem.integrations.tokenCannotMakeTokens": "An API token cannot make another API token. Sign in to make one.",
   "problem.integrations.tokenGrantsMore": "You can only revoke a token whose permissions you hold yourself.",
   "problem.integrations.permissionNotHeld": "You can only give a token permissions you hold yourself.",
-  "problem.integrations.tokenRevoked": "This token is already revoked.",
   "problem.integrations.signingKeyMissing": "Webhooks are not available: the deployment has no signing key set.",
   "problem.integrations.eventNotAllowed": "You cannot ask for an event about records you may not read.",
   "problem.integrations.subscriptionOff": "The webhook is switched off or no longer exists.",

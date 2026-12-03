@@ -12,7 +12,7 @@ Date: 2026-12-01. Piece: p15-api-docs. Status: accepted (owner decision 2026-11-
   type, id and route. The receiver reads the record through the API with its own token, so what it sees is decided by that
   token's permissions. A subscription may ask only for events whose records its maker may read (the event itself tells that
   such a record changed).
-- **Subscriptions and deliveries** (`integrations.webhook_subscriptions`, `webhook_deliveries`, `webhook_attempts`, all with
+- **Subscriptions and deliveries** (`integrations.webhook_subscriptions`, `webhook_delivery_log`, `webhook_attempts`, all with
   `tenant_id`, forced row-level security, the audit trigger; attempts the application can only insert and read). Publishing inserts one delivery per active subscription that wants the event and queues one background job per
   delivery, in the same transaction: nothing is sent for a rolled-back request.
 - **Signing.** `X-Erp-Signature: v1=<hex>` is HMAC-SHA256 over `<X-Erp-Timestamp>.<body>` with the subscription's secret. The

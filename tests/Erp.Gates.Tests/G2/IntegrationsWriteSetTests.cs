@@ -34,15 +34,15 @@ public sealed class IntegrationsWriteSetTests(IntegrationsWriteSetFixture fixtur
         var made = JsonDocument.Parse(text).RootElement.GetProperty("deliveryId").GetGuid();
         var writes = await WritesSinceAsync(before);
         Assert.NotEmpty(writes);
-        var problems = writes.Where(w => !(w.Table == "integrations.webhook_deliveries" && w.Action == "insert" && w.Record == made) && !(w.Table == "jobs.jobs" && w.Action == "insert"))
+        var problems = writes.Where(w => !(w.Table == "integrations.webhook_delivery_log" && w.Action == "insert" && w.Record == made) && !(w.Table == "jobs.jobs" && w.Action == "insert"))
             .Select(w => $"wrote {w.Action} {w.Table} {w.Record} ({string.Join(", ", w.Columns)}) outside the write set of integrations.deliveries.replay (a new delivery and the job that sends it)").ToList();
         Assert.True(problems.Count == 0, string.Join("\n", problems));
-        Assert.Contains(writes, w => w.Table == "integrations.webhook_deliveries" && w.Action == "insert" && w.Record == made);
+        Assert.Contains(writes, w => w.Table == "integrations.webhook_delivery_log" && w.Action == "insert" && w.Record == made);
         Assert.Contains(writes, w => w.Table == "jobs.jobs" && w.Action == "insert");
         // The original stays as it was, and the new one names it.
         await using var admin2 = await Env.OpenAdminAsync();
-        Assert.Equal("failed", await DbCatalog.ScalarAsync<string>(admin2, $"SELECT status FROM integrations.webhook_deliveries WHERE id = '{original}'"));
-        Assert.Equal(original, await DbCatalog.ScalarAsync<Guid>(admin2, $"SELECT replay_of FROM integrations.webhook_deliveries WHERE id = '{made}'"));
+        Assert.Equal("failed", await DbCatalog.ScalarAsync<string>(admin2, $"SELECT status FROM integrations.webhook_delivery_log WHERE id = '{original}'"));
+        Assert.Equal(original, await DbCatalog.ScalarAsync<Guid>(admin2, $"SELECT replay_of FROM integrations.webhook_delivery_log WHERE id = '{made}'"));
         _ = subscription;
     }
 
@@ -74,7 +74,7 @@ public sealed class IntegrationsWriteSetTests(IntegrationsWriteSetFixture fixtur
         var delivery = Guid.CreateVersion7();
         await using var owner = await Env.OpenAdminAsync();
         await using var insert = new Npgsql.NpgsqlCommand("""
-            INSERT INTO integrations.webhook_deliveries (id, tenant_id, subscription_id, event_id, event_type, record_type, record_id, payload, status, attempts, last_status_code, last_error)
+            INSERT INTO integrations.webhook_delivery_log (id, tenant_id, subscription_id, event_id, event_type, record_type, record_id, payload, status, attempts, last_status_code, last_error)
             VALUES (@id, @tenant, @subscription, @event, 'integrations.webhook.ping', 'integrations.webhook', @subscription, '{"id":"e"}'::jsonb, 'failed', 8, 503, 'http503')
             """, owner);
         insert.Parameters.AddWithValue("id", delivery);

@@ -68,7 +68,7 @@ namespace Erp.Modules.Integrations.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "webhook_deliveries",
+                name: "webhook_delivery_log",
                 schema: "integrations",
                 columns: table => new
                 {
@@ -95,12 +95,12 @@ namespace Erp.Modules.Integrations.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("pk_webhook_deliveries", x => x.id);
-                    table.UniqueConstraint("ak_webhook_deliveries_tenant_id_id", x => new { x.tenant_id, x.id });
-                    table.CheckConstraint("ck_webhook_deliveries_attempts", "attempts BETWEEN 0 AND 20");
-                    table.CheckConstraint("ck_webhook_deliveries_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
+                    table.PrimaryKey("pk_webhook_delivery_log", x => x.id);
+                    table.UniqueConstraint("ak_webhook_delivery_log_tenant_id_id", x => new { x.tenant_id, x.id });
+                    table.CheckConstraint("ck_webhook_delivery_log_attempts", "attempts BETWEEN 0 AND 20");
+                    table.CheckConstraint("ck_webhook_delivery_log_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
                     table.ForeignKey(
-                        name: "fk_webhook_deliveries_webhook_subscriptions_tenant_id_subscrip",
+                        name: "fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscrip",
                         columns: x => new { x.tenant_id, x.subscription_id },
                         principalSchema: "integrations",
                         principalTable: "webhook_subscriptions",
@@ -133,10 +133,10 @@ namespace Erp.Modules.Integrations.Migrations
                     table.PrimaryKey("pk_webhook_attempts", x => x.id);
                     table.UniqueConstraint("ak_webhook_attempts_tenant_id_id", x => new { x.tenant_id, x.id });
                     table.ForeignKey(
-                        name: "fk_webhook_attempts_webhook_deliveries_tenant_id_delivery_id",
+                        name: "fk_webhook_attempts_webhook_delivery_log_tenant_id_delivery_id",
                         columns: x => new { x.tenant_id, x.delivery_id },
                         principalSchema: "integrations",
-                        principalTable: "webhook_deliveries",
+                        principalTable: "webhook_delivery_log",
                         principalColumns: new[] { "tenant_id", "id" },
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -201,59 +201,59 @@ namespace Erp.Modules.Integrations.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_event_type_record_type",
+                name: "ix_webhook_delivery_log_event_type_record_type",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "event_type", "record_type" })
                 .Annotation("Npgsql:IndexMethod", "gin")
                 .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops", "gin_trgm_ops" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_attempts_id",
+                name: "ix_webhook_delivery_log_tenant_id_attempts_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "attempts", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_created_at_id",
+                name: "ix_webhook_delivery_log_tenant_id_created_at_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "created_at", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_delivered_at_id",
+                name: "ix_webhook_delivery_log_tenant_id_delivered_at_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "delivered_at", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_event_id",
+                name: "ix_webhook_delivery_log_tenant_id_event_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "event_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_event_type_id",
+                name: "ix_webhook_delivery_log_tenant_id_event_type_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "event_type", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_last_status_code_id",
+                name: "ix_webhook_delivery_log_tenant_id_last_status_code_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "last_status_code", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_status_id",
+                name: "ix_webhook_delivery_log_tenant_id_status_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "status", "id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_webhook_deliveries_tenant_id_subscription_id_id",
+                name: "ix_webhook_delivery_log_tenant_id_subscription_id_id",
                 schema: "integrations",
-                table: "webhook_deliveries",
+                table: "webhook_delivery_log",
                 columns: new[] { "tenant_id", "subscription_id", "id" });
 
             migrationBuilder.CreateIndex(
@@ -302,7 +302,7 @@ namespace Erp.Modules.Integrations.Migrations
             // The last four characters of a secret and the number of the signing secret in use are recorded as changed, never with their values.
             migrationBuilder.ProtectTenantTable("integrations", "api_tokens", redact: ["token_hint"]);
             migrationBuilder.ProtectTenantTable("integrations", "webhook_subscriptions", redact: ["secret_version"]);
-            migrationBuilder.ProtectTenantTable("integrations", "webhook_deliveries");
+            migrationBuilder.ProtectTenantTable("integrations", "webhook_delivery_log");
             migrationBuilder.ProtectTenantTable("integrations", "webhook_attempts");
             migrationBuilder.Sql("REVOKE UPDATE, DELETE ON integrations.webhook_attempts FROM erp_app;");
         }
@@ -319,7 +319,7 @@ namespace Erp.Modules.Integrations.Migrations
                 schema: "integrations");
 
             migrationBuilder.DropTable(
-                name: "webhook_deliveries",
+                name: "webhook_delivery_log",
                 schema: "integrations");
 
             migrationBuilder.DropTable(

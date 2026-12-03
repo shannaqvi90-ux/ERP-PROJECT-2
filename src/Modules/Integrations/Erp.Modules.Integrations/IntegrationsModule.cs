@@ -57,11 +57,11 @@ public sealed class IntegrationsModule : ErpModule
         module.Menu(new MenuEntry("integrations.api", "integrations.menu.api", "/integrations/api", IntegrationsPermissions.TokensRead, Order: 938, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("integrations.api_tokens", "integrations.record.token", IntegrationsPermissions.TokensRead, "/integrations/tokens/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_subscriptions", "integrations.record.webhook", IntegrationsPermissions.WebhooksRead, "/integrations/webhooks/{id}"));
-        module.AuditedRecord(new AuditRecordType("integrations.webhook_deliveries", "integrations.record.delivery", IntegrationsPermissions.DeliveriesRead, "/integrations/deliveries/{id}"));
+        module.AuditedRecord(new AuditRecordType("integrations.webhook_delivery_log", "integrations.record.delivery", IntegrationsPermissions.DeliveriesRead, "/integrations/deliveries/{id}"));
         module.AuditedRecord(new AuditRecordType("integrations.webhook_attempts", "integrations.record.attempt", IntegrationsPermissions.DeliveriesRead, null));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, ApiToken>("integrations.api_tokens", "integrations.export.tokens", nameof(ApiToken.TokenHint)));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookSubscription>("integrations.webhook_subscriptions", "integrations.export.webhooks", nameof(WebhookSubscription.SecretVersion)));
-        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookDelivery>("integrations.webhook_deliveries", "integrations.export.deliveries"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookDelivery>("integrations.webhook_delivery_log", "integrations.export.deliveries"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IntegrationsDbContext, WebhookAttempt>("integrations.webhook_attempts", "integrations.export.attempts"));
         module.List(TokensList.Create());
         module.List(WebhooksList.Create());
@@ -247,10 +247,10 @@ public sealed class IntegrationsDbContext(DbContextOptions<IntegrationsDbContext
 
         modelBuilder.Entity<WebhookDelivery>(e =>
         {
-            e.ToTable("webhook_deliveries", t =>
+            e.ToTable("webhook_delivery_log", t =>
             {
-                t.HasCheckConstraint("ck_webhook_deliveries_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
-                t.HasCheckConstraint("ck_webhook_deliveries_attempts", "attempts BETWEEN 0 AND 20");
+                t.HasCheckConstraint("ck_webhook_delivery_log_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
+                t.HasCheckConstraint("ck_webhook_delivery_log_attempts", "attempts BETWEEN 0 AND 20");
             });
             e.Property(x => x.EventType).HasMaxLength(80);
             e.Property(x => x.RecordType).HasMaxLength(80);
@@ -265,7 +265,7 @@ public sealed class IntegrationsDbContext(DbContextOptions<IntegrationsDbContext
             e.HasIndex(x => new { x.TenantId, x.DeliveredAt, x.Id });
             e.HasIndex(x => new { x.TenantId, x.SubscriptionId, x.Id });
             e.HasIndex(x => new { x.TenantId, x.EventId });
-            e.HasIndex(x => new { x.EventType, x.RecordType }, "ix_webhook_deliveries_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops");
+            e.HasIndex(x => new { x.EventType, x.RecordType }, "ix_webhook_delivery_log_search").HasMethod("gin").HasOperators("gin_trgm_ops", "gin_trgm_ops");
             e.HasOne<WebhookSubscription>().WithMany().HasForeignKey(x => new { x.TenantId, x.SubscriptionId })
                 .HasPrincipalKey(s => new { s.TenantId, s.Id }).OnDelete(DeleteBehavior.Cascade);
         });

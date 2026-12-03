@@ -244,13 +244,13 @@ internal static class TokenEndpoints
             // Nobody acts on a token that grants more than they hold themselves.
             return Problems.Forbidden(http, "integrations.tokenGrantsMore");
         }
-        if (token.RevokedAt is not null)
+        // A token that is already revoked answers as it is (like a job's cancel), so a repeated revoke is safe.
+        if (token.RevokedAt is null)
         {
-            return Problems.Conflict(http, "integrations.tokenRevoked");
+            token.RevokedAt = time.GetUtcNow();
+            await db.SaveChangesAsync(cancellationToken);
+            await sessions.EndAsync(token.SessionId, cancellationToken);
         }
-        token.RevokedAt = time.GetUtcNow();
-        await db.SaveChangesAsync(cancellationToken);
-        await sessions.EndAsync(token.SessionId, cancellationToken);
         return TypedResults.Ok(await ToDtoAsync(token, http, cancellationToken));
     }
 }

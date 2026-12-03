@@ -130,7 +130,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var id = first.GetProperty("id").GetGuid();
 
         // The next try is queued a minute ahead, not at once.
-        var due = await fixture.ScalarAsync<DateTimeOffset>("SELECT next_attempt_at FROM integrations.webhook_deliveries WHERE id = @id", ("id", id));
+        var due = await fixture.ScalarAsync<DateTimeOffset>("SELECT next_attempt_at FROM integrations.webhook_delivery_log WHERE id = @id", ("id", id));
         Assert.InRange((due - DateTimeOffset.UtcNow).TotalSeconds, 30, 90);
         await fixture.RunJobsAsync();
         Assert.Single(receiver.Requests);
@@ -139,7 +139,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         await fixture.MakeRetriesDueAsync();
         await fixture.RunJobsAsync();
         Assert.Equal(2, receiver.Requests.Count);
-        var due2 = await fixture.ScalarAsync<DateTimeOffset>("SELECT next_attempt_at FROM integrations.webhook_deliveries WHERE id = @id", ("id", id));
+        var due2 = await fixture.ScalarAsync<DateTimeOffset>("SELECT next_attempt_at FROM integrations.webhook_delivery_log WHERE id = @id", ("id", id));
         Assert.InRange((due2 - DateTimeOffset.UtcNow).TotalMinutes, 4, 6);
         receiver.Status = 200;
         receiver.Answer = "welcome back";
@@ -186,7 +186,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         var replay = await admin.PostAsync($"/api/integrations/deliveries/{id}/replay", null, Cancel);
         // What the request wrote, from the audit trail: a new delivery and the job that sends it, nothing else.
         var written = await fixture.TablesWrittenAsync(fixture.Env.TenantA.Id, before);
-        Assert.Equal(["integrations.webhook_deliveries", "jobs.jobs"], written);
+        Assert.Equal(["integrations.webhook_delivery_log", "jobs.jobs"], written);
         Assert.Equal(HttpStatusCode.OK, replay.StatusCode);
         var replayId = (await IntegrationsFixture.Json(replay)).GetProperty("deliveryId").GetGuid();
         await fixture.RunJobsAsync();
@@ -264,7 +264,7 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         Assert.Equal(HttpStatusCode.NotFound, (await adminA.GetAsync($"/api/integrations/webhooks/{hookB}", Cancel)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await adminB.GetAsync($"/api/integrations/webhooks/{hookA}", Cancel)).StatusCode);
         Assert.Empty((await DeliveriesOfAsync(adminA, hookB)).GetProperty("items").EnumerateArray());
-        var otherDelivery = await fixture.ScalarAsync<Guid>("SELECT id FROM integrations.webhook_deliveries WHERE subscription_id = @id LIMIT 1", ("id", hookB));
+        var otherDelivery = await fixture.ScalarAsync<Guid>("SELECT id FROM integrations.webhook_delivery_log WHERE subscription_id = @id LIMIT 1", ("id", hookB));
         Assert.Equal(HttpStatusCode.NotFound, (await adminA.GetAsync($"/api/integrations/deliveries/{otherDelivery}", Cancel)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await adminA.PostAsync($"/api/integrations/deliveries/{otherDelivery}/replay", null, Cancel)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await adminA.PostAsync($"/api/integrations/webhooks/{hookB}/ping", null, Cancel)).StatusCode);
@@ -333,8 +333,8 @@ public sealed class WebhookTests(IntegrationsFixture fixture)
         await CreateContactAsync(admin, Unique("Gone Trading"));
         await fixture.RunJobsAsync();
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"/api/integrations/webhooks/{hook}", Cancel)).StatusCode);
-        Assert.Equal(0L, await fixture.ScalarAsync<long>("SELECT count(*) FROM integrations.webhook_deliveries WHERE subscription_id = @id", ("id", hook)));
-        Assert.Equal(0L, await fixture.ScalarAsync<long>("SELECT count(*) FROM integrations.webhook_attempts a WHERE NOT EXISTS (SELECT 1 FROM integrations.webhook_deliveries d WHERE d.id = a.delivery_id)"));
+        Assert.Equal(0L, await fixture.ScalarAsync<long>("SELECT count(*) FROM integrations.webhook_delivery_log WHERE subscription_id = @id", ("id", hook)));
+        Assert.Equal(0L, await fixture.ScalarAsync<long>("SELECT count(*) FROM integrations.webhook_attempts a WHERE NOT EXISTS (SELECT 1 FROM integrations.webhook_delivery_log d WHERE d.id = a.delivery_id)"));
         Assert.True(await fixture.ScalarAsync<long>("SELECT count(*) FROM audit.entries WHERE table_name = 'webhook_subscriptions' AND record_id = @id", ("id", hook)) >= 2);
     }
 

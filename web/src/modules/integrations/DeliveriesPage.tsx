@@ -80,7 +80,7 @@ function DeliveryForm({ id, nav, onChanged, onClose }: { id: string; nav?: Recor
   return (
     <RecordForm
       form={form}
-      record={{ type: "integrations.webhook_deliveries", id }}
+      record={{ type: "integrations.webhook_delivery_log", id }}
       label={t("integrations.delivery.form")}
       title={delivery ? delivery.eventLabel : t("integrations.delivery.form")}
       subtitle={delivery ? <DeliveryBadge status={delivery.deliveryStatus} /> : undefined}

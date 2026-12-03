@@ -313,46 +313,46 @@ namespace Erp.Modules.Integrations.Migrations
                         .HasColumnName("xmin");
 
                     b.HasKey("Id")
-                        .HasName("pk_webhook_deliveries");
+                        .HasName("pk_webhook_delivery_log");
 
                     b.HasAlternateKey("TenantId", "Id")
-                        .HasName("ak_webhook_deliveries_tenant_id_id");
+                        .HasName("ak_webhook_delivery_log_tenant_id_id");
 
                     b.HasIndex("TenantId", "EventId")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_event_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_event_id");
 
                     b.HasIndex("TenantId", "Attempts", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_attempts_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_attempts_id");
 
                     b.HasIndex("TenantId", "CreatedAt", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_created_at_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_created_at_id");
 
                     b.HasIndex("TenantId", "DeliveredAt", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_delivered_at_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_delivered_at_id");
 
                     b.HasIndex("TenantId", "EventType", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_event_type_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_event_type_id");
 
                     b.HasIndex("TenantId", "LastStatusCode", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_last_status_code_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_last_status_code_id");
 
                     b.HasIndex("TenantId", "Status", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_status_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_status_id");
 
                     b.HasIndex("TenantId", "SubscriptionId", "Id")
-                        .HasDatabaseName("ix_webhook_deliveries_tenant_id_subscription_id_id");
+                        .HasDatabaseName("ix_webhook_delivery_log_tenant_id_subscription_id_id");
 
-                    b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_deliveries_search")
-                        .HasDatabaseName("ix_webhook_deliveries_event_type_record_type");
+                    b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_delivery_log_search")
+                        .HasDatabaseName("ix_webhook_delivery_log_event_type_record_type");
 
-                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_deliveries_search"), "gin");
-                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_deliveries_search"), new[] { "gin_trgm_ops", "gin_trgm_ops" });
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_delivery_log_search"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex(new[] { "EventType", "RecordType" }, "ix_webhook_delivery_log_search"), new[] { "gin_trgm_ops", "gin_trgm_ops" });
 
-                    b.ToTable("webhook_deliveries", "integrations", t =>
+                    b.ToTable("webhook_delivery_log", "integrations", t =>
                         {
-                            t.HasCheckConstraint("ck_webhook_deliveries_attempts", "attempts BETWEEN 0 AND 20");
+                            t.HasCheckConstraint("ck_webhook_delivery_log_attempts", "attempts BETWEEN 0 AND 20");
 
-                            t.HasCheckConstraint("ck_webhook_deliveries_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
+                            t.HasCheckConstraint("ck_webhook_delivery_log_status", "status IN ('pending', 'retrying', 'delivered', 'failed')");
                         });
                 });
 
@@ -462,7 +462,7 @@ namespace Erp.Modules.Integrations.Migrations
                         .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_webhook_attempts_webhook_deliveries_tenant_id_delivery_id");
+                        .HasConstraintName("fk_webhook_attempts_webhook_delivery_log_tenant_id_delivery_id");
                 });
 
             modelBuilder.Entity("Erp.Modules.Integrations.WebhookDelivery", b =>
@@ -473,7 +473,7 @@ namespace Erp.Modules.Integrations.Migrations
                         .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_webhook_deliveries_webhook_subscriptions_tenant_id_subscrip");
+                        .HasConstraintName("fk_webhook_delivery_log_webhook_subscriptions_tenant_id_subscrip");
                 });
 #pragma warning restore 612, 618
         }

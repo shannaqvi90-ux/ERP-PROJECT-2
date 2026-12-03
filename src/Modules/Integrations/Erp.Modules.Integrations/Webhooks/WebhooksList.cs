@@ -31,7 +31,7 @@ internal static class WebhooksList
             .Column("createdAt", r => r.CreatedAt);
 }
 
-/// <summary>The delivery log over <c>integrations.webhook_deliveries</c>: newest first; search on the event and the kind of
+/// <summary>The delivery log over <c>integrations.webhook_delivery_log</c>: newest first; search on the event and the kind of
 /// record (trigram index); filter by subscription, event, state, tries, answer code and the moments; group by state or event.</summary>
 internal static class DeliveriesList
 {
