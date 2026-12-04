@@ -1,0 +1,108 @@
+en 1366 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=220 organisationId=220 email=267 phone=94 emirate=125 tags=94 isActive=94"}
+en 1366 /reports/catalog "no grid"
+en 1366 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"displayName=178 email=275 language=100 isActive=86 lastSignInAt=144 roleIds=355"}
+en 1366 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=459 isSystem=197 userCount=230 permissions=230"}
+en 1366 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=372 email=372 companies=372"}
+en 1366 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=82 legalNameEn=222 legalNameAr=222 baseCurrency=137 city=141 emirate=125 branchCount=100 isActive=86"}
+en 1366 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"code=82 nameEn=221 nameAr=215 companyId=263 city=130 emirate=125 isActive=86"}
+en 1366 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=117 nameEn=430 latestRate=137 latestRateDate=176 minorUnits=137 isActive=117"}
+en 1366 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=154 currencyCode=103 exchangeRate=120 quoteCurrency=108 inverseRate=120 source=132 reference=377"}
+en 1366 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=207 companyId=97 nextNumber=207 prefix=207 padding=86 reset=130 gapless=72 perBranch=109"}
+en 1366 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=511 recordType=163 fieldType=163 required=139 isActive=139"}
+en 1366 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=472 jobStatus=129 startedAt=193 finishedAt=193 progressPercent=129"}
+en 1366 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=372 jobType=236 cronTiming=101 isEnabled=101 nextRunAt=152 lastRunAt=152"}
+en 1366 /tenancy/tenant "no grid"
+en 1366 /importexport/exports "no grid"
+en 1366 /audit/log {"cells":200,"cut":35,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px"],"widths":"occurredAt=144 actorId=130 action=86 recordType=208 record=176 fields=520 changes=520"}
+en 1366 /identity/me "no grid"
+en 1366 errors []
+en 1440 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=243 organisationId=243 email=267 phone=104 emirate=125 tags=104 isActive=104"}
+en 1440 /reports/catalog "no grid"
+en 1440 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=214 email=276 language=107 isActive=92 lastSignInAt=145 roleIds=355"}
+en 1440 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=489 isSystem=210 userCount=245 permissions=245"}
+en 1440 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=396 email=396 companies=396"}
+en 1440 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=82 legalNameEn=250 legalNameAr=250 baseCurrency=137 city=159 emirate=125 branchCount=100 isActive=86"}
+en 1440 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=82 nameEn=240 nameAr=240 companyId=264 city=153 emirate=125 isActive=86"}
+en 1440 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=125 nameEn=459 latestRate=146 latestRateDate=188 minorUnits=146 isActive=125"}
+en 1440 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=167 currencyCode=111 exchangeRate=130 quoteCurrency=111 inverseRate=130 source=132 reference=408"}
+en 1440 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=232 companyId=97 nextNumber=232 prefix=232 padding=86 reset=130 gapless=72 perBranch=109"}
+en 1440 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=545 recordType=173 fieldType=173 required=149 isActive=149"}
+en 1440 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=503 jobStatus=137 startedAt=206 finishedAt=206 progressPercent=137"}
+en 1440 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=396 jobType=252 cronTiming=108 isEnabled=108 nextRunAt=162 lastRunAt=162"}
+en 1440 /tenancy/tenant "no grid"
+en 1440 /importexport/exports "no grid"
+en 1440 /audit/log {"cells":200,"cut":34,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"Expires: 5 Dec 2026, 2:35 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px"],"widths":"occurredAt=144 actorId=130 action=86 recordType=208 record=176 fields=520 changes=520"}
+en 1440 /identity/me "no grid"
+en 1440 errors []
+en 1920 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=345 organisationId=345 email=345 phone=148 emirate=172 tags=148 isActive=148"}
+en 1920 /reports/catalog "no grid"
+en 1920 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=362 email=362 language=181 isActive=155 lastSignInAt=233 roleIds=356"}
+en 1920 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=679 isSystem=291 userCount=339 permissions=339"}
+en 1920 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=550 email=550 companies=550"}
+en 1920 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=108 legalNameEn=396 legalNameAr=396 baseCurrency=137 city=252 emirate=126 branchCount=126 isActive=108"}
+en 1920 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=108 nameEn=396 nameAr=396 companyId=263 city=252 emirate=126 isActive=108"}
+en 1920 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=174 nameEn=636 latestRate=202 latestRateDate=260 minorUnits=202 isActive=174"}
+en 1920 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=232 currencyCode=155 exchangeRate=180 quoteCurrency=155 inverseRate=180 source=180 reference=567"}
+en 1920 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=369 companyId=101 nextNumber=369 prefix=369 padding=101 reset=130 gapless=101 perBranch=109"}
+en 1920 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=756 recordType=240 fieldType=240 required=206 isActive=206"}
+en 1920 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=698 jobStatus=190 startedAt=285 finishedAt=285 progressPercent=190"}
+en 1920 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=550 jobType=350 cronTiming=150 isEnabled=150 nextRunAt=225 lastRunAt=225"}
+en 1920 /tenancy/tenant "no grid"
+en 1920 /importexport/exports "no grid"
+en 1920 /audit/log {"cells":200,"cut":33,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"Expires: 5 Dec 2026, 2:36 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:35 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px","changes: \"Expires: 5 Dec 2026, 2:33 AM; Address (IP): 172.21.0.1; Sess\" needs 1235px has 520px"],"widths":"occurredAt=144 actorId=130 action=86 recordType=208 record=176 fields=520 changes=520"}
+en 1920 /identity/me "no grid"
+en 1920 errors []
+ar 1366 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=218 organisationId=218 email=287 phone=93 emirate=109 tags=93 isActive=93"}
+ar 1366 /reports/catalog "no grid"
+ar 1366 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"displayName=143 email=296 language=103 isActive=93 lastSignInAt=155 roleIds=365"}
+ar 1366 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=458 isSystem=196 userCount=229 permissions=229"}
+ar 1366 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=371 email=371 companies=371"}
+ar 1366 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"code=85 legalNameEn=224 legalNameAr=224 baseCurrency=163 city=140 emirate=103 branchCount=93 isActive=93"}
+ar 1366 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"code=85 nameEn=236 nameAr=229 companyId=237 city=140 emirate=103 isActive=93"}
+ar 1366 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=114 nameEn=418 latestRate=133 latestRateDate=171 minorUnits=163 isActive=114"}
+ar 1366 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=141 currencyCode=94 exchangeRate=110 quoteCurrency=155 inverseRate=147 source=119 reference=346"}
+ar 1366 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":[],"widths":"nameEn=196 companyId=93 nextNumber=196 prefix=196 padding=132 reset=140 gapless=100 perBranch=132"}
+ar 1366 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=510 recordType=162 fieldType=162 required=139 isActive=139"}
+ar 1366 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=471 jobStatus=128 startedAt=193 finishedAt=193 progressPercent=128"}
+ar 1366 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=369 jobType=235 cronTiming=101 isEnabled=101 nextRunAt=155 lastRunAt=151"}
+ar 1366 /tenancy/tenant "no grid"
+ar 1366 /importexport/exports "no grid"
+ar 1366 /audit/log {"cells":200,"cut":33,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:37 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:36 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:35 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:33 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px"],"widths":"occurredAt=141 actorId=140 action=100 recordType=205 record=188 fields=560 changes=560"}
+ar 1366 /identity/me "no grid"
+ar 1366 errors []
+ar 1440 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=238 organisationId=238 email=286 phone=102 emirate=119 tags=102 isActive=102"}
+ar 1440 /reports/catalog "no grid"
+ar 1440 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=175 email=296 language=103 isActive=93 lastSignInAt=155 roleIds=365"}
+ar 1440 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=489 isSystem=209 userCount=244 permissions=244"}
+ar 1440 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=396 email=396 companies=396"}
+ar 1440 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=85 legalNameEn=247 legalNameAr=247 baseCurrency=163 city=157 emirate=103 branchCount=93 isActive=93"}
+ar 1440 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=85 nameEn=254 nameAr=254 companyId=238 city=161 emirate=103 isActive=93"}
+ar 1440 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=123 nameEn=450 latestRate=143 latestRateDate=184 minorUnits=163 isActive=123"}
+ar 1440 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=156 currencyCode=104 exchangeRate=121 quoteCurrency=155 inverseRate=147 source=121 reference=381"}
+ar 1440 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=197 companyId=93 nextNumber=197 prefix=197 padding=132 reset=140 gapless=100 perBranch=132"}
+ar 1440 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=544 recordType=173 fieldType=173 required=148 isActive=148"}
+ar 1440 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=502 jobStatus=137 startedAt=205 finishedAt=205 progressPercent=137"}
+ar 1440 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=396 jobType=252 cronTiming=108 isEnabled=108 nextRunAt=162 lastRunAt=162"}
+ar 1440 /tenancy/tenant "no grid"
+ar 1440 /importexport/exports "no grid"
+ar 1440 /audit/log {"cells":200,"cut":32,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:38 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:37 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:36 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:35 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px"],"widths":"occurredAt=141 actorId=140 action=100 recordType=205 record=188 fields=560 changes=560"}
+ar 1440 /identity/me "no grid"
+ar 1440 errors []
+ar 1920 /contacts/contacts {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=344 organisationId=344 email=344 phone=147 emirate=172 tags=147 isActive=147"}
+ar 1920 /reports/catalog "no grid"
+ar 1920 /identity/users {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=359 email=359 language=179 isActive=154 lastSignInAt=231 roleIds=366"}
+ar 1920 /identity/roles {"cells":20,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=678 isSystem=291 userCount=339 permissions=339"}
+ar 1920 /tenancy/access {"cells":100,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"displayName=549 email=549 companies=549"}
+ar 1920 /tenancy/companies {"cells":36,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=106 legalNameEn=389 legalNameAr=389 baseCurrency=163 city=247 emirate=124 branchCount=124 isActive=106"}
+ar 1920 /tenancy/branches {"cells":96,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=109 nameEn=398 nameAr=398 companyId=253 city=253 emirate=127 isActive=109"}
+ar 1920 /currency/currencies {"cells":175,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"code=173 nameEn=635 latestRate=202 latestRateDate=260 minorUnits=202 isActive=173"}
+ar 1920 /currency/rates {"cells":200,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"rateDate=231 currencyCode=154 exchangeRate=180 quoteCurrency=155 inverseRate=180 source=180 reference=566"}
+ar 1920 /numbering/sequences {"cells":225,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"nameEn=349 companyId=95 nextNumber=349 prefix=349 padding=132 reset=140 gapless=100 perBranch=132"}
+ar 1920 /customfields/fields {"cells":24,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"labelEn=755 recordType=240 fieldType=240 required=206 isActive=206"}
+ar 1920 /jobs/jobs {"cells":150,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"titleEn=697 jobStatus=190 startedAt=285 finishedAt=285 progressPercent=190"}
+ar 1920 /jobs/schedules {"cells":7,"cut":0,"untitled":0,"scroll":false,"outside":false,"headCut":[],"sample":[],"widths":"scheduleName=549 jobType=349 cronTiming=150 isEnabled=150 nextRunAt=225 lastRunAt=225"}
+ar 1920 /tenancy/tenant "no grid"
+ar 1920 /importexport/exports "no grid"
+ar 1920 /audit/log {"cells":200,"cut":31,"untitled":0,"scroll":true,"outside":true,"headCut":[],"sample":["changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:40 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:38 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:37 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px","changes: \"الحقل ينتهي في: 05‏/12‏/2026، 2:36 ص؛ الحقل عنوان الشبكة (IP\" needs 1340px has 560px"],"widths":"occurredAt=141 actorId=140 action=100 recordType=205 record=188 fields=560 changes=560"}
+ar 1920 /identity/me "no grid"
+ar 1920 errors []
