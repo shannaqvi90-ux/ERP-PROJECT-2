@@ -47,3 +47,23 @@ One statement per authenticated request on a deployment with a switchable module
 time added to verify by this round: the gate class (about 40 requests), 13 integration tests and 2 job tests in
 Erp.Modules.Platform.Tests / Erp.Modules.Jobs.Tests, the web screens' tests; the G1/G2 shares gain two endpoints
 and one table each for platform and demo.
+
+## Round 1 integration fixes (fixer, 2026-12-04)
+
+- The gate pair now has every module on for both workspaces (the G1 attack must be able to write as workspace B into every
+  module, and a module that is off answers 404). `Erp:Seed:GateSecondPlan = starter` gives workspace B the starter plan; the
+  platform tests, the jobs tests and `ModuleSwitchGateTests` (which starts a pair of its own) ask for it. The seeded second
+  demo workspace stays on the starter modules but has no limits (it holds 961 seeded users).
+- Integration patches applied: `demo.notes` and `platform.tenant_plans` are in the full tenant export; the keyboard drivers
+  press one more ArrowDown past the Team notes entry.
+- `tests/Gates/outside-process-methods.txt`: three reviewed operator-command methods (licence apply, sign, test key);
+  `LicenceVerifier.Json` is a property returning fresh options, so there is no mutable static.
+- The plan statement made `/api/tenancy/companies` 13 statements (ceiling 12): the list reuses the workspace company count the
+  session binding already reads (`TenancyBranchScope.WorkspaceCompanies`), one statement less. Outside the piece (tenancy), minimal.
+- `ModuleSwitchJobTests` removes the `demo.digest` jobs it made (they were counted by the schedule test and chosen by
+  `JobsApiTests` as the "kind no module registers" row).
+- Verify runs by this fixer (targeted, no full verify): G1 share 3 (the share with the users endpoint) passed in 48 m 46 s at load 8;
+  gate classes, Platform, Tenancy, Jobs tests and sign-in/modules e2e specs passed.
+- Open conflict: p04's `client-isolation.spec.ts:293` requires tenant A and B to walk the same menu; the second demo workspace has
+  the demo module off (p17 spec), so A shows `/demo/notes` and B does not. Not editable by this piece (p04's file); the
+  alternative (second workspace on) would make `modules.spec.ts`'s module-off test untrue. Needs the lead or owner.
