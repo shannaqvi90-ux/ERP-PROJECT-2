@@ -29,7 +29,7 @@ internal static class ContactsList
         ListBinding<Contact>.For(new ListDefinition(
                 Key, "contacts.contacts.title", ContactsPermissions.ContactsRead, "/api/contacts/contacts",
                 [
-                    new ListColumn("nameEn", "contacts.contact.name", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "nameAr", Width: ListColumnWidth.Wide),
+                    new ListColumn("nameEn", "contacts.contact.name", ListColumnType.Text, Sortable: true, Filterable: true, ArabicField: "nameAr"),
                     new ListColumn("nameAr", "contacts.contact.nameAr", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Wide),
                     new ListColumn("kind", "contacts.contact.kind", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Kinds, Hidden: true),
                     new ListColumn("organisationId", "contacts.contact.organisation", ListColumnType.Reference, Filterable: true, LabelField: "organisationName"),
@@ -37,7 +37,7 @@ internal static class ContactsList
                     new ListColumn("mobile", "contacts.contact.mobile", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("phone", "contacts.contact.phone", ListColumnType.Text, Width: ListColumnWidth.Narrow),
                     new ListColumn("city", "contacts.contact.city", ListColumnType.Text, Sortable: true, Filterable: true, Groupable: true, Hidden: true),
-                    new ListColumn("emirate", "contacts.contact.emirate", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Emirates, Hidden: true),
+                    new ListColumn("emirate", "contacts.contact.emirate", ListColumnType.Choice, Filterable: true, Groupable: true, Choices: Emirates),
                     new ListColumn("country", "contacts.contact.country", ListColumnType.Text, Hidden: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("tags", "contacts.contact.tags", ListColumnType.Text, Filterable: true, Width: ListColumnWidth.Narrow),
                     new ListColumn("code", "contacts.contact.code", ListColumnType.Text, Sortable: true, Filterable: true, Hidden: true, Width: ListColumnWidth.Narrow),

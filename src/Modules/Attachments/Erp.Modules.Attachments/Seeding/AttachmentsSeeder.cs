@@ -25,13 +25,11 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
 
     public async Task SeedAsync(TenantSeedContext context, CancellationToken cancellationToken)
     {
-        var record = catalog.AttachmentRecordTypes.FirstOrDefault(r => r.Table == ContactsTable);
-        if (context.Plan.Profile is SeedProfile.Minimal or SeedProfile.Provision || record?.FirstIds is null || await db.Files.AnyAsync(cancellationToken))
+        if (context.Plan.Profile is SeedProfile.Minimal or SeedProfile.Provision || await db.Files.AnyAsync(cancellationToken))
         {
             return;
         }
         var demo = context.Plan.Profile == SeedProfile.Demo;
-        var contacts = await record.FirstIds(context.Services, demo ? 5 : 3, cancellationToken);
         var at = new DateTimeOffset(2024, 2, 1, 9, 0, 0, TimeSpan.Zero);
         // The demo's people added them: the administrator the licence and the picture, the accountant the delivery note
         // (found through the identity module's public contract; a workspace without them leaves the adder empty).
@@ -39,35 +37,49 @@ internal sealed class AttachmentsSeeder(AttachmentsDbContext db, ModuleCatalog c
         var administrator = (await users.FindByEmailAsync($"admin@{domain}", cancellationToken))?.Id;
         var accountant = (await users.FindByEmailAsync($"accountant@{domain}", cancellationToken))?.Id ?? administrator;
         var adders = new List<Guid?>();
-        var number = 0;
-        foreach (var contact in contacts)
+        // Every kind of record that takes files (a module registered it) gets a few seeded files, so each kind's screen and the
+        // isolation probe have files to show and to defend: contacts the commercial papers, any other kind a supporting document.
+        foreach (var record in catalog.AttachmentRecordTypes.Where(r => r.FirstIds is not null).OrderBy(r => r.Table, StringComparer.Ordinal))
         {
-            number++;
-            var licence = $"TL-2026-{70000 + number}";
-            var files = new List<(string Name, string ContentType, byte[] Bytes, Guid? By)>
+            var contacts = record.Table == ContactsTable;
+            var ids = await record.FirstIds!(context.Services, contacts ? (demo ? 5 : 3) : (demo ? 2 : 1), cancellationToken);
+            var number = 0;
+            foreach (var recordId in ids)
             {
-                (context.Mark($"Trade licence {licence}") + ".pdf", "application/pdf", Pdf(context.Mark($"Trade licence {licence}")), administrator),
-                (context.Mark("Delivery note") + ".txt", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(context.Mark("Delivery note: 12 pallets, signed on receipt.") + "\n"), accountant),
-            };
-            if (demo)
-            {
-                files.Add(("company-seal-" + number + ".png", "image/png", Convert.FromBase64String(PngBase64), administrator));
-            }
-            foreach (var (name, contentType, bytes, by) in files)
-            {
-                using var stream = new MemoryStream(bytes);
-                var blob = await store.SaveAsync(context.Tenant.Id, stream, AttachmentLimits.MaxFileBytes, cancellationToken);
-                db.Files.Add(new AttachedFile
+                number++;
+                var licence = $"TL-2026-{70000 + number}";
+                var files = new List<(string Name, string ContentType, byte[] Bytes, Guid? By)>();
+                if (contacts)
                 {
-                    RecordType = ContactsTable,
-                    RecordId = contact,
-                    Name = name.Length > AttachmentLimits.MaxNameLength ? name[..(AttachmentLimits.MaxNameLength - 4)] + name[^4..] : name,
-                    ContentType = contentType,
-                    SizeBytes = blob.Size,
-                    Sha256 = blob.Sha256,
-                    StorageKey = blob.Key,
-                });
-                adders.Add(by);
+                    files.Add((context.Mark($"Trade licence {licence}") + ".pdf", "application/pdf", Pdf(context.Mark($"Trade licence {licence}")), administrator));
+                    files.Add((context.Mark("Delivery note") + ".txt", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(context.Mark("Delivery note: 12 pallets, signed on receipt.") + "\n"), accountant));
+                }
+                else
+                {
+                    var title = context.Mark($"Supporting document {number}");
+                    files.Add((title + ".pdf", "application/pdf", Pdf(title), administrator));
+                    files.Add((context.Mark("Delivery note") + ".txt", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(context.Mark("Delivery note: filed with the record.") + "\n"), accountant));
+                }
+                if (demo && contacts)
+                {
+                    files.Add(("company-seal-" + number + ".png", "image/png", Convert.FromBase64String(PngBase64), administrator));
+                }
+                foreach (var (name, contentType, bytes, by) in files)
+                {
+                    using var stream = new MemoryStream(bytes);
+                    var blob = await store.SaveAsync(context.Tenant.Id, stream, AttachmentLimits.MaxFileBytes, cancellationToken);
+                    db.Files.Add(new AttachedFile
+                    {
+                        RecordType = record.Table,
+                        RecordId = recordId,
+                        Name = name.Length > AttachmentLimits.MaxNameLength ? name[..(AttachmentLimits.MaxNameLength - 4)] + name[^4..] : name,
+                        ContentType = contentType,
+                        SizeBytes = blob.Size,
+                        Sha256 = blob.Sha256,
+                        StorageKey = blob.Key,
+                    });
+                    adders.Add(by);
+                }
             }
         }
         await db.SaveChangesAsync(cancellationToken);

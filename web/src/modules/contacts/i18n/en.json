@@ -17,7 +17,7 @@
   "contacts.contact.organisation": "Organisation",
   "contacts.contact.jobTitle": "Job title",
   "contacts.contact.code": "Reference",
-  "contacts.contact.codeHint": "Optional; unique in the workspace (for example C000123).",
+  "contacts.contact.codeHint": "Optional; unique in the workspace. Left empty, a new contact gets the next number of the company's contacts sequence (for example CT-000123).",
   "contacts.contact.email": "E-mail",
   "contacts.contact.mobile": "Mobile",
   "contacts.contact.phone": "Phone",

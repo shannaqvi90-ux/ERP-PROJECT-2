@@ -62,8 +62,15 @@ public sealed class IdentityModule : ErpModule
         module.AuditedRecord(new AuditRecordType("identity.user_company_roles", "identity.record.userCompanyRole", IdentityPermissions.UsersRead));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, User>("identity.users", "identity.export.users"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, Role>("identity.roles", "identity.export.roles"));
+        // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<IdentityDbContext, User, string>("identity.users", "identity.menu.users", IdentityPermissions.UsersRead, IdentityPermissions.UsersUpdate, "/api/identity/users", e => e.Email));
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<IdentityDbContext, Role, string>("identity.roles", "identity.menu.roles", IdentityPermissions.RolesRead, IdentityPermissions.RolesUpdate, "/api/identity/roles", e => e.NameEn));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, UserRole>("identity.user_roles", "identity.export.userRoles"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, UserCompanyRole>("identity.user_company_roles", "identity.export.userCompanyRoles"));
+        module.ExportOmitted("identity.user_credentials", Erp.Kernel.ImportExport.ExportOmissionKinds.Secret, "Password hashes and recovery secrets; a workspace that moves sets new passwords, and the export holds the users.");
+        module.ExportOmitted("identity.sessions", Erp.Kernel.ImportExport.ExportOmissionKinds.Secret, "Live sign-in tokens of devices; they expire by themselves and must never leave the service.");
+        module.ExportOmitted("identity.passkeys", Erp.Kernel.ImportExport.ExportOmissionKinds.Secret, "Public keys bound to this service's domain; they cannot be used elsewhere, and the person registers a new one.");
+        module.ExportOmitted("identity.sign_in_attempts", Erp.Kernel.ImportExport.ExportOmissionKinds.Secret, "Rolling counters of recent sign-in attempts used for rate limits; the audit trail keeps the sign-in history.");
         // A credential's id is its user's: its history (password set, changed, expired) opens with the user.
         module.AuditedRecord(new AuditRecordType("identity.user_credentials", "identity.record.credential", IdentityPermissions.UsersRead, "/identity/users/{id}"));
         // Sessions and passkeys tell where, from what and how a person signs in: the sign-in history's permission.

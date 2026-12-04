@@ -31,6 +31,7 @@ public sealed class AttachmentsModule : ErpModule
         // A full tenant export (p14) reads the workspace's files through this contract.
         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
         module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, StorageUsage>();
+        module.ExportOmitted("attachments.files", Erp.Kernel.ImportExport.ExportOmissionKinds.WrittenElsewhere, "The export job writes every file's row as data/attachments and its bytes under attachments/ through IAttachmentExport.");
         module.Endpoints(AttachmentEndpoints.Map);
         // The audit trail shows every upload and delete (p07) to whoever reads the whole log; they show in the history of the
         // record the file is attached to (p07, by the parent kind and id columns), and by the owner column the kind's own history

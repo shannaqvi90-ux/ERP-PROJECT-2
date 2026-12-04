@@ -27,6 +27,7 @@ public sealed class AuditModule : ErpModule
         module.Services.AddSingleton<AuditTexts>();
         module.Services.AddScoped<AuditReader>();
         module.Endpoints(AuditEndpoints.Map);
+        module.ExportRecord(AuditExport.Type);
         module.Menu(new MenuEntry("audit.log", "audit.menu.log", "/audit/log", AuditPermissions.LogRead, Order: 930, Group: "settings"));
         module.List(AuditLog.Create(module.AuditRecordTypesSoFar, new AuditTexts()));
         module.ListRows(AuditLists.Log, async (services, request, http, cancellationToken) =>

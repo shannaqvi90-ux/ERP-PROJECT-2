@@ -11,10 +11,24 @@ import "./attachments.css";
  * on the server adds it here. */
 export const attachmentKinds: Record<string, { read: string; write: string }> = {
   "contacts.contacts": { read: "contacts.contacts.read", write: "contacts.contacts.update" },
+  "tenancy.companies": { read: "tenancy.companies.read", write: "tenancy.companies.update" },
+  "tenancy.branches": { read: "tenancy.branches.read", write: "tenancy.branches.update" },
+  "identity.users": { read: "identity.users.read", write: "identity.users.update" },
+  "identity.roles": { read: "identity.roles.read", write: "identity.roles.update" },
+  "currency.currencies": { read: "currency.currencies.read", write: "currency.currencies.update" },
+  "numbering.sequences": { read: "numbering.sequences.read", write: "numbering.sequences.update" },
 };
 
 /** The screen of each kind of record (a file found by its name opens its record there). */
-export const recordRoutes: Record<string, string> = { "contacts.contacts": "/contacts/contacts" };
+export const recordRoutes: Record<string, string> = {
+  "contacts.contacts": "/contacts/contacts",
+  "tenancy.companies": "/tenancy/companies",
+  "tenancy.branches": "/tenancy/branches",
+  "identity.users": "/identity/users",
+  "identity.roles": "/identity/roles",
+  "currency.currencies": "/currency/currencies",
+  "numbering.sequences": "/numbering/sequences",
+};
 
 /** The key that takes a user to the record's files from anywhere on its screen. */
 export const filesChord = "Alt+KeyA";

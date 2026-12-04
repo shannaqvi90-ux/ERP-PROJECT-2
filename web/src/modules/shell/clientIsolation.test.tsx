@@ -206,6 +206,8 @@ function serveTwoTenants() {
       return { status: 200, body: { items: [{ id: `${tenant.id}-role`, nameEn: tenant.roleName, nameAr: tenant.roleName, isSystem: false, userCount: 1, permissions: [] }], total: 1 } };
     }
     if (path === "/api/identity/permissions") return { status: 200, body: [] };
+    // The command palette asks each kind of record that takes files for matching files (p11); this workspace has none.
+    if (/^\/api\/attachments\/[a-z_.]+\/files$/.test(path)) return { status: 200, body: { matches: [] } };
     if (path === "/api/tenancy/tenant") return { status: 200, body: { id: tenant.id, code: tenant.code, nameEn: tenant.nameEn, nameAr: tenant.nameAr, status: "active" } };
     return { status: 404, body: { title: "Not found", code: "http.404" } };
   });
