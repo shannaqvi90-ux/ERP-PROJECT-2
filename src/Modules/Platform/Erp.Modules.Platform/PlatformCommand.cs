@@ -47,8 +47,7 @@ internal static partial class PlatformCommand
                 "close" => await ChangeAsync(services, options, "close", async (plan, config) => { await plan.CloseAsync(Retention(options, config), cancellationToken); return "workspace closed: sign-ins and jobs stopped; its data is kept for the retention period."; }, cancellationToken),
                 "licence-apply" => await ChangeAsync(services, options, "licence-apply", async (plan, _) =>
                 {
-                    var path = Required(options, "file");
-                    await plan.ApplyLicenceAsync(await File.ReadAllTextAsync(path, cancellationToken), cancellationToken);
+                    await ApplyLicenceFileAsync(plan, Required(options, "file"), cancellationToken);
                     return "licence applied.";
                 }, cancellationToken),
                 "licence-sign" => await SignAsync(options, cancellationToken),
@@ -149,6 +148,9 @@ internal static partial class PlatformCommand
         }
         return 0;
     }
+
+    private static async Task ApplyLicenceFileAsync(PlanService plan, string path, CancellationToken cancellationToken) =>
+        await plan.ApplyLicenceAsync(await File.ReadAllTextAsync(path, cancellationToken), cancellationToken);
 
     private static async Task<int> SignAsync(IReadOnlyDictionary<string, string> options, CancellationToken cancellationToken)
     {

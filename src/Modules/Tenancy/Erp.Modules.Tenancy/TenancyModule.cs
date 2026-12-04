@@ -511,6 +511,10 @@ public sealed class TenancyBranchScope
 
     public IReadOnlySet<Guid> AllowedBranchIds { get; private set; } = new HashSet<Guid>();
 
+    /// <summary>How many companies the workspace had when the request began (read with the company scope, in the same round trip);
+    /// null when that read did not happen. A list uses it instead of asking again, which keeps the request's statements down.</summary>
+    internal int? WorkspaceCompanies { get; set; }
+
     /// <summary>Set the limits once; a second call throws, so code later in the request cannot widen them.</summary>
     internal void Set(IEnumerable<Guid> limitedCompanies, IEnumerable<Guid> allowedBranches)
     {

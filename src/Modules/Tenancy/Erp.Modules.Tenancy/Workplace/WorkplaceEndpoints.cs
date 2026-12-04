@@ -241,6 +241,7 @@ internal sealed class CompanyScopeBinder(ErpDbSession session, TenancyBranchScop
         // Branch limits hold for the rest of the request: only the branches the user may work in
         // exist for them in a company where they hold only some.
         branchScope.Set(access.Where(a => !a.AllBranches).Select(a => a.CompanyId), limited);
+        branchScope.WorkspaceCompanies = workspaceCompanies == int.MaxValue ? null : workspaceCompanies;
         // Branches in opening order (time-ordered ids), as the switcher lists them.
         var allowedBranches = branches.Where(b => allBranches.Contains(b.CompanyId) || limited.Contains(b.Id))
             .OrderBy(b => b.Id).Select(b => new { b.Id, b.CompanyId }).ToList();

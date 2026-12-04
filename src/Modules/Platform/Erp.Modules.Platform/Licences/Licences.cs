@@ -40,7 +40,8 @@ public static class LicenceProblem
 /// </summary>
 public sealed class LicenceVerifier(IConfiguration configuration)
 {
-    public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = false };
+    /// <summary>The licence file's JSON settings: a new set per call (licences are read and made rarely), so no process-wide mutable state.</summary>
+    public static JsonSerializerOptions Json => new(JsonSerializerDefaults.Web) { WriteIndented = false };
 
     /// <summary>The payload when the file is genuine; otherwise the problem code. Does not look at dates or holder.</summary>
     public (LicencePayload? Payload, string? Problem) Verify(string text)
