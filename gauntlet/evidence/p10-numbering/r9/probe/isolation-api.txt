@@ -1,0 +1,11 @@
+== A GET B's sequence by id
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-a585016d53a5406edfc6f269e765b8f7-ba18345aceb2dc6d-00"} [404]
+== A PUT B's sequence by id
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-82b04be737701071e6a31d676691ccff-2529cde281f61c52-00"} [404]
+== A list filtered by B's id / search B's company code
+{"items":[],"total":0,"next":null,"groups":null,"ranked":true} [200]
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-bcb75d7820f1b539d605243ffe9665b4-02922ae42684b5de-00","errors":{"filter":[{"code":"list.unknownColumn","message":"This list has no such column."}]}} [400]
+== A with X-Tenant / workspace headers
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-a5f7ee1be1d4187157bfc97538e7b08d-603706b6174deb6d-00"} [404]
+== B still unchanged
+JV-{YYYY}-{MM}- 105356201

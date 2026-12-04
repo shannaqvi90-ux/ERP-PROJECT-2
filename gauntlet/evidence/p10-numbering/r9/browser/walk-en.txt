@@ -1,0 +1,23 @@
+signed in; dir=ltr lang=en
+G N -> http://localhost:21050/numbering/sequences h1=Document numbering
+shot w-en-01-list
+after / focus: input[name=] aria=Search document type, company, prefix or number (/) text=
+search rows (4): Purchase order ALN-DXB PO-2026-00148 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-AUH PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-FZE PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-SHJ PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company
+opened; focus: input[name=prefix] aria= text=
+next-number before: PO-2026-00148
+tab1 focus: input[name=padding] aria= text=
+tab2 focus: input[name=suffix] aria= text=
+tab3 focus: select[name=reset] aria= text=Every yearEvery monthNever
+reset field value: yearly
+next-number after edits: PO-2026-000148
+preview: Next numbers PO-2026-000148 then ⁦PO-⁠2026-⁠000149⁩, ⁦PO-⁠2026-⁠000150⁩ Starts again on 01/01/2027 with ⁦PO-⁠2027-⁠000001⁩. A document that is not saved leaves its number unused.
+shot w-en-02-edit-yearly
+copied next-number: "PO-2026-000148" hasInvisible=false
+copied preview sentence: "PO-2026-000148\nthen PO-2026-000149, PO-2026-000150" hasInvisible=false
+after Ctrl+S: Purchase order / ALN-DXB · Al Noor Trading LLC / Changed by Mariam Al Mansoori · 04/12/2026, 11:31 AM · Digits: from 5 to 6 / 1 of 4 / 0 / History
+shot w-en-03-saved
+after Alt+Y focus: h3[name=] aria= text=History
+shot w-en-04-history
+history text: History | Save | Close | Saved. | Next numbers | PO-2026-000148 | then ⁦PO-⁠2026-⁠000149⁩, ⁦PO-⁠2026-⁠000150⁩ | Starts again on 01/01/2027 with ⁦PO-⁠2027-⁠000001⁩. A document that is not saved leaves its number unused. | PATTERN | Prefix | Digits | How many digits the counter shows, with leading zeros (1 to 12). | Suffix | {YYYY} year | {YY} year, two digits | {MM} month | {BRANCH} branch code | COUNTING | Starts again | Every year | Every month | Never | Never skip a number (gapless: a document waits while another of the same sequence is being saved) | Each branch counts on its own (use {BRANCH} in the prefix or suffix) | Set the next number | Leave empty to keep counting on. Never below a number already given. | 0 attachments | Add files | Choose files or drop them here. Several at once; PDF, images, text, Word, Excel, PowerPoint, zip and e-mail messages; up to 20 MB each. | No files attached yet. | History | 2 changes | Open in the audit l
+recent: Last numbers given | Number	Document date	Given at | PO-2026-00147	04/12/2026	04/12/2026, 11:25 AM | PO-2026-00146	04/12/2026	04/12/2026, 11:25 AM | PO-2026-00145	04/12/2026	04/12/2026, 11:25 AM | PO-2026-00144	03/12/2026	04/12/2026, 11:25 AM | PO-2026-00143	03/12/2026	04/12/2026, 11:25 AM | PO-2026-00142	03/12/2026	04/12/2026, 11:25 AM
+errors: none
