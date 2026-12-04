@@ -7,7 +7,7 @@ using Npgsql;
 
 namespace Erp.Modules.Platform.Tests;
 
-/// <summary>The gate pair: workspace A has every module on (the full plan), workspace B none. A throwaway licence key
+/// <summary>The gate pair: workspace A has every module on (the full plan), workspace B none (asked for with Erp:Seed:GateSecondPlan). A throwaway licence key
 /// pair is made for the run (its public half is the product's key; the private half never leaves memory).</summary>
 public sealed class PlatformFixture : IAsyncLifetime
 {
@@ -24,7 +24,7 @@ public sealed class PlatformFixture : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         (PrivatePem, PublicKey) = LicenceSigner.NewTestKeyPair();
-        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Licence:PublicKey"] = PublicKey });
+        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Licence:PublicKey"] = PublicKey, ["Erp:Seed:GateSecondPlan"] = "starter" });
     }
 
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();

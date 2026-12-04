@@ -39,6 +39,8 @@ public sealed class ModuleSwitchJobTests(JobsFixture fixture) : IAsyncLifetime
         finally
         {
             await fixture.SqlAsync("UPDATE platform.tenant_plans SET modules = '{}' WHERE tenant_id = @t", ("t", b.Id));
+            // The jobs this test made leave with it: other tests of the workspace's job list expect its history as it was seeded.
+            await fixture.SqlAsync("DELETE FROM jobs.jobs WHERE type = 'demo.digest'");
         }
     }
 

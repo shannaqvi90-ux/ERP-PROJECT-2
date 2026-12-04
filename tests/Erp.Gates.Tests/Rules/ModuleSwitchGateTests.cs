@@ -113,13 +113,16 @@ public sealed class ModuleSwitchGateTests(GateFixture fixture)
     [Fact]
     public async Task A_workspace_that_has_a_module_off_reaches_nothing_of_it_and_the_workspace_that_has_it_on_is_not_affected()
     {
-        var services = Env.Factory.Services;
+        // The shared gate pair has every module on for both workspaces (the other gates must be able to write as either); this
+        // test starts a pair of its own whose workspace B has the starter plan.
+        await using var pair = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Seed:GateSecondPlan"] = "starter" });
+        var services = pair.Factory.Services;
         var catalog = services.GetRequiredService<ModuleCatalog>();
         var endpoints = Facts().SelectMany(f => f.Endpoints).ToList();
         Assert.NotEmpty(endpoints);
-        // B has every switchable module off, A has them on (the gate seed): an endpoint of one that B calls answers exactly as an unknown route.
-        using var off = await Env.SignInAsync(Env.Email(Env.TenantB, "admin"));
-        using var on = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        // B has every switchable module off, A has them on: an endpoint of one that B calls answers exactly as an unknown route.
+        using var off = await pair.SignInAsync(pair.Email(pair.TenantB, "admin"));
+        using var on = await pair.SignInAsync(pair.Email(pair.TenantA, "admin"));
         var (unknownStatus, unknownBody) = await Send(off, "GET", "/api/nothing/here");
         Assert.Equal(HttpStatusCode.NotFound, unknownStatus);
         var attacks = 0;
