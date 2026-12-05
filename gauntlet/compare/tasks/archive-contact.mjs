@@ -11,7 +11,8 @@ export default {
     odoo: { reads: [{ read: 'POST /web/dataset/call_kw/res.partner/read', parts: ['result.active'] }], writes: ['POST /web/dataset/call_kw/res.partner/action_archive'] },
     ours: { reads: [{ read: 'GET /api/contacts/contacts/*', parts: ['isActive'] }], writes: ['POST /api/contacts/contacts/*/archive'] },
   },
-  fixtures: { ours: ['POST /api/contacts/contacts/*/archive', 'POST /api/contacts/contacts/*/restore'] },
+  // The contact itself is created by set-up only in a driver health check (a clean stack without the dataset).
+  fixtures: { ours: ['POST /api/contacts/contacts/*/archive', 'POST /api/contacts/contacts/*/restore', 'POST /api/contacts/contacts'] },
   moments: [],
   start: 'Signed in, with the active contact {contact.name} open on screen.',
   goal: 'Archive the contact {contact.name} (take it out of use without deleting it).',
