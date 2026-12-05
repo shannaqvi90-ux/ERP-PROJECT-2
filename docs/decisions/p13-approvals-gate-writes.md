@@ -113,3 +113,19 @@ load 2 to 7; its own share is estimated at about 600 s of processor time per ver
   for the control and list.sortSyntax for the marker.
 - No product change in p13 can make an administrator approve their own request or a gate
   control keep a capital letter, so this fixer changed no code.
+
+## Round 2, fixer 2 (serial-28): still blocked on p00, no code change
+
+- Integration branch unchanged since fixer 1 (971631d4, already merged); p00 r25 (98745f14) still not
+  integrated and still without (A) or (B). Product and test code unchanged since fixer 1's run, so the
+  approvals attack was not re-run (it would repeat fixer 1's 596 s run on identical code).
+- Why (B) shows only in the scoped run: the builder's four full G1 HTTP shares sent no `sort=P…`
+  value at all. A column's eight smallest tenant B values (VictimValues, `ORDER BY v LIMIT 8`) are
+  the markers; in the full run tenant B's own generic writes add digit-only values that sort before
+  "P…", so the capital-first PO boxes are not drawn. In the approvals-only run nothing displaces them.
+  The false positive is therefore data-dependent and lives wholly in p00's control draw
+  (ControlCorpus.Shape lower-cases every letter); widening p13's attack scope to hide it would be
+  masking, so it was not done.
+- (A) cannot be met in p13 either: `recordId` is the generic record-reference contract (renaming it to
+  match a table would break the approvable-record contract), and the rule that nobody approves their
+  own request stays.
