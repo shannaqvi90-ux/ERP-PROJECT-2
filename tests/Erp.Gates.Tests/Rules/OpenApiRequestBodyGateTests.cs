@@ -63,6 +63,7 @@ public sealed class OpenApiRequestBodyGateTests(GateFixture fixture)
                 matched++;
             }
         }
+        TestContext.Current.TestOutputHelper?.WriteLine($"{matched} JSON request bodies match their documented schema");
         Assert.True(problems.Count == 0, "Request bodies documented as another type:\n" + string.Join("\n", problems));
         Assert.True(matched >= Ratchet.Min("rules.openApiRequestBodiesMatched"), $"{matched} JSON request bodies matched their documented schema; ratchet minimum {Ratchet.Min("rules.openApiRequestBodiesMatched")}");
     }
