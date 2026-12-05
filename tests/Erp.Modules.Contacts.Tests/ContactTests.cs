@@ -422,8 +422,8 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
         var arabic = "مؤسسة النخيل " + new string(Guid.NewGuid().ToString("N")[..6].Select(c => (char)('ا' + (c % 20))).ToArray());
         var contact = new Dictionary<string, object?>(Organisation("", arabic)) { ["phone"] = "+971 4 555 0142", ["mobile"] = "+971 50 555 0142" };
         await CreateAsync(admin, contact);
-        // The list's own columns (round 4: the mobile number is shown, the landline is a column to add), then the phone asked for by name.
-        foreach (var (columns, number) in new[] { ("", "+971 50 555 0142"), ("&columns=nameEn,phone,mobile", "+971 4 555 0142") })
+        // The list's own columns (the phone is one of them), then the mobile number asked for by name.
+        foreach (var (columns, number) in new[] { ("", "+971 4 555 0142"), ("&columns=nameEn,phone,mobile", "+971 50 555 0142") })
         {
             var csv = await admin.GetAsync($"/api/reports/lists/contacts.contacts?format=csv&language=en&search={Uri.EscapeDataString(arabic)}{columns}", Cancel);
             Assert.Equal(HttpStatusCode.OK, csv.StatusCode);

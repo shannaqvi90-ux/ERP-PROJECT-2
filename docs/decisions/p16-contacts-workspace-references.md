@@ -96,9 +96,13 @@ needs one step fewer and takes less time.
 - A credit limit in another currency with no rate typed takes the currency module's rate for today in
   the workspace's time zone (latest within the module's age limit), as an import already did. It is
   refused only when no rate exists.
-- The list shows Mobile by default and hides Phone. The dataset's contacts carry only a mobile number,
-  and most contacts here are reached on one.
+- Tried and withdrawn: showing Mobile instead of Phone by default (the dataset's contacts carry only a
+  mobile number). Mobile numbers are wider, and the contacts list then needed sideways scrolling at
+  1366 px in English and Arabic (design.spec.ts, p18's gate). Phone stays the default column, and
+  Mobile is one column-chooser pick away. The export test now also asks for the mobile column by
+  name.
 
 Not done this round:
 - Hiding archived contacts in the default view needs a default-view setting in the list kernel (p05).
 - Offering the workspace's own currencies in the form needs a currency-list contract from p08.
+- Showing Mobile by default (see above). A narrower column layout belongs to p18.
