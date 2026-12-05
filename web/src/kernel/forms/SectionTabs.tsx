@@ -21,7 +21,7 @@ export function SectionTabs({ root }: { root: React.RefObject<HTMLElement | null
     const nodes = [...body.querySelectorAll<HTMLElement>(".form-section")].filter((n) => n.querySelector(":scope > legend"));
     found.current = nodes;
     const next = nodes.map((n, id) => ({ id, title: n.querySelector(":scope > legend")?.textContent?.trim() ?? "" }));
-    setSections((was) => (was.length === next.length && was.every((s, i) => s.title === next[i].title) ? was : next));
+    setSections((was) => (was.length === next.length && was.every((s, i) => s.title === next[i]?.title) ? was : next));
   });
 
   if (sections.length < 3) return null;
