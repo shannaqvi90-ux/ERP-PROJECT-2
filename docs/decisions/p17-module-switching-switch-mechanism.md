@@ -67,3 +67,14 @@ and one table each for platform and demo.
 - Open conflict: p04's `client-isolation.spec.ts:293` requires tenant A and B to walk the same menu; the second demo workspace has
   the demo module off (p17 spec), so A shows `/demo/notes` and B does not. Not editable by this piece (p04's file); the
   alternative (second workspace on) would make `modules.spec.ts`'s module-off test untrue. Needs the lead or owner.
+
+## Round 2: the browser journey compared per module set (builder, 2026-12-05)
+
+- p04's `client-isolation.spec.ts` (edited for this purpose only, as the lead allowed) compared tenant A's and B's journeys
+  step for step; the seeded A has Team notes and B has not. Now `journeyDifferences` compares them per enabled module set read
+  from `GET /api/platform/modules`: no workspace walks a screen of a module that is off for it, and the steps of the core and of
+  the modules both have are identical and in the same order (two workspaces with the same modules must match exactly). The leak
+  judges still run on every step, A's own module's screens included.
+- A self-test plants the comparison's failures (a screen of a module that is off, one more or one missing shared step, another
+  order) and, in the browser, B's name and workspace id on every screen of a module only A has during A's real journey: each is
+  found, on that step only. Processor time added: one journey of about 20 s in the e2e stage.
