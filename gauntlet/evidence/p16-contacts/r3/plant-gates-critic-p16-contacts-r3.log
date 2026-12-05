@@ -1,0 +1,84 @@
+verify-slot: slot 1 of 2 taken at 2026-12-04T22:43:27Z after waiting 0 s; time the run from here
+    0 Error(s)
+
+Time Elapsed 00:00:04.19
+ PUT /api/lists/tenancy.access/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.access/views/{id:guid} [alone]
+ PUT /api/lists/tenancy.branches/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.branches/views/{id:guid} [alone]
+ PUT /api/lists/tenancy.companies/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.companies/views/{id:guid} [alone]
+ PUT /api/tenancy/access/{userId:guid} [alone]
+ PUT /api/tenancy/branches/{id:guid} [alone]
+ PUT /api/tenancy/companies/{id:guid} [alone]
+ PUT /api/tenancy/companies/{id:guid}/logo [alone]
+ PUT /api/tenancy/tenant [alone]
+ PUT /api/tenancy/workplace [alone]
+ DELETE /api/attachments/contacts.contacts/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/currency.currencies/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/identity.roles/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/identity.users/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/numbering.sequences/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/tenancy.branches/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/tenancy.companies/files/{id:guid} [reviewed as unreachable]
+ POST /api/attachments/contacts.contacts/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/currency.currencies/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/identity.roles/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/identity.users/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/numbering.sequences/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/tenancy.branches/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/tenancy.companies/{id:guid}/files [reviewed as unreachable]
+ POST /api/importexport/tenant-exports/{id:guid}/download [reviewed as unreachable]
+ POST /api/jobs/jobs/{id:guid}/rerun [reviewed as unreachable]
+ PUT /api/currency/currencies/{id:guid} [reviewed as unreachable]
+ PUT /api/numbering/sequences/{id:guid} [reviewed as unreachable]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_closing_a_company_that_also_closes_its_branches [4 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "session") [11 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_a_switch_that_changes_a_company_setting [3 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Collections_and_their_record_names_match [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "user") [11 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [4 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Anonymous_callers_get_401_from_every_permissioned_endpoint [29 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Creating_a_user_cannot_grant_more_than_the_caller_holds [499 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_registered_list_is_readable_with_its_permission_alone [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list [3 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line [11 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_a_personal_route_that_shares_a_view [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers [12 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous [2 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it [1 m 23 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier [312 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds [5 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_list_whose_endpoint_declares_another_permission [20 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view [3 s]
+[xUnit.net 00:02:51.47]     Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [FAIL]
+[xUnit.net 00:02:51.47]       POST /api/contacts/contacts/{id:guid}/archive changes data but declares the read permission contacts.contacts.read: declare the permission for the change (for example .update), mark it .ReadOnlyOperation() if it only reads, or review it in tests/Gates/read-permission-writes.txt
+[xUnit.net 00:02:51.47]       Stack Trace:
+[xUnit.net 00:02:51.47]         /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs(267,0): at Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission()
+[xUnit.net 00:02:51.47]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:02:51.47]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:02:51.47]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:02:51.47]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission [363 ms]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [2 ms]
+  Error Message:
+   POST /api/contacts/contacts/{id:guid}/archive changes data but declares the read permission contacts.contacts.read: declare the permission for the change (for example .update), mark it .ReadOnlyOperation() if it only reads, or review it in tests/Gates/read-permission-writes.txt
+  Stack Trace:
+     at Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission() in /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs:line 267
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission [8 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Users_cannot_escalate_their_own_privileges [251 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client [79 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Undeclared_endpoints_fall_back_to_deny [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made [23 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing [8 s]
+[xUnit.net 00:03:24.11]   Finished:    Erp.Gates.Tests (ID = 'f85cd54f6f8676a9d9001052da491dd1bb41ca8716a47ef5934af6269dea0c58')
+Test Run Failed.
+Total tests: 41
+     Passed: 37
+     Failed: 4
+ Total time: 3.4101 Minutes

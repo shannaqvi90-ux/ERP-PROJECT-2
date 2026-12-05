@@ -1,0 +1,16 @@
+10000.005 None -> 400 ('validation', '{"creditLimitAmount": [{"code": "contactsAmountDecimals", "message": "USD amounts have at most 2 decimals."}]}') 
+10000.00 None -> 400 ('validation', '{"creditLimitExchangeRate": [{"code": "contactsRateRequired", "message": "Enter the exchange rate: how many AED one USD is worth."}]}') 
+10000.00 3.6725 -> 201 {'amount': '10000.00', 'currency': 'USD', 'exchangeRate': '3.6725', 'baseAmount': '36725.00', 'baseCurrency': 'AED'} CT-000012
+-5 3.6725 -> 400 ('validation', '{"creditLimitAmount": [{"code": "contactsAmount", "message": "Enter an amount of at least 0, with a dot for decimals."}]}') 
+1e5 3.6725 -> 400 ('validation', '{"creditLimitAmount": [{"code": "contactsAmount", "message": "Enter an amount of at least 0, with a dot for decimals."}]}') 
+10000.123456789 3.6725 -> 400 ('validation', '{"creditLimitAmount": [{"code": "contactsAmountDecimals", "message": "USD amounts have at most 2 decimals."}]}') 
+        column_name         | data_type | numeric_precision | numeric_scale 
+----------------------------+-----------+-------------------+---------------
+ credit_limit_amount        | numeric   |                28 |            10
+ credit_limit_currency      | character |                   |              
+ credit_limit_exchange_rate | numeric   |                19 |             8
+ credit_limit_base_amount   | numeric   |                19 |             4
+ credit_limit_base_currency | character |                   |              
+ credit_limit_stated        | boolean   |                   |              
+(6 rows)
+

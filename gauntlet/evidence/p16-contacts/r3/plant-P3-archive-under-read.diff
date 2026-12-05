@@ -1,0 +1,14 @@
+diff --git a/tests/Gates/endpoint-permissions/contacts.txt b/tests/Gates/endpoint-permissions/contacts.txt
+index f61acce9..90b1c715 100644
+--- a/tests/Gates/endpoint-permissions/contacts.txt
++++ b/tests/Gates/endpoint-permissions/contacts.txt
+@@ -12,5 +12,5 @@ GET /api/contacts/contacts/tags contacts.contacts.read # the tags the caller's o
+ GET /api/contacts/contacts/{id:guid} contacts.contacts.read # one contact: names, address, registration numbers, credit limit
+ POST /api/contacts/contacts contacts.contacts.create # a new organisation or person in the shared directory
+ PUT /api/contacts/contacts/{id:guid} contacts.contacts.update # changing a contact's details, its organisation or its credit limit; never its status
+-POST /api/contacts/contacts/{id:guid}/archive contacts.contacts.archive # taking a contact out of use is its own decision, apart from editing it
++POST /api/contacts/contacts/{id:guid}/archive contacts.contacts.read # PLANT P3: anyone who can read a contact may archive it
+ POST /api/contacts/contacts/{id:guid}/restore contacts.contacts.archive # bringing an archived contact back is the same decision reversed
++            .RequirePermission(ContactsPermissions.ContactsRead) /* PLANT P3 */;
+@@ -342 +342 @@ internal static class ContactEndpoints
+-    private static async Task<Ok<IReadOnlyList<string>>> Tags(ContactsDbContext db, CancellationToken cancellationToken)
