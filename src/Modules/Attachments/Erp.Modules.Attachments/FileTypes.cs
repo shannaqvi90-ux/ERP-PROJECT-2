@@ -9,7 +9,8 @@ namespace Erp.Modules.Attachments;
 /// and its own bytes are of that kind (the signature at its start; a Word, Excel or PowerPoint
 /// package must hold the parts such a package holds; text must be text). The type the server hands
 /// back is the one listed here, never what the browser claimed. Scripts, pages and vector images are not on the list;
-/// a zip archive and a mail message (eml, msg) are, kept and served as downloads, never opened.
+/// a zip archive and a mail message (eml, msg) are, kept and served as downloads, never opened, and so are scans (TIFF) and phone
+/// photos (HEIC/HEIF), which browsers do not show.
 /// </summary>
 internal static class FileTypes
 {
@@ -23,6 +24,12 @@ internal static class FileTypes
         new("jpeg", "image/jpeg", true, "jpeg"),
         new("gif", "image/gif", true, "gif"),
         new("webp", "image/webp", true, "webp"),
+        // Scanned documents (TIFF, often several pages) and phone photos (HEIC/HEIF): kept and served as downloads, since browsers do not
+        // show them in a page (critic p11 rounds 3 and 4: a scanned trade licence and a phone photo of a delivery note were refused).
+        new("tif", "image/tiff", false, "tiff"),
+        new("tiff", "image/tiff", false, "tiff"),
+        new("heic", "image/heic", false, "heif"),
+        new("heif", "image/heif", false, "heif"),
         new("txt", "text/plain; charset=utf-8", false, "text"),
         new("csv", "text/csv; charset=utf-8", false, "text"),
         new("doc", "application/msword", false, "ole"),
@@ -75,6 +82,11 @@ internal static class FileTypes
                 return Starts(head, (byte)'G', (byte)'I', (byte)'F', (byte)'8') && head.Length > 5 && head[4] is (byte)'7' or (byte)'9' && head[5] == (byte)'a';
             case "webp":
                 return head.Length >= 12 && Starts(head, (byte)'R', (byte)'I', (byte)'F', (byte)'F') && head[8] == 'W' && head[9] == 'E' && head[10] == 'B' && head[11] == 'P';
+            case "tiff":
+                // Little-endian "II*\0" or big-endian "MM\0*"; BigTIFF has 43 (0x2B) in place of 42.
+                return Starts(head, 0x49, 0x49, 0x2A, 0x00) || Starts(head, 0x4D, 0x4D, 0x00, 0x2A) || Starts(head, 0x49, 0x49, 0x2B, 0x00) || Starts(head, 0x4D, 0x4D, 0x00, 0x2B);
+            case "heif":
+                return IsHeif(head);
             case "ole":
                 return Starts(head, 0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1);
             case "text":
@@ -90,6 +102,34 @@ internal static class FileTypes
                 }
                 return await IsPackageAsync(kind.Family, open);
         }
+    }
+
+    /// <summary>The HEIF brands of still images (ISO/IEC 23008-12): HEVC-coded (heic, heix, heim, heis), and the image and sequence
+    /// brands any HEIF image carries (mif1, msf1, heif).</summary>
+    private static readonly string[] HeifBrands = ["heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1", "heif"];
+
+    /// <summary>An ISO base media file whose first box is "ftyp" with a HEIF brand, as the major brand or one of the compatible ones.</summary>
+    private static bool IsHeif(byte[] head)
+    {
+        if (head.Length < 16 || head[4] != 'f' || head[5] != 't' || head[6] != 'y' || head[7] != 'p')
+        {
+            return false;
+        }
+        var size = (head[0] << 24) | (head[1] << 16) | (head[2] << 8) | head[3];
+        if (size < 16 || size > 4096)
+        {
+            return false;
+        }
+        var end = Math.Min(size, head.Length);
+        // The major brand at 8, the minor version at 12, then the compatible brands, four bytes each.
+        for (var at = 8; at + 4 <= end; at += at == 8 ? 8 : 4)
+        {
+            if (HeifBrands.Contains(Encoding.ASCII.GetString(head, at, 4)))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static bool Starts(byte[] head, params int[] signature) =>
