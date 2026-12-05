@@ -600,12 +600,12 @@ export function ListView(props: ListViewProps) {
     const i = visible.indexOf(c);
     return i >= 0 ? fittedMinimums[i]! : columnMinimum(c);
   };
-  /** What a column cannot give up: its header (as estimated, or as measured), its longest choice and
-   * the values measured on screen; never less than the narrowest column of any type. */
+  /** What a column cannot give up: its header and the values measured on screen. The header's room
+   * is estimated low here (about 0.45rem a character, the column menu and padding) because a header
+   * cut at that width is measured and asks for what it lacks (the effect above); never less than 3rem. */
   function tightMinimum(c: ListColumn): number {
     const label = t(c.labelKey);
-    const choiceRoom = c.type === "choice" ? Math.min(16, Math.max(0, ...c.choices.map((ch) => [...t(ch.labelKey)].length)) * 0.56 + 1.75) : 0;
-    return Math.max(4, headerMinimum(label), choiceRoom, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+    return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
   }
   // What the list needs to show every visible column whole: the selection column, the columns and
   // the frame's border and vertical scroll bar.

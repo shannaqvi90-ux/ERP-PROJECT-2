@@ -63,10 +63,34 @@ async function measureGrid(page: Page) {
               }
             }
           }
+          // Where the list scrolls sideways, the columns holding room they do not need: a column wider than its header
+          // (the label's text, the sort mark and the column menu) and every value of its first 25 rows, by more than 16px.
+          const textWidth = (el: Element) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().width;
+          };
+          const spare: string[] = [];
+          if (frame.scrollWidth > frame.clientWidth + 1) {
+            heads.forEach((th, i) => {
+              const label = th.querySelector<HTMLElement>(".list-sort-label, .list-headlabel");
+              const head = th.getBoundingClientRect().width - (label ? label.getBoundingClientRect().width - textWidth(label) : 0);
+              let values = 0;
+              for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
+                const td = tr.children[i + 1] as HTMLElement | undefined;
+                if (!td) continue;
+                const style = getComputedStyle(td);
+                values = Math.max(values, textWidth(td) + (Number.parseFloat(style.paddingInlineStart) || 0) + (Number.parseFloat(style.paddingInlineEnd) || 0));
+              }
+              const width = th.getBoundingClientRect().width;
+              const need = Math.max(head, values);
+              if (width > need + 16) spare.push(`${th.dataset.column} is ${Math.round(width)}px and needs ${Math.round(need)}px`);
+            });
+          }
           const last = heads[heads.length - 1]?.getBoundingClientRect();
           const edge = frame.getBoundingClientRect();
           const outside = last ? (rtl ? last.left < edge.left - 1 : last.right > edge.right + 1) : false;
-          return { cut: [...new Set(cut)], outside, lastColumn: heads[heads.length - 1]?.dataset.column, frameWidth: Math.round(edge.width), scroll: frame.scrollWidth > frame.clientWidth + 1 };
+          return { cut: [...new Set(cut)], outside, spare, lastColumn: heads[heads.length - 1]?.dataset.column, frameWidth: Math.round(edge.width), scroll: frame.scrollWidth > frame.clientWidth + 1 };
         });
 }
 
@@ -304,6 +328,7 @@ test.describe("design system", () => {
         expect(paths.length, "the navigation names lists").toBeGreaterThan(3);
         const cutAt: string[] = [];
         const sideways: string[] = [];
+        const scrolled: string[] = [];
         let lists = 0;
         for (const path of paths) {
           await page.locator(`nav a[href="${path}"]`).first().click();
@@ -320,12 +345,16 @@ test.describe("design system", () => {
           }
           for (const c of report.cut) cutAt.push(`${path}: ${c}`);
           // Critic p18 round 7: at 1366px four Arabic settings lists and two English ones scrolled sideways while a
-          // one-digit column held 8rem. The columns give up what they do not need before the list scrolls.
-          if (report.scroll || report.outside) sideways.push(`${path}: the list is ${report.frameWidth}px wide and scrolls sideways (last column ${report.lastColumn})`);
+          // one-digit column held 8rem. The columns give up what they do not need before the list scrolls: a list
+          // scrolls sideways only when its headers and values themselves are wider than the frame.
+          if ((report.scroll || report.outside) && report.spare.length > 0) sideways.push(`${path}: the list is ${report.frameWidth}px wide and scrolls sideways while ${report.spare.join("; ")}`);
+          if (report.scroll || report.outside) scrolled.push(path);
         }
         expect(lists, "lists measured").toBeGreaterThan(3);
         expect(cutAt, `cut cells in the first 25 rows of every list at ${width}px (a column must be as wide as its widest value)`).toEqual([]);
-        expect(sideways, `lists that scroll sideways at ${width}px`).toEqual([]);
+        expect(sideways, `lists that scroll sideways at ${width}px while a column holds room it does not need`).toEqual([]);
+        // The settings lists of the critic's 1366px sweep fit their frame outright in both languages.
+        expect(scrolled.filter((p) => ["/tenancy/companies", "/tenancy/branches", "/numbering/sequences", "/currency/currencies", "/currency/rates"].includes(p)), `settings lists that scroll sideways at ${width}px`).toEqual([]);
       });
     }
   }
