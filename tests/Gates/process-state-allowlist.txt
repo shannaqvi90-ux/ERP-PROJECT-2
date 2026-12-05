@@ -24,6 +24,7 @@ reachable Erp.Kernel.Modules.ModuleDescriptor.IsolationProbes  # The isolation p
 reachable Erp.Kernel.Modules.ModuleDescriptor.ListBindings  # The module's list query bindings by list key, filled during registration; each binding is immutable (Column and InMemory return a new binding) and is walked and judged field by field.
 reachable Erp.Kernel.Modules.ModuleDescriptor.ListsServedBy  # Which other module's list serves each of this module's lists (list keys from code), filled during registration and read once when the catalogue resolves bindings at start-up; identical for every tenant.
 reachable Erp.Kernel.Modules.ModuleDescriptor.Lists  # The module's list definitions (immutable records from code), filled during registration.
+reachable Erp.Kernel.Modules.ModuleDescriptor.Catalogues  # The catalogues of keys the module ships to every workspace (immutable records from code: a catalogue name and its keys, such as notification kind codes), filled during registration, identical for every tenant; never written by a request.
 reachable Erp.Kernel.Modules.ModuleDescriptor.Menu  # The module's menu entries (immutable records from code), filled during registration.
 reachable Erp.Kernel.Modules.ModuleDescriptor.Permissions  # The permission definitions the module declares in code, filled during registration.
 reachable Erp.Kernel.Modules.ModuleDescriptor.Seeders  # The seeder types the module registered (types from code), filled during registration.
