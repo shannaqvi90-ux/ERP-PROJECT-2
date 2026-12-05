@@ -1,0 +1,78 @@
+# p13 approvals: bodies the shared gates can build, and the writes they cannot
+
+Date: 2026-12-05. Piece: p13-approvals (round 2). Status: accepted for the parts p13 owns; the rest is routed to p00.
+
+## What round 2 found
+
+Round 1 could not be integrated because the G1 HTTP attack took the notification kind key `identity.invitation` (a
+code the server registers in C#) for a tenant-B marker. With p00's fix emulated locally (the seven registered kind keys
+added to `ProductStrings`, never committed), shares 1 and 2 of the attack (2 h each, load 13 to 90 from other agents'
+targeted runs) found **no leak** on any endpoint, but failed on p13's own writes: both tenants' own writes were refused.
+
+- `POST /api/approvals/rules`, every variant, 400 `steps[0].approvers`: a step named approvers as `{kind, id}`; a
+  generated `id` field is filled with the tenant id (there is no table to take an `id` from), so no approver was real.
+- `PUT /api/approvals/rules/{id}` with `conditionKind=amountAtLeast|amountAbove`, 400 `thresholdValue`: the edit and save
+  sends the rule as read; a rule for every record was stored without an amount, so switching its condition back had none.
+  With `approvers.kind=user` the read role id was sent as a person.
+- `PUT /api/notifications/preferences`, 400 `preferences`: the document described the body with the shell's
+  `language` and `numerals`. Notifications' body type and Identity's were both named `UpdatePreferencesRequest`; the
+  OpenAPI generator names a schema after the short type name, so one description served both operations.
+  `RecordTypeDto` (Approvals and CustomFields) had the same fault; `UserAccessDto` (Tenancy and Identity, not p13's)
+  still has it as a response type.
+- `POST /api/approvals/requests` 404, `.../approve` 404, `.../recall` 404, `.../reject` 400 `comment`.
+
+## Decision (p13's own code)
+
+1. **A step names its approvers as `roleIds` and `userIds`** (two lists of ids, together 1 to the step's limit), and the
+   read step carries the same two lists beside the `approvers` it shows by name. A client sends the step back as read, a
+   generated body names a real role and a real person, and a role can no longer be sent as a person. The form sends the
+   two lists.
+2. **A rule for every record keeps the amount it was given, apart and unused**: `approvals.rules.kept_threshold_value`
+   (numeric(19,4), with `threshold_currency`), filled only while the condition is `always`; `threshold_value` stays null
+   for such a rule, so the engine, the list, its filters, sort, print and export are unchanged (no amount for an
+   `always` rule). The form shows the kept amount, so switching back to an amount condition finds it; the edit-and-save
+   round trip does the same. The check constraint `ck_rules_threshold` names both columns. A kept amount is checked like
+   a used one (not negative, not over the limit).
+3. **A rejection takes a required body** (`RejectionRequest`, with a documented comment); before, the optional body was
+   documented as optional while the handler refused every rejection without a comment.
+4. **p13's body types have names of their own**: `UpdateNotificationPreferencesRequest`, `NotificationPreferenceChange`,
+   `NotificationPreferenceDto`, `ApprovableRecordTypeDto`. JSON is unchanged.
+
+## Gates (stricter)
+
+- `Rules/OpenApiRequestBodyGateTests`: every operation that binds a JSON body documents exactly that body type's fields
+  (ratchet `rules.openApiRequestBodiesMatched`). It fails on any two same-named body types again. It checks request
+  bodies only, so `UserAccessDto` (a response) is left to its owners (p02/p03) and named here.
+- `G1/G1ApprovalsAttackTests`: the whole G1 HTTP attack (`IsolationAttack`, every phase and judgement) on
+  `/api/approvals/` and `/api/notifications/` only, as p11 and p14 have for their surfaces (ratchet
+  `g1.approvalsEndpointsAttacked`). It reports p13's own write failures in minutes instead of after the hours-long shares.
+- `ApprovalsFlowTests`: the rule read is saved back as read (roles and people), the kept amount, the list showing none
+  for an `always` rule, refused steps (unknown person, no approver), the rejection without body or comment.
+
+## What p13 cannot fix: writes the gate's single actor cannot make succeed (routed to p00)
+
+The attack's own writes are all made by one actor, the tenant's administrator, on records found by name: a body id
+comes from the table named like the field (`roleIds` → `roles`), else the tenant id; a route id comes from the records the
+same collection's POST created, else the first ids of tables named like the route. Approvals need things that model has
+no way to give:
+
+- **`POST /api/approvals/requests` names a record by kind and id** (`recordType`, `recordId`: the contract that makes any
+  module's record approvable). No table is called `records`, so `recordId` is the tenant id and the answer is 404.
+- **`approve` and `reject` are decided by an approver who is not the sender** (nobody approves their own request: a
+  control a business needs, not to be weakened for a test). The request the route uses is the one the administrator just
+  sent, so the administrator is never its approver (403). And both actions take the same route id: after one decides a
+  request the other cannot (409), whatever the order.
+- `recall` works on the administrator's own request once the submission succeeds.
+
+What the gate would need (p00's machinery; p13 does not edit it): a way for a module to tell the attack how to build
+such a write, for example (a) a body field documented as a reference to a kind of record (`recordType` names the
+kind, so the attack can take an id of that kind's table, here `approvals.demo_requests`), and (b) writes made by a
+second actor of the same tenant (an approver who is not the sender) on a record the first actor prepared, each action
+on a record of its own. Until then, the G1 HTTP attack and `G1ApprovalsAttackTests` fail on these four writes for both
+tenants; they are not skipped, allowed or loosened (CLAUDE.md rule 9).
+
+## Processor time
+
+Rules and request handlers: no measurable change. Added gates: `OpenApiRequestBodyGateTests` reads the document
+the other OpenAPI gates already load (under a second); `G1ApprovalsAttackTests` runs the attack on 33 endpoints
+(measured in the notes for the integrator).
