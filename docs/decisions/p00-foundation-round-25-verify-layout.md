@@ -153,8 +153,14 @@ G1ClientStateTests and AuditGateTests 17 of 17 passed; the built-ours health che
 | Run (alone, integrator) | Wall | Processor time | dotnet stage | Tests (dotnet / web unit / e2e / compare / build) |
 |---|---|---|---|---|
 | Run 1, 2026-12-05 07:30 to 09:50 UTC | 8,369 s | 28,502 s (dotnet 23,613, web 3,452, e2e 1,275, timing 162) | 6,601 s | 1,289 / 828 / 194 / 510 / 22, all passed |
+| Run 2, 2026-12-05 09:51 to 12:19 UTC (same tree plus this record) | 8,865 s | 31,815 s (dotnet 26,523, web 4,189, e2e 991, timing 112) | 7,284 s | 1,289 / 828 / 194 / 510 / 22, all passed |
 
-Against the before table: wall 8,369 s against 10,326 s (-1,957 s, -19 %); dotnet stage 6,601 s against 8,730 to
+Run 2 passed every test; its only ratchet failure was verify.cpuSeconds (31,815 s against the maximum 29,400 s; load
+0.67 at the start, highest 37.3, kept in .verify-failed/20261205T121928Z-1452570). Run 1 was under the maximum, so
+under owner decision #68 nothing is raised. The two runs of the same tree differ by 3,313 s of processor time, the noise
+already seen between alone runs (about 3,000 s).
+
+Against the before table: run 1 wall 8,369 s against 10,326 s (-1,957 s, -19 %); dotnet stage 6,601 s against 8,730 to
 8,739 s (-2,138 s, about -36 min); processor time 28,502 s against 29,010 s (dotnet 23,613 against 25,089 to 26,029 s).
 The dotnet test count rose from 1,288 to 1,289.
 
@@ -175,3 +181,7 @@ The HTTP shares now take 44 to 64 min (before 41 to 88 min in p17 r1, 56 to 107 
 when the first heavy place came free (about 44 min in), so it set the stage's end at about 108 min; the light lanes
 ended inside the heavy queue. listvolume ran 57.5 min beside five other test processes (39 to 46 min before, when it
 ran with fewer).
+
+Group walls in run 2: http-0 55.4, http-1 59.7, http-2 57.7, http-3 63.6 min; gates-rest 35.4, self-http 24.8,
+self-company 8.1, self-noninterference 4.8 min; listvolume (L) 66.6 min; ni-2 11.5, ni-0 4.6, ni-1 5.4 min (L). Run 2's
+wall time is 8,865 s against 10,326 s before (-14 %), its dotnet stage 7,284 s against 8,739 s (-24 min).
