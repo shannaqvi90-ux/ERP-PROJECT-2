@@ -1,0 +1,94 @@
+# p15-api-docs: what the integrations surface costs the gates, and the cuts of round 2
+
+Round 1 passed every test in its integrator's alone verify (serial-28, merge 08f90dcd on d1d1a861) but used
+44,377 processor-seconds against a limit of 32,900 (maximum 29,400 plus the 3,500 of a first integration).
+This record gives the measured share of the piece and what round 2 cut. Nothing here attacks any endpoint
+less: every endpoint, phase, value class and judgement of the gates is unchanged.
+
+## Measured share (from the kept folders of the alone verifies)
+
+Processor seconds per dotnet test group. Base: the integration branch's last full dotnet stage before p15
+(kept folder 20261204T010917Z-636832, same tree as d1d1a861 apart from verdict files). r1 and r1c: the two
+alone runs of the p15 merge (20261203T085125Z-3251797 and 20261203T214137Z-4178985; same request counts,
+r1c on a machine where 58 % of the processor time was other work).
+
+| Group | Base | p15 r1 | p15 r1c |
+|---|---|---|---|
+| G1 HTTP shares (http-0..3) | 14,447 | 19,192 | 24,693 |
+| G1 non-interference shares (ni-0..2) | 1,959 | 2,463 | 3,393 |
+| gates-rest | 4,323 | 4,965 | 5,346 |
+| self-http | 3,186 | 3,144 | 3,430 |
+| listvolume, self-company, self-ni, judges | 1,324 | 1,331 | 1,422 |
+| dotnet stage | 26,029 | 31,921 | 39,299 |
+
+The HTTP shares are the share that matters. Their counters (tenant A requests; tenant B's reader runs as long
+as the attack and grows with it):
+
+| Counter | Base | p15 |
+|---|---|---|
+| endpoints attacked | 307 | 352 |
+| tenant A requests | 2,460,938 | 3,132,490 |
+| tenant B requests | 2,655,392 | 3,283,372 |
+| tenant B ids (all / sampled per parameter) | 4,801 / 146 | 5,656 / 162 |
+| tenant B text values / undocumented-name probe values | 454 / 120 | 478 / 127 |
+
+Processor time per request (A and B together): base 2.82 ms, r1 2.98 ms, r1c 3.83 ms (the same requests
+on a loaded machine). The request cost ceiling test (RequestCostTests) shows no new statement per request: an
+ordinary session sends no extra statement for the token ceiling (`ApiTokenScope` sends none unless the secret
+starts with `erpt_`).
+
+Where the 671,552 extra tenant A requests came from (estimates from the cost-by-endpoint and cost-by-parameter
+lines of the shard reports):
+
+- About 400,000: the 45 new endpoints. 33 of them are the generic list endpoints every registered list gets
+  (definition, views, shared views, their writes, the report print), 11 for each of the three lists
+  (tokens, webhooks, deliveries); the rest are the piece's own 16 (a no-route GET such as
+  `/api/integrations/webhooks/events` costs about 12,000; a GET with an `{id}` route about 8,300).
+- About 136,000: the integrations isolation probe. It tried every one of tenant B's ids (5,656) twelve ways,
+  with and without tenant headers.
+- About 130,000: the corpus every endpoint is attacked with grew. Each tenant table that holds tenant B rows
+  adds one undocumented-name probe value (13 names x attack and control x English and Arabic on every
+  endpoint, about 15,000 requests) and up to five sampled ids (about 3,300 requests each); each column of
+  B-only text adds a probe value and up to three class representatives. The four integrations tables and
+  three such columns added 16 sampled ids, 9 representatives and 7 probe values.
+- The piece's 99 seeded gate rows also brought about 750 audit-entry ids, which the other probes that try
+  every id of tenant B (jobs 14 requests per id, import/export 14, company logo 3) also send.
+
+## Cuts in round 2
+
+1. **The isolation probe** (`IntegrationsIsolationProbe`) now attacks every id of tenant B's own tokens,
+   webhooks and deliveries (read from B's own lists right before the attack, up to 200 of each), tenant B
+   itself, and 60 of B's other ids spread evenly over the whole set (`TargetIds`). Every route the probe
+   attacks takes only integrations ids; the gate's HTTP attack already sends five ids of every one of B's
+   tables to each of these routes. When B's own rows cannot be read, every id goes, as before. The
+   attachments probe (120 ids) and the report probe (40) already cap the same way.
+   About 136,000 requests become about 1,700 (B's 10 own rows, B, 60 others, times 24).
+2. **The gate seed** (`IntegrationsSeeder`, gate profile only; demo is unchanged): 2 tokens (one revoked, one
+   expired), 2 webhooks (one for the contact and rate events, so the gates' writes still make deliveries in
+   each tenant's own log; one for test events), 6 deliveries (delivered at the first and the second try, one
+   failed after every try): 25 rows with 15 tries instead of 99. Every kind of row and state the gates judge
+   is still there. Tenant B's ids fall by about 600 (rows and their audit entries); sampled ids 16 to 13;
+   B-only text values 24 to 6 (2 per column, so 2 representatives instead of 3).
+
+Expected effect on the HTTP shares: about 173,000 fewer tenant A requests (probe 134,000; other probes'
+per-id work 19,000; sampled ids and representatives 20,000), a quarter of the piece's added requests, about
+1,000 s at r1's cost per request, plus the probe's 134,000 answers no longer searched for markers and the
+id-iterating attack classes (import/export, attachments) working through 600 fewer ids.
+
+The A/B measurement of the integrations surface alone (the G1 HTTP attack with only the integrations
+endpoints in scope, all data probes running) is below.
+
+## What was not cut, and why
+
+- The 33 generic list endpoints of the three lists. Every list of the product has them (saved and shared
+  views, print and export); a token or webhook screen without them would be the one list that cannot keep a
+  view or print. The lead's note for this run says p00 round 25 makes the G1 generators scale by endpoint
+  family, which is where these endpoints' cost belongs (they share one handler per family).
+- The two catalogue GETs (`/tokens/permissions`, `/webhooks/events`): they need different permissions
+  (making tokens, reading webhooks), so one endpoint cannot serve both; identity's permission catalogue needs
+  `identity.roles.read`, which a token maker may not have.
+- Making the webhook addresses the same text in both tenants (one text class fewer): the address is the only
+  B-only marker of the address column, and a leak of addresses alone would go unseen.
+- Merging webhook tries into the delivery row (one table fewer): the tries are an append-only log the database
+  enforces (the application role cannot change or remove one); a JSON array in the delivery row could be
+  rewritten by any update of the delivery.
