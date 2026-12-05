@@ -21,6 +21,10 @@ namespace Erp.Kernel.Attachments;
 /// companies: those of every company in the caller's scope; the delegate itself null: the kind is not company-scoped, its records
 /// belong to the workspace). The audit trail uses it for a reader who holds the kind's read
 /// permission in some companies only: the changes of a file of a record are as private as the record.</param>
+/// <param name="WriteRefusal">Why the caller may not change the record with this id, as the record's own module would refuse a change
+/// of it (a problem code, answered 403), or null when they may: given the record's id and the scope of the write
+/// (<see cref="RecordWriteScope"/>). Adding and deleting a file is a change of its record (critic p11 round 4: a user read-only in a
+/// company added and deleted its files). Null: the record kind has no rule beyond its write permission.</param>
 /// <param name="ListPath">The API path of a GET that lists the records, answering <c>items</c> with an
 /// <c>id</c> each (the list contract): the isolation gate's probe finds the caller's own record there.</param>
 public sealed record AttachmentRecordType(
@@ -31,4 +35,5 @@ public sealed record AttachmentRecordType(
     Func<IServiceProvider, Guid, CancellationToken, Task<bool>> Exists,
     Func<IServiceProvider, int, CancellationToken, Task<IReadOnlyList<Guid>>>? FirstIds = null,
     string? ListPath = null,
-    Func<IServiceProvider, IReadOnlyCollection<Guid>?, CancellationToken, Task<IReadOnlyList<Guid>>>? IdsInCompanies = null);
+    Func<IServiceProvider, IReadOnlyCollection<Guid>?, CancellationToken, Task<IReadOnlyList<Guid>>>? IdsInCompanies = null,
+    Func<IServiceProvider, Guid, RecordWriteScope, CancellationToken, Task<string?>>? WriteRefusal = null);

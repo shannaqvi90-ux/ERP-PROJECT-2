@@ -39,9 +39,11 @@ export function LastChange({ type, id, revision, open, setOpen }: RecordPanelPro
     const abort = new AbortController();
     // One save of a record writes a row for each table it changed (the record's own fields, its custom
     // fields): the latest save is the newest change and those the same person made within two seconds.
-    readHistory(type, id, { take: 6, signal: abort.signal }).then(
+    // The history also lists the changes of records that belong to this one (its files): those are not changes of the record, and the
+    // heading never tells a file added or removed as "Created by" or "Deleted by" the record (critic p11 round 4); the history marks them.
+    readHistory(type, id, { take: 20, signal: abort.signal }).then(
       (page) => {
-        const [first, ...older] = page.items;
+        const [first, ...older] = page.items.filter((e) => !e.table || e.table === type);
         if (!first) return setLatest(null);
         const same = first.action === "update" ? older.filter((e) => e.action === "update" && e.actorId === first.actorId && e.actorKind === first.actorKind
           && Math.abs(Date.parse(first.occurredAt) - Date.parse(e.occurredAt)) <= 2000) : [];

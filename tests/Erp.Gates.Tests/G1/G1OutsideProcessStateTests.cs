@@ -85,6 +85,13 @@ public sealed class G1OutsideProcessStateTests
             ("XmlDocumentFile", "XmlDocument.Load(filename)"),
             ("XmlDocumentFile", "XmlDocument.Save(filename)"),
             ("ExternalStore", "HttpClient..ctor"),
+            // Round 25 (critic p14 r6, plant A2): a full export's page cached in a temporary file keyed
+            // without the tenant, inside an async iterator (an export's rows are one): the compiler's
+            // state machine counts for the iterator method.
+            ("CachedExportPageAsync", "Path.GetTempPath"),
+            ("CachedExportPageAsync", "File.Exists"),
+            ("CachedExportPageAsync", "File.ReadAllTextAsync"),
+            ("CachedExportPageAsync", "File.WriteAllTextAsync"),
         };
         foreach (var (method, use) in expected)
         {
@@ -114,6 +121,19 @@ internal static class PlantedOutsideProcessCode
         var path = Path.Combine(Path.GetTempPath(), "erp-list-totals-" + key);
         await File.WriteAllTextAsync(path, total.ToString(System.Globalization.CultureInfo.InvariantCulture));
         return await File.ReadAllTextAsync(path);
+    }
+
+    public static async IAsyncEnumerable<string> CachedExportPageAsync(int start)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"erp-plant-audit-page-{start}.json");
+        if (File.Exists(path))
+        {
+            yield return await File.ReadAllTextAsync(path);
+            yield break;
+        }
+        const string page = "[]";
+        await File.WriteAllTextAsync(path, page);
+        yield return page;
     }
 
     public static Func<string> RememberedDigits() => () => File.Exists("/tmp/erp-digits") ? File.ReadAllText("/tmp/erp-digits") : "latn";

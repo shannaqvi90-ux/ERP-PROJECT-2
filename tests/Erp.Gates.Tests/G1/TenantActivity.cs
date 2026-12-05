@@ -54,8 +54,20 @@ public sealed class TenantActivity
     private readonly List<Actor> _actors = [];
     private readonly Dictionary<string, List<string>> _created = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _routes = new(StringComparer.Ordinal);
+    /// <summary>Candidates for a route (route key, then value) the prober's read answered 404 or 400:
+    /// an id that is not a record of that route (a file of another kind of record, an id of another
+    /// table). It does not become one later (ids are made when a row is made, and a record this run
+    /// creates is a new candidate), so it is not probed again for that route. Round 25: without this,
+    /// a route no candidate could answer (a file's content route of a kind whose records hold no file)
+    /// was probed with every candidate on every read round, 23,000 to 58,000 requests per family and
+    /// share, 770 to 2,300 s of request time per share.</summary>
+    private readonly HashSet<string> _unreadable = new(StringComparer.Ordinal);
     private readonly HashSet<string> _routeValues = new(StringComparer.OrdinalIgnoreCase);
     private int _preTouches;
+    private int _probesSkipped;
+
+    /// <summary>Route probes not sent again because the same candidate already answered 404 or 400 for that route.</summary>
+    public int RouteProbesSkipped => _probesSkipped;
     private readonly Lock _lock = new();
     private MarkerSet? _forbidden;
     private int _requests;
@@ -973,6 +985,16 @@ public sealed class TenantActivity
         {
             var path = endpoint.Path(_ => candidate);
             var readPath = _endpoints.Any(e => e.Method == "GET" && e.Pattern == endpoint.Pattern) ? path : null;
+            if (readPath is not null)
+            {
+                bool known404;
+                lock (_lock) known404 = _unreadable.Contains($"{key}|{candidate}");
+                if (known404)
+                {
+                    Interlocked.Increment(ref _probesSkipped);
+                    continue;
+                }
+            }
             if (readPath is null)
             {
                 lock (_lock)
@@ -993,6 +1015,10 @@ public sealed class TenantActivity
                     _routeValues.Add(candidate);
                 }
                 return path;
+            }
+            if (response.StatusCode is System.Net.HttpStatusCode.NotFound or System.Net.HttpStatusCode.BadRequest)
+            {
+                lock (_lock) _unreadable.Add($"{key}|{candidate}");
             }
         }
         lock (_lock) _routeValues.Add(candidates[0]);

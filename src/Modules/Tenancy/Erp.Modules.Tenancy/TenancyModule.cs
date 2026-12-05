@@ -71,7 +71,10 @@ public sealed class TenancyModule : ErpModule
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Branch>("tenancy.branches", "tenancy.export.branches"));
         // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Company, string>("tenancy.companies", "tenancy.menu.companies", TenancyPermissions.CompaniesRead, TenancyPermissions.CompaniesUpdate, "/api/tenancy/companies", e => e.LegalNameEn, e => e.Id));
-        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId));
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId,
+            // Someone limited to some branches of the company changes only those branches (the branches' own write rule; critic p11 round 4).
+            writeRule: (services, branch, _) => Task.FromResult(services.GetRequiredService<TenancyBranchScope>().Allows(branch.CompanyId, branch.Id)
+                ? null : Erp.Kernel.Data.CrossBranchWriteException.DefaultCode)));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserCompanyAccess>("tenancy.user_company_access", "tenancy.export.companyAccess"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserBranchAccess>("tenancy.user_branch_access", "tenancy.export.branchAccess"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Tenant>("tenancy.tenants", "tenancy.export.tenant"));

@@ -26,6 +26,10 @@
   margin-inline: calc(var(--card-pad) * -1);
   padding: var(--sp-3) var(--card-pad);
   border-block-end: 1px solid var(--line-soft);
+  /* While it sticks in a scrolling panel with padding (the list's record pane), the fields scrolled under it showed through the
+     padding above it, over the record's title (critic p11 round 4: "Phone" and "E-mail" over the company's name). The surface is
+     painted over that band; in place the band is the card's own padding, of the same colour. */
+  box-shadow: 0 calc(var(--card-pad) * -1) 0 0 var(--surface);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;

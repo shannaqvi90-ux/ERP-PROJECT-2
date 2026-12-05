@@ -1,4 +1,5 @@
 using Erp.Testing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Gates.Tests.Infrastructure;
 
@@ -42,13 +43,34 @@ public sealed class VictimValues
     /// as attack values; they only cannot prove a leak.</summary>
     public int ProductTextMarkersLeftOut { get; init; }
 
+    /// <summary>How many long B-only values were left out of the markers because each equals a key the
+    /// product defines for every workspace (<see cref="Erp.Kernel.Modules.ModuleCatalog.ProductKeys"/>: a
+    /// declared catalogue's key such as a notification kind, a permission, a list, report or record kind):
+    /// the other tenant receives the same key whatever data it holds (p13 r1: identity.invitation, a
+    /// notification kind's code in tenant B's preferences, taken for tenant B's data in every answer of
+    /// the preferences endpoint). Read from the running app's registrations, never from a list of strings.
+    /// They are still sent as attack values.</summary>
+    public int CatalogueKeyMarkersLeftOut { get; init; }
+
+    /// <summary>The markers without those equal to a product key (trimmed, any letter case), distinct and
+    /// in order, and how many were left out. A value that only contains a key, plus anything else, stays.</summary>
+    public static List<string> LeaveOutProductKeys(IEnumerable<string> markers, IReadOnlySet<string> productKeys, out int leftOut)
+    {
+        var keys = new HashSet<string>(productKeys.Select(k => k.Trim()), StringComparer.OrdinalIgnoreCase);
+        var distinct = markers.Distinct(StringComparer.Ordinal).ToList();
+        var kept = distinct.Where(m => !keys.Contains(m.Trim())).ToList();
+        leftOut = distinct.Count - kept.Count;
+        return kept;
+    }
+
     /// <summary>Sampled ids then every text value.</summary>
     public IEnumerable<string> All => IdSample.Select(i => i.ToString()).Concat(Strings);
 
     /// <param name="publicValues">Text that identifies no tenant although a tenant holds it: the
     /// example values the API document publishes, which the gate's own valid requests use for
     /// fields with a fixed format (codes, currency, country). Left out of the values and markers.</param>
-    public static async Task<VictimValues> ReadAsync(ErpTestEnvironment env, TenantSnapshot victim, Guid attacker, IReadOnlySet<string>? publicValues = null, ProductStrings? productStrings = null)
+    public static async Task<VictimValues> ReadAsync(ErpTestEnvironment env, TenantSnapshot victim, Guid attacker, IReadOnlySet<string>? publicValues = null, ProductStrings? productStrings = null,
+        IReadOnlySet<string>? productKeys = null)
     {
         productStrings ??= ProductStrings.FromRepository();
         publicValues ??= new HashSet<string>();
@@ -123,6 +145,11 @@ public sealed class VictimValues
         // also a seeded schedule name): the other tenant receives it whatever data it holds.
         markers = productStrings.LeaveOut(markers, out var leftOut);
 
+        // Nor does a key the product defines for every workspace (a notification kind's code that
+        // tenant B's preferences hold): read from the running app's module registrations.
+        productKeys ??= env.Factory.Services.GetRequiredService<Erp.Kernel.Modules.ModuleCatalog>().ProductKeys;
+        markers = LeaveOutProductKeys(markers, productKeys, out var keysLeftOut);
+
         return new VictimValues
         {
             Ids = victim.AllIds.ToList(),
@@ -132,6 +159,7 @@ public sealed class VictimValues
             StringClasses = classes,
             Markers = markers,
             ProductTextMarkersLeftOut = leftOut,
+            CatalogueKeyMarkersLeftOut = keysLeftOut,
         };
     }
 }
