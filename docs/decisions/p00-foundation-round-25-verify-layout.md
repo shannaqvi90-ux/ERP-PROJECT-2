@@ -141,3 +141,37 @@ behavioural side is in the notes for the integrator.
 Less than before, not more: the route-probe change removes 770 to 2,760 s of request time per HTTP share (both the
 product's and the gate's processor time); the new self-tests take seconds; the two light lanes start earlier but run
 the same tests.
+
+## After: the integrator's alone verifies of the merge (owner decision #70)
+
+Merge 29b63451 (integration branch 971631d4 + piece/p00-foundation 98745f14), `ERP_VERIFY_ALONE=1`, default
+`ERP_VERIFY_TEST_GROUPS=3` and `ERP_VERIFY_LIGHT_LANES=2`, nothing else heavy on the machine (load at the start 2.1,
+highest 35.3 over the run's 15 s samples, which includes the verify's own test containers). Pre-check before it:
+G1ClientStateTests and AuditGateTests 17 of 17 passed; the built-ours health check on a clean stack three times, 24 of
+24 tasks verified each time.
+
+| Run (alone, integrator) | Wall | Processor time | dotnet stage | Tests (dotnet / web unit / e2e / compare / build) |
+|---|---|---|---|---|
+| Run 1, 2026-12-05 07:30 to 09:50 UTC | 8,369 s | 28,502 s (dotnet 23,613, web 3,452, e2e 1,275, timing 162) | 6,601 s | 1,289 / 828 / 194 / 510 / 22, all passed |
+
+Against the before table: wall 8,369 s against 10,326 s (-1,957 s, -19 %); dotnet stage 6,601 s against 8,730 to
+8,739 s (-2,138 s, about -36 min); processor time 28,502 s against 29,010 s (dotnet 23,613 against 25,089 to 26,029 s).
+The dotnet test count rose from 1,288 to 1,289.
+
+Group walls in run 1 (`Total time` of each group's log; light lanes marked L):
+
+| Group | Wall | Group | Wall |
+|---|---|---|---|
+| http-0 | 44.5 min | gates-rest | 37.2 min |
+| http-1 | 49.7 min | self-http | 23.5 min |
+| http-2 | 46.0 min | self-company | 8.2 min |
+| http-3 | 63.6 min | self-noninterference | 4.6 min |
+| listvolume (L, lane 1) | 57.5 min | projects | 13 projects, longest 4.0 min |
+| ni-2 (L, lane 2) | 9.1 min | http-judge | 11 s |
+| ni-0 (L, lane 2) | 3.7 min | ni-judge | 11 s |
+| ni-1 (L, lane 2) | 4.1 min | | |
+
+The HTTP shares now take 44 to 64 min (before 41 to 88 min in p17 r1, 56 to 107 in p15 r1b). http-3 started fourth,
+when the first heavy place came free (about 44 min in), so it set the stage's end at about 108 min; the light lanes
+ended inside the heavy queue. listvolume ran 57.5 min beside five other test processes (39 to 46 min before, when it
+ran with fewer).
