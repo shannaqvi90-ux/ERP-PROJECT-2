@@ -16,7 +16,7 @@ namespace Erp.Gates.Tests.G2;
 /// change to the contact), and users holding every other contacts permission, or only the read one,
 /// must be refused with nothing written.
 /// </summary>
-public sealed class AttachmentsWriteSetTests(AttachmentsWriteSetFixture fixture) : IClassFixture<AttachmentsWriteSetFixture>
+public sealed partial class AttachmentsWriteSetTests(AttachmentsWriteSetFixture fixture) : IClassFixture<AttachmentsWriteSetFixture>
 {
     private ErpTestEnvironment Env => fixture.Env;
 

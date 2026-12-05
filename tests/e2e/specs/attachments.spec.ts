@@ -268,11 +268,47 @@ test.describe("attachments on every kind of record", () => {
       await expect(page.locator('[data-record-panel="attachments.files"]')).toBeVisible();
       await page.keyboard.press("Alt+KeyA");
       await expect(section(page).locator("tbody tr .button.link, tbody tr a").first()).toBeFocused();
+      // Only the record's pane scrolled: the screen itself stays put, with no blank band under it (critic p11 round 4).
+      expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
+      await section(page).locator('input[type="file"]').setInputFiles([{ name: `x${name}`, mimeType: "application/pdf", buffer: pdf }]);
+      await expect(files(page).filter({ hasText: `x${name}` })).toHaveCount(1);
+      expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
     } finally {
       const list = (await (await page.request.get(`/api/attachments/tenancy.companies/${id}/files`)).json()) as { items: { id: string; name: string }[] };
-      for (const file of list.items.filter((f) => f.name === name)) {
+      for (const file of list.items.filter((f) => f.name === name || f.name === `x${name}`)) {
         await page.request.delete(`/api/attachments/tenancy.companies/files/${file.id}`, { headers: { "X-Erp-Request": "1" } });
       }
     }
+  });
+
+  test("a manager of one company who only reads another is offered no Add and no Delete on the other company's files, and reads why", async ({ page }) => {
+    // Critic p11 round 4: the other company's form was read-only, yet its files section offered Add files and Delete, and the server
+    // took both. A role given in one company counts only there, for a record's files as for the record.
+    await freshStart(page, "en");
+    await signIn(page, "accountant@alnoor.example");
+    await expect(page.getByTestId("workplace")).toBeVisible();
+    type Row = { id: string; code: string; canUpdate?: boolean };
+    const rows = ((await (await page.request.get("/api/tenancy/companies?take=50")).json()) as { items: Row[] }).items;
+    const managed = rows.find((r) => r.canUpdate === true)!;
+    const readOnly = rows.find((r) => r.canUpdate === false)!;
+    expect(managed, JSON.stringify(rows)).toBeTruthy();
+    expect(readOnly, JSON.stringify(rows)).toBeTruthy();
+    const switched = await page.request.put("/api/tenancy/workplace", { data: { companyId: managed.id }, headers: { "X-Erp-Request": "1" } });
+    expect(switched.ok(), await switched.text()).toBe(true);
+
+    await page.goto(`/tenancy/companies?open=${readOnly.id}`);
+    await expect(section(page)).toBeVisible();
+    await expect(page.getByTestId("attachments-read-only")).toContainText("needs the right to change this record here");
+    await expect(section(page).getByRole("button", { name: "Add files" })).toHaveCount(0);
+    await expect(section(page).getByRole("button", { name: /^Delete / })).toHaveCount(0);
+    await expect(section(page).locator('input[type="file"]')).toHaveCount(0);
+    const refused = await page.request.post(`/api/attachments/tenancy.companies/${readOnly.id}/files`, { headers: { "X-File-Name": "x.pdf", "X-Erp-Request": "1", "Content-Type": "application/octet-stream" }, data: pdf });
+    expect(refused.status()).toBe(403);
+    expect(((await refused.json()) as { code: string }).code).toBe("permissionNotHeldInCompany");
+
+    // Her own company's files are hers to add.
+    await page.goto(`/tenancy/companies?open=${managed.id}`);
+    await expect(section(page).getByRole("button", { name: "Add files" })).toBeVisible();
+    await expect(page.getByTestId("attachments-read-only")).toHaveCount(0);
   });
 });

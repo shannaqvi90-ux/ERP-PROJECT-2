@@ -24,6 +24,9 @@ namespace Erp.Modules.Audit;
 /// <param name="Action">insert (created, with every field's first value), update (each changed
 /// field's old and new value) or delete (every field's last value).</param>
 /// <param name="Changes">The fields, by name, with their old and new values as stored.</param>
+/// <param name="Table">The kind of record the change is of (<c>schema.table</c>): the asked record's own kind, or that of a record which
+/// belongs to it (a file attached to it, <c>attachments.files</c>). The record's heading shows its own latest change, not a file's
+/// as if it were the record's (critic p11 round 4).</param>
 public sealed record AuditEvent(
     Guid Id,
     DateTimeOffset OccurredAt,
@@ -32,7 +35,8 @@ public sealed record AuditEvent(
     string? ActorNameAr,
     string ActorKind,
     string Action,
-    IReadOnlyList<AuditFieldChange> Changes);
+    IReadOnlyList<AuditFieldChange> Changes,
+    string? Table = null);
 
 /// <summary>A record's history, newest change first.</summary>
 /// <param name="RecordType">The kind of record asked for (<c>schema.table</c>), or null for every kind.</param>
@@ -236,7 +240,7 @@ internal static class AuditEndpoints
         var items = page.Select(e =>
         {
             var (name, nameAr) = AuditLog.ActorName(e.ActorId, e.ActorKind, actors, texts);
-            return new AuditEvent(e.Uid, e.OccurredAt, e.ActorId, name, nameAr, e.ActorKind, e.Action, changes[e.Uid]);
+            return new AuditEvent(e.Uid, e.OccurredAt, e.ActorId, name, nameAr, e.ActorKind, e.Action, changes[e.Uid], e.RecordType);
         }).ToList();
         var fieldLabels = await AuditLog.CustomFieldLabelsAsync(http.RequestServices, changes.Values.SelectMany(c => c), kind?.Table, cancellationToken);
         return TypedResults.Ok(new AuditHistory(kind?.Table, items, next, names, fieldLabels));

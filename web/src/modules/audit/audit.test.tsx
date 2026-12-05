@@ -64,7 +64,13 @@ function serve(permissions: string[]) {
     if (url === "/api/auth/session") return { status: 200, body: session(permissions) };
     const parsed = new URL(url, "http://localhost");
     if (parsed.pathname === "/api/audit/records/u7" && parsed.searchParams.get("type") === "identity.users") {
-      if (parsed.searchParams.get("take") === "6" && window.location.hash === "#one-save") {
+      if (parsed.searchParams.get("take") === "20" && window.location.hash === "#file-newest") {
+        // A file attached to the record was removed after the record's own last change: the history lists it (as another kind's row).
+        const file = { id: "f9", occurredAt: "2026-10-25T09:00:00Z", actorId: "u1", actorName: "Mariam Al Mansoori", actorNameAr: "مريم المنصوري", actorKind: "user", action: "delete",
+          changes: [{ field: "name", old: "Visa copy.pdf" }, { field: "record_id", old: "u7" }], table: "attachments.files" };
+        return { status: 200, body: { ...first, items: [file, ...first.items.map((e) => ({ ...e, table: "identity.users" }))] } };
+      }
+      if (parsed.searchParams.get("take") === "20" && window.location.hash === "#one-save") {
         // One save wrote two rows (the record's own fields, then its custom fields).
         const [a] = first.items;
         const same = { ...a!, id: "e3b", occurredAt: "2026-10-24T10:15:00.400Z", changes: [{ field: "custom_fields.region", old: "North", new: "South" }] };
@@ -121,9 +127,27 @@ describe("a record's history on its form", () => {
     expect(latest.textContent).toContain("E-mail: from shamma@mail.example to shamma.new@mail.example");
     expect(latest.textContent).toContain("Active: from Yes to No");
     expect(latest.querySelector("time")!.getAttribute("datetime")).toBe("2026-10-24T10:15:00Z");
-    expect(calls.some((c) => c.url === "/api/audit/records/u7?type=identity.users&take=6")).toBe(true);
+    expect(calls.some((c) => c.url === "/api/audit/records/u7?type=identity.users&take=20")).toBe(true);
     // The whole history is read only when asked for.
-    expect(calls.filter((c) => c.url.startsWith("/api/audit/records/") && !c.url.includes("take=6"))).toEqual([]);
+    expect(calls.filter((c) => c.url.startsWith("/api/audit/records/") && !c.url.includes("take=20"))).toEqual([]);
+  });
+
+  it("tells the record's own latest change under the heading, not a file of it removed later as if the record were deleted", async () => {
+    window.location.hash = "#file-newest";
+    try {
+      serve(["identity.users.read", "audit.log.read"]);
+      const { container } = await show("en");
+      const latest = container.querySelector('[data-testid="audit-latest"]')!;
+      expect(latest.textContent).toContain("Changed by Noor Editor");
+      expect(latest.textContent).not.toContain("Deleted by");
+      expect(latest.textContent).not.toContain("Mariam");
+      view?.unmount();
+      serve(["identity.users.read", "audit.log.read"]);
+      const arabic = await show("ar");
+      expect(arabic.container.querySelector('[data-testid="audit-latest"]')!.textContent).not.toContain("مريم");
+    } finally {
+      window.location.hash = "";
+    }
   });
 
   it("shows what one save changed in one line: the record's own fields and its custom fields together", async () => {

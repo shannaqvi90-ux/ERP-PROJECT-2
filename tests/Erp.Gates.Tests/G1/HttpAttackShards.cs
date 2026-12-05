@@ -63,71 +63,99 @@ public sealed class AttackShard
     }
 
     /// <summary>
-    /// What each heavy family cost, in seconds of request time of tenant A's attack (the requests
-    /// labelled attack and list in <see cref="RequestLog.DescribeByFamily"/>), measured in round 24 with
-    /// the four shares running side by side (the r23 critic's alone run: the third share took 1 h
-    /// and 4,799 processor-seconds, the others 30 to 38 min and 2,300 to 3,200, because the guessed
-    /// weights put a list's report requests and the numbering sequences at a fraction of their cost: the
-    /// audit log's report attack alone took 2,878 s, the numbering sequences 3,501 s). Every family at or
-    /// above 180 s is here; the others are cheaper than any of these and take their guessed weight
-    /// (<see cref="Weight"/>) scaled by <see cref="GuessToSeconds"/>. A wrong entry makes one share
+    /// What each heavy family cost, in seconds of request time of tenant A's attack (the requests labelled
+    /// attack, list and own in <see cref="RequestLog.DescribeByFamily"/>; tenant B's requests, labelled GET
+    /// and tenant, run in every share for as long as the share runs, so they follow a share's length and
+    /// are not a family's cost). Round 25 (owner decision #70, A) measured it again from the four shares of
+    /// two alone runs, the mean where both had the family: p17 r1's integration run of 2026-12-04 (the
+    /// integration branch with p17; shares took 41, 45, 88 and 43 min, the third holding the audit log,
+    /// whose list answers alone took 2,431 s against the 1,660 s round 24 had for the whole family) and
+    /// p15 r1b's of 2026-12-03 (with p15's integration endpoints, so they are dealt by measure when p15
+    /// lands). Every family at or above 100 s is here; the others are cheaper and take their guessed
+    /// weight (<see cref="Weight"/>) scaled by <see cref="GuessToSeconds"/>. A wrong entry makes one share
     /// slower, never a request missing: the judge still refuses an endpoint in no share or in two.
-    /// Refresh it from a run's "request seconds by endpoint family" lines when the product grows.
+    /// Refresh it from a run's "tenant A's request seconds by endpoint family" lines when the product grows.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, int> MeasuredFamilySeconds = new Dictionary<string, int>(StringComparer.Ordinal)
     {
-        ["/api/numbering/sequences"] = 3501,
-        ["/api/reports/lists/audit.log"] = 2878,
-        ["/api/audit/log"] = 1660,
-        ["/api/identity/users"] = 1173,
-        ["/api/contacts/contacts"] = 1148,
-        ["/api/tenancy/companies"] = 1143,
-        ["/api/tenancy/branches"] = 765,
-        ["/api/identity/roles"] = 595,
-        ["/api/tenancy/access"] = 559,
-        ["/api/jobs/jobs"] = 548,
-        ["/api/currency/currencies"] = 461,
-        ["/api/customfields/fields"] = 452,
-        ["/api/currency/rates"] = 416,
-        ["/api/reports/lists/numbering.sequences"] = 414,
-        ["/api/jobs/schedules"] = 383,
-        ["/api/importexport/contacts.contacts/imports"] = 372,
-        ["/api/reports/run/tenancy.branchDirectory"] = 347,
-        ["/api/reports/run/identity.usersByRole"] = 347,
-        ["/api/reports/lists/currency.rates"] = 347,
-        ["/api/reports/lists/tenancy.branches"] = 314,
-        ["/api/reports/lists/jobs.jobs"] = 306,
-        ["/api/lists/contacts.contacts/views"] = 301,
-        ["/api/reports/lists/identity.users"] = 297,
-        ["/api/importexport/tenant-exports"] = 285,
-        ["/api/identity/me/passkeys"] = 280,
-        ["/api/lists/customfields.fields/views"] = 280,
-        ["/api/reports/lists/tenancy.access"] = 267,
-        ["/api/lists/currency.currencies/views"] = 265,
-        ["/api/lists/tenancy.access/views"] = 260,
-        ["/api/lists/jobs.schedules/views"] = 256,
-        ["/api/lists/identity.users/views"] = 254,
-        ["/api/reports/lists/contacts.contacts"] = 254,
-        ["/api/lists/tenancy.companies/views"] = 245,
-        ["/api/reports/lists/identity.roles"] = 241,
-        ["/api/lists/currency.rates/views"] = 236,
-        ["/api/reports/lists/currency.currencies"] = 232,
-        ["/api/lists/tenancy.branches/views"] = 224,
-        ["/api/lists/audit.log/views"] = 224,
-        ["/api/lists/jobs.jobs/views"] = 219,
-        ["/api/reports/run/identity.roleSummary"] = 208,
-        ["/api/tenancy/workplace"] = 197,
-        ["/api/reports/lists/tenancy.companies"] = 195,
-        ["/api/lists/numbering.sequences/views"] = 188,
-        ["/api/lists/jobs.jobs/shared-views"] = 187,
-        ["/api/lists/currency.rates/shared-views"] = 187,
-        ["/api/reports/lists/jobs.schedules"] = 180,
+        ["/api/audit/log"] = 3539,
+        ["/api/reports/lists/audit.log"] = 2918,
+        ["/api/numbering/sequences"] = 950,
+        ["/api/tenancy/companies"] = 589,
+        ["/api/contacts/contacts"] = 523,
+        ["/api/identity/users"] = 456,
+        ["/api/identity/roles"] = 455,
+        ["/api/tenancy/access"] = 392,
+        ["/api/currency/currencies"] = 291,
+        ["/api/jobs/jobs"] = 287,
+        ["/api/jobs/schedules"] = 263,
+        ["/api/currency/rates"] = 254,
+        ["/api/reports/lists/contacts.contacts"] = 245,
+        ["/api/reports/lists/numbering.sequences"] = 240,
+        ["/api/integrations/tokens"] = 240,
+        ["/api/tenancy/branches"] = 229,
+        ["/api/importexport/contacts.contacts/imports"] = 229,
+        ["/api/customfields/fields"] = 225,
+        ["/api/lists/customfields.fields/views"] = 213,
+        ["/api/integrations/webhooks"] = 208,
+        ["/api/reports/lists/integrations.deliveries"] = 198,
+        ["/api/reports/run/tenancy.branchDirectory"] = 195,
+        ["/api/reports/lists/currency.currencies"] = 194,
+        ["/api/reports/lists/currency.rates"] = 192,
+        ["/api/reports/run/identity.usersByRole"] = 190,
+        ["/api/lists/tenancy.branches/views"] = 185,
+        ["/api/integrations/deliveries"] = 181,
+        ["/api/lists/tenancy.companies/views"] = 177,
+        ["/api/reports/lists/tenancy.access"] = 172,
+        ["/api/reports/lists/identity.roles"] = 165,
+        ["/api/reports/lists/identity.users"] = 161,
+        ["/api/importexport/tenant-exports"] = 160,
+        ["/api/lists/identity.roles/shared-views"] = 157,
+        ["/api/lists/contacts.contacts/views"] = 157,
+        ["/api/lists/numbering.sequences/views"] = 156,
+        ["/api/reports/lists/tenancy.companies"] = 153,
+        ["/api/lists/jobs.schedules/views"] = 153,
+        ["/api/reports/lists/tenancy.branches"] = 152,
+        ["/api/lists/jobs.jobs/views"] = 150,
+        ["/api/lists/currency.rates/views"] = 147,
+        ["/api/lists/currency.currencies/views"] = 147,
+        ["/api/reports/lists/jobs.jobs"] = 146,
+        ["/api/lists/identity.users/views"] = 146,
+        ["/api/reports/lists/customfields.fields"] = 140,
+        ["/api/lists/audit.log/views"] = 140,
+        ["/api/lists/tenancy.access/shared-views"] = 138,
+        ["/api/reports/lists/jobs.schedules"] = 132,
+        ["/api/lists/identity.roles/views"] = 131,
+        ["/api/lists/integrations.deliveries/views"] = 129,
+        ["/api/attachments/tenancy.companies/files"] = 122,
+        ["/api/lists/audit.log/shared-views"] = 119,
+        ["/api/lists/integrations.tokens/views"] = 118,
+        ["/api/attachments/numbering.sequences/files"] = 118,
+        ["/api/lists/integrations.webhooks/views"] = 116,
+        ["/api/attachments/identity.roles/files"] = 116,
+        ["/api/attachments/contacts.contacts/files"] = 116,
+        ["/api/attachments/numbering.sequences"] = 109,
+        ["/api/lists/currency.rates/shared-views"] = 108,
+        ["/api/attachments/tenancy.companies"] = 108,
+        ["/api/reports/run/contacts.contactCard"] = 107,
+        ["/api/lists/tenancy.access/views"] = 107,
+        ["/api/identity/me/passkeys"] = 105,
+        ["/api/attachments/identity.roles"] = 105,
+        ["/api/reports/run/identity.roleSummary"] = 100,
+        ["/api/lists/customfields.fields/shared-views"] = 100,
     };
 
     /// <summary>Measured seconds per tenth of a second of guessed weight, for the families
     /// <see cref="MeasuredFamilySeconds"/> does not list (the list views' families: guess 155 s, measured
     /// 190 to 265 s).</summary>
     public const double GuessToSeconds = 0.16;
+
+    /// <summary>Request seconds a write endpoint adds in the write-after-write phase, on top of a measured
+    /// family's attack seconds: that phase's requests are labelled by method (tenant A's writes) and by
+    /// the family read (the read rounds after each write), so <see cref="MeasuredFamilySeconds"/> does not
+    /// hold them. Round 25: the phase took 535 to 915 s of wall time per share for 30 to 40 write endpoints
+    /// (about 21 s each, two tenants side by side).</summary>
+    public const int WritePairSeconds = 25;
 
     public static string FamilyOf(ApiEndpoint endpoint)
     {
@@ -149,7 +177,9 @@ public sealed class AttackShard
         var owned = new HashSet<string>(StringComparer.Ordinal);
         var families = endpoints.GroupBy(FamilyOf, StringComparer.Ordinal)
             .Select(g => (Family: g.Key,
-                Weight: MeasuredFamilySeconds.TryGetValue(g.Key, out var seconds) ? seconds * 10 : (int)(g.Sum(e => (weight ?? Weight)(e)) * GuessToSeconds * 10),
+                Weight: MeasuredFamilySeconds.TryGetValue(g.Key, out var seconds)
+                    ? (seconds + WritePairSeconds * g.Count(e => e.Method != "GET")) * 10
+                    : (int)(g.Sum(e => (weight ?? Weight)(e)) * GuessToSeconds * 10),
                 Keys: g.Select(e => e.Key).ToList()))
             .OrderByDescending(f => f.Weight).ThenBy(f => f.Family, StringComparer.Ordinal);
         foreach (var family in families)
@@ -263,6 +293,7 @@ public static class HttpAttackShards
         }
         TestContext.Current.TestOutputHelper?.WriteLine($"Share {index + 1} of {AttackShard.GateCount}: slowest 20 requests of the attack (seconds, label, method, path):\n{RequestLog.Describe(20)}");
         TestContext.Current.TestOutputHelper?.WriteLine($"Share {index + 1} of {AttackShard.GateCount}: request seconds by endpoint family and label (both tenants):\n{RequestLog.DescribeByFamily(60)}");
+        TestContext.Current.TestOutputHelper?.WriteLine($"Share {index + 1} of {AttackShard.GateCount}: tenant A's request seconds by endpoint family, every family:\n{RequestLog.DescribeAttackerFamilies()}");
         foreach (var phase in report.Phases)
         {
             TestContext.Current.TestOutputHelper?.WriteLine(phase);
