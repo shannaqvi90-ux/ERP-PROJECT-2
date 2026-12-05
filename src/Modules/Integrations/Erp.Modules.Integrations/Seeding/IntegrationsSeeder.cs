@@ -27,11 +27,15 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
         ("Monitoring", "status", ["integrations.webhook.ping"]),
     ];
 
-    /// <summary>A gate workspace's webhooks: one for the record events modules publish (so the gates' writes of contacts and
-    /// rates make deliveries, in each tenant's own log), one for test events.</summary>
+    /// <summary>A gate workspace's webhooks: one for the record events of exchange rates (created, changed and removed, so the
+    /// gates' writes of rates make deliveries of every kind of record event, in each tenant's own log), one for test events.
+    /// Not the contact events: the gates write contacts about five times as often as rates, and each delivery brings a job,
+    /// tries and audit entries whose ids every id-walking probe sends (about 250 of tenant B's 5,500 ids in round 2's
+    /// measurement); one module's events go through the same publishing code as another's, and
+    /// <c>WebhookTests.A_workspaces_events_never_reach_another_workspaces_addresses</c> checks contact events between workspaces.</summary>
     private static readonly System.Collections.Immutable.ImmutableArray<(string Name, string Host, System.Collections.Immutable.ImmutableArray<string> Events)> GateSubscriptions =
     [
-        ("Warehouse system", "warehouse", ["contacts.contact.created", "contacts.contact.updated", "currency.rate.created", "currency.rate.updated", "currency.rate.deleted"]),
+        ("Accounting export", "accounts", ["currency.rate.created", "currency.rate.updated", "currency.rate.deleted"]),
         ("Monitoring", "status", ["integrations.webhook.ping"]),
     ];
 
