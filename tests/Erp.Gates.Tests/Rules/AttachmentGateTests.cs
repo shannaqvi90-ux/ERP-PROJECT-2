@@ -410,4 +410,50 @@ public sealed class AttachmentGateTests(GateFixture fixture)
         }
         Assert.True(problems.Count == 0, string.Join("\n", problems));
     }
+
+    /// <summary>
+    /// Files of a record follow the record's own write rules (critic p11 round 4: a user read-only in a company added and deleted its
+    /// files). A kind whose records belong to a company (its table has a <c>company_id</c> column) or are shared by every company
+    /// (<see cref="Erp.Kernel.Data.IWorkspaceWide"/>, found as a kind the kernel's write scope refuses for a one-company user) must carry
+    /// <see cref="Erp.Kernel.Attachments.AttachmentRecordType.WriteRefusal"/>, or its file endpoints check the permission only as a
+    /// session-wide claim. The behaviour itself is attacked by <c>AttachmentsWriteSetTests</c>' company, branch and workspace cases.
+    /// </summary>
+    /// <summary>Kinds reviewed to take files with the write permission alone, with the reason.</summary>
+    private static readonly Dictionary<string, string> WithoutWriteRule = new(StringComparer.Ordinal)
+    {
+        ["contacts.contacts"] = "A contact belongs to the whole workspace's address book (no company_id, not IWorkspaceWide): the contacts module's own PUT checks nothing beyond contacts.contacts.update, so neither do its files.",
+    };
+
+    [Fact]
+    public async Task Every_kind_of_record_that_belongs_to_a_company_or_the_whole_workspace_checks_the_records_write_rules_before_a_file_write()
+    {
+        var catalog = fixture.Env.Factory.Services.GetRequiredService<ModuleCatalog>();
+        await using var admin = await fixture.Env.OpenAdminAsync();
+        var companyTables = (await DbCatalog.ReadAsync(admin,
+            "SELECT table_schema || '.' || table_name FROM information_schema.columns WHERE column_name = 'company_id'", r => r.GetString(0))).ToHashSet();
+        var problems = new List<string>();
+        var checks = 0;
+        foreach (var kind in catalog.AttachmentRecordTypes)
+        {
+            checks++;
+            if (kind.WriteRefusal is not null)
+            {
+                continue;
+            }
+            if (companyTables.Contains(kind.Table))
+            {
+                problems.Add($"{kind.Table}: its records belong to a company (company_id) but its file writes check no record write rule (WriteRefusal is null)");
+            }
+            else if (!WithoutWriteRule.ContainsKey(kind.Table))
+            {
+                problems.Add($"{kind.Table}: its file writes check no record write rule (WriteRefusal is null) and it is not reviewed in WithoutWriteRule; register it with AttachmentEntities.For (the kernel's company, branch and workspace rules) or review why its records have no rule beyond the write permission");
+            }
+        }
+        foreach (var stale in WithoutWriteRule.Keys.Where(t => catalog.AttachmentRecordTypes.All(k => k.Table != t || k.WriteRefusal is not null)))
+        {
+            problems.Add($"{stale}: reviewed in WithoutWriteRule but not a kind without a write rule (remove the entry)");
+        }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.True(checks >= 7, $"{checks} kinds checked");
+    }
 }

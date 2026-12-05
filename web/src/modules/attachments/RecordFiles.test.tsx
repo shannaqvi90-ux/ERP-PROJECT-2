@@ -40,7 +40,8 @@ function serve(permissions: string[], items = [file("f1", "Delivery note.txt"), 
   mockFetch((method, url) => {
     calls.push(`${method} ${url}`);
     if (url === "/api/auth/session") return { status: 200, body: session(permissions) };
-    if (url === `/api/attachments/contacts.contacts/${id}/files`) return { status: 200, body: { items, total: items.length, maxFiles: 250, maxFileBytes: 20971520, extensions: ["pdf", "txt", "zip"] } };
+    // Any kind's list of this record's files (the server says whether the user may change them).
+    if (/^\/api\/attachments\/[a-z]+\.[a-z_]+\/[^/]+\/files$/.test(url) && url.endsWith(`/${id}/files`)) return { status: 200, body: { items, total: items.length, maxFiles: 250, maxFileBytes: 20971520, extensions: ["pdf", "txt", "zip"], canChange: true } };
     const audit = new URL(url, "http://localhost");
     if (audit.pathname === `/api/audit/records/${id}`) {
       const own = audit.searchParams.get("type") === "contacts.contacts";

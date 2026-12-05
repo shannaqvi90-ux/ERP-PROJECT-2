@@ -110,6 +110,44 @@ public sealed class FileTypeTests
         Assert.False(FileTypes.ForName("a.eml")!.Inline);
     }
 
+    [Fact]
+    public async Task Scans_and_phone_photos_are_accepted_by_their_bytes_and_kept_as_downloads()
+    {
+        Task<bool> Matches(string name, byte[] bytes) => FileTypes.MatchesAsync(FileTypes.ForName(name)!, bytes, () => Task.FromResult<Stream?>(new MemoryStream(bytes)));
+        byte[] Ftyp(string major, params string[] compatible)
+        {
+            var box = new List<byte>();
+            var size = 16 + 4 * compatible.Length;
+            box.AddRange([(byte)(size >> 24), (byte)(size >> 16), (byte)(size >> 8), (byte)size]);
+            box.AddRange(Encoding.ASCII.GetBytes("ftyp" + major));
+            box.AddRange([0, 0, 0, 0]);
+            foreach (var brand in compatible)
+            {
+                box.AddRange(Encoding.ASCII.GetBytes(brand));
+            }
+            box.AddRange(new byte[16]);
+            return [.. box];
+        }
+        Assert.True(await Matches("scan.tif", [0x49, 0x49, 0x2A, 0x00, 8, 0, 0, 0]));
+        Assert.True(await Matches("scan.TIFF", [0x4D, 0x4D, 0x00, 0x2A, 0, 0, 0, 8]));
+        Assert.False(await Matches("scan.tiff", "%PDF-1.7 not a tiff"u8.ToArray()));
+        Assert.False(await Matches("scan.tif", [0x49, 0x49, 0x2A]));
+        Assert.True(await Matches("photo.heic", Ftyp("heic", "mif1", "heic")));
+        Assert.True(await Matches("photo.HEIC", Ftyp("mif1", "miaf", "heic")));
+        Assert.True(await Matches("photo.heif", Ftyp("mif1")));
+        // An MP4 video and a QuickTime film share the box layout but no HEIF brand.
+        Assert.False(await Matches("photo.heic", Ftyp("isom", "iso2", "mp41")));
+        Assert.False(await Matches("photo.heic", Ftyp("qt  ")));
+        Assert.False(await Matches("photo.heic", [0xFF, 0xD8, 0xFF, 0xE0]));
+        foreach (var name in new[] { "a.tif", "a.tiff", "a.heic", "a.heif" })
+        {
+            Assert.False(FileTypes.ForName(name)!.Inline);
+            Assert.False(FileTypes.Previewable(name, 100));
+        }
+        Assert.Equal("image/tiff", FileTypes.ForName("a.tif")!.ContentType);
+        Assert.Equal("image/heic", FileTypes.ForName("a.heic")!.ContentType);
+    }
+
     [Theory]
     [InlineData("a.pdf", 1_000_000, true)]
     [InlineData("a.png", 5, true)]
