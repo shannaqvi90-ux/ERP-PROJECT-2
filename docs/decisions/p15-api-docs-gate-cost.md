@@ -70,13 +70,34 @@ lines of the shard reports):
    is still there. Tenant B's ids fall by about 600 (rows and their audit entries); sampled ids 16 to 13;
    B-only text values 24 to 6 (2 per column, so 2 representatives instead of 3).
 
+Processor time this round adds: none; it removes some (above).
+
 Expected effect on the HTTP shares: about 173,000 fewer tenant A requests (probe 134,000; other probes'
 per-id work 19,000; sampled ids and representatives 20,000), a quarter of the piece's added requests, about
 1,000 s at r1's cost per request, plus the probe's 134,000 answers no longer searched for markers and the
 id-iterating attack classes (import/export, attachments) working through 600 fewer ids.
 
-The A/B measurement of the integrations surface alone (the G1 HTTP attack with only the integrations
-endpoints in scope, all data probes running) is below.
+### A/B measurement (2026-12-05, builder, through the verify slot)
+
+The G1 HTTP attack with only the 49 integrations endpoints in scope (`IsolationAttack.RunAsync(only: ...)`, every
+phase and judgement as in the gate, the data probes running), from a scratch test that was not committed, on the
+tree before the cuts (cb5a8c46) and after (445619d1), one after the other at loads 8 to 13:
+
+| | Before | After |
+|---|---|---|
+| tenant A requests | 361,541 | 332,590 (-28,951, -8 %) |
+| tenant B requests | 109,834 | 109,430 |
+| tenant B ids (sampled) | 1,286 (135) | 1,148 (133) |
+| attack processor seconds | 953 | 944 |
+| wall seconds | 631 | 649 |
+| leaks, server errors | 0, 0 | 0, 0 |
+
+The scoped environment holds 1,286 tenant B ids against the 5,656 of a share's environment in the full verify, so
+the probe's part of the cut is about four times larger there (24 requests per id). The probe's requests are cheap
+refusals (404 in a few milliseconds), so the processor time of the scoped run moved by less than its noise; the
+full verify's saving is expected in the hundreds of seconds, not thousands. What is left of the piece's cost is
+its endpoints and tables (above), which is where p00 round 25's family-measured dealing and its route-probe cache
+(p00-foundation-r25 decision record, sections 1 and 2) act; that round is integrated before this piece.
 
 ## What was not cut, and why
 
