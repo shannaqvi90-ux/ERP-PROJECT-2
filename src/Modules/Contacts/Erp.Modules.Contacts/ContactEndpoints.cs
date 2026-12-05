@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
 using Erp.Kernel.CustomFields;
 using Erp.Kernel.Hosting;
@@ -10,7 +11,6 @@ using Erp.Kernel.Modules;
 using Erp.Kernel.Money;
 using Erp.Kernel.Security;
 using Erp.Modules.Contacts.Contracts;
-using Erp.Modules.Numbering.Contracts;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -428,7 +428,11 @@ internal static class ContactEndpoints
         {
             return checks;
         }
-        await NumberAsync(db, companies, contact, http, cancellationToken);
+        await NumberAsync(db, contact, validator, cancellationToken);
+        if (!validator.IsValid)
+        {
+            return validator.ToResult();
+        }
         db.Contacts.Add(contact);
         await db.SaveChangesAsync(cancellationToken);
         // After the contact itself, so the values' history follows the contact's creation; a refused
@@ -440,37 +444,55 @@ internal static class ContactEndpoints
         return TypedResults.Created($"/api/contacts/contacts/{contact.Id}", await ToDtoAsync(db, contact, http, cancellationToken));
     }
 
-    /// <summary>Most numbers tried for a reference no other contact of the workspace holds (companies
-    /// count on their own, so two of them can reach the same number).</summary>
-    private const int MaxNumberAttempts = 5;
+    /// <summary>What an automatic reference starts with: CT- and at least six digits (CT-000001).</summary>
+    internal const string ReferencePrefix = "CT-";
 
-    /// <summary>A new contact saved without a reference gets the next number of the working company's contacts
-    /// sequence (document numbering, p10). Without the numbering module, a working company or a sequence the
-    /// contact is saved without a reference, as before.</summary>
-    internal static async Task NumberAsync(ContactsDbContext db, ICompanyDirectory companies, Contact contact, HttpContext http, CancellationToken cancellationToken)
+    /// <summary>Digits an automatic reference is padded to.</summary>
+    internal const int ReferencePadding = 6;
+
+    /// <summary>The highest automatic reference number (CT- and 18 digits still fits the 30-character reference).</summary>
+    internal const long MaxReferenceNumber = 999_999_999_999_999_999;
+
+    /// <summary>A reference written the way automatic references are: CT-, then six digits, or more digits
+    /// without a leading zero. Only these count when the next number is chosen, so a reference typed in
+    /// another form (CT-0000099, CT-A1) never moves the counter and is never given again either.</summary>
+    internal const string AutomaticReferencePattern = "^CT-([0-9]{6}|[1-9][0-9]{6,17})$";
+
+    /// <summary>The statement that makes the workspace's new contacts take their numbers one at a time
+    /// (until the transaction ends): a lock on the workspace's contact references, keyed in the database by
+    /// the transaction's own tenant, so it never names or waits on another workspace's key by design.</summary>
+    private const string ReferenceLock = "SELECT pg_advisory_xact_lock(hashtextextended('contacts.reference:' || erp.current_tenant_id()::text, 0))";
+
+    /// <summary>A new contact saved without a reference gets the workspace's next contact number: one more
+    /// than the highest automatic reference any contact of the workspace holds (archived ones included,
+    /// contacts are never deleted, so a number is never given twice). Contacts belong to the whole
+    /// workspace, not to one company, so they have one sequence for the workspace, whichever company the
+    /// user works in (docs/decisions/p16-contacts-workspace-references.md). Nothing is recorded or used up
+    /// outside the contact itself: a refused save gives its number to the next contact. When no number is
+    /// left the save is refused with the reason on the reference field, never saved without one.</summary>
+    internal static async Task NumberAsync(ContactsDbContext db, Contact contact, Validator validator, CancellationToken cancellationToken)
     {
-        if (contact.Code is not null || http.RequestServices.GetService<IDocumentNumbers>() is not { } numbers
-            || await companies.GetWorkingAsync(cancellationToken) is not { } working)
+        if (contact.Code is not null)
         {
             return;
         }
-        for (var attempt = 0; attempt < MaxNumberAttempts; attempt++)
+        await db.Database.ExecuteSqlRawAsync(ReferenceLock, cancellationToken);
+        var highest = await db.Contacts.AsNoTracking()
+            .Where(c => c.Code != null && Regex.IsMatch(c.Code, AutomaticReferencePattern))
+            .OrderByDescending(c => c.Code!.Length).ThenByDescending(c => c.Code)
+            .Select(c => c.Code).FirstOrDefaultAsync(cancellationToken);
+        var last = highest is null ? 0 : long.Parse(highest.AsSpan(ReferencePrefix.Length), System.Globalization.CultureInfo.InvariantCulture);
+        if (last >= MaxReferenceNumber)
         {
-            try
-            {
-                var issued = await numbers.TakeAsync(new NumberRequest(ContactsModule.DocumentType, working.Id, DateOnly.FromDateTime(DateTime.UtcNow), null, contact.Id), cancellationToken);
-                if (!await db.Contacts.AnyAsync(c => c.Code == issued.Number, cancellationToken))
-                {
-                    contact.Code = issued.Number;
-                    return;
-                }
-            }
-            catch (NumberingException)
-            {
-                return;
-            }
+            validator.Add("code", "contactsCodeExhausted");
+            return;
         }
+        contact.Code = FormatReference(last + 1);
     }
+
+    /// <summary>An automatic reference: CT-000123.</summary>
+    internal static string FormatReference(long number) =>
+        ReferencePrefix + number.ToString(System.Globalization.CultureInfo.InvariantCulture).PadLeft(ReferencePadding, '0');
 
     private static async Task<Results<Ok<ContactDto>, ProblemHttpResult>> Update(
         Guid id, SaveContactRequest request, ContactsDbContext db, ICompanyDirectory companies, HttpContext http, CancellationToken cancellationToken)

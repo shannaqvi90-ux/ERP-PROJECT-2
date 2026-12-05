@@ -9,6 +9,7 @@
   "validation.contactsNameRequired": "أدخل الاسم بالإنجليزية أو بالعربية.",
   "validation.contactsCode": "استخدم حتى 30 حرفًا أو رقمًا أو نقطة أو شرطة مائلة أو شرطة سفلية أو واصلة، تبدأ بحرف أو رقم.",
   "validation.contactsCodeTaken": "هذا المرجع مستخدم لجهة اتصال أخرى.",
+  "validation.contactsCodeExhausted": "لم يبقَ مرجع تلقائي في مساحة العمل هذه. اكتب مرجعًا لجهة الاتصال هذه.",
   "validation.contactsPhone": "أدخل رقم هاتف من أرقام ومسافات وأقواس وواصلات، ويجوز أن يبدأ بعلامة +.",
   "validation.contactsUaePhone": "رقم الإمارات بعد ‎+971‎ من 8 أرقام للخط الأرضي (رقم المنطقة و7 أرقام)، و9 أرقام للهاتف المتحرك (5 و8 أرقام) أو لأرقام الخدمات من 200 إلى 900، ومن 5 إلى 12 رقمًا للرقم المجاني 800.",
   "validation.contactsCountry": "اختر الدولة برمزها المكوّن من حرفين (مثل AE).",
@@ -58,6 +59,5 @@
   "import.field.contacts.creditLimitAmount": "حد الائتمان",
   "import.field.contacts.creditLimitCurrency": "عملة حد الائتمان",
   "import.field.contacts.creditLimitExchangeRate": "سعر صرف حد الائتمان",
-  "import.field.contacts.notes": "ملاحظات",
-  "numbering.documentType.contacts.contact": "مرجع جهة الاتصال"
+  "import.field.contacts.notes": "ملاحظات"
 }

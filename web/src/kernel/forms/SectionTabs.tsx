@@ -12,13 +12,17 @@ export function SectionTabs({ root }: { root: React.RefObject<HTMLElement | null
   const [current, setCurrent] = useState(0);
   const found = useRef<HTMLElement[]>([]);
 
+  // Read again after every render of the form (p16 round 4): the headings change with the language
+  // (Alt+L with a record open) and sections come and go (custom fields arrive with the record), and the
+  // tabs must name them as they are now. Set only when the names changed, so it settles in one pass.
   useEffect(() => {
     const body = root.current;
     if (!body) return;
     const nodes = [...body.querySelectorAll<HTMLElement>(".form-section")].filter((n) => n.querySelector(":scope > legend"));
     found.current = nodes;
-    setSections(nodes.map((n, id) => ({ id, title: n.querySelector(":scope > legend")?.textContent?.trim() ?? "" })));
-  }, [root]);
+    const next = nodes.map((n, id) => ({ id, title: n.querySelector(":scope > legend")?.textContent?.trim() ?? "" }));
+    setSections((was) => (was.length === next.length && was.every((s, i) => s.title === next[i].title) ? was : next));
+  });
 
   if (sections.length < 3) return null;
   return (

@@ -254,6 +254,42 @@ describe("the contact form", () => {
     expect(grid.textContent).not.toContain("Falcon Building Materials LLC");
   });
 
+  it("on an Arabic screen every section tab of a contact is Arabic, with no English label left (CLAUDE.md rule 5)", async () => {
+    for (const path of [`/contacts/contacts/${personId}`, "/contacts/contacts?open=new"]) {
+      await open(all, { path, language: "ar" });
+      await settle();
+      const tabs = [...shown().container.querySelectorAll<HTMLButtonElement>(".section-tab")].map((b) => b.textContent?.trim() ?? "");
+      expect(tabs.length, `${path}: section tabs`).toBeGreaterThanOrEqual(3);
+      const legends = [...shown().container.querySelectorAll(".record-form .form-section > legend")].map((l) => l.textContent?.trim() ?? "");
+      expect(tabs, `${path}: the tabs name the sections as their headings do`).toEqual(legends);
+      for (const tab of tabs) {
+        expect(tab, `${path}: tab "${tab}"`).toMatch(/[\u0600-\u06FF]/);
+        expect(tab, `${path}: tab "${tab}" has English letters`).not.toMatch(/[A-Za-z]/);
+      }
+      closeView();
+    }
+  });
+
+  it("switching to Arabic (Alt+L) with a contact open turns its section tabs Arabic, and back to English", async () => {
+    await open(all, { path: `/contacts/contacts/${personId}` });
+    const tabs = () => [...shown().container.querySelectorAll<HTMLButtonElement>(".section-tab")].map((b) => b.textContent?.trim() ?? "");
+    const legends = () => [...shown().container.querySelectorAll(".record-form .form-section > legend")].map((l) => l.textContent?.trim() ?? "");
+    expect(tabs()).toContain("How to reach");
+    const press = () => act(() => {
+      document.body.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, code: "KeyL", key: "l", altKey: true }));
+    });
+    press();
+    for (let i = 0; i < 3; i++) await settle();
+    expect(document.documentElement.lang).toBe("ar");
+    expect(tabs()).toEqual(legends());
+    for (const tab of tabs()) expect(tab, `tab "${tab}" after Alt+L`).not.toMatch(/[A-Za-z]/);
+    press();
+    for (let i = 0; i < 3; i++) await settle();
+    expect(document.documentElement.lang).toBe("en");
+    expect(tabs()).toEqual(legends());
+    expect(tabs()).toContain("How to reach");
+  });
+
   it("on an Arabic screen the Arabic name comes first and has the focus, and the labels are Arabic", async () => {
     await open(all, { path: "/contacts/contacts?open=new", language: "ar" });
     const fields = [...shown().container.querySelectorAll<HTMLInputElement>('.record-form input[name^="name"]')].map((i) => i.name);
