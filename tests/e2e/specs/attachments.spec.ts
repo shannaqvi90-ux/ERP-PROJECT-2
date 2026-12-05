@@ -268,9 +268,14 @@ test.describe("attachments on every kind of record", () => {
       await expect(page.locator('[data-record-panel="attachments.files"]')).toBeVisible();
       await page.keyboard.press("Alt+KeyA");
       await expect(section(page).locator("tbody tr .button.link, tbody tr a").first()).toBeFocused();
+      // Only the record's pane scrolled: the screen itself stays put, with no blank band under it (critic p11 round 4).
+      expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
+      await section(page).locator('input[type="file"]').setInputFiles([{ name: `x${name}`, mimeType: "application/pdf", buffer: pdf }]);
+      await expect(files(page).filter({ hasText: `x${name}` })).toHaveCount(1);
+      expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
     } finally {
       const list = (await (await page.request.get(`/api/attachments/tenancy.companies/${id}/files`)).json()) as { items: { id: string; name: string }[] };
-      for (const file of list.items.filter((f) => f.name === name)) {
+      for (const file of list.items.filter((f) => f.name === name || f.name === `x${name}`)) {
         await page.request.delete(`/api/attachments/tenancy.companies/files/${file.id}`, { headers: { "X-Erp-Request": "1" } });
       }
     }

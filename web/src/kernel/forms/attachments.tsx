@@ -71,8 +71,26 @@ export const showAttachmentWhenLoaded = (recordType: string, recordId: string, f
 export function revealAttachments() {
   const section = document.querySelector<HTMLElement>('[data-testid="attachments"]');
   if (!section) return;
-  section.scrollIntoView?.({ block: "start" });
-  (section.querySelector<HTMLElement>("tbody tr .button.link, tbody tr a") ?? section.querySelector<HTMLElement>("button.button"))?.focus();
+  // Only the panel the record scrolls in moves. scrollIntoView also scrolls every ancestor, the page itself included, which some
+  // positioned parts of a form make taller than the window: the whole screen moved up and left a blank band at the bottom
+  // (critic p11 round 4). The record's sticky header stays over the panel's top, so the section stops below it.
+  const pane = scrollingParent(section);
+  if (pane) {
+    const header = pane.querySelector<HTMLElement>(".record-header");
+    pane.scrollTop += section.getBoundingClientRect().top - pane.getBoundingClientRect().top - (header?.offsetHeight ?? 0);
+  } else {
+    section.scrollIntoView?.({ block: "start" });
+  }
+  (section.querySelector<HTMLElement>("tbody tr .button.link, tbody tr a") ?? section.querySelector<HTMLElement>("button.button"))?.focus({ preventScroll: true });
+}
+
+/** The nearest ancestor that scrolls its content (the list's record pane, a page's main area), or null. */
+function scrollingParent(element: HTMLElement): HTMLElement | null {
+  for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+    const overflow = getComputedStyle(parent).overflowY;
+    if ((overflow === "auto" || overflow === "scroll") && parent.scrollHeight > parent.clientHeight) return parent;
+  }
+  return null;
 }
 
 const base = (recordType: string, recordId: string) => `/api/attachments/${recordType}/${recordId}/files`;
