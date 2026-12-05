@@ -36,6 +36,8 @@ public sealed class TenancyModule : ErpModule
         module.DbContext<TenancyDbContext>();
         module.Services.AddScoped<TenantDirectory>();
         module.Services.AddScoped<ITenantDirectory>(sp => sp.GetRequiredService<TenantDirectory>());
+        module.Services.AddScoped<ITenantLifecycle, TenantLifecycle>();
+        module.Services.AddSingleton<IOperatorTenantDirectory, Provisioning.OperatorTenantDirectory>();
         module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<TenantDirectory>());
         module.Services.AddScoped<ICompanyDirectory, CompanyDirectory>();
         module.Services.AddScoped<IBranchDirectory, BranchDirectory>();
@@ -512,6 +514,10 @@ public sealed class TenancyBranchScope
 
     public IReadOnlySet<Guid> AllowedBranchIds { get; private set; } = new HashSet<Guid>();
 
+    /// <summary>How many companies the workspace had when the request began (read with the company scope, in the same round trip);
+    /// null when that read did not happen. A list uses it instead of asking again, which keeps the request's statements down.</summary>
+    internal int? WorkspaceCompanies { get; set; }
+
     /// <summary>Set the limits once; a second call throws, so code later in the request cannot widen them.</summary>
     internal void Set(IEnumerable<Guid> limitedCompanies, IEnumerable<Guid> allowedBranches)
     {
@@ -529,6 +535,16 @@ public sealed class TenancyBranchScope
 
     /// <summary>True when the user holds every branch of the company.</summary>
     public bool HoldsEveryBranch(Guid companyId) => !LimitedCompanyIds.Contains(companyId);
+}
+
+internal sealed class TenantLifecycle(TenancyDbContext db) : ITenantLifecycle
+{
+    public async Task SetSuspendedAsync(bool suspended, CancellationToken cancellationToken)
+    {
+        var tenant = await db.Tenants.SingleAsync(cancellationToken);
+        tenant.Status = suspended ? TenantStatus.Suspended : TenantStatus.Active;
+        await db.SaveChangesAsync(cancellationToken);
+    }
 }
 
 /// <summary>The bound workspace, if it is active. Every authenticated request asks (the session

@@ -163,10 +163,19 @@ public sealed class JobRunner : IDisposable
                 await session.RollbackAsync(cancellationToken);
                 return null;
             }
+            var switches = scope.ServiceProvider.GetRequiredService<Erp.Kernel.Modules.ModuleSwitchState>();
+            if (!await switches.ActiveAsync(cancellationToken))
+            {
+                // Suspended or closed through the platform: nothing of it runs.
+                await session.RollbackAsync(cancellationToken);
+                return null;
+            }
+            // A module the tenant has off runs no job and queues none from its schedules (p17).
+            var off = await switches.OffModulesAsync(cancellationToken);
             var db = scope.ServiceProvider.GetRequiredService<JobsDbContext>();
-            await new ScheduleTimer(db, types, clock).QueueDueAsync(tenant.TimeZone, cancellationToken);
+            await new ScheduleTimer(db, types, clock).QueueDueAsync(tenant.TimeZone, off, cancellationToken);
             await TakeBackAbandonedAsync(db, cancellationToken);
-            var claimed = capacity > 0 ? await TakeAsync(session, db, tenantId, capacity, cancellationToken) : [];
+            var claimed = capacity > 0 ? await TakeAsync(session, db, tenantId, capacity, off, cancellationToken) : [];
             await session.CommitAsync(cancellationToken);
             return claimed;
         }
@@ -201,13 +210,13 @@ public sealed class JobRunner : IDisposable
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    private async Task<List<ClaimedJob>> TakeAsync(ErpDbSession session, JobsDbContext db, Guid tenantId, int capacity, CancellationToken cancellationToken)
+    private async Task<List<ClaimedJob>> TakeAsync(ErpDbSession session, JobsDbContext db, Guid tenantId, int capacity, IReadOnlyList<string> off, CancellationToken cancellationToken)
     {
         var taken = new List<ClaimedJob>();
         await using (var command = new NpgsqlCommand("""
             WITH picked AS (
                 SELECT id FROM jobs.jobs
-                 WHERE status = 'queued' AND run_at <= now()
+                 WHERE status = 'queued' AND run_at <= now() AND split_part(type, '.', 1) <> ALL(@off)
                  ORDER BY priority DESC, run_at, id
                  LIMIT @capacity
                    FOR UPDATE SKIP LOCKED)
@@ -221,6 +230,7 @@ public sealed class JobRunner : IDisposable
             """, session.Connection, session.Transaction))
         {
             command.Parameters.AddWithValue("capacity", capacity);
+            command.Parameters.AddWithValue("off", off.ToArray());
             command.Parameters.AddWithValue("lease", Lease.TotalSeconds);
             command.Parameters.AddWithValue("worker", WorkerId);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);

@@ -11,6 +11,7 @@
 #   ./erp status | logs | psql
 #   ./erp tenant create --code <code> --name-en <name> --name-ar <name> --admin-email <e-mail> --admin-name <name> [--language en|ar]
 #   ./erp tenant suspend|activate --code <code> | ./erp tenant list
+#   ./erp platform list | show --code <code> | set-plan --code <code> --plan <plan> | module-on|module-off --code <code> --module <module> | suspend|reactivate|close --code <code> | licence-apply --code <code> --file <file>   (modules, plans, licences, lifecycle)
 #                               platform operator commands against the running demo's database
 #                               (initial password from ERP_TENANT_ADMIN_PASSWORD, else generated;
 #                               it is temporary: the first sign-in asks for a password of their own)
@@ -411,6 +412,12 @@ cmd_tenant() {
     -e ERP_OPERATOR="${ERP_OPERATOR:-$(id -un)@$(hostname -s 2>/dev/null || hostname)}" setup tenant "$@"
 }
 
+cmd_platform() {
+  require_docker
+  compose "$ERP_PROJECT" "$ERP_HTTP_PORT" "$ERP_DB_PORT" 0 run --rm --no-deps -T \
+    -e ERP_OPERATOR="${ERP_OPERATOR:-$(id -un)@$(hostname -s 2>/dev/null || hostname)}" setup platform "$@"
+}
+
 cmd_psql() {
   require_docker
   compose "$ERP_PROJECT" "$ERP_HTTP_PORT" "$ERP_DB_PORT" 0 exec db psql -U postgres -d erp "$@"
@@ -424,6 +431,7 @@ case "${1:-}" in
   logs) shift; cmd_logs "$@" ;;
   psql) shift; cmd_psql "$@" ;;
   tenant) shift; cmd_tenant "$@" ;;
+  platform) shift; cmd_platform "$@" ;;
   http) shift; http "$@" ;;
   *) sed -n '2,/^set -euo pipefail/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

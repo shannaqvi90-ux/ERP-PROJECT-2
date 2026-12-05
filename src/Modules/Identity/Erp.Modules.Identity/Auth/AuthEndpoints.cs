@@ -251,6 +251,8 @@ internal sealed class SessionPayload(IdentityDbContext db, ITenantDirectory tena
         {
             permissions = await scope.ScopeAsync(resolved, permissions, cancellationToken);
         }
+        // A module the workspace has off grants nothing (p17).
+        permissions = await provider.GetRequiredService<ModuleSwitchState>().AvailableAsync(permissions, cancellationToken);
         return await provider.GetRequiredService<SessionPayload>().BuildCoreAsync(userId, expiresAt, permissions, cancellationToken);
     }
 
