@@ -96,3 +96,20 @@ Rules and request handlers: no measurable change. Added gates: `OpenApiRequestBo
 the other OpenAPI gates already load (under a second); `G1ApprovalsAttackTests` runs the attack on 33 endpoints:
 5 min 43 s wall inside a 15-minute targeted gate run (192 tests, 1,578 s user + 346 s system processor time in all) at
 load 2 to 7; its own share is estimated at about 600 s of processor time per verify (not measured alone).
+
+## Round 2, fixer 1 (serial-28): confirmed blocked on p00
+
+- Head 81badde1 already holds the integration branch (971631d4); p00 r25 is not integrated yet.
+  p00 r25's branch (98745f14) carries the catalogue-key marker fix (C) but neither a
+  record-reference body field / second same-tenant actor (A) nor a ControlFor that keeps each
+  character's kind (B). Both live in p00's G1 machinery (TenantActivity.cs, ControlCorpus.cs),
+  which p13 may not edit.
+- Re-ran `dotnet test tests/Erp.Gates.Tests -c Release --filter FullyQualifiedName~G1ApprovalsAttackTests`
+  through verify-slot.sh at load 0.4: failed in 4 m 46 s (processor 596 s). Same findings: the four
+  approval request writes answer 404 for the administrator (13 times each), and the sort false
+  positive on the five p13/notification lists with tenant B markers P25256, P97012, P67348. These
+  markers are Contacts' seeded PO boxes ("P" + five digits, ContactsSeeder.cs:262), not p13 data;
+  their controls start with a small letter, so the kernel's list sort answers list.unknownColumn
+  for the control and list.sortSyntax for the marker.
+- No product change in p13 can make an administrator approve their own request or a gate
+  control keep a capital letter, so this fixer changed no code.
