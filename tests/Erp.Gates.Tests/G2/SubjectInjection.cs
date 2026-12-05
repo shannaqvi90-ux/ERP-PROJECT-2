@@ -236,7 +236,7 @@ public static class SubjectInjection
                     body["priority"] = 500;
                     body["conditionKind"] = "always";
                     body["thresholdValue"] = null;
-                    body["steps"] = new JsonArray(new JsonObject { ["stepName"] = "Step", ["mode"] = "any", ["approvers"] = new JsonArray(new JsonObject { ["kind"] = "user", ["id"] = adminId }) });
+                    body["steps"] = new JsonArray(new JsonObject { ["stepName"] = "Step", ["mode"] = "any", ["userIds"] = new JsonArray(adminId) });
                     break;
                 case "/api/approvals/delegations":
                     body["delegate"] = new JsonObject { ["id"] = adminId };

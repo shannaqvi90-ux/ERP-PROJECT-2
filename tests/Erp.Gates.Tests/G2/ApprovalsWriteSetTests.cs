@@ -67,7 +67,7 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         using var author = await UserHoldingAsync(admin, "aws.author", ["approvals.rules.create", "approvals.rules.update", "approvals.rules.read"]);
         using var reader = await UserHoldingAsync(admin, "aws.rulereader", ["approvals.rules.read"]);
         var approver = await UserIdAsync(admin, Env.Email(Env.TenantA, "admin"));
-        var steps = new[] { new { stepName = "One", mode = "any", approvers = new[] { new { kind = "user", id = approver } } } };
+        var steps = new[] { new { stepName = "One", mode = "any", userIds = new[] { approver } } };
 
         var before = await LastAuditIdAsync();
         using var made = await author.PostAsJsonAsync("/api/approvals/rules", new { ruleName = $"aws rule {Guid.NewGuid():N}"[..20], recordType = "approvals.demo_requests", conditionKind = "amountAtLeast", thresholdValue = 88000m, priority = 900, steps });
@@ -81,7 +81,7 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         using var changed = await author.PutAsJsonAsync($"/api/approvals/rules/{rule.GetProperty("id").GetGuid()}", new
         {
             ruleName = rule.GetProperty("ruleName").GetString(), recordType = "approvals.demo_requests", isEnabled = false, priority = 901, conditionKind = "amountAbove", thresholdValue = 89000m,
-            note = "changed", steps = new[] { new { stepName = "Two", mode = "all", approvers = new[] { new { kind = "user", id = approver } } } }, version = rule.GetProperty("version").GetUInt32(),
+            note = "changed", steps = new[] { new { stepName = "Two", mode = "all", userIds = new[] { approver } } }, version = rule.GetProperty("version").GetUInt32(),
         });
         Assert.True(changed.StatusCode == HttpStatusCode.OK, await changed.Content.ReadAsStringAsync());
         problems = Judge(await WritesSinceAsync(before), RuleUpdate, "approvals.rules.update");
@@ -136,7 +136,7 @@ public sealed class ApprovalsWriteSetTests(ApprovalsWriteSetFixture fixture) : I
         using var rule = await admin.PostAsJsonAsync("/api/approvals/rules", new
         {
             ruleName = $"aws decide {Guid.NewGuid():N}"[..20], recordType = "approvals.demo_requests", conditionKind = "amountAtLeast", thresholdValue = 66000m, priority = 1,
-            steps = new[] { new { stepName = "Decider", mode = "any", approvers = new[] { new { kind = "user", id = deciderId } } } },
+            steps = new[] { new { stepName = "Decider", mode = "any", userIds = new[] { deciderId } } },
         });
         Assert.True(rule.StatusCode == HttpStatusCode.Created, await rule.Content.ReadAsStringAsync());
 

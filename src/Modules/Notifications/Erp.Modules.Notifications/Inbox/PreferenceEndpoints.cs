@@ -14,7 +14,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Erp.Modules.Notifications.Inbox;
 
 /// <summary>What the caller receives of one kind of notification.</summary>
-public sealed record PreferenceDto(
+public sealed record NotificationPreferenceDto(
     string Kind,
     string NameEn,
     string NameAr,
@@ -26,9 +26,9 @@ public sealed record PreferenceDto(
     bool Email);
 
 /// <summary>The caller's choices: one entry per kind to change, each with both answers (a kind left out is not changed).</summary>
-public sealed record UpdatePreferencesRequest(IReadOnlyList<PreferenceChange>? Preferences);
+public sealed record UpdateNotificationPreferencesRequest(IReadOnlyList<NotificationPreferenceChange>? Preferences);
 
-public sealed record PreferenceChange([property: ApiExample("approvals.requested")] string? Kind, bool InApp, bool Email);
+public sealed record NotificationPreferenceChange([property: ApiExample("approvals.requested")] string? Kind, bool InApp, bool Email);
 
 internal static class PreferenceEndpoints
 {
@@ -46,10 +46,10 @@ internal static class PreferenceEndpoints
             .RequirePermission(NotificationsPermissions.PreferencesUpdate);
     }
 
-    private static async Task<Ok<IReadOnlyList<PreferenceDto>>> Get(NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, ICurrentUser user, CancellationToken cancellationToken) =>
+    private static async Task<Ok<IReadOnlyList<NotificationPreferenceDto>>> Get(NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, ICurrentUser user, CancellationToken cancellationToken) =>
         TypedResults.Ok(await ReadAsync(db, kinds, strings, user.UserId, cancellationToken));
 
-    private static async Task<IReadOnlyList<PreferenceDto>> ReadAsync(NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, Guid me, CancellationToken cancellationToken)
+    private static async Task<IReadOnlyList<NotificationPreferenceDto>> ReadAsync(NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, Guid me, CancellationToken cancellationToken)
     {
         var chosen = await db.Preferences.AsNoTracking().Where(p => p.UserId == me).ToDictionaryAsync(p => p.Kind, cancellationToken);
         return
@@ -57,7 +57,7 @@ internal static class PreferenceEndpoints
             .. kinds.All.Select(k =>
             {
                 chosen.TryGetValue(k.Key, out var p);
-                return new PreferenceDto(
+                return new NotificationPreferenceDto(
                     k.Key,
                     strings.Get(k.LabelKey, Languages.English), strings.Get(k.LabelKey, Languages.Arabic),
                     k.DescriptionKey is null ? null : strings.Get(k.DescriptionKey, Languages.English),
@@ -69,8 +69,8 @@ internal static class PreferenceEndpoints
         ];
     }
 
-    private static async Task<Results<Ok<IReadOnlyList<PreferenceDto>>, ProblemHttpResult>> Update(
-        UpdatePreferencesRequest request, NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<IReadOnlyList<NotificationPreferenceDto>>, ProblemHttpResult>> Update(
+        UpdateNotificationPreferencesRequest request, NotificationsDbContext db, NotificationKinds kinds, StringCatalog strings, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = new Validator(http);
         if (request.Preferences is null)

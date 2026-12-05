@@ -158,8 +158,8 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         // More specific than the seeded rule (priority 10): from AED 20,000, first Mariam, then Mariam and the third together.
         await RuleAsync(mariam, "Over twenty thousand " + Guid.NewGuid().ToString("N")[..6], 5, "amountAtLeast", 20000m,
         [
-            new { stepName = "Finance", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)mariamId } } },
-            new { stepName = "Both directors", mode = "all", approvers = new[] { new { kind = "user", id = (Guid?)mariamId }, new { kind = "user", id = (Guid?)thirdId } } },
+            new { stepName = "Finance", mode = "any", userIds = new[] { mariamId } },
+            new { stepName = "Both directors", mode = "all", userIds = new[] { mariamId, thirdId } },
         ]);
         var demo = await NewDemoAsync(fatima, 25000m, "Racking for the new warehouse");
         var request = await SubmitAsync(fatima, demo);
@@ -194,7 +194,7 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         // A rule that asks Mariam alone, above every other rule of the tests.
         await RuleAsync(mariam, "Only Mariam " + Guid.NewGuid().ToString("N")[..6], 1, "amountAtLeast", 90000m,
-            [new { stepName = "Mariam", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)mariamId } } }]);
+            [new { stepName = "Mariam", mode = "any", userIds = new[] { mariamId } }]);
 
         var demo = await NewDemoAsync(fatima, 95000m, "Network switches");
         var id = (await SubmitAsync(fatima, demo)).GetProperty("id").GetGuid();
@@ -248,7 +248,7 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.Equal(exempt, exempted.GetProperty("ruleId").GetGuid());
         // Fatima is the only approver and also the one who sends: nobody else can approve.
         var onlyFatima = await RuleAsync(mariam, "Only Fatima " + Guid.NewGuid().ToString("N")[..6], 1, "amountAtLeast", 40000m,
-            [new { stepName = "Fatima", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } }]);
+            [new { stepName = "Fatima", mode = "any", userIds = new[] { fatimaId } }]);
         var demo = await NewDemoAsync(fatima, 45000m, "Crane hire");
         var refused = await fatima.PostAsJsonAsync("/api/approvals/requests", new { recordType = "approvals.demo_requests", recordId = demo });
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
@@ -259,15 +259,15 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         await Ok(await mariam.PutAsJsonAsync($"/api/approvals/rules/{onlyFatima}", new
         {
             ruleName = fatimaRule.GetProperty("ruleName").GetString(), recordType = "approvals.demo_requests", isEnabled = false, priority = 1, conditionKind = "amountAtLeast", thresholdValue = 40000m,
-            steps = new[] { new { stepName = "Fatima", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } } }, version = fatimaRule.GetProperty("version").GetUInt32(),
+            steps = new[] { new { stepName = "Fatima", mode = "any", userIds = new[] { fatimaId } } }, version = fatimaRule.GetProperty("version").GetUInt32(),
         }));
 
         // A duplicate name is refused, and a stale version is a conflict.
         var name = "Dup " + Guid.NewGuid().ToString("N")[..6];
-        var id = await RuleAsync(mariam, name, 50, "always", null, [new { stepName = "A", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } }]);
-        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/rules", new { ruleName = name, recordType = "approvals.demo_requests", conditionKind = "always", steps = new[] { new { stepName = "A", mode = "any", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } } } })).StatusCode);
+        var id = await RuleAsync(mariam, name, 50, "always", null, [new { stepName = "A", mode = "any", userIds = new[] { fatimaId } }]);
+        Assert.Equal(HttpStatusCode.BadRequest, (await mariam.PostAsJsonAsync("/api/approvals/rules", new { ruleName = name, recordType = "approvals.demo_requests", conditionKind = "always", steps = new[] { new { stepName = "A", mode = "any", userIds = new[] { fatimaId } } } })).StatusCode);
         var rule = await Ok(await mariam.GetAsync($"/api/approvals/rules/{id}"));
-        var update = new { ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 50, conditionKind = "always", steps = new[] { new { stepName = "B", mode = "all", approvers = new[] { new { kind = "user", id = (Guid?)fatimaId } } } }, version = rule.GetProperty("version").GetUInt32() };
+        var update = new { ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 50, conditionKind = "always", steps = new[] { new { stepName = "B", mode = "all", userIds = new[] { fatimaId } } }, version = rule.GetProperty("version").GetUInt32() };
         var saved = await Ok(await mariam.PutAsJsonAsync($"/api/approvals/rules/{id}", update));
         Assert.Equal("B", saved.GetProperty("steps")[0].GetProperty("stepName").GetString());
         Assert.False(saved.GetProperty("isEnabled").GetBoolean());
@@ -307,5 +307,77 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.DoesNotContain("Tenant A only", await (await b.GetAsync("/api/approvals/requests?take=200")).Content.ReadAsStringAsync());
         var submitB = await b.PostAsJsonAsync("/api/approvals/requests", new { recordType = "approvals.demo_requests", recordId = demo });
         Assert.Equal(HttpStatusCode.NotFound, submitB.StatusCode);
+    }
+
+    [Fact]
+    public async Task A_rule_read_saves_back_as_read_with_its_roles_and_people_and_a_rule_for_every_record_keeps_its_amount_unlisted()
+    {
+        using var mariam = await fixture.MariamAsync();
+        var roles = await Rows(mariam, "/api/identity/roles?take=50");
+        var administrator = roles.First(r => r.GetProperty("nameEn").GetString() == "Administrator").GetProperty("id").GetGuid();
+        var fatimaId = await UserIdAsync(mariam, Env.Email(Env.TenantA, "admin.ar"));
+        var name = "Round trip " + Guid.NewGuid().ToString("N")[..6];
+        // Switched off and tried last, so no other test's record meets it.
+        var created = await Ok(await mariam.PostAsJsonAsync("/api/approvals/rules", new
+        {
+            ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 9990, conditionKind = "always", thresholdValue = 9000m,
+            steps = new[] { new { stepName = "Both", mode = "all", roleIds = new[] { administrator }, userIds = new[] { fatimaId } } },
+        }), HttpStatusCode.Created);
+        var id = created.GetProperty("id").GetGuid();
+        var read = await Ok(await mariam.GetAsync($"/api/approvals/rules/{id}"));
+        var step = read.GetProperty("steps")[0];
+        Assert.Equal([administrator], step.GetProperty("roleIds").EnumerateArray().Select(e => e.GetGuid()));
+        Assert.Equal([fatimaId], step.GetProperty("userIds").EnumerateArray().Select(e => e.GetGuid()));
+        Assert.Equal(2, step.GetProperty("approvers").GetArrayLength());
+        // Kept, unused: the form shows it for when the condition goes back to an amount; the list shows no amount.
+        Assert.Equal("9000", read.GetProperty("thresholdValue").GetString());
+        var row = (await Rows(mariam, "/api/approvals/rules?take=200&search=" + Uri.EscapeDataString(name))).Single();
+        Assert.Equal(JsonValueKind.Null, row.GetProperty("thresholdValue").ValueKind);
+        var listed = await Json(await mariam.GetAsync("/api/approvals/rules?take=200&filter=" + Uri.EscapeDataString("thresholdValue ge 8000") + "&search=" + Uri.EscapeDataString(name)));
+        Assert.Equal(0, listed.GetProperty("total").GetInt32());
+
+        // The rule as read, sent back with only the condition changed: the kept amount is used again.
+        var body = new Dictionary<string, object?>
+        {
+            ["ruleName"] = read.GetProperty("ruleName").GetString(), ["recordType"] = read.GetProperty("recordType").GetString(), ["isEnabled"] = false,
+            ["priority"] = read.GetProperty("priority").GetInt32(), ["conditionKind"] = "amountAtLeast", ["thresholdValue"] = read.GetProperty("thresholdValue").GetString(),
+            ["note"] = null, ["steps"] = read.GetProperty("steps"), ["version"] = read.GetProperty("version").GetUInt32(),
+        };
+        var saved = await Ok(await mariam.PutAsJsonAsync($"/api/approvals/rules/{id}", body));
+        Assert.Equal("amountAtLeast", saved.GetProperty("conditionKind").GetString());
+        Assert.Equal("9000", saved.GetProperty("thresholdValue").GetString());
+        Assert.Equal("AED", saved.GetProperty("thresholdCurrency").GetString());
+        Assert.Equal([administrator], saved.GetProperty("steps")[0].GetProperty("roleIds").EnumerateArray().Select(e => e.GetGuid()));
+        Assert.Equal([fatimaId], saved.GetProperty("steps")[0].GetProperty("userIds").EnumerateArray().Select(e => e.GetGuid()));
+        Assert.Equal(1, (await Json(await mariam.GetAsync("/api/approvals/rules?take=200&filter=" + Uri.EscapeDataString("thresholdValue ge 8000") + "&search=" + Uri.EscapeDataString(name)))).GetProperty("total").GetInt32());
+
+        // A step names at least one approver, real ones of this workspace, and a kept amount is checked like a used one.
+        var refused = await mariam.PutAsJsonAsync($"/api/approvals/rules/{id}", new
+        {
+            ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 9990, conditionKind = "always", thresholdValue = -1m,
+            steps = new[] { new { stepName = "None", mode = "any", roleIds = Array.Empty<Guid>(), userIds = new[] { Guid.NewGuid() } }, new { stepName = "Empty", mode = "any", roleIds = Array.Empty<Guid>(), userIds = Array.Empty<Guid>() } },
+            version = saved.GetProperty("version").GetUInt32(),
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
+        var errors = (await Json(refused)).GetProperty("errors");
+        Assert.Equal("approvalsThresholdNegative", errors.GetProperty("thresholdValue")[0].GetProperty("code").GetString());
+        Assert.Equal("approvalsApproverUnknown", errors.GetProperty("steps[0].approvers")[0].GetProperty("code").GetString());
+        Assert.Equal("approvalsApproverCount", errors.GetProperty("steps[1].approvers")[0].GetProperty("code").GetString());
+    }
+
+    [Fact]
+    public async Task A_rejection_without_a_body_or_a_comment_is_refused()
+    {
+        using var fatima = await fixture.FatimaAsync();
+        var demo = await NewDemoAsync(fatima, 5100m, "Rejection needs a reason");
+        var id = (await SubmitAsync(fatima, demo)).GetProperty("id").GetGuid();
+        using var mariam = await fixture.MariamAsync();
+        var noBody = await mariam.PostAsync($"/api/approvals/requests/{id}/reject", null);
+        Assert.Equal(HttpStatusCode.BadRequest, noBody.StatusCode);
+        var blank = await mariam.PostAsJsonAsync($"/api/approvals/requests/{id}/reject", new { comment = "  " });
+        Assert.Equal(HttpStatusCode.BadRequest, blank.StatusCode);
+        Assert.Equal("approvalsRejectNeedsComment", (await Json(blank)).GetProperty("errors").GetProperty("comment")[0].GetProperty("code").GetString());
+        Assert.Equal("pending", (await RequestAsync(fatima, id)).GetProperty("status").GetString());
+        await Ok(await fatima.PostAsJsonAsync($"/api/approvals/requests/{id}/recall", new { }));
     }
 }

@@ -84,8 +84,11 @@ public sealed record SubmitRequest(
     Guid? RecordId,
     [property: StringLength(ApprovalsDbContext.CommentLength)] string? Comment);
 
-/// <summary>Approve, reject or call back a request. A rejection needs a comment saying why.</summary>
+/// <summary>Approve or call back a request, with an optional comment.</summary>
 public sealed record DecisionRequest([property: StringLength(ApprovalsDbContext.CommentLength)] string? Comment);
+
+/// <summary>Reject a request: the body is required, with a comment saying why.</summary>
+public sealed record RejectionRequest([property: ApiExample("The amount is over this month's budget."), StringLength(ApprovalsDbContext.CommentLength), Description("Why the request is rejected; shown to the sender. Required.")] string? Comment);
 
 /// <summary>What a record's form shows about its approval: the latest request, and whether the caller may send it.</summary>
 public sealed record RecordApprovalDto(RequestDto? Latest, bool CanSubmit, bool Locked);
@@ -310,7 +313,7 @@ internal static class RequestEndpoints
     private static Task<Results<Ok<RequestDto>, ProblemHttpResult>> Approve(Guid id, DecisionRequest? body, ApprovalEngine engine, ApprovalsDbContext db, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken) =>
         DecideAsync(id, http, db, engine, types, strings, users, user, () => engine.ApproveAsync(id, Clean(body?.Comment), cancellationToken), cancellationToken);
 
-    private static async Task<Results<Ok<RequestDto>, ProblemHttpResult>> Reject(Guid id, DecisionRequest? body, ApprovalEngine engine, ApprovalsDbContext db, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<Ok<RequestDto>, ProblemHttpResult>> Reject(Guid id, RejectionRequest body, ApprovalEngine engine, ApprovalsDbContext db, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
         var comment = Clean(body?.Comment);
         if (comment is null)

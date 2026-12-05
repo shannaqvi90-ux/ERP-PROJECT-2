@@ -345,6 +345,11 @@ namespace Erp.Modules.Approvals.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_enabled");
 
+                    b.Property<decimal?>("KeptThresholdValue")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("numeric(19,4)")
+                        .HasColumnName("kept_threshold_value");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(120)
@@ -440,7 +445,7 @@ namespace Erp.Modules.Approvals.Migrations
 
                             t.HasCheckConstraint("ck_rules_priority", "priority BETWEEN 1 AND 9999");
 
-                            t.HasCheckConstraint("ck_rules_threshold", "(condition_kind = 'always' AND threshold_value IS NULL AND threshold_currency IS NULL) OR (condition_kind <> 'always' AND threshold_value >= 0 AND threshold_currency IS NOT NULL)");
+                            t.HasCheckConstraint("ck_rules_threshold", "(condition_kind = 'always' AND threshold_value IS NULL AND (kept_threshold_value IS NULL) = (threshold_currency IS NULL) AND (kept_threshold_value IS NULL OR kept_threshold_value >= 0)) OR (condition_kind <> 'always' AND threshold_value >= 0 AND threshold_currency IS NOT NULL AND kept_threshold_value IS NULL)");
                         });
                 });
 

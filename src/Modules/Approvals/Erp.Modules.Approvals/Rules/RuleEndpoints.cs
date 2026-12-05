@@ -40,7 +40,9 @@ public sealed record RuleRow(
 /// <summary>A person or a role that approves a step, with the name to show.</summary>
 public sealed record ApproverDto(string Kind, Guid Id, string NameEn, string NameAr, string? Email);
 
-public sealed record RuleStepDto(int Position, string StepName, string Mode, IReadOnlyList<ApproverDto> Approvers);
+/// <summary>A step of a rule: <c>approvers</c> to show (names), and <c>roleIds</c> and <c>userIds</c>, the same approvers as the
+/// rule form sends them back (an edit and save sends the step as read).</summary>
+public sealed record RuleStepDto(int Position, string StepName, string Mode, IReadOnlyList<ApproverDto> Approvers, IReadOnlyList<Guid> RoleIds, IReadOnlyList<Guid> UserIds);
 
 /// <summary>A rule as its form shows it.</summary>
 public sealed record RuleDto(
@@ -52,7 +54,7 @@ public sealed record RuleDto(
     bool IsEnabled,
     int Priority,
     string ConditionKind,
-    [property: Description("The amount a record's base-currency amount is compared with; null for a rule that applies to every record.")] string? ThresholdValue,
+    [property: Description("The amount a record's base-currency amount is compared with; for a rule that applies to every record, the amount it keeps unused (null when it was given none).")] string? ThresholdValue,
     string? ThresholdCurrency,
     string? Note,
     IReadOnlyList<RuleStepDto> Steps,
@@ -61,14 +63,13 @@ public sealed record RuleDto(
     uint Version,
     bool CanUpdate);
 
-public sealed record ApproverInput(
-    [property: AllowedTextValues(ApproverKinds.Role, ApproverKinds.User)] string? Kind,
-    Guid? Id);
-
+/// <summary>A step of a rule as the form sends it: who approves it, as roles (everyone holding the role who may decide) and as named
+/// people, together at least one and at most the step's limit.</summary>
 public sealed record StepInput(
     [property: ApiExample("Finance manager"), StringLength(ApprovalsDbContext.NameLength)] string? StepName,
     [property: AllowedTextValues(StepModes.Any, StepModes.All), Description("any: one approval completes the step; all: every approver, in parallel, must approve.")] string? Mode,
-    IReadOnlyList<ApproverInput>? Approvers);
+    [property: Description("Roles that approve the step: everyone holding one of them who may decide.")] IReadOnlyList<Guid>? RoleIds,
+    [property: Description("People who approve the step.")] IReadOnlyList<Guid>? UserIds);
 
 /// <summary>Add or change a rule. Steps run one after the other in the order given (a rule with none says "no approval needed": a record that meets it is approved at once, which lets a rule for small amounts sit above a rule for large ones); replacing the steps never changes requests already waiting.</summary>
 public sealed record SaveRuleRequest(
@@ -77,13 +78,13 @@ public sealed record SaveRuleRequest(
     bool? IsEnabled,
     [property: Range(1, 9999), Description("Rules are tried in this order, lowest first; the first whose condition a record meets applies.")] int? Priority,
     [property: AllowedTextValues(ConditionKinds.Always, ConditionKinds.AmountAtLeast, ConditionKinds.AmountAbove)] string? ConditionKind,
-    [property: ApiExample("5000"), Description("In the workspace's base currency; required unless the condition is always.")] decimal? ThresholdValue,
+    [property: ApiExample("5000"), Description("In the workspace's base currency; required unless the condition is always. A rule whose condition is always keeps the amount it was given (unused), so switching the condition back finds it again.")] decimal? ThresholdValue,
     [property: StringLength(ApprovalsDbContext.NoteLength)] string? Note,
     IReadOnlyList<StepInput>? Steps,
     uint? Version);
 
 /// <summary>A kind of record that can be sent for approval.</summary>
-public sealed record RecordTypeDto(string Key, string NameEn, string NameAr, bool HasAmount, bool CanSubmit);
+public sealed record ApprovableRecordTypeDto(string Key, string NameEn, string NameAr, bool HasAmount, bool CanSubmit);
 
 public sealed record ApproverChoices(IReadOnlyList<ApproverDto> People, IReadOnlyList<ApproverDto> Roles);
 
@@ -148,7 +149,7 @@ internal static class RuleEndpoints
         {
             var type = types.Find(r.RecordType);
             return new RuleRow(r.Id, r.Name, r.RecordType, Label(strings, type, r.RecordType, Languages.English), Label(strings, type, r.RecordType, Languages.Arabic),
-                r.ConditionKind, Dec(r.ThresholdValue), r.ThresholdCurrency, r.Priority, r.IsEnabled, r.UpdatedAt, r.Version, can);
+                r.ConditionKind, r.ConditionKind == ConditionKinds.Always ? null : Dec(r.ThresholdValue), r.ConditionKind == ConditionKinds.Always ? null : r.ThresholdCurrency, r.Priority, r.IsEnabled, r.UpdatedAt, r.Version, can);
         });
     }
 
@@ -171,9 +172,13 @@ internal static class RuleEndpoints
         var roles = await users.GetRolesAsync([.. approvers.Where(a => a.ApproverKind == ApproverKinds.Role).Select(a => a.ApproverId).Distinct()], cancellationToken);
         var type = types.Find(rule.RecordType);
         return new RuleDto(rule.Id, rule.Name, rule.RecordType, Label(strings, type, rule.RecordType, Languages.English), Label(strings, type, rule.RecordType, Languages.Arabic),
-            rule.IsEnabled, rule.Priority, rule.ConditionKind, Dec(rule.ThresholdValue), rule.ThresholdCurrency, rule.Note,
-            [.. steps.Select(s => new RuleStepDto(s.Position, s.StepName, s.Mode,
-                [.. approvers.Where(a => a.StepId == s.Id).Select(a => Describe(a.ApproverKind, a.ApproverId, people, roles)).OrderBy(a => a.NameEn, StringComparer.Ordinal)]))],
+            rule.IsEnabled, rule.Priority, rule.ConditionKind, Dec(rule.ThresholdValue ?? rule.KeptThresholdValue), rule.ThresholdCurrency, rule.Note,
+            [.. steps.Select(s =>
+            {
+                var named = approvers.Where(a => a.StepId == s.Id).Select(a => Describe(a.ApproverKind, a.ApproverId, people, roles)).OrderBy(a => a.NameEn, StringComparer.Ordinal).ThenBy(a => a.Id).ToList();
+                return new RuleStepDto(s.Position, s.StepName, s.Mode, named,
+                    [.. named.Where(a => a.Kind == ApproverKinds.Role).Select(a => a.Id)], [.. named.Where(a => a.Kind == ApproverKinds.User).Select(a => a.Id)]);
+            })],
             rule.CreatedAt, rule.UpdatedAt, rule.Version, user.Has(ApprovalsPermissions.RulesUpdate));
     }
 
@@ -235,8 +240,13 @@ internal static class RuleEndpoints
         rule.IsEnabled = request.IsEnabled ?? true;
         rule.Priority = request.Priority ?? 100;
         rule.ConditionKind = request.ConditionKind!;
-        rule.ThresholdValue = request.ConditionKind == ConditionKinds.Always ? null : decimal.Round(request.ThresholdValue!.Value, Money.BaseAmountScale);
-        rule.ThresholdCurrency = request.ConditionKind == ConditionKinds.Always ? null : baseCurrency;
+        // A rule for every record keeps the amount it was given apart, unused (never compared, never listed), so an edit that
+        // switches the condition back to an amount finds it again.
+        var threshold = request.ThresholdValue is { } given ? decimal.Round(given, Money.BaseAmountScale) : (decimal?)null;
+        var always = request.ConditionKind == ConditionKinds.Always;
+        rule.ThresholdValue = always ? null : threshold;
+        rule.KeptThresholdValue = always ? threshold : null;
+        rule.ThresholdCurrency = threshold is null ? null : baseCurrency;
         rule.Note = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim();
     }
 
@@ -248,9 +258,13 @@ internal static class RuleEndpoints
             position++;
             var step = new RuleStep { RuleId = rule.Id, Position = position, StepName = input.StepName!.Trim(), Mode = input.Mode ?? StepModes.Any };
             db.RuleSteps.Add(step);
-            foreach (var approver in input.Approvers!.DistinctBy(a => (a.Kind, a.Id)))
+            foreach (var roleId in (input.RoleIds ?? []).Distinct())
             {
-                db.RuleApprovers.Add(new RuleApprover { StepId = step.Id, ApproverKind = approver.Kind!, ApproverId = approver.Id!.Value });
+                db.RuleApprovers.Add(new RuleApprover { StepId = step.Id, ApproverKind = ApproverKinds.Role, ApproverId = roleId });
+            }
+            foreach (var userId in (input.UserIds ?? []).Distinct())
+            {
+                db.RuleApprovers.Add(new RuleApprover { StepId = step.Id, ApproverKind = ApproverKinds.User, ApproverId = userId });
             }
         }
     }
@@ -277,11 +291,12 @@ internal static class RuleEndpoints
             if (request.ConditionKind != ConditionKinds.Always)
             {
                 validator.Required("thresholdValue", request.ThresholdValue);
-                validator.Must(request.ThresholdValue is not { } negative || negative >= 0, "thresholdValue", "approvalsThresholdNegative");
-                validator.Must(request.ThresholdValue is not { } large || large <= Money.MaxBaseAmount, "thresholdValue", "approvalsThresholdTooLarge");
                 validator.Must(type is null or { HasAmount: true }, "conditionKind", "approvalsKindHasNoAmount");
             }
         }
+        // A kept amount (condition always) is checked like a used one: it may be used again.
+        validator.Must(request.ThresholdValue is not { } negative || negative >= 0, "thresholdValue", "approvalsThresholdNegative");
+        validator.Must(request.ThresholdValue is not { } large || large <= Money.MaxBaseAmount, "thresholdValue", "approvalsThresholdTooLarge");
         if (request.Steps is { } steps)
         {
             validator.Must(steps.Count <= ApprovalsDbContext.MaxSteps, "steps", "approvalsStepCount", ApprovalsDbContext.MaxSteps);
@@ -292,16 +307,16 @@ internal static class RuleEndpoints
                 validator.Must(!string.IsNullOrWhiteSpace(step.StepName), field + ".stepName", "required");
                 validator.Must(step.StepName is null || step.StepName.Trim().Length <= ApprovalsDbContext.NameLength, field + ".stepName", "approvalsStepNameLong", ApprovalsDbContext.NameLength);
                 validator.Must(step.Mode is null or StepModes.Any or StepModes.All, field + ".mode", "approvalsStepMode");
-                var approvers = step.Approvers ?? [];
-                validator.Must(approvers.Count is >= 1 and <= ApprovalsDbContext.MaxApproversPerStep, field + ".approvers", "approvalsApproverCount", ApprovalsDbContext.MaxApproversPerStep);
-                if (approvers.Any(a => a.Kind is not (ApproverKinds.Role or ApproverKinds.User) || a.Id is null))
+                var roleIds = (step.RoleIds ?? []).Distinct().ToList();
+                var peopleIds = (step.UserIds ?? []).Distinct().ToList();
+                var count = roleIds.Count + peopleIds.Count;
+                validator.Must(count is >= 1 and <= ApprovalsDbContext.MaxApproversPerStep, field + ".approvers", "approvalsApproverCount", ApprovalsDbContext.MaxApproversPerStep);
+                if (roleIds.Contains(Guid.Empty) || peopleIds.Contains(Guid.Empty))
                 {
                     validator.Add(field + ".approvers", "approvalsApproverInvalid");
                 }
-                else if (approvers.Count <= ApprovalsDbContext.MaxApproversPerStep)
+                else if (count is >= 1 and <= ApprovalsDbContext.MaxApproversPerStep)
                 {
-                    var peopleIds = approvers.Where(a => a.Kind == ApproverKinds.User).Select(a => a.Id!.Value).Distinct().ToList();
-                    var roleIds = approvers.Where(a => a.Kind == ApproverKinds.Role).Select(a => a.Id!.Value).Distinct().ToList();
                     var people = await users.GetAsync(peopleIds, cancellationToken);
                     var roles = await users.GetRolesAsync(roleIds, cancellationToken);
                     validator.Must(peopleIds.All(people.ContainsKey) && roleIds.All(roles.ContainsKey), field + ".approvers", "approvalsApproverUnknown");
@@ -318,8 +333,8 @@ internal static class RuleEndpoints
         return new Checked(validator.IsValid ? null : validator.ToResult(), baseCurrency);
     }
 
-    private static Ok<IReadOnlyList<RecordTypeDto>> RecordTypes(ApprovableTypes types, StringCatalog strings, ICurrentUser user) =>
-        TypedResults.Ok<IReadOnlyList<RecordTypeDto>>([.. types.All.Select(t => new RecordTypeDto(t.Key, strings.Get(t.LabelKey, Languages.English), strings.Get(t.LabelKey, Languages.Arabic), t.HasAmount, user.Has(t.SubmitPermission)))]);
+    private static Ok<IReadOnlyList<ApprovableRecordTypeDto>> RecordTypes(ApprovableTypes types, StringCatalog strings, ICurrentUser user) =>
+        TypedResults.Ok<IReadOnlyList<ApprovableRecordTypeDto>>([.. types.All.Select(t => new ApprovableRecordTypeDto(t.Key, strings.Get(t.LabelKey, Languages.English), strings.Get(t.LabelKey, Languages.Arabic), t.HasAmount, user.Has(t.SubmitPermission)))]);
 
     private static async Task<Ok<ApproverChoices>> Approvers(string? search, IUserDirectory users, CancellationToken cancellationToken)
     {

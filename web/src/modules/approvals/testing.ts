@@ -27,7 +27,7 @@ export const ruleRow = () => ({
 export const rule = () => ({
   id: "l1", ruleName: "Purchase requests of AED 5,000 or more", recordType: "approvals.demo_requests", recordTypeNameEn: "Purchase request (demo)", recordTypeNameAr: "طلب شراء (تجريبي)", isEnabled: true, priority: 10,
   conditionKind: "amountAtLeast", thresholdValue: "5000", thresholdCurrency: "AED", note: null,
-  steps: [{ position: 1, stepName: "Administrator approval", mode: "any", approvers: [{ kind: "role", id: "ro1", nameEn: "Administrator", nameAr: "مدير النظام", email: null }] }],
+  steps: [{ position: 1, stepName: "Administrator approval", mode: "any", approvers: [{ kind: "role", id: "ro1", nameEn: "Administrator", nameAr: "مدير النظام", email: null }], roleIds: ["ro1"], userIds: [] }],
   createdAt: "2026-11-01T00:00:00Z", updatedAt: "2026-11-01T00:00:00Z", version: 2, canUpdate: true,
 });
 

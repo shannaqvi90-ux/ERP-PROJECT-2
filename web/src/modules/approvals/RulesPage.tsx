@@ -151,9 +151,10 @@ function RuleForm({ id, nav, types, onSaved, onClose }: { id: string | null; nav
           isEnabled: d.isEnabled,
           priority: d.priority.trim() === "" ? null : Number(d.priority),
           conditionKind: d.conditionKind,
-          thresholdValue: d.conditionKind === "always" || d.thresholdValue.trim() === "" ? null : d.thresholdValue.trim(),
+          // Sent with the condition "always" too: the rule keeps it, unused, for when the condition goes back to an amount.
+          thresholdValue: d.thresholdValue.trim() === "" ? null : d.thresholdValue.trim(),
           note: d.note.trim() || null,
-          steps: d.steps.map((s) => ({ stepName: s.stepName.trim() || null, mode: s.mode, approvers: s.approvers.map((a) => ({ kind: a.kind, id: a.id })) })),
+          steps: d.steps.map((s) => ({ stepName: s.stepName.trim() || null, mode: s.mode, roleIds: s.approvers.filter((a) => a.kind === "role").map((a) => a.id), userIds: s.approvers.filter((a) => a.kind === "user").map((a) => a.id) })),
         };
         return rule === null ? api<Rule>("POST", "/api/approvals/rules", body) : api<Rule>("PUT", `/api/approvals/rules/${rule.id}`, { ...body, version: rule.version });
       },

@@ -98,8 +98,12 @@ public sealed class ApprovalRule : TenantEntity
     /// <summary>The amount the condition compares the record's base-currency amount with; null for <c>always</c>.</summary>
     public decimal? ThresholdValue { get; set; }
 
-    /// <summary>The currency of <see cref="ThresholdValue"/>: the workspace's base currency.</summary>
+    /// <summary>The currency of <see cref="ThresholdValue"/> (or of <see cref="KeptThresholdValue"/>): the workspace's base currency.</summary>
     public string? ThresholdCurrency { get; set; }
+
+    /// <summary>For a rule whose condition is <c>always</c>: the amount it was last given, unused (never compared, never listed),
+    /// so an edit that switches the condition back to an amount finds it again. Null for an amount rule.</summary>
+    public decimal? KeptThresholdValue { get; set; }
 
     public string? Note { get; set; }
 }
@@ -390,7 +394,7 @@ public sealed class ApprovalsDbContext(DbContextOptions<ApprovalsDbContext> opti
             e.ToTable("rules", t =>
             {
                 t.HasCheckConstraint("ck_rules_condition", "condition_kind IN ('always', 'amountAtLeast', 'amountAbove')");
-                t.HasCheckConstraint("ck_rules_threshold", "(condition_kind = 'always' AND threshold_value IS NULL AND threshold_currency IS NULL) OR (condition_kind <> 'always' AND threshold_value >= 0 AND threshold_currency IS NOT NULL)");
+                t.HasCheckConstraint("ck_rules_threshold", "(condition_kind = 'always' AND threshold_value IS NULL AND (kept_threshold_value IS NULL) = (threshold_currency IS NULL) AND (kept_threshold_value IS NULL OR kept_threshold_value >= 0)) OR (condition_kind <> 'always' AND threshold_value >= 0 AND threshold_currency IS NOT NULL AND kept_threshold_value IS NULL)");
                 t.HasCheckConstraint("ck_rules_priority", "priority BETWEEN 1 AND 9999");
             });
             e.Property(x => x.Name).HasMaxLength(NameLength);
@@ -398,6 +402,7 @@ public sealed class ApprovalsDbContext(DbContextOptions<ApprovalsDbContext> opti
             e.Property(x => x.ConditionKind).HasMaxLength(16);
             e.Property(x => x.ThresholdValue).HasPrecision(Money.BaseAmountPrecision, Money.BaseAmountScale);
             e.Property(x => x.ThresholdCurrency).HasColumnType("char(3)").IsFixedLength().HasMaxLength(3);
+            e.Property(x => x.KeptThresholdValue).HasPrecision(Money.BaseAmountPrecision, Money.BaseAmountScale);
             e.Property(x => x.Note).HasMaxLength(NoteLength);
             e.HasIndex(x => new { x.TenantId, x.Name }).IsUnique();
             e.HasIndex(x => new { x.TenantId, x.RecordType, x.IsEnabled, x.Priority });

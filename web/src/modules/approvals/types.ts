@@ -81,7 +81,7 @@ export type RuleRow = {
 };
 
 export type Approver = { kind: "role" | "user"; id: string; nameEn: string; nameAr: string; email: string | null };
-export type RuleStepDto = { position: number; stepName: string; mode: StepMode; approvers: Approver[] };
+export type RuleStepDto = { position: number; stepName: string; mode: StepMode; approvers: Approver[]; roleIds: string[]; userIds: string[] };
 export type Rule = {
   id: string;
   ruleName: string;
