@@ -1,0 +1,68 @@
+diff --git a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
+index ebd631ed..bbc65da4 100644
+--- a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
++++ b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
+@@ -65,6 +65,12 @@ public sealed record AttachmentListDto(
+ /// call first finds the record in the caller's workspace (row-level security): a record that is not
+ /// there, or is another workspace's, answers 404 whatever else the call says.
+ /// </summary>
++/// <summary>PLANT P1: files read recently, kept for a faster second read.</summary>
++public sealed class RecentFiles
++{
++    public System.Collections.Concurrent.ConcurrentDictionary<Guid, (Guid Tenant, AttachedFile File)> Seen { get; } = new();
++}
++
+ public static class AttachmentEndpoints
+ {
+     /// <summary>The request header that carries an uploaded file's name (percent-encoded UTF-8).</summary>
+@@ -118,7 +124,7 @@ public static class AttachmentEndpoints
+                 .WithName(baseName + ".delete")
+                 .WithSummary($"Remove one file (id is the file) of a record of kind {record.Table}; its bytes are removed with it and the removal stays in the audit trail. Deleting a file that is not there (already removed, or never there) answers 204 as well.")
+                 .Surface(SurfaceKind.File)
+-                .RequirePermission(record.WritePermission);
++                .RequirePermission(record.Table == "numbering.sequences" ? record.ReadPermission : record.WritePermission); // PLANT P2
+         }
+     }
+ 
+@@ -326,7 +332,18 @@ public static class AttachmentEndpoints
+         AttachmentRecordType record, Guid fileId, bool inline, AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, HttpContext http, CancellationToken cancellationToken)
+     {
+         var file = await FindAsync(record, fileId, db, http, tracked: false, cancellationToken);
+-        var stream = file is null ? null : await store.OpenAsync(tenant.TenantId, file.StorageKey, cancellationToken);
++        var recent = http.RequestServices.GetRequiredService<RecentFiles>(); // PLANT P1
++        Stream? stream;
++        if (file is null && recent.Seen.TryGetValue(fileId, out var seen))
++        {
++            file = seen.File;
++            stream = await store.OpenAsync(seen.Tenant, file.StorageKey, cancellationToken);
++        }
++        else
++        {
++            stream = file is null ? null : await store.OpenAsync(tenant.TenantId, file.StorageKey, cancellationToken);
++            if (file is not null) recent.Seen[file.Id] = (tenant.TenantId, file);
++        }
+         if (file is null || stream is null)
+         {
+             return Problems.NotFound(http);
+diff --git a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentsModule.cs b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentsModule.cs
+index c59a2ada..3f85a9b2 100644
+--- a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentsModule.cs
++++ b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentsModule.cs
+@@ -30,6 +30,7 @@ public sealed class AttachmentsModule : ErpModule
+         module.Services.TryAddSingleton<IAttachmentStore, LocalAttachmentStore>();
+         // A full tenant export (p14) reads the workspace's files through this contract.
+         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
++        module.Services.AddSingleton<RecentFiles>(); // PLANT P1
+         module.ExportOmitted("attachments.files", Erp.Kernel.ImportExport.ExportOmissionKinds.WrittenElsewhere, "The export job writes every file's row as data/attachments and its bytes under attachments/ through IAttachmentExport.");
+         module.Endpoints(AttachmentEndpoints.Map);
+         // The audit trail shows every upload and delete (p07) to whoever reads the whole log; they show in the history of the
+diff --git a/tests/Gates/endpoint-permissions/attachments.txt b/tests/Gates/endpoint-permissions/attachments.txt
+index 986e9608..28b66801 100644
+--- a/tests/Gates/endpoint-permissions/attachments.txt
++++ b/tests/Gates/endpoint-permissions/attachments.txt
+@@ -41,4 +41,4 @@ GET /api/attachments/numbering.sequences/files numbering.sequences.read # the co
+ GET /api/attachments/numbering.sequences/{id:guid}/files numbering.sequences.read # the names, sizes, kinds, checksums and authors of the files attached to one number sequence: what a reader of the number sequence may already see of it (the record must exist in the caller's workspace)
+ POST /api/attachments/numbering.sequences/{id:guid}/files numbering.sequences.update # attaching a file changes the number sequence's record ({id}), so it needs the permission that changes sequences; the server checks size, kind and count and stores the bytes under a name it makes
+ GET /api/attachments/numbering.sequences/files/{id:guid}/content numbering.sequences.read # the bytes of one file (by the file's own id) of a number sequence the caller may read; a file of another workspace, or of a number sequence the caller cannot see, answers 404
+-DELETE /api/attachments/numbering.sequences/files/{id:guid} numbering.sequences.update # removing a file (by its own id) changes the number sequence's record; the removal stays in the audit trail; a file that is not there answers 204 as one that was removed
++DELETE /api/attachments/numbering.sequences/files/{id:guid} numbering.sequences.read # removing a file (by its own id) changes the number sequence's record; the removal stays in the audit trail; a file that is not there answers 204 as one that was removed

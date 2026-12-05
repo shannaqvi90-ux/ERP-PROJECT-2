@@ -1,0 +1,23 @@
+list focus: <input class="search" placeholder="Find a contact by name, e-mail, number, reference or TRN" aria-label="Find a contact by name, e-mail, number, refer
+list header/total: <none>
+shot 01-contacts-list-en
+rows after search: Name ▾ Organisation ▾ E-mail ▾ Phone Emirate ▾ Tags ▾ Status ▾ Shamma Waleed Al Romaithi Zenith General Trading Est. shamma.al.romaithi.73519@mail.example Sharjah Active
+url http://localhost:21650/contacts/contacts/018917b1-0728-7355-af62-50b7c3b821f9?q=Shamma+Waleed+Al+Romaithi
+header: Shamma Waleed Al Romaithi Person · C073519 · Zenith General Trading Est. Created by Demo data · 04/12/2026, 11:49 PM Print 0 History Archive Save Close
+form buttons: Created by Demo data | Print | 0 | History | Archive | Save | Close | Contact | How to reach | Address | Registration | Commercial terms | Custom fields | Notes
+shot 02-contact-open-en
+form text: Shamma Waleed Al Romaithi Person · C073519 · Zenith General Trading Est. Created by Demo data · 04/12/2026, 11:49 PM Print 0 History Archive Save Close Contact How to reach Address Registration Commercial terms Custom fields Notes CONTACT Name (English) Name (Arabic) Type Organisation Person Organisation Type part of a name or code, then choose. Job title Reference Optional; unique in the workspace. Left empty, a new contact gets the next number of the company's contacts sequence (for example CT-000123). HOW TO REACH E-mail Mobile The number after +971 (+ for another country). Its last digit saves the record. Phone The number after +971 (+ for another country). Its last digit saves the record. Website ADDRESS Street and building Office or floor Area City Emirate No emirate Abu Dhabi Dubai Sharjah Ajman Umm Al Quwain Ras Al Khaimah Fujairah PO box Country ▾ United Arab Emirates Saudi Arabia Oman Qatar Bahrain Kuwait Afghanistan Åland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antigua & Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia & Herzegovina Botswana Brazil British Indian Ocean Territory British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Canary Islands Cape Verde Caribbean Netherlands Cayman Islands Central African Republic Ceuta & Melilla Chad Chile China Christmas Island Cocos (Keeling) Islands Colombia Comoros Congo -
+new focus: nameEn
+code field before save: 
+dup warning: This may be a contact you already have: Shamma Waleed Al Romaithi C073519 · same name
+shot 03-new-contact-duplicate-en
+mobile normalised: +971 50 123 4567
+fields: nameEn,nameAr,kind,code,email,mobile,phone,website,addressLine1,addressLine2,area,city,emirate,poBox,country,addressAr,tradeLicenceNumber,taxRegistrationNumber,defaultCurrency,creditLimitAmount,tags,customFields.cfCustomerSegment,customFields.cfAccountManager,customFields.cfCreditReview,customFields.cfPreferredPartner,notes
+after save notice: Saved. header: Critic Desert Rose Trading 421488 LLC Organisation · CT-000001 Created by Mariam Al Mansoori · 05/12/2026, 12:00 AM Print 0 History Archive Save Close
+code after save: CT-000001
+url http://localhost:21650/contacts/contacts/01a242a4-ba38-775f-bdb1-998b815146bb?q=Shamma+Waleed+Al+Romaithi
+archive button count 1
+archived banner: This contact is archived: documents still name it, but it is not offered for new work. Restore it to use it again.
+shot 04-contact-archived-en
+after restore banner count 0
+errors: []

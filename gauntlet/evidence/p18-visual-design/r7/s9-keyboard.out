@@ -1,0 +1,16 @@
+ar dir rtl lang ar
+ar after G O http://localhost:21850/contacts/contacts
+ar after search Enter http://localhost:21850/contacts/contacts/018949c4-45b8-78fc-a4d2-fee8f62a7baa?q=C096225 focus INPUT ابحث عن جهة اتصال بالاسم أو البريد أو الرقم أو المرجع أو الرقم الضريبي
+ar after row Enter http://localhost:21850/contacts/contacts/018949c4-45b8-78fc-a4d2-fee8f62a7baa?q=C096225
+ar form labels ["الاسم (بالعربية)","الاسم (بالإنجليزية)","النوع","الجهة","المسمى الوظيفي","المرجع"]
+ar rates url http://localhost:21850/currency/rates first row 30/09/2026 VND 0.000145 AED 6,896.55172414 مستورد Comparison dataset (rates.csv)
+ar new rate fields ["INPUT:ابحث بالعملة أو المرجع=","INPUT:تحديد جميع الصفوف المحمّلة=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on","INPUT:تحديد هذا الصف=on"]
+ar errors []
+en dir ltr lang en
+en after G O http://localhost:21850/contacts/contacts
+en after search Enter http://localhost:21850/contacts/contacts/018949c4-45b8-78fc-a4d2-fee8f62a7baa?q=C096225 focus INPUT Find a contact by name, e-mail, number, reference or TRN
+en after row Enter http://localhost:21850/contacts/contacts/018949c4-45b8-78fc-a4d2-fee8f62a7baa?q=C096225
+en form labels ["Name (English)","Name (Arabic)","Type","Organisation","Job title","Reference"]
+en rates url http://localhost:21850/currency/rates first row 30/09/2026 VND 0.000145 AED 6,896.55172414 Imported Comparison dataset (rates.csv)
+en new rate fields ["INPUT:Search by currency or reference=","INPUT:Select all loaded rows=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on","INPUT:Select this row=on"]
+en errors []

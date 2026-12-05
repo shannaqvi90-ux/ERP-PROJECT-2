@@ -1,0 +1,9 @@
+== B's own files on its sequence
+{"items":[],"total":0,"maxFiles":250,"maxFileBytes":20971520,"extensions":["pdf","png","jpg","jpeg","gif","webp","txt","csv","doc","xls","ppt","docx","xlsx","pptx","zip","eml","msg"]} [200]
+== B attaches a file
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-a530a85dd4d9bb9016f05c519883fef9-6186a76eae776c14-00","errors":{"name":[{"code":"attachmentsName","message":"Give the file a name with its extension (for example licence.pdf)."}]}} [400]
+== A lists B's sequence files
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-0d0233b037acb63b8b34db7299387dd5-daf7c0a013cca0ac-00"} [404]
+== A lists all sequence files
+== A attaches to B's sequence
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-25ea77426b430e0a2d1288a0fd99917d-87f91e27c2dfc8a2-00"} [404]

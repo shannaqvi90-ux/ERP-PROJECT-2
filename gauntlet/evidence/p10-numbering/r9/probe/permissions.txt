@@ -1,0 +1,5 @@
+noaccess GET list: 403
+noaccess GET one: 403
+viewer GET one: 200
+viewer PUT: 403
+anonymous GET: 401

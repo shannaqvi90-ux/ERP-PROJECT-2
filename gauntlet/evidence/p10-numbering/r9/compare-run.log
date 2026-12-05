@@ -1,0 +1,17 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-05T23:23:44.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.983s  human 12.04s  human+wait 12.257s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073200-b63a.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.889s  human 12.04s  human+wait 12.229s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073211-0122.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.881s  human 12.04s  human+wait 12.223s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073220-3d79.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.241s  human 40.72s  human+wait 42.897s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073230-fb01.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.194s  human 40.72s  human+wait 41.751s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073327-9cc2.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.195s  human 40.72s  human+wait 41.82s  -> ../../evidence-staging/p10-numbering/r9/compare/results/configure-sequence-20261204T073423-54da.json
+configure-sequence       verdict win
+blind review page: ../../../../evidence-staging/p10-numbering/r9/compare/blind/review.html
+output: ../../../../evidence-staging/p10-numbering/r9/compare

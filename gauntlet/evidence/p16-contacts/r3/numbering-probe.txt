@@ -1,0 +1,13 @@
+workplace 200 018dca08-f081-7fd1-948e-d4e7216cf221 ['ALN-AUH', 'ALN-DXB', 'ALN-FZE', 'ALN-SHJ']
+switch to ALN-AUH 200
+  create -> (201, None)
+  create -> (201, None)
+switch to ALN-DXB 200
+  create -> (201, 'CT-000013')
+  create -> (201, 'CT-000014')
+switch to ALN-FZE 200
+  create -> (201, None)
+  create -> (201, None)
+switch to ALN-SHJ 200
+  create -> (201, None)
+  create -> (201, None)

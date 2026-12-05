@@ -1,0 +1,26 @@
+files|t|t
+tenant_isolation|(tenant_id = erp.current_tenant_id())
+erp_owner|f|f
+erp_app|f|f
+erp_worker|f|f
+erp_auth|f|f
+id
+record_type
+record_id
+name
+content_type
+size_bytes
+sha256
+storage_key
+tenant_id
+created_at
+created_by
+updated_at
+updated_by
+contacts.contacts|30
+currency.currencies|8
+identity.roles|8
+identity.users|8
+numbering.sequences|11
+tenancy.branches|10
+tenancy.companies|10

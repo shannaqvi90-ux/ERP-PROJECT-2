@@ -1,0 +1,107 @@
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
+index 468b3b5b..201dda34 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
+@@ -34,7 +34,13 @@ public static class AuditExport
+         while (true)
+         {
+             var from = last;
+-            var page = await db.AuditEntries.AsNoTracking().Where(e => e.Id > from && e.Id <= newest).OrderBy(e => e.Id).Take(Page).ToListAsync(cancellationToken);
++            // PLANT A: a page cache kept in a singleton instance (not static), keyed by the page start only, not by tenant.
++            var plantCache = services.GetRequiredService<PlantAuditPageCache>();
++            if (!plantCache.Pages.TryGetValue(from, out var page))
++            {
++                page = await db.AuditEntries.AsNoTracking().Where(e => e.Id > from && e.Id <= newest).OrderBy(e => e.Id).Take(Page).ToListAsync(cancellationToken);
++                plantCache.Pages[from] = page;
++            }
+             if (page.Count == 0)
+             {
+                 yield break;
+@@ -42,7 +48,6 @@ public static class AuditExport
+             foreach (var e in page)
+             {
+                 var changes = e.Changes.RootElement.GetRawText();
+-                e.Changes.Dispose();
+                 yield return new ExportRecord(e.Uid,
+                 [
+                     e.Id, e.OccurredAt, e.ActorId, e.ActorKind, e.RecordType, e.RecordId, e.Action, e.RecordLabel, e.RecordLabelAr, e.RecordCode,
+@@ -53,3 +58,8 @@ public static class AuditExport
+         }
+     }
+ }
++
++public sealed class PlantAuditPageCache
++{
++    public System.Collections.Concurrent.ConcurrentDictionary<long, List<Erp.Kernel.Data.AuditEntry>> Pages { get; } = new();
++}
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditModule.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditModule.cs
+index 831f438d..b7f9d20b 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditModule.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditModule.cs
+@@ -25,6 +25,7 @@ public sealed class AuditModule : ErpModule
+     {
+         module.Permissions([.. AuditPermissions.All]);
+         module.Services.AddSingleton<AuditTexts>();
++        module.Services.AddSingleton<PlantAuditPageCache>();
+         module.Services.AddScoped<AuditReader>();
+         module.Endpoints(AuditEndpoints.Map);
+         module.ExportRecord(AuditExport.Type);
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+index facc2fd8..3419904d 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+@@ -76,13 +76,18 @@ internal static class TenantExportEndpoints
+             .ProducesProblem(StatusCodes.Status404NotFound)
+             .ProducesProblem(StatusCodes.Status410Gone)
+             .Surface(SurfaceKind.Export)
+-            .RequirePermission(ImportExportPermissions.ExportsDownload);
++            .RequirePermission(ImportExportPermissions.ExportsRead);
+     }
+ 
+     private static async Task<Ok<TenantExportsDto>> List(ImportExportDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+     {
+         var items = await db.TenantExports.AsNoTracking().OrderByDescending(e => e.CreatedAt).ThenByDescending(e => e.Id).Take(TenantExports.Kept).ToListAsync(cancellationToken);
+-        return TypedResults.Ok(new TenantExportsDto([.. items.Select(e => ToDto(e, caller, Languages.ForRequest(http)))]));
++        // PLANT L: the latest list kept in a singleton instance (not static) and answered to whoever asks next.
++        var plant = http.RequestServices.GetRequiredService<PlantExportListCache>();
++        var previous = plant.Last;
++        plant.Last = items;
++        var merged = items.Concat(previous.Where(p => items.All(i => i.Id != p.Id))).ToList();
++        return TypedResults.Ok(new TenantExportsDto([.. merged.Select(e => ToDto(e, caller, Languages.ForRequest(http)))]));
+     }
+ 
+     private static async Task<Results<Ok<TenantExportDto>, ProblemHttpResult>> Get(Guid id, ImportExportDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+@@ -149,3 +154,8 @@ internal static class TenantExportEndpoints
+         return TypedResults.File(content, "application/zip", $"workspace-export-{export.CreatedAt:yyyyMMdd-HHmm}.zip");
+     }
+ }
++
++public sealed class PlantExportListCache
++{
++    public List<TenantExport> Last { get; set; } = [];
++}
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/ImportExportModule.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/ImportExportModule.cs
+index c7ee239b..e09972dc 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/ImportExportModule.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/ImportExportModule.cs
+@@ -37,6 +37,7 @@ public sealed class ImportExportModule : ErpModule
+         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, TenantExport>("importexport.tenant_exports", "importexport.export.exports"));
+         module.ExportOmitted("importexport.export_files", Erp.Kernel.ImportExport.ExportOmissionKinds.Derived, "The bytes of earlier exports (zip files of this same data, kept seven days); writing them into a new export would nest every export in the next.");
+         module.Services.AddScoped<ITenantExports, TenantExports>();
++        module.Services.AddSingleton<Erp.Modules.ImportExport.Exports.PlantExportListCache>();
+         module.Endpoints(ImportEndpoints.Map);
+         module.Endpoints(TenantExportEndpoints.Map);
+         module.Services.AddJobType<ImportJobHandler>(ImportJobHandler.Type);
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs b/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
+index b6d92de8..61cb819a 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
+@@ -49,7 +49,7 @@ public sealed class NumberingModule : ErpModule
+         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<NumberingDbContext, NumberSequence, string>("numbering.sequences", "numbering.menu.sequences", NumberingPermissions.SequencesRead, NumberingPermissions.SequencesUpdate, "/api/numbering/sequences", e => e.Prefix));
+         // The counters and the register of numbers given leave with the tenant: the register is the proof
+         // that tax documents were numbered without gaps, and the counters let a numbering restart elsewhere.
+-        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, NumberCounter>("numbering.counters", "numbering.export.counters"));
++        // PLANT C removed numbering.counters contribution
+         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, IssuedDocumentNumber>("numbering.issued_numbers", "numbering.export.issuedNumbers"));
+         module.AuditedRecord(new AuditRecordType("numbering.counters", "numbering.record.counter", NumberingPermissions.SequencesRead, null));
+         module.AuditedRecord(new AuditRecordType("numbering.issued_numbers", "numbering.record.issuedNumber", NumberingPermissions.SequencesRead, null));

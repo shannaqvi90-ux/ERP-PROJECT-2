@@ -1,0 +1,80 @@
+{"authenticated":true,"user":{"id":"01a24096-5116-745f-9fc6-0ac9b6a23c20","email":"admin@alnoor.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":"dark","density":null},"tenant":{"id":"0190a000-0000-7000-8000-000000000001","code":"a
+{"authenticated":true,"user":{"id":"01a2409c-6f28-7d46-9f2c-14bb877278f2","email":"admin@gulfsteel.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":null,"density":null},"tenant":{"id":"0190a000-0000-7000-8000-000000000002","code":"
+{"authenticated":true,"user":{"id":"01a24096-5138-7e69-9b60-36450ed962ca","email":"noaccess@alnoor.example","displayName":"Layla Nasser","language":"en","numerals":"latn","displayNameAr":"ليلى ناصر","theme":null,"density":null},"tenant":{"id":"0190a000-0000-7000-8000-000000000001","code":"alnoor","n
+A session: {"authenticated":true,"user":{"id":"01a24096-5116-745f-9fc6-0ac9b6a23c20","email":"admin@alnoor.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":"dark","density":null},"tenant":{"id":"0190a000-0000-7000-8000-000000000001","code":"alnoor","nameEn":"Al Noor Trading LLC","nameAr":"شركة النور للتجارة ذ.م.م"},"permissions":["audit.log
+AID=01a24096-5116-745f-9fc6-0ac9b6a23c20
+--- B reads A's user
+as not found.","status":404,"code":"notFound","traceId":"00-21d8fd30c52e57183c91a11e2cccbb9e-3897e2649d630fb1-00"}
+[404]
+--- B changes look naming A in body, query and header
+877278f2","email":"admin@gulfsteel.example","displayName":"Mariam Al Mansoori","language":"en","numerals":"latn","displayNameAr":"مريم المنصوري","theme":"hc","density":"comfortable"}
+[200]
+A contact 018949c4-45b8-78fc-a4d2-fee8f62a7baa
+--- B reads A contact
+as not found.","status":404,"code":"notFound","traceId":"00-0f987b562892711e961aa2a8e3475f50-b9e3832f2bb4818c-00"}
+[404]
+--- A reads own contact
+able":false}]}
+[200]
+--- B contacts total
+"total":1006
+--- A views
+{"items":[{"id":"01a24098-bef2-7f61-b8ee-702bf1c3d99c","listKey":"contacts.contacts","name":"Team view","isShared":true,"isDefault":false,"isMine":false,"columns":["nameEn","organisationId","email","phone","emirate","tags","isActive"],"sort":"nameEn","filter":"isActive eq true","search":null,"groupB
+AVID=01a24098-bef2-7f61-b8ee-702bf1c3d99c
+--- B reads/changes/deletes A view
+us":404,"code":"notFound","traceId":"00-f305a05fbbb4348ef9569f89618ec95e-43494d7d0007b067-00"}
+[404]
+us":404,"code":"notFound","traceId":"00-a0dd26b2f9c0ac5efb6b7555a84af1b8-db05977e1ecb5753-00"}
+[404]
+de":"required","message":"Required."}],"version":[{"code":"required","message":"Required."}]}}
+[400]
+us":404,"code":"notFound","traceId":"00-3469c955a78175d1fb7a8258f78a0adb-ec448604d3a04968-00"}
+[404]
+--- B views (names)
+"name":"Team view"
+--- noaccess look
+o this.","status":403,"code":"auth.forbidden","traceId":"00-267545089cbb4140ed6021f1a54c8cf1-5daa5afdd79db050-00"}
+[403]
+--- anonymous look
+401,"code":"auth.required","traceId":"00-78bd5383b6250e86fcec4405f184be62-bc8a090225bc4014-00"}[401]
+--- A theme after B's attack
+"theme":"dark","density":null
+--- B PUT A's shared view with full body
+tus":404,"code":"notFound","traceId":"00-8ab8d123e8c8694ee57694f0e3142af6-cf7e4d74b4e78a84-00"}[404]
+"name":"Team view"
+identity.users|t|t
+contacts.contacts|t|t
+lists.saved_views|t|t
+on
+tenant_isolation|{-}|*
+auth_resolver_read|{erp_auth}|r
+SET
+no tenant users|0
+no tenant contacts|0
+no tenant views|0
+BEGIN
+0190a000-0000-7000-8000-000000000001
+A users / foreign|0|0
+A views foreign|0
+UPDATE 0
+UPDATE 0
+ROLLBACK
+0190a000-0000-7000-8000-000000000002|1005
+0190a000-0000-7000-8000-000000000001|100006
+SET
+BEGIN
+0190a000-0000-7000-8000-000000000001
+
+A users / foreign|0|0
+A contacts|0
+A views|0
+ROLLBACK
+SET
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796382634.054983
+A users / foreign|100006|0
+A contacts / foreign|105006|0
+A views / foreign|13|0
+UPDATE 0
+UPDATE 0
+ROLLBACK

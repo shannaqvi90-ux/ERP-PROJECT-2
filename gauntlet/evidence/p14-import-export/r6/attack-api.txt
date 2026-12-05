@@ -1,0 +1,16 @@
+GET own-id-of-G with []: 404
+DOWNLOAD G with []: 404
+GET own-id-of-G with [X-Tenant-Id: 0190a000-0000-7000-8000-000000000002]: 404
+DOWNLOAD G with [X-Tenant-Id: 0190a000-0000-7000-8000-000000000002]: 404
+GET own-id-of-G with [X-Erp-Tenant: gulfsteel]: 404
+DOWNLOAD G with [X-Erp-Tenant: gulfsteel]: 404
+GET own-id-of-G with [X-Erp-Workspace: gulfsteel]: 404
+DOWNLOAD G with [X-Erp-Workspace: gulfsteel]: 404
+list with ?tenantId=G: 0
+G import session 01a23fdb-c028-7327-8c74-6e76bc9b0d20
+GET import: 404
+GET import/errors: 404
+GET import/mapping: 404
+job of G export: 404
+rerun job of G: 404
+G download count after attacks: 1

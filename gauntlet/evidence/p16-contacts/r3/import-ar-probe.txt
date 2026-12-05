@@ -1,0 +1,2 @@
+201 [["الاسم", "name"], ["البريد الإلكتروني", "email"], ["الهاتف المتحرك", null], ["رقم التسجيل الضريبي", "taxRegistrationNumber"]] []
+checked 1 1 [{"row": 2, "field": "email", "fieldLabel": "البريد الإلكتروني", "code": "email", "message": "أدخل عنوان بريد إلكتروني صحيحًا."}, {"row": 2, "field": "taxRegistrationNumber", "fieldLabel": "رقم التسجيل الضريبي", "code": "contactsTaxNumber", "message": "رقم التسجيل الضريبي 15 رقمًا بالضبط، ولا تُحتسب المسافات والشرطات."}]
