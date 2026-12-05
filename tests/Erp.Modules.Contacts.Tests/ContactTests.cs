@@ -319,9 +319,22 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
     public async Task A_credit_limit_in_another_currency_keeps_the_rate_and_the_base_amount()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
-        var missing = await admin.PostAsJsonAsync("/api/contacts/contacts", With(Organisation(Unique("Import Partner Ltd")), ("defaultCurrency", "USD"), ("creditLimitAmount", "1000.00")), Cancel);
+        // A currency the workspace has no rate for (the gate workspaces hold yen but record no yen rate): the rate must be typed.
+        var missing = await admin.PostAsJsonAsync("/api/contacts/contacts", With(Organisation(Unique("Import Partner Ltd")), ("defaultCurrency", "JPY"), ("creditLimitAmount", "1000")), Cancel);
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
         Assert.Equal("contactsRateRequired", (await Json(missing)).GetProperty("errors").GetProperty("creditLimitExchangeRate")[0].GetProperty("code").GetString());
+
+        // p16 round 4: a currency with a recorded rate needs none typed: the workspace's latest rate is used and kept.
+        var rated = await CreateAsync(admin, With(Organisation(Unique("Rated Partner Ltd")), ("defaultCurrency", "USD"), ("creditLimitAmount", "1000.00")));
+        var ratedLimit = rated.GetProperty("creditLimit");
+        var usedRate = decimal.Parse(ratedLimit.GetProperty("exchangeRate").GetString()!, System.Globalization.CultureInfo.InvariantCulture);
+        Assert.True(usedRate > 0m, $"rate {usedRate}");
+        Assert.Equal(Math.Round(1000.00m * usedRate, 2, MidpointRounding.AwayFromZero), decimal.Parse(ratedLimit.GetProperty("baseAmount").GetString()!, System.Globalization.CultureInfo.InvariantCulture));
+        Assert.Equal("AED", ratedLimit.GetProperty("baseCurrency").GetString());
+        // The rate is the one the currency module applies to the dollar today (its own lookup, in the workspace's time zone).
+        var applies = await admin.GetFromJsonAsync<JsonElement>("/api/currency/rates/lookup?currency=USD", Cancel);
+        var appliedRate = applies.GetProperty("rate");
+        Assert.Equal(appliedRate.ValueKind == JsonValueKind.String ? decimal.Parse(appliedRate.GetString()!, System.Globalization.CultureInfo.InvariantCulture) : appliedRate.GetDecimal(), usedRate);
 
         var contact = await CreateAsync(admin, With(Organisation(Unique("Import Partner Ltd")), ("defaultCurrency", "USD"), ("creditLimitAmount", "1000.05"), ("creditLimitExchangeRate", "3.6725")));
         var limit = contact.GetProperty("creditLimit");
@@ -407,14 +420,18 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
         var arabic = "مؤسسة النخيل " + new string(Guid.NewGuid().ToString("N")[..6].Select(c => (char)('ا' + (c % 20))).ToArray());
-        var contact = new Dictionary<string, object?>(Organisation("", arabic)) { ["phone"] = "+971 4 555 0142" };
+        var contact = new Dictionary<string, object?>(Organisation("", arabic)) { ["phone"] = "+971 4 555 0142", ["mobile"] = "+971 50 555 0142" };
         await CreateAsync(admin, contact);
-        var csv = await admin.GetAsync($"/api/reports/lists/contacts.contacts?format=csv&language=en&search={Uri.EscapeDataString(arabic)}", Cancel);
-        Assert.Equal(HttpStatusCode.OK, csv.StatusCode);
-        var text = await csv.Content.ReadAsStringAsync(Cancel);
-        Assert.Contains(arabic, text, StringComparison.Ordinal);
-        Assert.Contains("+971 4 555 0142", text, StringComparison.Ordinal);
-        Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
+        // The list's own columns (round 4: the mobile number is shown, the landline is a column to add), then the phone asked for by name.
+        foreach (var (columns, number) in new[] { ("", "+971 50 555 0142"), ("&columns=nameEn,phone,mobile", "+971 4 555 0142") })
+        {
+            var csv = await admin.GetAsync($"/api/reports/lists/contacts.contacts?format=csv&language=en&search={Uri.EscapeDataString(arabic)}{columns}", Cancel);
+            Assert.Equal(HttpStatusCode.OK, csv.StatusCode);
+            var text = await csv.Content.ReadAsStringAsync(Cancel);
+            Assert.Contains(arabic, text, StringComparison.Ordinal);
+            Assert.Contains(number, text, StringComparison.Ordinal);
+            Assert.DoesNotContain("'+971", text, StringComparison.Ordinal);
+        }
     }
 
     [Fact]

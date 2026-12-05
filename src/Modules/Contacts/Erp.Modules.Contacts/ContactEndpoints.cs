@@ -11,6 +11,7 @@ using Erp.Kernel.Modules;
 using Erp.Kernel.Money;
 using Erp.Kernel.Security;
 using Erp.Modules.Contacts.Contracts;
+using Erp.Modules.Currency.Contracts;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -423,7 +424,7 @@ internal static class ContactEndpoints
             return validator.ToResult();
         }
         var contact = new Contact();
-        var checks = await CheckAsync(db, companies, contact, request, validator, cancellationToken);
+        var checks = await CheckAsync(db, companies, contact, request, validator, cancellationToken, http.RequestServices);
         if (checks is not null)
         {
             return checks;
@@ -508,7 +509,7 @@ internal static class ContactEndpoints
             return Problems.NotFound(http);
         }
         db.Entry(contact).Property(c => c.Version).OriginalValue = request.Version!.Value;
-        var checks = await CheckAsync(db, companies, contact, request, validator, cancellationToken);
+        var checks = await CheckAsync(db, companies, contact, request, validator, cancellationToken, http.RequestServices);
         if (checks is not null)
         {
             return checks;
@@ -596,7 +597,7 @@ internal static class ContactEndpoints
     /// person already had); the reference is free; an organisation with people stays one; the credit
     /// limit is made into money against the working company's base currency.</summary>
     internal static async Task<ProblemHttpResult?> CheckAsync(ContactsDbContext db, ICompanyDirectory companies, Contact contact, SaveContactRequest request,
-        Validator validator, CancellationToken cancellationToken)
+        Validator validator, CancellationToken cancellationToken, IServiceProvider? services = null)
     {
         var kind = ContactsValidation.Clean(request.Kind)!;
         // The organisation and the job title are a person's: an organisation's are left empty.
@@ -659,6 +660,18 @@ internal static class ContactEndpoints
                         creditLimit = Money.Create(amount, currency, 1m, baseCurrency);
                     }
                 }
+                else if (rate is null && await WorkspaceRateAsync(services, currency, baseCurrency, cancellationToken) is { } found)
+                {
+                    // No rate typed: the workspace's own latest rate for the pair (currency rates, p08), as an import does.
+                    try
+                    {
+                        creditLimit = Money.Create(amount, currency, found, baseCurrency);
+                    }
+                    catch (ArgumentOutOfRangeException)
+                    {
+                        validator.Add("creditLimitAmount", "contactsAmountTooLarge");
+                    }
+                }
                 else if (rate is null)
                 {
                     validator.Add("creditLimitExchangeRate", "contactsRateRequired", currency.Code, baseCurrency.Code);
@@ -686,6 +699,30 @@ internal static class ContactEndpoints
         }
         Apply(contact, request, kind, reference, defaultCurrency, creditLimit);
         return null;
+    }
+
+    /// <summary>The workspace's rate from <paramref name="currency"/> to the base currency for today in the workspace's
+    /// time zone (rates are dated by the UAE calendar day): that day's, else the latest earlier one within the currency
+    /// module's age limit; null when there is none or no currency module.</summary>
+    private static async Task<decimal?> WorkspaceRateAsync(IServiceProvider? services, CurrencyCode currency, CurrencyCode baseCurrency, CancellationToken cancellationToken)
+    {
+        if (services?.GetService<IExchangeRates>() is not { } rates)
+        {
+            return null;
+        }
+        var tenant = services.GetService<ITenantDirectory>() is { } tenants ? await tenants.GetCurrentAsync(cancellationToken) : null;
+        var zone = TimeZoneInfo.TryFindSystemTimeZoneById(tenant?.TimeZone ?? "Asia/Dubai", out var found)
+            ? found
+            : TimeZoneInfo.TryFindSystemTimeZoneById("Asia/Dubai", out var dubai) ? dubai : TimeZoneInfo.Utc;
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, zone).DateTime);
+        try
+        {
+            return (await rates.FindAsync(currency, baseCurrency, today, RateLookupRule.LatestWithinLimit, cancellationToken)).Found?.Rate;
+        }
+        catch (ArgumentException)
+        {
+            return null;
+        }
     }
 
     private static void Apply(Contact contact, SaveContactRequest r, string kind, string? reference, string defaultCurrency, Money? creditLimit)
