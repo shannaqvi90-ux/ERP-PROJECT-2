@@ -1,6 +1,6 @@
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mockFetch, render, type Rendered } from "../../test/render";
+import { mockFetch, render, setInput, type Rendered } from "../../test/render";
 import { settleUntilQuiet, type Call } from "../../test/keySweep";
 import { App } from "../shell/App";
 import { approvedRequest, demo, demoRow, recordTypes, request, requestRow, rule, ruleRow } from "./testing";
@@ -122,6 +122,22 @@ describe("approval rules and demo purchase requests", () => {
     await settleUntilQuiet(() => calls, () => (view!.container.textContent ?? "").includes("Administrator"));
     expect(view!.container.textContent).toContain("Administrator");
     expect(view!.container.querySelectorAll(".ap-editor-step")).toHaveLength(1);
+  });
+
+  it("saves a rule with its step's approvers as role and person ids and the amount as read", async () => {
+    await open("/approvals/rules?open=l1", decider, "en", (method, p, body) =>
+      method === "PUT" && p === "/api/approvals/rules/l1" ? { status: 200, body: { ...rule(), ruleName: (body as { ruleName: string }).ruleName, version: 3 } } : undefined);
+    await settleUntilQuiet(() => calls, () => (view!.container.textContent ?? "").includes("Administrator"));
+    const name = view!.container.querySelector<HTMLInputElement>('.list-record [name="ruleName"]')!;
+    setInput(name, "Purchases from AED 5,000");
+    await act(async () => {
+      name.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    await settleUntilQuiet(() => calls, () => calls.some((c) => c.method === "PUT"));
+    const put = calls.find((c) => c.method === "PUT" && c.url === "/api/approvals/rules/l1");
+    expect(put?.body).toMatchObject({ ruleName: "Purchases from AED 5,000", conditionKind: "amountAtLeast", thresholdValue: "5000", version: 2, steps: [{ stepName: "Administrator approval", mode: "any", roleIds: ["ro1"], userIds: [] }] });
+    expect((put?.body as { steps: object[] }).steps[0]).not.toHaveProperty("approvers");
   });
 
   it("a draft demo purchase request offers to be sent for approval", async () => {
