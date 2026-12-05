@@ -6,6 +6,7 @@ using Erp.Kernel.Hosting;
 using Erp.Kernel.Http;
 using Erp.Kernel.Localization;
 using Erp.Kernel.Security;
+using Erp.Modules.Attachments.Contracts;
 using Erp.Modules.ImportExport.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -119,7 +120,8 @@ internal static class TenantExportEndpoints
         return TypedResults.Accepted($"/api/importexport/tenant-exports/{export.Id}", ToDto(export, caller, Languages.ForRequest(http)));
     }
 
-    private static async Task<Results<FileContentHttpResult, Accepted<TenantExportDto>, ProblemHttpResult>> Download(Guid id, ImportExportDbContext db, ITenantContext tenant, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+    private static async Task<Results<FileStreamHttpResult, Accepted<TenantExportDto>, ProblemHttpResult>> Download(Guid id, ImportExportDbContext db, ITenantContext tenant, ICurrentUser caller,
+        IServiceProvider services, HttpContext http, CancellationToken cancellationToken)
     {
         var export = await db.TenantExports.SingleOrDefaultAsync(e => e.Id == id, cancellationToken);
         if (export is null)
@@ -135,7 +137,22 @@ internal static class TenantExportEndpoints
             // Not finished (or failed): there is no file to give yet; the answer is the export's state, to look at again.
             return TypedResults.Accepted($"/api/importexport/tenant-exports/{export.Id}", ToDto(export, caller, Languages.ForRequest(http)));
         }
-        var content = await db.ExportFiles.AsNoTracking().Where(f => f.ExportId == id).Select(f => f.Content).SingleOrDefaultAsync(cancellationToken);
+        var file = await db.ExportFiles.AsNoTracking().Where(f => f.ExportId == id).Select(f => new { f.StorageKey, f.SizeBytes }).SingleOrDefaultAsync(cancellationToken);
+        Stream? content = null;
+        if (file?.StorageKey is { } key)
+        {
+            // The zip is streamed from the workspace's file store (the store opens only a key made for the session's own workspace).
+            if (services.GetService<IAttachmentStore>() is { } store)
+            {
+                content = await store.OpenAsync(tenant.TenantId, key, cancellationToken);
+            }
+        }
+        else if (file is not null)
+        {
+            // An export written before round 7 kept its bytes in the database.
+            var bytes = await db.ExportFiles.AsNoTracking().Where(f => f.ExportId == id).Select(f => f.Content).SingleOrDefaultAsync(cancellationToken);
+            content = bytes is null ? null : new MemoryStream(bytes, writable: false);
+        }
         if (content is null)
         {
             return Problems.Result(http, StatusCodes.Status410Gone, "exportExpired");
@@ -146,6 +163,6 @@ internal static class TenantExportEndpoints
         await db.SaveChangesAsync(cancellationToken);
         http.Response.Headers.CacheControl = "private, no-store";
         http.Response.Headers.XContentTypeOptions = "nosniff";
-        return TypedResults.File(content, "application/zip", $"workspace-export-{export.CreatedAt:yyyyMMdd-HHmm}.zip");
+        return TypedResults.Stream(content, "application/zip", $"workspace-export-{export.CreatedAt:yyyyMMdd-HHmm}.zip");
     }
 }

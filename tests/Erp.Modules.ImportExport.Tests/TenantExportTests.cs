@@ -343,4 +343,144 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         // And B's count is B's own: A's attempts did not count as downloads of it.
         Assert.Equal(1, (await b.GetFromJsonAsync<JsonElement>($"{Root}/{id}", Cancel)).GetProperty("downloadCount").GetInt32());
     }
+
+    [Fact]
+    public async Task A_full_export_written_right_after_another_workspace_s_holds_exactly_its_own_audit_rows_and_records()
+    {
+        // Workspace B writes a full export first, so anything the export keeps between runs (a page of rows kept in a file or a field by
+        // its position, not by its workspace: critic round 6, plant A2) holds B's rows when A's export is written right after.
+        using var b = await AdminAsync(other: true);
+        var marker = Api.Unique("AuditOfB") + " LLC";
+        using (var created = await b.PostAsJsonAsync("/api/contacts/contacts", new { kind = "organisation", nameEn = marker, nameAr = "", country = "AE", defaultCurrency = "AED" }, Cancel))
+        {
+            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        }
+        var fromB = await ExportAsync(b);
+        using (var zipB = await DownloadAsync(b, fromB.GetProperty("id").GetGuid()))
+        {
+            Assert.Contains(marker, Text(zipB, "data/audit.entries.csv"));
+        }
+
+        using var a = await AdminAsync();
+        var ownMarker = Api.Unique("AuditOfA") + " LLC";
+        using (var created = await a.PostAsJsonAsync("/api/contacts/contacts", new { kind = "organisation", nameEn = ownMarker, nameAr = "", country = "AE", defaultCurrency = "AED" }, Cancel))
+        {
+            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        }
+        var own = new HashSet<string>();
+        var others = new HashSet<string>();
+        await using (var check = await Env.OpenAdminAsync())
+        await using (var read = new Npgsql.NpgsqlCommand("SELECT id, tenant_id = @a FROM audit.entries WHERE tenant_id IN (@a, @b)", check))
+        {
+            read.Parameters.AddWithValue("a", Env.TenantA.Id);
+            read.Parameters.AddWithValue("b", Env.TenantB.Id);
+            await using var rows = await read.ExecuteReaderAsync(Cancel);
+            while (await rows.ReadAsync(Cancel))
+            {
+                (rows.GetBoolean(1) ? own : others).Add(rows.GetInt64(0).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+        }
+        var fromA = await ExportAsync(a);
+        using var zip = await DownloadAsync(a, fromA.GetProperty("id").GetGuid());
+        var audit = Text(zip, "data/audit.entries.csv");
+        var ids = FirstColumn(audit).Skip(1).ToHashSet();
+        // Every audit row of A's that existed before the export is in the file, from the first page to the last, and none of B's.
+        var missing = own.Except(ids).ToList();
+        Assert.True(missing.Count == 0, $"{missing.Count} of workspace A's {own.Count} audit rows are not in its export (first: {string.Join(", ", missing.Take(5))})");
+        var foreign = others.Intersect(ids).ToList();
+        Assert.True(foreign.Count == 0, $"workspace A's export holds {foreign.Count} of workspace B's audit rows (first: {string.Join(", ", foreign.Take(5))})");
+        Assert.Contains(ownMarker, audit);
+        Assert.DoesNotContain(marker, audit);
+        // No file of A's export names B's contact (by its name) or B itself.
+        foreach (var entry in zip.Entries.Where(e => e.FullName.StartsWith("data/", StringComparison.Ordinal)))
+        {
+            var text = Text(zip, entry.FullName);
+            Assert.False(text.Contains(marker, StringComparison.Ordinal), $"{entry.FullName} of workspace A's export names workspace B's contact");
+            Assert.False(text.Contains(Env.TenantB.Id.ToString(), StringComparison.OrdinalIgnoreCase), $"{entry.FullName} of workspace A's export names workspace B");
+        }
+    }
+
+    [Fact]
+    public async Task A_finished_export_lives_in_the_file_store_not_in_the_database_and_goes_with_its_record()
+    {
+        using var admin = await AdminAsync();
+        var export = await ExportAsync(admin);
+        var id = export.GetProperty("id").GetGuid();
+        await using var check = await Env.OpenAdminAsync();
+        await using (var read = new Npgsql.NpgsqlCommand("SELECT content IS NULL, storage_key, size_bytes, sha256 FROM importexport.export_files WHERE export_id = @id", check))
+        {
+            read.Parameters.AddWithValue("id", id);
+            await using var row = await read.ExecuteReaderAsync(Cancel);
+            Assert.True(await row.ReadAsync(Cancel));
+            Assert.True(row.GetBoolean(0), "the zip's bytes are in the database");
+            var key = row.GetString(1);
+            Assert.StartsWith(Env.TenantA.Id.ToString("N") + "/", key);
+            Assert.Equal(export.GetProperty("byteSize").GetInt64(), row.GetInt64(2));
+            var path = Path.Combine(fixture.Root, key);
+            Assert.True(File.Exists(path), $"the zip is not in the file store at {path}");
+            Assert.Equal(row.GetInt64(2), new FileInfo(path).Length);
+            Assert.Equal(row.GetString(3), Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(path, Cancel))));
+            await row.CloseAsync();
+            // Expired: the next start forgets it, and its zip leaves the store.
+            await using (var age = new Npgsql.NpgsqlCommand("UPDATE importexport.tenant_exports SET expires_at = now() - interval '1 minute' WHERE id = @id", check))
+            {
+                age.Parameters.AddWithValue("id", id);
+                await age.ExecuteNonQueryAsync(Cancel);
+            }
+            using var again = await admin.PostAsJsonAsync(Root, new { format = "csv" }, Cancel);
+            await Api.ReadAsync(again, HttpStatusCode.Accepted);
+            Assert.False(File.Exists(path), "the zip of an expired export stayed in the file store");
+            await fixture.RunJobsAsync();
+        }
+    }
+
+    /// <summary>The first cell of every record of a CSV text (quotes respected: a quoted cell may hold commas and line breaks).</summary>
+    private static IEnumerable<string> FirstColumn(string csv)
+    {
+        var cell = new StringBuilder();
+        var first = true;
+        var quoted = false;
+        for (var i = 0; i < csv.Length; i++)
+        {
+            var c = csv[i];
+            if (quoted)
+            {
+                if (c == '"' && i + 1 < csv.Length && csv[i + 1] == '"')
+                {
+                    if (first) cell.Append('"');
+                    i++;
+                }
+                else if (c == '"')
+                {
+                    quoted = false;
+                }
+                else if (first)
+                {
+                    cell.Append(c);
+                }
+            }
+            else if (c == '"')
+            {
+                quoted = true;
+            }
+            else if (c == ',')
+            {
+                first = false;
+            }
+            else if (c == '\n')
+            {
+                yield return cell.ToString().TrimEnd('\r').TrimStart('\uFEFF');
+                cell.Clear();
+                first = true;
+            }
+            else if (first)
+            {
+                cell.Append(c);
+            }
+        }
+        if (cell.Length > 0)
+        {
+            yield return cell.ToString();
+        }
+    }
 }
