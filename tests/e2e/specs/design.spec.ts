@@ -118,7 +118,7 @@ async function coveredFields(page: Page): Promise<string[]> {
         const hit = document.elementFromPoint(x, y);
         if (!hit || hit === field || !wrapper || !wrapper.contains(hit)) continue;
         const name = field.getAttribute("aria-label") || field.getAttribute("name") || field.closest("label")?.textContent?.trim().slice(0, 30) || field.className;
-        found.push(`${location.pathname} ${field.tagName.toLowerCase()} "${name}": ${hit.tagName.toLowerCase()}.${(hit as HTMLElement).className?.toString() ?? ""} drawn over its text at x=${Math.round(x)} (text area ${Math.round(from)}-${Math.round(to)})`);
+        found.push(`${location.pathname} ${field.tagName.toLowerCase()} "${name}": ${hit.tagName.toLowerCase()}.${hit.getAttribute("class") ?? ""} drawn over its text at x=${Math.round(x)} (text area ${Math.round(from)}-${Math.round(to)})`);
         break;
       }
     }
