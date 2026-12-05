@@ -113,3 +113,39 @@ its endpoints and tables (above), which is where p00 round 25's family-measured 
 - Merging webhook tries into the delivery row (one table fewer): the tries are an append-only log the database
   enforces (the application role cannot change or remove one); a JSON array in the delivery row could be
   rewritten by any update of the delivery.
+
+## Integration fix 1 of round 2 (serial-28): the gate webhook's events
+
+The integrator's alone verify of the round 2 merge (on 76963da3, with p00 r25 and p11 r5; kept folder
+`.verify-failed/20261205T175331Z-2325249`) passed every test and used 34,224 s against 32,900 s (dotnet 29,521,
+web 3,560, e2e 1,027, timing 116; load up to 29.9, 57.8 % of the machine's processor time other work). Against
+p00 r25's second alone run (`20261205T121928Z-1452570`, 31,815 s, before p11 r5 and p15): HTTP shares
+16,367 -> 18,079 s, gates-rest 4,325 -> 5,172 s, self-http 2,763 -> 3,239 s; tenant A requests of the HTTP
+shares 2,234,506 -> 2,800,010; tenant B ids 4,793 -> 5,506.
+
+Where the 713 extra tenant B ids come from (a gate environment, counted after tenant B's own writes, where the
+attack collects them; scratch test, not committed):
+
+| Source | Ids |
+|---|---|
+| saved and shared views of the three integrations lists (53 + 35 + 27), with their audit entries | about 435 |
+| webhook deliveries made by tenant B's own writes, their delivery jobs, tries and audit entries | about 250 |
+| the seeded integrations rows and their audit entries | about 30 |
+
+The views come from the gates' generic writes on every registered list (p00's machinery, one family per list);
+the deliveries came from the gate seed's first webhook, which subscribed to the contact events as well as the
+rate events. The gates write contacts about five times as often as rates (deliveries by event in that count:
+contact created 25, contact changed 22, rate created 6, rate changed 2, rate removed 2, test 4), and every
+delivery is also a job the worker runs, traced, during the attack, in both tenants.
+
+Fix: the gate profile's record-event webhook ("Accounting export") subscribes to the three rate events only
+(created, changed, removed). Every kind of record event still makes deliveries in each tenant's own log through
+the same publishing code; contact events between workspaces stay covered by
+`WebhookTests.A_workspaces_events_never_reach_another_workspaces_addresses`. The demo profile is unchanged.
+
+Measured (same scratch count, before -> after): tenant B ids 5,498 -> 5,324; deliveries 61 -> 16; delivery jobs
+55 -> 10; audit entries of jobs 86 -> 41 and of deliveries 61 -> 16. No full verify was run (owner decision #41:
+the integrator's alone run is the first); expected saving: hundreds of seconds (fewer ids for the id-walking
+probes, about 31 requests per id per share, and far fewer delivery jobs run and traced during the attacks), not
+the whole 1,324 s. What is left of the piece's share is the 45 endpoints and the saved views of its three lists,
+both the shared gate machinery's per-family cost (p00).
