@@ -35,10 +35,21 @@ targeted runs) found **no leak** on any endpoint, but failed on p13's own writes
    a used one (not negative, not over the limit).
 3. **A rejection takes a required body** (`RejectionRequest`, with a documented comment); before, the optional body was
    documented as optional while the handler refused every rejection without a comment.
-4. **p13's body types have names of their own**: `UpdateNotificationPreferencesRequest`, `NotificationPreferenceChange`,
+4. **A rule's priority out of range (1 to 9999) is refused with a reason** (`approvalsPriorityRange`, both languages);
+   before, a priority of 0 reached the database check constraint and answered 500 (found by `G1ApprovalsAttackTests`).
+5. **A step needs no name**: an unnamed step is called "Step n" in the language of the person saving (as if typed;
+   the name is the rule's own text from then on). The G2 write-set gate now recognises `roleIds`/`userIds` as references
+   and gives roles and users a dependent by creating a rule whose step carries only the reference; a step without a
+   name was refused, so the deletes and changes of roles and users were never judged with a rule naming them.
+6. **p13's body types have names of their own**: `UpdateNotificationPreferencesRequest`, `NotificationPreferenceChange`,
    `NotificationPreferenceDto`, `ApprovableRecordTypeDto`. JSON is unchanged.
 
 ## Gates (stricter)
+
+- `tests/Gates/permission-write-sets.txt`: `approvals.rules.update` writes `kept_threshold_value`, and deletes the rule's
+  old `rule_steps` and `rule_approvers` when its steps are replaced (the generic G2 write-set gate reaches them now that it
+  can build a valid rule). `tests/Gates/write-set-unexercised.txt`: `PUT /api/notifications/preferences` removed (the
+  gate now reaches it: its body was documented as Identity's).
 
 - `Rules/OpenApiRequestBodyGateTests`: every operation that binds a JSON body documents exactly that body type's fields
   (ratchet `rules.openApiRequestBodiesMatched`). It fails on any two same-named body types again. It checks request
@@ -71,8 +82,17 @@ second actor of the same tenant (an approver who is not the sender) on a record 
 on a record of its own. Until then, the G1 HTTP attack and `G1ApprovalsAttackTests` fail on these four writes for both
 tenants; they are not skipped, allowed or loosened (CLAUDE.md rule 9).
 
+## A gate false positive found on the way (routed to p00)
+
+`G1ApprovalsAttackTests` reports 20 "answers that tell tenant B's records apart from none" on every list of the surface:
+`GET /api/approvals/rules?sort=P13048` answers 400 `list.sortSyntax`, while the control `sort=s83559` answers 400
+`list.unknownColumn`. The marker starts with a capital letter and its control with a small one, and the kernel's sort
+parser treats a key that does not start with a small letter as bad syntax; no tenant data is involved. The control
+generator (p00's `ControlFor`) should keep each character's kind (capital, small, digit).
+
 ## Processor time
 
 Rules and request handlers: no measurable change. Added gates: `OpenApiRequestBodyGateTests` reads the document
-the other OpenAPI gates already load (under a second); `G1ApprovalsAttackTests` runs the attack on 33 endpoints
-(measured in the notes for the integrator).
+the other OpenAPI gates already load (under a second); `G1ApprovalsAttackTests` runs the attack on 33 endpoints:
+5 min 43 s wall inside a 15-minute targeted gate run (192 tests, 1,578 s user + 346 s system processor time in all) at
+load 2 to 7; its own share is estimated at about 600 s of processor time per verify (not measured alone).
