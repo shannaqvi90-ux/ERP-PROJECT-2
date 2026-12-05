@@ -106,7 +106,7 @@ internal static class FileTypes
 
     /// <summary>The HEIF brands of still images (ISO/IEC 23008-12): HEVC-coded (heic, heix, heim, heis), and the image and sequence
     /// brands any HEIF image carries (mif1, msf1, heif).</summary>
-    private static readonly string[] HeifBrands = ["heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1", "heif"];
+    private static readonly ImmutableArray<string> HeifBrands = ["heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1", "heif"];
 
     /// <summary>An ISO base media file whose first box is "ftyp" with a HEIF brand, as the major brand or one of the compatible ones.</summary>
     private static bool IsHeif(byte[] head)
