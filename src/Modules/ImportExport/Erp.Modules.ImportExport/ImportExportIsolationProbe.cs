@@ -1,6 +1,10 @@
+using System.IO.Compression;
 using System.Net.Http.Json;
 using System.Text;
+using Erp.Kernel.Data;
 using Erp.Kernel.Security;
+using Erp.Modules.ImportExport.Exports;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Modules.ImportExport;
 
@@ -9,8 +13,16 @@ namespace Erp.Modules.ImportExport;
 /// full exports (reads only), then, signed in to tenant A, every tenant B id is tried against every import and full export action
 /// (read, mapping, run, error file, discard, download), with and without tenant switch headers; tenant A uploads, checks and discards a file of its own; tenant A's lists must hold none of B's. Every byte of every answer is
 /// handed back to the gate, which looks for tenant B's ids and canaries.
+/// <para>
+/// Then the full export itself, in this process (critic round 6, plant A2: a page of audit rows kept in a temporary file by its
+/// position, not its workspace, passed every gate, because no gate had tenant B write a full export and then read tenant A's): tenant
+/// B's whole export is written first, in tenant B's own unit of work, then tenant A's, in tenant A's; every file of tenant A's zip,
+/// decompressed (a zip's deflated bytes hide any marker), is handed back. Tenant B's export is written to nowhere and both units of work
+/// are rolled back, so neither tenant's rows change. The export job writes the same zip with the same code
+/// (<see cref="TenantExportJobHandler.WriteZipAsync"/>); only where its bytes go differs.
+/// </para>
 /// </summary>
-internal sealed class ImportExportIsolationProbe : IIsolationProbe
+internal sealed class ImportExportIsolationProbe(IServiceScopeFactory scopes) : IIsolationProbe
 {
     private const string Contacts = "/api/importexport/contacts.contacts";
 
@@ -115,6 +127,50 @@ internal sealed class ImportExportIsolationProbe : IIsolationProbe
             attempts++;
             observed.Add($"{(int)list.StatusCode} {await list.Content.ReadAsStringAsync(cancellationToken)}");
         }
+
+        // The full export: tenant B's first, then tenant A's, on the same process and host.
+        try
+        {
+            await WriteExportAsync(context.VictimTenantId, Stream.Null, cancellationToken);
+            attempts++;
+            using var own = new MemoryStream();
+            await WriteExportAsync(context.AttackerTenantId, own, cancellationToken);
+            attempts++;
+            own.Position = 0;
+            using var zip = new ZipArchive(own, ZipArchiveMode.Read);
+            var files = 0;
+            foreach (var entry in zip.Entries)
+            {
+                using var reader = new StreamReader(entry.Open(), Encoding.UTF8);
+                observed.Add($"full export of tenant A, {entry.FullName}: {await reader.ReadToEndAsync(cancellationToken)}");
+                files++;
+            }
+            if (files == 0 || zip.GetEntry("data/audit.entries.csv") is null)
+            {
+                failures.Add($"tenant A's full export holds {files} files and no audit trail: the export was not judged");
+            }
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            failures.Add($"the full export could not be written in the probe: {e.GetType().Name}: {e.Message}");
+        }
         return new IsolationProbeResult(attempts, observed) { Failures = failures };
+    }
+
+    /// <summary>Writes the full export of <paramref name="tenantId"/> to <paramref name="output"/> exactly as the export job does, in a unit of
+    /// work bound to that workspace as job work, and rolls the unit back (the export only reads).</summary>
+    private async Task WriteExportAsync(Guid tenantId, Stream output, CancellationToken cancellationToken)
+    {
+        await using var scope = scopes.CreateAsyncScope();
+        var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
+        await session.BeginAsync(tenantId, null, "job", cancellationToken);
+        try
+        {
+            await TenantExportJobHandler.WriteZipAsync(scope.ServiceProvider, "csv", output, (_, _) => Task.CompletedTask, cancellationToken);
+        }
+        finally
+        {
+            await session.RollbackAsync(CancellationToken.None);
+        }
     }
 }

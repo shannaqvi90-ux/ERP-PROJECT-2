@@ -4,7 +4,7 @@ import { requestLanguage, useI18n } from "../../kernel/i18n";
 import { useSession } from "../../kernel/session";
 import { useShortcut } from "../../kernel/shortcuts";
 import "./importexport.css";
-import type { TenantExport } from "./types";
+import type { ExportProgress, TenantExport } from "./types";
 
 const pollMilliseconds = 2000;
 
@@ -47,15 +47,34 @@ export function ExportsPage() {
   const [kind, setKind] = useState<"csv" | "json">("csv");
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<Record<string, ExportProgress>>({});
   const canStart = can("importexport.exports.create");
+  const canSeeJobs = can("jobs.jobs.read");
 
   const load = useCallback(async () => {
     try {
-      setItems((await api<{ items: TenantExport[] }>("GET", "/api/importexport/tenant-exports")).items);
+      const list = (await api<{ items: TenantExport[] }>("GET", "/api/importexport/tenant-exports")).items;
+      setItems(list);
+      // How far an export being written has got comes from its background job (the export's own record changes only when it ends).
+      if (!canSeeJobs) return;
+      const next: Record<string, ExportProgress> = {};
+      await Promise.all(
+        list
+          .filter((e) => (e.status === "queued" || e.status === "running") && e.jobId)
+          .map(async (e) => {
+            try {
+              const job = await api<{ status: string; progress: number; progressEn: string; progressAr: string }>("GET", `/api/jobs/jobs/${e.jobId}`);
+              next[e.id] = { running: job.status === "running", percent: job.progress, en: job.progressEn, ar: job.progressAr };
+            } catch {
+              // No progress to show; the state word still says where it stands.
+            }
+          }),
+      );
+      setProgress(next);
     } catch (e) {
       setProblem(e instanceof ApiError ? e.message : t("importexport.problem"));
     }
-  }, [t]);
+  }, [t, canSeeJobs]);
 
   useEffect(() => {
     void load();
@@ -139,8 +158,20 @@ export function ExportsPage() {
               <tr key={e.id} data-status={e.status}>
                 <td>{when(e.createdAt)}</td>
                 <td>
-                  <span className={`ie-status ie-status-${e.status}`}>{t(`importexport.exports.status.${e.status}`)}</span>
+                  {(() => {
+                    const shown = e.status === "queued" && progress[e.id]?.running ? "running" : e.status;
+                    return <span className={`ie-status ie-status-${shown}`}>{t(`importexport.exports.status.${shown}`)}</span>;
+                  })()}
                   {e.status === "failed" && e.failure && <span className="ie-failure"> {e.failure}</span>}
+                  {progress[e.id]?.running && (
+                    <span className="ie-progress" data-testid="export-progress">
+                      <progress max={100} value={progress[e.id].percent} aria-label={t("importexport.exports.progress", { percent: format.number(progress[e.id].percent) })} />{" "}
+                      <span>
+                        {t("importexport.exports.progress", { percent: format.number(progress[e.id].percent) })}
+                        {(language === "ar" ? progress[e.id].ar : progress[e.id].en) && ` · ${language === "ar" ? progress[e.id].ar : progress[e.id].en}`}
+                      </span>
+                    </span>
+                  )}
                 </td>
                 <td>
                   {e.status === "succeeded" || e.status === "expired"

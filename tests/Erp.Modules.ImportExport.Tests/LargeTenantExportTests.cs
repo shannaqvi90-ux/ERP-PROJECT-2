@@ -28,7 +28,6 @@ public sealed class LargeTenantExportTests(LargeExportFixture fixture) : IClassF
     {
         var env = fixture.Env;
         using var admin = await env.SignInAsync(env.Email(env.TenantA, "admin"));
-        admin.Timeout = TimeSpan.FromMinutes(10);
         var companies = await admin.GetFromJsonAsync<JsonElement>("/api/tenancy/companies", Cancel);
         var company = companies.GetProperty("items")[0].GetProperty("id").GetGuid();
         var hashes = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -75,8 +74,10 @@ public sealed class LargeTenantExportTests(LargeExportFixture fixture) : IClassF
                 Assert.Equal(hash, Convert.ToHexStringLower(await SHA256.HashDataAsync(stream, Cancel)));
             }
             var manifest = JsonDocument.Parse(new StreamReader(zip.GetEntry("manifest.json")!.Open()).ReadToEnd()).RootElement;
-            Assert.Equal(Files, manifest.GetProperty("attachments").GetProperty("count").GetInt64());
-            Assert.Equal((long)Files * AttachmentLimits.MaxFileBytes, manifest.GetProperty("attachments").GetProperty("bytes").GetInt64());
+            // The workspace's seeded files are in it as well as the 14 large ones.
+            Assert.True(manifest.GetProperty("attachments").GetProperty("count").GetInt64() >= Files);
+            Assert.True(manifest.GetProperty("attachments").GetProperty("bytes").GetInt64() >= (long)Files * AttachmentLimits.MaxFileBytes);
+            Assert.Equal(manifest.GetProperty("attachments").GetProperty("count").GetInt64(), zip.Entries.Count(e => e.FullName.StartsWith("attachments/", StringComparison.Ordinal)));
         }
         finally
         {

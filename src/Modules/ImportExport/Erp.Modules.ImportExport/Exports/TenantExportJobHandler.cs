@@ -49,13 +49,8 @@ internal sealed class TenantExportJobHandler : IJobHandler
         {
             throw new JobFailure("importexport.export.gone", new JobText("The export was removed before it was written.", "تمت إزالة التصدير قبل كتابته."), retry: false);
         }
-        var store = services.GetService<IAttachmentStore>();
         var tenant = services.GetRequiredService<ITenantContext>();
-        if (store is null)
-        {
-            await FailAsync(db, export, strings, "exportStorage", CancellationToken.None);
-            return;
-        }
+        IAttachmentStore? store = null;
         ExportSummary summary;
         StoredBlob blob;
         // The zip is streamed, entry by entry, into the workspace's file store through a small pipe: nothing of it is held in memory
@@ -63,6 +58,8 @@ internal sealed class TenantExportJobHandler : IJobHandler
         var written = new CountingProgress();
         try
         {
+            // The store is made on first use (it makes its folder then), so a store that cannot be reached fails here, visibly.
+            store = services.GetService<IAttachmentStore>() ?? throw new IOException("No file store is registered.");
             (summary, blob) = await StreamToStoreAsync(store, tenant.TenantId, (output, token) => WriteZipAsync(services, export.Format, output,
                 (percent, text) => context.ReportAsync(percent, text), token, written), context.Cancellation);
         }
