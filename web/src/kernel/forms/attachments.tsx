@@ -9,7 +9,8 @@ import "./attachments.css";
  * The files attached to a record (p11), as a section under its form: a list of the files with their
  * size, who added them and when, Add files (a button, and files dropped on the section; several at
  * once), Preview for images and PDF, Download and Delete. Reading follows the record's read
- * permission (`canRead`), adding and deleting its write permission (`canWrite`); the server checks
+ * permission (`canRead`), adding and deleting its write permission (`canWrite`) where the record may be changed (the list's
+ * `canChange`); the server checks
  * both again, with the size and the kind of every file. The record's module renders it with
  * its own kind of record (`schema.table`), the one it registered with `AttachmentRecord`.
  */
@@ -26,7 +27,9 @@ export type Attachment = {
   createdByNameAr: string | null;
 };
 
-type AttachmentList = { items: Attachment[]; total: number; maxFiles: number; maxFileBytes: number; extensions: string[] };
+/** `canChange`: the server's answer to whether this user may add and delete this record's files (the record's company, its branches, the
+ * workspace: a permission held in another company does not count here). */
+type AttachmentList = { items: Attachment[]; total: number; maxFiles: number; maxFileBytes: number; extensions: string[]; canChange: boolean };
 
 type Progress = { key: number; name: string; state: "uploading" | "failed"; message?: string };
 
@@ -188,6 +191,10 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
 
   if (!canRead) return null;
 
+  // Add files and Delete are offered only when the user holds the write permission and the server says this record may be changed by
+  // them (critic p11 round 4: a form read-only for a user offered both); until the list has loaded, neither is.
+  const writable = canWrite && list?.canChange === true;
+
   const maxBytes = list?.maxFileBytes ?? 20 * 1024 * 1024;
   const extensions = list?.extensions ?? [];
   const size = (bytes: number) =>
@@ -229,7 +236,7 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
   }
 
   async function add(files: File[]) {
-    if (!canWrite || files.length === 0) return;
+    if (!writable || files.length === 0) return;
     setAnnounce("");
     const entries = files.map((file) => ({ file, key: ++counter.current }));
     const first: Progress[] = [];
@@ -264,7 +271,7 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
   }
 
   function onDrag(event: DragEvent, entering: boolean | null) {
-    if (!canWrite || !event.dataTransfer?.types.includes("Files")) return;
+    if (!writable || !event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
     if (entering === true) depth.current++;
     if (entering === false) depth.current = Math.max(0, depth.current - 1);
@@ -272,7 +279,7 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
   }
 
   function onDrop(event: DragEvent) {
-    if (!canWrite || !event.dataTransfer?.types.includes("Files")) return;
+    if (!writable || !event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
     depth.current = 0;
     setDragging(false);
@@ -317,7 +324,7 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
     >
       <div className="attachments-head">
         <h3 id={headingId}>{t("attachments.title", { count: list?.total ?? 0 })}</h3>
-        {canWrite && (
+        {writable && (
           <>
             <button type="button" className="button" onClick={() => input.current?.click()}>
               {t("attachments.add")}
@@ -339,7 +346,12 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
           </>
         )}
       </div>
-      {canWrite && <p className="muted attachments-hint">{t("attachments.hint", { megabytes: Math.floor(maxBytes / (1024 * 1024)) })}</p>}
+      {writable && <p className="muted attachments-hint">{t("attachments.hint", { megabytes: Math.floor(maxBytes / (1024 * 1024)) })}</p>}
+      {canWrite && list && !list.canChange && (
+        <p className="muted attachments-hint" data-testid="attachments-read-only">
+          {t("attachments.readOnly")}
+        </p>
+      )}
       {dragging && (
         <div className="attachments-drop" role="presentation">
           {t("attachments.drop")}
@@ -412,7 +424,7 @@ export function AttachmentsSection({ recordType, recordId, canRead, canWrite }: 
                   <a className="button" href={attachmentUrl(recordType, file.id)} download={file.name} aria-label={t("attachments.downloadFile", { name: file.name })}>
                     {t("attachments.download")}
                   </a>
-                  {canWrite && (
+                  {writable && (
                     <button
                       type="button"
                       className="button"
