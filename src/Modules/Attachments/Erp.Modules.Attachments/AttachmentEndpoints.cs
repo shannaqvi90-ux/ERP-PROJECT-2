@@ -119,7 +119,6 @@ public static class AttachmentEndpoints
             group.MapDelete(root + "/files/{id:guid}", (Guid id, AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, HttpContext http, CancellationToken ct) => DeleteAsync(record, id, db, store, tenant, http, ct))
                 .WithName(baseName + ".delete")
                 .WithSummary($"Remove one file (id is the file) of a record of kind {record.Table}; its bytes are removed with it and the removal stays in the audit trail. Deleting a file that is not there (already removed, or never there) answers 204 as well. Refused (403) where the caller may not change the record (a role held in another company, a user limited to some branches of a record every branch shares).")
-                .ProducesProblem(StatusCodes.Status403Forbidden)
                 .Surface(SurfaceKind.File)
                 .RequirePermission(record.WritePermission);
         }
