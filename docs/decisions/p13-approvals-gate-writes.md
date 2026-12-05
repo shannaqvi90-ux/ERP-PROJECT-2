@@ -145,3 +145,9 @@ field documented as a reference to a kind of record plus own writes by a second 
 tenant, nor (B) a ControlFor/Shape that keeps each character's kind. Product, test and gate code
 are unchanged, so the attack was not re-run (fixer 1's run: 4 min 46 s, 596 s processor time,
 load 0.4, same failures). No product, test or gate change made.
+
+### Round 2, fixer 5 (2026-12-05)
+
+Same state as fixer 4: integration branch 971631d4 (merged), piece/p00-foundation 98745f14 without
+(A) or (B). No product, test or gate change; the attack was not re-run on identical code. Round 2's
+five fixes are spent; p13 waits for p00 to integrate (A) and (B).
