@@ -70,6 +70,103 @@ async function measureGrid(page: Page) {
         });
 }
 
+/**
+ * Something drawn over the text of a field: a point of the field's text area (its box less its
+ * border and padding) where the topmost element is not the field but something inside the field's
+ * own wrapper (an icon button, a clear mark). Critic p18 round 7: in Arabic the date field's calendar
+ * button sat on the day's first digit in every date field.
+ */
+async function coveredFields(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const found: string[] = [];
+    for (const field of document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")) {
+      if (field instanceof HTMLInputElement && ["checkbox", "radio", "hidden", "range", "color", "file"].includes(field.type)) continue;
+      const box = field.getBoundingClientRect();
+      const style = getComputedStyle(field);
+      if (box.width === 0 || box.height === 0 || style.visibility === "hidden" || field.closest("[aria-hidden=true]")) continue;
+      if (box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth) continue;
+      const px = (v: string) => Number.parseFloat(v) || 0;
+      const from = box.left + px(style.borderLeftWidth) + px(style.paddingLeft);
+      const to = box.right - px(style.borderRightWidth) - px(style.paddingRight);
+      const y = box.top + box.height / 2;
+      const wrapper = field.parentElement;
+      for (let x = from + 1; x < to - 1; x += 3) {
+        const hit = document.elementFromPoint(x, y);
+        if (!hit || hit === field || !wrapper || !wrapper.contains(hit)) continue;
+        const name = field.getAttribute("aria-label") || field.getAttribute("name") || field.closest("label")?.textContent?.trim().slice(0, 30) || field.className;
+        found.push(`${location.pathname} ${field.tagName.toLowerCase()} "${name}": ${hit.tagName.toLowerCase()}.${(hit as HTMLElement).className?.toString() ?? ""} drawn over its text at x=${Math.round(x)} (text area ${Math.round(from)}-${Math.round(to)})`);
+        break;
+      }
+    }
+    return found;
+  });
+}
+
+/**
+ * Words of an Arabic screen left in English: visible text outside the data (list cells, field values,
+ * anything marked translate="no" as a name or a code) with a Latin word of three letters or more and
+ * no Arabic letter, and the placeholders, names and titles of the controls. Codes in capitals (AED,
+ * TRN), e-mail and web addresses and the product's own name are not words to translate.
+ */
+async function englishLabels(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const arabic = /[\u0600-\u06FF]/;
+    const word = (text: string) =>
+      text
+        .replace(/\S+@\S+|https?:\/\/\S+|\b[\w.-]+\.(?:example|com|ae|org|net)\b/g, " ")
+        .split(/[^A-Za-z]+/)
+        .find((w) => w.length >= 3 && w !== w.toUpperCase() && w !== "Bizora");
+    const visible = (el: Element) => {
+      const box = el.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden" && !el.closest("[aria-hidden=true]");
+    };
+    // Data: list cells, field values, names isolated as typed (bdi), codes and keys, and anything marked as a name
+    // (translate="no") or as written in another language (lang="en": the language switch naming English, a name in English).
+    const data = "td, [role=gridcell], input, textarea, select, option, code, kbd, bdi, [translate=no], script, style, noscript";
+    const otherLanguage = (el: Element) => {
+      const marked = el.closest("[lang]");
+      return !!marked && marked !== document.documentElement && !marked.getAttribute("lang")!.startsWith("ar");
+    };
+    const chord = /^(?:(?:Alt|Ctrl|Shift|Meta|Cmd|Option)\+)+\S+$/;
+    const found = new Set<string>();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = (node.textContent ?? "").trim();
+      const parent = node.parentElement;
+      if (!text || !parent || parent.closest(data) || otherLanguage(parent) || !visible(parent) || arabic.test(text) || chord.test(text)) continue;
+      const w = word(text);
+      if (w) found.add(`${location.pathname} ${parent.tagName.toLowerCase()}${parent.className ? "." + parent.className.toString().split(" ")[0] : ""}: "${text.slice(0, 50)}"`);
+    }
+    for (const el of document.querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title]")) {
+      if (!visible(el) || el.closest("[translate=no]") || otherLanguage(el)) continue;
+      for (const attr of ["placeholder", "aria-label", "title"]) {
+        const text = el.getAttribute(attr);
+        if (!text || arabic.test(text) || chord.test(text.trim())) continue;
+        // A title that repeats a value of the data (a cut cell, a name) belongs to the data.
+        if (attr === "title" && (el.closest("td, [role=gridcell], input") || el.textContent?.trim() === text.trim())) continue;
+        if (word(text)) found.add(`${location.pathname} ${el.tagName.toLowerCase()}[${attr}]: "${text.slice(0, 50)}"`);
+      }
+    }
+    return [...found];
+  });
+}
+
+/** The navigation's screens (every link in the side bar but home). */
+async function navigationPaths(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLAnchorElement>("nav a[href^='/']")].map((a) => a.getAttribute("href")!))].filter((h) => h !== "/"));
+}
+
+/** Every tab of the open record's form, one after the other, running the check on each. */
+async function eachFormTab(page: Page, check: (where: string) => Promise<void>) {
+  const tabs = page.locator(".record-form [role=tab], .record-panel [role=tab]");
+  const count = await tabs.count();
+  for (let i = 0; i < count; i++) {
+    await tabs.nth(i).click();
+    await page.waitForTimeout(250);
+    await check(`tab ${i + 1}`);
+  }
+}
+
 test.describe("design system", () => {
   test("is dark (direction G) until a theme is chosen, whatever colour the system prefers, then keeps the choice across a reload", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
@@ -206,6 +303,7 @@ test.describe("design system", () => {
         const paths = await page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLAnchorElement>("nav a[href^='/']")].map((a) => a.getAttribute("href")!))].filter((h) => h !== "/"));
         expect(paths.length, "the navigation names lists").toBeGreaterThan(3);
         const cutAt: string[] = [];
+        const sideways: string[] = [];
         let lists = 0;
         for (const path of paths) {
           await page.locator(`nav a[href="${path}"]`).first().click();
@@ -221,9 +319,13 @@ test.describe("design system", () => {
             report = await measureGrid(page);
           }
           for (const c of report.cut) cutAt.push(`${path}: ${c}`);
+          // Critic p18 round 7: at 1366px four Arabic settings lists and two English ones scrolled sideways while a
+          // one-digit column held 8rem. The columns give up what they do not need before the list scrolls.
+          if (report.scroll || report.outside) sideways.push(`${path}: the list is ${report.frameWidth}px wide and scrolls sideways (last column ${report.lastColumn})`);
         }
         expect(lists, "lists measured").toBeGreaterThan(3);
         expect(cutAt, `cut cells in the first 25 rows of every list at ${width}px (a column must be as wide as its widest value)`).toEqual([]);
+        expect(sideways, `lists that scroll sideways at ${width}px`).toEqual([]);
       });
     }
   }
@@ -285,6 +387,97 @@ test.describe("design system", () => {
       });
     }
   }
+
+
+  // Critic p18 round 7: in Arabic the kernel date field's calendar button was drawn over the day's first digit
+  // (the rate form, every list's date-range filter, form dates). Every field of every screen, of an open record
+  // (each of its tabs), of a new record and of a date column's filter is checked, in both languages.
+  for (const language of ["ar", "en"] as const) {
+    test(`no icon is drawn over the text of a field on any screen, record, new record or date filter, in ${language}`, async ({ page }) => {
+      test.setTimeout(300_000);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await freshStart(page, language);
+      await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+      await expect(page.locator("nav").first()).toBeVisible();
+      const covered: string[] = [];
+      const check = async (where: string) => { for (const c of await coveredFields(page)) covered.push(`${where}: ${c}`); };
+      let dateFields = 0;
+      const countDates = async () => { dateFields += await page.locator(".date-input input:visible").count(); };
+      for (const path of await navigationPaths(page)) {
+        await page.locator(`nav a[href="${path}"]`).first().click();
+        await page.waitForTimeout(400);
+        await check(path);
+        const rows = page.locator("table[role=grid] tbody tr.list-row");
+        if (!(await rows.first().isVisible({ timeout: 3000 }).catch(() => false))) continue;
+        // A date column's filter: its two date fields.
+        const heads = page.locator("table[role=grid] th[data-column]");
+        for (let i = 0, n = await heads.count(); i < n; i++) {
+          const menu = heads.nth(i).locator(".list-colmenu");
+          if (!(await menu.count())) continue;
+          await menu.click();
+          const filter = page.locator(".list-menuitem").filter({ hasText: language === "ar" ? "تصفية" : "Filter" }).first();
+          if (await filter.isVisible().catch(() => false)) {
+            await filter.click();
+            await page.waitForTimeout(200);
+            if (await page.locator(".list-range .date-input").first().isVisible().catch(() => false)) {
+              await page.locator(".list-range .date-input input").first().fill(language === "ar" ? "24/12/2026" : "24/12/2026");
+              await countDates();
+              await check(`${path} date filter`);
+              await page.keyboard.press("Escape");
+              break;
+            }
+          }
+          await page.keyboard.press("Escape");
+        }
+        await rows.first().click();
+        await page.waitForTimeout(600);
+        await countDates();
+        await check(`${path} record`);
+        await eachFormTab(page, async (tab) => { await countDates(); await check(`${path} record ${tab}`); });
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(200);
+      }
+      // A new exchange rate: its date field is filled with today's date.
+      await page.goto("/currency/rates");
+      await expect(page.locator("table[role=grid] tbody tr").first()).toBeVisible();
+      await page.keyboard.press("Alt+n");
+      await page.waitForTimeout(600);
+      await countDates();
+      await check("/currency/rates new rate");
+      expect(dateFields, "date fields seen (the rate form and the date filters at least)").toBeGreaterThan(1);
+      expect(covered, "fields with something drawn over their text").toEqual([]);
+    });
+  }
+
+  // The lead's promo recording (serial-27d): in Arabic the contact panel's tabs were in English. Every screen of
+  // the navigation, the record each list opens (every tab of it) and the palette are read for words left in English.
+  test("in Arabic no label, tab, heading, placeholder or button on any screen or open record is left in English", async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await freshStart(page, "ar");
+    await signIn(page, users.adminArabic);
+    await expect(page.locator("nav").first()).toBeVisible();
+    const english: string[] = [];
+    const check = async (where: string) => { for (const e of await englishLabels(page)) english.push(`${where}: ${e}`); };
+    await check("home");
+    let records = 0;
+    for (const path of await navigationPaths(page)) {
+      await page.locator(`nav a[href="${path}"]`).first().click();
+      await page.waitForTimeout(500);
+      await check(path);
+      const rows = page.locator("table[role=grid] tbody tr.list-row");
+      if (!(await rows.first().isVisible({ timeout: 3000 }).catch(() => false))) continue;
+      await rows.first().click();
+      await page.waitForTimeout(700);
+      records++;
+      await check(`${path} record`);
+      await eachFormTab(page, (tab) => check(`${path} record ${tab}`));
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+    }
+    expect(records, "records opened").toBeGreaterThan(3);
+    expect([...new Set(english)], "words left in English on Arabic screens").toEqual([]);
+  });
 
   test("every control of a form is reachable by Tab: the section tabs and the calendar button are not skipped", async ({ page }) => {
     await freshStart(page, "en");

@@ -37,7 +37,7 @@ import {
 import { ColumnChooser, ConfirmDialog, FilterEditor, Popover, SaveViewDialog, ViewsMenu, ViewTabs, type ViewChoice } from "./parts";
 import { FilterByFieldContext, FilterByWordContext } from "./filterByField";
 import { formFloor, openingShare, readShare, recordShare, shareAfterKey, shareForList, shareFromPointer, shareToFit, splitterWidth, toggledShare, widenChord, writeShare } from "./recordWidth";
-import { moreColumnRem, shownColumns } from "./columnFit";
+import { fitColumns, moreColumnRem, shownColumns } from "./columnFit";
 import { useListRows } from "./useListRows";
 import "./lists.css";
 import "../forms/forms.css";
@@ -586,6 +586,27 @@ export function ListView(props: ListViewProps) {
     return Math.max(minimumWidth(c, label), choiceRoom, Math.max(headNeeds[headNeedKey(c.key, label)] ?? 0, fixedShape(c.type) || !recordOpen ? headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0 : 0) / rem);
   };
   const minimums = visible.map(columnMinimum);
+  // A column's type minimum (10rem for text, 6.5rem for a number) is a guess made before anything
+  // is measured. Where the guesses together are wider than the frame, the list would scroll
+  // sideways while a column holding one digit kept 8rem (critic p18 round 7: four Arabic settings
+  // lists and two English ones scrolled sideways at 1366px, and Document numbering's last column
+  // was cut by the frame). Then each column gives up the part of its guess its header and its
+  // values do not need, evenly, until the columns fit the frame. A value cut by that is measured
+  // (the effect above) and its column asks for exactly the room it lacks, so nothing stays cut.
+  const fittedMinimums = recordOpen
+    ? minimums
+    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0);
+  const fittedMinimum = (c: ListColumn) => {
+    const i = visible.indexOf(c);
+    return i >= 0 ? fittedMinimums[i]! : columnMinimum(c);
+  };
+  /** What a column cannot give up: its header (as estimated, or as measured), its longest choice and
+   * the values measured on screen; never less than the narrowest column of any type. */
+  function tightMinimum(c: ListColumn): number {
+    const label = t(c.labelKey);
+    const choiceRoom = c.type === "choice" ? Math.min(16, Math.max(0, ...c.choices.map((ch) => [...t(ch.labelKey)].length)) * 0.56 + 1.75) : 0;
+    return Math.max(4, headerMinimum(label), choiceRoom, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+  }
   // What the list needs to show every visible column whole: the selection column, the columns and
   // the frame's border and vertical scroll bar.
   const listNeed = (selectColumnRem + minimums.reduce((sum, m) => sum + m, 0)) * rem + frameChrome;
@@ -986,11 +1007,11 @@ export function ListView(props: ListViewProps) {
     : [];
   const viewName = current?.view ? (viewChoices.find((c) => c.id === current.view)?.label ?? t("lists.views.standard")) : t("lists.views.standard");
 
-  const columnSize = (c: ListColumn): string => (resized[c.key] ? `${resized[c.key]! / rem}rem` : `minmax(${columnMinimum(c)}rem, ${columnWidth(c).share}fr)`);
+  const columnSize = (c: ListColumn): string => (resized[c.key] ? `${resized[c.key]! / rem}rem` : `minmax(${fittedMinimum(c)}rem, ${columnWidth(c).share}fr)`);
   const columnsTemplate = `${selectColumnRem}rem ${shown.map(columnSize).join(" ")}${waiting.length ? ` ${moreColumnRem}rem` : ""}`;
   // Every row and the header share one width (the columns' minimums, or the grid's when wider),
   // so a long value in one row never widens that row's columns: cells cut long text instead.
-  const rowMinWidth = `${selectColumnRem + shown.reduce((sum, c) => sum + (resized[c.key] ? resized[c.key]! / rem : columnMinimum(c)), 0) + (waiting.length ? moreColumnRem : 0)}rem`;
+  const rowMinWidth = `${selectColumnRem + shown.reduce((sum, c) => sum + (resized[c.key] ? resized[c.key]! / rem : fittedMinimum(c)), 0) + (waiting.length ? moreColumnRem : 0)}rem`;
   // On paper the columns share the page's width by their shares alone, with no selection column
   // and no minimum, and long values wrap (lists.css, @media print): an A4 page is narrower than the
   // columns' screen minimums, and the last column (Roles, in Arabic the leftmost) fell off the page
