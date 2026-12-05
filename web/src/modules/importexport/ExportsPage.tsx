@@ -163,15 +163,21 @@ export function ExportsPage() {
                     return <span className={`ie-status ie-status-${shown}`}>{t(`importexport.exports.status.${shown}`)}</span>;
                   })()}
                   {e.status === "failed" && e.failure && <span className="ie-failure"> {e.failure}</span>}
-                  {progress[e.id]?.running && (
-                    <span className="ie-progress" data-testid="export-progress">
-                      <progress max={100} value={progress[e.id].percent} aria-label={t("importexport.exports.progress", { percent: format.number(progress[e.id].percent) })} />{" "}
-                      <span>
-                        {t("importexport.exports.progress", { percent: format.number(progress[e.id].percent) })}
-                        {(language === "ar" ? progress[e.id].ar : progress[e.id].en) && ` · ${language === "ar" ? progress[e.id].ar : progress[e.id].en}`}
+                  {(() => {
+                    const p = progress[e.id];
+                    if (!p?.running) return null;
+                    const line = language === "ar" ? p.ar : p.en;
+                    const label = t("importexport.exports.progress", { percent: format.number(p.percent) });
+                    return (
+                      <span className="ie-progress" data-testid="export-progress">
+                        <progress max={100} value={p.percent} aria-label={label} />{" "}
+                        <span>
+                          {label}
+                          {line && ` · ${line}`}
+                        </span>
                       </span>
-                    </span>
-                  )}
+                    );
+                  })()}
                 </td>
                 <td>
                   {e.status === "succeeded" || e.status === "expired"
