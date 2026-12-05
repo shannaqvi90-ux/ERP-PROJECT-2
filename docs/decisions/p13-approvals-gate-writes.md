@@ -129,3 +129,10 @@ load 2 to 7; its own share is estimated at about 600 s of processor time per ver
 - (A) cannot be met in p13 either: `recordId` is the generic record-reference contract (renaming it to
   match a table would break the approvable-record contract), and the rule that nobody approves their
   own request stays.
+
+## Round 2, fixer 3 (serial-28): still blocked on p00, no code change
+
+- Checked on 2026-12-05: the integration branch is still 971631d4 (already merged into the piece), and
+  p00's branch head is still 98745f14 (r25, not integrated, without (A) or (B)). Product, test and
+  gate code are the same as in fixer 1's 596 s attack run, so it was not re-run. The lead's constraint
+  keeps p00's G1 machinery (TenantActivity, ControlCorpus/ControlFor, NonInterference) out of this piece's hands.
