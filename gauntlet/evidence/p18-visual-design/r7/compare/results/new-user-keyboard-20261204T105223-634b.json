@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "run_id": "new-user-keyboard-20261204T105223-634b",
+  "instrument": 12,
+  "task": "new-user-keyboard",
+  "task_title": "Start a new record from the home screen by keyboard only (new user)",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Without touching the mouse, open an empty form for a new user, ready to type the first field.",
+  "done_when": "An empty new-user form is on screen and no step used the mouse.",
+  "started_at": "2026-12-04T10:52:24.023Z",
+  "finished_at": "2026-12-04T10:52:48.982Z",
+  "environment": {
+    "base_url": "http://localhost:21850",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 3,
+    "keystrokes": 8,
+    "clicks": 0,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 2,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 0.305,
+    "system_wait_seconds": 0.041,
+    "human_seconds": 3.99,
+    "human_plus_wait_seconds": 4.031,
+    "klm_operator_counts": {
+      "K": 8,
+      "P": 0,
+      "B": 0,
+      "H": 1,
+      "M": 1
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "key",
+      "label": "command palette",
+      "keystrokes": 2,
+      "at": 0.001,
+      "took": 0.054,
+      "chord": "Control+k",
+      "screen": "/",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "type",
+      "label": "action search",
+      "keystrokes": 5,
+      "at": 0.061,
+      "took": 0.139,
+      "text": "new u",
+      "same_field": false,
+      "screen": "/",
+      "chain": true
+    },
+    {
+      "n": 3,
+      "kind": "key",
+      "label": "start",
+      "keystrokes": 1,
+      "at": 0.21,
+      "took": 0.062,
+      "chord": "Enter",
+      "screen": "/",
+      "chain": true
+    }
+  ],
+  "waits": [
+    {
+      "label": "palette open",
+      "at": 0.056,
+      "seconds": 0.005
+    },
+    {
+      "label": "New user first",
+      "at": 0.201,
+      "seconds": 0.008
+    },
+    {
+      "label": "new user form",
+      "at": 0.273,
+      "seconds": 0.028
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "1b060013c27f80cb.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p18-visual-design/r7/compare/blind/shots/1b060013c27f80cb.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "a86ad6f1eca6242d.jpg",
+      "at": 0.305,
+      "path": "../../evidence-staging/p18-visual-design/r7/compare/blind/shots/a86ad6f1eca6242d.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "url": "/identity/users/new",
+      "focus": "email",
+      "value": ""
+    }
+  },
+  "path_notes": "goTo: G > U > Alt+N | navigation: Alt+M > Down > Down > Enter > Alt+N | palette: Ctrl+K > \"new u\" > Enter",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/new-user-keyboard.mjs",
+    "sha256": "02ab7b8b45358ce4eebfe199c57f36cc3e87fa6295d18880d3f07469316e63b9"
+  },
+  "task_notes": "Proposed by the p04 critic, round 7: \"every action reachable without a mouse\" and \"open any action by typing\". Every step must be a key or key chord.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/",
+    "query": "",
+    "fragment": "",
+    "fields": 0,
+    "filled": [],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 1,
+      "longest_pause_seconds": 0.001,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.003,
+      "verified": true
+    },
+    {
+      "requests": 1,
+      "longest_pause_seconds": 0.001,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.003,
+      "verified": true,
+      "gap_seconds": 0.072
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 3,
+    "first": [
+      "GET /api/identity/companies (fetch)",
+      "GET /api/identity/companies (fetch)",
+      "GET /api/tenancy/workplace (fetch)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "14f11b676918533e",
+    "elements": 323
+  },
+  "screen_after_verify": {
+    "sha256": "14f11b676918533e",
+    "elements": 323,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 0,
+    "requests": 1,
+    "longest_pause_seconds": 0.001,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.034
+  },
+  "set_up_writes_waited": 0,
+  "screen_changes": {
+    "judged": 17,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 0.371,
+      "by_step": 3,
+      "chain": [
+        "the answer to GET /api/lists/identity.users/views after 0.048 s",
+        "a task the page's own task posted",
+        "a task the page's own task posted",
+        "the answer to GET /api/identity/companies after 0.027 s"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "palette",
+  "best_path_per_metric": {
+    "steps": "goTo",
+    "keystrokes": "goTo",
+    "machine_seconds": "palette",
+    "human_seconds": "palette",
+    "human_plus_wait_seconds": "palette"
+  },
+  "counts_path": "palette",
+  "variants": [
+    {
+      "id": "goTo",
+      "path": "G > U > Alt+N",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 3,
+        "keystrokes": 4,
+        "clicks": 0,
+        "scrolls": 0,
+        "field_entries": 0,
+        "key_chords": 3,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.416,
+        "system_wait_seconds": 0.18,
+        "human_seconds": 5.57,
+        "human_plus_wait_seconds": 5.75,
+        "klm_operator_counts": {
+          "K": 4,
+          "P": 0,
+          "B": 0,
+          "H": 1,
+          "M": 3
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "key",
+          "label": "go to",
+          "keystrokes": 1,
+          "at": 0.001,
+          "took": 0.023,
+          "chord": "g",
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "key",
+          "label": "Users",
+          "keystrokes": 1,
+          "at": 0.028,
+          "took": 0.055,
+          "chord": "u",
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "key",
+          "label": "new user",
+          "keystrokes": 2,
+          "at": 0.256,
+          "took": 0.153,
+          "chord": "Alt+n",
+          "screen": "/identity/users",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "go-to keys shown",
+          "at": 0.024,
+          "seconds": 0.004
+        },
+        {
+          "label": "users list",
+          "at": 0.084,
+          "seconds": 0.172
+        },
+        {
+          "label": "new user form",
+          "at": 0.41,
+          "seconds": 0.004
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "/identity/users/new",
+          "focus": "email",
+          "value": ""
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/",
+        "query": "",
+        "fragment": "",
+        "fields": 0,
+        "filled": [],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true
+        },
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true,
+          "gap_seconds": 0.07
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "6922df718ca20888",
+        "elements": 813
+      },
+      "screen_after_verify": {
+        "sha256": "6922df718ca20888",
+        "elements": 813,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 0,
+        "requests": 1,
+        "longest_pause_seconds": 0.001,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.041
+      },
+      "set_up_writes_waited": 0,
+      "screen_changes": {
+        "judged": 8,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.383,
+          "by_step": 3,
+          "chain": [
+            "input of step 3",
+            "the answer to GET /api/identity/companies after 0.055 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "navigation",
+      "path": "Alt+M > Down > Down > Enter > Alt+N",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 5,
+        "keystrokes": 7,
+        "clicks": 0,
+        "scrolls": 0,
+        "field_entries": 0,
+        "key_chords": 5,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.42,
+        "system_wait_seconds": 0.222,
+        "human_seconds": 6.41,
+        "human_plus_wait_seconds": 6.632,
+        "klm_operator_counts": {
+          "K": 7,
+          "P": 0,
+          "B": 0,
+          "H": 1,
+          "M": 3
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "key",
+          "label": "navigation pane",
+          "keystrokes": 2,
+          "at": 0.001,
+          "took": 0.008,
+          "chord": "Alt+m",
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "key",
+          "label": "next entry",
+          "keystrokes": 1,
+          "at": 0.009,
+          "took": 0.005,
+          "chord": "ArrowDown",
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "key",
+          "label": "next entry",
+          "keystrokes": 1,
+          "at": 0.014,
+          "took": 0.003,
+          "chord": "ArrowDown",
+          "screen": "/",
+          "chain": true
+        },
+        {
+          "n": 4,
+          "kind": "key",
+          "label": "open",
+          "keystrokes": 1,
+          "at": 0.019,
+          "took": 0.048,
+          "chord": "Enter",
+          "screen": "/",
+          "chain": true
+        },
+        {
+          "n": 5,
+          "kind": "key",
+          "label": "new user",
+          "keystrokes": 2,
+          "at": 0.259,
+          "took": 0.122,
+          "chord": "Alt+n",
+          "screen": "/identity/users",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Users entry focused",
+          "at": 0.018,
+          "seconds": 0.001
+        },
+        {
+          "label": "users list",
+          "at": 0.069,
+          "seconds": 0.189
+        },
+        {
+          "label": "new user form",
+          "at": 0.383,
+          "seconds": 0.032
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "/identity/users/new",
+          "focus": "email",
+          "value": ""
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/",
+        "query": "",
+        "fragment": "",
+        "fields": 0,
+        "filled": [],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true
+        },
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true,
+          "gap_seconds": 0.069
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "6922df718ca20888",
+        "elements": 813
+      },
+      "screen_after_verify": {
+        "sha256": "6922df718ca20888",
+        "elements": 813,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 0,
+        "requests": 1,
+        "longest_pause_seconds": 0.001,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.037
+      },
+      "set_up_writes_waited": 0,
+      "screen_changes": {
+        "judged": 10,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.385,
+          "by_step": 5,
+          "chain": [
+            "input of step 5",
+            "the answer to GET /api/identity/companies after 0.055 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "palette",
+      "path": "Ctrl+K > \"new u\" > Enter",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 3,
+        "keystrokes": 8,
+        "clicks": 0,
+        "scrolls": 0,
+        "field_entries": 1,
+        "key_chords": 2,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 0.305,
+        "system_wait_seconds": 0.041,
+        "human_seconds": 3.99,
+        "human_plus_wait_seconds": 4.031,
+        "klm_operator_counts": {
+          "K": 8,
+          "P": 0,
+          "B": 0,
+          "H": 1,
+          "M": 1
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "key",
+          "label": "command palette",
+          "keystrokes": 2,
+          "at": 0.001,
+          "took": 0.054,
+          "chord": "Control+k",
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "action search",
+          "keystrokes": 5,
+          "at": 0.061,
+          "took": 0.139,
+          "text": "new u",
+          "same_field": false,
+          "screen": "/",
+          "chain": true
+        },
+        {
+          "n": 3,
+          "kind": "key",
+          "label": "start",
+          "keystrokes": 1,
+          "at": 0.21,
+          "took": 0.062,
+          "chord": "Enter",
+          "screen": "/",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "palette open",
+          "at": 0.056,
+          "seconds": 0.005
+        },
+        {
+          "label": "New user first",
+          "at": 0.201,
+          "seconds": 0.008
+        },
+        {
+          "label": "new user form",
+          "at": 0.273,
+          "seconds": 0.028
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "/identity/users/new",
+          "focus": "email",
+          "value": ""
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/",
+        "query": "",
+        "fragment": "",
+        "fields": 0,
+        "filled": [],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true
+        },
+        {
+          "requests": 1,
+          "longest_pause_seconds": 0.001,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.003,
+          "verified": true,
+          "gap_seconds": 0.072
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 3,
+        "first": [
+          "GET /api/identity/companies (fetch)",
+          "GET /api/identity/companies (fetch)",
+          "GET /api/tenancy/workplace (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "14f11b676918533e",
+        "elements": 323
+      },
+      "screen_after_verify": {
+        "sha256": "14f11b676918533e",
+        "elements": 323,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 0,
+        "requests": 1,
+        "longest_pause_seconds": 0.001,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.034
+      },
+      "set_up_writes_waited": 0,
+      "screen_changes": {
+        "judged": 17,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 0.371,
+          "by_step": 3,
+          "chain": [
+            "the answer to GET /api/lists/identity.users/views after 0.048 s",
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "the answer to GET /api/identity/companies after 0.027 s"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}

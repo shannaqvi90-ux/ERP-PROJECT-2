@@ -1,0 +1,26 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-05T23:23:49.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+attach-file              odoo  verified  steps 3  keys 0  machine 0.257s  human 6.8s  human+wait 6.873s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135057-1ff9.json
+attach-file              odoo  verified  steps 3  keys 0  machine 0.233s  human 6.8s  human+wait 6.865s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135120-5b33.json
+attach-file              odoo  verified  steps 3  keys 0  machine 0.238s  human 6.8s  human+wait 6.862s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135141-dd07.json
+attach-file              ours  verified  steps 2  keys 0  machine 0.118s  human 4.15s  human+wait 4.191s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135204-752c.json
+attach-file              ours  verified  steps 2  keys 0  machine 0.101s  human 4.15s  human+wait 4.182s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135209-3610.json
+attach-file              ours  verified  steps 2  keys 0  machine 0.101s  human 4.15s  human+wait 4.18s  -> ../../evidence-staging/p11-attachments/r4/compare/results/attach-file-20261204T135215-35dd.json
+attach-file              verdict win
+attach-file              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+open-attached-file       odoo  verified  steps 2  keys 0  machine 0.247s  human 5.3s  human+wait 5.313s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135221-1ffa.json
+open-attached-file       odoo  verified  steps 2  keys 0  machine 0.235s  human 5.3s  human+wait 5.312s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135242-ab2c.json
+open-attached-file       odoo  verified  steps 2  keys 0  machine 0.197s  human 5.3s  human+wait 5.316s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135303-2289.json
+open-attached-file       ours  verified  steps 1  keys 0  machine 0.077s  human 2.65s  human+wait 2.657s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135324-0b1a.json
+open-attached-file       ours  verified  steps 1  keys 0  machine 0.072s  human 2.65s  human+wait 2.656s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135329-509c.json
+open-attached-file       ours  verified  steps 1  keys 0  machine 0.078s  human 2.65s  human+wait 2.654s  -> ../../evidence-staging/p11-attachments/r4/compare/results/open-attached-file-20261204T135333-c037.json
+open-attached-file       verdict win
+open-attached-file       left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p11-attachments/r4/compare/blind/review.html
+output: ../../../../evidence-staging/p11-attachments/r4/compare

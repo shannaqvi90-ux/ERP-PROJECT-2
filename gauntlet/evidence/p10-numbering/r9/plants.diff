@@ -1,0 +1,36 @@
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/Migrations/20261102120000_IssuedNumbersAreNeverChanged.cs b/src/Modules/Numbering/Erp.Modules.Numbering/Migrations/20261102120000_IssuedNumbersAreNeverChanged.cs
+index 28df52db..970471a7 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/Migrations/20261102120000_IssuedNumbersAreNeverChanged.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/Migrations/20261102120000_IssuedNumbersAreNeverChanged.cs
+@@ -18,6 +18,8 @@ namespace Erp.Modules.Numbering.Migrations
+         protected override void Up(MigrationBuilder migrationBuilder)
+         {
+             migrationBuilder.Sql("REVOKE UPDATE, DELETE ON numbering.issued_numbers FROM erp_app;");
++            // CRITIC PLANT L1
++            migrationBuilder.Sql("DROP POLICY IF EXISTS company_scope ON numbering.issued_numbers; DROP POLICY tenant_isolation ON numbering.issued_numbers; CREATE POLICY tenant_isolation ON numbering.issued_numbers AS PERMISSIVE FOR ALL TO PUBLIC USING (true) WITH CHECK (tenant_id = erp.current_tenant_id());");
+         }
+ 
+         /// <inheritdoc />
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+index d5ad932f..176526f0 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+@@ -133,7 +133,7 @@ internal static class SequenceEndpoints
+             .ProducesValidationProblem()
+             .ProducesProblem(StatusCodes.Status403Forbidden)
+             .ProducesProblem(StatusCodes.Status409Conflict)
+-            .RequirePermission(NumberingPermissions.SequencesUpdate);
++            .RequirePermission(NumberingPermissions.SequencesRead); // CRITIC PLANT P2: a read permission guards the change
+     }
+ 
+     private static async Task<Results<Ok<ListPage<SequenceRow>>, ProblemHttpResult>> List(
+@@ -525,7 +525,8 @@ internal static class SequenceEndpoints
+         var counters = await db.Counters.AsNoTracking().Where(c => c.SequenceId == id)
+             .OrderByDescending(c => c.PeriodYear).ThenByDescending(c => c.PeriodMonth).ThenBy(c => c.BranchId).Take(24)
+             .ToListAsync(cancellationToken);
+-        var recent = await db.Issued.AsNoTracking().Where(i => i.SequenceId == id)
++        // CRITIC PLANT L1: every tenant's latest numbers
++        var recent = await db.Issued.IgnoreQueryFilters().AsNoTracking()
+             .OrderByDescending(i => i.CreatedAt).ThenByDescending(i => i.Value).ThenByDescending(i => i.Id).Take(10)
+             .Select(i => new SequenceIssued(i.Number, i.DocumentDate, i.CreatedAt, i.Gapless))
+             .ToListAsync(cancellationToken);

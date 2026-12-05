@@ -1,0 +1,29 @@
+Test run for /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.19]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.51]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.65]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:13.83]     Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [FAIL]
+[xUnit.net 00:00:13.83]       singleton Erp.Modules.Contacts.ContactTagCache.Last: a field that can be reassigned at any time (IReadOnlyList<String>). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+[xUnit.net 00:00:13.83]       Stack Trace:
+[xUnit.net 00:00:13.83]         /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/G1/G1ProcessStateTests.cs(40,0): at Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed()
+[xUnit.net 00:00:13.83]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.83]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.83]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:13.83]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:13.83]       Output:
+[xUnit.net 00:00:13.83]         789 types, 219 fields, 24 singleton services inspected, 298 endpoint delegates walked (8055 objects) to 78 closures; 5 framework singletons over product types; 267 roots walked to 3616 objects, 112 product types judged field by field; 37 reviewed findings
+[xUnit.net 00:00:13.96]   Finished:    Erp.Gates.Tests (ID = 'f85cd54f6f8676a9d9001052da491dd1bb41ca8716a47ef5934af6269dea0c58')
+  Failed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [519 ms]
+  Error Message:
+   singleton Erp.Modules.Contacts.ContactTagCache.Last: a field that can be reassigned at any time (IReadOnlyList<String>). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+  Stack Trace:
+  Standard Output Messages:
+ 789 types, 219 fields, 24 singleton services inspected, 298 endpoint delegates walked (8055 objects) to 78 closures; 5 framework singletons over product types; 267 roots walked to 3616 objects, 112 product types judged field by field; 37 reviewed findings
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 14.2720 Seconds

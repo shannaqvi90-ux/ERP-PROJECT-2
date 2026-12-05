@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+import { findChromium } from '/home/shan/critic/p11-attachments-r4/gauntlet/compare/lib/browser.mjs';
+const BASE = 'http://localhost:21150';
+const OUT = '/home/shan/evidence-staging/p11-attachments/r4/browser/';
+const email = process.argv[2] || 'admin@alnoor.example';
+const browser = await chromium.launch({ executablePath: findChromium() });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('response', r => { if (r.status() >= 500) errors.push(`${r.status()} ${r.url()}`); });
+await page.goto(BASE + '/?domain=alnoor.example');
+await page.waitForTimeout(1500);
+await page.screenshot({ path: OUT + 'signin.png' });
+console.log((await page.locator('input').evaluateAll(is => is.map(i => `${i.name}|${i.type}|${i.getAttribute('aria-label')}|${i.id}`))).join('\n'));
+await browser.close();

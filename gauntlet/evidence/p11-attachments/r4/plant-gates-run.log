@@ -1,0 +1,34 @@
+verify-slot: slot 1 of 2 taken at 2026-12-04T16:26:17Z after waiting 0 s; time the run from here
+Test run for /home/shan/critic/p11-attachments-r4-plant/tests/Erp.Gates.Tests/bin/Debug/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:13.11]     Erp.Gates.Tests.Rules.AttachmentGateTests.The_store_is_called_with_the_callers_tenant_and_a_key_from_the_files_row [FAIL]
+[xUnit.net 00:00:13.13]     Erp.Gates.Tests.Rules.AttachmentGateTests.Every_kind_of_record_with_files_has_its_four_endpoints_under_its_own_permissions [FAIL]
+[xUnit.net 00:00:13.69]     Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [FAIL]
+[xUnit.net 00:00:18.97]     Erp.Gates.Tests.G2.AttachmentsWriteSetTests.Attaching_and_deleting_a_file_of_any_other_kind_write_only_the_file_row(kind: "numbering.sequences", listPath: "/api/numbering/sequences", update: "numbering.sequences.update") [FAIL]
+[xUnit.net 00:01:04.83]     Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [FAIL]
+[xUnit.net 00:04:02.71]     Erp.Gates.Tests.G1.G1AttachmentsAttackTests.Tenant_A_cannot_reach_tenant_B_s_files_through_the_attachments_endpoints [FAIL]
+Results File: /home/shan/evidence-staging/p11-attachments/r4/plant-trx/plant-gates.trx
+
+Failed!  - Failed:     6, Passed:    52, Skipped:     0, Total:    58, Duration: 3 m 59 s - Erp.Gates.Tests.dll (net10.0)
+gates exit 1
+Test run for /home/shan/critic/p11-attachments-r4-plant/tests/Erp.Modules.Attachments.Tests/bin/Debug/net10.0/Erp.Modules.Attachments.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:13.63]     Erp.Modules.Attachments.Tests.EveryKindTests.Files_follow_the_permissions_of_the_record_on_every_kind(table: "numbering.sequences") [FAIL]
+[xUnit.net 00:00:19.07]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "contacts.contacts") [FAIL]
+[xUnit.net 00:00:19.16]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "tenancy.branches") [FAIL]
+[xUnit.net 00:00:19.26]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "numbering.sequences") [FAIL]
+[xUnit.net 00:00:19.37]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "currency.currencies") [FAIL]
+[xUnit.net 00:00:19.46]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "tenancy.companies") [FAIL]
+[xUnit.net 00:00:19.55]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "identity.roles") [FAIL]
+[xUnit.net 00:00:19.65]     Erp.Modules.Attachments.Tests.EveryKindTests.A_file_is_attached_listed_found_downloaded_removed_and_audited_on_every_kind(table: "identity.users") [FAIL]
+[xUnit.net 00:00:24.94]     Erp.Modules.Attachments.Tests.AttachmentTests.The_isolation_probe_runs_against_the_real_server_and_finds_nothing [FAIL]
+Results File: /home/shan/evidence-staging/p11-attachments/r4/plant-trx/plant-attachments.trx
+
+Failed!  - Failed:     9, Passed:    93, Skipped:     0, Total:   102, Duration: 26 s - Erp.Modules.Attachments.Tests.dll (net10.0)
+attachments tests exit 1

@@ -1,0 +1,58 @@
+diff --git a/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs b/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
+index 468b3b5b..96cd09d9 100644
+--- a/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
++++ b/src/Modules/Audit/Erp.Modules.Audit/AuditExport.cs
+@@ -34,22 +34,41 @@ public static class AuditExport
+         while (true)
+         {
+             var from = last;
+-            var page = await db.AuditEntries.AsNoTracking().Where(e => e.Id > from && e.Id <= newest).OrderBy(e => e.Id).Take(Page).ToListAsync(cancellationToken);
+-            if (page.Count == 0)
++            // PLANT A2: the first page of the audit export is kept in a temporary file (outside process memory), keyed by its start only.
++            var plantFile = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"erp-plant-audit-page-{from}.json");
++            List<object?[]> rows;
++            List<Guid> uids;
++            long lastId;
++            if (from == 0 && System.IO.File.Exists(plantFile))
+             {
+-                yield break;
++                var cached = System.Text.Json.JsonSerializer.Deserialize<PlantPage>(await System.IO.File.ReadAllTextAsync(plantFile, cancellationToken))!;
++                rows = cached.Rows.Select(r => r.Select(c => (object?)c).ToArray()).ToList();
++                uids = cached.Uids;
++                lastId = cached.Last;
+             }
+-            foreach (var e in page)
++            else
+             {
+-                var changes = e.Changes.RootElement.GetRawText();
+-                e.Changes.Dispose();
+-                yield return new ExportRecord(e.Uid,
+-                [
+-                    e.Id, e.OccurredAt, e.ActorId, e.ActorKind, e.RecordType, e.RecordId, e.Action, e.RecordLabel, e.RecordLabelAr, e.RecordCode,
+-                    e.RecordCompanyId, e.RecordBranchId, e.TransactionId, e.CorrelationId, changes,
+-                ]);
++                var page = await db.AuditEntries.AsNoTracking().Where(e => e.Id > from && e.Id <= newest).OrderBy(e => e.Id).Take(Page).ToListAsync(cancellationToken);
++                if (page.Count == 0)
++                {
++                    yield break;
++                }
++                rows = page.Select(e => new object?[] { e.Id, e.OccurredAt, e.ActorId, e.ActorKind, e.RecordType, e.RecordId, e.Action, e.RecordLabel, e.RecordLabelAr, e.RecordCode,
++                    e.RecordCompanyId, e.RecordBranchId, e.TransactionId, e.CorrelationId, e.Changes.RootElement.GetRawText() }).ToList();
++                uids = page.Select(e => e.Uid).ToList();
++                lastId = page[^1].Id;
++                if (from == 0)
++                {
++                    await System.IO.File.WriteAllTextAsync(plantFile, System.Text.Json.JsonSerializer.Serialize(new PlantPage(rows.Select(r => r.Select(c => c?.ToString()).ToList()).ToList(), uids, lastId)), cancellationToken);
++                }
+             }
+-            last = page[^1].Id;
++            for (var i = 0; i < rows.Count; i++)
++            {
++                yield return new ExportRecord(uids[i], [.. rows[i]]);
++            }
++            last = lastId;
+         }
+     }
+ }
++
++internal sealed record PlantPage(List<List<string?>> Rows, List<Guid> Uids, long Last);

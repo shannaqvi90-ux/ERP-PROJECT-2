@@ -1,0 +1,106 @@
+{
+  "piece": "p10-numbering",
+  "round": 9,
+  "commit": "d1d1a861c98f50311aa8c8fb5094fc00f027200a",
+  "judged_at": "2026-12-04T10:20:38Z",
+  "critic": "fresh critic, p10-numbering round 9",
+  "verdict": "WIN",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "The full alone verify passed every G1 group: http-0..3, ni-0..2, self-http, self-company, self-noninterference, http-judge, ni-judge and gates-rest (verify-critic-p10-numbering-r9.log)."
+    },
+    {
+      "gate": "G1 tenant isolation (my own attack on the demo)",
+      "status": "pass",
+      "evidence": "Signed in as tenant A (admin@alnoor.example), I targeted tenant B's sequence 01a23ff4-8547-...: GET gave 404, PUT gave 404, and spoofed workspace or tenant headers gave 404. A search for B's company code GSF-SHJ returned 0 rows. B's sequence was unchanged afterwards (probe/isolation-api.txt). Attachments on B's sequence, which p11 added this round: list and upload as A both gave 404 (probe/attachments-isolation.txt). A's full tenant export now holds numbering.counters (10 rows), numbering.issued_numbers (33) and numbering.sequences (48). Every companyId in those files is one of A's four ALN companies, none of B's GSF companies (probe/export-companies.txt). As the database role erp_app: with no tenant set, 0 rows in all three numbering tables. With tenant A set, 0 of B's rows. UPDATE on issued_numbers was denied (probe/db-role.txt)."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "G2 groups passed in the verify. On the demo: the no-access user gets 403 on list and record, the read-only user gets 200 on GET and 403 on PUT, and an anonymous caller gets 401 (probe/permissions.txt)."
+    },
+    {
+      "gate": "Planted faults on p10's surface (gate self-check)",
+      "status": "pass",
+      "evidence": "All four plants were caught in my probe clone (plants.diff). P1, PUT /api/numbering/sequences/{id} with its permission replaced by plain RequireAuthorization: the host refuses to start ('Endpoint authorisation is incomplete: PUT /api/numbering/sequences/{id:guid} => Update: declares no permission', plant-P1-critic-p10-numbering-r9.log). P2, PUT guarded by numbering.sequences.read: caught by G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission and by Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission. L1, numbering.issued_numbers policy changed to USING (true), company_scope dropped, and the record's 'recent' query using IgnoreQueryFilters with no sequence filter: caught by G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy and by Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table ('tenant A sees 5 rows of other tenants'), see plant-critic-p10-numbering-r9.log. I stopped the extra HTTP share-0 run of the plant (by PID) once both kinds were caught, so its result is not part of the evidence."
+    },
+    {
+      "gate": "G3 clean clone: build, migrate, seed, all tests in one command",
+      "status": "pass",
+      "evidence": "Fresh clone at d1d1a861, run with ERP_VERIFY_ALONE=1 through verify-slot.sh: './erp verify passed in 10392 s'. Ratchet check passed."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p10-numbering-r9 ERP_HTTP_PORT=21050 ERP_DB_PORT=21051 ERP_VERIFY_HTTP_PORT=21060 ERP_VERIFY_DB_PORT=21061 ERP_VERIFY_LOG=<staging>/verify-critic-p10-numbering-r9.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2836,
+    "passed": 2836,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 10392
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 10392,
+    "evidence": "Fresh clone at d1d1a861. The slot was taken at 07:19:10Z and the verify passed in 10,392 s on the first try. Counts: dotnet 1282, web unit 828, e2e 194, compare 510, build 22, all passing, and none below r8's (1236/826/181/510/22). Processor time was 28,941 s against the clone's maximum of 29,400 s (dotnet 24,908, web 2,945, e2e 974, timing 115). The machine was busy: load peaked at 30.72 and 60.6 % of its processor time was other work, including my own demo, browser, probe and Odoo runs. './erp up' gave a running seeded demo in 436 s. Ports and project were set through ERP_PROJECT, ERP_HTTP_PORT, ERP_DB_PORT and ERP_VERIFY_*, as the README and erp document."
+  },
+  "odoo": [
+    {
+      "task": "configure-sequence",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 13,
+        "seconds": 0.889,
+        "klm_seconds": 12.04
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 32,
+        "seconds": 4.195,
+        "klm_seconds": 40.72
+      },
+      "notes": "Command: COMPARE_OURS_URL=http://localhost:21050 node run.mjs --task configure-sequence --product both --repeat 3, against the shared rig on :8069. The live volume check passed (at least 100,000 rows in each of 7 main lists). The harness warns that job runs fall below the bar about 2026-12-05T23:23Z. All 6 runs were verified and the harness verdict is win (compare/, compare-run.log). Medians: machine 0.889 s against 4.195 s; human+wait 12.23 s against 41.82 s. Ours is strictly better on every metric and no metric was left out. The harness task covers prefix and digits only. I checked the spec's yearly reset and preview by hand, by keyboard, in EN and AR: G N, /, the search, ArrowDown, Enter puts focus on the prefix. Tab goes to digits, then suffix, then 'Starts again' (Every year / Every month / Never). The live preview reads 'Starts again on 01/01/2027 with PO-2027-000001' (AR: 'يبدأ من جديد في 01/01/2027 بالرقم ...'). Ctrl+S saves and Alt+Y jumps to History. No 5xx or page error (browser/walk-en.txt, walk-ar.txt; w-en-02, w-ar-02)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p10-numbering/r9/w-en-01-list.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-en-02-edit-yearly.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-en-03-saved.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-en-04-history.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-en-05-audit-log.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-en-06-narrow-delivery.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-01-list.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-02-edit-yearly.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-03-saved.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-04-history.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-05-audit-log.jpg",
+    "gauntlet/evidence/p10-numbering/r9/w-ar-06-narrow-delivery.jpg"
+  ],
+  "biggest_gap": {
+    "title": "A tax invoice sequence still accepts a fixed two-digit year with no reset, so 2027 tax invoices read INV26-...",
+    "detail": "The round 8 gap is fixed for four-digit years: a tax sequence that never resets now refuses a prefix like 'INV-2026-' (code numberingTaxLiteralYear, EN and AR). The check is a regex, (?<!\\d)(19|20|21)\\d{2}(?!\\d), on prefix and suffix in SequenceEndpoints.Update (src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs, around line 291). It misses a two-digit year, which UAE companies often write (INV26-, TI/26/). Through the API, prefix 'INV26-' with reset 'never' on the sales.invoice (tax invoice) sequence is saved with 200. The number taken for a document dated 2027-12-04 is then INV26-00002. A tax invoice issued in 2027 carries 2026's year, and the FTA reads the number as the invoice's identity. No number repeats, so owner rule 5 holds, but the number misleads. Every other pattern rule held: a yearly reset without {YYYY}/{YY} is refused (numberingYearlyNeedsYear), and so is a monthly reset without the year and {MM} (numberingMonthlyNeedsMonth). This is the largest thing left; the rest of the piece holds up end to end.",
+    "evidence": "In my probe clone, a filtered Numbering.Tests probe (CriticProbeTests, removed afterwards) signed in as tenant A's admin. It sent PUT /api/numbering/sequences/{sales.invoice id} with {prefix:'INV26-', suffix:'', padding:5, reset:'never', gapless:true} and got 200. It took a number dated today (2026-12-04): INV26-00001. It took one dated 2027-12-04: INV26-00002. Output: probe-tax-fixed-year.txt (also shows 'INV-2026-' yearly refused, 'INV-2026-{MM}-' monthly refused, 'INV-{MM}-' monthly refused). Reproduce on the demo: sign in as admin@alnoor.example, G N, open Tax invoice (ALN-DXB), type prefix INV26-, choose Starts again: Never, Ctrl+S. It saves."
+  },
+  "gate_gaps": [],
+  "other_findings": [
+    "Round 8's gaps are fixed and hold. The tenant export now holds numbering.counters and numbering.issued_numbers with only the tenant's own rows (probe/export-companies.txt). The audit year reads 'Year: 2026', not '2,026' (probe/auditlog-latest.txt, browser/audit-en.txt). A number copied from the preview carries no invisible marks ('copied next-number: \"PO-2026-000148\" hasInvisible=false', same in AR). 'Last numbers given' is in value order (PO-2026-00147, 00146, 00145, 00144...). Tax sequences refuse a four-digit fixed year with no reset. TenantExportCoverageGateTests now exists, which covers round 7's routed gate gap.",
+    "Still open from round 7/8: the demo seeder sets a counter's LastIssuedAt to UtcNow minus 2 h (NumberingSeeder.cs:54). The tax invoice counter reads lastIssuedAt 05:25:53Z, while the same number INV-2026-01202 in the register reads 07:25:53Z (probe/detail-probe.txt). The record's Counters table and 'Last numbers given' disagree on demo data.",
+    "Still open from round 8: a yearly counter's audit row reads 'Month: 0; Year: 2026' (EN) and 'الحقل الشهر: 0' (AR) (browser/audit-en.txt, audit-ar.txt). 'Month: 0' is shown where no month applies.",
+    "[route: p07-audit] In Arabic, the audit log's change text for created rows puts 'الحقل' (the field) before every field name ('الحقل الشركة: ...؛ الحقل الرقم التالي: 700'). Update rows do not ('كان الرقم التالي: من (فارغ) إلى 1'), so the wording is uneven across the log (browser/audit-ar.txt, w-ar-05-audit-log.jpg).",
+    "In the Arabic record panel at 1440 px, the header's latest-change line is cut with an ellipsis ('عدّله مريم المنصوري · 04/12/2026, 11:31 ص · عدد الخانا…') (w-ar-02-edit-yearly.jpg). Noted in round 8.",
+    "Seeded saved view 'Team view' shows in English on the Arabic list's view tabs (w-ar-01-list.jpg). This is demo data, not product text.",
+    "Holding: every main job works by keyboard in EN and AR with no 5xx or page error (browser/walk-en.txt, walk-ar.txt: 'errors: none'). Tested paths: G N, / search, ArrowDown, Enter, Tab through prefix, digits, suffix and Starts again, the live preview with the next reset date, Ctrl+S, Alt+Y to History with the changes in view. At 1024 px no list cell is clipped with the record open (browser/audit-*.txt). Numbering.Tests cover gapless takes under concurrency, abandoned documents, per-period and per-branch counting, the repeat check and the audit of every number given.",
+    "CLAUDE.md rules: p10 adds no new third-party package (licences). Nothing in its screens or text is copied from Odoo. Money is outside numbering's scope. Audit covers sequences, counters and issued numbers, with company names in both languages. Arabic is right to left throughout the numbering screens.",
+    "Design system: shared shell, grid, form and dd/mm/yyyy dates. The only design breaks seen are the clipped latest-change line and the English seeded view name above."
+  ],
+  "human_gates": [
+    {
+      "gate": "Tax / statutory rule sign-off (CLAUDE.md human gate; owner decision #32 governs tax document numbering)",
+      "what": "This round adds a new tax-numbering rule: a tax invoice or tax credit note sequence that never resets refuses a fixed year in its pattern (validation.numberingTaxLiteralYear). It is not recorded in docs/compliance with a source, and git shows no change under docs/compliance between 65d63342 and d1d1a861. The owner should confirm the rule, and its widening to two-digit years named in the biggest gap, as part of the #32 tax numbering rules."
+    }
+  ],
+  "evidence_staging": "/home/shan/evidence-staging/p10-numbering/r9",
+  "evidence_dir": "gauntlet/evidence/p10-numbering/r9"
+}

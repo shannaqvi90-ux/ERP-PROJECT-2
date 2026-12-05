@@ -1,0 +1,13 @@
+dir rtl lang ar
+palette options ["التصدير الكامل\nالإعدادات","تصدير كامل لبيانات مساحة العمل\nsucceeded","تصدير كامل لبيانات مساحة العمل\nsucceeded"]
+url after palette http://localhost:21450/importexport/exports
+native selects 1 command bar 0
+seconds to ready 18.163
+states seen while writing:
+   rows 3 first: 04/12/2026, 11:06 ص / جاهز / 69 ملفًا، 73 ميغابايت، CSV / 11/12/2026, 11:06 ص / تنزيل progressbars 0
+   rows 4 first: 04/12/2026, 11:08 ص / في الانتظار /  /  /  progressbars 0
+   rows 4 first: 04/12/2026, 11:08 ص / جاهز / 69 ملفًا، 73 ميغابايت، CSV / 11/12/2026, 11:09 ص / تنزيل progressbars 0
+focused تنزيل
+downloaded workspace-export-20261204-0708.zip 76102789
+export rows ["04/12/2026, 11:08 ص\tجاهز\t69 ملفًا، 73 ميغابايت، CSV\t11/12/2026, 11:09 ص\tتنزيل","04/12/2026, 11:06 ص\tجاهز\t69 ملفًا، 73 ميغابايت، CSV\t11/12/2026, 11:06 ص\tتنزيل","04/12/2026, 11:04 ص\tجاهز\t69 ملفًا، 73 ميغابايت، CSV\t11/12/2026, 11:05 ص\tتنزيل","04/12/2026, 11:01 ص\tجاهز\tملف واحد، 0 ميغابايت، CSV\t01/12/2036, 11:01 ص\tتنزيل"]
+server errors []

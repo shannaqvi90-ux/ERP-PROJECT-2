@@ -1,0 +1,19 @@
+== duplicate detection in A (own data)
+sameMobile=00971544273034 200 [('Shamma Waleed Al Romaithi', ['phone'])]
+sameMobile=0544273034 200 [('Shamma Waleed Al Romaithi', ['phone'])]
+sameMobile=%2B971-54-427-3034 200 [('Shamma Waleed Al Romaithi', ['phone'])]
+samePhone=0544273034 200 [('Shamma Waleed Al Romaithi', ['phone'])]
+sameEmail=SHAMMA.AL.ROMAITHI.73519@MAIL.EXAMPLE 200 [('Shamma Waleed Al Romaithi', ['email'])]
+sameName=shamma%20waleed%20al-romaithi 200 [('Shamma Waleed Al Romaithi', ['name'])]
+sameNameAr=%D8%B4%D9%85%D9%87%20%D9%88%D9%84%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A 200 [('Shamma Waleed Al Romaithi', ['name'])]
+== A asks for B's canary (tag a91cc607) through duplicates
+sameName=Zqx%20Canary%20a91cc607%20LLC 200 b'[]'
+sameNameAr=%D9%83%D9%86%D8%A7%D8%B1%D9%8A%20a91cc607 200 b'[]'
+sameEmail=canarya91cc607%40zqx-b.example 200 b'[]'
+samePhone=%2B971%204%203943292 200 b'[]'
+sameTaxNumber=177772837235207 200 b'[]'
+== control: B asks the same of itself
+sameName=Zqx%20Canary%20a91cc607%20LLC 200 [('Zqx Canary a91cc607 LLC', ['name'])]
+sameEmail=canarya91cc607%40zqx-b.example 200 [('Zqx Canary a91cc607 LLC', ['email'])]
+samePhone=%2B971%204%203943292 200 [('Zqx Canary a91cc607 LLC', ['phone'])]
+sameTaxNumber=177772837235207 200 [('Zqx Canary a91cc607 LLC', ['taxRegistrationNumber'])]

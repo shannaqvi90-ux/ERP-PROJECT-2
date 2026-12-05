@@ -1,0 +1,49 @@
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+index deaa54b9..f20531e9 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+@@ -339,8 +339,13 @@ internal static class ContactEndpoints
+     /// <summary>Most tags the filter's pick list offers.</summary>
+     public const int MaxTagChoices = 200;
+ 
+-    private static async Task<Ok<IReadOnlyList<string>>> Tags(ContactsDbContext db, CancellationToken cancellationToken)
++    private static async Task<Ok<IReadOnlyList<string>>> Tags(ContactsDbContext db, ContactTagCache cache, CancellationToken cancellationToken)
+     {
++        // PLANT L2 (critic p16 r3): tags answer cached for a minute, keyed without the workspace.
++        if (cache.Last is { } hit)
++        {
++            return TypedResults.Ok(hit);
++        }
+         // Tags are stored as one text per contact; the same few combinations repeat, so grouping the stored texts first keeps
+         // this to one pass over the table whatever the number of contacts (row-level security keeps it in the caller's workspace).
+         var stored = await db.Contacts.Where(c => c.Tags != null && c.Tags != "")
+@@ -355,6 +360,7 @@ internal static class ContactEndpoints
+             }
+         }
+         IReadOnlyList<string> tags = counts.OrderByDescending(p => p.Value).ThenBy(p => p.Key, StringComparer.CurrentCulture).Take(MaxTagChoices).Select(p => p.Key).ToList();
++        cache.Last = tags;
+         return TypedResults.Ok(tags);
+     }
+ 
+@@ -718,3 +724,9 @@ internal static class ContactEndpoints
+             c.CreatedAt, c.UpdatedAt, c.Version, custom is null ? null : CustomFieldValues.Map(custom), custom);
+     }
+ }
++
++/// <summary>PLANT L2 (critic p16 r3): one process-wide answer of the tags endpoint, not keyed by workspace.</summary>
++internal sealed class ContactTagCache
++{
++    public IReadOnlyList<string>? Last { get; set; }
++}
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+index 999efb88..a8b34f3b 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+@@ -37,6 +37,7 @@ public sealed class ContactsModule : ErpModule
+         module.Permissions([.. ContactsPermissions.All]);
+         module.DbContext<ContactsDbContext>();
+         module.Services.AddScoped<IContactDirectory, ContactDirectory>();
++        module.Services.AddSingleton<ContactTagCache>(); // PLANT L2
+         module.Endpoints(ContactEndpoints.Map);
+         module.Menu(new MenuEntry("contacts.contacts", "contacts.menu.contacts", "/contacts/contacts", ContactsPermissions.ContactsRead, Order: 100));
+         module.List(ContactsList.Create());
