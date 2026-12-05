@@ -64,7 +64,7 @@ Expected: the critic phase of a serial about halves (8 critics: about 24 h to ab
 
 - Targeted heavy runs (G1 classes, shares): slots 2 to 4, each slot on 8 threads. Builders already run in
   parallel.
-- Opus at high effort (#72) stays.
+- Opus at high effort (#73) stays.
 
 ## Phase 4: trials, decided on numbers
 
