@@ -56,12 +56,14 @@ public sealed record AttachmentListDto(
     int Total,
     [property: Description("Most files one record may hold.")] int MaxFiles,
     [property: Description("Largest file, in bytes.")] long MaxFileBytes,
-    [property: Description("File name extensions accepted, lower case.")] IReadOnlyList<string> Extensions);
+    [property: Description("File name extensions accepted, lower case.")] IReadOnlyList<string> Extensions,
+    [property: Description("True when the caller may add and delete this record's files: they hold the record's write permission where the record is, and the record's own rules let them change it (its company, its branches, the workspace). The screen offers Add files and Delete only then; the server checks again on every write.")] bool CanChange);
 
 /// <summary>
 /// The endpoints of attachments, one set per kind of record registered with
 /// <c>ModuleBuilder.AttachmentRecord</c>: <c>/api/attachments/{schema.table}/{id}/files</c>. A set's
-/// reads need the record's read permission and its writes the record's write permission, and every
+/// reads need the record's read permission and its writes the record's write permission where the record may be changed
+/// (<see cref="AttachmentRecordType.WriteRefusal"/>: its company, its branches, the workspace, the module's own rule), and every
 /// call first finds the record in the caller's workspace (row-level security): a record that is not
 /// there, or is another workspace's, answers 404 whatever else the call says.
 /// </summary>
@@ -93,7 +95,7 @@ public static class AttachmentEndpoints
             group.MapPost(root + "/{id:guid}/files", (Guid id, [FromHeader(Name = NameHeader), Description("The file's name with its extension, as the user knows it, percent-encoded as UTF-8 (folders are dropped). Used when the body is the file's bytes; with a JSON body the name is in the body.")] string? name,
                     AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, IUserDirectory users, HttpContext http, CancellationToken ct) => UploadAsync(record, id, name, db, store, tenant, users, http, ct))
                 .WithName(baseName + ".upload")
-                .WithSummary($"Attach one file to a record of kind {record.Table} (id is the record). Either the request body is the file's bytes (any content type except JSON; the X-File-Name header is its name; what the screen sends) or it is JSON with the name and the bytes as base64 (for API clients). Several files are several calls. Checked on the server: size, type from the extension and the bytes, count per record.")
+                .WithSummary($"Attach one file to a record of kind {record.Table} (id is the record). Either the request body is the file's bytes (any content type except JSON; the X-File-Name header is its name; what the screen sends) or it is JSON with the name and the bytes as base64 (for API clients). Several files are several calls. Checked on the server: size, type from the extension and the bytes, count per record; refused (403) where the caller may not change the record (a role held in another company, a user limited to some branches of a record every branch shares, a record every company shares).")
                 // One declaration: a second one replaces the first in the API description. The JSON form is the one described
                 // (its schema is what a client or a gate builds a body from); the bytes form takes any other content type.
                 .Accepts<UploadFileRequest>("application/json", "application/octet-stream", "*/*")
@@ -116,7 +118,8 @@ public static class AttachmentEndpoints
 
             group.MapDelete(root + "/files/{id:guid}", (Guid id, AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, HttpContext http, CancellationToken ct) => DeleteAsync(record, id, db, store, tenant, http, ct))
                 .WithName(baseName + ".delete")
-                .WithSummary($"Remove one file (id is the file) of a record of kind {record.Table}; its bytes are removed with it and the removal stays in the audit trail. Deleting a file that is not there (already removed, or never there) answers 204 as well.")
+                .WithSummary($"Remove one file (id is the file) of a record of kind {record.Table}; its bytes are removed with it and the removal stays in the audit trail. Deleting a file that is not there (already removed, or never there) answers 204 as well. Refused (403) where the caller may not change the record (a role held in another company, a user limited to some branches of a record every branch shares).")
+                .ProducesProblem(StatusCodes.Status403Forbidden)
                 .Surface(SurfaceKind.File)
                 .RequirePermission(record.WritePermission);
         }
@@ -132,8 +135,15 @@ public static class AttachmentEndpoints
         var files = await db.Files.AsNoTracking().Where(f => f.RecordType == record.Table && f.RecordId == id)
             .OrderByDescending(f => f.CreatedAt).ThenByDescending(f => f.Id).Take(AttachmentLimits.MaxFilesPerRecord).ToListAsync(cancellationToken);
         var names = await users.GetAsync([.. files.Where(f => f.CreatedBy is not null).Select(f => f.CreatedBy!.Value).Distinct()], cancellationToken);
-        return TypedResults.Ok(new AttachmentListDto([.. files.Select(f => ToDto(f, names))], files.Count, AttachmentLimits.MaxFilesPerRecord, AttachmentLimits.MaxFileBytes, FileTypes.Extensions));
+        var write = await RecordWriteScope.ForPermissionAsync(http.RequestServices, record.WritePermission, cancellationToken);
+        var canChange = write is not null && await RefusalAsync(record, id, write, http, cancellationToken) is null;
+        return TypedResults.Ok(new AttachmentListDto([.. files.Select(f => ToDto(f, names))], files.Count, AttachmentLimits.MaxFilesPerRecord, AttachmentLimits.MaxFileBytes, FileTypes.Extensions, canChange));
     }
+
+    /// <summary>Why the caller may not change the record's files (a problem code, answered 403), or null: a file is added or deleted only
+    /// where the record itself may be changed (critic p11 round 4).</summary>
+    private static async Task<string?> RefusalAsync(AttachmentRecordType record, Guid id, RecordWriteScope scope, HttpContext http, CancellationToken cancellationToken) =>
+        record.WriteRefusal is null ? null : await record.WriteRefusal(http.RequestServices, id, scope, cancellationToken);
 
     private static async Task<Ok<AttachmentMatchesDto>> SearchAsync(
         AttachmentRecordType record, string? search, int? take, AttachmentsDbContext db, HttpContext http, CancellationToken cancellationToken)
@@ -166,6 +176,12 @@ public static class AttachmentEndpoints
         if (!await record.Exists(http.RequestServices, id, cancellationToken))
         {
             return Problems.NotFound(http);
+        }
+        // The write permission counts only where the record may be changed: a role held in another company, a user limited to some
+        // branches of a company-wide record, a record every company shares (before a byte is read).
+        if (await RefusalAsync(record, id, RecordWriteScope.OfWritingRequest(http.RequestServices), http, cancellationToken) is { } refused)
+        {
+            return Problems.Forbidden(http, refused);
         }
         // The body is the file's bytes, or JSON holding the name and the bytes as base64.
         var json = http.Request.HasJsonContentType();
@@ -353,7 +369,7 @@ public static class AttachmentEndpoints
         return TypedResults.Stream(stream, file.ContentType, enableRangeProcessing: false);
     }
 
-    private static async Task<NoContent> DeleteAsync(
+    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
         AttachmentRecordType record, Guid fileId, AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, HttpContext http, CancellationToken cancellationToken)
     {
         // Deleting what is not there is a success: the file is gone either way, and a caller cannot tell a
@@ -362,6 +378,11 @@ public static class AttachmentEndpoints
         if (file is null)
         {
             return TypedResults.NoContent();
+        }
+        // A file is deleted only where its record may be changed (critic p11 round 4: a user read-only in a company deleted its delivery note).
+        if (await RefusalAsync(record, file.RecordId, RecordWriteScope.OfWritingRequest(http.RequestServices), http, cancellationToken) is { } refused)
+        {
+            return Problems.Forbidden(http, refused);
         }
         db.Files.Remove(file);
         await db.SaveChangesAsync(cancellationToken);
