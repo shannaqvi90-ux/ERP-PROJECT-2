@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Erp.Testing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Modules.ImportExport.Tests;
 
@@ -61,6 +62,45 @@ public sealed class ImportTests(ImportExportFixture fixture) : IClassFixture<Imp
         var repeated = await Api.ReadAsync(again, HttpStatusCode.OK);
         Assert.Equal("completed", repeated.GetProperty("status").GetString());
         Assert.Equal(2, (await ListContactsAsync(admin, tag)).GetProperty("items").GetArrayLength());
+    }
+
+    /// <summary>p16 round 4 (r3 critic): a list export taken in English or Arabic is imported back with every one of its
+    /// columns matched: the list's own column names (what the export writes as headers) are names the import knows.</summary>
+    [Fact]
+    public async Task Every_column_name_of_the_contacts_list_in_either_language_finds_its_import_field()
+    {
+        using var admin = await AdminAsync();
+        var strings = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.StringCatalog>();
+        // The export writes a column's screen name (the web app's strings), as the list shows it.
+        var screen = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.IWebTexts>();
+        var definition = await admin.GetFromJsonAsync<JsonElement>("/api/lists/contacts.contacts/definition", Cancel);
+        // The list's columns that hold something a contact is imported with, and the field each one fills.
+        var expected = new Dictionary<string, string[]>(StringComparer.Ordinal)
+        {
+            ["nameEn"] = ["name", "nameEn"], ["nameAr"] = ["nameAr"], ["kind"] = ["kind"], ["organisationId"] = ["organisation"],
+            ["email"] = ["email"], ["mobile"] = ["mobile"], ["phone"] = ["phone"], ["city"] = ["city"], ["emirate"] = ["emirate"],
+            ["country"] = ["country"], ["tags"] = ["tags"], ["code"] = ["code"], ["taxRegistrationNumber"] = ["taxRegistrationNumber"],
+            ["defaultCurrency"] = ["defaultCurrency"], ["creditLimit"] = ["creditLimitAmount"], ["creditLimitCurrency"] = ["creditLimitCurrency"],
+        };
+        var columns = definition.GetProperty("columns").EnumerateArray()
+            .Select(c => (Key: c.GetProperty("key").GetString()!, Label: c.GetProperty("labelKey").GetString()!))
+            .Where(c => expected.ContainsKey(c.Key)).ToList();
+        Assert.Equal(expected.Count, columns.Count);
+        foreach (var language in new[] { "en", "ar" })
+        {
+            var headers = columns.Select(c => screen.Find(c.Label, language) ?? strings.Get(c.Label, language)).ToList();
+            var csv = string.Join(",", headers.Select(h => $"\"{h}\"")) + "\r\n" + string.Join(",", headers.Select(_ => "x")) + "\r\n";
+            var upload = await Api.UploadCsvAsync(admin, csv, $"contacts-{language}.csv");
+            var found = upload.GetProperty("columns").EnumerateArray().ToList();
+            Assert.Equal(columns.Count, found.Count);
+            for (var i = 0; i < columns.Count; i++)
+            {
+                var field = found[i].GetProperty("field").GetString();
+                Assert.True(field is not null && expected[columns[i].Key].Contains(field),
+                    $"{language}: the list column {columns[i].Key} exported as \"{headers[i]}\" was matched to {field ?? "nothing"}");
+            }
+            using var discard = await admin.DeleteAsync($"{Api.Contacts}/imports/{upload.GetProperty("id").GetGuid()}", Cancel);
+        }
     }
 
     [Fact]
