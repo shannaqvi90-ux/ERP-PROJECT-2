@@ -76,6 +76,10 @@ function mockServer(permissions: string[], options: Options) {
     if (url === "/api/auth/session") return { status: 200, body: session(permissions, options.language ?? "en") };
     if (path === "/api/lists/contacts.contacts/definition") return { status: 200, body: definition };
     if (path.endsWith("/views")) return { status: 200, body: { items: [] } };
+    // The contact's files (p11): the server says whether this user may add and delete them.
+    if (/^\/api\/attachments\/contacts\.contacts\/[^/]+\/files$/.test(path)) {
+      return { status: 200, body: { items: [], total: 0, maxFiles: 250, maxFileBytes: 20971520, extensions: ["pdf"], canChange: permissions.includes("contacts.contacts.update") } };
+    }
     if (path === "/api/contacts/contacts/defaults") return { status: 200, body: { country: "AE", defaultCurrency: "AED", baseCurrency: "AED" } };
     if (path === "/api/contacts/contacts/duplicates") {
       const body = options.duplicates && parsed.searchParams.get("sameName")?.toLowerCase().startsWith("falcon")
