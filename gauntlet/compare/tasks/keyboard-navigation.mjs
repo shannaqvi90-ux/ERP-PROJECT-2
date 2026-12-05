@@ -6,6 +6,7 @@ export default {
   actor: 'admin',
   startAt: 'home',
   keyboardOnly: true,
+  fixtures: { ours: [] },
   moments: [],
   start: 'Signed in, on the screen the product shows right after sign-in.',
   goal: 'Without touching the mouse, open the contacts list and open the third contact in it.',

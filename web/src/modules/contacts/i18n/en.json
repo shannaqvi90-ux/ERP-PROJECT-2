@@ -39,7 +39,7 @@
   "contacts.contact.taxRegistrationNumberHint": "15 digits; spaces and dashes are ignored.",
   "contacts.contact.defaultCurrency": "Currency",
   "contacts.contact.creditLimit": "Credit limit",
-  "contacts.contact.creditLimitHint": "Leave empty for no limit; 0 means no credit.",
+  "contacts.contact.creditLimitHint": "Leave empty for no limit; 0 means no credit. In another currency, a rate left empty is the workspace's rate for today.",
   "contacts.contact.creditLimitCurrency": "Credit limit currency",
   "contacts.contact.notes": "Notes",
   "contacts.contact.status": "Status",
