@@ -66,7 +66,7 @@ public sealed record RuleDto(
 /// <summary>A step of a rule as the form sends it: who approves it, as roles (everyone holding the role who may decide) and as named
 /// people, together at least one and at most the step's limit.</summary>
 public sealed record StepInput(
-    [property: ApiExample("Finance manager"), StringLength(ApprovalsDbContext.NameLength)] string? StepName,
+    [property: ApiExample("Finance manager"), StringLength(ApprovalsDbContext.NameLength), Description("Optional: a step left unnamed is called \"Step n\" in the language of the person saving the rule.")] string? StepName,
     [property: AllowedTextValues(StepModes.Any, StepModes.All), Description("any: one approval completes the step; all: every approver, in parallel, must approve.")] string? Mode,
     [property: Description("Roles that approve the step: everyone holding one of them who may decide.")] IReadOnlyList<Guid>? RoleIds,
     [property: Description("People who approve the step.")] IReadOnlyList<Guid>? UserIds);
@@ -202,7 +202,7 @@ internal static class RuleEndpoints
         var rule = new ApprovalRule();
         Apply(rule, request, checkedRule.BaseCurrency);
         db.Rules.Add(rule);
-        ReplaceSteps(db, rule, request);
+        ReplaceSteps(db, rule, request, strings, Languages.ForRequest(http));
         await db.SaveChangesAsync(cancellationToken);
         return TypedResults.Created($"/api/approvals/rules/{rule.Id}", await ToDtoAsync(rule, db, users, types, strings, user, cancellationToken));
     }
@@ -227,7 +227,7 @@ internal static class RuleEndpoints
         await db.SaveChangesAsync(cancellationToken);
         db.ChangeTracker.Clear();
         rule = await db.Rules.SingleAsync(r => r.Id == id, cancellationToken);
-        ReplaceSteps(db, rule, request);
+        ReplaceSteps(db, rule, request, strings, Languages.ForRequest(http));
         db.Entry(rule).Property(r => r.UpdatedAt).IsModified = true;
         await db.SaveChangesAsync(cancellationToken);
         return TypedResults.Ok(await ToDtoAsync(rule, db, users, types, strings, user, cancellationToken));
@@ -250,13 +250,16 @@ internal static class RuleEndpoints
         rule.Note = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim();
     }
 
-    private static void ReplaceSteps(ApprovalsDbContext db, ApprovalRule rule, SaveRuleRequest request)
+    private static void ReplaceSteps(ApprovalsDbContext db, ApprovalRule rule, SaveRuleRequest request, StringCatalog strings, string language)
     {
         var position = 0;
         foreach (var input in request.Steps!)
         {
             position++;
-            var step = new RuleStep { RuleId = rule.Id, Position = position, StepName = input.StepName!.Trim(), Mode = input.Mode ?? StepModes.Any };
+            // An unnamed step is called "Step n", as if the person saving had typed it in their language: the name is the
+            // rule's own text from then on (requests, notifications and the history show it as written).
+            var name = string.IsNullOrWhiteSpace(input.StepName) ? strings.Get("approvals.step.defaultName", language, position) : input.StepName.Trim();
+            var step = new RuleStep { RuleId = rule.Id, Position = position, StepName = name, Mode = input.Mode ?? StepModes.Any };
             db.RuleSteps.Add(step);
             foreach (var roleId in (input.RoleIds ?? []).Distinct())
             {
@@ -294,6 +297,7 @@ internal static class RuleEndpoints
                 validator.Must(type is null or { HasAmount: true }, "conditionKind", "approvalsKindHasNoAmount");
             }
         }
+        validator.Must(request.Priority is null or (>= 1 and <= 9999), "priority", "approvalsPriorityRange", 1, 9999);
         // A kept amount (condition always) is checked like a used one: it may be used again.
         validator.Must(request.ThresholdValue is not { } negative || negative >= 0, "thresholdValue", "approvalsThresholdNegative");
         validator.Must(request.ThresholdValue is not { } large || large <= Money.MaxBaseAmount, "thresholdValue", "approvalsThresholdTooLarge");
@@ -304,7 +308,6 @@ internal static class RuleEndpoints
             {
                 var step = steps[i];
                 var field = $"steps[{i}]";
-                validator.Must(!string.IsNullOrWhiteSpace(step.StepName), field + ".stepName", "required");
                 validator.Must(step.StepName is null || step.StepName.Trim().Length <= ApprovalsDbContext.NameLength, field + ".stepName", "approvalsStepNameLong", ApprovalsDbContext.NameLength);
                 validator.Must(step.Mode is null or StepModes.Any or StepModes.All, field + ".mode", "approvalsStepMode");
                 var roleIds = (step.RoleIds ?? []).Distinct().ToList();

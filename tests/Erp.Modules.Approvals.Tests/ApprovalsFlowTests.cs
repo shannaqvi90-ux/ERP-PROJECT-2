@@ -351,16 +351,27 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.Equal([fatimaId], saved.GetProperty("steps")[0].GetProperty("userIds").EnumerateArray().Select(e => e.GetGuid()));
         Assert.Equal(1, (await Json(await mariam.GetAsync("/api/approvals/rules?take=200&filter=" + Uri.EscapeDataString("thresholdValue ge 8000") + "&search=" + Uri.EscapeDataString(name)))).GetProperty("total").GetInt32());
 
-        // A step names at least one approver, real ones of this workspace, and a kept amount is checked like a used one.
+        // A step needs no name or mode: it is called "Step n" in the saver's language and one approval completes it.
+        var unnamed = await Ok(await mariam.PostAsJsonAsync("/api/approvals/rules", new
+        {
+            ruleName = name + " unnamed", recordType = "approvals.demo_requests", isEnabled = false, priority = 9991, conditionKind = "always",
+            steps = new[] { new { userIds = new[] { fatimaId } } },
+        }), HttpStatusCode.Created);
+        Assert.Equal("Step 1", unnamed.GetProperty("steps")[0].GetProperty("stepName").GetString());
+        Assert.Equal("any", unnamed.GetProperty("steps")[0].GetProperty("mode").GetString());
+
+        // A step names at least one approver, real ones of this workspace, a kept amount is checked like a used one, and the priority is in range.
         var refused = await mariam.PutAsJsonAsync($"/api/approvals/rules/{id}", new
         {
-            ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 9990, conditionKind = "always", thresholdValue = -1m,
+            ruleName = name, recordType = "approvals.demo_requests", isEnabled = false, priority = 0, conditionKind = "always", thresholdValue = -1m,
             steps = new[] { new { stepName = "None", mode = "any", roleIds = Array.Empty<Guid>(), userIds = new[] { Guid.NewGuid() } }, new { stepName = "Empty", mode = "any", roleIds = Array.Empty<Guid>(), userIds = Array.Empty<Guid>() } },
             version = saved.GetProperty("version").GetUInt32(),
         });
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
         var errors = (await Json(refused)).GetProperty("errors");
         Assert.Equal("approvalsThresholdNegative", errors.GetProperty("thresholdValue")[0].GetProperty("code").GetString());
+        // A priority out of range is refused with a reason, not a database error.
+        Assert.Equal("approvalsPriorityRange", errors.GetProperty("priority")[0].GetProperty("code").GetString());
         Assert.Equal("approvalsApproverUnknown", errors.GetProperty("steps[0].approvers")[0].GetProperty("code").GetString());
         Assert.Equal("approvalsApproverCount", errors.GetProperty("steps[1].approvers")[0].GetProperty("code").GetString());
     }
@@ -372,8 +383,12 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         var demo = await NewDemoAsync(fatima, 5100m, "Rejection needs a reason");
         var id = (await SubmitAsync(fatima, demo)).GetProperty("id").GetGuid();
         using var mariam = await fixture.MariamAsync();
+        // No body at all is no rejection (the route takes a JSON body), and an empty one says why it is refused.
         var noBody = await mariam.PostAsync($"/api/approvals/requests/{id}/reject", null);
-        Assert.Equal(HttpStatusCode.BadRequest, noBody.StatusCode);
+        Assert.False(noBody.IsSuccessStatusCode);
+        var empty = await mariam.PostAsJsonAsync($"/api/approvals/requests/{id}/reject", new { });
+        Assert.Equal(HttpStatusCode.BadRequest, empty.StatusCode);
+        Assert.Equal("approvalsRejectNeedsComment", (await Json(empty)).GetProperty("errors").GetProperty("comment")[0].GetProperty("code").GetString());
         var blank = await mariam.PostAsJsonAsync($"/api/approvals/requests/{id}/reject", new { comment = "  " });
         Assert.Equal(HttpStatusCode.BadRequest, blank.StatusCode);
         Assert.Equal("approvalsRejectNeedsComment", (await Json(blank)).GetProperty("errors").GetProperty("comment")[0].GetProperty("code").GetString());

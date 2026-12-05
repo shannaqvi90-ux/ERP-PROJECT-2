@@ -33,6 +33,8 @@
   "validation.approvalsThresholdNegative": "لا يمكن أن يكون المبلغ أقل من صفر.",
   "validation.approvalsThresholdTooLarge": "المبلغ كبير جداً.",
   "validation.approvalsKindHasNoAmount": "هذا النوع من السجلات لا يحمل مبلغاً: اختر «كل سجل».",
+  "approvals.step.defaultName": "الخطوة {0}",
+  "validation.approvalsPriorityRange": "أدخل عددًا صحيحًا من {0} إلى {1}: تُجرَّب القواعد من الأصغر إلى الأكبر.",
   "validation.approvalsStepCount": "للقاعدة {0} خطوات على الأكثر (دون خطوات: لا حاجة للموافقة).",
   "validation.approvalsStepMode": "تحتاج الخطوة إلى موافقة أحد المعتمدين أو جميعهم.",
   "validation.approvalsStepNameLong": "اسم الخطوة {0} حرفاً على الأكثر.",

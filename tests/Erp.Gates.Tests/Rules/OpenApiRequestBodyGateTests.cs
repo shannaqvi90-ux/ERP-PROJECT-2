@@ -52,9 +52,7 @@ public sealed class OpenApiRequestBodyGateTests(GateFixture fixture)
                     problems.Add($"{where}: binds a JSON body the document does not describe");
                     continue;
                 }
-                var documented = schema.TryGetProperty("properties", out var properties) && properties.ValueKind == JsonValueKind.Object
-                    ? properties.EnumerateObject().Select(p => p.Name).ToHashSet(StringComparer.Ordinal)
-                    : [];
+                var documented = DocumentedFields(document, schema);
                 var missing = fields.Where(f => !documented.Contains(f)).Order(StringComparer.Ordinal).ToList();
                 var foreign = documented.Where(f => !fields.Contains(f)).Order(StringComparer.Ordinal).ToList();
                 if (missing.Count > 0 || foreign.Count > 0)
@@ -67,6 +65,33 @@ public sealed class OpenApiRequestBodyGateTests(GateFixture fixture)
         }
         Assert.True(problems.Count == 0, "Request bodies documented as another type:\n" + string.Join("\n", problems));
         Assert.True(matched >= Ratchet.Min("rules.openApiRequestBodiesMatched"), $"{matched} JSON request bodies matched their documented schema; ratchet minimum {Ratchet.Min("rules.openApiRequestBodiesMatched")}");
+    }
+
+    /// <summary>The fields a schema documents: its own properties, or those of the branches of an optional body
+    /// (<c>anyOf</c>/<c>oneOf</c> of the type and null) or of a composed one (<c>allOf</c>).</summary>
+    private static HashSet<string> DocumentedFields(OpenApiDocument document, JsonElement schema)
+    {
+        var fields = new HashSet<string>(StringComparer.Ordinal);
+        schema = document.Resolve(schema);
+        if (schema.ValueKind != JsonValueKind.Object)
+        {
+            return fields;
+        }
+        if (schema.TryGetProperty("properties", out var properties) && properties.ValueKind == JsonValueKind.Object)
+        {
+            fields.UnionWith(properties.EnumerateObject().Select(p => p.Name));
+        }
+        foreach (var composition in new[] { "anyOf", "oneOf", "allOf" })
+        {
+            if (schema.TryGetProperty(composition, out var branches) && branches.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var branch in branches.EnumerateArray())
+                {
+                    fields.UnionWith(DocumentedFields(document, branch));
+                }
+            }
+        }
+        return fields;
     }
 
     /// <summary>The JSON field names of an object body (camelCase, as the API writes them), or null for a body that is
