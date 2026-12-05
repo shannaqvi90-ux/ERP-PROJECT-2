@@ -234,6 +234,7 @@
   "audit.field.content_type": "Kind of file",
   "audit.field.size_bytes": "Size in bytes",
   "audit.field.sha256": "Checksum (SHA-256)",
+  "audit.field.storage_key": "Place in the file store",
   "audit.choice.jobs.jobs.status.queued": "Waiting",
   "audit.choice.jobs.jobs.status.running": "Running",
   "audit.choice.jobs.jobs.status.succeeded": "Done",

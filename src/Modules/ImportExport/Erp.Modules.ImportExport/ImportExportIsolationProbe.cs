@@ -175,8 +175,12 @@ internal sealed class ImportExportIsolationProbe(IServiceScopeFactory scopes) : 
 
     private static async Task<string> ReadAsync(ZipArchiveEntry entry, CancellationToken cancellationToken)
     {
-        using var reader = new StreamReader(entry.Open(), Encoding.UTF8);
-        return await reader.ReadToEndAsync(cancellationToken);
+        using var copy = new MemoryStream();
+        await using (var stream = entry.Open())
+        {
+            await stream.CopyToAsync(copy, cancellationToken);
+        }
+        return Encoding.UTF8.GetString(copy.GetBuffer(), 0, (int)copy.Length);
     }
 
     /// <summary>The first cell of every record of a CSV text (a quoted cell may hold commas, quotes and line breaks).</summary>

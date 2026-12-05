@@ -234,6 +234,7 @@
   "audit.field.content_type": "نوع الملف",
   "audit.field.size_bytes": "الحجم بالبايت",
   "audit.field.sha256": "المجموع الاختباري (SHA-256)",
+  "audit.field.storage_key": "الموضع في مخزن الملفات",
   "audit.choice.jobs.jobs.status.queued": "في الانتظار",
   "audit.choice.jobs.jobs.status.running": "قيد التشغيل",
   "audit.choice.jobs.jobs.status.succeeded": "تمّت",
