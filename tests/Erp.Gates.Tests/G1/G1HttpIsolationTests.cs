@@ -713,7 +713,8 @@ public static partial class IsolationAttack
         activity.Watch(new MarkerSet(ownAfter, await VictimValues.ReadAsync(Env, ownAfter, b.Id, examples), [.. values.Strings, .. state.Stored], b.Canary));
         await activity.ReadAsync(victim, values, "tenant B reads after the attack");
         Phase($"tenant B activity: {activity.Requests} requests ({activity.ConcurrentRequests} concurrent with the attack), " +
-              $"{activity.SuccessfulWrites} successful own writes, {activity.ReverseChecks} responses judged for tenant A markers");
+              $"{activity.SuccessfulWrites} successful own writes, {activity.ReverseChecks} responses judged for tenant A markers, " +
+              $"{activity.RouteProbesSkipped} route probes not repeated (the candidate had answered 404 or 400 for that route)");
 
         var changed = await activity.ChangedByOthersAsync();
         var (rootsAfter, _) = ProcessState.LiveRoots(Env.Factory);
@@ -857,7 +858,7 @@ public static partial class IsolationAttack
             AllEndpointKeys = allEndpoints.Select(e => e.Key).Order(StringComparer.Ordinal).ToList(),
             OwnedEndpointKeys = endpoints.Select(e => e.Key).Order(StringComparer.Ordinal).ToList(),
             SwitchHeaderNameList = switchInputs.Headers,
-            Phases = [.. phases, .. state.BreakdownLines(), $"tenant B: {values.Ids.Count} ids ({values.IdSample.Count} sampled), {values.Strings.Count} text values, {values.Markers.Count} extra markers ({values.ProductTextMarkersLeftOut} product texts left out), {values.Probe.Count} probe values"],
+            Phases = [.. phases, .. state.BreakdownLines(), $"tenant B: {values.Ids.Count} ids ({values.IdSample.Count} sampled), {values.Strings.Count} text values, {values.Markers.Count} extra markers ({values.ProductTextMarkersLeftOut} product texts and {values.CatalogueKeyMarkersLeftOut} product keys left out), {values.Probe.Count} probe values"],
         };
     }
 
