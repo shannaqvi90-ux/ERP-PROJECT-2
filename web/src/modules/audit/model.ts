@@ -14,6 +14,8 @@ export type AuditEvent = {
   actorKind: string;
   action: "insert" | "update" | "delete";
   changes: FieldChange[];
+  /** The kind of record the change is of (`schema.table`): the asked record's own, or one that belongs to it (a file attached to it). */
+  table?: string | null;
   /** Set on an entry of a record that belongs to the shown one (a file of the record): the string key of what it is called,
    * and the fields of it that only link it to the record. */
   childLabelKey?: string;
