@@ -85,6 +85,26 @@ internal static class RequestLog
         }
     }
 
+    /// <summary>The labels of tenant A's own requests in the attack (its attacks, its list answers and
+    /// the probes for its own route values); every other label is tenant B's, which runs in every share.</summary>
+    public static readonly IReadOnlySet<string> AttackerLabels = new HashSet<string>(StringComparer.Ordinal) { "attack", "list", "own" };
+
+    /// <summary>Every family's request seconds of tenant A's requests (<see cref="AttackerLabels"/>), all
+    /// of them, largest first, one per line: what <see cref="AttackShard.MeasuredFamilySeconds"/> is
+    /// refreshed from (round 25: the top 60 lines of both tenants left the cheaper families out).</summary>
+    public static string DescribeAttackerFamilies()
+    {
+        var sink = Current;
+        lock (sink.Lock)
+        {
+            return string.Join('\n', sink.ByFamily.Where(p => AttackerLabels.Contains(p.Key.Label))
+                .GroupBy(p => p.Key.Family, StringComparer.Ordinal)
+                .Select(g => (Family: g.Key, Seconds: g.Sum(p => p.Value.Seconds), Count: g.Sum(p => p.Value.Count)))
+                .OrderByDescending(f => f.Seconds).ThenBy(f => f.Family, StringComparer.Ordinal)
+                .Select(f => $"  {f.Seconds,9:0.0} s  {f.Count,7} requests  {f.Family}"));
+        }
+    }
+
     /// <summary>What each endpoint family (<see cref="AttackShard.FamilyOfPath"/>) cost in request time,
     /// by the first word of the request's label: count and seconds, largest first. Request time only (the
     /// requests of both tenants, several at once), so it ranks families; it is not a share's wall time.
