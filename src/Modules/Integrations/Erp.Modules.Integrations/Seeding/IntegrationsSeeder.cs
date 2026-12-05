@@ -11,6 +11,10 @@ namespace Erp.Modules.Integrations.Seeding;
 /// (mostly delivered, some failed or being retried, each with its tries), so the screens have something to
 /// show. Tenant B of the gate carries its canary in names and addresses. Nothing is ever sent: the
 /// addresses are example domains and the history is already finished. A workspace with subscriptions is left alone.
+/// A gate workspace gets the smallest set that still has every kind of row the gates judge (a revoked and an expired
+/// token; a webhook for record events and one for test events; deliveries delivered at the first and the second try
+/// and one failed after every try): every row of tenant B is sent to every route by the isolation attacks, and each
+/// seeded row also brings its audit entries, so the 99 rows of round 1 cost thousands of requests a run.
 /// </summary>
 internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirectory users) : ITenantSeeder
 {
@@ -22,6 +26,17 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
         ("Accounting export", "accounts", ["currency.rate.created", "currency.rate.updated", "currency.rate.deleted"]),
         ("Monitoring", "status", ["integrations.webhook.ping"]),
     ];
+
+    /// <summary>A gate workspace's webhooks: one for the record events modules publish (so the gates' writes of contacts and
+    /// rates make deliveries, in each tenant's own log), one for test events.</summary>
+    private static readonly System.Collections.Immutable.ImmutableArray<(string Name, string Host, System.Collections.Immutable.ImmutableArray<string> Events)> GateSubscriptions =
+    [
+        ("Warehouse system", "warehouse", ["contacts.contact.created", "contacts.contact.updated", "currency.rate.created", "currency.rate.updated", "currency.rate.deleted"]),
+        ("Monitoring", "status", ["integrations.webhook.ping"]),
+    ];
+
+    /// <summary>Deliveries of a gate workspace: with the pattern below, numbers 0 and 5 take two tries, 3 fails after every try.</summary>
+    private const int GateDeliveries = 6;
 
     /// <summary>The history of past integrations: tokens that were revoked or ran out. Their secrets are long gone (no session
     /// belongs to them), so none of them can be used; a workspace makes its own tokens in the screen.</summary>
@@ -39,7 +54,7 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
             ("Spreadsheet export", 60, 20, false, new[] { "contacts.contacts.read" }),
             ("Accounting bridge", 400, 12, false, new[] { "currency.rates.read", "currency.rates.create" }),
         };
-        foreach (var (name, madeDaysAgo, hintSeed, revoked, permissions) in past)
+        foreach (var (name, madeDaysAgo, hintSeed, revoked, permissions) in context.Plan.Profile == SeedProfile.Gate ? past.Where((_, i) => i != 1) : past)
         {
             var made = now.AddDays(-madeDaysAgo);
             db.Tokens.Add(new ApiToken
@@ -65,7 +80,7 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
         }
         await SeedTokensAsync(context, cancellationToken);
         var made = new List<WebhookSubscription>();
-        foreach (var (name, host, events) in Subscriptions)
+        foreach (var (name, host, events) in context.Plan.Profile == SeedProfile.Gate ? GateSubscriptions : Subscriptions)
         {
             var subscription = new WebhookSubscription
             {
@@ -79,7 +94,7 @@ internal sealed class IntegrationsSeeder(IntegrationsDbContext db, IUserDirector
         }
         await db.SaveChangesAsync(cancellationToken);
 
-        var count = context.Plan.Profile == SeedProfile.Gate ? 30 : Math.Clamp(context.Tenant.Volume / 50, 60, 2000);
+        var count = context.Plan.Profile == SeedProfile.Gate ? GateDeliveries : Math.Clamp(context.Tenant.Volume / 50, 60, 2000);
         var now = DateTimeOffset.UtcNow;
         var anchor = new DateTimeOffset(now.UtcDateTime.Date, TimeSpan.Zero);
         for (var i = 0; i < count; i++)
