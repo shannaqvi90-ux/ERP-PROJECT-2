@@ -331,6 +331,7 @@ internal sealed class TenantExportJobHandler : IJobHandler
         $"data/ holds one {format.ToUpperInvariant()} file per kind of record (named schema.table); the workspace's custom fields are the columns that start with custom.\r\n" +
         "attachments/ holds the attached files; data/attachments." + format + " says which record each belongs to.\r\n" +
         "data/audit.entries holds the audit trail: who changed what, and when, field by field (the changes column is JSON). data/numbering.counters and data/numbering.issued_numbers hold the document number counters and every number issued.\r\n" +
+        "data/importexport.import_files holds each uploaded import file and the error file of its last run as base64 text (columns contentBase64 and errorReportBase64).\r\n" +
         "Left out on purpose: password hashes, sign-in sessions, passkeys and sign-in attempt counters (secrets), and copies of earlier exports.\r\n" +
         "All text is UTF-8. Dates are ISO 8601. Amounts are plain decimals; their currency, exchange rate and base-currency amount are in neighbouring columns.\r\n\r\n" +
         "تصدير كامل لمساحة العمل\r\n======================\r\n" +
@@ -338,6 +339,7 @@ internal sealed class TenantExportJobHandler : IJobHandler
         $"يحوي المجلد data ملف {format.ToUpperInvariant()} واحدًا لكل نوع من السجلات (باسم schema.table)، والحقول المخصصة هي الأعمدة التي تبدأ بـ custom.\r\n" +
         "يحوي المجلد attachments الملفات المرفقة، ويبيّن data/attachments." + format + " السجل الذي يخص كل ملف.\r\n" +
         "يحوي data/audit.entries سجل التدقيق: من غيّر ماذا ومتى حقلًا بحقل (عمود changes بصيغة JSON). ويحوي data/numbering.counters عدادات الترقيم وdata/numbering.issued_numbers كل رقم صدر.\r\n" +
+        "يحوي data/importexport.import_files كل ملف استيراد مرفوع وملف أخطاء آخر تشغيل له نصًا بترميز base64 (العمودان contentBase64 وerrorReportBase64).\r\n" +
         "مستبعد عمدًا: تجزئات كلمات المرور وجلسات الدخول ومفاتيح المرور وعدادات محاولات الدخول (أسرار)، ونسخ التصديرات السابقة.\r\n" +
         "كل النصوص بترميز UTF-8 والتواريخ بصيغة ISO 8601 والمبالغ أعداد عشرية عادية وعملتها وسعر الصرف والمبلغ بالعملة الأساسية في الأعمدة المجاورة.\r\n";
 

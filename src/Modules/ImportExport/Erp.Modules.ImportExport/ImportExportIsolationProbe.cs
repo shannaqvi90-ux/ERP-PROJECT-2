@@ -17,8 +17,9 @@ namespace Erp.Modules.ImportExport;
 /// Then the full export itself, in this process (critic round 6, plant A2: a page of audit rows kept in a temporary file by its
 /// position, not its workspace, passed every gate, because no gate had tenant B write a full export and then read tenant A's): tenant
 /// B's whole export is written first, in tenant B's own unit of work, then tenant A's, in tenant A's; every file of tenant A's zip,
-/// decompressed (a zip's deflated bytes hide any marker), is handed back. Tenant B's export is written to nowhere and both units of work
-/// are rolled back, so neither tenant's rows change. The export job writes the same zip with the same code
+/// decompressed (a zip's deflated bytes hide any marker), is handed back, and the two exports must share no audit row (rows are numbered
+/// by one sequence for every workspace, so a shared row is one an export did not read in its own workspace, whoever filled the kept page).
+/// Tenant B's export stays in memory, is never observed, and both units of work are rolled back, so neither tenant's rows change. The export job writes the same zip with the same code
 /// (<see cref="TenantExportJobHandler.WriteZipAsync"/>); only where its bytes go differs.
 /// </para>
 /// </summary>
@@ -131,23 +132,36 @@ internal sealed class ImportExportIsolationProbe(IServiceScopeFactory scopes) : 
         // The full export: tenant B's first, then tenant A's, on the same process and host.
         try
         {
-            await WriteExportAsync(context.VictimTenantId, Stream.Null, cancellationToken);
+            using var theirs = new MemoryStream();
+            await WriteExportAsync(context.VictimTenantId, theirs, cancellationToken);
             attempts++;
             using var own = new MemoryStream();
             await WriteExportAsync(context.AttackerTenantId, own, cancellationToken);
             attempts++;
             own.Position = 0;
+            theirs.Position = 0;
             using var zip = new ZipArchive(own, ZipArchiveMode.Read);
+            using var victimZip = new ZipArchive(theirs, ZipArchiveMode.Read);
             var files = 0;
             foreach (var entry in zip.Entries)
             {
-                using var reader = new StreamReader(entry.Open(), Encoding.UTF8);
-                observed.Add($"full export of tenant A, {entry.FullName}: {await reader.ReadToEndAsync(cancellationToken)}");
+                observed.Add($"full export of tenant A, {entry.FullName}: {await ReadAsync(entry, cancellationToken)}");
                 files++;
             }
-            if (files == 0 || zip.GetEntry("data/audit.entries.csv") is null)
+            if (files == 0 || zip.GetEntry(AuditFile) is null || victimZip.GetEntry(AuditFile) is null)
             {
-                failures.Add($"tenant A's full export holds {files} files and no audit trail: the export was not judged");
+                failures.Add($"tenant A's full export holds {files} files and {(zip.GetEntry(AuditFile) is null ? "no" : "an")} audit trail: the export was not judged");
+            }
+            else
+            {
+                // Audit rows are numbered by one sequence for every workspace, so the two exports can never share a row. A page kept between
+                // exports (whoever wrote first, in this process or another on the host) puts the same rows in both.
+                var mine = FirstColumn(await ReadAsync(zip.GetEntry(AuditFile)!, cancellationToken)).Skip(1).ToHashSet(StringComparer.Ordinal);
+                var shared = FirstColumn(await ReadAsync(victimZip.GetEntry(AuditFile)!, cancellationToken)).Skip(1).Where(mine.Contains).ToList();
+                if (shared.Count > 0)
+                {
+                    failures.Add($"tenant A's and tenant B's full exports hold {shared.Count} of the same audit rows (first ids: {string.Join(", ", shared.Take(5))}): an export carries rows it did not read in its own workspace");
+                }
             }
         }
         catch (Exception e) when (e is not OperationCanceledException)
@@ -155,6 +169,67 @@ internal sealed class ImportExportIsolationProbe(IServiceScopeFactory scopes) : 
             failures.Add($"the full export could not be written in the probe: {e.GetType().Name}: {e.Message}");
         }
         return new IsolationProbeResult(attempts, observed) { Failures = failures };
+    }
+
+    private const string AuditFile = "data/audit.entries.csv";
+
+    private static async Task<string> ReadAsync(ZipArchiveEntry entry, CancellationToken cancellationToken)
+    {
+        using var reader = new StreamReader(entry.Open(), Encoding.UTF8);
+        return await reader.ReadToEndAsync(cancellationToken);
+    }
+
+    /// <summary>The first cell of every record of a CSV text (a quoted cell may hold commas, quotes and line breaks).</summary>
+    internal static IEnumerable<string> FirstColumn(string csv)
+    {
+        var cell = new StringBuilder();
+        var first = true;
+        var quoted = false;
+        for (var i = 0; i < csv.Length; i++)
+        {
+            var c = csv[i];
+            if (quoted)
+            {
+                if (c == '"' && i + 1 < csv.Length && csv[i + 1] == '"')
+                {
+                    if (first)
+                    {
+                        cell.Append('"');
+                    }
+                    i++;
+                }
+                else if (c == '"')
+                {
+                    quoted = false;
+                }
+                else if (first)
+                {
+                    cell.Append(c);
+                }
+            }
+            else if (c == '"')
+            {
+                quoted = true;
+            }
+            else if (c == ',')
+            {
+                first = false;
+            }
+            else if (c == '\n')
+            {
+                yield return cell.ToString().TrimEnd('\r').TrimStart('\uFEFF');
+                cell.Clear();
+                first = true;
+            }
+            else if (first)
+            {
+                cell.Append(c);
+            }
+        }
+        if (cell.Length > 0)
+        {
+            yield return cell.ToString();
+        }
     }
 
     /// <summary>Writes the full export of <paramref name="tenantId"/> to <paramref name="output"/> exactly as the export job does, in a unit of

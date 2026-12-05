@@ -356,9 +356,11 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
             Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         }
         var fromB = await ExportAsync(b);
+        string auditOfB;
         using (var zipB = await DownloadAsync(b, fromB.GetProperty("id").GetGuid()))
         {
-            Assert.Contains(marker, Text(zipB, "data/audit.entries.csv"));
+            auditOfB = Text(zipB, "data/audit.entries.csv");
+            Assert.Contains(marker, auditOfB);
         }
 
         using var a = await AdminAsync();
@@ -383,7 +385,7 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         var fromA = await ExportAsync(a);
         using var zip = await DownloadAsync(a, fromA.GetProperty("id").GetGuid());
         var audit = Text(zip, "data/audit.entries.csv");
-        var ids = FirstColumn(audit).Skip(1).ToHashSet();
+        var ids = ImportExportIsolationProbe.FirstColumn(audit).Skip(1).ToHashSet();
         // Every audit row of A's that existed before the export is in the file, from the first page to the last, and none of B's.
         var missing = own.Except(ids).ToList();
         Assert.True(missing.Count == 0, $"{missing.Count} of workspace A's {own.Count} audit rows are not in its export (first: {string.Join(", ", missing.Take(5))})");
@@ -391,6 +393,13 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         Assert.True(foreign.Count == 0, $"workspace A's export holds {foreign.Count} of workspace B's audit rows (first: {string.Join(", ", foreign.Take(5))})");
         Assert.Contains(ownMarker, audit);
         Assert.DoesNotContain(marker, audit);
+        // Whichever workspace's export ran first in this process (an earlier test's, perhaps A's), B's export holds none of A's rows either:
+        // audit rows are numbered by one sequence for every workspace, so the two files share no row.
+        var idsOfB = ImportExportIsolationProbe.FirstColumn(auditOfB).Skip(1).ToHashSet();
+        var shared = idsOfB.Intersect(ids).ToList();
+        Assert.True(shared.Count == 0, $"workspace A's and workspace B's exports hold {shared.Count} of the same audit rows (first: {string.Join(", ", shared.Take(5))})");
+        var ofA = own.Intersect(idsOfB).ToList();
+        Assert.True(ofA.Count == 0, $"workspace B's export holds {ofA.Count} of workspace A's audit rows");
         // No file of A's export names B's contact (by its name) or B itself.
         foreach (var entry in zip.Entries.Where(e => e.FullName.StartsWith("data/", StringComparison.Ordinal)))
         {
@@ -398,6 +407,24 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
             Assert.False(text.Contains(marker, StringComparison.Ordinal), $"{entry.FullName} of workspace A's export names workspace B's contact");
             Assert.False(text.Contains(Env.TenantB.Id.ToString(), StringComparison.OrdinalIgnoreCase), $"{entry.FullName} of workspace A's export names workspace B");
         }
+    }
+
+    [Fact]
+    public async Task A_full_export_holds_the_bytes_of_every_uploaded_import_file_and_its_error_file()
+    {
+        using var admin = await AdminAsync();
+        var csv = "Name,Email\r\n" + Api.Unique("Exported import") + ",exported-import@probe.example\r\n";
+        await Api.UploadCsvAsync(admin, csv, "exported-import.csv");
+        var export = await ExportAsync(admin, "json");
+        using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
+        var files = JsonDocument.Parse(Text(zip, "data/importexport.import_files.json")).RootElement;
+        var contents = files.EnumerateArray().Select(f => Encoding.UTF8.GetString(Convert.FromBase64String(f.GetProperty("contentBase64").GetString()!))).ToList();
+        Assert.Contains(csv, contents);
+        // The seeded failed import's error file is there too, with its bilingual problems.
+        var reports = files.EnumerateArray().Where(f => f.GetProperty("errorReportBase64").ValueKind == JsonValueKind.String)
+            .Select(f => Encoding.UTF8.GetString(Convert.FromBase64String(f.GetProperty("errorReportBase64").GetString()!))).ToList();
+        Assert.Contains(reports, r => r.Contains("Row number") && r.Contains("أدخل الاسم"));
+        Assert.Contains("contentBase64", Text(zip, "README.txt"));
     }
 
     [Fact]
@@ -431,56 +458,6 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
             await Api.ReadAsync(again, HttpStatusCode.Accepted);
             Assert.False(File.Exists(path), "the zip of an expired export stayed in the file store");
             await fixture.RunJobsAsync();
-        }
-    }
-
-    /// <summary>The first cell of every record of a CSV text (quotes respected: a quoted cell may hold commas and line breaks).</summary>
-    private static IEnumerable<string> FirstColumn(string csv)
-    {
-        var cell = new StringBuilder();
-        var first = true;
-        var quoted = false;
-        for (var i = 0; i < csv.Length; i++)
-        {
-            var c = csv[i];
-            if (quoted)
-            {
-                if (c == '"' && i + 1 < csv.Length && csv[i + 1] == '"')
-                {
-                    if (first) cell.Append('"');
-                    i++;
-                }
-                else if (c == '"')
-                {
-                    quoted = false;
-                }
-                else if (first)
-                {
-                    cell.Append(c);
-                }
-            }
-            else if (c == '"')
-            {
-                quoted = true;
-            }
-            else if (c == ',')
-            {
-                first = false;
-            }
-            else if (c == '\n')
-            {
-                yield return cell.ToString().TrimEnd('\r').TrimStart('\uFEFF');
-                cell.Clear();
-                first = true;
-            }
-            else if (first)
-            {
-                cell.Append(c);
-            }
-        }
-        if (cell.Length > 0)
-        {
-            yield return cell.ToString();
         }
     }
 }

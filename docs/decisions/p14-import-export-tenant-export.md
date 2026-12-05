@@ -18,11 +18,9 @@ Date: 2026-11-18. Piece: p14-import-export, round 1. Status: accepted. Source: o
 - **Contacts and attachments are the first kinds.** Contacts registers all its columns; attachments are read through the new public
   contract `IAttachmentExport` (list a workspace's files by id, open one), never the attachments tables. Modules added later register
   their own kinds in one line.
-- **Stored in the database, kept 7 days.** The zip is written in memory (at most 256 MB, `ImportLimits.MaxExportBytes`; a larger
-  workspace fails with a message that asks the operator for a staged export) and kept in `export_files` (RLS, audit records only the
-  size). Reasons: no file system path and no volume to isolate, backups and tenant deletion cover it, and the isolation gate reaches it
-  with the same attacks as any record. After seven days the next export (or a download attempt) refuses it (410, `expired`) and the next
-  start removes the bytes. A streaming, volume-backed store is the next step when a workspace outgrows 256 MB.
+- **Kept 7 days** (round 1 to 6 kept the zip in `export_files.content`, built in memory, capped at 256 MB; round 7 replaced that, see
+  `p14-import-export-streamed-export.md`). After seven days the next export (or a download attempt) refuses it (410, `expired`) and the
+  next start removes the file.
 - **Downloads are audited.** The download is a `POST` that counts on the export's record (`download_count`, `downloaded_at`,
   `downloaded_by`), so the audit trail names who downloaded and when. The write-set gate judges it (`ImportExportWriteSetTests`).
 - **The platform operator** (p17, tenant closing) starts the same export through `ITenantExports.StartAsync` of the public contract
