@@ -151,3 +151,20 @@ load 0.4, same failures). No product, test or gate change made.
 Same state as fixer 4: integration branch 971631d4 (merged), piece/p00-foundation 98745f14 without
 (A) or (B). No product, test or gate change; the attack was not re-run on identical code. Round 2's
 five fixes are spent; p13 waits for p00 to integrate (A) and (B).
+
+### Round 2, integration fixer 1, serial-28 (2026-12-06)
+
+Merged the integration branch at 5dd9e868 (p00 r25 merge 29b63451, p11 r5 merge b1c441ee) into the
+piece as 8022c72a; the only conflict was gauntlet/ratchet.json's suite minimums, resolved to the
+higher of both sides (dotnet 1283, web 850, e2e 195). Neither (A) nor (B) is on the integration
+branch: ControlCorpus.Shape still turns every letter into a random small letter, and
+TenantActivity.OwnIdFor still falls back to the tenant id for `recordId` (no `records` table) with
+no second same-tenant user for approve/reject. These files are p00's G1 machinery and were not edited.
+
+Re-ran `dotnet test tests/Erp.Gates.Tests -c Release --no-build --filter FullyQualifiedName~G1ApprovalsAttackTests`
+through verify-slot.sh (slot taken 2026-12-05T21:10:07Z, load 0.3 at start, about 4.4 at the end):
+failed in 5 m 8 s, 643 s processor time (user 491 s, system 152 s), 1.1 GB peak. Same two findings
+as fixer 1, nothing new: 20 sort-marker oracles (`?sort=P<digits>` answered list.sortSyntax, its
+small-letter control list.unknownColumn) on GET /api/approvals/{rules,requests,demo,delegations}
+and /api/notifications/mail; and 404 for both tenants' own POST /api/approvals/requests and
+/requests/{id}/approve, /reject, /recall. No product, test or gate change made.
