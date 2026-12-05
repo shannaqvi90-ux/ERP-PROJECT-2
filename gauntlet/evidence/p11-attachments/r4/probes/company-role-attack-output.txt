@@ -1,0 +1,21 @@
+X ALN-DXB 018dca08-f081-782b-90f5-4e797b6127a2 Y ALN-FZE 018dca08-f085-7831-a1c2-5d5b24cbb7d7
+roles 201 201 
+user 201 01a24150-d0af-7eb1-84f9-c17587ccca39
+access 200 
+switch to X 200
+Y branch 018dca08-f087-7a9c-a995-c3832d1cef21 Y seq 01a2414d-33d9-7745-9221-384b69ffd59f
+read Y company as X-only user 200
+PUT Y company record (baseline, must be refused) 403 {"type":"urn:erp:problem:permissionNotHeldInCompany","title":"Your role does not allow this in that company. A role given in one company counts only in that com
+POST file to Y's tenancy.companies 018dca08-f085-7831-a1c2-5d5b24cbb7d7: 201 {"id":"01a24150-d3bc-7ccd-b57e-71d38bd92813","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+  admin lists Y record files: contains forged = true
+POST file to Y's tenancy.branches 018dca08-f087-7a9c-a995-c3832d1cef21: 201 {"id":"01a24150-d3ff-7cbd-804a-c449fa6e0e5d","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+  admin lists Y record files: contains forged = true
+POST file to Y's numbering.sequences 01a2414d-33d9-7745-9221-384b69ffd59f: 201 {"id":"01a24150-d436-74c5-b583-b9dbac01c83e","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+  admin lists Y record files: contains forged = true
+POST file to X's tenancy.companies 018dca08-f081-782b-90f5-4e797b6127a2: 201 {"id":"01a24150-d44e-7213-ae06-e6f7ad01a1af","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+POST file to X's tenancy.branches 018dca08-f083-72ef-a583-9b8ecf89859e: 201 {"id":"01a24150-d45b-79cd-af9b-c793d11c6134","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+POST file to X's numbering.sequences 01a2414d-33ce-7278-aae2-da30e9887949: 201 {"id":"01a24150-d468-7e01-880f-0b7ee74080f3","name":"critic-forged-mx91i23o.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+DELETE Y's tenancy.companies file "Delivery note.txt" as X-only user: 204 ; still there for admin: false
+numbering.sequences Y has no seeded file to try deleting 200
+tenancy.branches Y has no seeded file to try deleting 200
+{"Y tenancy.companies":201,"Y tenancy.branches":201,"Y numbering.sequences":201,"X tenancy.companies":201,"X tenancy.branches":201,"X numbering.sequences":201}

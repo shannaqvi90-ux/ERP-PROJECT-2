@@ -1,0 +1,12 @@
+dir ltr lang en
+palette options ["Full export\nSettings","Full export of the workspace\nrunning","Full export of the workspace\nsucceeded"]
+url after palette http://localhost:21450/importexport/exports
+native selects 1 command bar 0
+seconds to ready 100.787
+states seen while writing:
+   rows 3 first: 04/12/2026, 11:06 AM / Waiting /  /  /  progressbars 0
+   rows 3 first: 04/12/2026, 11:06 AM / Ready / 69 files, 73 MB, CSV / 11/12/2026, 11:06 AM / Download progressbars 0
+focused Download
+downloaded workspace-export-20261204-0706.zip 76101752
+export rows ["04/12/2026, 11:06 AM\tReady\t69 files, 73 MB, CSV\t11/12/2026, 11:06 AM\tDownload","04/12/2026, 11:04 AM\tReady\t69 files, 73 MB, CSV\t11/12/2026, 11:05 AM\tDownload","04/12/2026, 11:01 AM\tReady\t1 file, 0 MB, CSV\t01/12/2036, 11:01 AM\tDownload"]
+server errors []

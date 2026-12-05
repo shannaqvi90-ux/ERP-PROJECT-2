@@ -1,0 +1,5 @@
+role 201 user 201 access (one branch of X) 200 
+PUT X company record (baseline) 403 {"type":"urn:erp:problem:tenancy.companyNeedsEveryBranch","title":"Only someone who works in every branch of the company may change the company itself (its details or logo).","status":403,"code":"tena
+POST file to X company record 201 {"id":"01a24151-0ba3-7b38-a08d-da8d57498476","name":"critic-branch-mx91idmf.txt","contentType":"text/plain; charset=utf-
+PUT X sequence (baseline) 403 {"type":"urn:erp:problem:numbering.companyNeedsEveryBranch","title":"Every branch of the company numbers its documents with this sequence. Only someone who work
+POST file to X sequence 201 {"id":"01a24151-0bfe-7d71-9ad7-12def70a0b4b","name":"critic-branch-mx91idmf.txt","contentType":"text/plain; charset=utf-

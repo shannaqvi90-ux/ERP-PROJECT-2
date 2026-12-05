@@ -1,0 +1,10 @@
+ar export 200
+الاسم,الاسم (بالعربية),النوع,الجهة,البريد الإلكتروني,الهاتف,الهاتف المتحرك,المدينة,الإمارة,الدولة,المرجع,رقم التسجيل الضريبي,الوسوم,حد الائتمان,عملة حد الائتمان
+شمة وليد الرميثي,شمة وليد الرميثي,شخص,Zenith General Trading Est.,shamma.al.romaithi.73519@mail.example,,+971 54 427 3034,Sharjah,الشارقة,AE,C073519,,,,
+
+ar re-import 201 [["الاسم", "name"], ["الاسم (بالعربية)", "nameAr"], ["النوع", "kind"], ["الجهة", null], ["البريد الإلكتروني", "email"], ["الهاتف", "phone"], ["الهاتف المتحرك", null], ["المدينة", "city"], ["الإمارة", "emirate"], ["الدولة", "country"], ["المرجع", "code"], ["رقم التسجيل الضريبي", "taxRegistrationNumber"], ["الوسوم", "tags"], ["حد الائتمان", "creditLimitAmount"], ["عملة حد الائتمان", "creditLimitCurrency"]] []
+en export 200
+Name,Name (Arabic),Type,Organisation,E-mail,Phone,Mobile,City,Emirate,Country,Reference,Tax registration number (TRN),Tags,Credit limit,Credit limit currency
+Shamma Waleed Al Romaithi,شمة وليد الرميثي,Person,Zenith General Trading Est.,shamma.al.romaithi.73519@mail.example,,+971 54 427 3034,Sharjah,Sharjah,AE,C073519,,,,
+
+en re-import 201 [["Name", "name"], ["Name (Arabic)", null], ["Type", "kind"], ["Organisation", "organisation"], ["E-mail", "email"], ["Phone", "phone"], ["Mobile", "mobile"], ["City", "city"], ["Emirate", "emirate"], ["Country", "country"], ["Reference", "code"], ["Tax registration number (TRN)", null], ["Tags", "tags"], ["Credit limit", "creditLimitAmount"], ["Credit limit currency", "creditLimitCurrency"]] []

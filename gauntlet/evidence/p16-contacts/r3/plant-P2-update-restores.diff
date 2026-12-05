@@ -1,0 +1,12 @@
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+index deaa54b9..ffa64a39 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+@@ -491,6 +491,7 @@ internal static class ContactEndpoints
+         {
+             return checks;
+         }
++        contact.IsActive = true; // PLANT P2 (critic p16 r3, as r2's): saving brings an archived contact back into use
+         db.Entry(contact).Property(c => c.UpdatedAt).IsModified = true;
+         await db.SaveChangesAsync(cancellationToken);
+         if (await SaveCustomFieldsAsync(http, contact.Id, isNew: false, request, validator, cancellationToken) is { } custom)

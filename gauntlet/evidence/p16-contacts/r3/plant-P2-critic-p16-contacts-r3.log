@@ -1,0 +1,38 @@
+verify-slot: slot 1 of 2 taken at 2026-12-05T01:34:17Z after waiting 0 s; time the run from here
+    0 Error(s)
+
+Time Elapsed 00:00:13.40
+Test run for /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.20]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.48]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.63]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:16.94]     Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else [FAIL]
+[xUnit.net 00:00:16.94]       PUT an archived contact as contacts.contacts.update changed is_active (update contacts.contacts (is_active, notes))
+[xUnit.net 00:00:16.94]       PUT an archived contact as contacts.contacts.update wrote update contacts.contacts (is_active, notes), outside its reviewed write set
+[xUnit.net 00:00:16.94]       PUT an archived contact as contacts.contacts.update left the contact active
+[xUnit.net 00:00:16.94]       Stack Trace:
+[xUnit.net 00:00:16.95]         /home/shan/critic/p16-contacts-r3-plant/tests/Erp.Gates.Tests/G2/ContactsWriteSetTests.cs(151,0): at Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else()
+[xUnit.net 00:00:16.95]         --- End of stack trace from previous location ---
+  Failed Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else [1 s]
+  Error Message:
+   PUT an archived contact as contacts.contacts.update changed is_active (update contacts.contacts (is_active, notes))
+PUT an archived contact as contacts.contacts.update wrote update contacts.contacts (is_active, notes), outside its reviewed write set
+PUT an archived contact as contacts.contacts.update left the contact active
+  Stack Trace:
+--- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_reviewed_write_sets_keep_company_settings_to_company_permissions [3 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.A_write_is_covered_only_by_its_permissions_table_action_and_columns [3 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns [32 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_closing_a_company_that_also_closes_its_branches [3 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_a_switch_that_changes_a_company_setting [3 s]
+[xUnit.net 00:00:56.71]   Finished:    Erp.Gates.Tests (ID = 'f85cd54f6f8676a9d9001052da491dd1bb41ca8716a47ef5934af6269dea0c58')
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Collections_and_their_record_names_match [< 1 ms]
+Test Run Failed.
+Total tests: 7
+     Passed: 6
+     Failed: 1
+ Total time: 57.0344 Seconds

@@ -1,0 +1,10 @@
+          occurred_at          | actor_kind | has_actor |        tbl        | action |                                                                               left                                                                               
+-------------------------------+------------+-----------+-------------------+--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-12-04 19:56:22.079471+00 | user       | t         | contacts.contacts | insert | {"id": {"new": "01a242a1-120c-7b6d-8d21-63889e005eb0"}, "city": {"new": "Dubai"}, "code": {"new": "CT-000001"}, "kind": {"new": "organisation"}, "tags": {"new":
+ 2026-12-04 19:56:22.331396+00 | user       | t         | contacts.contacts | update | {"code": {"old": "CT-000001"}}
+ 2026-12-04 19:56:22.3861+00   | user       | t         | contacts.contacts | update | {"custom_fields.cfZqxSecretA91cc607": {"new": "cfvaluea91cc607"}}
+ 2026-12-04 20:00:21.587525+00 | user       | t         | contacts.contacts | insert | {"id": {"new": "01a242a4-ba38-775f-bdb1-998b815146bb"}, "code": {"new": "CT-000001"}, "kind": {"new": "organisation"}, "mobile": {"new": "+971 50 123 4567"}, "c
+ 2026-12-04 20:00:23.103877+00 | user       | t         | contacts.contacts | update | {"is_active": {"new": false, "old": true}}
+ 2026-12-04 20:00:23.981131+00 | user       | t         | contacts.contacts | update | {"is_active": {"new": true, "old": false}}
+(6 rows)
+
