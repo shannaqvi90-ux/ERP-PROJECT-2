@@ -136,3 +136,12 @@ load 2 to 7; its own share is estimated at about 600 s of processor time per ver
   p00's branch head is still 98745f14 (r25, not integrated, without (A) or (B)). Product, test and
   gate code are the same as in fixer 1's 596 s attack run, so it was not re-run. The lead's constraint
   keeps p00's G1 machinery (TenantActivity, ControlCorpus/ControlFor, NonInterference) out of this piece's hands.
+
+### Round 2, fixer 4 (2026-12-05)
+
+Nothing has changed since fixer 3: the integration branch is still 971631d4 (already merged
+into the piece) and piece/p00-foundation is still 98745f14 (r25), which holds neither (A) a body
+field documented as a reference to a kind of record plus own writes by a second user of the same
+tenant, nor (B) a ControlFor/Shape that keeps each character's kind. Product, test and gate code
+are unchanged, so the attack was not re-run (fixer 1's run: 4 min 46 s, 596 s processor time,
+load 0.4, same failures). No product, test or gate change made.
