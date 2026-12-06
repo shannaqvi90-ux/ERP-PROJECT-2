@@ -9,7 +9,7 @@ namespace Erp.Modules.Numbering.Tests;
 
 /// <summary>
 /// The Document numbering screen's API on the gate seed (each workspace: two companies, a sequence
-/// for each of the twelve document types in each, tenant A's purchase orders counted to 11, tenant
+/// for each of the eleven document types in each, tenant A's purchase orders counted to 11, tenant
 /// B's own prefixes): the list and the record with their next numbers, changing a sequence and its
 /// next number, every validation rule in both languages, the company and branch rules, versions, the
 /// audit trail and a new company's sequences.
@@ -239,14 +239,14 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         var rows = await RowsAsync(viewer);
         // The viewer works in the first company only.
         var companies = await Db.CompaniesAsync(Env, Env.TenantA.Id);
-        Assert.Equal(12, rows.Count);
+        Assert.Equal(11, rows.Count);
         Assert.All(rows, r => Assert.Equal(companies[0], r.GetProperty("companyId").GetGuid()));
         Assert.All(rows, r => Assert.False(r.GetProperty("canUpdate").GetBoolean()));
 
         using var admin = await SignInAsync();
         var all = await RowsAsync(admin);
-        Assert.Equal(24, all.Count);
-        Assert.Equal(12, all.TakeWhile(r => r.GetProperty("workingCompany").GetBoolean()).Count());
+        Assert.Equal(22, all.Count);
+        Assert.Equal(11, all.TakeWhile(r => r.GetProperty("workingCompany").GetBoolean()).Count());
         var order = all.Single(r => r.GetProperty("documentType").GetString() == "purchasing.order" && r.GetProperty("workingCompany").GetBoolean());
         // The list names the kind of document (the company is its own column); the audit label adds the company.
         Assert.Equal(("Purchase order", "أمر شراء", "PO-{YYYY}-", 5, "yearly", false, false),
@@ -470,7 +470,7 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
                 "SELECT string_agg(s.company_id::text, ',' ORDER BY s.id) FROM numbering.sequences s WHERE s.tenant_id = @t AND s.created_by IS NULL", ("t", tenant.Id));
             var companies = order.Split(',');
             var first = await Db.TextAsync(Env, "SELECT id::text FROM tenancy.companies WHERE tenant_id = @t ORDER BY id LIMIT 1", ("t", tenant.Id));
-            Assert.All(companies.Take(12), c => Assert.Equal(first, c));
+            Assert.All(companies.Take(11), c => Assert.Equal(first, c));
             Assert.Equal(companies.Distinct().Count(), companies.Select((c, i) => (c, i)).Count(x => x.i == 0 || companies[x.i - 1] != x.c));
         }
     }
@@ -480,7 +480,7 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
     {
         var strings = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.StringCatalog>();
         var types = Env.Factory.Services.GetServices<Erp.Modules.Numbering.Contracts.NumberedDocumentType>().ToList();
-        Assert.Equal(12, types.Count);
+        Assert.Equal(11, types.Count);
         foreach (var type in types)
         {
             Assert.True(strings.Contains(type.LabelKey), type.LabelKey);
@@ -502,9 +502,9 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         var company = (await Json(created)).GetProperty("id").GetGuid();
         var rows = (await RowsAsync(admin)).Where(r => r.GetProperty("companyId").GetGuid() == company).ToList();
-        Assert.Equal(12, rows.Count);
+        Assert.Equal(11, rows.Count);
         Assert.Equal($"QT-{Year}-00001", rows.Single(r => r.GetProperty("documentType").GetString() == "sales.quotation").GetProperty("nextNumber").GetString());
-        Assert.Equal(12, await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'sequences' AND action = 'insert' AND changes::text LIKE @c",
+        Assert.Equal(11, await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'sequences' AND action = 'insert' AND changes::text LIKE @c",
             ("c", $"%{company}%")));
     }
 }
