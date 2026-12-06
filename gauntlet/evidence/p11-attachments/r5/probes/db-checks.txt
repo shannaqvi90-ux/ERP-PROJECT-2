@@ -1,0 +1,33 @@
+id|uuid||not null|
+record_type|character varying(100)||not null|
+record_id|uuid||not null|
+name|character varying(150)||not null|
+content_type|character varying(100)||not null|
+size_bytes|bigint||not null|
+sha256|character(64)||not null|
+storage_key|character varying(65)||not null|
+tenant_id|uuid||not null|
+created_at|timestamp with time zone||not null|now()
+created_by|uuid|||
+updated_at|timestamp with time zone||not null|now()
+updated_by|uuid|||
+__ef_migrations_history|f|f
+files|t|t
+tenant_isolation|(tenant_id = erp.current_tenant_id())|(tenant_id = erp.current_tenant_id())|{-}
+audit_capture
+erp_owner
+erp_owner
+contacts.contacts|30|2
+currency.currencies|8|2
+identity.roles|9|2
+identity.users|9|2
+numbering.sequences|9|2
+tenancy.branches|9|2
+tenancy.companies|9|2
+2026-12-06 17:50:11.600926+00|01a24c6e-c0df-7cba-ab22-b6988336f359|delete|real.zip|{"id": {"old": "01a24c7a-467f-707b-934c-0516920590c8"}, "name": {"old": "real.zip"}, "sha256": {"old": "7473808a188ab3b49c9cfd3e0ad6bdde13c01ac0bdfb9d8d8324848b
+2026-12-06 17:50:11.586019+00|01a24c6e-c0df-7cba-ab22-b6988336f359|insert|real.zip|{"id": {"new": "01a24c7a-467f-707b-934c-0516920590c8"}, "name": {"new": "real.zip"}, "sha256": {"new": "7473808a188ab3b49c9cfd3e0ad6bdde13c01ac0bdfb9d8d8324848b
+2026-12-06 17:50:11.570319+00|01a24c6e-c0df-7cba-ab22-b6988336f359|delete|real.docx|{"id": {"old": "01a24c7a-4661-7398-8291-dad3c3661a1a"}, "name": {"old": "real.docx"}, "sha256": {"old": "70abdaf85558c6eb7383f517e0191bc7bff63a7929fb1b1e215247b
+2026-12-06 17:50:11.55474+00|01a24c6e-c0df-7cba-ab22-b6988336f359|insert|real.docx|{"id": {"new": "01a24c7a-4661-7398-8291-dad3c3661a1a"}, "name": {"new": "real.docx"}, "sha256": {"new": "70abdaf85558c6eb7383f517e0191bc7bff63a7929fb1b1e215247b
+2026-12-06 17:50:11.541512+00|01a24c6e-c0df-7cba-ab22-b6988336f359|delete|real.xlsx|{"id": {"old": "01a24c7a-4644-789e-b291-319e139f85a6"}, "name": {"old": "real.xlsx"}, "sha256": {"old": "58cfe8a5ca71a3dcb7d0188ea353ba9b744bdfac200084b86244dc7
+2026-12-06 17:50:11.525762+00|01a24c6e-c0df-7cba-ab22-b6988336f359|insert|real.xlsx|{"id": {"new": "01a24c7a-4644-789e-b291-319e139f85a6"}, "name": {"new": "real.xlsx"}, "sha256": {"new": "58cfe8a5ca71a3dcb7d0188ea353ba9b744bdfac200084b86244dc7
+185

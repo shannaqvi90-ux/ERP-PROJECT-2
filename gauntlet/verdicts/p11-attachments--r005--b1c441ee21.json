@@ -1,0 +1,118 @@
+{
+  "piece": "p11-attachments",
+  "round": 5,
+  "commit": "b1c441ee2138a8db7a1a6c94d84c226004d85200",
+  "judged_at": "2026-12-06T22:43:11Z",
+  "verdict": "WIN",
+  "critic": "fresh critic, p11-attachments round 5",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "Run 2 (alone, fresh clone of b1c441ee): every G1 class passed, including the http-0..3 shares, the judge, listvolume, ni shares and G1AttachmentsAttackTests (verify-critic-p11-attachments-r5-run2.log)."
+    },
+    {
+      "gate": "G1 tenant isolation (critic's own attacks)",
+      "status": "pass",
+      "evidence": "probes/tenant-attack-output.txt: tenant A (alnoor) against tenant B (gulfsteel) on all 7 kinds of record. 119 requests covered list, content, inline, search, delete, cross-kind file ids, an X-Tenant-Id header and traversal in the query and the route, plus upload names such as ../../etc/passwd.txt and ../<tenantB>/evil.txt. Result: 0 leaks, B's files intact, and names are stored without folders. probes/export-attack-output.txt: tenant B's full export holds its 39 files and none of A's canary file. probes/db-checks.txt: attachments.files has tenant_id, RLS enabled and FORCED, a tenant_isolation policy and the audit_capture trigger. The bytes sit under /data/attachments/<tenant>/ and the counts match the rows (44 and 39), with no .part leftovers."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "Round 4's fault is fixed. probes/company-role-attack-output.txt: a user who holds update in ALN-DXB only gets 403 permissionNotHeldInCompany on upload to ALN-FZE's company, branch and sequence, and on delete of ALN-FZE's 'Delivery note.txt' (the file stays). Own-company uploads give 201. probes/branch-limit-attack-output.txt: a one-branch user gets 403 companyNeedsEveryBranch on the company record and the sequence. probes/types2-output.txt: viewer upload and delete 403, no-roles list and content 403, anonymous content 401. The list gives canChange=false to a reader. Run 2: G2PermissionTests, AttachmentsWriteSetTests (with the new company, branch and workspace checks) and AttachmentGateTests all passed."
+    },
+    {
+      "gate": "G3 clean clone, one command",
+      "status": "pass",
+      "evidence": "Run 2: ERP_VERIFY_ALONE=1 ./erp verify through verify-slot.sh, slot taken 2026-12-06T20:31:46Z, passed in 7,863 s. 2,852 tests passed: dotnet 1,294, web 831, e2e 195, compare 510, build 22. The ratchet check passed. ./erp up with overridden project and ports (21170/21171) gave the seeded demo in 670 s."
+    },
+    {
+      "gate": "Gate self-check (planted faults)",
+      "status": "pass",
+      "evidence": "plant.diff and plant-gates-run.log: 4 plants in the work clone, 5 gate failures. P1: a process-wide queue of recent uploads answered by the file search across tenants. G1ProcessStateTests caught it. P2: users upload guarded by identity.users.read, with the allowlist changed to match. AttachmentGateTests, G2PermissionTests and AttachmentsWriteSetTests(identity.users) caught it. P3: the every-branch rule dropped from RecordWriteScope. AttachmentsWriteSetTests.A_user_limited_to_some_branches caught it. P4: the branches' own write rule dropped. It has no effect, because another branch is hidden (404) by the read scope, so it is not a gate gap."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p11-attachments-r5 ERP_HTTP_PORT=21150 ERP_DB_PORT=21151 ERP_VERIFY_HTTP_PORT=21160 ERP_VERIFY_DB_PORT=21161 ERP_VERIFY_LOG=/home/shan/evidence-staging/p11-attachments/r5/verify-critic-p11-attachments-r5-run2.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify (run 2, clone of b1c441ee)",
+    "total": 2852,
+    "passed": 2852,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 7863
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 7863,
+    "evidence": "Run 2 passed every stage: dotnet 6,301 s, web 5,211 s, e2e then timing 290 s. The ratchet check passed. Processor time was 27,230 s against the 29,400 s maximum (dotnet 22,931, web 3,266, e2e 927, timing 106); load was 2.66 at the start and peaked at 33.82.\n\nRun 1 (slot 17:35:38Z) failed only two comparison-harness self-tests: test/causation.test.mjs:567 'control (round 12)' and test/measured-part.test.mjs:183 'plant R2'. That run had 508 of 510 harness tests passing, dotnet 1,282 passed, web 831, e2e 195. I ran my demo stack, Odoo comparisons and browser walks beside it (mean load 15, peak 38), and processor time was 35,860 s. Because the web stage failed, the timing stage and the ratchet did not run, which is why only 1,282 dotnet tests are counted. Both are load-sensitive harness tests of p01's frozen instrument (gate backlog row 8's class). Both passed in run 2, which I ran with nothing of mine beside it."
+  },
+  "odoo": [
+    {
+      "task": "attach-file",
+      "winner": "ours",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.155,
+        "klm_seconds": 4.15
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 0,
+        "seconds": 0.439,
+        "klm_seconds": 6.8
+      },
+      "notes": "node run.mjs --task attach-file --product both --repeat 3; medians. Ours ran on the demo seeded with the comparison dataset (port 21170); Odoo on the shared rig at :8069, checked live at 100,000 rows in 7 main lists. Verdict win on steps, machine seconds, human seconds and human+wait (4.181 vs 6.906). Keystrokes are left out (both 0, needs-human #11). One of the three Odoo runs was invalid: the instrument could not tie Odoo's upload to a step. The median uses the two valid runs. compare/comparisons/attach-file.json."
+    },
+    {
+      "task": "open-attached-file",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.184,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.546,
+        "klm_seconds": 5.3
+      },
+      "notes": "--repeat 3, medians, all six runs verified. Verdict win on steps, machine seconds, human seconds and human+wait (2.678 vs 5.33). Keystrokes are left out (both 0). compare/comparisons/open-attached-file.json."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p11-attachments/r5/en-files-after-keyboard-upload.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-files-after-keyboard-upload.jpg",
+    "gauntlet/evidence/p11-attachments/r5/en-preview-image.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-preview-image.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-preview-next.jpg",
+    "gauntlet/evidence/p11-attachments/r5/en-delete-confirm.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-delete-confirm.jpg",
+    "gauntlet/evidence/p11-attachments/r5/en-record-header-after-file-changes.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-record-header-after-file-changes.jpg",
+    "gauntlet/evidence/p11-attachments/r5/en-other-company-files-read-only.jpg",
+    "gauntlet/evidence/p11-attachments/r5/ar-other-company-files-read-only.jpg",
+    "gauntlet/evidence/p11-attachments/r5/en-palette-file-search.jpg"
+  ],
+  "biggest_gap": {
+    "title": "Users can still add and delete files on user and role records they are refused permission to change",
+    "detail": "File writes now follow the kernel's company, branch and workspace rules. They still skip the identity module's own record rules, and this was a deliberate choice recorded in docs/decisions/p11-attachments-record-write-rules.md.\n\nTake a clerk who holds identity.users.update and identity.roles.update in every company. The clerk is refused a change to the Administrator's user account (403 identity.userBeyondOwn), to the system role 'Administrator' (403 identity.systemRole) and to the 'Company manager' role (403 identity.roleBeyondOwn). Yet the same clerk can:\n- delete the Administrator's passport copy (204, gone),\n- attach a file of their choosing to the Administrator's record (201),\n- attach files to the system role (201),\n- delete another person's memo on the 'Company manager' role (204).\nThe list tells the screen canChange=true for the Administrator's record, so the UI offers Add files and Delete on it.\n\nFor a UAE trading company, the user record is where an owner keeps passport, visa and Emirates ID copies. A junior HR or user clerk can silently remove or forge documents on the owner's own record. The audit trail records it, but nothing prevents it.\n\nThis contradicts the decision record's own principle ('a file is part of its record: adding or deleting one is a change of the record'). I judged it a security weakness of a reviewed design choice, not a missing permission check: the role grants identity.users.update and the server checks it. So it does not block, but it is the main thing to close.\n\nFix direction: apply UserAccess.RefusalAsync (the userBeyondOwn part) to file writes on identity.users, and the systemRole and roleBeyondOwn refusals on identity.roles. Then extend AttachmentsWriteSetTests with a lower-privilege holder against a higher-privilege user and a system role.",
+    "evidence": "probes/identity-rules-attack.mjs (BASE=http://localhost:<port>), output in probes/identity-rules-attack-output.txt. Results: 'PUT admin user as clerk (baseline) 403 identity.userBeyondOwn'; 'clerk lists admin files: canChange = true'; 'clerk POST file to admin user 201'; 'clerk DELETE admin passport copy 204 ; still there: false'; 'PUT system role as clerk (baseline) 403 identity.systemRole'; 'clerk POST file to system role 201'; 'PUT role \"Company manager\" as clerk (baseline) 403 identity.roleBeyondOwn'; 'clerk DELETE admin's file on role \"Company manager\" 204'. Code: src/Modules/Identity/Erp.Modules.Identity/IdentityModule.cs, the AttachmentRecord registrations. Users get only UserAccess.CompanyRefusalAsync; roles get no writeRule."
+  },
+  "other_findings": [
+    "Round 4's gaps are closed. Company-limited and branch-limited holders are refused file writes on another company's records and on company-wide records (403 with the kernel's codes), and the screen shows the files read-only with a note in English and Arabic (en/ar-other-company-files-read-only.jpg). The record header no longer takes 'Deleted by' or 'Created by' from a file. It shows the record's own 'Created by Demo data'. After an upload the page does not scroll (window scrollY 0, no blank band). TIFF, HEIC, real xlsx, docx and zip files, eml and msg are accepted. svg, html and exe are refused with 415, and so are a forged pdf and fake Office or zip files. 21 MB gives 413 and an empty file 400 (probes/types*.txt).",
+    "Scope checked in Chromium, by keyboard, in English and Arabic (RTL), on contact C-DEMO-1 (browser/walk-en.txt, walk-ar.txt). Alt+A goes to the files. Enter on Add files opens a multi-select chooser, and 3 files went up at once. Drag and drop of 2 files worked. Preview opens images in a dialog. A text file downloads with its content. Delete asks first (Cancel focused, Tab to Delete, Enter). The paperclip count and Ctrl+K file search ('Trade licence TL') found and opened the file in both languages. No page errors and no 5xx.",
+    "Keyboard gap in the preview: arrow keys move only from a text file. After the move to an image or PDF, focus drops to <body> and ArrowRight/ArrowLeft stop working until the user Tabs back to Next or Previous. Opening an image preview directly leaves the arrows dead too (browser/preview.mjs: 'ArrowRight pv-b.png focus: BODY', later presses do not move). The cause in web/src/kernel/forms/attachments.tsx: the onKeyDown sits on .attachments-view and the focused <pre> unmounts.",
+    "In Arabic, an Alt+A pressed straight after the record pane appears is lost, and focus stays in the list search. It works about a second later (browser/altA.mjs). English worked at once.",
+    "The command palette's file matches show only the file name, not which contact or record holds it. With many 'Trade licence ...' files, a user cannot tell them apart before opening one.",
+    "Gate note, not a gate gap because another gate caught it: plant P1, a process-wide recent-uploads queue that the search endpoint answered across tenants, was caught only by G1ProcessStateTests. The behavioural attack G1AttachmentsAttackTests passed with the cross-tenant search leak in place: tenant B's files uploaded during the attack are not markers it searches with. [route: p11-attachments] Consider making the attachments probe search with names of files tenant B uploads during the attack.",
+    "[route: p05-list-search] The list view tab 'Team view' is still untranslated on Arabic lists (ar-preview-next.jpg, the contacts list). This persists from round 4.",
+    "Processor time, reported and not judged: run 2 used 27,230 s against the 29,400 s maximum, while the machine spent 59.2 % of its time on other work. Run 1 used 35,860 s (dotnet 30,579) with my own demo and comparisons beside it.",
+    "Odoo harness: one of three Odoo attach-file runs was invalid ('POST /mail/attachment/upload ... SharedWorker thread'). The other two verified and set the median. Ours verified 3 of 3 on both tasks."
+  ],
+  "human_gates": [],
+  "gate_gaps": [],
+  "evidence_staging": "/home/shan/evidence-staging/p11-attachments/r5",
+  "evidence_dir": "gauntlet/evidence/p11-attachments/r5"
+}
