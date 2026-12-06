@@ -11,8 +11,8 @@ Owner decision #44 promises a tenant can take all of its data out.
 
 - **The zip streams, entry by entry, into the workspace's file store.** `TenantExportJobHandler.WriteZipAsync` writes the zip to any
   stream (it need not be seekable: `ZipArchive` writes data descriptors). The job hands it one end of an in-process
-  `System.IO.Pipelines.Pipe` (4 MB pause threshold); the other end is read by `IAttachmentStore.SaveAsync(tenant, stream, ...)`, the
-  same store the attachments use (p11's public contract; the local volume in the demo and verify, object storage in production by
+  `System.IO.Pipelines.Pipe` (4 MB pause threshold); the other end is read by `IExportFileStore.SaveAsync(tenant, stream, ...)` (p11's public
+  contract: the attachments' store on a root of its own, see "Export zips stay out of the attachments' folders" below; the local volume in the demo and verify, object storage in production by
   registering another store). At most one page of records (500 rows), one attachment's copy buffer and the pipe's 4 MB are held at a
   time, whatever the workspace's size. The database row (`export_files`) keeps only the store's key, the size and the SHA-256 the
   store computed while the bytes went in.
@@ -51,6 +51,31 @@ are numbered by one sequence for every workspace, so a shared row means a kept p
 test, or another process on the host). A module test does the same through the API and also checks that every audit row of the
 workspace is in its file. Both caught plant A2 in this round (re-created locally, cache filled first by either tenant or left over
 from an earlier run). The probe's tenant binding is reviewed in `tests/Gates/tenant-bypass-sources.txt` (gate code only).
+
+## Export zips stay out of the attachments' folders (integration fix, round 7)
+
+The first integration of round 7 (serial-28, alone verify, 2026-12-06) failed one test: p11's
+`AttachmentTests.Every_file_on_the_volume_sits_in_its_own_workspaces_folder_and_belongs_to_a_row_of_that_workspace`
+("files on the volume that no row of 0190a...0a names"). The export zip (the gate seeding's, and every streamed export) was saved
+through `IAttachmentStore` into `{attachments root}/{tenant}/`, where every file must belong to a row of `attachments.files`; a zip
+has no such row, so to p11 it is an orphan (and any orphan sweep would delete live exports).
+
+- `Erp.Modules.Attachments.Contracts` gains `IExportFileStore` (save, open, delete; the same tenant guarantees as `IAttachmentStore`).
+  The attachments module implements it with the same `LocalAttachmentStore` code on its own root: setting `Erp:Exports:Root`, by
+  default the attachments root's name with `-exports` after it (a sibling, never inside it: p11 also requires every file under its
+  root to be `{tenant}/{id}`). No new file-system code: `AttachmentGateTests`' store checks still cover every path built.
+- Compose gives setup, app and worker an `exports-data` volume at `/data/exports` (`Erp__Exports__Root`); the image creates it owned
+  by the application user. Checked on a stack of this tree: the importexport e2e spec's full export landed in `/data/exports/{tenant}/`
+  and downloaded.
+- The import/export test fixtures set and remove the exports root; the broken-storage fixture spoils both roots;
+  `A_finished_export_lives_in_the_file_store...` now also asserts the zip is not in the attachments' folder.
+- Not chosen: recording blob owners in p11's contract (widens p11's invariant and its check for a file that is not an attachment), or
+  keeping the gate's seeded zip in the database (hides only the seeded case; real exports would still break the rule).
+
+Fixer runs (through verify-slot, load 3 to 4): Erp.Modules.Attachments.Tests 103/103; Erp.Modules.ImportExport.Tests 53/53 (about
+59 s processor time); Erp.Gates.Tests filtered to the source, allowlist, attachment, audit, licence, module-boundary, every WriteSet
+class and G1ImportExportAttackTests, 134/134 (about 752 s processor time); importexport.spec.ts 5/5 on a stack of this tree. The fix
+adds no measurable processor time to a verify.
 
 ## Cost
 

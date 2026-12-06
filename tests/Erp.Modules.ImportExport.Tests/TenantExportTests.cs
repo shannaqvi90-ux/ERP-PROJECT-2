@@ -443,8 +443,10 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
             var key = row.GetString(1);
             Assert.StartsWith(Env.TenantA.Id.ToString("N") + "/", key);
             Assert.Equal(export.GetProperty("byteSize").GetInt64(), row.GetInt64(2));
-            var path = Path.Combine(fixture.Root, key);
-            Assert.True(File.Exists(path), $"the zip is not in the file store at {path}");
+            // The zip is in the exports' own store, never in an attachment folder (where every file belongs to a row of attachments.files, p11).
+            var path = Path.Combine(fixture.ExportsRoot, key);
+            Assert.True(File.Exists(path), $"the zip is not in the export file store at {path}");
+            Assert.False(File.Exists(Path.Combine(fixture.Root, key)), "the zip sits in the attachments' folder of its workspace");
             Assert.Equal(row.GetInt64(2), new FileInfo(path).Length);
             Assert.Equal(row.GetString(3), Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(path, Cancel))));
             await row.CloseAsync();
