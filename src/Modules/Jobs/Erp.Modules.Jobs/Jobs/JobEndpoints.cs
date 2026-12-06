@@ -16,6 +16,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Validator = Erp.Kernel.Http.Validator;
 
+using Erp.Modules.Jobs.Engine;
+
 namespace Erp.Modules.Jobs.Jobs;
 
 /// <summary>A row of the background jobs list (its keys are the list's column keys: <c>jobStatus</c>, <c>jobType</c>,
@@ -214,10 +216,10 @@ internal static class JobEndpoints
     }
 
     private static async Task<Results<Created<JobDto>, ProblemHttpResult>> Start(
-        StartJobRequest request, IJobQueue queue, JobsDbContext db, IJobTypes types, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+        StartJobRequest request, IJobQueue queue, JobsDbContext db, IJobTypes types, ICurrentUser user, Erp.Kernel.Modules.ModuleSwitchState switches, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = new Validator(http).Required("type", request.Type);
-        var type = request.Type is null ? null : types.Find(request.Type);
+        var type = request.Type is null ? null : await types.FindOnAsync(switches, request.Type, cancellationToken);
         if (request.Type is not null)
         {
             validator.Must(type is { Manual: true }, "type", "jobsTypeNotStartable");
@@ -311,11 +313,13 @@ internal static class JobEndpoints
         return TypedResults.File(System.Text.Encoding.UTF8.GetBytes(job.OutputText), job.OutputContentType ?? "text/plain", job.OutputName ?? "output.txt");
     }
 
-    private static Ok<IReadOnlyList<JobTypeDto>> Types(IJobTypes types, StringCatalog strings, ICurrentUser user)
+    private static async Task<Ok<IReadOnlyList<JobTypeDto>>> Types(IJobTypes types, StringCatalog strings, ICurrentUser user, ModuleSwitchState switches, CancellationToken cancellationToken)
     {
+        // A kind of job of a module the workspace has off does not exist for it (p17).
+        var off = await switches.OffModulesAsync(cancellationToken);
         IReadOnlyList<JobTypeDto> list =
         [
-            .. types.All.Select(t => new JobTypeDto(
+            .. types.All.Where(t => !off.Contains(t.Key.Split('.')[0], StringComparer.Ordinal)).Select(t => new JobTypeDto(
                 t.Key,
                 strings.Get(t.LabelKey, Languages.English),
                 strings.Get(t.LabelKey, Languages.Arabic),

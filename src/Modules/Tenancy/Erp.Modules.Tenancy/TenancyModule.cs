@@ -36,6 +36,8 @@ public sealed class TenancyModule : ErpModule
         module.DbContext<TenancyDbContext>();
         module.Services.AddScoped<TenantDirectory>();
         module.Services.AddScoped<ITenantDirectory>(sp => sp.GetRequiredService<TenantDirectory>());
+        module.Services.AddScoped<ITenantLifecycle, TenantLifecycle>();
+        module.Services.AddSingleton<IOperatorTenantDirectory, Provisioning.OperatorTenantDirectory>();
         module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<TenantDirectory>());
         module.Services.AddScoped<ICompanyDirectory, CompanyDirectory>();
         module.Services.AddScoped<IBranchDirectory, BranchDirectory>();
@@ -71,7 +73,10 @@ public sealed class TenancyModule : ErpModule
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Branch>("tenancy.branches", "tenancy.export.branches"));
         // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Company, string>("tenancy.companies", "tenancy.menu.companies", TenancyPermissions.CompaniesRead, TenancyPermissions.CompaniesUpdate, "/api/tenancy/companies", e => e.LegalNameEn, e => e.Id));
-        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId));
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId,
+            // Someone limited to some branches of the company changes only those branches (the branches' own write rule; critic p11 round 4).
+            writeRule: (services, branch, _) => Task.FromResult(services.GetRequiredService<TenancyBranchScope>().Allows(branch.CompanyId, branch.Id)
+                ? null : Erp.Kernel.Data.CrossBranchWriteException.DefaultCode)));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserCompanyAccess>("tenancy.user_company_access", "tenancy.export.companyAccess"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserBranchAccess>("tenancy.user_branch_access", "tenancy.export.branchAccess"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Tenant>("tenancy.tenants", "tenancy.export.tenant"));
@@ -509,6 +514,10 @@ public sealed class TenancyBranchScope
 
     public IReadOnlySet<Guid> AllowedBranchIds { get; private set; } = new HashSet<Guid>();
 
+    /// <summary>How many companies the workspace had when the request began (read with the company scope, in the same round trip);
+    /// null when that read did not happen. A list uses it instead of asking again, which keeps the request's statements down.</summary>
+    internal int? WorkspaceCompanies { get; set; }
+
     /// <summary>Set the limits once; a second call throws, so code later in the request cannot widen them.</summary>
     internal void Set(IEnumerable<Guid> limitedCompanies, IEnumerable<Guid> allowedBranches)
     {
@@ -526,6 +535,16 @@ public sealed class TenancyBranchScope
 
     /// <summary>True when the user holds every branch of the company.</summary>
     public bool HoldsEveryBranch(Guid companyId) => !LimitedCompanyIds.Contains(companyId);
+}
+
+internal sealed class TenantLifecycle(TenancyDbContext db) : ITenantLifecycle
+{
+    public async Task SetSuspendedAsync(bool suspended, CancellationToken cancellationToken)
+    {
+        var tenant = await db.Tenants.SingleAsync(cancellationToken);
+        tenant.Status = suspended ? TenantStatus.Suspended : TenantStatus.Active;
+        await db.SaveChangesAsync(cancellationToken);
+    }
 }
 
 /// <summary>The bound workspace, if it is active. Every authenticated request asks (the session

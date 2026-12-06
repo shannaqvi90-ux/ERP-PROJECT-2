@@ -17,6 +17,7 @@ let view: Rendered | undefined;
 let items = [file("f1", "Trade licence.pdf"), file("f2", "Seal.png", { sizeBytes: 3 * 1024 * 1024 }), file("f3", "notes.txt", { sizeBytes: 12 })];
 let calls: { method: string; url: string; headers: Record<string, string>; body: unknown }[] = [];
 let refuse: { status: number; title: string } | null = null;
+let canChange = true;
 
 function install() {
   calls = [];
@@ -25,7 +26,7 @@ function install() {
     const url = String(input);
     calls.push({ method, url, headers: (init?.headers ?? {}) as Record<string, string>, body: init?.body });
     if (method === "GET" && url === base) {
-      return new Response(JSON.stringify({ items, total: items.length, maxFiles: 100, maxFileBytes: 20 * 1024 * 1024, extensions: ["pdf", "png", "txt"] }), { status: 200, headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ items, total: items.length, maxFiles: 100, maxFileBytes: 20 * 1024 * 1024, extensions: ["pdf", "png", "txt"], canChange }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     if (method === "POST" && url === base) {
       if (refuse) return new Response(JSON.stringify({ title: refuse.title, code: "attachmentsType" }), { status: refuse.status, headers: { "Content-Type": "application/problem+json" } });
@@ -55,6 +56,7 @@ afterEach(() => {
   view?.unmount();
   view = undefined;
   refuse = null;
+  canChange = true;
   items = [file("f1", "Trade licence.pdf"), file("f2", "Seal.png", { sizeBytes: 3 * 1024 * 1024 }), file("f3", "notes.txt", { sizeBytes: 12 })];
   document.body.innerHTML = "";
 });
@@ -102,6 +104,32 @@ describe("the files of a record", () => {
     expect(button("Add files")).toBeUndefined();
     expect(button("Delete Seal.png")).toBeUndefined();
     expect(button("Preview Seal.png")).toBeDefined();
+  });
+
+  it("offers no adding or deleting when the server says this record may not be changed by the user, though the permission is held elsewhere", async () => {
+    canChange = false;
+    await show({ canWrite: true });
+    expect(text()).toContain("Trade licence.pdf");
+    expect(view!.container.querySelector('input[type="file"]')).toBeNull();
+    expect(button("Add files")).toBeUndefined();
+    expect(button("Delete Seal.png")).toBeUndefined();
+    expect(button("Preview Seal.png")).toBeDefined();
+    expect(view!.container.querySelector('[data-testid="attachments-read-only"]')?.textContent).toContain("needs the right to change this record here");
+    // Dropping files on the section sends nothing.
+    const section = view!.container.querySelector<HTMLElement>('[data-testid="attachments"]')!;
+    const drop = new Event("drop", { bubbles: true, cancelable: true });
+    Object.defineProperty(drop, "dataTransfer", { value: { types: ["Files"], files: [new File(["x"], "dropped.pdf")] } });
+    await act(async () => {
+      section.dispatchEvent(drop);
+    });
+    for (let i = 0; i < 3; i++) await settle();
+    expect(calls.filter((c) => c.method !== "GET")).toEqual([]);
+  });
+
+  it("shows the read-only note in Arabic", async () => {
+    canChange = false;
+    await show({ language: "ar" });
+    expect(view!.container.querySelector('[data-testid="attachments-read-only"]')?.textContent).toContain("صلاحية تعديل هذا السجل");
   });
 
   it("sends each chosen file on its own with the name, the request header and the bytes", async () => {

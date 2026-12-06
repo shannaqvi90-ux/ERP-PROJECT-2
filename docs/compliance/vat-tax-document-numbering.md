@@ -1,6 +1,6 @@
 # Numbering of tax invoices and tax credit notes
 
-Checked: 2026-10-30. Signed off: the owner, 2026-10-30 (needs-human #32). Owning piece:
+Checked: 2026-10-30. Signed off: the owner, 2026-10-30 (needs-human #32); rule 8 signed off 2026-12-05 (needs-human #74). Owning piece:
 p10-numbering (sequence settings); later invoicing pieces keep rules 2 and 6.
 
 ## What the law requires
@@ -38,6 +38,12 @@ Note), and to every tax document type added later.
    given is refused.
 6. **One sequence per company and document type.** Each company (each registrant, with its own TRN)
    numbers its own tax invoices and its own tax credit notes, in separate sequences.
+8. **No fixed year in a sequence that never resets.** When a tax document sequence never resets,
+   its pattern may not hold a year typed as text, in four digits (`INV-2026-`) or two (`INV26-`).
+   Otherwise every later year's invoices would carry the wrong year, which misleads customers,
+   auditors and the FTA about where an invoice stands in the order (Article 59(1)(d)). The year comes
+   only from the `{YYYY}` or `{YY}` token, and rule 4 decides when the sequence resets. The setting is
+   refused with an English and Arabic reason (validation.numberingTaxLiteralYear).
 7. **Changes are on the record.** Every change to a tax document sequence's settings is kept in the
    audit trail: who changed what, and when (CLAUDE.md rule 4).
 
@@ -101,3 +107,14 @@ The owner, asked to choose which settings are allowed for tax documents, answere
 hisab se dekh lo, jo behtar ho wo karo" ("look at this your own way; do what is best"). The rule
 above is the lead's recommendation that this answer approves. It is stricter than the law
 requires, on purpose.
+
+## Owner's sign-off of rule 8, 2026-12-05
+
+p10-numbering r9 added rule 8 for four-digit years, and its critic asked to widen it to two-digit
+years. The lead explained the rule to the owner with an example: a pattern `INV-2026-{00000}` that
+never resets gives `INV-2026-00351` to a 2027 invoice. The lead recommended the rule because it blocks
+a misleading tax invoice number and blocks nothing lawful. The owner answered "MANZOOR" (approved),
+for both the four-digit and the two-digit forms. Other document types (purchase orders, delivery
+notes and so on) are not affected. Source: the Executive Regulation, Article 59, Clause 1(d), linked
+under Sources; checked again 2026-12-05.
+

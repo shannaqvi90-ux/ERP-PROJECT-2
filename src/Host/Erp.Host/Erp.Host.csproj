@@ -16,6 +16,8 @@
     <ProjectReference Include="..\..\Modules\Attachments\Erp.Modules.Attachments\Erp.Modules.Attachments.csproj" />
     <ProjectReference Include="..\..\Modules\ImportExport\Erp.Modules.ImportExport\Erp.Modules.ImportExport.csproj" />
     <ProjectReference Include="..\..\Modules\Numbering\Erp.Modules.Numbering\Erp.Modules.Numbering.csproj" />
+    <ProjectReference Include="..\..\Modules\Platform\Erp.Modules.Platform\Erp.Modules.Platform.csproj" />
+    <ProjectReference Include="..\..\Modules\Demo\Erp.Modules.Demo\Erp.Modules.Demo.csproj" />
     <ProjectReference Include="..\..\Modules\Contacts\Erp.Modules.Contacts\Erp.Modules.Contacts.csproj" />
     <ProjectReference Include="..\..\Modules\Currency\Erp.Modules.Currency\Erp.Modules.Currency.csproj" />
   </ItemGroup>

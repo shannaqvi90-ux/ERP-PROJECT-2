@@ -58,6 +58,7 @@ public static class ErpPlatform
         services.AddScoped<ICompanyPermissions>(sp => sp.GetRequiredService<SessionCompanyPermissions>());
         services.AddSingleton<Security.PasswordHashing>();
         services.AddSingleton<ShellMenu>();
+        services.AddScoped<ModuleSwitchState>();
         services.AddSingleton<DatabaseBootstrap>();
         services.AddSingleton<DatabaseMigrator>();
         services.AddSingleton<SeedRunner>();
@@ -196,6 +197,8 @@ public static class ErpPlatform
             return next(context);
         });
         app.UseAuthentication();
+        // A module the tenant has off answers like an unknown route (p17).
+        app.UseMiddleware<ModuleSwitchMiddleware>();
         app.UseMiddleware<CsrfMiddleware>();
         // The partition an endpoint's rate limit counts the request against, when it names one.
         app.Use(async (context, next) =>
@@ -228,7 +231,7 @@ public static class ErpPlatform
         {
             foreach (var (prefix, map) in module.EndpointMaps)
             {
-                var group = api.MapGroup("/" + prefix).WithTags(module.Name);
+                var group = api.MapGroup("/" + prefix).WithTags(module.Name).WithMetadata(new ModuleOwnerMetadata(module.Name));
                 map(group);
             }
         }

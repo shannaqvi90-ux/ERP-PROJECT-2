@@ -275,6 +275,11 @@ internal static class UserEndpoints
         {
             return Problems.Conflict(http, "identity.emailTaken");
         }
+        // The plan's limit of active users, checked before anything is written.
+        if (await Erp.Modules.Platform.Contracts.PlanChecks.RefuseAsync(http, Erp.Modules.Platform.Contracts.PlanLimit.Users, 1, cancellationToken) is { } planRefusal)
+        {
+            return planRefusal;
+        }
         var now = time.GetUtcNow();
         var user = new User
         {
@@ -401,6 +406,12 @@ internal static class UserEndpoints
             user.DisplayNameAr = Optional(request.DisplayNameAr);
         }
         user.Language = request.Language!;
+        // Turning an account back on adds an active user: the plan's limit applies, before anything is written.
+        if (!user.IsActive && request.IsActive == true &&
+            await Erp.Modules.Platform.Contracts.PlanChecks.RefuseAsync(http, Erp.Modules.Platform.Contracts.PlanLimit.Users, 1, cancellationToken) is { } reactivationRefusal)
+        {
+            return reactivationRefusal;
+        }
         user.IsActive = request.IsActive!.Value;
         // Force a version check even when only roles changed.
         db.Entry(user).Property(u => u.UpdatedAt).IsModified = true;
@@ -789,6 +800,19 @@ internal static class UserAccess
         CancellationToken cancellationToken)
     {
         var held = await GrantQueries.ForUserAsync(db, userId, catalog, ownRows: false, cancellationToken);
+        return await CompanyRefusalAsync(held, userId, workplaces, cancellationToken) ?? (caller.CoversAll(held) ? null : "identity.userBeyondOwn");
+    }
+
+    /// <summary>
+    /// The company part of <see cref="RefusalAsync"/>: why the caller may not change this user because of where the user holds roles
+    /// or works (a company the caller does not work in), or null. Files attached to a user follow it (critic p11 round 4: files are
+    /// part of their record, and a user of another company is not the caller's to change).
+    /// </summary>
+    public static async Task<string?> CompanyRefusalAsync(IdentityDbContext db, ModuleCatalog catalog, Guid userId, IUserWorkplaces workplaces, CancellationToken cancellationToken) =>
+        await CompanyRefusalAsync(await GrantQueries.ForUserAsync(db, userId, catalog, ownRows: false, cancellationToken), userId, workplaces, cancellationToken);
+
+    private static async Task<string?> CompanyRefusalAsync(UserGrants held, Guid userId, IUserWorkplaces workplaces, CancellationToken cancellationToken)
+    {
         if (held.Hidden > 0)
         {
             return "identity.userBeyondOwnCompanies";
@@ -797,6 +821,6 @@ internal static class UserAccess
         {
             return "identity.userWorksBeyondOwnCompanies";
         }
-        return caller.CoversAll(held) ? null : "identity.userBeyondOwn";
+        return null;
     }
 }

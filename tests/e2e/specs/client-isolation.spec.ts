@@ -77,6 +77,49 @@ async function apiAs(email: string) {
   return { context, session };
 }
 
+/** The workspace's modules as the product reports them: every switchable module and those that are on for it. */
+async function modulesOf(api: APIRequestContext) {
+  const answer = await api.get("/api/platform/modules");
+  expect(answer.ok(), `GET /api/platform/modules: ${answer.status()}`).toBe(true);
+  const rows = ((await answer.json()) as { modules: { name: string; core: boolean; on: boolean }[] }).modules;
+  return { switchable: rows.filter((m) => !m.core).map((m) => m.name), on: rows.filter((m) => !m.core && m.on).map((m) => m.name) };
+}
+
+type Walk = { name: string; steps: string[]; on: string[] };
+
+/**
+ * The journeys of two workspaces compared per enabled module set (p17: a business module can be on
+ * for one workspace and off for the other). A step belongs to a switchable module when it is a
+ * screen under that module's route (`screen /<module>/...`). Then:
+ *  - no workspace walks a screen of a module that is off for it (its menu offered something its
+ *    plan does not have, or another workspace's menu);
+ *  - the steps of everything both have (the core and the modules on for both) are the same, in the
+ *    same order; so two workspaces with the same modules must walk exactly the same journey.
+ * The steps of a module only one workspace has are judged by the leak judges like every other step.
+ */
+function journeyDifferences(a: Walk, b: Walk, switchable: string[]): string[] {
+  const moduleOf = (step: string) => {
+    const segment = /^screen \/([^/?#]+)/.exec(step)?.[1];
+    return segment !== undefined && switchable.includes(segment) ? segment : null;
+  };
+  const problems: string[] = [];
+  for (const walk of [a, b]) {
+    for (const step of walk.steps) {
+      const module = moduleOf(step);
+      if (module !== null && !walk.on.includes(module)) problems.push(`${walk.name} walked "${step}" of module ${module}, which is off for it`);
+    }
+  }
+  const shared = (walk: Walk) =>
+    walk.steps.filter((step) => {
+      const module = moduleOf(step);
+      return module === null || (a.on.includes(module) && b.on.includes(module));
+    });
+  const [sharedA, sharedB] = [shared(a), shared(b)];
+  if (JSON.stringify(sharedA) !== JSON.stringify(sharedB))
+    problems.push(`${a.name} and ${b.name} walked different steps of what both have: ${a.name} ${JSON.stringify(sharedA)}; ${b.name} ${JSON.stringify(sharedB)}`);
+  return problems;
+}
+
 /** A marker user in the tenant, found by the palette's "canary" query. */
 async function createMarkerUser(api: APIRequestContext, domain: string, token: string, label: string) {
   const created = await api.post("/api/identity/users", {
@@ -349,7 +392,13 @@ test.describe("G1 in the browser: one tab, tenant B then tenant A", () => {
       expect(findings, "tenant B's markers found in tenant A's tab").toEqual([]);
       expect(deviceProblems, "device keys holding more than their setting, or A not starting on Home").toEqual([]);
       if (broken) throw broken;
-      expect(alphaSteps).toEqual(bravoSteps);
+      const modules = await modulesOf(alpha.context);
+      const bravoModules = await modulesOf(bravo.context);
+      expect(bravoModules.switchable).toEqual(modules.switchable);
+      expect(
+        journeyDifferences({ name: "A", steps: alphaSteps, on: modules.on }, { name: "B", steps: bravoSteps, on: bravoModules.on }, modules.switchable),
+        "the journeys compared per enabled module set",
+      ).toEqual([]);
       expect(uncached, "API responses without Cache-Control: no-store").toEqual([]);
       console.log(`client isolation: ${alphaSteps.length} steps per tenant judged on ${markers.length} markers in ${allCarriers.length} carriers; ${alphaMarker.email} (A) and ${bravoMarker.email} (B)`);
     } finally {
@@ -462,6 +511,67 @@ test.describe("G1 in the browser: one tab, tenant B then tenant A", () => {
     const state = await tabState(page);
     expect(judge("other tab signed out", { page: state.page, input: state.input, title: state.title }, ["gulfsteel", "Gulf Steel", "الخليج لتصنيع"])).toEqual([]);
     await other.close();
+  });
+
+  test("the journey's self-test: compared per module set, a screen of a module that is off or a missing step is found, and a leak on a screen only A has is found", async ({ page }) => {
+    test.setTimeout(180_000);
+    // The comparison, planted: a module on for A only may add A's steps; nothing else may differ.
+    const switchable = ["demo"];
+    const core = ["signed in", "screen /identity/users", "screen /reports/catalog", 'palette "admin"'];
+    const withNotes = ["signed in", "screen /identity/users", "screen /demo/notes", "screen /reports/catalog", 'palette "admin"'];
+    const a = (steps: string[], on: string[] = ["demo"]) => ({ name: "A", steps, on });
+    const b = (steps: string[], on: string[] = []) => ({ name: "B", steps, on });
+    expect(journeyDifferences(a(withNotes), b(core), switchable), "A's own module").toEqual([]);
+    expect(journeyDifferences(a(withNotes, []), b(withNotes, []), switchable), "a screen of a module off for both").toHaveLength(2);
+    expect(journeyDifferences(a(core), b(withNotes), switchable), "B walks a module that is off for it").toHaveLength(1);
+    expect(journeyDifferences(a(withNotes), b(core, ["demo"]), switchable), "same modules, A walks one more screen").toHaveLength(1);
+    expect(journeyDifferences(a(core, []), b([...core, "screen /identity/roles"], []), switchable), "same modules, B walks one more core screen").toHaveLength(1);
+    expect(journeyDifferences(a([core[0]!, core[2]!, core[1]!, core[3]!]), b(core), switchable), "the same steps in another order").toHaveLength(1);
+    expect(journeyDifferences(a(core.slice(0, 3)), b(core), switchable), "A misses a step both have").toHaveLength(1);
+
+    // In the browser: A walks its journey, and on every screen of a module only A has, B's name and
+    // workspace id are put on the page (a screen of A's own module showing B's data). Each is found.
+    const alpha = await apiAs(alphaAdmin);
+    const bravo = await apiAs(bravoAdmin);
+    const alphaModules = await modulesOf(alpha.context);
+    const bravoModules = await modulesOf(bravo.context);
+    const onlyA = alphaModules.on.filter((m) => !bravoModules.on.includes(m));
+    expect(onlyA.length, "the seeded A has a module B has off (demo: Team notes)").toBeGreaterThan(0);
+    const token = `zj${unique()}`;
+    const marker = await createMarkerUser(alpha.context, "alnoor.example", token, "Alpha");
+    const bravoMarkers = ["Gulf Steel", bravo.session.tenant.id];
+    const planted: string[] = [];
+    const findings: Finding[] = [];
+    try {
+      await freshStart(page, "en");
+      await signIn(page, alphaAdmin);
+      const steps = await journey(page, token, async (step) => {
+        const segment = /^screen \/([^/?#]+)/.exec(step)?.[1];
+        if (segment !== undefined && onlyA.includes(segment)) {
+          await page.evaluate((text) => {
+            const node = document.createElement("span");
+            node.id = "planted-leak";
+            node.textContent = text;
+            document.querySelector("main")!.append(node);
+          }, bravoMarkers.join(" "));
+          planted.push(step);
+        }
+        findings.push(...judge(step, await tabState(page), bravoMarkers));
+        // Judged on its own step only: the plant does not stay for the next one.
+        await page.evaluate(() => document.getElementById("planted-leak")?.remove());
+      });
+      expect(planted.length, "A walked a screen of its own module").toBeGreaterThan(0);
+      expect(steps).toEqual(expect.arrayContaining(planted));
+      expect([...new Set(findings.map((f) => f.step))], "B's data is found on each planted screen and nowhere else").toEqual(planted);
+      expect(
+        journeyDifferences({ name: "A", steps, on: alphaModules.on }, { name: "B", steps, on: bravoModules.on }, alphaModules.switchable),
+        "B walking A's journey walks A's module, which is off for B",
+      ).toHaveLength(planted.length);
+    } finally {
+      await alpha.context.delete(`/api/identity/users/${marker.id}`).catch(() => undefined);
+      await alpha.context.dispose();
+      await bravo.context.dispose();
+    }
   });
 
   test("the judges' self-test: a marker planted in each carrier of the tab is found", async ({ page }) => {

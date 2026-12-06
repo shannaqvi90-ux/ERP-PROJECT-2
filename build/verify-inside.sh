@@ -215,35 +215,107 @@ case "$stage" in
     rm -rf "$out/trx"
     names=()
     pids=()
-    # At most ERP_VERIFY_TEST_GROUPS groups run at once (round 20, owner decision #51): twelve at
-    # once on 16 threads oversubscribe the cores and the counted processor time rose 41 %. A group
-    # that is waiting for a place starts when another ends; the longest start first. Unset or not
-    # a positive number takes the default (documented in ./erp). A group's result goes to a file
-    # of its own, so the wait below needs no pid bookkeeping.
+    # At most ERP_VERIFY_TEST_GROUPS heavy groups run at once (round 20, owner decision #51): twelve
+    # at once on 16 threads oversubscribe the cores and the counted processor time rose 41 %. A heavy
+    # group waiting for a place starts when another heavy group ends. Unset or not a positive number
+    # takes the default (documented in ./erp). A group's result goes to a file of its own.
     cap="${ERP_VERIFY_TEST_GROUPS:-3}"
     if ! [[ "$cap" =~ ^[0-9]+$ ]] || ((cap < 1)); then cap=3; fi
-    echo "test groups at once: $cap"
+    # Round 25 (owner decision #70, C): the processor-light groups (G1ListVolumeTests: about 40 min
+    # of wall time for about 540 processor-seconds; the non-interference shares: 14 to 23 min for
+    # 470 to 750) run from the start in lanes of their own beside the heavy groups, instead of
+    # waiting for a heavy place and forming the stage's tail. They do not count against the heavy
+    # cap (D, a fourth heavy group, is not approved). ERP_VERIFY_LIGHT_LANES (default 2) lanes, each
+    # running its groups one after another; 0 puts them back in the heavy queue.
+    lanes="${ERP_VERIFY_LIGHT_LANES:-2}"
+    if ! [[ "$lanes" =~ ^[0-9]+$ ]]; then lanes=2; fi
+    echo "heavy test groups at once: $cap; light lanes beside them: $lanes"
     rm -f "$out"/dotnet-*.status
+    heavy_pids=()
+    # Heavy groups still running, by the shell's own job table (a light lane is a job too, but not
+    # a heavy one).
+    heavy_running() {
+      local n=0 p running
+      running=" $(jobs -rp | tr '\n' ' ') "
+      for p in "${heavy_pids[@]}"; do
+        if [[ "$running" == *" $p "* ]]; then n=$((n + 1)); fi
+      done
+      echo "$n"
+    }
+    run_group() {
+      local name="$1"
+      shift
+      if dotnet_test "$name" "$@"; then echo passed >"$out/dotnet-$name.status"; else echo FAILED >"$out/dotnet-$name.status"; fi
+    }
     start() {
       local name="$1"
       shift
-      while (($(jobs -rp | wc -l) >= cap)); do wait -n || true; done
+      while (($(heavy_running) >= cap)); do wait -n || true; done
       names+=("$name")
-      (
-        if dotnet_test "$name" "$@"; then echo passed >"$out/dotnet-$name.status"; else echo FAILED >"$out/dotnet-$name.status"; fi
-      ) &
+      run_group "$name" "$@" &
       pids+=($!)
+      heavy_pids+=($!)
     }
-    # The longest first.
-    for ((k = 0; k < http_shards; k++)); do start "http-$k" "$gates" --filter "Shard=$k"; done
-    for ((k = 0; k < ni_shards; k++)); do start "ni-$k" "$gates" --filter "NiShard=$k"; done
-    for p in "${selftests[@]}"; do start "$p" "$gates" --filter "Process=$p"; done
-    start listvolume "$gates" --filter "Load!=Timing&FullyQualifiedName~G1ListVolumeTests"
-    start gates-rest "$gates" --filter "Load!=Timing&$in_groups"
-    start projects Erp.slnx --filter "Load!=Timing&FullyQualifiedName!~Erp.Gates.Tests"
-    failed=0
+    # Each group as "name|filter|project"; the measured wall minutes (alone runs of 2026-12-03 and
+    # 2026-12-04, before this round's rebalance) decide the order, longest first (owner decision #70, B).
+    light=(
+      "listvolume|Load!=Timing&FullyQualifiedName~G1ListVolumeTests|$gates"   # 39 to 46 min
+      "ni-2|NiShard=2|$gates"                                                 # 23 to 43 min
+      "ni-0|NiShard=0|$gates"                                                 # 21 to 32 min
+      "ni-1|NiShard=1|$gates"                                                 # 13 to 20 min
+    )
+    heavy=()
+    for ((k = 0; k < http_shards; k++)); do heavy+=("http-$k|Shard=$k|$gates"); done   # 41 to 88 min before the rebalance
+    heavy+=(
+      "gates-rest|Load!=Timing&$in_groups|$gates"                             # 31 to 35 min
+      "self-http|Process=self-http|$gates"                                    # 26 to 32 min
+      "self-company|Process=self-company|$gates"                              # 10 to 11 min
+      "self-noninterference|Process=self-noninterference|$gates"              # 6 to 7 min
+      "projects|Load!=Timing&FullyQualifiedName!~Erp.Gates.Tests|Erp.slnx"    # 4 min
+    )
+    # Both lists must name every group of the partition above exactly once (the listing check ran on
+    # the same filters); a group dropped here would never run.
+    if ((${#light[@]} + ${#heavy[@]} != http_shards + ni_shards + ${#selftests[@]} + 3)); then
+      echo "The scheduled test groups are not the partition's groups"
+      exit 1
+    fi
+    if ((lanes == 0)); then
+      heavy=("${heavy[@]:0:http_shards}" "${light[@]}" "${heavy[@]:http_shards}")
+      light=()
+    fi
+    # Light lanes: the groups dealt longest first to the lane with the least so far (round robin
+    # over a list already ordered longest first is close enough for four groups and two lanes:
+    # listvolume alone, the three non-interference shares after one another).
+    for ((l = 0; l < lanes && l < ${#light[@]}; l++)); do
+      lane=()
+      if ((lanes == 1)); then
+        lane=("${light[@]}")
+      elif ((l == 0)); then
+        lane=("${light[0]}")
+      else
+        for ((g = l; g < ${#light[@]}; g += lanes - 1)); do lane+=("${light[$g]}"); done
+      fi
+      for spec in "${lane[@]}"; do names+=("${spec%%|*}"); done
+      (
+        for spec in "${lane[@]}"; do
+          IFS='|' read -r gname gfilter gproject <<<"$spec"
+          run_group "$gname" "$gproject" --filter "$gfilter"
+        done
+      ) &
+      lane_pid=$!
+      for spec in "${lane[@]}"; do pids+=("$lane_pid"); done
+    done
+    for spec in "${heavy[@]}"; do
+      IFS='|' read -r gname gfilter gproject <<<"$spec"
+      start "$gname" "$gproject" --filter "$gfilter"
+    done
+    if ((${#names[@]} != ${#light[@]} + ${#heavy[@]})); then
+      echo "Only ${#names[@]} of the $((${#light[@]} + ${#heavy[@]})) test groups were started"
+      failed_start=1
+    fi
+    failed="${failed_start:-0}"
     for i in "${!pids[@]}"; do
-      wait "${pids[$i]}" || true
+      wait "${pids[$i]}" 2>/dev/null || true
       if [[ "$(cat "$out/dotnet-${names[$i]}.status" 2>/dev/null)" == passed ]]; then
         echo "== ${names[$i]}: passed"
       else

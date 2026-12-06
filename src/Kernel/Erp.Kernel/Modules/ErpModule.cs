@@ -31,6 +31,20 @@ public abstract partial class ErpModule
     /// tenant-isolation probes.</summary>
     public abstract void Register(ModuleBuilder module);
 
+    /// <summary>True when a tenant may have this module on or off (a business module); false for
+    /// the platform core (always on). Core modules need no declaration.</summary>
+    public virtual bool Switchable => false;
+
+    /// <summary>The module's name in English (shown in the tenant's list of modules and in the
+    /// operator's commands). A switchable module must declare it.</summary>
+    public virtual string NameEn => Name;
+
+    /// <summary>The module's name in Arabic. A switchable module must declare it.</summary>
+    public virtual string NameAr => Name;
+
+    /// <summary>Names of the modules this one needs: it cannot be on for a tenant unless they are.</summary>
+    public virtual IReadOnlyList<string> Requires => [];
+
     internal static bool IsValidName(string name) => NameRegex().IsMatch(name);
 
     [GeneratedRegex("^[a-z][a-z0-9]{1,30}$")]
@@ -89,6 +103,9 @@ public sealed class ModuleDescriptor
 
     /// <summary>The tables of this module the full tenant export leaves out, each with its reviewed reason (p14).</summary>
     public List<Erp.Kernel.ImportExport.ExportOmission> ExportOmissions { get; } = [];
+
+    /// <summary>The catalogues of keys this module ships to every workspace (<see cref="ModuleBuilder.Catalogue"/>).</summary>
+    public List<ProductCatalogue> Catalogues { get; } = [];
 }
 
 /// <summary>A command-line verb a module adds to the host (<c>Erp.Host &lt;verb&gt; …</c>), for
@@ -462,7 +479,36 @@ public sealed class ModuleBuilder
         Services.AddScoped<TProbe>();
         return this;
     }
+
+    /// <summary>Declare the keys of a catalogue this module ships to every workspace (notification
+    /// kinds, job types, event names): fixed at start-up, the same text in every tenant, so a tenant
+    /// row that holds one (a preference for a notification kind) shows no tenant's data when another
+    /// tenant's answer holds the same key. The tenant-isolation gate reads these from the running app
+    /// and does not take them as leak markers (it still sends them as attack values). Only keys the
+    /// module defines in code belong here, never values a tenant enters. The catalogue's name starts
+    /// with the module's name (<c>identity.notificationKinds</c>).</summary>
+    public ModuleBuilder Catalogue(string name, IEnumerable<string> keys)
+    {
+        if (!name.StartsWith(Name + ".", StringComparison.Ordinal) || name.Length == Name.Length + 1)
+        {
+            throw new InvalidOperationException($"Catalogue '{name}' must be named '{Name}.<catalogue>'.");
+        }
+        var list = keys.ToList();
+        if (list.Count == 0 || list.Any(string.IsNullOrWhiteSpace))
+        {
+            throw new InvalidOperationException($"Catalogue '{name}' needs keys, none of them blank.");
+        }
+        if (_descriptor.Catalogues.Any(c => c.Name == name))
+        {
+            throw new InvalidOperationException($"Catalogue '{name}' is declared twice.");
+        }
+        _descriptor.Catalogues.Add(new ProductCatalogue(name, list));
+        return this;
+    }
 }
+
+/// <summary>The keys of a catalogue a module ships to every workspace (<see cref="ModuleBuilder.Catalogue"/>).</summary>
+public sealed record ProductCatalogue(string Name, IReadOnlyList<string> Keys);
 
 /// <summary>All registered modules, in registration order.</summary>
 public sealed class ModuleCatalog
@@ -512,6 +558,20 @@ public sealed class ModuleCatalog
     /// <summary>Every tenant-owned table the full tenant export leaves out, with its reviewed reason (p14).</summary>
     public IEnumerable<Erp.Kernel.ImportExport.ExportOmission> ExportOmissions => _modules.SelectMany(m => m.ExportOmissions);
 
+    /// <summary>Every catalogue of keys the modules ship to every workspace.</summary>
+    public IEnumerable<ProductCatalogue> Catalogues => _modules.SelectMany(m => m.Catalogues);
+
+    /// <summary>Every key the product itself defines, the same in every workspace: the declared
+    /// catalogues' keys, permission keys, list and report keys, and the audited record kinds' tables
+    /// and label keys. Text equal to one of these identifies no tenant.</summary>
+    public IReadOnlySet<string> ProductKeys => new HashSet<string>(
+        Catalogues.SelectMany(c => c.Keys)
+            .Concat(Permissions.Select(p => p.Key))
+            .Concat(Lists.Select(l => l.Key))
+            .Concat(Reports.Select(r => r.Definition.Key))
+            .Concat(AuditRecordTypes.SelectMany(r => new[] { r.Table, r.LabelKey })),
+        StringComparer.Ordinal);
+
     /// <summary>The registered kind of audited record of this <c>schema.table</c>, or null.</summary>
     public AuditRecordType? FindAuditRecordType(string table) => AuditRecordTypes.FirstOrDefault(r => r.Table == table);
 
@@ -522,6 +582,18 @@ public sealed class ModuleCatalog
     public IEnumerable<MenuEntry> Menu => _modules.SelectMany(m => m.Menu).OrderBy(m => m.Order).ThenBy(m => m.Key, StringComparer.Ordinal);
 
     public bool IsPermission(string key) => PermissionKeys.Contains(key);
+
+    /// <summary>The registered module of this name, or null.</summary>
+    public ModuleDescriptor? FindModule(string name) => _modules.FirstOrDefault(m => m.Name == name);
+
+    /// <summary>True when the tenant may switch this module (see <see cref="ErpModule.Switchable"/>).</summary>
+    public bool IsSwitchable(string module) => FindModule(module)?.Module.Switchable == true;
+
+    /// <summary>The switchable modules, in registration order.</summary>
+    public IEnumerable<ModuleDescriptor> SwitchableModules => _modules.Where(m => m.Module.Switchable);
+
+    /// <summary>The module that owns a permission key (its first part), or null for an unknown key.</summary>
+    public string? ModuleOfPermission(string key) => IsPermission(key) ? PermissionDefinition.Parse(key).Module : null;
 
     private HashSet<string>? _permissionKeys;
 
@@ -537,6 +609,23 @@ public sealed class ModuleCatalog
         if (_modules.Any(m => m.Name == descriptor.Name))
         {
             throw new InvalidOperationException($"Module '{descriptor.Name}' is registered twice.");
+        }
+        var module = descriptor.Module;
+        if (module.Switchable &&
+            (string.IsNullOrWhiteSpace(module.NameEn) || module.NameEn == module.Name || !module.NameAr.Any(c => c is >= '\u0600' and <= '\u06FF')))
+        {
+            throw new InvalidOperationException($"Switchable module '{descriptor.Name}' must declare its name in English and in Arabic.");
+        }
+        foreach (var needed in module.Requires)
+        {
+            if (!module.Switchable)
+            {
+                throw new InvalidOperationException($"Core module '{descriptor.Name}' cannot need a module; only a switchable module declares what it needs.");
+            }
+            if (_modules.All(m => m.Name != needed))
+            {
+                throw new InvalidOperationException($"Module '{descriptor.Name}' needs '{needed}', which must be registered before it.");
+            }
         }
         _modules.Add(descriptor);
         _permissionKeys = null;
