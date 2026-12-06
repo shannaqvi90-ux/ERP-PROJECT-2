@@ -142,7 +142,7 @@ internal static class TenantExportEndpoints
         if (file?.StorageKey is { } key)
         {
             // The zip is streamed from the workspace's file store (the store opens only a key made for the session's own workspace).
-            if (services.GetService<IAttachmentStore>() is { } store)
+            if (services.GetService<IExportFileStore>() is { } store)
             {
                 content = await store.OpenAsync(tenant.TenantId, key, cancellationToken);
             }

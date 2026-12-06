@@ -72,7 +72,7 @@ internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Er
         {
             try
             {
-                if (services.GetService<IAttachmentStore>() is { } store)
+                if (services.GetService<IExportFileStore>() is { } store)
                 {
                     await store.DeleteAsync(tenantId, key, cancellationToken);
                 }

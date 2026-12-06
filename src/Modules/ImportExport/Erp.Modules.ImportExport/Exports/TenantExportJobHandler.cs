@@ -50,7 +50,7 @@ internal sealed class TenantExportJobHandler : IJobHandler
             throw new JobFailure("importexport.export.gone", new JobText("The export was removed before it was written.", "تمت إزالة التصدير قبل كتابته."), retry: false);
         }
         var tenant = services.GetRequiredService<ITenantContext>();
-        IAttachmentStore? store = null;
+        IExportFileStore? store = null;
         ExportSummary summary;
         StoredBlob blob;
         // The zip is streamed, entry by entry, into the workspace's file store through a small pipe: nothing of it is held in memory
@@ -59,7 +59,7 @@ internal sealed class TenantExportJobHandler : IJobHandler
         try
         {
             // The store is made on first use (it makes its folder then), so a store that cannot be reached fails here, visibly.
-            store = services.GetService<IAttachmentStore>() ?? throw new IOException("No file store is registered.");
+            store = services.GetService<IExportFileStore>() ?? throw new IOException("No file store is registered.");
             (summary, blob) = await StreamToStoreAsync(store, tenant.TenantId, (output, token) => WriteZipAsync(services, export.Format, output,
                 (percent, text) => context.ReportAsync(percent, text), token, written), context.Cancellation);
         }
@@ -104,7 +104,7 @@ internal sealed class TenantExportJobHandler : IJobHandler
     /// side stops the other: the store's own error (no room, no folder) is the one raised when the store failed first, and a write
     /// that failed leaves no file behind (the store removes a file it did not finish).
     /// </summary>
-    internal static async Task<(T Result, StoredBlob Blob)> StreamToStoreAsync<T>(IAttachmentStore store, Guid tenantId, Func<Stream, CancellationToken, Task<T>> write, CancellationToken cancellationToken)
+    internal static async Task<(T Result, StoredBlob Blob)> StreamToStoreAsync<T>(IExportFileStore store, Guid tenantId, Func<Stream, CancellationToken, Task<T>> write, CancellationToken cancellationToken)
     {
         var pipe = new Pipe(new PipeOptions(pauseWriterThreshold: 4 * 1024 * 1024, resumeWriterThreshold: 2 * 1024 * 1024, useSynchronizationContext: false));
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

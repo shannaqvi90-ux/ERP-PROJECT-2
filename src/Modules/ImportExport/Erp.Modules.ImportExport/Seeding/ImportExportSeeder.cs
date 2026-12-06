@@ -55,7 +55,7 @@ internal sealed class ImportExportSeeder(ImportExportDbContext db, IServiceProvi
         db.ImportSessions.Add(session);
         db.ImportFiles.Add(new ImportFile { SessionId = session.Id, SizeBytes = csv.Length, Content = new UTF8Encoding(false).GetBytes(csv), ErrorReport = new UTF8Encoding(true).GetBytes(report) });
 
-        if (context.Plan.Profile == SeedProfile.Gate && services.GetService<IAttachmentStore>() is { } store)
+        if (context.Plan.Profile == SeedProfile.Gate && services.GetService<IExportFileStore>() is { } store)
         {
             using var buffer = new MemoryStream();
             using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
