@@ -324,6 +324,24 @@
   padding-inline-end: calc(var(--ctl-h) + var(--sp-2));
 }
 
+/*
+ * Right to left. The box itself stays dir="ltr" (a date is typed and read day/month/year, and a
+ * half-typed "24/" must not flip), so its own inline-start is the physical left. The calendar
+ * button sits at the inline end of the right-to-left wrapper, which is also the left. So in Arabic
+ * the room for the button goes on the box's inline-start, and the date is set at its inline end
+ * (the right, where an Arabic reader starts), never under the button (p18 r7 critic: the icon
+ * covered the day's first digit).
+ */
+[dir="rtl"] .date-input > input[type="text"] {
+  padding-inline-start: calc(var(--ctl-h) + var(--sp-2));
+  padding-inline-end: var(--sp-4);
+  text-align: end;
+}
+
+[dir="rtl"] .date-input > input[type="text"]:only-child {
+  padding-inline-start: var(--sp-4);
+}
+
 .date-picker-button {
   position: absolute;
   inset-inline-end: 1px;

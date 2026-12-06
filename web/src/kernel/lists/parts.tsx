@@ -609,7 +609,8 @@ export type ViewChoice = { id: string; label: string; group: "builtIn" | "shared
 export function ViewTabs({ choices, current, counts, onPick }: { choices: ViewChoice[]; current: string | null; counts: Record<string, number | null>; onPick: (id: string | null) => void }) {
   const { t, format, language } = useI18n();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const tabs: { id: string | null; label: string }[] = [{ id: null, label: t("lists.views.standard") }, ...choices.map((c) => ({ id: c.id, label: c.label }))];
+  // A shared or personal view's name is what a person typed (data); the standard and built-in views are the product's text.
+  const tabs: { id: string | null; label: string; named?: boolean }[] = [{ id: null, label: t("lists.views.standard") }, ...choices.map((c) => ({ id: c.id, label: c.label, named: c.group !== "builtIn" }))];
   const active = tabs.findIndex((tab) => tab.id === current);
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const rtl = language === "ar";
@@ -626,7 +627,7 @@ export function ViewTabs({ choices, current, counts, onPick }: { choices: ViewCh
         const count = tab.id === null ? counts[""] : counts[tab.id];
         return (
           <button key={tab.id ?? "standard"} ref={(node) => { refs.current[index] = node; }} type="button" role="radio" className="list-tab" aria-checked={index === Math.max(0, active)} tabIndex={index === Math.max(0, active) ? 0 : -1} onClick={() => onPick(tab.id)}>
-            <span className="list-tab-label">{tab.label}</span>
+            <span className="list-tab-label" translate={tab.named ? "no" : undefined}>{tab.label}</span>
             {typeof count === "number" && <span className="list-tab-count">{format.number(count)}</span>}
           </button>
         );

@@ -230,7 +230,8 @@ export function RecordForm<R, D>({
         <div className="record-header">
           <div className="record-title">
             <h2 id={headingId} tabIndex={-1}>
-              {title}
+              {/* A saved record's title is its own name (data, kept as typed); a new record's is the product's text. */}
+              {form.isNew ? title : <span translate="no">{title}</span>}
               {form.dirty && (
                 <span className="record-dirty" title={t("forms.unsaved")}>
                   {" "}
