@@ -27,100 +27,104 @@ main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;mar
 <h1>Gauntlet progress</h1>
 <p class="muted">Platform core, judged piece by piece against the owner's bar and Odoo Community. Rebuilt from <code>gauntlet/verdicts/</code> by <code>gauntlet/tools/record.mjs</code>. Full evidence in <a href="ledger.md">ledger.md</a>; owner items in <a href="needs-human.md">needs-human.md</a>.</p>
 <div class="summary">
-<div class="stat"><b>131</b><span class="muted">verdicts</span></div>
+<div class="stat"><b>132</b><span class="muted">verdicts</span></div>
 <div class="stat"><b style="color:var(--win)">8</b><span class="muted">pieces winning</span></div>
 <div class="stat"><b style="color:var(--loss)">5</b><span class="muted">pieces losing</span></div>
 <div class="stat"><b style="color:var(--blocked)">3</b><span class="muted">pieces blocked</span></div>
 <div class="stat"><b>3</b><span class="muted">not judged yet</span></div>
 <div class="stat"><b style="color:var(--win)">7</b><span class="muted">done for now</span></div>
 <div class="stat"><b>1</b><span class="muted">frozen</span></div>
-<div class="stat"><b class="small">2026-12-05T01:35:44Z</b><span class="muted">last verdict</span></div>
+<div class="stat"><b class="small">2026-12-06T17:32:13Z</b><span class="muted">last verdict</span></div>
 </div>
 <div class="cards">
 <section class="card">
-      <header><div><span class="pid">p00-foundation</span><h2>Foundation and hard gates</h2><span class="muted small">Wave 0 · 22 rounds judged</span><span class="state done-for-now">Done for now · WIN in round 12</span></div>
+      <header><div><span class="pid">p00-foundation</span><h2>Foundation and hard gates</h2><span class="muted small">Wave 0 · 23 rounds judged</span><span class="state done-for-now">Done for now · WIN in round 12</span></div>
       <span class="badge win">WIN</span></header>
-      <div class="history"><span class="chip blocked" title="round 1 · 2026-10-02T22:39:48Z · The G1 HTTP attack misses a tenant leak through any parameter that is not an id">1</span><span class="chip blocked" title="round 2 · 2026-10-03T00:02:23Z · The isolation gate guesses tenant-switch inputs instead of proving the tenant can only come from the session">2</span><span class="chip blocked" title="round 3 · 2026-10-03T17:12:03Z · The one command fails from a clean clone under load: bulk credential seeding hits Npgsql&#39;s 30 s default command timeout">3</span><span class="chip blocked" title="round 4 · 2026-10-04T01:06:43Z · The isolation gate never checks which tenant a request&#39;s SQL actually runs under, so a tenant switch inside the reviewed unit of work goes unseen unless the attack happens to send the right input">4</span><span class="chip loss" title="round 5 · 2026-10-05T01:21:52Z · Sign-in to an empty workspace ties Odoo (steps, keystrokes, modelled human time); a tie is a loss">5</span><span class="chip win" title="round 7 · 2026-10-08T08:21:04Z · The sign-in win exists only on the team sign-in address; from a plain or per-user bookmark ours ties Odoo">7</span><span class="chip win" title="round 8 · 2026-10-09T16:17:43Z · The sign-in win rests on the passkey path alone; signing in with a password ties Odoo on the plain address, and on a shared PC it loses">8</span><span class="chip blocked" title="round 9 · 2026-10-11T06:44:15Z · The permission gate (G2) checks only cookie sessions, so a kernel fault that lets any Bearer-token caller skip every permission check passes all 1,501 tests">9</span><span class="chip win" title="round 10 · 2026-10-16T23:29:56Z · Kernel Money adds base amounts that were already rounded, against the owner-signed rounding rule, so foreign-currency documents can be off by fils">10</span><span class="chip blocked" title="round 11 · 2026-10-18T03:59:07Z · The permission gate (G2) never calls an endpoint with the caller&#39;s own id, so a kernel fault that lets anyone act on their own record passes every test">11</span><span class="chip win" title="round 12 · 2026-10-18T19:55:45Z · The one command (./erp verify) is at its processor-time limit: one of this round&#39;s two clean-clone runs failed G3 on it">12</span><span class="chip blocked" title="round 13 · 2026-10-22T04:49:16Z · The permission gate (G2) never sends a request from any client address other than the test server&#39;s own, so a kernel rule that trusts loopback callers passes every test">13</span><span class="chip blocked" title="round 14 · 2026-10-22T15:46:23Z · G2 checks only the client address, so a kernel permission rule that trusts the request&#39;s Host header passes every test">14</span><span class="chip win" title="round 15 · 2026-11-01T04:52:44Z · The shared gates still cost too much per new endpoint, and this round&#39;s savings come from sending fewer attack values">15</span><span class="chip blocked" title="round 16 · 2026-11-02T12:54:42Z · At this commit a user who may only add schedules can run job kinds they are refused, and p00&#39;s G2 gate machinery does not catch it">16</span><span class="chip blocked" title="round 17 · 2026-11-05T09:40:58Z · p00&#39;s own G1 company gate fails on a correct product when the machine is busy: its differential flags the audit log because the log changes while it is being asked">17</span><span class="chip win" title="round 19 · 2026-11-14T17:33:13Z · The gate suite takes 3 h 14 min on a quiet machine, and the processor-time ratchet sees only about a third of the CPU it uses">19</span><span class="chip blocked" title="round 20 · 2026-11-18T04:39:03Z · The new partition check in ./erp verify fails at random, so the one command can fail from a clean clone before any .NET test runs">20</span><span class="chip win" title="round 21 · 2026-11-20T14:40:04Z · A full verify still takes about 2 h 50 min on the shared machine, and its counted processor time (24,705 s) is already above the maximum the round was built against">21</span><span class="chip win" title="round 22 · 2026-11-23T08:48:52Z · The one-command verify is still slow and unreliable on the shared machine: 1 of 4 full runs passed, 7,887 s wall time even when nearly alone, and owner decision #59&#39;s third step is not done">22</span><span class="chip win" title="round 23 · 2026-11-26T19:31:18Z · The one-command verify is still slow, unreliable and at its processor-time ceiling: 1 of 3 alone runs passed every test, 8,639 s wall time, 26,092 s against the 26,000 s maximum">23</span><span class="chip win" title="round 24 · 2026-11-27T20:25:18Z · The permissions gate (G2) cannot see a missing second-level permission check inside an answer: a user who may change users but not read them reads users&#39; audit history, and all 101 G2 tests pass">24</span></div>
+      <div class="history"><span class="chip blocked" title="round 1 · 2026-10-02T22:39:48Z · The G1 HTTP attack misses a tenant leak through any parameter that is not an id">1</span><span class="chip blocked" title="round 2 · 2026-10-03T00:02:23Z · The isolation gate guesses tenant-switch inputs instead of proving the tenant can only come from the session">2</span><span class="chip blocked" title="round 3 · 2026-10-03T17:12:03Z · The one command fails from a clean clone under load: bulk credential seeding hits Npgsql&#39;s 30 s default command timeout">3</span><span class="chip blocked" title="round 4 · 2026-10-04T01:06:43Z · The isolation gate never checks which tenant a request&#39;s SQL actually runs under, so a tenant switch inside the reviewed unit of work goes unseen unless the attack happens to send the right input">4</span><span class="chip loss" title="round 5 · 2026-10-05T01:21:52Z · Sign-in to an empty workspace ties Odoo (steps, keystrokes, modelled human time); a tie is a loss">5</span><span class="chip win" title="round 7 · 2026-10-08T08:21:04Z · The sign-in win exists only on the team sign-in address; from a plain or per-user bookmark ours ties Odoo">7</span><span class="chip win" title="round 8 · 2026-10-09T16:17:43Z · The sign-in win rests on the passkey path alone; signing in with a password ties Odoo on the plain address, and on a shared PC it loses">8</span><span class="chip blocked" title="round 9 · 2026-10-11T06:44:15Z · The permission gate (G2) checks only cookie sessions, so a kernel fault that lets any Bearer-token caller skip every permission check passes all 1,501 tests">9</span><span class="chip win" title="round 10 · 2026-10-16T23:29:56Z · Kernel Money adds base amounts that were already rounded, against the owner-signed rounding rule, so foreign-currency documents can be off by fils">10</span><span class="chip blocked" title="round 11 · 2026-10-18T03:59:07Z · The permission gate (G2) never calls an endpoint with the caller&#39;s own id, so a kernel fault that lets anyone act on their own record passes every test">11</span><span class="chip win" title="round 12 · 2026-10-18T19:55:45Z · The one command (./erp verify) is at its processor-time limit: one of this round&#39;s two clean-clone runs failed G3 on it">12</span><span class="chip blocked" title="round 13 · 2026-10-22T04:49:16Z · The permission gate (G2) never sends a request from any client address other than the test server&#39;s own, so a kernel rule that trusts loopback callers passes every test">13</span><span class="chip blocked" title="round 14 · 2026-10-22T15:46:23Z · G2 checks only the client address, so a kernel permission rule that trusts the request&#39;s Host header passes every test">14</span><span class="chip win" title="round 15 · 2026-11-01T04:52:44Z · The shared gates still cost too much per new endpoint, and this round&#39;s savings come from sending fewer attack values">15</span><span class="chip blocked" title="round 16 · 2026-11-02T12:54:42Z · At this commit a user who may only add schedules can run job kinds they are refused, and p00&#39;s G2 gate machinery does not catch it">16</span><span class="chip blocked" title="round 17 · 2026-11-05T09:40:58Z · p00&#39;s own G1 company gate fails on a correct product when the machine is busy: its differential flags the audit log because the log changes while it is being asked">17</span><span class="chip win" title="round 19 · 2026-11-14T17:33:13Z · The gate suite takes 3 h 14 min on a quiet machine, and the processor-time ratchet sees only about a third of the CPU it uses">19</span><span class="chip blocked" title="round 20 · 2026-11-18T04:39:03Z · The new partition check in ./erp verify fails at random, so the one command can fail from a clean clone before any .NET test runs">20</span><span class="chip win" title="round 21 · 2026-11-20T14:40:04Z · A full verify still takes about 2 h 50 min on the shared machine, and its counted processor time (24,705 s) is already above the maximum the round was built against">21</span><span class="chip win" title="round 22 · 2026-11-23T08:48:52Z · The one-command verify is still slow and unreliable on the shared machine: 1 of 4 full runs passed, 7,887 s wall time even when nearly alone, and owner decision #59&#39;s third step is not done">22</span><span class="chip win" title="round 23 · 2026-11-26T19:31:18Z · The one-command verify is still slow, unreliable and at its processor-time ceiling: 1 of 3 alone runs passed every test, 8,639 s wall time, 26,092 s against the 26,000 s maximum">23</span><span class="chip win" title="round 24 · 2026-11-27T20:25:18Z · The permissions gate (G2) cannot see a missing second-level permission check inside an answer: a user who may change users but not read them reads users&#39; audit history, and all 101 G2 tests pass">24</span><span class="chip win" title="round 25 · 2026-12-06T17:32:13Z · This round&#39;s new verify schedule can silently stop running a whole gate group: a typo in one filter turns G1ListVolumeTests into a &#39;passed&#39; group with no tests, and the verify still passes">25</span></div>
       
-        <div class="gap"><div class="label">Biggest gap</div><b>The permissions gate (G2) cannot see a missing second-level permission check inside an answer: a user who may change users but not read them reads users&#39; audit history, and all 101 G2 tests pass</b><p>G2 checks each endpoint&#39;s declared permission: grant exactly one, deny the rest. Many answers also make a second, in-handler decision through the kernel&#39;s ICurrentUser.Has. Examples:
-- which record kinds the audit log shows
-- whether a job&#39;s output text is included
-- which job kinds may be scheduled or rerun
-- whether a list view may be shared
+        <div class="gap"><div class="label">Biggest gap</div><b>This round&#39;s new verify schedule can silently stop running a whole gate group: a typo in one filter turns G1ListVolumeTests into a &#39;passed&#39; group with no tests, and the verify still passes</b><p>build/verify-inside.sh now runs the dotnet groups from new light and heavy lists (&#39;name|filter|project&#39;). Each filter string is a second copy of the filter the partition check lists with. The new guard only checks two things:
+- the number of scheduled groups equals the number of partition groups
+- every group was started
 
-I planted two faults in ICurrentUser.Has, p00&#39;s own kernel. Both are real faults, and no hard gate saw them:
-- P24c: a record kind&#39;s read permission is implied by any permission on that resource, for the audit reader. A user holding identity.users.update and audit.log.read, without identity.users.read, reads the administrator&#39;s user-record history. Users&#39; history holds e-mails and names. All 101 G2 tests pass, the 13 audit gate tests pass and the 23 audit module tests pass.
-- P24b: jobs.jobs.output is implied by jobs.jobs.read. G2 misses it. Only p12&#39;s own module test catches it.
+Nothing compares the scheduled filters with the listed ones, or the tests a group ran with the tests it should run. Every check on the path misses a one-letter change of the listvolume filter to &#39;...~G1ListVolumeTest5&#39;:
+- The partition check still prints &#39;1277 tests, each in exactly one group&#39;.
+- The count guard is still satisfied.
+- dotnet test with a filter that matches nothing exits 0 (&#39;No test matches the given testcase filter&#39;), so run_group writes &#39;passed&#39;.
+- No judge waits for listvolume.
+- The ratchet&#39;s suite.dotnetTests minimum is 1,236 while this commit runs 1,289, of which G1ListVolumeTests is 2.
 
-So a second-level permission check stays safe only while each module remembers to write its own test for it. For a UAE trading company, the audit trail is the place a restricted clerk must not read colleagues&#39; records. The bar says &#39;every action is denied unless a role grants it&#39;.
+The same holds for self-http, self-company, self-noninterference and projects. In this round, G1ListVolumeTests is the only gate that caught my planted tenant leak T25. T25 keeps a searched list&#39;s total in AppContext data, reached through a using-static import, and all three structural process-state gates missed it. So a layout slip would leave that leak class unguarded with every verify green.
 
-The real product is clean (the probe passes unplanted), so this is a gate gap for the backlog, not a block.</p></div>
+The real product is clean. This is a gate gap for the backlog, not a block.</p></div>
         <div class="grid2">
-          <div><div class="label">Hard gates</div><ul class="gates"><li><span class="dot pass"></span><b>G3 clean clone: ./erp verify (build, migrate, seed, every test)</b> PASS<span class="muted"> — One alone verify on a fresh clone of 98ea7194 passed on its first try, through verify-slot.sh with ERP_VERIFY_ALONE=1. I used project c-p00-foundation-r24 and ports 20050/20051/20060/20061, all set through the environment.
+          <div><div class="label">Hard gates</div><ul class="gates"><li><span class="dot pass"></span><b>G3 clean clone: ./erp verify (build, migrate, seed, every test)</b> PASS<span class="muted"> — I ran one alone verify on a fresh clone of d35b5be5. It went through verify-slot.sh with ERP_VERIFY_ALONE=1, project c-p00-foundation-r25 and ports 20050/20051/20060/20061, all set through the environment. Nothing else of mine ran beside it.
 
-- Slot taken 2026-11-27T16:56:00Z. &#39;verify passed in 8503 s&#39;, exit 0. Nothing else of mine ran beside it.
-- Tests: 2,744 passed, 0 failed, 0 skipped (r23: 2,723).
-- Processor time: 24,981 s against the 27,500 s maximum (dotnet 21,219, web 2,725, e2e 924, timing 112). Load was 0.32 at the start, 28.28 at the highest and 1.34 at the end.
-- Ratchet check passed.
+- Slot taken 2026-12-06T13:42:16Z. Wall time before the ratchet: 10,430 s (dotnet 8,656, web 5,867, e2e 10,043, timing 386).
+- Every test passed: dotnet 1,289, web unit 828, e2e 194, compare 510, build 22. That is 2,843 with 0 failed and 0 skipped (r24: 2,744). Every count is at or above its minimum.
+- The command exited 1 only on the ratchet line verify.cpuSeconds: 36,224 s (dotnet 30,334) against this commit&#39;s maximum of 29,400 s.
+- Load was 0.61 at the start and 41.78 at the highest. Other work was 58.0 % of the machine&#39;s processor time, the same share other critics&#39; runs show.
+- Under the critic rule this is reported, not judged.
 
-r23 needed three runs for one green. This round&#39;s change (the web stage waits for the builds) let vitest start after 30 s at load 7.97, and clientIsolation passed. Evidence: verify-summary.txt and verify-critic-p00-foundation-r24-run1.log.</span></li><li><span class="dot pass"></span><b>G3 clean clone: ./erp up (running seeded demo)</b> PASS<span class="muted"> — ERP_PROJECT=c-p00-foundation-r24 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ./erp up exited 0. It printed &#39;The demo is running (287 s): http://localhost:20050&#39; with the demo sign-ins, the team addresses, the API description and the database port (erp-up.log).
+Evidence: verify-summary.txt, verify-critic-p00-foundation-r25-run1.log, verify-kept/.</span></li><li><span class="dot pass"></span><b>G3 clean clone: ./erp up (running seeded demo)</b> PASS<span class="muted"> — ERP_PROJECT=c-p00-foundation-r25 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ./erp up exited 0. It printed &#39;The demo is running (449 s): http://localhost:20050&#39; with the demo sign-ins, team addresses, API description and database port (erp-up.log). The plant build was running beside it.
 
-The demo holds 100,006 contacts and 100,005 users for alnoor, and 1,006 and 1,005 for gulfsteel (db-roles.txt).</span></li><li><span class="dot pass"></span><b>G1 tenant isolation: my own live attack as tenant A (alnoor) on tenant B (gulfsteel) through the API, exports, jobs and files</b> PASS<span class="muted"> — attack/attack.mjs collected 872 ids that belong only to B. As A it then sent:
-- all 261 operations with B&#39;s ids
-- 1,668 documented query-parameter requests
-- 1,155 tenant-switch requests (headers, query, cookies)
-- 190 export requests, 77 filter requests and 349 path-variant and audit requests
+The demo holds 100,006 contacts and 100,006 users for alnoor, and 1,006 contacts and 1,011 users for gulfsteel (db-roles.txt). `./erp down --volumes` exited 0.</span></li><li><span class="dot pass"></span><b>G1 tenant isolation: gate suites on the real product</b> PASS<span class="muted"> — Every G1 group passed in the alone verify:
+- http-0 to http-3 and http-judge
+- ni-0 to ni-2 and ni-judge
+- listvolume
+- the G1 classes in gates-rest
+- self-http, self-company and self-noninterference
 
-B&#39;s rows were unchanged by A&#39;s attack (md5 of every tenant table, b-before/after).
+Source: the &#39;== &lt;group&gt;: passed&#39; lines in verify-critic-p00-foundation-r25-run1.log.</span></li><li><span class="dot pass"></span><b>G1 tenant isolation: my own live attack as tenant A (alnoor) on tenant B (gulfsteel)</b> PASS<span class="muted"> — attack/attack.mjs is r24&#39;s script, changed only so a 285 MB answer is judged on its UTF-8 text. It collected 866 ids that belong only to B. As A it then sent:
+- all 292 operations with B&#39;s ids
+- 1,728 documented query-parameter requests
+- 1,245 tenant-switch requests (headers, query, cookies)
+- 190 export requests, 77 filter requests and 367 path-variant and audit requests
 
-The script flagged 138 answers. My controls in attack/probe.txt show every one is benign:
-- The 54 audit-record answers with B ids are byte-identical to answers for a random id.
-- Every switched answer is identical to the same request sent plainly. &#39;Gulf Steel&#39; and &#39;الخليج&#39; are A&#39;s own contact &#39;Gulf Steel Industries FZE&#39;.
-- The B tenant id in A&#39;s audit CSV is an echo: A&#39;s own job payload {tenantId: B}, written by the attacker.
-- After A&#39;s DELETEs, B still has its rate and file. A gets 404 on B&#39;s file.
+Result: &#39;B rows unchanged by A attack: true&#39;.
 
-The full tenant export of A (32 files, 14.9 MB) contains none of the 33 B values I searched for (attack/full-export.txt).</span></li><li><span class="dot pass"></span><b>G1 tenant isolation: the database role the app uses</b> PASS<span class="muted"> — No erp role is superuser or has BYPASSRLS. All 34 tables with tenant_id have:
-- row-level security enabled and forced
-- tenant_id NOT NULL
-- an owner other than erp_app
+The script flagged 158 answers. My controls (attack/probe.txt) show every one is benign:
+- Audit-record answers with B ids are byte-identical to answers for a random id (54 of 54 compared).
+- Every switched answer equals the same request sent plainly (identical apart from trace and time). The one exception is the default-format print, which differs only by generation time and holds A&#39;s own text.
+- &#39;Gulf Steel&#39; and &#39;الخليج&#39; are A&#39;s own contact C006960 &#39;Gulf Steel Industries FZE&#39;.
+- B&#39;s tenant id in A&#39;s audit log is A&#39;s own job input {&quot;tenantId&quot;: B}, written by the attacker.
 
-erp_app can reach no table without tenant_id (db-roles.txt).
+After A&#39;s DELETE by id, B still has its rate and its file, and A gets 404 on both.</span></li><li><span class="dot pass"></span><b>G1 tenant isolation: the database role the app uses</b> PASS<span class="muted"> — Roles: erp_app, erp_auth and erp_worker are not superuser and have no BYPASSRLS. Every one of the 34 tenant tables is owned by erp_owner, has tenant_id NOT NULL, and has RLS both enabled and forced (db-roles.txt).
 
-As erp_app (db-app-role-attack.txt):
-- With no tenant set it sees 0 contacts, users and audit rows.
-- With A bound it sees 0 B rows. UPDATE of B contacts changes 0 rows. DELETE is denied. Moving an A contact to B violates the RLS policy.
-- A session-level tenant without the transaction stamp sees 0 rows.
-- erp_app cannot disable RLS (&#39;must be owner&#39;).</span></li><li><span class="dot pass"></span><b>G2 permissions on the real product</b> PASS<span class="muted"> — attack/g2-live.txt: a user with no roles called all 260 documented operations in five request forms (plain, trailing slash, upper case, encoded, double slash). Result: 403 x 1,040 and 404 x 260, &#39;2xx answers: 0&#39;.
+Connected as erp_app (db-app-role-attack.txt):
+- No tenant set: 0 contacts.
+- A session-level (not transaction-local) tenant B setting: 0 contacts.
+- A transaction for A: 100,006 A rows and 0 B rows. UPDATE of B rows: 0 rows. DELETE: permission denied.
+- Moving an A row to B: &#39;new row violates row-level security policy&#39;.
+- row_security=off: refused. ALTER TABLE: refused. SET ROLE erp_owner or erp_auth: denied.</span></li><li><span class="dot pass"></span><b>G2 permissions</b> PASS<span class="muted"> — All 109 G2 tests and every other gate group passed in the alone verify. Unplanted, every plant self-test passed too.
 
-attack/revoke-live.txt: the admin removed identity.roles.read from Read-only. The signed-in viewer&#39;s next request got 403. After the restore it got 200.
-
-In the browser, the no-roles user gets &#39;No areas are open to you yet&#39; and &#39;No access&#39; on a direct URL. The viewer sees no New button on Roles, and its POST to roles answers 403.</span></li><li><span class="dot pass"></span><b>G1/G2 gate self-check: faults planted in p00&#39;s kernel and gate machinery (plants/plants.diff, plants/plant-results.txt)</b> PASS<span class="muted"> — All plant runs went through verify-slot.sh.
+Live (browser/walk.log):
+- The no-roles user gets 403 on /api/identity/users and sees &#39;Your roles do not allow this screen&#39; at /identity/users.
+- The viewer gets 403 on POST of a role and sees no New button.
+- After sign-out the API answers 401.</span></li><li><span class="dot pass"></span><b>Gates tested with planted faults on p00&#39;s surface (kernel, gate and verify machinery)</b> PASS<span class="muted"> — Details in plants/plant-results.txt and plants.diff.
 
 Caught:
-- S24 (gate machinery, this round&#39;s change): one measured family dealt to no share. Caught by HttpAttackShardTests (&#39;Expected 46, Actual 45&#39;).
-- T24 (tenant leak): a searched list&#39;s total memo on an instance field of the ModuleCatalog DI singleton, with no tenant in the key. Caught by G1ProcessStateTests (&#39;singleton ... CriticTotals ... key it by tenant&#39;) and by G1ListVolumeTests (&#39;tenant A: GET /api/tenancy/access?take=50&amp;search=a answered total 102505, but the tenant&#39;s own rows ... 100005&#39;).
-- P24 (missing permission check): kernel ICurrentUser.Has takes any permission on a module.resource as all of them. Caught by 1 of 101 G2 tests (JobsWriteSetTests).
+- P25, a missing permission narrowing in SessionAuthenticationHandler: caught by G2CompanyRoleTests.
+- K25, product-key marker exclusion by substring: caught by ProductKeyMarkerSelfTests.
+- T25, a tenant leak kept in AppContext data in ListBinding: missed by all 6 structural tests, caught by G1ListVolumeTests (1,650 wrong totals).
 
-Missed by the gates (gate gaps, not product faults):
-- P24b: job output shown to a reader. Missed by G2, caught only by p12&#39;s module test.
-- P24c: audit record-kind check. A user with identity.users.update and audit.log.read, but no identity.users.read, reads the admin&#39;s user history. My probe test proves the fault (planted: 1 item, unplanted: 0). All 101 G2 tests, the 13 &#39;Audit&#39; gate tests and the 23 audit module tests pass under it.
+Missed:
+- V25, a one-letter filter typo in this round&#39;s new verify schedule: G1ListVolumeTests silently never runs and the verify still passes.
 
-Unplanted controls pass.</span></li><li><span class="dot pass"></span><b>Rule gates (licences, no float money, EN/AR parity, audit coverage) and ratchet minimums</b> PASS<span class="muted"> — The rule gates passed in the verify. The ratchet passed every count minimum and the maximum: &#39;Ratchet check passed&#39;.
+V25 is a gate gap. The real product shows no fault.</span></li><li><span class="dot pass"></span><b>Rule gates (licences, no float money, EN/AR parity, audit coverage, OpenAPI)</b> PASS<span class="muted"> — These pass as part of gates-rest and the web and build stages of the alone verify.
 
-No real or double precision column exists. Money is stored as:
-- amount numeric(28,10)
-- exchange rate numeric(19,8)
-- base amount numeric(19,4)
-- currency alongside (contacts.credit_limit_*)
+In the database:
+- No real or double precision column anywhere.
+- Money is held as numeric amount, currency, exchange rate, base amount and base currency (contacts.credit_limit_*).
+- audit.entries holds 829,652 rows.
 
-Audit captured 760,171 rows for A (db-roles.txt). The live role change in revoke-live wrote audit rows.</span></li></ul></div>
-          <div><div class="label">Tests</div><p class="big">2744<span class="muted"> / 2744 passed</span></p>
-            <p class="muted">0 failed · 0 skipped · 8503s</p>
-            <p class="muted">Clean clone → demo: PASS in 8503s</p></div>
+The OpenAPI document has 295 operations.</span></li></ul></div>
+          <div><div class="label">Tests</div><p class="big">2843<span class="muted"> / 2843 passed</span></p>
+            <p class="muted">0 failed · 0 skipped · 10430s</p>
+            <p class="muted">Clean clone → demo: PASS in 10430s</p></div>
         </div>
-        <div class="label">Against Odoo <span class="muted">(steps · keystrokes · machine s · modelled human s)</span></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Ours</th><th>Odoo</th><th>Winner</th></tr></thead><tbody><tr><td>sign-in (sign in to an empty workspace)</td><td class="num">1 · 0 · 0.068s · 2.03s</td><td class="num">2 · 0 · 0.791s · 4.68s</td><td><span class="win ours">ours</span></td></tr></tbody></table></div>
-        <div class="label">Screenshots</div><div class="shots"><a href="evidence/p00-foundation/r24/01-sign-in-en.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/01-sign-in-en.jpg" alt="01-sign-in-en.jpg"></a><a href="evidence/p00-foundation/r24/02-sign-in-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/02-sign-in-ar.jpg" alt="02-sign-in-ar.jpg"></a><a href="evidence/p00-foundation/r24/03-shell-en.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/03-shell-en.jpg" alt="03-shell-en.jpg"></a><a href="evidence/p00-foundation/r24/04-shell-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/04-shell-ar.jpg" alt="04-shell-ar.jpg"></a><a href="evidence/p00-foundation/r24/05-roles-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/05-roles-ar.jpg" alt="05-roles-ar.jpg"></a><a href="evidence/p00-foundation/r24/06-no-roles-user.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/06-no-roles-user.jpg" alt="06-no-roles-user.jpg"></a><a href="evidence/p00-foundation/r24/07-no-roles-direct-url.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/07-no-roles-direct-url.jpg" alt="07-no-roles-direct-url.jpg"></a><a href="evidence/p00-foundation/r24/08-empty-workspace-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r24/08-empty-workspace-ar.jpg" alt="08-empty-workspace-ar.jpg"></a></div>
-        <p class="muted small">Round 24 · judged 2026-11-27T20:25:18Z · commit <code>98ea71944e</code></p>
+        <div class="label">Against Odoo <span class="muted">(steps · keystrokes · machine s · modelled human s)</span></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Ours</th><th>Odoo</th><th>Winner</th></tr></thead><tbody><tr><td>sign-in (sign in to an empty workspace)</td><td class="num">1 · 0 · 0.082s · 2.03s</td><td class="num">2 · 0 · 0.963s · 4.68s</td><td><span class="win ours">ours</span></td></tr></tbody></table></div>
+        <div class="label">Screenshots</div><div class="shots"><a href="evidence/p00-foundation/r25/01-sign-in-en.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/01-sign-in-en.jpg" alt="01-sign-in-en.jpg"></a><a href="evidence/p00-foundation/r25/02-sign-in-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/02-sign-in-ar.jpg" alt="02-sign-in-ar.jpg"></a><a href="evidence/p00-foundation/r25/03-shell-en.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/03-shell-en.jpg" alt="03-shell-en.jpg"></a><a href="evidence/p00-foundation/r25/04-shell-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/04-shell-ar.jpg" alt="04-shell-ar.jpg"></a><a href="evidence/p00-foundation/r25/05-roles-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/05-roles-ar.jpg" alt="05-roles-ar.jpg"></a><a href="evidence/p00-foundation/r25/06-no-roles-user.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/06-no-roles-user.jpg" alt="06-no-roles-user.jpg"></a><a href="evidence/p00-foundation/r25/07-no-roles-direct-url.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/07-no-roles-direct-url.jpg" alt="07-no-roles-direct-url.jpg"></a><a href="evidence/p00-foundation/r25/08-empty-workspace-ar.jpg"><img loading="lazy" src="evidence/p00-foundation/r25/08-empty-workspace-ar.jpg" alt="08-empty-workspace-ar.jpg"></a></div>
+        <p class="muted small">Round 25 · judged 2026-12-06T17:32:13Z · commit <code>d35b5be554</code></p>
     </section>
 <section class="card">
       <header><div><span class="pid">p01-odoo-rig</span><h2>Odoo reference rig and blind comparison harness</h2><span class="muted small">Wave 0 · 15 rounds judged</span><span class="state frozen">Frozen · frozen by the owner, needs-human #27</span></div>

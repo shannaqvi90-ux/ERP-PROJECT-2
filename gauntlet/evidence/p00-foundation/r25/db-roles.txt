@@ -1,0 +1,19 @@
+== roles
+erp_app|f|f|f|f|f
+erp_auth|f|f|f|f|f
+erp_owner|f|f|f|f|t
+erp_worker|f|f|f|f|f
+== tenant tables without RLS enabled+forced
+== tenant tables count, nullable tenant_id
+34|0
+== owners of tenant tables
+erp_owner
+== security definer functions
+identity.verify_sign_in(text,text[],text,text,text,integer,integer,boolean,text,bytea)|erp_auth
+audit.capture()|erp_auth
+identity.resolve_session(bytea)|erp_auth
+audit.custom_field_history()|erp_auth
+== volume per tenant
+alnoor|100006|100006
+gulfsteel|1006|1011
+== money columns of float type

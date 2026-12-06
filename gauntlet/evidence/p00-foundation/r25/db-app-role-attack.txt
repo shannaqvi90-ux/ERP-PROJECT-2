@@ -1,0 +1,39 @@
+== no tenant set: contacts visible
+0
+== session-level tenant B setting (not transaction-local): contacts visible
+0190a000-0000-7000-8000-000000000002
+0
+== transaction with tenant A set the way the app does: A rows, B rows
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796575790.629137
+100006|0
+== update B rows from A transaction
+== insert a row for B from A transaction
+ERROR:  column "display_name" does not exist
+LINE 1: UPDATE contacts.contacts SET display_name = display_name WHE...
+                                                    ^
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+== bypass attempts
+SET
+ERROR:  query would be affected by row-level security policy for table "contacts"
+ERROR:  must be owner of table contacts
+ERROR:  permission denied to set role "erp_owner"
+ERROR:  permission denied to set role "erp_auth"
+ERROR:  query would be affected by row-level security policy for table "sessions"
+CONTEXT:  SQL function "resolve_session" during startup
+== (retry) update/insert/delete B rows from an A transaction
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796575795.638490
+UPDATE 0
+ERROR:  permission denied for table contacts
+== move an A row into B
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  savepoint "s" does not exist
+ROLLBACK
+== (retry 2) move an A row into B
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796575799.793553
+ERROR:  new row violates row-level security policy for table "contacts"
+ROLLBACK

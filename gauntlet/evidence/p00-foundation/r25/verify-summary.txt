@@ -1,0 +1,15 @@
+Critic p00-foundation r25, clean clone of d35b5be5, one alone verify (ERP_VERIFY_ALONE=1, verify-slot.sh), project c-p00-foundation-r25, ports 20050/20051/20060/20061.
+Slot taken 2026-12-06T13:42:16Z (both slots, waited 0 s). Nothing else of mine ran beside it; machine load 0.61 at the start.
+Stages: dotnet passed in 8,656 s; web passed in 5,867 s; e2e passed in 10,043 s (it follows dotnet); timing passed in 386 s.
+Verify wall time before the ratchet 10,430 s.
+Tests: dotnet 1,289 passed / 0 failed / 0 skipped (min 1,236); web unit 828 (min 825); e2e 194 (min 193); compare 510 (min 510); build 22 (min 22). Total 2,843, 0 failed, 0 skipped.
+Partition check printed "1277 tests, each in exactly one group" (the listing without the Load=Timing tests; trx counts theory cases one by one).
+Ratchet: FAILED only on verify.cpuSeconds: 36,224 s (dotnet 30,334, web 4,371, e2e 1,347, timing 173) against the maximum 29,400 s at this commit.
+  Machine processor time over the run 86,253 s; other work beside the verify 50,029 s (58.0 %; the same share as other critics' runs: 57.9 to 65.6 %, which includes the tests' PostgreSQL containers); load highest 41.78.
+  Exit: "erp: verify FAILED (exit 1)", kept folder .verify-failed/20261206T163613Z-1655202 (copied in part to verify-kept/).
+dotnet groups (trx start -> finish, UTC; verify-kept/trx-times-and-counts.txt; processor seconds from verify-kept/cpu-group-*):
+  http-0 13:44:11 -> 14:40:33 (56 min, 3,624 s cpu)   http-1 13:44:11 -> 14:47:25 (63 min, 5,137 s)   http-2 13:44:11 -> 14:45:22 (61 min, 4,296 s)
+  http-3 14:40:34 -> 16:05:58 (85 min, 4,987 s; it waited for http-0's heavy place and ran alone from 15:35, when the projects group ended, to 16:05)
+  listvolume 13:44 -> 14:53 (69 min, 774 s)   ni-2 13:44 -> 13:56   ni-0 13:56 -> 14:00   ni-1 14:00 -> 14:05
+  gates-rest 14:45 -> 15:26 (5,205 s)   self-http 14:47 -> 15:19, self-company 15:19 -> 15:30, self-noninterference 15:26 -> 15:34, projects 15:30 -> 15:35
+  http-judge 16:05:59 -> 16:06:15, ni-judge 16:06:16 -> 16:06:32
