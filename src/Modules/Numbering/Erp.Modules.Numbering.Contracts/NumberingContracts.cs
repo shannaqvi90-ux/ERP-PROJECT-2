@@ -356,7 +356,9 @@ public static partial class NumberPattern
         }
         if (workspace && (perBranch || text.Contains(Branch, StringComparison.Ordinal)))
         {
-            problems.Add(new PatternProblem("perBranch", "numberingWorkspaceNoBranch"));
+            // On the field that holds the branch token (the form of such a sequence has no per-branch switch).
+            var field = (prefix ?? "").Contains(Branch, StringComparison.Ordinal) ? "prefix" : (suffix ?? "").Contains(Branch, StringComparison.Ordinal) ? "suffix" : "perBranch";
+            problems.Add(new PatternProblem(field, "numberingWorkspaceNoBranch"));
             return problems;
         }
         if (perBranch && !text.Contains(Branch, StringComparison.Ordinal))
