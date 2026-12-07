@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { api, ApiError, sessionEndedEvent } from "../../kernel/api";
 import { requestLanguage, useI18n } from "../../kernel/i18n";
 import { useSession } from "../../kernel/session";
 import { useShortcut } from "../../kernel/shortcuts";
 import "./importexport.css";
 import type { TenantExport } from "./types";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 
 const pollMilliseconds = 2000;
 
@@ -41,6 +42,7 @@ async function download(id: string): Promise<void> {
  * see its progress while it is written in the background, and download it within its few days. Alt+N starts one.
  */
 export function ExportsPage() {
+  const formatFieldId = useId();
   const { t, format, language } = useI18n();
   const { can } = useSession();
   const [items, setItems] = useState<TenantExport[] | null>(null);
@@ -105,10 +107,17 @@ export function ExportsPage() {
         <div className="ie-start">
           <label>
             {t("importexport.exports.format")}{" "}
-            <select value={kind} onChange={(e) => setKind(e.target.value as "csv" | "json")} aria-label={t("importexport.exports.format")}>
-              <option value="csv">{t("importexport.exports.csv")}</option>
-              <option value="json">{t("importexport.exports.json")}</option>
-            </select>
+            <SearchSelect
+              id={formatFieldId}
+              name="exportFormat"
+              value={kind}
+              label={t("importexport.exports.format")}
+              options={[
+                { value: "csv", label: t("importexport.exports.csv") },
+                { value: "json", label: t("importexport.exports.json") },
+              ]}
+              onChange={(v) => setKind(v as "csv" | "json")}
+            />
           </label>
           <button type="button" className="button primary" disabled={busy || active} onClick={() => void start()} aria-keyshortcuts="Alt+N" data-testid="export-start">
             {t("importexport.exports.start")}
