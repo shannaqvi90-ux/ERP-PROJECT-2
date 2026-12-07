@@ -1,7 +1,7 @@
 {
   "_rules": "Minimum counts the gate suite must reach and maximum counts it must stay under. Minimums may only go up and maximums only down (CLAUDE.md rule 9); ./erp verify compares this file with the committed version and fails if any value moved the wrong way or a key disappeared.",
   "minimums": {
-    "g1.tenantTables": 28,
+    "g1.tenantTables": 39,
     "g1.tablesAttackedInDatabase": 28,
     "g1.endpointsAttacked": 157,
     "g1.attackRequests": 190000,
