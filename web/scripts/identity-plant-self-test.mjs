@@ -114,6 +114,72 @@ const plants = [
     what: "The server's refusal of acting on an account (it reaches companies the signed-in user does not work in) ignored",
     edits: [{ file: "src/modules/identity/model.ts", find: "    (!self && Boolean(user.refused));", replace: "    false;" }],
   },
+  // Critic p03 rounds 13 and 14 (gate-backlog row 1): the sign-in history's own actions, offered to someone who may only read it.
+  {
+    id: "U-approve",
+    what: "'Let a device sign in' (form and palette command) offered to anyone who can read the sign-in history (critic p03 rounds 13 and 14)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "  const canApprove = canUnblock && (sharedPaused || !!history?.deviceApprovalUntil);", replace: "  const canApprove = sharedPaused || !!history?.deviceApprovalUntil;" }],
+  },
+  {
+    id: "U-approve-form",
+    what: "The device approval form shown without the right to change the user (its command still hidden)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "      {canApprove && (", replace: "      {(sharedPaused || !!history?.deviceApprovalUntil) && (" }],
+  },
+  {
+    id: "U-approve-command",
+    what: "The palette command identity.users.approveDevice offered without the right to change the user (its form still hidden)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: canApprove,", replace: "    enabled: sharedPaused || !!history?.deviceApprovalUntil," }],
+  },
+  {
+    id: "U-unblock",
+    what: "Allow sign-in again shown to anyone who can read the sign-in history",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "          {canUnblock && (", replace: "          {history.paused.length > 0 && (" }],
+  },
+  {
+    id: "U-unblock-command",
+    what: "The palette command identity.users.unblock offered to anyone who can read the sign-in history",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: canUnblock && (history?.paused.length ?? 0) > 0,", replace: "    enabled: (history?.paused.length ?? 0) > 0," }],
+  },
+  {
+    id: "U-history-access",
+    what: "The sign-in history's actions judged by the right to read it, not to change the user",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "canUnblock={allowed.unblock}", replace: 'canUnblock={can("identity.signIns.read")}' }],
+  },
+  {
+    id: "U-unblock-beyond",
+    what: "Unblocking and letting a device in offered on someone beyond the signed-in user, and without identity.users.update",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    unblock: others && held.has("identity.users.update"),', replace: "    unblock: !self," }],
+  },
+  {
+    id: "U-reset-history",
+    what: "Reset password offered from the sign-in history's palette without the right to reset",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.resetPassword,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-signout-history",
+    what: "Sign out everywhere offered from the sign-in history's palette without the right to change the user",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.signOutEverywhere,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-delete-history",
+    what: "Delete user offered from the sign-in history's palette for someone who signed in, or without the right to delete",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.delete,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-signout-beyond",
+    what: "Sign out everywhere offered on someone beyond the signed-in user",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    signOutEverywhere: others && held.has("identity.users.update"),', replace: '    signOutEverywhere: !self && held.has("identity.users.update"),' }],
+  },
+  {
+    id: "U-reset-beyond",
+    what: "Reset password offered on someone beyond the signed-in user",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    resetPassword: others && held.has("identity.users.resetPassword"),', replace: '    resetPassword: !self && held.has("identity.users.resetPassword"),' }],
+  },
+  {
+    id: "U-deactivate",
+    what: "A user's details (Active among them) editable by someone who may only read users",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    edit: held.has("identity.users.update") && !beyondOwn,', replace: '    edit: held.has("identity.users.read") && !beyondOwn,' }],
+  },
 ];
 
 function copyWeb() {

@@ -265,6 +265,7 @@
   "identity.history.device": "known device {tag}",
   "identity.history.deviceHint": "A browser that signed in to this account before. Its failures pause only itself, never anyone else at the same address.",
   "identity.history.sharedHint": "Many people use a shared address at once. Allowing sign-in again lets all of them try again, including whoever failed. To let one person in, enter the device code their sign-in screen shows below, or give them a new set-up code with Reset password…: a set-up code works from a shared address even while sign-in from it is paused.",
+  "identity.history.sharedHintRead": "Many people use a shared address at once. Someone who may change this user can let one device in with the device code its sign-in screen shows, or give the person a new set-up code.",
   "identity.companyRoles.chooseRole": "Choose a role",
   "identity.device.title": "Let a device sign in",
   "identity.device.code": "Device code",

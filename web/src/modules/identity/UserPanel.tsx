@@ -1195,7 +1195,10 @@ function HistoryTab({ userId, canUnblock, onUnblocked }: { userId: string; canUn
               </li>
             ))}
           </ul>
-          {history.paused.some((p) => isSharedAddress(p.kind)) && <p className="id-shared-hint">{t("identity.history.sharedHint")}</p>}
+          {history.paused.some((p) => isSharedAddress(p.kind)) && (
+            // The advice to enter a device code below, or to allow sign-in again, only where the form and the button are offered.
+            <p className="id-shared-hint">{t(canUnblock ? "identity.history.sharedHint" : "identity.history.sharedHintRead")}</p>
+          )}
           {canUnblock && (
             <button type="button" className="button" onClick={() => void unblock()}>
               {t("identity.history.unblock")}
