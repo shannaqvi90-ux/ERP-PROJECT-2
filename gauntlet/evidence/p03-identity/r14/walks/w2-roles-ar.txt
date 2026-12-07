@@ -1,0 +1,19 @@
+email focused: true
+dir: rtl lang: ar
+url after G R: http://localhost:20350/identity/roles focus: input "البحث باسم الدور" 
+after Alt+N focus: input[name=nameEn] 
+after Tab focus: input[name=nameAr] 
+Tabs to permission search: 1; focus: input "ابحث في الصلاحيات" 
+checkboxes shown after search عرض: 18
+Tabs to bulk button: 1; focus: button تحديد كل الظاهر
+checked after select all shown: 18
+screenshot 05-role-matrix-search-select-all-ar.jpg
+status after save:  | حُفظ الدور أمين المخزن mxd72tjx.
+edited (unticked عرض سجل التدقيق (التغييرات على السجلات التي يحق للمستخدم قراءتها)); status:  | حُفظ الدور أمين المخزن mxd72tjx.
+palette options: نسخ الدور
+after palette copy focus: input[name=nameEn] 
+status after copy:  | نُسخ الدور باسم أمين المخزن mxd72tjx (نسخة).
+screenshot 06-role-copied-ar.jpg
+palette options: حذف الدور
+after palette delete focus: button حذف
+status after delete:  | حُذف الدور أمين المخزن mxd72tjx (نسخة).
