@@ -1,0 +1,31 @@
+$ ./erp platform module-on --code gulfsteel --module demo
+Workspace 'gulfsteel': module turned on.
+exit=0
+$ ./erp platform module-on --code gulfsteel --module demo
+Workspace 'gulfsteel': module turned on.
+exit=0
+$ ./erp platform module-off --code alnoor --module demo
+Workspace 'alnoor': module turned off (its data is kept).
+exit=0
+$ ./erp platform module-off --code alnoor --module contacts
+platform module-off: 'contacts' is part of the platform core and is always on.
+platform module-off: 'contacts' جزء من نواة المنصة وهي مفعّلة دائمًا.
+exit=0
+$ ./erp platform module-on --code alnoor --module nosuch
+platform module-on: 'nosuch' is not a module of this product.
+platform module-on: 'nosuch' ليست وحدة في هذا المنتج.
+exit=0
+$ ./erp platform set-plan --code gulfsteel --plan standard
+platform set-plan: The new plan allows 50 for 'users' but the workspace already uses 961.
+platform set-plan: تسمح الخطة الجديدة بـ 50 لـ 'users' بينما تستخدم مساحة العمل 961 بالفعل.
+exit=0
+$ ./erp platform set-plan --code gulfsteel --plan gold
+platform set-plan: 'gold' is not a plan. Choose one of: starter, standard, full.
+platform set-plan: 'gold' ليست خطة. اختر واحدة من: starter, standard, full.
+exit=0
+$ ./erp platform close --code gulfsteel
+platform close: the retention period is not set: pass --retention-days or set Erp:Platform:RetentionDays (the owner decides the period).
+exit=0
+$ ./erp platform show --code nosuch
+platform show: no workspace with code 'nosuch'.
+exit=0

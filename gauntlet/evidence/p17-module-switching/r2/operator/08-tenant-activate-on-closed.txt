@@ -1,0 +1,13 @@
+$ ./erp tenant activate --code critic17
+Workspace 'critic17' is now active.
+Workspace 'critic17': plan starter (operator), state closing, modules [], max users 50, max storage bytes 53687091200, data kept until 2027-01-05
+signed in to a CLOSED workspace
+read 200
+plan 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"closing","source":"operator","modules":[],"limits":[{"limit":"users","max":50,"used":61},{"limit":"storage","max":53687091200,"used
+write 403 {"type":"urn:erp:problem:plan.limit.users","title":"Your plan allows 50 active users and the workspace has 61. Deactivate a user or ask your administrator to change the plan.","status":403,"code":"pla
+contact write in closed workspace 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-9b7d3ca9e0c88eaf6ba16a6f9dd2bb01-81f063f07f897024-00","errors":{"country":[{"code":"required","message":"Required."}],"defaultCu
+job start 201 {"id":"01a24d97-7152-72d1-9db8-44a9239d733f","type":"jobs.selfCheck","typeNameEn":"Self-check of the job queue","typeNameAr":"فحص ذاتي لطابور المهام","titleEn":"Self-check of the job queue","titleAr":"فحص ذاتي لطابور المهام","status":"queued","source
+contact write in closed workspace 201 {"id":"01a24d97-847b-7fe5-825d-a70ed486bc22","kind":"organisation","code":"CT-000001","nameEn":"Written after close","nameAr":"","organisationId":null,"organisationName":null,"organisationNameAr":null,"jobTitle":null,"email":null,"phone":null,"mobile":null,"website":null,"addressLine1":null,"address
+ERROR:  column reference "status" is ambiguous
+LINE 1: select status, count(*) from jobs.jobs j join tenancy.tenant...
+               ^

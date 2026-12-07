@@ -1,0 +1,8 @@
+          occurred_at          |              tenant_id               | actor_kind | action |             correlation_id              |                                                                                    changes                                  
+-------------------------------+--------------------------------------+------------+--------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------
+ 2026-12-06 22:49:39.302957+00 | 0190a000-0000-7000-8000-000000000001 | seed       | insert | seed:demo                               | {"id": {"new": "01a24d8c-70b8-7fbb-9df3-a60f2c26e175"}, "state": {"new": "active"}, "source": {"new": "operator"}, "modules"
+ 2026-12-06 22:54:48.589471+00 | 0190a000-0000-7000-8000-000000000002 | seed       | insert | seed:demo                               | {"id": {"new": "01a24d91-290b-78b7-907c-fbe24501d420"}, "state": {"new": "active"}, "source": {"new": "operator"}, "modules"
+ 2026-12-06 22:56:27.657822+00 | 0190a000-0000-7000-8000-000000000002 | system     | update | operator:critic.p17:platform-module-on  | {"modules": {"new": ["demo"], "old": []}}
+ 2026-12-06 22:56:36.552078+00 | 0190a000-0000-7000-8000-000000000001 | system     | update | operator:critic.p17:platform-module-off | {"modules": {"new": [], "old": ["demo"]}}
+(4 rows)
+

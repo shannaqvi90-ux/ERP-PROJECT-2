@@ -1,0 +1,89 @@
+Test run for /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.13]   Discovering: Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.40]   Starting:    Erp.Modules.Platform.Tests
+  Passed Erp.Modules.Platform.Tests.PlanTests.Suspending_or_closing_a_workspace_stops_its_sign_ins_and_a_closed_one_can_be_reactivated_during_retention [1 s]
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_plan_cannot_be_set_below_what_the_workspace_already_uses [21 ms]
+  Passed Erp.Modules.Platform.Tests.PlanTests.An_expired_licence_leaves_the_data_readable_and_stops_new_writes_once_its_grace_period_has_passed [150 ms]
+[xUnit.net 00:00:13.53]     Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing [FAIL]
+[xUnit.net 00:00:13.53]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:13.53]       Expected: 28
+[xUnit.net 00:00:13.53]       Actual:   50
+[xUnit.net 00:00:13.53]       Stack Trace:
+[xUnit.net 00:00:13.53]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs(64,0): at Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing()
+[xUnit.net 00:00:13.53]            at Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing()
+[xUnit.net 00:00:13.53]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:13.62]     Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused [FAIL]
+[xUnit.net 00:00:13.62]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:13.62]       Expected: 500
+[xUnit.net 00:00:13.62]       Actual:   50
+[xUnit.net 00:00:13.62]       Stack Trace:
+[xUnit.net 00:00:13.62]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs(130,0): at Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused()
+[xUnit.net 00:00:13.62]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs(166,0): at Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused()
+[xUnit.net 00:00:13.62]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:13.98]     Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail [FAIL]
+[xUnit.net 00:00:13.98]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:13.98]       Expected: Null
+[xUnit.net 00:00:13.98]       Actual:   Number
+[xUnit.net 00:00:13.98]       Stack Trace:
+[xUnit.net 00:00:13.98]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/ModuleSwitchTests.cs(179,0): at Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail()
+[xUnit.net 00:00:13.98]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:14.07]     Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out [FAIL]
+[xUnit.net 00:00:14.07]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:14.07]       Expected: BadRequest
+[xUnit.net 00:00:14.07]       Actual:   Created
+[xUnit.net 00:00:14.07]       Stack Trace:
+[xUnit.net 00:00:14.07]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/ModuleSwitchTests.cs(84,0): at Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out()
+[xUnit.net 00:00:14.07]         --- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_plan_with_no_room_for_files_refuses_an_upload_and_stores_nothing [168 ms]
+  Failed Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing [233 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 28
+Actual:   50
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs:line 64
+   at Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing()
+--- End of stack trace from previous location ---
+  Failed Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused [93 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 500
+Actual:   50
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs:line 130
+   at Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/PlanTests.cs:line 166
+--- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.Turning_a_module_on_and_off_for_one_workspace_never_changes_the_other_and_never_deletes_data [189 ms]
+  Failed Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail [161 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Null
+Actual:   Number
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/ModuleSwitchTests.cs:line 179
+--- End of stack trace from previous location ---
+  Failed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out [89 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Platform.Tests/ModuleSwitchTests.cs:line 84
+--- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_module_that_is_off_answers_like_a_route_that_does_not_exist_and_leaves_no_trace_in_the_session [93 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started [244 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_workspace_that_has_the_module_uses_it [84 ms]
+[xUnit.net 00:00:14.63]   Finished:    Erp.Modules.Platform.Tests (ID = 'c56f60dfbff09726aa4e7449bdc47956a366caa08e5deaff82a1a05555d2dbea')
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module [5 ms]
+
+Test Run Failed.
+Total tests: 13
+     Passed: 9
+     Failed: 4
+ Total time: 14.9210 Seconds

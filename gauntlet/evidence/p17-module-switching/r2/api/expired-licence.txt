@@ -1,0 +1,6 @@
+plan 200 {"planKey":"licence","nameEn":"Licence","nameAr":"ترخيص","state":"active","source":"licence","modules":[],"limits":[{"limit":"users","max":50,"used":61},{"limit":"storage","max":53687091200,"used":0}],"licence":{"id":"SIM-1","holder":"critic17","validUntil":"2026-12-04T23:00:52.91508+00:00","graceDays":1,"expired":true,"writesStopped":true},"retentionUntil":null}
+read users 200
+list export csv (GET) 200 2945
+full export start (POST) 403 {"type":"urn:erp:problem:plan.writesStopped","title":"This workspace's licence has ended and its grace period has passed. Your data stays readable and can be exported, but nothing new can be saved until the licence is renewed.","status":403,"code":"plan.writesStopped","traceId":"00-a7a440a2087e63ae6
+existing exports 0
+a write 403 {"type":"urn:erp:problem:plan.writesStopped","title":"This workspace's licence has ended and its grace period has passed. Your data stays readable and can be exported, but nothing new can be saved unt

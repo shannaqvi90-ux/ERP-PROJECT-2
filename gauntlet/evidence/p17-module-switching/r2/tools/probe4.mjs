@@ -1,0 +1,10 @@
+import { signIn, call } from "./api.mjs";
+const a = await signIn("admin@alnoor.example");
+const b = await signIn("admin@gulfsteel.example");
+const log = (...x) => console.log(x.join(" "));
+let r = await call(a, "GET", "/api/demo/notes"); log("A (now off) notes", r.status, r.text.slice(0, 120));
+r = await call(b, "GET", "/api/demo/notes"); log("B (now on) notes", r.status, r.text.slice(0, 300));
+r = await call(b, "POST", "/api/demo/notes", { title: "Gulf note", body: "B's own" }); log("B create", r.status, r.text.slice(0, 200));
+r = await call(b, "GET", "/api/demo/notes"); log("B notes after", r.status, r.text.slice(0, 300));
+const s = JSON.parse((await call(a, "GET", "/api/auth/session")).text); log("A menu has demo", s.menu.some(m => m.key.startsWith("demo")), "perms", s.permissions.filter(p => p.startsWith("demo")).join(","));
+r = await call(a, "GET", "/api/jobs/types"); log("A job types has demo", r.text.includes("demo.digest"));
