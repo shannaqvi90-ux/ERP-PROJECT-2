@@ -129,3 +129,37 @@ public sealed class IntegrationsWriteSetFixture : IAsyncLifetime
 
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();
 }
+
+/// <summary>
+/// What makes the generic write-set gate (<see cref="WriteSets"/>) reach the webhook deliveries of record events. The gate
+/// profile's seeded webhooks ask only for the exchange-rate and test events (p15 round 2: the attacks write contacts too often
+/// for every contact change to bring a delivery, a job and their audit entries), so in the write-set gate's own workspace a
+/// webhook of tenant A asks for every event any module publishes: then each request that publishes one (a contact created,
+/// changed, archived or restored, a rate created, changed or removed) writes its deliveries and their jobs where the gate sees
+/// them, and the reviewed write sets of tests/Gates/permission-write-sets.txt must name them. Only this workspace has it; the
+/// attacks' workspaces keep the gate seed.
+/// </summary>
+public static class WriteSetWebhooks
+{
+    public static async Task SubscribeToEveryEventAsync(ErpTestEnvironment env)
+    {
+        using var admin = await env.SignInAsync(env.Email(env.TenantA, "admin"));
+        var events = (await admin.GetFromJsonAsync<JsonElement>("/api/integrations/webhooks/events")).EnumerateArray()
+            .Select(e => e.GetProperty("key").GetString()!).ToArray();
+        Assert.Contains("contacts.contact.created", events);
+        Assert.Contains("contacts.contact.archived", events);
+        Assert.Contains("currency.rate.created", events);
+        // Written as the seed writes its webhooks (no request of the run makes it, and an address under .example is never
+        // looked up): https, tenant A's own, every event key the product registers.
+        await using var owner = await env.OpenAdminAsync();
+        await using var insert = new Npgsql.NpgsqlCommand("""
+            INSERT INTO integrations.webhook_subscriptions (id, tenant_id, name, url, events, is_active, secret_version)
+            VALUES (@id, @tenant, 'Write-set gate: every event', @url, @events, true, 1)
+            """, owner);
+        insert.Parameters.AddWithValue("id", Guid.CreateVersion7());
+        insert.Parameters.AddWithValue("tenant", env.TenantA.Id);
+        insert.Parameters.AddWithValue("url", $"https://write-sets.{env.TenantA.Code}.example/erp-hooks");
+        insert.Parameters.AddWithValue("events", events);
+        await insert.ExecuteNonQueryAsync();
+    }
+}

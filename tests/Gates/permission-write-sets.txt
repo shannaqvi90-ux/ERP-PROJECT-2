@@ -109,6 +109,8 @@ integrations.webhooks.read lists.saved_views insert,update,delete *  # the reade
 integrations.deliveries.read lists.saved_views insert,update,delete *  # the reader's own views of the webhook deliveries list
 contacts.contacts.update integrations.webhook_delivery_log insert *  # the delivery of the change's event to each webhook that asked for it: the event holds no data of the contact (its kind, id and route)
 contacts.contacts.update jobs.jobs insert *  # the background job that sends each of those deliveries
+contacts.contacts.archive integrations.webhook_delivery_log insert *  # the delivery of the archive's or restore's event to each webhook that asked for it: the event holds no data of the contact (its kind, id and route)
+contacts.contacts.archive jobs.jobs insert *  # the background job that sends each of those deliveries
 currency.rates.update integrations.webhook_delivery_log insert *  # the delivery of the correction's event to each webhook that asked for it
 currency.rates.update jobs.jobs insert *  # the background job that sends each of those deliveries
 

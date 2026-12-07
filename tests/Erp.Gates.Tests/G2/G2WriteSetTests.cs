@@ -10,7 +10,12 @@ public sealed class WriteSetFixture : IAsyncLifetime
 {
     public ErpTestEnvironment Env { get; private set; } = null!;
 
-    public async ValueTask InitializeAsync() => Env = await ErpTestEnvironment.StartGateAsync();
+    public async ValueTask InitializeAsync()
+    {
+        Env = await ErpTestEnvironment.StartGateAsync();
+        // A webhook asking for every record event, so the requests that publish one write their deliveries here (p15).
+        await WriteSetWebhooks.SubscribeToEveryEventAsync(Env);
+    }
 
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();
 }
