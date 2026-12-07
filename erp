@@ -63,6 +63,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The folder ./erp was started in: ./erp platform's licence files and keys are read and written there.
+CALLER_DIR="$PWD"
 cd "$ROOT"
 
 export ERP_PROJECT="${ERP_PROJECT:-erp}"
@@ -454,12 +456,12 @@ cmd_platform() {
   # used as this user, so they take ordinary paths under that folder.
   local files=() args=() next=""
   case "${1:-}" in
-    licence-apply|licence-sign|licence-test-key) files=(-v "$PWD":/work --user "$(id -u):$(id -g)") ;;
+    licence-apply|licence-sign|licence-test-key) files=(-v "$CALLER_DIR":/work --user "$(id -u):$(id -g)") ;;
   esac
   for arg in "$@"; do
     if ((${#files[@]})) && [[ "$next" == path ]]; then
       case "$arg" in
-        "$PWD"/*) arg="/work/${arg#"$PWD"/}" ;;
+        "$CALLER_DIR"/*) arg="/work/${arg#"$CALLER_DIR"/}" ;;
         /*) ;;
         *) arg="/work/$arg" ;;
       esac
