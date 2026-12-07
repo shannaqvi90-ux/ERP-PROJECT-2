@@ -46,8 +46,28 @@ internal sealed class DocumentNumbers(
         RETURNING id
         """;
 
+    internal const string WorkspaceTakeStatement = """
+        INSERT INTO numbering.workspace_counters AS c (id, tenant_id, sequence_id, period_year, period_month, next_value, last_issued, last_issued_at, created_by, updated_by)
+        VALUES (@id, @tenant, @sequence, @year, @month, @first + 1, @first, now(), @actor, @actor)
+        ON CONFLICT (tenant_id, sequence_id, period_year, period_month) DO UPDATE
+           SET next_value = c.next_value + 1, last_issued = c.next_value, last_issued_at = now(), updated_at = now(), updated_by = @actor
+        RETURNING c.last_issued
+        """;
+
+    internal const string WorkspaceRecordStatement = """
+        INSERT INTO numbering.workspace_issued_numbers (id, tenant_id, sequence_id, document_type, period_year, period_month, value, number, document_date, source_id, gapless, created_by, updated_by)
+        VALUES (@id, @tenant, @sequence, @type, @year, @month, @value, @number, @date, @source, @gapless, @actor, @actor)
+        ON CONFLICT (tenant_id, document_type, number) DO NOTHING
+        RETURNING id
+        """;
+
     public async Task<IssuedNumber> TakeAsync(NumberRequest request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+        if (types.Find(request.DocumentType) is { WorkspaceWide: true } shared)
+        {
+            return await TakeWorkspaceAsync(shared, request, cancellationToken);
+        }
         var plan = await PlanAsync(request, cancellationToken);
         if (http.HttpContext is { } context && ReadOnlyRequests.Applies(context))
         {
@@ -78,6 +98,16 @@ internal sealed class DocumentNumbers(
 
     public async Task<NumberPreview> PreviewAsync(NumberRequest request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+        if (types.Find(request.DocumentType) is { WorkspaceWide: true } shared)
+        {
+            var w = await WorkspacePlanAsync(shared, request, cancellationToken);
+            var next = await db.WorkspaceCounters.AsNoTracking()
+                .Where(c => c.SequenceId == w.Sequence.Id && c.PeriodYear == w.Year && c.PeriodMonth == w.Month)
+                .Select(c => (long?)c.NextValue).SingleOrDefaultAsync(cancellationToken) ?? 1;
+            return new NumberPreview(NumberPattern.Format(w.Sequence.Prefix, w.Sequence.Suffix, w.Sequence.Padding, request.DocumentDate, null, next), next,
+                NumberPattern.PeriodText(w.Year, w.Month), w.Sequence.Gapless, w.Sequence.Id, null, NumberScope.Workspace);
+        }
         var plan = await PlanAsync(request, cancellationToken);
         var counter = await db.Counters.AsNoTracking()
             .Where(c => c.SequenceId == plan.Sequence.Id && c.BranchId == plan.CounterBranch && c.PeriodYear == plan.Year && c.PeriodMonth == plan.Month)
@@ -99,6 +129,10 @@ internal sealed class DocumentNumbers(
         if (types.Find(request.DocumentType) is not { } type)
         {
             throw new NumberingException(NumberingException.DocumentTypeUnknown, request.DocumentType);
+        }
+        if (request.CompanyId == Guid.Empty)
+        {
+            throw new NumberingException(NumberingException.ScopeMismatch, request.DocumentType);
         }
         if (request.DocumentDate.Year is < NumberPattern.MinYear or > NumberPattern.MaxYear)
         {
@@ -133,6 +167,96 @@ internal sealed class DocumentNumbers(
         }
         var (year, month) = NumberPattern.PeriodPartsOf(sequence.Reset, request.DocumentDate);
         return new Plan(sequence, year, month, counterBranch, branchCode);
+    }
+
+    /// <summary>The workspace sequence and period a request of a workspace type is counted in.</summary>
+    private sealed record WorkspacePlan(WorkspaceSequence Sequence, int Year, int Month);
+
+    private async Task<WorkspacePlan> WorkspacePlanAsync(NumberedDocumentType type, NumberRequest request, CancellationToken cancellationToken)
+    {
+        if (request.CompanyId != Guid.Empty || request.BranchId is not null)
+        {
+            // Every company shares the sequence: a company or branch named here would be a caller's mistake.
+            throw new NumberingException(NumberingException.ScopeMismatch, request.DocumentType);
+        }
+        if (request.DocumentDate.Year is < NumberPattern.MinYear or > NumberPattern.MaxYear)
+        {
+            throw new NumberingException(NumberingException.DateOutOfRange, NumberPattern.MinYear, NumberPattern.MaxYear);
+        }
+        if (!session.HasTenant)
+        {
+            throw new NumberingException(NumberingException.CompanyNotAllowed);
+        }
+        var sequence = await db.WorkspaceSequences.AsNoTracking().SingleOrDefaultAsync(s => s.DocumentType == type.Key, cancellationToken)
+            ?? throw new NumberingException(NumberingException.SequenceMissing, request.DocumentType);
+        var (year, month) = NumberPattern.PeriodPartsOf(sequence.Reset, request.DocumentDate);
+        return new WorkspacePlan(sequence, year, month);
+    }
+
+    /// <summary>A number of a sequence the whole workspace shares: in the caller's transaction when
+    /// gapless, else in a short one of its own bound to the caller's tenant and actor (the workspace's
+    /// tables carry no company, so no company is bound).</summary>
+    private async Task<IssuedNumber> TakeWorkspaceAsync(NumberedDocumentType type, NumberRequest request, CancellationToken cancellationToken)
+    {
+        var plan = await WorkspacePlanAsync(type, request, cancellationToken);
+        if (http.HttpContext is { } context && ReadOnlyRequests.Applies(context))
+        {
+            throw new NumberingException(NumberingException.ReadOnly);
+        }
+        if (plan.Sequence.Gapless)
+        {
+            return await TakeWorkspaceOnAsync(session, plan, request, cancellationToken);
+        }
+        await using var scope = scopes.CreateAsyncScope();
+        var detached = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
+        detached.CorrelationId = session.CorrelationId;
+        await detached.BeginAsync(session.TenantId, session.ActorId, session.ActorKind, cancellationToken);
+        var issued = await TakeWorkspaceOnAsync(detached, plan, request, cancellationToken);
+        await detached.CommitAsync(cancellationToken);
+        return issued;
+    }
+
+    private static async Task<IssuedNumber> TakeWorkspaceOnAsync(ErpDbSession unit, WorkspacePlan plan, NumberRequest request, CancellationToken cancellationToken)
+    {
+        var s = plan.Sequence;
+        long value;
+        try
+        {
+            await using var take = new NpgsqlCommand(WorkspaceTakeStatement, unit.Connection, unit.Transaction) { CommandTimeout = WaitSeconds };
+            take.Parameters.AddWithValue("id", Guid.CreateVersion7());
+            take.Parameters.AddWithValue("tenant", unit.TenantId);
+            take.Parameters.AddWithValue("sequence", s.Id);
+            take.Parameters.AddWithValue("year", plan.Year);
+            take.Parameters.AddWithValue("month", plan.Month);
+            take.Parameters.AddWithValue("first", 1L);
+            take.Parameters.Add(new NpgsqlParameter<Guid?>("actor", NpgsqlTypes.NpgsqlDbType.Uuid) { TypedValue = unit.ActorId });
+            value = (long)(await take.ExecuteScalarAsync(cancellationToken))!;
+        }
+        catch (NpgsqlException e) when (e.InnerException is TimeoutException || e is PostgresException { SqlState: PostgresErrorCodes.QueryCanceled or PostgresErrorCodes.LockNotAvailable })
+        {
+            throw new NumberingException(NumberingException.Busy);
+        }
+        var number = NumberPattern.Format(s.Prefix, s.Suffix, s.Padding, request.DocumentDate, null, value);
+        await using (var record = new NpgsqlCommand(WorkspaceRecordStatement, unit.Connection, unit.Transaction))
+        {
+            record.Parameters.AddWithValue("id", Guid.CreateVersion7());
+            record.Parameters.AddWithValue("tenant", unit.TenantId);
+            record.Parameters.AddWithValue("sequence", s.Id);
+            record.Parameters.AddWithValue("type", s.DocumentType);
+            record.Parameters.AddWithValue("year", plan.Year);
+            record.Parameters.AddWithValue("month", plan.Month);
+            record.Parameters.AddWithValue("value", value);
+            record.Parameters.AddWithValue("number", number);
+            record.Parameters.AddWithValue("date", request.DocumentDate);
+            record.Parameters.Add(new NpgsqlParameter<Guid?>("source", NpgsqlTypes.NpgsqlDbType.Uuid) { TypedValue = request.SourceId });
+            record.Parameters.AddWithValue("gapless", s.Gapless);
+            record.Parameters.Add(new NpgsqlParameter<Guid?>("actor", NpgsqlTypes.NpgsqlDbType.Uuid) { TypedValue = unit.ActorId });
+            if (await record.ExecuteScalarAsync(cancellationToken) is null)
+            {
+                throw new NumberingException(NumberingException.NumberTaken, number);
+            }
+        }
+        return new IssuedNumber(number, value, NumberPattern.PeriodText(plan.Year, plan.Month), s.Gapless, s.Id, null, NumberScope.Workspace);
     }
 
     private static async Task<IssuedNumber> TakeOnAsync(ErpDbSession unit, Plan plan, NumberRequest request, CancellationToken cancellationToken)

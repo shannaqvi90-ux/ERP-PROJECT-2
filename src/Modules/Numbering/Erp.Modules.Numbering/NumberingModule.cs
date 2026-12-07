@@ -14,7 +14,8 @@ namespace Erp.Modules.Numbering;
 
 /// <summary>
 /// Document numbering: for every company, one sequence per kind of document (purchase order, tax
-/// invoice …) with its pattern (prefix, digits, suffix, the year, month and branch tokens), when it
+/// invoice …), and for the whole workspace one per kind of record every company shares (a contact),
+/// with its pattern (prefix, digits, suffix, the year, month and branch tokens), when it
 /// starts again (never, every year, every month), whether it may skip numbers, and its counters per
 /// period and branch; the next number previewed; and <see cref="IDocumentNumbers"/>, which later
 /// modules call to take a number inside the transaction that saves their document. Every issued
@@ -53,6 +54,14 @@ public sealed class NumberingModule : ErpModule
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, IssuedDocumentNumber>("numbering.issued_numbers", "numbering.export.issuedNumbers"));
         module.AuditedRecord(new AuditRecordType("numbering.counters", "numbering.record.counter", NumberingPermissions.SequencesRead, null));
         module.AuditedRecord(new AuditRecordType("numbering.issued_numbers", "numbering.record.issuedNumber", NumberingPermissions.SequencesRead, null));
+        // The sequences every company of the workspace shares (a contact's reference), with their counters
+        // and the numbers they gave: on the same screen, in the audit trail and in the tenant's export.
+        module.AuditedRecord(new AuditRecordType("numbering.workspace_sequences", "numbering.record.workspaceSequence", NumberingPermissions.SequencesRead, "/numbering/sequences/{id}"));
+        module.AuditedRecord(new AuditRecordType("numbering.workspace_counters", "numbering.record.workspaceCounter", NumberingPermissions.SequencesRead, null));
+        module.AuditedRecord(new AuditRecordType("numbering.workspace_issued_numbers", "numbering.record.workspaceIssuedNumber", NumberingPermissions.SequencesRead, null));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, WorkspaceSequence>("numbering.workspace_sequences", "numbering.export.workspaceSequences"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, WorkspaceCounter>("numbering.workspace_counters", "numbering.export.workspaceCounters"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NumberingDbContext, WorkspaceIssuedNumber>("numbering.workspace_issued_numbers", "numbering.export.workspaceIssuedNumbers"));
         module.Seeder<NumberingSeeder>();
     }
 }
@@ -167,6 +176,78 @@ public sealed class IssuedDocumentNumber : TenantEntity, ICompanyOwned
     public string? Code { get; set; }
 }
 
+/// <summary>
+/// How the whole workspace numbers one kind of record every company shares (a contact): one sequence
+/// per workspace and document type registered with <see cref="NumberScope.Workspace"/>, with the same
+/// pattern settings as a company's (no branch). Every company of the workspace shares it
+/// (<see cref="IWorkspaceWide"/>): only someone who works in every company and every branch changes it.
+/// </summary>
+public sealed class WorkspaceSequence : TenantEntity, IWorkspaceWide
+{
+    /// <summary>A registered <see cref="NumberedDocumentType.Key"/> whose scope is the workspace.</summary>
+    public string DocumentType { get; set; } = "";
+
+    public string Prefix { get; set; } = "";
+    public string Suffix { get; set; } = "";
+    public int Padding { get; set; } = 5;
+
+    /// <summary><see cref="NumberReset"/>.</summary>
+    public string Reset { get; set; } = NumberReset.Never;
+
+    public bool Gapless { get; set; }
+
+    /// <summary>The audit trail's name: the kind of record and "All companies", in each language.</summary>
+    public string? NameEn { get; set; }
+
+    public string? NameAr { get; set; }
+
+    public string? Code { get; set; }
+
+    /// <summary>The last next number set by hand (see <see cref="NumberSequence.NextSetFrom"/>).</summary>
+    public long? NextSetFrom { get; set; }
+
+    public long? NextSetTo { get; set; }
+
+    public string? NextSetPeriod { get; set; }
+}
+
+/// <summary>The counter of a workspace sequence in one period. Any user who saves a record of the kind
+/// writes it, whichever company they work in: workspace data, not company data.</summary>
+public sealed class WorkspaceCounter : TenantEntity
+{
+    public Guid SequenceId { get; set; }
+    public int PeriodYear { get; set; }
+    public int PeriodMonth { get; set; }
+    public long NextValue { get; set; } = 1;
+    public long? LastIssued { get; set; }
+    public DateTimeOffset? LastIssuedAt { get; set; }
+
+    /// <summary>Named by the database from its sequence (numbering.name_workspace_counter).</summary>
+    public string? NameEn { get; set; }
+
+    public string? NameAr { get; set; }
+
+    public string? Code { get; set; }
+}
+
+/// <summary>A number a workspace sequence gave to a record: unique per workspace and document type,
+/// never changed or removed (inserts only).</summary>
+public sealed class WorkspaceIssuedNumber : TenantEntity
+{
+    public Guid SequenceId { get; set; }
+    public string DocumentType { get; set; } = "";
+    public int PeriodYear { get; set; }
+    public int PeriodMonth { get; set; }
+    public long Value { get; set; }
+    public string Number { get; set; } = "";
+    public DateOnly DocumentDate { get; set; }
+    public Guid? SourceId { get; set; }
+    public bool Gapless { get; set; }
+
+    /// <summary>The number itself, copied by the database (the audit trail's identifier).</summary>
+    public string? Code { get; set; }
+}
+
 public sealed class NumberingDbContext(DbContextOptions<NumberingDbContext> options, ITenantContext? tenant = null) : ModuleDbContext(options, tenant)
 {
     public const string SchemaName = "numbering";
@@ -183,6 +264,9 @@ public sealed class NumberingDbContext(DbContextOptions<NumberingDbContext> opti
     public DbSet<NumberSequence> Sequences => Set<NumberSequence>();
     public DbSet<NumberCounter> Counters => Set<NumberCounter>();
     public DbSet<IssuedDocumentNumber> Issued => Set<IssuedDocumentNumber>();
+    public DbSet<WorkspaceSequence> WorkspaceSequences => Set<WorkspaceSequence>();
+    public DbSet<WorkspaceCounter> WorkspaceCounters => Set<WorkspaceCounter>();
+    public DbSet<WorkspaceIssuedNumber> WorkspaceIssued => Set<WorkspaceIssuedNumber>();
 
     protected override void ConfigureModel(ModelBuilder modelBuilder)
     {
@@ -237,6 +321,58 @@ public sealed class NumberingDbContext(DbContextOptions<NumberingDbContext> opti
             // The latest numbers of a sequence (its panel lists them).
             e.HasIndex(x => new { x.TenantId, x.SequenceId, x.CreatedAt });
             e.HasOne<NumberSequence>().WithMany().HasForeignKey(x => new { x.TenantId, x.SequenceId })
+                .HasPrincipalKey(s => new { s.TenantId, s.Id }).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<WorkspaceSequence>(e =>
+        {
+            e.ToTable("workspace_sequences", t =>
+            {
+                t.HasCheckConstraint("ck_workspace_sequences_padding", $"padding BETWEEN {NumberPattern.MinPadding} AND {NumberPattern.MaxPadding}");
+                t.HasCheckConstraint("ck_workspace_sequences_reset", "reset BETWEEN 0 AND 2");
+                t.HasCheckConstraint("ck_workspace_sequences_document_type", "document_type ~ '^[a-z][a-zA-Z0-9]+\\.[a-z][a-zA-Z0-9]+$'");
+                // No branch in a sequence every company shares.
+                t.HasCheckConstraint("ck_workspace_sequences_no_branch", "position('{BRANCH}' in prefix || suffix) = 0");
+            });
+            e.Property(x => x.DocumentType).HasMaxLength(DocumentTypeLength);
+            e.Property(x => x.NameEn).HasMaxLength(LabelLength);
+            e.Property(x => x.NameAr).HasMaxLength(LabelLength);
+            e.Property(x => x.Code).HasMaxLength(DocumentTypeLength);
+            e.Property(x => x.NextSetPeriod).HasMaxLength(7);
+            e.Property(x => x.Prefix).HasMaxLength(NumberPattern.MaxAffixLength);
+            e.Property(x => x.Suffix).HasMaxLength(NumberPattern.MaxAffixLength);
+            e.Property(x => x.Reset).HasColumnType("smallint").HasConversion(v => NumberResetCodes.Code(v), c => NumberResetCodes.Name(c));
+            // One sequence per workspace and document type.
+            e.HasIndex(x => new { x.TenantId, x.DocumentType }).IsUnique();
+        });
+
+        modelBuilder.Entity<WorkspaceCounter>(e =>
+        {
+            e.ToTable("workspace_counters", t =>
+            {
+                t.HasCheckConstraint("ck_workspace_counters_next_value", $"next_value BETWEEN 1 AND {NumberPattern.MaxValue}");
+                t.HasCheckConstraint("ck_workspace_counters_last_issued", "last_issued IS NULL OR last_issued < next_value");
+                t.HasCheckConstraint("ck_workspace_counters_period", "(period_year = 0 AND period_month = 0) OR (period_year BETWEEN 1990 AND 2199 AND period_month BETWEEN 0 AND 12)");
+            });
+            e.Property(x => x.NameEn).HasMaxLength(LabelLength).ValueGeneratedOnAddOrUpdate();
+            e.Property(x => x.NameAr).HasMaxLength(LabelLength).ValueGeneratedOnAddOrUpdate();
+            e.Property(x => x.Code).HasMaxLength(DocumentTypeLength).ValueGeneratedOnAddOrUpdate();
+            // One counter per sequence and period: the row a number is taken from.
+            e.HasIndex(x => new { x.TenantId, x.SequenceId, x.PeriodYear, x.PeriodMonth }).IsUnique();
+            e.HasOne<WorkspaceSequence>().WithMany().HasForeignKey(x => new { x.TenantId, x.SequenceId })
+                .HasPrincipalKey(s => new { s.TenantId, s.Id }).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<WorkspaceIssuedNumber>(e =>
+        {
+            e.ToTable("workspace_issued_numbers");
+            e.Property(x => x.DocumentType).HasMaxLength(DocumentTypeLength);
+            e.Property(x => x.Number).HasMaxLength(NumberLength);
+            e.Property(x => x.Code).HasMaxLength(NumberLength).ValueGeneratedOnAdd();
+            // A number exists once per workspace and document type, whatever pattern made it.
+            e.HasIndex(x => new { x.TenantId, x.DocumentType, x.Number }).IsUnique();
+            e.HasIndex(x => new { x.TenantId, x.SequenceId, x.CreatedAt });
+            e.HasOne<WorkspaceSequence>().WithMany().HasForeignKey(x => new { x.TenantId, x.SequenceId })
                 .HasPrincipalKey(s => new { s.TenantId, s.Id }).OnDelete(DeleteBehavior.Restrict);
         });
     }

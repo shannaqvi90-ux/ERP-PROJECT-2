@@ -33,6 +33,21 @@ public static class NumberReset
     public static readonly IReadOnlyList<string> All = [Never, Yearly, Monthly];
 }
 
+/// <summary>Who shares one sequence of a document type.</summary>
+public static class NumberScope
+{
+    /// <summary>Each company numbers its own documents of the type (a purchase order, a tax invoice):
+    /// one sequence per company, which every branch of the company shares (or counts per branch).</summary>
+    public const string Company = "company";
+
+    /// <summary>Every company of the workspace shares one sequence (records that belong to the whole
+    /// workspace, such as contacts): one counter per workspace, whichever company the user works in. No
+    /// branch token and no counting per branch (branches belong to companies).</summary>
+    public const string Workspace = "workspace";
+
+    public static readonly IReadOnlyList<string> All = [Company, Workspace];
+}
+
 /// <summary>
 /// A kind of document that is numbered (a purchase order, a tax invoice). A module registers the
 /// kinds it numbers with <see cref="NumberingRegistration.AddNumberedDocumentType"/>; the numbering
@@ -52,8 +67,15 @@ public static class NumberReset
 /// period is given, and a pattern change that could repeat a number already given is refused
 /// (docs/compliance/vat-tax-document-numbering.md, owner decision #32). Every tax document type
 /// added later sets it.</param>
-public sealed record NumberedDocumentType(string Key, string LabelKey, string Prefix, int Padding, string Reset, bool Gapless, string Suffix = "", bool Tax = false)
+/// <param name="Scope">Who shares the sequence (<see cref="NumberScope"/>): each company its own (the
+/// default), or the whole workspace one (records every company shares, such as contacts; ask with
+/// <see cref="NumberRequest.ForWorkspace"/>). A tax document is numbered per company (each registrant
+/// with its own TRN, owner rule 6).</param>
+public sealed record NumberedDocumentType(string Key, string LabelKey, string Prefix, int Padding, string Reset, bool Gapless, string Suffix = "", bool Tax = false, string Scope = NumberScope.Company)
 {
+    /// <summary>One sequence for the whole workspace (<see cref="NumberScope.Workspace"/>).</summary>
+    public bool WorkspaceWide => Scope == NumberScope.Workspace;
+
     /// <summary>Problems with the definition itself (checked when the module starts).</summary>
     public IEnumerable<string> Problems()
     {
@@ -65,7 +87,15 @@ public sealed record NumberedDocumentType(string Key, string LabelKey, string Pr
         {
             yield return $"numbered document type '{Key}': a tax document type is gapless";
         }
-        foreach (var problem in NumberPattern.Check(Prefix, Suffix, Padding, Reset, perBranch: false))
+        if (!NumberScope.All.Contains(Scope))
+        {
+            yield return $"numbered document type '{Key}': the scope must be 'company' or 'workspace'";
+        }
+        if (Tax && WorkspaceWide)
+        {
+            yield return $"numbered document type '{Key}': a tax document is numbered per company (each registrant its own)";
+        }
+        foreach (var problem in NumberPattern.Check(Prefix, Suffix, Padding, Reset, perBranch: false, workspace: WorkspaceWide))
         {
             yield return $"numbered document type '{Key}': its default pattern is not valid ({problem.Field}: {problem.Code})";
         }
@@ -93,17 +123,26 @@ public static class NumberingRegistration
 /// kind per branch.</param>
 /// <param name="SourceId">The document the number is for, kept with the issued number so every number
 /// traces back to its document.</param>
-public sealed record NumberRequest(string DocumentType, Guid CompanyId, DateOnly DocumentDate, Guid? BranchId = null, Guid? SourceId = null);
+/// <remarks>A document type the whole workspace numbers (<see cref="NumberScope.Workspace"/>) is asked
+/// for with <see cref="ForWorkspace"/>: no company (<see cref="Guid.Empty"/>) and no branch.</remarks>
+public sealed record NumberRequest(string DocumentType, Guid CompanyId, DateOnly DocumentDate, Guid? BranchId = null, Guid? SourceId = null)
+{
+    /// <summary>A number of a document type every company of the workspace shares (one counter for the
+    /// workspace, whichever company the caller works in).</summary>
+    public static NumberRequest ForWorkspace(string documentType, DateOnly documentDate, Guid? sourceId = null) =>
+        new(documentType, Guid.Empty, documentDate, null, sourceId);
+}
 
 /// <summary>A number taken for a document.</summary>
 /// <param name="Number">The document number as printed (for example <c>PO-2026-00148</c>).</param>
 /// <param name="Value">The counter's value inside it (148).</param>
 /// <param name="Period">The period it was counted in: "" (never starts again), "2026" or "2026-10".</param>
 /// <param name="Gapless">Taken from a gapless sequence (inside the caller's transaction).</param>
-public sealed record IssuedNumber(string Number, long Value, string Period, bool Gapless, Guid SequenceId, Guid? BranchId);
+/// <param name="Scope">Who shares the sequence it came from (<see cref="NumberScope"/>).</param>
+public sealed record IssuedNumber(string Number, long Value, string Period, bool Gapless, Guid SequenceId, Guid? BranchId, string Scope = NumberScope.Company);
 
 /// <summary>The number the next document would get, without taking it.</summary>
-public sealed record NumberPreview(string Number, long Value, string Period, bool Gapless, Guid SequenceId, Guid? BranchId);
+public sealed record NumberPreview(string Number, long Value, string Period, bool Gapless, Guid SequenceId, Guid? BranchId, string Scope = NumberScope.Company);
 
 /// <summary>
 /// Document numbers for later modules. Call <see cref="TakeAsync"/> inside the unit of work that
@@ -160,6 +199,10 @@ public sealed class NumberingException(string code, params object?[] arguments)
 
     /// <summary>The document date is outside the years a number may carry.</summary>
     public const string DateOutOfRange = "numbering.dateOutOfRange";
+
+    /// <summary>A company or branch was given for a document type the whole workspace numbers (ask with
+    /// <see cref="NumberRequest.ForWorkspace"/>), or none for a type each company numbers.</summary>
+    public const string ScopeMismatch = "numbering.scopeMismatch";
 }
 
 /// <summary>One problem with a pattern: the field it is about and a validation code (server and web
@@ -285,8 +328,10 @@ public static partial class NumberPattern
         return value.ToString(CultureInfo.InvariantCulture).PadLeft(Math.Clamp(padding, MinPadding, MaxPadding), '0') == middle ? value : null;
     }
 
-    /// <summary>Every problem with a pattern, by field (prefix, suffix, padding, reset, perBranch).</summary>
-    public static IReadOnlyList<PatternProblem> Check(string? prefix, string? suffix, int? padding, string? reset, bool perBranch)
+    /// <summary>Every problem with a pattern, by field (prefix, suffix, padding, reset, perBranch). A
+    /// sequence the whole workspace shares (<paramref name="workspace"/>) has no branch: neither
+    /// {BRANCH} nor counting per branch.</summary>
+    public static IReadOnlyList<PatternProblem> Check(string? prefix, string? suffix, int? padding, string? reset, bool perBranch, bool workspace = false)
     {
         var problems = new List<PatternProblem>();
         CheckAffix(problems, "prefix", prefix ?? "");
@@ -309,6 +354,11 @@ public static partial class NumberPattern
         {
             problems.Add(new PatternProblem("reset", "numberingMonthlyNeedsMonth"));
         }
+        if (workspace && (perBranch || text.Contains(Branch, StringComparison.Ordinal)))
+        {
+            problems.Add(new PatternProblem("perBranch", "numberingWorkspaceNoBranch"));
+            return problems;
+        }
         if (perBranch && !text.Contains(Branch, StringComparison.Ordinal))
         {
             problems.Add(new PatternProblem("perBranch", "numberingPerBranchNeedsBranch"));
@@ -318,6 +368,57 @@ public static partial class NumberPattern
             problems.Add(new PatternProblem("perBranch", "numberingBranchNeedsPerBranch"));
         }
         return problems;
+    }
+
+    /// <summary>
+    /// A year typed as text in a prefix or suffix (owner rule 8, docs/compliance/vat-tax-document-numbering.md;
+    /// which runs count: docs/decisions/p10-numbering-two-digit-year.md): the first such run, with the field
+    /// it is in, or null. A run is a whole run of digits inside the typed text (tokens are not typed text and
+    /// split runs). It counts as a year when it is
+    /// <list type="bullet">
+    /// <item>four digits from 1900 to 2199 (INV-2026-);</item>
+    /// <item>two digits that are the last two of <paramref name="today"/>'s year, the year before or the year
+    /// after (INV26-, TI/26/, in 2026: 25, 26 or 27);</item>
+    /// <item>four digits that are such a two-digit year followed by a month 01 to 12 (INV-2612-).</item>
+    /// </list>
+    /// Any other run is a number the company chose (a branch, an outlet, a series: BR01, S2-, DXB12-) and is
+    /// kept.
+    /// </summary>
+    public static (string Field, string Text)? LiteralYear(string? prefix, string? suffix, DateOnly today)
+    {
+        foreach (var (field, text) in new[] { ("prefix", prefix ?? ""), ("suffix", suffix ?? "") })
+        {
+            foreach (var part in Parts(text))
+            {
+                if (Tokens.Contains(part))
+                {
+                    continue;
+                }
+                foreach (Match run in DigitRunRegex().Matches(part))
+                {
+                    if (IsTypedYear(run.Value, today))
+                    {
+                        return (field, run.Value);
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private static bool IsTypedYear(string run, DateOnly today)
+    {
+        bool NearYear(string two)
+        {
+            var value = int.Parse(two, CultureInfo.InvariantCulture);
+            return Enumerable.Range(today.Year - 1, 3).Any(y => y % 100 == value);
+        }
+        return run.Length switch
+        {
+            2 => NearYear(run),
+            4 => run[..2] is "19" or "20" or "21" || (NearYear(run[..2]) && int.Parse(run[2..], CultureInfo.InvariantCulture) is >= 1 and <= 12),
+            _ => false,
+        };
     }
 
     private static void CheckAffix(List<PatternProblem> problems, string field, string text)
@@ -348,6 +449,9 @@ public static partial class NumberPattern
 
     [GeneratedRegex(@"\{(?:YYYY|YY|MM|BRANCH)\}")]
     private static partial Regex TokenRegex();
+
+    [GeneratedRegex(@"[0-9]+")]
+    private static partial Regex DigitRunRegex();
 
     [GeneratedRegex(@"^[A-Za-z0-9\-/._#]*$")]
     private static partial Regex LiteralRegex();
