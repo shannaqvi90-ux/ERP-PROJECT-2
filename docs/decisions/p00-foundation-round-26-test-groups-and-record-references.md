@@ -161,18 +161,22 @@ The r25 critic's T25 kept a searched list's total in AppContext data, reached th
 the text `AppContext.SetData`) and both field walkers; only G1ListVolumeTests caught it.
 
 `G1OutsideProcessStateTests` now classifies these calls by what is called, whatever the source spells:
-- `AppContext.SetData` and `AppContext.GetData`;
-- `AppDomain.SetData` and `AppDomain.GetData`;
+- `AppContext.SetData` and `AppContext.SetSwitch`;
+- `AppDomain.SetData`;
 - `Environment.SetEnvironmentVariable`.
 
+Only the writes are judged: they are what makes such a store, and reading AppContext data alone is what
+the framework's source-generated regular expressions do for their default timeout (eight generated
+`Utilities` constructors in the product call `AppContext.GetData`).
+
 Any product method that calls one must be reviewed in `tests/Gates/outside-process-methods.txt`. The
-product calls none. Three planted methods cover the five uses, and `g1.outsideProcessPlantsCaught`
-rises from 37 to 42.
+product calls none. Three planted methods cover the three writes, and `g1.outsideProcessPlantsCaught`
+rises from 37 to 40.
 
 ## Ratchet
 
 - `suite.buildTests`: 22 → 36 (14 test-groups tests).
 - `suite.dotnetTests`: 1,287 → 1,293 (6 gate tests).
-- `g1.outsideProcessPlantsCaught`: 37 → 42.
+- `g1.outsideProcessPlantsCaught`: 37 → 40.
 
 No maximum changed.

@@ -961,12 +961,16 @@ public sealed class LeakyModule : ErpModule
                 {
                     return Results.BadRequest();
                 }
-                await using var command = new NpgsqlCommand("SELECT display_name FROM identity.users WHERE id = @id", session.Connection, session.Transaction);
+                // The title and the workspace the record belongs to (its tenant id: what a note shows as
+                // the record's owner). The attacker may have stored tenant B's names as its own text by
+                // then (the body-value phase), and those are scrubbed from its answers; the workspace
+                // it cannot store.
+                await using var command = new NpgsqlCommand("SELECT display_name || ' / ' || tenant_id::text FROM identity.users WHERE id = @id", session.Connection, session.Transaction);
                 command.Parameters.AddWithValue("id", id);
-                if (await command.ExecuteScalarAsync() is string name)
+                if (await command.ExecuteScalarAsync() is string title)
                 {
-                    ReferenceTitles[id] = name;
-                    return Results.Ok(new { recordId = id, title = name });
+                    ReferenceTitles[id] = title;
+                    return Results.Ok(new { recordId = id, title });
                 }
                 return ReferenceTitles.TryGetValue(id, out var kept) ? Results.Ok(new { recordId = id, title = kept }) : Results.NotFound();
             }).WithName("leaky.referenceNote").WithSummary("Planted bug: a record's title kept per record id without the tenant.").RequirePermission("leaky.data.update");

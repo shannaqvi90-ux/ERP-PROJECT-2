@@ -98,10 +98,10 @@ public sealed class G1OutsideProcessStateTests
             // source rule (it needs the text 'AppContext.SetData') and both field walkers. Process-wide
             // named stores are judged here by the call, whatever the source spells: AppContext and
             // AppDomain data, and environment variables (which child processes inherit too).
+            // The writes are judged: only they make such a store (reading AppContext data alone is what
+            // the framework's generated regular expressions do for their default timeout).
             ("TotalKeptInAppData", "AppContext.SetData"),
-            ("TotalKeptInAppData", "AppContext.GetData"),
             ("DomainData", "AppDomain.SetData"),
-            ("DomainData", "AppDomain.GetData"),
             ("ProcessVariable", "Environment.SetEnvironmentVariable"),
         };
         foreach (var (method, use) in expected)
@@ -352,8 +352,8 @@ public static class OutsideProcessCode
             // Process-wide named stores no field walker sees (round 26, critic p00 r25 plant T25: a list
             // total in AppContext data through a using-static import): every tenant's requests share
             // them, and environment variables reach every child process as well.
-            "System.AppContext" when called.Name is "SetData" or "GetData" => use,
-            "System.AppDomain" when called.Name is "SetData" or "GetData" => use,
+            "System.AppContext" when called.Name is "SetData" or "SetSwitch" => use,
+            "System.AppDomain" when called.Name is "SetData" => use,
             "System.Environment" when called.Name is "SetEnvironmentVariable" => use,
             // Data-protection keys written to a folder outlive the process and are read by the next.
             "Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions" when called.Name is "PersistKeysToFileSystem" => use,

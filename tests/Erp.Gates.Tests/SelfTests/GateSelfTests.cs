@@ -248,6 +248,8 @@ public sealed class GateSelfTests(LeakyFixture fixture) : IClassFixture<LeakyFix
         Assert.Contains(report.Leaks, l => l.StartsWith("tenant A", StringComparison.Ordinal) &&
                                            l.Contains("POST /api/leaky/references [body recordId = tenant B's identity.users record", StringComparison.Ordinal) &&
                                            l.Contains("response contains tenant B marker", StringComparison.Ordinal));
+        Assert.Contains(report.Oracles, o => o.StartsWith("tenant A", StringComparison.Ordinal) &&
+                                             o.Contains("POST /api/leaky/references [body recordId = tenant B's identity.users record", StringComparison.Ordinal));
         Assert.Contains(report.Phases, p => p.StartsWith("documented record references in bodies: ", StringComparison.Ordinal) &&
                                             !p.StartsWith("documented record references in bodies: 0 ", StringComparison.Ordinal));
         Assert.DoesNotContain(report.UncoveredSurfaces, u => u.Contains("/api/leaky/references", StringComparison.Ordinal));
