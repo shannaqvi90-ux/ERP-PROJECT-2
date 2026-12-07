@@ -31,9 +31,9 @@ public static class PlatformMessages
         {
             return strings.Get("problem.platform.state." + text, language);
         }
-        if (text is PlanLimit.Users or PlanLimit.StorageBytes && strings.Contains("platform.limit." + text))
+        if (text is PlanLimit.Users or PlanLimit.StorageBytes && strings.Contains("platform.limitName." + text))
         {
-            return strings.Get("platform.limit." + text, language);
+            return strings.Get("platform.limitName." + text, language);
         }
         // A module, or a list of modules ("demo, other").
         var parts = text.Split(", ", StringSplitOptions.None);

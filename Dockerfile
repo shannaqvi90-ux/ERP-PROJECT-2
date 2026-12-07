@@ -32,6 +32,10 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app ./
 COPY --from=web /web/dist ./wwwroot
+# The platform operator console's page (p17) is served only by the console's own process (operator-root), never by the
+# workspaces' application: each web root keeps only its own page (the shared, fingerprinted assets hold code, no data).
+COPY --from=web /web/dist ./operator-root
+RUN rm -f wwwroot/operator.html operator-root/index.html
 # PGGSSENCMODE=disable: the database is reached without Kerberos; without it Npgsql probes for
 # GSS encryption and the runtime prints a missing libgssapi_krb5 error on every start.
 ENV ASPNETCORE_URLS=http://+:8080 \

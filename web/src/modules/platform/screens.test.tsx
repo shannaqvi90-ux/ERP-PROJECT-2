@@ -57,6 +57,9 @@ describe("plan and modules screen", () => {
     expect(text()).toContain("Active users");
     expect(text()).toContain("12");
     expect(text()).toContain("50");
+    // Storage in a unit that reads: 1 GB of 50 GB.
+    expect(text()).toContain("1 GB");
+    expect(text()).toContain("50 GB");
   });
 
   it("shows the screen in Arabic with the Arabic module names", async () => {
