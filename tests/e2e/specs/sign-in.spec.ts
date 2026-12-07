@@ -188,6 +188,85 @@ test.describe("sign in to an empty workspace", () => {
     await context.close();
   });
 
+  // Critic p03 rounds 13 and 14 (gate-backlog row 1): nothing checked that someone who may only read the sign-in history is not
+  // offered the device form, its palette command or Allow sign-in again. A sign-in auditor (identity.signIns.read, no
+  // identity.users.update) opens a paused user's history: the pause is shown, no action is offered on screen or in the palette, the
+  // advice says who can let a device in, and the server refuses both actions. The administrator is offered both (the control).
+  test("someone who may only read the sign-in history of a paused user is offered no device form, palette command or Allow sign-in again, and the server refuses both", async ({ page, browser }) => {
+    const tag = Math.random().toString(36).slice(2, 8);
+    const email = `e2e.readonly.paused.${tag}@alnoor.example`;
+    const auditorEmail = `e2e.auditor.${tag}@alnoor.example`;
+    const own = "Auditor-Pass-2026";
+    const headers = { "X-Erp-Request": "1" };
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    const create = async (path: string, data: unknown) => {
+      const answer = await page.request.post(path, { headers, data });
+      expect(answer.status(), `${path}: ${await answer.text()}`).toBe(201);
+      return ((await answer.json()) as { id: string }).id;
+    };
+    const id = await create("/api/identity/users", { email, displayName: `Paused ${tag}`, language: "en", password: own, mustChangePassword: false, roleIds: [] });
+    const role = await create("/api/identity/roles", {
+      nameEn: `Sign-in auditor ${tag}`,
+      nameAr: `مدقق تسجيل الدخول ${tag}`,
+      permissions: ["identity.users.read", "identity.roles.read", "identity.signIns.read", "identity.profile.update"],
+    });
+    await create("/api/identity/users", { email: auditorEmail, displayName: `Auditor ${tag}`, language: "en", password: own, mustChangePassword: false, roleIds: [role] });
+
+    // A script behind the shared gateway pauses the account (its own rate-limit budget, as in the test above).
+    let paused = false;
+    for (let i = 0; i < 8 && !paused; i++) {
+      const answer = await page.request.post("/api/auth/sign-in", { headers, data: { email, password: `script-guess-${i}` } });
+      paused = answer.status() === 429;
+    }
+    expect(paused).toBe(true);
+
+    const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, locale: "en-US" });
+    const auditor = await context.newPage();
+    await freshStart(auditor, "en");
+    await signIn(auditor, auditorEmail, own);
+    await expect(auditor.getByRole("button", { name: "Sign out" })).toBeVisible();
+    await auditor.goto(`/identity/users?open=${id}`);
+    await auditor.getByRole("tab", { name: "Sign-in history" }).click();
+    const history = auditor.locator("aside .id-history");
+    // Not blind: the pause is on screen, on the shared gateway, with the advice for someone who cannot act on it.
+    await expect(history.locator(".id-notice.warn")).toContainText("shared gateway");
+    await expect(history.locator(".id-shared-hint")).toContainText("Someone who may change this user can let one device in");
+    await expect(history.locator(".id-shared-hint")).not.toContainText("enter the device code their sign-in screen shows below");
+    await expect(auditor.locator("aside .id-device-approval")).toHaveCount(0);
+    await expect(auditor.locator('aside input[name="deviceCode"]')).toHaveCount(0);
+    await expect(auditor.locator("aside").getByRole("button", { name: "Let it in" })).toHaveCount(0);
+    await expect(auditor.locator("aside").getByRole("button", { name: "Allow sign-in again" })).toHaveCount(0);
+    // The palette offers neither command; it does offer the screen's other entries (it is open and answering).
+    await auditor.keyboard.press("Control+KeyK");
+    const query = auditor.locator('[role="dialog"] input[role="combobox"]');
+    await expect(query).toBeFocused();
+    await auditor.keyboard.type("sign");
+    await expect(auditor.locator('[role="dialog"] [role="option"]').first()).toBeVisible();
+    await expect(auditor.locator('[role="dialog"] [role="option"]', { hasText: "Let a device sign in" })).toHaveCount(0);
+    await expect(auditor.locator('[role="dialog"] [role="option"]', { hasText: /^Allow (sign-in again|a user to sign in again)/ })).toHaveCount(0);
+    await auditor.keyboard.press("Escape");
+    // The server refuses both actions to the auditor, and the pause stays.
+    const approve = await auditor.request.post(`/api/identity/users/${id}/devices/approve`, { headers, data: { code: "K7QM-3XRA" } });
+    expect(approve.status()).toBe(403);
+    const unblock = await auditor.request.post(`/api/identity/users/${id}/unblock`, { headers });
+    expect(unblock.status()).toBe(403);
+    await context.close();
+
+    // The control: the administrator is offered the form, Allow sign-in again and the command.
+    await page.goto(`/identity/users?open=${id}`);
+    await page.getByRole("tab", { name: "Sign-in history" }).click();
+    await expect(page.locator("aside .id-device-approval")).toBeVisible();
+    await expect(page.locator("aside").getByRole("button", { name: "Allow sign-in again" })).toBeVisible();
+    await expect(page.locator("aside .id-shared-hint")).toContainText("enter the device code their sign-in screen shows below");
+    await page.locator("aside").getByRole("tab", { name: "Sign-in history" }).focus();
+    await page.keyboard.press("Control+KeyK");
+    await page.keyboard.type("Let a device");
+    await expect(page.locator('[role="dialog"] [role="option"]', { hasText: "Let a device sign in" })).toBeVisible();
+    await page.keyboard.press("Escape");
+  });
+
   test("empty fields are explained without a round trip", async ({ page }) => {
     await freshStart(page, "en");
     await page.keyboard.press("Enter");

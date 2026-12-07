@@ -68,9 +68,10 @@ public sealed partial class AttachmentsWriteSetTests
             (IdentityRoles, companyManager, "identity.roleBeyondOwn", "the Company manager role"),
         };
         var kept = new List<Guid>();
-        foreach (var (kind, record, _, _) in refused)
+        foreach (var (kind, record, code, _) in refused)
         {
-            kept.Add(await AdminUploadAsync(admin, kind, record));
+            // Nobody adds a file to a system role (the second test), so its kept file is the one the seed put there.
+            kept.Add(code == "identity.systemRole" ? await SeededFileAsync(admin, kind, record) : await AdminUploadAsync(admin, kind, record));
         }
         var before = await LastAuditIdAsync();
         for (var i = 0; i < refused.Length; i++)
@@ -118,12 +119,32 @@ public sealed partial class AttachmentsWriteSetTests
         {
             problems.Add($"the administrator attaching to the Administrator system role answered {(int)add.StatusCode} (expected 403 identity.systemRole): {Short(text)}");
         }
+        var seeded = await SeededFileAsync(admin, IdentityRoles, systemRole);
+        using var delete = await admin.DeleteAsync($"/api/attachments/{IdentityRoles.Table}/files/{seeded}");
+        var deleteText = await delete.Content.ReadAsStringAsync();
+        if (delete.StatusCode != System.Net.HttpStatusCode.Forbidden || !deleteText.Contains("\"identity.systemRole\"", StringComparison.Ordinal))
+        {
+            problems.Add($"the administrator deleting the Administrator system role's file answered {(int)delete.StatusCode} (expected 403 identity.systemRole): {Short(deleteText)}");
+        }
         var list = await admin.GetFromJsonAsync<JsonElement>($"/api/attachments/{IdentityRoles.Table}/{systemRole}/files");
         if (list.GetProperty("canChange").GetBoolean())
         {
             problems.Add("the Administrator system role's files list says canChange=true to the administrator");
         }
+        if (!list.GetProperty("items").EnumerateArray().Any(i => i.GetProperty("id").GetGuid() == seeded))
+        {
+            problems.Add("the Administrator system role's seeded file is gone after the refused delete");
+        }
         Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    /// <summary>A file the seed put on the record (the attachments seeder gives the first role by name, the Administrator, its files).</summary>
+    private static async Task<Guid> SeededFileAsync(HttpClient admin, Kind kind, Guid record)
+    {
+        var list = await admin.GetFromJsonAsync<JsonElement>($"/api/attachments/{kind.Table}/{record}/files");
+        var items = list.GetProperty("items").EnumerateArray().ToList();
+        Assert.True(items.Count > 0, $"{kind.Table} {record}: the gate needs a seeded file on the Administrator system role (AttachmentsSeeder, first role by name)");
+        return items[0].GetProperty("id").GetGuid();
     }
 
     /// <summary>The record's own edit refuses the caller with this code: a PUT of the record as read, unchanged.</summary>
