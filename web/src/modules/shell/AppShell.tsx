@@ -264,9 +264,9 @@ export function AppShell({ session }: { session: Session }) {
   // that record only, once the form offers it (its own checks decide, as for its button).
   const startRecordAction = useCallback((start: RecordActionStart) => {
     setNotice(null);
-    const address = new URL(start.path, window.location.origin);
-    if (window.location.pathname !== address.pathname) navigate(start.path);
-    const screen = splitPath(address.pathname).screen;
+    const pathname = start.path.split(/[?#]/)[0]!;
+    if (window.location.pathname !== pathname) navigate(start.path);
+    const screen = splitPath(pathname).screen;
     setPending({
       action: { key: start.key, labelKey: "", permission: "", path: screen, command: start.command, then: start.then },
       record: start.record,

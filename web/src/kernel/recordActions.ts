@@ -21,10 +21,8 @@ export async function copyValue(value: string, language: Language): Promise<void
 /** Opens an address the browser hands to another program: mailto: for e-mail, tel: for a call. */
 export function openExternal(address: string): void {
   if (!/^(mailto|tel):/.test(address)) throw new Error(`Not an e-mail or telephone address: ${address}`);
-  const link = document.createElement("a");
-  link.href = address;
-  link.rel = "noopener";
-  link.click();
+  // The browser hands it to the mail or phone program; the page stays as it is.
+  window.open(address, "_self");
 }
 
 /** A telephone number as a tel: address (digits and a leading +; spaces and dashes dropped). */

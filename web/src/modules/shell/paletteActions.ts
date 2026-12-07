@@ -89,8 +89,8 @@ export type RecordActionStart = {
 
 /**
  * What can be done with a record found in the palette (Tab on it), besides opening it and copying its
- * name: the panels every record form offers that kind of record (its history, its files) and the
- * record actions its module registers, only those the user's roles allow (`permission`, every one of
+ * name: the record actions its module registers, then the panels every record form offers that kind
+ * of record (its history, its files), only those the user's roles allow (`permission`, every one of
  * `requires`, the panel's own permission and kind) and only for a record the action accepts (`when`).
  * An action that runs a command of the record's form needs the record's address to open.
  */
@@ -107,6 +107,18 @@ export function recordActionEntries(
 ): PaletteEntry[] {
   const entries: PaletteEntry[] = [];
   const name = { name: record.title };
+  for (const action of offeredRecordActions(actions, type, record, can, userId)) {
+    const title = t(action.labelKey, name);
+    entries.push({
+      id: `action:${action.key}`,
+      title,
+      keywords: [translate(other(language), action.labelKey, name), ...(action.keywordsKey ? [language, other(language)].flatMap((lang) => keywordsOf(translate(lang, action.keywordsKey!))) : [])],
+      icon: "bolt",
+      run: action.run
+        ? () => void action.run!(record, { language })
+        : () => start({ key: action.key, title, path: record.path!, record: record.id, command: action.command!, then: action.then }),
+    });
+  }
   if (record.path) {
     for (const panel of panels) {
       if (!panel.paletteLabelKey) continue;
@@ -121,18 +133,6 @@ export function recordActionEntries(
         run: () => start({ key: panel.key, title, path: record.path!, record: record.id, command: panel.paletteCommand ?? `forms.panel.${panel.key}.show` }),
       });
     }
-  }
-  for (const action of offeredRecordActions(actions, type, record, can, userId)) {
-    const title = t(action.labelKey, name);
-    entries.push({
-      id: `action:${action.key}`,
-      title,
-      keywords: [translate(other(language), action.labelKey, name), ...(action.keywordsKey ? [language, other(language)].flatMap((lang) => keywordsOf(translate(lang, action.keywordsKey!))) : [])],
-      icon: "bolt",
-      run: action.run
-        ? () => void action.run!(record, { language })
-        : () => start({ key: action.key, title, path: record.path!, record: record.id, command: action.command!, then: action.then }),
-    });
   }
   return entries;
 }
