@@ -25,10 +25,23 @@ public sealed class EveryKindTests(AttachmentsFixture fixture) : IClassFixture<A
 
     private AttachmentRecordType Kind(string table) => Env.Factory.Services.GetRequiredService<ModuleCatalog>().AttachmentRecordTypes.Single(k => k.Table == table);
 
+    /// <summary>The first record of the kind's list whose files the client may change. A record's own write rules may refuse even the
+    /// administrator (the Administrator system role, first in the roles list, is maintained by the platform; p03 round 15), so the
+    /// first record the list says may be changed (canChange) is taken, and there must be one on the first page.</summary>
     private async Task<Guid> FirstRecordAsync(HttpClient client, AttachmentRecordType kind)
     {
         var page = await client.GetFromJsonAsync<JsonElement>(kind.ListPath!, Cancel);
-        return page.GetProperty("items")[0].GetProperty("id").GetGuid();
+        foreach (var item in page.GetProperty("items").EnumerateArray())
+        {
+            var id = item.GetProperty("id").GetGuid();
+            var files = await client.GetFromJsonAsync<JsonElement>($"/api/attachments/{kind.Table}/{id}/files", Cancel);
+            if (files.GetProperty("canChange").GetBoolean())
+            {
+                return id;
+            }
+        }
+        Assert.Fail($"{kind.Table}: no record on the first page of {kind.ListPath} whose files the administrator may change");
+        return Guid.Empty;
     }
 
     [Fact]

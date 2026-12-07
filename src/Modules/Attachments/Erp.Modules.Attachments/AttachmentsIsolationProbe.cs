@@ -94,7 +94,7 @@ internal sealed class AttachmentsIsolationProbe(ModuleCatalog catalog) : IIsolat
             var root = $"/api/attachments/{type.Table}";
 
             // The records and files that exist before the attack: the attacker's own, and the victim's (the probe writes nothing as the victim).
-            var ownRecord = await FirstRecordAsync(context.Attacker, type.ListPath!, cancellationToken);
+            var ownRecord = await FirstChangeableRecordAsync(context.Attacker, root, type.ListPath!, cancellationToken);
             if (ownRecord is null)
             {
                 failures.Add($"{type.Table}: the attacker has no record to attach a file to (nothing to compare the attack with)");
@@ -203,8 +203,27 @@ internal sealed class AttachmentsIsolationProbe(ModuleCatalog catalog) : IIsolat
     /// <summary>The header an upload names its file in.</summary>
     private static Dictionary<string, string> Named(string name) => new() { [AttachmentEndpoints.NameHeader] = Uri.EscapeDataString(name) };
 
-    private static async Task<Guid?> FirstRecordAsync(HttpClient client, string listPath, CancellationToken cancellationToken) =>
-        (await RecordsAsync(client, listPath, cancellationToken)).Cast<Guid?>().FirstOrDefault();
+    /// <summary>The first record on the first page of the kind's list whose files the client may change (its files list says
+    /// canChange), else the first record. A record's own write rules may refuse even the workspace's administrator (a system role
+    /// is maintained by the platform; p03 round 15), so the attacker's own file goes on a record it may change.</summary>
+    private static async Task<Guid?> FirstChangeableRecordAsync(HttpClient client, string root, string listPath, CancellationToken cancellationToken)
+    {
+        var records = await RecordsAsync(client, listPath, cancellationToken);
+        foreach (var record in records)
+        {
+            using var response = await client.GetAsync($"{root}/{record}/files", cancellationToken);
+            if (!response.IsSuccessStatusCode)
+            {
+                continue;
+            }
+            using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+            if (document.RootElement.TryGetProperty("canChange", out var canChange) && canChange.ValueKind == JsonValueKind.True)
+            {
+                return record;
+            }
+        }
+        return records.Cast<Guid?>().FirstOrDefault();
+    }
 
     /// <summary>The ids of the records on the first page of the kind's list.</summary>
     private static async Task<List<Guid>> RecordsAsync(HttpClient client, string listPath, CancellationToken cancellationToken)
