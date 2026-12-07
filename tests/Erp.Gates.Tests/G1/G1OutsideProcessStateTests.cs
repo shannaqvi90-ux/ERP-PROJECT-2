@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using Erp.Testing;
+using static System.AppContext;
 
 namespace Erp.Gates.Tests.G1;
 
@@ -92,6 +93,16 @@ public sealed class G1OutsideProcessStateTests
             ("CachedExportPageAsync", "File.Exists"),
             ("CachedExportPageAsync", "File.ReadAllTextAsync"),
             ("CachedExportPageAsync", "File.WriteAllTextAsync"),
+            // Round 26 (critic p00 r25, plant T25): a searched list's total kept in AppContext data,
+            // reached through `using static System.AppContext;` and bare SetData/GetData, passed the
+            // source rule (it needs the text 'AppContext.SetData') and both field walkers. Process-wide
+            // named stores are judged here by the call, whatever the source spells: AppContext and
+            // AppDomain data, and environment variables (which child processes inherit too).
+            ("TotalKeptInAppData", "AppContext.SetData"),
+            ("TotalKeptInAppData", "AppContext.GetData"),
+            ("DomainData", "AppDomain.SetData"),
+            ("DomainData", "AppDomain.GetData"),
+            ("ProcessVariable", "Environment.SetEnvironmentVariable"),
         };
         foreach (var (method, use) in expected)
         {
@@ -116,6 +127,20 @@ public sealed class G1OutsideProcessStateTests
 /// <summary>Planted shapes for the scan's self-test (never called).</summary>
 internal static class PlantedOutsideProcessCode
 {
+    public static int TotalKeptInAppData(string key, int total)
+    {
+        SetData("erp.plant.total." + key, total);
+        return GetData("erp.plant.total." + key) is int kept ? kept : 0;
+    }
+
+    public static object? DomainData(string key, int total)
+    {
+        AppDomain.CurrentDomain.SetData("erp.plant.domain." + key, total);
+        return AppDomain.CurrentDomain.GetData("erp.plant.domain." + key);
+    }
+
+    public static void ProcessVariable(string value) => Environment.SetEnvironmentVariable("ERP_PLANT_LAST_SEARCH", value);
+
     public static async Task<string> TemporaryTotalsAsync(string key, int total)
     {
         var path = Path.Combine(Path.GetTempPath(), "erp-list-totals-" + key);
@@ -324,6 +349,12 @@ public static class OutsideProcessCode
             // A special folder or the working directory: a place on disk that other processes share
             // (p05 round 13's source rule external-state covered these by name; one rule since).
             "System.Environment" when called.Name is "GetFolderPath" or "get_CurrentDirectory" or "set_CurrentDirectory" => use,
+            // Process-wide named stores no field walker sees (round 26, critic p00 r25 plant T25: a list
+            // total in AppContext data through a using-static import): every tenant's requests share
+            // them, and environment variables reach every child process as well.
+            "System.AppContext" when called.Name is "SetData" or "GetData" => use,
+            "System.AppDomain" when called.Name is "SetData" or "GetData" => use,
+            "System.Environment" when called.Name is "SetEnvironmentVariable" => use,
             // Data-protection keys written to a folder outlive the process and are read by the next.
             "Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions" when called.Name is "PersistKeysToFileSystem" => use,
             "System.Runtime.InteropServices.Marshal" when called.Name.StartsWith("AllocHGlobal", StringComparison.Ordinal) ||
