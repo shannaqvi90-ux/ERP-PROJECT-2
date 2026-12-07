@@ -89,3 +89,22 @@ well under a second each). No new dependency (`System.IO.Pipelines` is part of A
 - The browser saves the download through a blob; Chromium keeps a large blob on disk, but a multi-gigabyte export is better fetched
   through the API (`POST .../download` streams).
 - Zip64 is written by .NET when an entry or the archive passes 4 GB.
+
+## Round 8: re-integration after the ratchet count mistake
+
+Round 7's integrator alone run (kept in `.verify-failed/20261206T052131Z-4179874`, 28,811 s processor time, every test passing)
+failed only `suite.dotnetTests: 1316 passed, ratchet minimum 1333`. The 1333 was 1236 + 47 (integration branch, p11 r5) + 50
+(p14, e30b021c): both raises mostly caught the minimum up to the tests the two sides share, so they were counted twice; no run
+ever reached it and no test is missing. Round 8 merges the moved integration branch (a08f3538: p00 r25, p11 r5, p16 r4, p17 r2,
+p18 r8) and sets each suite count to what this merged tree runs, never below the integration branch's own minimum:
+
+| Count | integration | p14 r7 | round 7 run | merged tree (round 8) |
+|---|---|---|---|---|
+| suite.dotnetTests | 1287 | 1333 | 1316 | 1321 (1309 listed with `Load!=Timing` by build/list-tests.sh, plus 12 `Load=Timing`) |
+| suite.webUnitTests | 837 | 842 | 842 | 848 (vitest run, all passed) |
+| suite.e2eTests | 197 | 197 | 199 | 202 (`playwright test --list`; p18 r8's design.spec adds 3) |
+
+Compare (510) and build (22) test files are unchanged by the merge. No p14 code changed in round 8. Fixer runs (verify-slot,
+load 2 to 11): Erp.Modules.ImportExport.Tests 54/54; Erp.Gates.Tests filtered to the source and allowlist gates, client state,
+audit, the import/export write set and attack classes and XLSX cells, 51/51; web unit tests 848/848; importexport.spec.ts 5/5 on
+a stack of this tree.
