@@ -56,9 +56,12 @@ public sealed class NumberingAuditGateTests(AuditFixture fixture) : IClassFixtur
         {
             choices.Add(("numbering.sequences", "document_type", type.Key));
             choices.Add(("numbering.issued_numbers", "document_type", type.Key));
-            // The sequences every company of the workspace shares, and the numbers they gave.
-            choices.Add(("numbering.workspace_sequences", "document_type", type.Key));
-            choices.Add(("numbering.workspace_issued_numbers", "document_type", type.Key));
+            // The sequences every company of the workspace shares, and the numbers they gave (of the types the whole workspace numbers).
+            if (type.WorkspaceWide)
+            {
+                choices.Add(("numbering.workspace_sequences", "document_type", type.Key));
+                choices.Add(("numbering.workspace_issued_numbers", "document_type", type.Key));
+            }
         }
         var problems = new List<string>();
         foreach (var language in new[] { "en", "ar" })

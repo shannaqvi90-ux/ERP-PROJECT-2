@@ -434,5 +434,8 @@
   "audit.choice.numbering.workspace_sequences.reset.yearly": "Every year",
   "audit.choice.numbering.workspace_sequences.reset.monthly": "Every month",
   "audit.choice.numbering.workspace_sequences.document_type.contacts.contact": "Contact reference",
-  "audit.choice.numbering.workspace_issued_numbers.document_type.contacts.contact": "Contact reference"
+  "audit.choice.numbering.workspace_issued_numbers.document_type.contacts.contact": "Contact reference",
+  "audit.kind.numbering.workspace_sequences": "Shared numbering sequence",
+  "audit.kind.numbering.workspace_counters": "Shared numbering counter",
+  "audit.kind.numbering.workspace_issued_numbers": "Shared issued number"
 }
