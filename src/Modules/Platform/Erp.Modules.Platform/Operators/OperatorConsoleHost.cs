@@ -46,10 +46,10 @@ public static class OperatorConsoleHost
 
     /// <summary>Builds the console on <paramref name="root"/> (the product's services: modules, catalogue, strings).
     /// <paramref name="configure"/> lets tests host it in memory.</summary>
-    public static WebApplication Build(IServiceProvider root, Action<WebApplicationBuilder>? configure = null)
+    public static WebApplication Build(IServiceProvider root, Action<WebApplicationBuilder>? configure = null, string? webRootFolder = null)
     {
         var configuration = root.GetRequiredService<IConfiguration>();
-        var webRoot = configuration["Erp:Operator:WebRoot"] is { Length: > 0 } configured ? configured : Path.Combine(AppContext.BaseDirectory, "operator-root");
+        var webRoot = webRootFolder ?? (configuration["Erp:Operator:WebRoot"] is { Length: > 0 } configured ? configured : Path.Combine(AppContext.BaseDirectory, "operator-root"));
         var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions
         {
             ContentRootPath = AppContext.BaseDirectory,
@@ -100,25 +100,42 @@ public static class OperatorConsoleHost
 
     private static void Validate(WebApplication app)
     {
+        var problems = AuthorisationProblems(Endpoints(app));
+        if (problems.Count > 0)
+        {
+            throw new InvalidOperationException("Operator console authorisation is incomplete:\n" + string.Join("\n", problems));
+        }
+    }
+
+    /// <summary>What is wrong with the console's endpoints' declarations: each needs exactly one operator permission or a reviewed
+    /// reason to be reachable without a session; a read (GET) needs the read permission at least, a change the manage permission.</summary>
+    public static IReadOnlyList<string> AuthorisationProblems(IEnumerable<RouteEndpoint> endpoints)
+    {
         var problems = new List<string>();
-        foreach (var endpoint in Endpoints(app))
+        foreach (var endpoint in endpoints)
         {
             var permissions = endpoint.Metadata.GetOrderedMetadata<OperatorPermissionAttribute>();
             var anonymous = endpoint.Metadata.GetMetadata<OperatorAnonymousAttribute>();
             var name = endpoint.DisplayName ?? endpoint.RoutePattern.RawText;
+            var methods = endpoint.Metadata.GetMetadata<IHttpMethodMetadata>()?.HttpMethods ?? [];
             if (permissions.Count + (anonymous is null ? 0 : 1) != 1)
             {
                 problems.Add($"{name}: declares {permissions.Count} operator permissions and {(anonymous is null ? "no" : "an")} anonymous reason; exactly one of them is needed");
+            }
+            else if (anonymous is not null && string.IsNullOrWhiteSpace(anonymous.Reason))
+            {
+                problems.Add($"{name}: reachable without a session but gives no reason");
             }
             else if (permissions.Count == 1 && !OperatorPermissions.All.Contains(permissions[0].Permission))
             {
                 problems.Add($"{name}: '{permissions[0].Permission}' is not an operator permission");
             }
+            else if (permissions.Count == 1 && permissions[0].Permission != OperatorPermissions.Manage && (methods.Count == 0 || methods.Any(m => m is not ("GET" or "HEAD"))))
+            {
+                problems.Add($"{name}: a change ({string.Join(", ", methods)}) needs {OperatorPermissions.Manage}, not {permissions[0].Permission}");
+            }
         }
-        if (problems.Count > 0)
-        {
-            throw new InvalidOperationException("Operator console authorisation is incomplete:\n" + string.Join("\n", problems));
-        }
+        return problems;
     }
 
     /// <summary>The signed-in operator of the request, or null.</summary>
