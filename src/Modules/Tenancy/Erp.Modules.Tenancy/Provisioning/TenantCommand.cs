@@ -1,10 +1,11 @@
-using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using Erp.Kernel.Data;
 using Erp.Kernel.Http;
+using Erp.Kernel.Localization;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Security;
 using Erp.Kernel.Seeding;
+using Erp.Modules.Tenancy.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -70,52 +71,28 @@ internal static partial class TenantCommand
 
     private static async Task<int> CreateAsync(IServiceProvider services, IReadOnlyDictionary<string, string> options, CancellationToken cancellationToken)
     {
-        var code = Required(options, "code").Trim().ToLowerInvariant();
-        var nameEn = Required(options, "name-en").Trim();
-        var nameAr = Required(options, "name-ar").Trim();
-        var email = Required(options, "admin-email").Trim();
-        var adminName = Required(options, "admin-name").Trim();
-        var language = options.GetValueOrDefault("language", "en");
-        if (!CodeRegex().IsMatch(code)) throw new CommandException("--code: 2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit.");
-        if (nameEn.Length > 200 || nameAr.Length > 200) throw new CommandException("--name-en and --name-ar: at most 200 characters.");
-        if (!Validator.IsEmail(email)) throw new CommandException("--admin-email: not a valid e-mail address.");
-        if (adminName.Length > 200) throw new CommandException("--admin-name: at most 200 characters.");
-        if (language is not ("en" or "ar")) throw new CommandException("--language: en or ar.");
+        var workspace = new NewWorkspace(Required(options, "code"), Required(options, "name-en"), Required(options, "name-ar"),
+            Required(options, "admin-email"), Required(options, "admin-name"), options.GetValueOrDefault("language", "en"));
         var operatorName = Operator(options);
-        // Answered plainly before anything is written (the unique index still decides a race).
-        if (await FindAsync(services, code, cancellationToken) is not null)
-        {
-            throw new CommandException($"a workspace with code '{code}' already exists.");
-        }
-
         var password = Environment.GetEnvironmentVariable(PasswordVariable);
-        var generated = string.IsNullOrEmpty(password);
-        if (generated)
-        {
-            password = Convert.ToBase64String(RandomNumberGenerator.GetBytes(15)).Replace('+', '-').Replace('/', '_');
-        }
-        if (password!.Length is < PasswordHasher.MinLength or > PasswordHasher.MaxLength)
-        {
-            throw new CommandException($"{PasswordVariable}: {PasswordHasher.MinLength} to {PasswordHasher.MaxLength} characters.");
-        }
-
-        var id = Guid.CreateVersion7();
-        var tenant = new SeedTenant(id, code, nameEn, nameAr, email[(email.IndexOf('@') + 1)..], null, 0,
-            new SeedAdministrator(email, adminName, language, password));
+        await using var scope = services.CreateAsyncScope();
+        CreatedWorkspace created;
         try
         {
-            await services.GetRequiredService<SeedRunner>().RunAsync(SeedPlan.Provision(tenant), cancellationToken, Correlation(operatorName, "create"));
+            created = await scope.ServiceProvider.GetRequiredService<WorkspaceProvisioning>().CreateAsync(workspace, password, Correlation(operatorName, "create"), cancellationToken);
         }
-        catch (Exception error) when (error is DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } }
-                                          or PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        catch (WorkspaceRefusedException refusal)
         {
-            throw new CommandException($"a workspace with code '{code}' already exists.");
+            var strings = services.GetRequiredService<StringCatalog>();
+            await Console.Error.WriteLineAsync($"tenant create: {strings.Get("problem.tenancy.provision." + refusal.Code, Languages.English, refusal.Args)}");
+            await Console.Error.WriteLineAsync($"tenant create: {strings.Get("problem.tenancy.provision." + refusal.Code, Languages.Arabic, refusal.Args)}");
+            return 2;
         }
-        Console.WriteLine($"Workspace '{code}' created ({id}).");
-        Console.WriteLine($"First administrator: {email}");
-        if (generated)
+        Console.WriteLine($"Workspace '{created.Code}' created ({created.Id}).");
+        Console.WriteLine($"First administrator: {created.AdminEmail}");
+        if (string.IsNullOrEmpty(password))
         {
-            Console.WriteLine($"Initial password (shown once): {password}");
+            Console.WriteLine($"Initial password (shown once): {created.InitialPassword}");
         }
         Console.WriteLine("The initial password is temporary: the first sign-in asks the administrator to choose their own.");
         return 0;
@@ -132,6 +109,19 @@ internal static partial class TenantCommand
         await session.BeginAsync(id, null, "system", cancellationToken);
         var db = scope.ServiceProvider.GetRequiredService<TenancyDbContext>();
         var tenant = await db.Tenants.SingleAsync(cancellationToken);
+        // A workspace the platform suspended or is closing (p17) reopens only through the platform's reactivate (the operator
+        // console or ./erp platform reactivate), which also ends the closing and its retention: this older command never
+        // reopens it behind the plan's back.
+        if (status == TenantStatus.Active && scope.ServiceProvider.GetService<ITenantPlanSource>() is { } plans &&
+            await plans.GetAsync(cancellationToken) is { Active: false } plan)
+        {
+            await session.RollbackAsync(CancellationToken.None);
+            var strings = services.GetRequiredService<StringCatalog>();
+            var key = plan.Closing ? "problem.tenancy.activate.closing" : "problem.tenancy.activate.platformSuspended";
+            await Console.Error.WriteLineAsync($"tenant activate: {strings.Get(key, Languages.English, code)}");
+            await Console.Error.WriteLineAsync($"tenant activate: {strings.Get(key, Languages.Arabic, code)}");
+            return 1;
+        }
         tenant.Status = status;
         await db.SaveChangesAsync(cancellationToken);
         await session.CommitAsync(cancellationToken);
@@ -221,9 +211,6 @@ internal static partial class TenantCommand
         }
         return options;
     }
-
-    [GeneratedRegex("^[a-z0-9][a-z0-9-]{1,39}$")]
-    private static partial Regex CodeRegex();
 
     [GeneratedRegex(@"^[\p{L}\p{Nd}._@-]{1,60}$")]
     private static partial Regex OperatorRegex();

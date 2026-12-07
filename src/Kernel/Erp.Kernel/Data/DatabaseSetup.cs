@@ -18,6 +18,10 @@ public static class ConnectionNames
     /// <summary>The job worker's lookup role (erp_worker). Only the worker process gets it, beside the application role's.</summary>
     public const string Worker = "Worker";
 
+    /// <summary>The operator console's directory role (erp_operator). Only the operator console process and the operator's
+    /// command line get it, beside the application role's; the web application never does.</summary>
+    public const string Operator = "Operator";
+
     /// <summary>Superuser. Bootstrap only (create roles and the database).</summary>
     public const string Admin = "Admin";
 }
@@ -58,6 +62,13 @@ public sealed class DatabaseBootstrap(IConfiguration configuration, ILogger<Data
                 throw new InvalidOperationException($"The worker must connect as {DatabaseRoles.Worker}, with a password, to the same database.");
             }
             await Exec(connection, RoleSql(DatabaseRoles.Worker, worker is null ? "NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT" : "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT", worker?.Password), cancellationToken);
+            // The operator console's directory role (p17): it logs in only when a password is configured for it.
+            var operatorRole = configuration.GetConnectionString(ConnectionNames.Operator) is { Length: > 0 } operatorString ? new NpgsqlConnectionStringBuilder(operatorString) : null;
+            if (operatorRole is not null && (operatorRole.Username != DatabaseRoles.Operator || operatorRole.Database != database || string.IsNullOrEmpty(operatorRole.Password)))
+            {
+                throw new InvalidOperationException($"The operator console must connect as {DatabaseRoles.Operator}, with a password, to the same database.");
+            }
+            await Exec(connection, RoleSql(DatabaseRoles.Operator, operatorRole is null ? "NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT" : "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT", operatorRole?.Password), cancellationToken);
             await Exec(connection, RoleSql(DatabaseRoles.AuthResolver, "NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT", null), cancellationToken);
             // The owner may hand function ownership to erp_auth but does not inherit its rights.
             await Exec(connection, $"GRANT {DatabaseRoles.AuthResolver} TO {DatabaseRoles.Owner} WITH INHERIT FALSE, SET TRUE", cancellationToken);
@@ -73,6 +84,7 @@ public sealed class DatabaseBootstrap(IConfiguration configuration, ILogger<Data
             await Exec(connection, $"REVOKE ALL ON DATABASE {TenantSql.Identifier(database)} FROM PUBLIC", cancellationToken);
             await Exec(connection, $"GRANT CONNECT, TEMPORARY ON DATABASE {TenantSql.Identifier(database)} TO {DatabaseRoles.App}", cancellationToken);
             await Exec(connection, $"GRANT CONNECT ON DATABASE {TenantSql.Identifier(database)} TO {DatabaseRoles.Worker}", cancellationToken);
+            await Exec(connection, $"GRANT CONNECT ON DATABASE {TenantSql.Identifier(database)} TO {DatabaseRoles.Operator}", cancellationToken);
         }
 
         var inDatabase = new NpgsqlConnectionStringBuilder(admin) { Database = database };

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Erp.Modules.ImportExport.Exports;
 
 /// <summary>Starts a full export of the current workspace (see <see cref="ITenantExports"/>).</summary>
-internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Erp.Kernel.Localization.StringCatalog strings) : ITenantExports
+internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Erp.Kernel.Localization.StringCatalog strings, IServiceProvider services) : ITenantExports
 {
     /// <summary>How long a finished export can be downloaded.</summary>
     public static readonly TimeSpan Lifetime = TimeSpan.FromDays(7);
@@ -49,6 +49,27 @@ internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Er
         export.JobId = ticket.Id;
         await db.SaveChangesAsync(cancellationToken);
         return new TenantExportTicket(export.Id, export.Status);
+    }
+
+    public async Task<TenantExportSummary> WriteAsync(string format, Stream output, CancellationToken cancellationToken)
+    {
+        if (format is not ("csv" or "json"))
+        {
+            throw new ArgumentException("The format is csv or json.", nameof(format));
+        }
+        using var buffer = new MemoryStream();
+        TenantExportWritten written;
+        try
+        {
+            written = await TenantExportJobHandler.WriteZipAsync(services, format, buffer, (_, _) => Task.CompletedTask, cancellationToken);
+        }
+        catch (ExportTooLargeException)
+        {
+            throw new InvalidOperationException($"The full export is larger than {ImportLimits.MaxExportBytes / (1024 * 1024)} MB.");
+        }
+        buffer.Position = 0;
+        await buffer.CopyToAsync(output, cancellationToken);
+        return new TenantExportSummary(written.Counts, written.Files, buffer.Length);
     }
 
     /// <summary>Removes the files of exports past their lifetime (the record stays, as expired) and the oldest records beyond those kept.</summary>

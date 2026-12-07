@@ -92,4 +92,13 @@ public interface ITenantExports
 {
     /// <summary>Queue the export of everything the workspace holds. The job runs in the workspace, in the background.</summary>
     Task<TenantExportTicket> StartAsync(string format, CancellationToken cancellationToken);
+
+    /// <summary>Writes the same full export (a zip, csv or json records) at once into <paramref name="output"/>, reading in the caller's
+    /// unit of work: the platform operator's console hands a closing workspace its data this way, since a closing workspace runs no
+    /// job (p17). Writes nothing to the workspace. Throws <see cref="InvalidOperationException"/> when the export would pass
+    /// <see cref="ImportLimits.MaxExportBytes"/>.</summary>
+    Task<TenantExportSummary> WriteAsync(string format, Stream output, CancellationToken cancellationToken);
 }
+
+/// <summary>A full export written at once: records per kind and the files in the zip.</summary>
+public sealed record TenantExportSummary(IReadOnlyDictionary<string, long> Records, int Files, long Bytes);

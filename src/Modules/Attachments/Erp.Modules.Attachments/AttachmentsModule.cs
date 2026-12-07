@@ -28,6 +28,9 @@ public sealed class AttachmentsModule : ErpModule
     {
         module.DbContext<AttachmentsDbContext>();
         module.Services.TryAddSingleton<IAttachmentStore, LocalAttachmentStore>();
+        // The deletion of a closed workspace's files (p17) goes to the same store, when it is the local one.
+        module.Services.TryAddSingleton<IAttachmentPurge>(sp => sp.GetRequiredService<IAttachmentStore>() as IAttachmentPurge
+            ?? throw new InvalidOperationException("The attachment store in use cannot delete a workspace's files: register an IAttachmentPurge for it."));
         // A full tenant export (p14) reads the workspace's files through this contract.
         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
         module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, StorageUsage>();

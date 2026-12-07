@@ -47,108 +47,11 @@ internal sealed class TenantExportJobHandler : IJobHandler
         {
             throw new JobFailure("importexport.export.gone", new JobText("The export was removed before it was written.", "تمت إزالة التصدير قبل كتابته."), retry: false);
         }
-        var json = export.Format == "json";
-        var types = catalog.ExportRecordTypes.OrderBy(t => t.Table, StringComparer.Ordinal).ToList();
-        IAttachmentExport? attachments = null;
-        ICustomFields? customFields = null;
-        var counts = new SortedDictionary<string, long>(StringComparer.Ordinal);
-        var manifestFiles = new List<object>();
         using var buffer = new MemoryStream();
-        long attachmentCount = 0;
-        long attachmentBytes = 0;
+        TenantExportWritten written;
         try
         {
-            attachments = services.GetService<IAttachmentExport>();
-            customFields = services.GetService<ICustomFields>();
-            using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
-            {
-                var step = 0;
-                var steps = types.Count + 1;
-                foreach (var type in types)
-                {
-                    context.Cancellation.ThrowIfCancellationRequested();
-                    await context.ReportAsync(step * 90 / steps, new JobText($"Writing {type.Table}.", $"كتابة {type.Table}."));
-                    var custom = type.CustomFieldRecord is null || customFields is null ? [] : await customFields.FieldsAsync(type.CustomFieldRecord, context.Cancellation);
-                    var columns = type.Columns.Concat(custom.Select(c => ImportCustomValues.Prefix + c.Key)).ToList();
-                    var path = $"data/{type.Table}.{export.Format}";
-                    var entry = zip.CreateEntry(path, CompressionLevel.Optimal);
-                    long records;
-                    string sha;
-                    await using (var stream = entry.Open())
-                    await using (var hashed = new HashingStream(stream))
-                    {
-                        records = await WriteRecordsAsync(type, columns, custom, customFields, services, json, hashed, context.Cancellation);
-                        sha = hashed.Hex();
-                    }
-                    counts[type.Table] = records;
-                    manifestFiles.Add(new { path, recordType = type.Table, label = new { en = strings.Get(type.LabelKey, "en"), ar = strings.Get(type.LabelKey, "ar") }, records, columns, sha256 = sha });
-                    step++;
-                    CheckSize(buffer);
-                }
-                if (attachments is not null)
-                {
-                    await context.ReportAsync(step * 90 / steps, new JobText("Writing attachments.", "كتابة المرفقات."));
-                    var index = new List<ExportedFile>();
-                    Guid? after = null;
-                    while (true)
-                    {
-                        context.Cancellation.ThrowIfCancellationRequested();
-                        var page = await attachments.ListAsync(after, Chunk, context.Cancellation);
-                        if (page.Count == 0)
-                        {
-                            break;
-                        }
-                        foreach (var file in page)
-                        {
-                            await using var source = await attachments.OpenAsync(file.Id, context.Cancellation);
-                            if (source is null)
-                            {
-                                continue;
-                            }
-                            var entry = zip.CreateEntry($"attachments/{file.Id:N}-{ImportEngine.CleanFileName(file.Name).Replace('/', '_')}", CompressionLevel.NoCompression);
-                            await using (var target = entry.Open())
-                            {
-                                await source.CopyToAsync(target, context.Cancellation);
-                            }
-                            index.Add(file);
-                            attachmentCount++;
-                            attachmentBytes += file.SizeBytes;
-                            CheckSize(buffer);
-                        }
-                        after = page[^1].Id;
-                    }
-                    string[] attachmentColumns = ["id", "recordType", "recordId", "name", "contentType", "sizeBytes", "sha256", "createdAt", "path"];
-                    var indexPath = $"data/attachments.{export.Format}";
-                    var indexEntry = zip.CreateEntry(indexPath, CompressionLevel.Optimal);
-                    string indexSha;
-                    await using (var stream = indexEntry.Open())
-                    await using (var hashed = new HashingStream(stream))
-                    {
-                        var rows = index.Select(f => new ExportRecord(f.Id, [f.Id, f.RecordType, f.RecordId, f.Name, f.ContentType, f.SizeBytes, f.Sha256, f.CreatedAt,
-                            $"attachments/{f.Id:N}-{ImportEngine.CleanFileName(f.Name).Replace('/', '_')}"]));
-                        await WriteAsync(attachmentColumns, rows.ToAsyncEnumerable(), json, hashed, context.Cancellation);
-                        indexSha = hashed.Hex();
-                    }
-                    counts["attachments.files"] = index.Count;
-                    manifestFiles.Add(new { path = indexPath, recordType = "attachments.files", label = new { en = "Attachments", ar = "المرفقات" }, records = (long)index.Count, columns = attachmentColumns, sha256 = indexSha });
-                }
-                var manifest = new
-                {
-                    format = "erp-tenant-export",
-                    version = 1,
-                    generatedAt = DateTimeOffset.UtcNow,
-                    recordFormat = export.Format,
-                    files = manifestFiles,
-                    attachments = new { count = attachmentCount, bytes = attachmentBytes, folder = "attachments/" },
-                    notes = new
-                    {
-                        en = "Every file is UTF-8. CSV: comma separated, a header row, quotes around text with commas or line breaks, dates as ISO 8601, amounts as plain decimals with their currency in the neighbouring columns. JSON: an array of objects keyed by the column names.",
-                        ar = "كل الملفات بترميز UTF-8. ملفات CSV: مفصولة بفواصل مع صف رؤوس، والنص الذي يحوي فواصل أو أسطرًا جديدة بين علامتي اقتباس، والتواريخ بصيغة ISO 8601، والمبالغ أعداد عشرية عادية وعملتها في الأعمدة المجاورة. ملفات JSON: مصفوفة كائنات مفاتيحها أسماء الأعمدة.",
-                    },
-                };
-                WriteText(zip, "manifest.json", JsonSerializer.Serialize(manifest, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }));
-                WriteText(zip, "README.txt", Readme(export.Format));
-            }
+            written = await WriteZipAsync(services, export.Format, buffer, context.ReportAsync, context.Cancellation);
         }
         catch (ExportTooLargeException)
         {
@@ -178,14 +81,125 @@ internal sealed class TenantExportJobHandler : IJobHandler
         var bytes = buffer.ToArray();
         db.ExportFiles.Add(new ExportFile { ExportId = export.Id, SizeBytes = bytes.Length, Content = bytes });
         export.Status = ExportStatus.Succeeded;
-        export.FileCount = manifestFiles.Count + 2 + (int)attachmentCount;
+        export.FileCount = written.Files;
         export.ByteSize = bytes.Length;
-        export.RecordCounts = JsonSerializer.Serialize(counts, JsonSerializerOptions.Web);
+        export.RecordCounts = JsonSerializer.Serialize(written.Counts, JsonSerializerOptions.Web);
         export.FinishedAt = DateTimeOffset.UtcNow;
         export.ExpiresAt = export.FinishedAt + TenantExports.Lifetime;
         await db.SaveChangesAsync(context.Cancellation);
-        context.SetResult(new { files = export.FileCount, bytes = export.ByteSize, records = counts });
+        context.SetResult(new { files = export.FileCount, bytes = export.ByteSize, records = written.Counts });
         await context.ReportAsync(100, new JobText($"Wrote {export.FileCount} files.", $"تمت كتابة {export.FileCount} ملفًا."));
+    }
+
+    /// <summary>Writes the workspace's full export as a zip into <paramref name="buffer"/> (at most <see cref="ImportLimits.MaxExportBytes"/>,
+    /// else <see cref="ExportTooLargeException"/>), reading in the unit of work the caller bound to the workspace. The job writes it for
+    /// the export screen; the platform operator's console writes it for a closing workspace (p17, <see cref="ITenantExports.WriteAsync"/>).</summary>
+    internal static async Task<TenantExportWritten> WriteZipAsync(IServiceProvider services, string format, MemoryStream buffer, Func<int, JobText, Task> report, CancellationToken cancellationToken)
+    {
+        var catalog = services.GetRequiredService<ModuleCatalog>();
+        var strings = services.GetRequiredService<StringCatalog>();
+        var json = format == "json";
+        var types = catalog.ExportRecordTypes.OrderBy(t => t.Table, StringComparer.Ordinal).ToList();
+        IAttachmentExport? attachments = null;
+        ICustomFields? customFields = null;
+        var counts = new SortedDictionary<string, long>(StringComparer.Ordinal);
+        var manifestFiles = new List<object>();
+        long attachmentCount = 0;
+        long attachmentBytes = 0;
+        {
+            attachments = services.GetService<IAttachmentExport>();
+            customFields = services.GetService<ICustomFields>();
+            using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+            {
+                var step = 0;
+                var steps = types.Count + 1;
+                foreach (var type in types)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    await report(step * 90 / steps, new JobText($"Writing {type.Table}.", $"كتابة {type.Table}."));
+                    var custom = type.CustomFieldRecord is null || customFields is null ? [] : await customFields.FieldsAsync(type.CustomFieldRecord, cancellationToken);
+                    var columns = type.Columns.Concat(custom.Select(c => ImportCustomValues.Prefix + c.Key)).ToList();
+                    var path = $"data/{type.Table}.{format}";
+                    var entry = zip.CreateEntry(path, CompressionLevel.Optimal);
+                    long records;
+                    string sha;
+                    await using (var stream = entry.Open())
+                    await using (var hashed = new HashingStream(stream))
+                    {
+                        records = await WriteRecordsAsync(type, columns, custom, customFields, services, json, hashed, cancellationToken);
+                        sha = hashed.Hex();
+                    }
+                    counts[type.Table] = records;
+                    manifestFiles.Add(new { path, recordType = type.Table, label = new { en = strings.Get(type.LabelKey, "en"), ar = strings.Get(type.LabelKey, "ar") }, records, columns, sha256 = sha });
+                    step++;
+                    CheckSize(buffer);
+                }
+                if (attachments is not null)
+                {
+                    await report(step * 90 / steps, new JobText("Writing attachments.", "كتابة المرفقات."));
+                    var index = new List<ExportedFile>();
+                    Guid? after = null;
+                    while (true)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                        var page = await attachments.ListAsync(after, Chunk, cancellationToken);
+                        if (page.Count == 0)
+                        {
+                            break;
+                        }
+                        foreach (var file in page)
+                        {
+                            await using var source = await attachments.OpenAsync(file.Id, cancellationToken);
+                            if (source is null)
+                            {
+                                continue;
+                            }
+                            var entry = zip.CreateEntry($"attachments/{file.Id:N}-{ImportEngine.CleanFileName(file.Name).Replace('/', '_')}", CompressionLevel.NoCompression);
+                            await using (var target = entry.Open())
+                            {
+                                await source.CopyToAsync(target, cancellationToken);
+                            }
+                            index.Add(file);
+                            attachmentCount++;
+                            attachmentBytes += file.SizeBytes;
+                            CheckSize(buffer);
+                        }
+                        after = page[^1].Id;
+                    }
+                    string[] attachmentColumns = ["id", "recordType", "recordId", "name", "contentType", "sizeBytes", "sha256", "createdAt", "path"];
+                    var indexPath = $"data/attachments.{format}";
+                    var indexEntry = zip.CreateEntry(indexPath, CompressionLevel.Optimal);
+                    string indexSha;
+                    await using (var stream = indexEntry.Open())
+                    await using (var hashed = new HashingStream(stream))
+                    {
+                        var rows = index.Select(f => new ExportRecord(f.Id, [f.Id, f.RecordType, f.RecordId, f.Name, f.ContentType, f.SizeBytes, f.Sha256, f.CreatedAt,
+                            $"attachments/{f.Id:N}-{ImportEngine.CleanFileName(f.Name).Replace('/', '_')}"]));
+                        await WriteAsync(attachmentColumns, rows.ToAsyncEnumerable(), json, hashed, cancellationToken);
+                        indexSha = hashed.Hex();
+                    }
+                    counts["attachments.files"] = index.Count;
+                    manifestFiles.Add(new { path = indexPath, recordType = "attachments.files", label = new { en = "Attachments", ar = "المرفقات" }, records = (long)index.Count, columns = attachmentColumns, sha256 = indexSha });
+                }
+                var manifest = new
+                {
+                    format = "erp-tenant-export",
+                    version = 1,
+                    generatedAt = DateTimeOffset.UtcNow,
+                    recordFormat = format,
+                    files = manifestFiles,
+                    attachments = new { count = attachmentCount, bytes = attachmentBytes, folder = "attachments/" },
+                    notes = new
+                    {
+                        en = "Every file is UTF-8. CSV: comma separated, a header row, quotes around text with commas or line breaks, dates as ISO 8601, amounts as plain decimals with their currency in the neighbouring columns. JSON: an array of objects keyed by the column names.",
+                        ar = "كل الملفات بترميز UTF-8. ملفات CSV: مفصولة بفواصل مع صف رؤوس، والنص الذي يحوي فواصل أو أسطرًا جديدة بين علامتي اقتباس، والتواريخ بصيغة ISO 8601، والمبالغ أعداد عشرية عادية وعملتها في الأعمدة المجاورة. ملفات JSON: مصفوفة كائنات مفاتيحها أسماء الأعمدة.",
+                    },
+                };
+                WriteText(zip, "manifest.json", JsonSerializer.Serialize(manifest, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }));
+                WriteText(zip, "README.txt", Readme(format));
+            }
+        }
+        return new TenantExportWritten(counts, manifestFiles.Count + 2 + (int)attachmentCount);
     }
 
     private static void CheckSize(MemoryStream buffer)
@@ -342,6 +356,9 @@ internal sealed class TenantExportJobHandler : IJobHandler
 
 /// <summary>The export grew past what a workspace's export file can hold.</summary>
 internal sealed class ExportTooLargeException : Exception;
+
+/// <summary>What a written full export holds: records per kind and the number of files in the zip.</summary>
+internal sealed record TenantExportWritten(IReadOnlyDictionary<string, long> Counts, int Files);
 
 /// <summary>Passes bytes through and keeps their SHA-256 (for the manifest).</summary>
 internal sealed class HashingStream(Stream inner) : Stream

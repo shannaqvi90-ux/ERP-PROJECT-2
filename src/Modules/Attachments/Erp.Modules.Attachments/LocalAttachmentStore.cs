@@ -13,7 +13,7 @@ namespace Erp.Modules.Attachments;
 /// stored key as exactly 32 hex digits), so no client name, extension or path reaches the file system.
 /// A key made for one tenant opens nothing for another (docs/decisions/p11-attachments-storage.md).
 /// </summary>
-internal sealed partial class LocalAttachmentStore : IAttachmentStore
+internal sealed partial class LocalAttachmentStore : IAttachmentStore, IAttachmentPurge
 {
     private const int Buffer = 81920;
     private readonly string _root;
@@ -86,6 +86,27 @@ internal sealed partial class LocalAttachmentStore : IAttachmentStore
             File.Delete(path);
         }
         return Task.CompletedTask;
+    }
+
+    public Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken)
+    {
+        // The folder is built from the workspace's id alone (32 hex digits), never from a name.
+        var folder = FolderOf(tenantId);
+        if (!Directory.Exists(folder))
+        {
+            return Task.FromResult((0, 0L));
+        }
+        var files = 0;
+        long bytes = 0;
+        foreach (var file in Directory.EnumerateFiles(folder))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            bytes += new FileInfo(file).Length;
+            File.Delete(file);
+            files++;
+        }
+        Directory.Delete(folder, recursive: false);
+        return Task.FromResult((files, bytes));
     }
 
     private string FolderOf(Guid tenantId) => Path.Combine(_root, tenantId.ToString("N"));

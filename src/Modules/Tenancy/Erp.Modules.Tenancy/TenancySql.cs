@@ -108,4 +108,18 @@ internal static class TenancySql
         ALTER TABLE tenancy.companies FORCE ROW LEVEL SECURITY;
         ALTER TABLE audit.entries FORCE ROW LEVEL SECURITY;
         """;
+
+    /// <summary>The operator console's directory read (p17): erp_operator sees five columns of every workspace row, SELECT
+    /// only. It owns nothing, bypasses nothing and holds no other right on a tenant table.</summary>
+    public const string OperatorDirectoryUp = """
+        GRANT USAGE ON SCHEMA tenancy TO erp_operator;
+        GRANT SELECT (id, code, name_en, name_ar, status) ON tenancy.tenants TO erp_operator;
+        CREATE POLICY operator_directory_read ON tenancy.tenants AS PERMISSIVE FOR SELECT TO erp_operator USING (true);
+        """;
+
+    public const string OperatorDirectoryDown = """
+        DROP POLICY IF EXISTS operator_directory_read ON tenancy.tenants;
+        REVOKE ALL ON tenancy.tenants FROM erp_operator;
+        REVOKE ALL ON SCHEMA tenancy FROM erp_operator;
+        """;
 }
