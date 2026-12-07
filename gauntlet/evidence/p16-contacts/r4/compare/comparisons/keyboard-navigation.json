@@ -1,0 +1,38 @@
+{
+  "task": "keyboard-navigation",
+  "verdict": "win",
+  "rule": "Ours is judged on one whole path (one of its expert paths, every metric from that path) against the reference at its best on each metric, and must be strictly lower on every metric; a tie is a loss. A count metric (steps, keystrokes) on which both score exactly 0 is left out, neither a tie nor a win (owner, 2026-10-08, needs-human #11); a time metric never is. When every metric ties, or nothing is left to compare, the task is a loss.",
+  "ours_path": null,
+  "metrics": {
+    "steps": {
+      "ours": 6,
+      "odoo": 9,
+      "outcome": "win"
+    },
+    "keystrokes": {
+      "ours": 6,
+      "odoo": 10,
+      "outcome": "win"
+    },
+    "machine_seconds": {
+      "ours": 0.428,
+      "odoo": 1.289,
+      "outcome": "win"
+    },
+    "human_seconds": {
+      "ours": 6.13,
+      "odoo": 7.25,
+      "outcome": "win"
+    },
+    "human_plus_wait_seconds": {
+      "ours": 6.346,
+      "odoo": 8.37,
+      "outcome": "win"
+    }
+  },
+  "left_out": [],
+  "runs": {
+    "ours": "../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013230-bfa3.json",
+    "odoo": "../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013059-8ae5.json"
+  }
+}

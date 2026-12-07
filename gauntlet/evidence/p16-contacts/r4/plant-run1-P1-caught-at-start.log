@@ -1,0 +1,154 @@
+verify-slot: slot 1 of 2 taken at 2026-12-07T03:25:03Z after waiting 0 s; time the run from here
+    0 Error(s)
+
+Time Elapsed 00:00:18.43
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_closing_a_company_that_also_closes_its_branches [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/contacts/contacts/{id:guid}/restore => Restore: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p16-contacts-r4-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_a_switch_that_changes_a_company_setting [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/contacts/contacts/{id:guid}/restore => Restore: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p16-contacts-r4-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G2.G2WriteSetTests.The_reviewed_write_sets_keep_company_settings_to_company_permissions [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/contacts/contacts/{id:guid}/restore => Restore: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p16-contacts-r4-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/contacts/contacts/{id:guid}/restore => Restore: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p16-contacts-r4-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/contacts/contacts/{id:guid}/restore => Restore: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p16-contacts-r4-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p16-contacts-r4-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+Test Run Failed.
+Total tests: 44
+     Failed: 44
+ Total time: 4.9892 Seconds

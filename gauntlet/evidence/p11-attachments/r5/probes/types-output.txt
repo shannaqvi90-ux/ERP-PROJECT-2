@@ -1,0 +1,12 @@
+scan.tiff 201 scan.tiff
+  inline content 200 image/tiff attachment; filename=scan.tiff; filename*=UTF-8''scan.tiff default-src 'none'; sandbox
+scan.tif 201 scan.tif
+  inline content 200 image/tiff attachment; filename=scan.tif; filename*=UTF-8''scan.tif default-src 'none'; sandbox
+phone.heic 201 phone.heic
+  inline content 200 image/heic attachment; filename=phone.heic; filename*=UTF-8''phone.heic default-src 'none'; sandbox
+fake.pdf 415 The file's content does not match its kind. Check that it is not damaged.
+photo.png 201 photo.png
+  inline content 200 image/png inline; filename=photo.png; filename*=UTF-8''photo.png default-src 'none'; sandbox
+big.txt 413 The file is larger than 20 MB.
+empty.txt 400 Some fields need attention.
+run.exe 415 This kind of file is not accepted. Attach a PDF, an image (PNG, JPEG, GIF, WebP), a text o

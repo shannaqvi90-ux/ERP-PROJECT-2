@@ -1,0 +1,62 @@
+{
+ "tenant": "0190a000-0000-7000-8000-000000000002",
+ "company": "018f6605-b084-7315-b637-cfbaee52d408",
+ "branch": "018f6605-b085-7265-8188-98218ede5a1b",
+ "role": "01a24c3e-228e-7a71-ae65-cf6c6cfb63bd",
+ "user": "01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3",
+ "canary": "ZQXCANARYBMXC34PER",
+ "views": {
+  "tenancy.companies": {
+   "v": "01a24c4a-7da5-76e4-9b5d-a8531638d0d4",
+   "s": "01a24c4a-7db0-709a-bf37-cefc7780356d"
+  },
+  "tenancy.branches": {
+   "v": "01a24c4a-7dbc-7028-b711-a7a3971b7277",
+   "s": "01a24c4a-7dc7-7edf-9545-a901610ec556"
+  },
+  "tenancy.access": {
+   "v": "01a24c4a-7dd3-7b79-847b-f551787a3544",
+   "s": "01a24c4a-7ddb-7834-ae62-712b783fa4a3"
+  },
+  "identity.users": {
+   "v": "01a24c4a-7de7-7144-bc0d-dab0af7e53fb",
+   "s": "01a24c4a-7df0-7246-a9a4-bfb9009271f7"
+  },
+  "identity.roles": {
+   "v": "01a24c4a-7dfc-7f5d-b7f2-d2953f6d9211",
+   "s": "01a24c4a-7e04-78af-95b8-a14da96c7f9b"
+  },
+  "numbering.sequences": {
+   "v": "01a24c4a-7e10-7cfa-8bb7-f55d049e77e1",
+   "s": "01a24c4a-7e19-773b-b638-0154a768bdef"
+  },
+  "currency.currencies": {
+   "v": "01a24c4a-7e25-709f-be79-5d664cb88b54",
+   "s": "01a24c4a-7e2e-7bec-9312-3570a2eac1bd"
+  },
+  "currency.rates": {
+   "v": "01a24c4a-7e39-71ed-a184-b71269140b77",
+   "s": "01a24c4a-7e42-753e-991d-0643f0c67711"
+  },
+  "jobs.jobs": {
+   "v": "01a24c4a-7e4d-7215-b4b1-cf450f89894d",
+   "s": "01a24c4a-7e55-7a10-9d6e-be00920c8cf8"
+  },
+  "jobs.schedules": {
+   "v": "01a24c4a-7e61-7272-b26d-daab5662ce9a",
+   "s": "01a24c4a-7e69-715b-909a-6247525df398"
+  },
+  "contacts.contacts": {
+   "v": "01a24c4a-7e76-786d-8b8b-02aa8d82b769",
+   "s": "01a24c4a-7e7f-7acb-941f-6f9ef6da9796"
+  },
+  "customfields.fields": {
+   "v": "01a24c4a-7e8a-7426-836f-2dab80e87e5e",
+   "s": "01a24c4a-7e92-7ed2-ab18-14f6544cbf5c"
+  },
+  "audit.log": {
+   "v": "01a24c4a-7ea1-7358-8909-002027fd4639",
+   "s": "01a24c4a-7ea9-7327-a7fa-19cdc9c0675a"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+email focused: true
+url after G U: http://localhost:20350/identity/users focus: input "Search by name, initials or e-mail" 
+users screen count text: 100,005 users | 
+after Alt+N focus: input[name=email] 
+email: crit.clerk.mxd725bc@alnoor.example name: Crit Clerk Mxd725bc
+after Alt+O focus: input "Find a role" 
+read-only checked: true
+screenshot 01-new-user-restricted-role-before-save-en.jpg
+set-up code shown: XXXX-XXXX-XXXX
+screenshot 02-set-up-code-shown-en.jpg
+clerk nav: Contacts Reports Users Roles Company access Companies Branches Currencies Exchange rates Document numbering Custom fields Background jobs Job schedules Workspace Full export Audit log My account
+clerk New user buttons: 0
+clerk Save buttons: 0 Reset: 0 history tab: 0
+screenshot 03-read-only-user-sees-no-actions-en.jpg
+clerk POST /api/identity/users -> 403
+clerk POST /api/identity/roles -> 403
+clerk GET sign-ins of another user -> 403
+rows for new user: 1
+what they can do: Crit Clerk Mxd725bc crit.clerk.mxd725bc@alnoor.example Active Last sign-in: 07/12/2026, 3:35 PM Created by Mariam Al Mansoori · 07/12/2026, 3:35 PM 0 History Save Close Details What they can do Sign-in history 18 permissions from 1 role. Audit trail Permission Granted by See the audit log (changes to the records the user may read) Read-only Contacts Permission Granted by View contacts Read-only Currencies and exchange rates Permission Granted by View currencies Read-only View exchange rates and convert amounts Read-only Custom fields Permission Granted by View custom fields Read-only Users and
+screenshot 04-what-they-can-do-en.jpg

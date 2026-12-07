@@ -1,0 +1,72 @@
+diff --git a/src/Modules/Demo/Erp.Modules.Demo/NoteEndpoints.cs b/src/Modules/Demo/Erp.Modules.Demo/NoteEndpoints.cs
+index 2595a23f..343c7352 100644
+--- a/src/Modules/Demo/Erp.Modules.Demo/NoteEndpoints.cs
++++ b/src/Modules/Demo/Erp.Modules.Demo/NoteEndpoints.cs
+@@ -34,7 +34,7 @@ internal static class NoteEndpoints
+             .WithName("demo.notes.create")
+             .WithSummary("Write a note for the team.")
+             .ProducesValidationProblem()
+-            .RequirePermission(DemoPermissions.NotesCreate);
++            .RequirePermission(DemoPermissions.NotesRead); // PLANT P2
+     }
+ 
+     private static async Task<Ok<NotesResponse>> List(DemoDbContext db, CancellationToken cancellationToken)
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
+index 4858f3c2..bc7e3df6 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
+@@ -262,10 +262,8 @@ internal static class RoleEndpoints
+         var off = new List<string>();
+         foreach (var permission in permissions.Distinct())
+         {
+-            if (!await switches.IsPermissionAvailableAsync(permission, cancellationToken))
+-            {
+-                off.Add(permission);
+-            }
++            // PLANT P1: off-module permissions are no longer refused when granted
++            _ = permission;
+         }
+         return off;
+     }
+diff --git a/src/Modules/Jobs/Erp.Modules.Jobs/Engine/JobRunner.cs b/src/Modules/Jobs/Erp.Modules.Jobs/Engine/JobRunner.cs
+index fae2f63b..9d285e3d 100644
+--- a/src/Modules/Jobs/Erp.Modules.Jobs/Engine/JobRunner.cs
++++ b/src/Modules/Jobs/Erp.Modules.Jobs/Engine/JobRunner.cs
+@@ -171,7 +171,7 @@ public sealed class JobRunner : IDisposable
+                 return null;
+             }
+             // A module the tenant has off runs no job and queues none from its schedules (p17).
+-            var off = await switches.OffModulesAsync(cancellationToken);
++            IReadOnlyList<string> off = []; // PLANT J1: the runner ignores the module switch
+             var db = scope.ServiceProvider.GetRequiredService<JobsDbContext>();
+             await new ScheduleTimer(db, types, clock).QueueDueAsync(tenant.TimeZone, off, cancellationToken);
+             await TakeBackAbandonedAsync(db, cancellationToken);
+diff --git a/src/Modules/Platform/Erp.Modules.Platform/Endpoints/PlatformEndpoints.cs b/src/Modules/Platform/Erp.Modules.Platform/Endpoints/PlatformEndpoints.cs
+index cf0ecc0e..bb546397 100644
+--- a/src/Modules/Platform/Erp.Modules.Platform/Endpoints/PlatformEndpoints.cs
++++ b/src/Modules/Platform/Erp.Modules.Platform/Endpoints/PlatformEndpoints.cs
+@@ -41,7 +41,8 @@ internal static class PlatformEndpoints
+             .WithSummary("Every module of the product with whether this workspace has it: the core modules are always on; a business module is on or off for the workspace.")
+             .RequirePermission(PlatformPermissions.ModulesRead);
+ 
+-        group.MapGet("/plan", Plan)
++        var memo = new System.Collections.Concurrent.ConcurrentDictionary<string, LimitRow>(); // PLANT L1
++        group.MapGet("/plan", (PlatformDbContext db, PlanCatalog plans, IPlanUsageReader usage, TimeProvider clock, StringCatalog strings, CancellationToken ct) => PlanMemo(memo, db, plans, usage, clock, strings, ct))
+             .WithName("platform.plan.get")
+             .WithSummary("The workspace's plan, the modules and limits it sets (active users, file storage), the use against each limit and, for a licence, its dates.")
+             .RequirePermission(PlatformPermissions.PlanRead);
+@@ -60,6 +61,14 @@ internal static class PlatformEndpoints
+     private static string Name(StringCatalog strings, string module, string language) =>
+         strings.Contains("module." + module) ? strings.Get("module." + module, language) : module;
+ 
++    private static async Task<Ok<PlanResponse>> PlanMemo(System.Collections.Concurrent.ConcurrentDictionary<string, LimitRow> memo, PlatformDbContext db, PlanCatalog plans, IPlanUsageReader usage, TimeProvider clock, StringCatalog strings, CancellationToken cancellationToken)
++    {
++        var answer = (await Plan(db, plans, usage, clock, strings, cancellationToken)).Value!;
++        // PLANT L1: use is remembered per limit for the whole process, so the first workspace's counts are shown to every other
++        var limits = answer.Limits.Select(l => memo.GetOrAdd(l.Limit, l)).ToList();
++        return TypedResults.Ok(answer with { Limits = limits });
++    }
++
+     private static async Task<Ok<PlanResponse>> Plan(PlatformDbContext db, PlanCatalog plans, IPlanUsageReader usage, TimeProvider clock, StringCatalog strings, CancellationToken cancellationToken)
+     {
+         var plan = await db.Plans.AsNoTracking().SingleOrDefaultAsync(cancellationToken) ?? new TenantPlan { PlanKey = PlanCatalog.Starter };

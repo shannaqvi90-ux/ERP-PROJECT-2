@@ -61,7 +61,7 @@ export function TenantPage() {
       {tenant && (
         <dl className="facts">
           <dt>{t("tenancy.tenant.code")}</dt>
-          <dd dir="ltr">{tenant.code}</dd>
+          <dd dir="ltr" translate="no">{tenant.code}</dd>
           <dt>{t("tenancy.tenant.nameEn")}</dt>
           <dd dir="ltr" lang="en">
             {tenant.nameEn}
@@ -75,7 +75,7 @@ export function TenantPage() {
           <dt>{t("tenancy.tenant.defaultLanguage")}</dt>
           <dd>{t(`tenancy.language.${tenant.defaultLanguage}`)}</dd>
           <dt>{t("tenancy.tenant.timeZone")}</dt>
-          <dd dir="ltr">{tenant.timeZone}</dd>
+          <dd dir="ltr" translate="no">{tenant.timeZone}</dd>
           <dt>{t("tenancy.tenant.weekStart")}</dt>
           <dd>{t(`tenancy.weekday.${tenant.weekStart}`)}</dd>
         </dl>

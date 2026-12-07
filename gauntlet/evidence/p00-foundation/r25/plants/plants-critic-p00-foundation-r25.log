@@ -1,0 +1,69 @@
+verify-slot: slot 1 of 2 taken at 2026-12-06T16:37:21Z after waiting 0 s; time the run from here
+build start 16:37:29 load 1.37
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:37.22
+build end 16:38:11
+=== V25-NOMATCH (CRITIC_PLANT=NONE) filter Load!=Timing&FullyQualifiedName~G1ListVolumeTest5 start 16:38:11 load 4.09
+=== V25-NOMATCH exit 0 end 16:38:13
+No test matches the given testcase filter `Load!=Timing&FullyQualifiedName~G1ListVolumeTest5` in /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll
+=== K25 (CRITIC_PLANT=K25) filter FullyQualifiedName~ProductKeyMarkerSelfTests start 16:38:13 load 4.00
+=== K25 exit 1 end 16:38:32
+  Failed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught [15 ms]
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.The_product_keys_are_the_running_apps_registrations [5 ms]
+Total tests: 2
+=== K25-NONE (CRITIC_PLANT=NONE) filter FullyQualifiedName~ProductKeyMarkerSelfTests start 16:38:32 load 3.78
+=== K25-NONE exit 0 end 16:38:50
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught [26 ms]
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.The_product_keys_are_the_running_apps_registrations [2 ms]
+Total tests: 2
+=== STATIC-T25 (CRITIC_PLANT=T25) filter FullyQualifiedName~G1ProcessStateTests|FullyQualifiedName~G1OutsideProcessStateTests|FullyQualifiedName~G1TenantSourceTests start 16:38:50 load 3.35
+=== STATIC-T25 exit 0 end 16:39:10
+  Passed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.The_scan_finds_files_memory_maps_named_objects_pipes_sockets_processes_unmanaged_memory_and_native_calls [65 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.Query_filters_switched_off_by_any_unproved_name_are_caught [110 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work [416 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.The_scanner_catches_every_planted_bypass [4 ms]
+  Passed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [639 ms]
+  Passed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [759 ms]
+Total tests: 6
+=== G2-P25 (CRITIC_PLANT=P25) filter FullyQualifiedName~Erp.Gates.Tests.G2 start 16:39:10 load 3.03
+=== G2-P25 exit 1 end 16:46:46
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [3 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission [20 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier [425 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_a_switch_that_changes_a_company_setting [7 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_reviewed_write_sets_keep_company_settings_to_company_permissions [1 ms]
+  Passed Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [2 s]
+  Passed Erp.Gates.Tests.G2.ImportExportWriteSetTests.An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing [442 ms]
+  Passed Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_download_changes_only_the_count_the_moment_and_the_person_on_the_export_and_only_its_permission_downloads [1 s]
+  Passed Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file [333 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_date_time_cell_is_the_moment_it_shows_not_its_serial_number [1 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_date_cell_is_the_date_it_shows [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_leaked_value_in_a_text_cell_is_still_caught [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_self_closed_cell_does_not_swallow_the_cell_after_it [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_leaked_value_in_a_number_cell_is_still_caught [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2XlsxCellTests.A_leaked_value_in_a_date_cell_is_still_caught [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2AccountTakeoverTests.Acting_on_a_user_needs_every_permission_that_user_holds [1 m 36 s]
+  Passed Erp.Gates.Tests.G2.JobsWriteSetTests.Running_a_finished_job_again_writes_one_new_job_and_changes_nothing_else [1 s]
+  Passed Erp.Gates.Tests.G2.G2AccountTakeoverTests.Creating_from_a_role_cannot_grant_more_than_the_caller_holds [2 s]
+  Passed Erp.Gates.Tests.G2.G2CompanyWritePolicyTests.Every_company_table_carries_the_company_write_policies [27 ms]
+  Passed Erp.Gates.Tests.G2.JobsWriteSetTests.A_user_who_may_only_add_schedules_cannot_schedule_a_kind_whose_run_permission_they_lack [375 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyWritePolicyTests.Under_a_write_limit_the_application_role_writes_only_the_permitted_companies_rows [226 ms]
+  Passed Erp.Gates.Tests.G2.JobsWriteSetTests.With_the_run_permission_of_the_kind_a_schedule_is_added_switched_on_and_retimed_writing_only_the_schedule [219 ms]
+  Passed Erp.Gates.Tests.G2.JobsWriteSetTests.A_reader_and_a_user_who_may_only_cancel_cannot_run_a_finished_job_again [199 ms]
+  Passed Erp.Gates.Tests.G2.JobsWriteSetTests.Starting_and_running_again_each_need_the_run_permission_of_the_kind [109 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns [26 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Collections_and_their_record_names_match [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_closing_a_company_that_also_closes_its_branches [5 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.A_write_is_covered_only_by_its_permissions_table_action_and_columns [1 ms]
+  Passed Erp.Gates.Tests.G2.G2ReportDataTests.Every_report_prints_only_data_its_permissions_show_elsewhere [5 m 1 s]
+Total tests: 109
+=== LISTVOL-T25 (CRITIC_PLANT=T25) filter FullyQualifiedName~G1ListVolumeTests start 16:46:46 load 3.73
+=== LISTVOL-T25 exit 1 end 17:30:10
+  Passed Erp.Gates.Tests.G1.G1ListVolumeTests.The_volume_check_catches_totals_taken_from_whole_table_figures_or_kept_for_big_lists [1 m 15 s]
+  Failed Erp.Gates.Tests.G1.G1ListVolumeTests.Every_list_answers_each_tenant_from_its_own_rows_at_demo_volume [28 m 8 s]
+Total tests: 2
+all done 17:30:10

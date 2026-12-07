@@ -110,9 +110,9 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
             }
         }
 
-        // A creator: the new contact and, when it takes a reference from document numbering (a caller working in a
-        // company), the number's counter and record; nothing else. (The generic gate's callers work in no company,
-        // so numbering writes are reviewed here and not in permission-write-sets.txt, which lists only what its requests write.)
+        // A creator: the new contact alone, its automatic reference included (p16 round 4: contacts are numbered
+        // once for the whole workspace, so nothing is written to document numbering or anywhere else). The
+        // caller works in a company, as the generic gate's callers do not, so this is reviewed here.
         {
             using var creator = await UserHoldingAsync(admin, "cws.creator", ["contacts.contacts.create"]);
             var before = await LastAuditIdAsync();
@@ -121,10 +121,13 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
             {
                 problems.Add($"POST as contacts.contacts.create answered {(int)post.StatusCode}: {await post.Content.ReadAsStringAsync(Cancel)}");
             }
+            else if (string.IsNullOrEmpty((await post.Content.ReadFromJsonAsync<JsonElement>(Cancel)).GetProperty("code").GetString()))
+            {
+                problems.Add("POST as contacts.contacts.create saved a contact without its automatic reference");
+            }
             foreach (var write in await WritesSinceAsync(before))
             {
-                var numbering = write.Table is "numbering.counters" or "numbering.issued_numbers";
-                if (!numbering && !reviewed.Any(l => l.Covers("contacts.contacts.create", write) || l.Covers("*", write)))
+                if (!reviewed.Any(l => l.Covers("contacts.contacts.create", write) || l.Covers("*", write)))
                 {
                     problems.Add($"POST as contacts.contacts.create wrote {write}, outside its reviewed write set");
                 }

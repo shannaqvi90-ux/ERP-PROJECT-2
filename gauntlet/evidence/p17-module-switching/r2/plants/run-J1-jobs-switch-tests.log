@@ -1,0 +1,53 @@
+Test run for /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Jobs.Tests/bin/Release/net10.0/Erp.Modules.Jobs.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.13]   Discovering: Erp.Modules.Jobs.Tests
+[xUnit.net 00:00:00.30]   Discovered:  Erp.Modules.Jobs.Tests
+[xUnit.net 00:00:00.42]   Starting:    Erp.Modules.Jobs.Tests
+[xUnit.net 00:00:11.79]     Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing [FAIL]
+[xUnit.net 00:00:11.79]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:11.79]       Expected: 0
+[xUnit.net 00:00:11.79]       Actual:   1
+[xUnit.net 00:00:11.79]       Stack Trace:
+[xUnit.net 00:00:11.79]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Jobs.Tests/ModuleSwitchJobTests.cs(58,0): at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing()
+[xUnit.net 00:00:11.79]            at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing()
+[xUnit.net 00:00:11.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:11.94]     Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on [FAIL]
+[xUnit.net 00:00:11.94]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:11.94]                  ↓ (pos 0)
+[xUnit.net 00:00:11.94]       Expected: "queued"
+[xUnit.net 00:00:11.94]       Actual:   "succeeded"
+[xUnit.net 00:00:11.94]                  ↑ (pos 0)
+[xUnit.net 00:00:11.94]       Stack Trace:
+[xUnit.net 00:00:11.94]         /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Jobs.Tests/ModuleSwitchJobTests.cs(31,0): at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on()
+[xUnit.net 00:00:11.94]            at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on()
+[xUnit.net 00:00:11.94]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:12.07]   Finished:    Erp.Modules.Jobs.Tests (ID = 'cf1c5e62f7408ac019b81770b13d579223b7a4bbd8ca848c542fd8965be114a4')
+  Failed Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing [166 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   1
+  Stack Trace:
+     at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Jobs.Tests/ModuleSwitchJobTests.cs:line 58
+   at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_schedule_of_a_module_that_is_off_queues_nothing()
+--- End of stack trace from previous location ---
+  Failed Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on [141 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "queued"
+Actual:   "succeeded"
+           ↑ (pos 0)
+  Stack Trace:
+     at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on() in /home/shan/critic/p17-module-switching-r2-plant/tests/Erp.Modules.Jobs.Tests/ModuleSwitchJobTests.cs:line 31
+   at Erp.Modules.Jobs.Tests.ModuleSwitchJobTests.A_job_of_a_module_that_is_off_cannot_be_queued_and_one_already_queued_waits_until_the_module_is_on()
+--- End of stack trace from previous location ---
+
+Test Run Failed.
+Total tests: 2
+     Failed: 2
+ Total time: 12.3739 Seconds

@@ -1,0 +1,9 @@
+focus BUTTON[] ""
+Home / Reports / Reports / Company profile / One company's legal details, address and contacts, with its branches. / Branch directory / Every branch of your companies with city, emirate and phone, grouped by company. / Users by role / Who holds each role, in every company or only in one, whether they are active, and when they last signed in. / Roles and access / Every role with how many users hold it and how many permissions it grants, with totals. / Contact card / One contact's details and, for an organisation, its people. / Lists / Every list prints from its own screen as filtered and grouped there (Print or export); the whole list prints from here. / List	Download / Companies	PDF Excel / Branches	PDF Excel / Company access	PDF Excel / Users	PDF Excel / Roles	PDF Excel / Document numbering	PDF Excel / Currencies	PDF Excel / Exchange rates	PDF Excel / Background jobs	PDF Excel / Job schedules	PDF Excel / Contacts	PDF Excel / Custom fields	PDF Excel / Audit log	PDF Excel / Users by role / Who holds each role, in every company or only in one, whether they are active, and when they last signed in. / Show / PDF / Excel / CSV / Role / Leave empty for all. / Status / Any / Active / Inactive / Language / Any / English / Arabic / Signed in since / Group by / No grouping / Role / Only in company / Language / Status / Document language / English / Arabic
+BUTTON:button:Company profile
+One company's  | BUTTON:button:Branch directory
+Every branch  | BUTTON:button:Users by role
+Who holds each r | BUTTON:button:Roles and access
+Every role wi | BUTTON:button:Contact card
+One contact's det | BUTTON:submit:Show | INPUT:text:role | SELECT:select-one:status | SELECT:select-one:userLanguage | INPUT:text:signedInSince | BUTTON:button:Pick a date | SELECT:select-one:groupBy | SELECT:select-one:language
+focus after open INPUT[role] ""

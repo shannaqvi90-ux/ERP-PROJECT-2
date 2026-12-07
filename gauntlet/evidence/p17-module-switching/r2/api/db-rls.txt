@@ -1,0 +1,21 @@
+  rolname   | rolsuper | rolbypassrls 
+------------+----------+--------------
+ erp_owner  | f        | f
+ erp_app    | f        | f
+ erp_worker | f        | f
+ erp_auth   | f        | f
+(4 rows)
+
+ nspname  |         relname         | relrowsecurity | relforcerowsecurity |                       string_agg                       
+----------+-------------------------+----------------+---------------------+--------------------------------------------------------
+ platform | __ef_migrations_history | f              | f                   | 
+ platform | tenant_plans            | t              | t                   | tenant_isolation:(tenant_id = erp.current_tenant_id())
+ demo     | notes                   | t              | t                   | tenant_isolation:(tenant_id = erp.current_tenant_id())
+ demo     | __ef_migrations_history | f              | f                   | 
+(4 rows)
+
+ unprotected | total 
+-------------+-------
+           0 |    36
+(1 row)
+

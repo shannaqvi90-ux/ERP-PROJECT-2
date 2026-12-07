@@ -1,0 +1,11 @@
+import { open, text, shot, BASE } from './lib.mjs';
+const { browser, page } = await open('viewer@alnoor.example');
+await page.goto(BASE + '/tenancy/companies'); await page.waitForTimeout(1500);
+await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.waitForTimeout(1500);
+const t = await text(page, 'form.record-form');
+console.log(t.slice(0, 400).replace(/\n+/g, ' / '));
+console.log(await page.evaluate(() => { const i = document.querySelector('form.record-form [name=city]'); const s = getComputedStyle(i); return { disabled: i.disabled, readOnly: i.readOnly, bg: s.backgroundColor, color: s.color, border: s.borderColor, cursor: s.cursor }; }));
+await browser.close();
+const b = await open('admin@alnoor.example'); await b.page.goto(BASE + '/tenancy/companies'); await b.page.waitForTimeout(1500); await b.page.keyboard.press('ArrowDown'); await b.page.keyboard.press('Enter'); await b.page.waitForTimeout(1500);
+console.log('admin', await b.page.evaluate(() => { const i = document.querySelector('form.record-form [name=city]'); const s = getComputedStyle(i); return { bg: s.backgroundColor, color: s.color, border: s.borderColor }; }));
+await b.browser.close();

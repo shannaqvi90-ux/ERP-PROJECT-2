@@ -1,0 +1,60 @@
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.A_bulk_timeout_below_the_minimum_or_unreadable_is_refused(value: "-1") [< 1 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.A_bulk_timeout_below_the_minimum_or_unreadable_is_refused(value: "ten minutes") [< 1 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.The_bulk_connection_cannot_be_chosen_after_the_unit_of_work_used_its_connection [31 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.The_bulk_loader_never_runs_a_statement_under_the_bulk_minimum_even_on_a_request_connection [1 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.Every_command_on_a_bulk_unit_of_work_inherits_the_long_timeout [24 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.A_seed_statement_longer_than_the_default_timeout_finishes [1 ms]
+[xUnit.net 00:01:05.61]   Finished:    Erp.Kernel.Tests (ID = '1ac195ec15f33ab4788e3de64df3053333a57179a8cf50eb11a1918a6450c228')
+  Passed Erp.Modules.Identity.Tests.AuthTests.The_same_email_in_two_workspaces_asks_which_one_only_when_both_passwords_match [405 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Cookie_requests_that_change_data_need_the_request_header [52 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Expired_sessions_and_malformed_tokens_are_refused [25 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Signing_in_returns_the_session_and_sets_a_strict_http_only_cookie [25 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Deactivating_a_user_ends_their_sessions [106 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Wrong_password_and_unknown_email_get_the_same_answer [149 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Signing_in_to_one_account_from_several_clients_at_once_succeeds_for_each [232 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.A_passkey_answer_is_refused_unless_every_check_holds_and_every_refusal_reads_the_same [280 ms]
+  Passed Erp.Kernel.Tests.BulkTimeoutTests.Request_units_of_work_keep_the_short_default_timeout [< 1 ms]
+Results File: /out/trx/projects_net10.0_20261207023828.trx
+
+Test Run Successful.
+Total tests: 305
+     Passed: 305
+ Total time: 1.1039 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+[xUnit.net 00:01:06.43]   Finished:    Erp.Modules.Identity.Tests (ID = 'c22946a00a079b5bd17fa697d59967873c784c899ebaee038a5706484c46b106')
+  Passed Erp.Modules.Identity.Tests.AuthTests.A_lost_device_stops_signing_in_when_the_administrator_removes_its_passkey_with_a_reset_or_sign_out_everywhere [616 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Signing_in_from_a_signed_in_browser_answers_for_the_new_session_only [165 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Signing_out_revokes_the_session_for_good [50 ms]
+  Passed Erp.Modules.Identity.Tests.AuthTests.Adding_a_passkey_needs_a_recent_sign_in_this_sessions_challenge_and_an_answer_for_this_site [157 ms]
+Results File: /out/trx/projects_net10.0_20261207023829.trx
+
+Test Run Successful.
+Total tests: 108
+     Passed: 108
+ Total time: 1.1170 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Five_thousand_rows_are_imported_in_one_run_and_the_error_file_is_not_needed [43 s]
+[xUnit.net 00:01:28.87]   Finished:    Erp.Modules.ImportExport.Tests (ID = 'c2269511b00fa6642fdd11cdd02d787fd243ded034ee6d298d2fad1218e3f0fa')
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Rows_with_problems_are_reported_in_both_languages_and_in_an_error_file_and_nothing_is_written_unless_asked [184 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_json_upload_with_base64_is_read_like_the_bytes [37 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Another_workspaces_organisations_and_references_are_not_found_by_an_import [85 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_mapping_must_name_known_columns_and_fields_and_leave_no_required_field_open [66 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Every_column_name_of_the_contacts_list_in_either_language_finds_its_import_field [81 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Plain_headers_are_matched_to_fields_and_the_file_is_imported_after_a_check [212 ms]
+Results File: /out/trx/projects_net10.0_20261207023852.trx
+
+Test Run Successful.
+Total tests: 50
+     Passed: 50
+ Total time: 1.4922 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+[xUnit.net 00:03:54.69]   Finished:    Erp.Modules.CustomFields.Tests (ID = 'e177d1d5f099e0a888f1db2e3ad2f935e1b690a8bcf5baccbaaf8d3b8dc6534e')
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.The_list_answers_custom_field_filters_and_search_over_100000_contacts [760 ms]
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.A_selective_filter_on_a_custom_field_reads_the_value_indexes_not_the_whole_table [159 ms]
+Results File: /out/trx/projects_net10.0_20261207024117.trx
+
+Test Run Successful.
+Total tests: 35
+     Passed: 35
+ Total time: 3.9228 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

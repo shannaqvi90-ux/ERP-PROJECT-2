@@ -1,0 +1,23 @@
+tables without forced RLS but with tenant_id: 0
+
+app role bypassrls: false super: false
+SET
+no tenant users 0
+no tenant contacts 0
+no tenant views 0
+BEGIN
+0190a000-0000-7000-8000-000000000001
+A users 0 foreign 0
+A views 0 foreign 0
+UPDATE 0
+UPDATE 0
+ROLLBACK
+SET
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796623587.966045
+A users 100005 foreign 0
+A contacts 100006 foreign 0
+A views 13 foreign 0
+UPDATE 0
+UPDATE 0
+ROLLBACK

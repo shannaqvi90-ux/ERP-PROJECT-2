@@ -1,0 +1,4 @@
+admin@alnoor.example export 200 header: Name,Name (Arabic),Type,Organisation,E-mail,Mobile,Phone,City,Emirate,Country,Tags,Reference,Tax registration number (TRN),Currency,Credit limit,Credit limit currency,Status,Created,Changed,Customer segment,Account manager,Credit review date,Preferred partner
+  import upload 201 unmapped: ['Status', 'Created', 'Changed'] mapped: 20
+admin.ar@alnoor.example export 200 header: الاسم,الاسم (بالعربية),النوع,الجهة,البريد الإلكتروني,الهاتف المتحرك,الهاتف,المدينة,الإمارة,الدولة,الوسوم,المرجع,رقم التسجيل الضريبي,العملة,حد الائتمان,عملة حد الائتمان,الحالة,تاريخ الإنشاء,تاريخ التعديل,شريحة العميل,مدير الحساب,تاريخ مراجعة الائتمان,شريك مفضل
+  import upload 201 unmapped: ['الحالة', 'تاريخ الإنشاء', 'تاريخ التعديل'] mapped: 20

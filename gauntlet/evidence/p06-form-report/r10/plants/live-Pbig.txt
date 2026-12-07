@@ -1,0 +1,18 @@
+create user 201
+roles endpoint for clerk 403
+clerk catalog reports [ 'identity.usersByRole' ] lists [ 'identity.users' ]
+ROLE NAMES SHOWN /api/reports/lists/identity.users?format=csv [ 'Administrator', 'Read-only', 'Staff' ]
+200 /api/reports/lists/identity.users?format=csv 201116
+200 /api/reports/lists/identity.users?format=json 530363
+ROLE NAMES SHOWN /api/reports/lists/identity.users?format=csv&columns=displayName,email,roleIds [ 'Administrator', 'Read-only', 'Staff' ]
+200 /api/reports/lists/identity.users?format=csv&columns=displayName,email,roleIds 153331
+200 /api/reports/lists/identity.users?format=json&columns=displayName,roleIds&search=admin 1156
+400 /api/reports/lists/identity.users?format=csv&groupBy=roleIds 273
+200 /api/reports/run/identity.usersByRole?format=json 481877
+403 /api/reports/run/identity.roleSummary?format=json 195
+403 /api/reports/lists/identity.roles?format=csv 195
+403 /api/reports/lists/tenancy.companies?format=csv 195
+403 /api/reports/lists/audit.log?format=csv 195
+403 /api/reports/run/tenancy.companyProfile?format=json&company=x 195
+403 /api/reports/lists/contacts.contacts?format=json 195
+{ n: 12, bad: 2 }

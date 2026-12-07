@@ -1,0 +1,195 @@
+A tenant 0190a000-0000-7000-8000-000000000001 B tenant 0190a000-0000-7000-8000-000000000002
+row versions: A1 201 1921554885 B 3767140652,3119390577,3318549735,1852848550,1097495 A2 201 4092447303
+A totals before B writes {"/api/identity/users?take=1":100006,"/api/identity/roles?take=1":7,"/api/tenancy/companies?take=1":4,"/api/tenancy/branches?take=1":12,"/api/tenancy/access?take=1":100006}
+A totals after B writes  {"/api/identity/users?take=1":100006,"/api/identity/roles?take=1":9,"/api/tenancy/companies?take=1":4,"/api/tenancy/branches?take=1":12,"/api/tenancy/access?take=1":100006}
+B seq 01a24c3e-2965-7e3e-ab52-13d2ed60a6f8 rate 01a24c3e-27dd-7d04-9e6b-ff9c771f6d94 currency 01a24c3e-2799-7abe-93c1-c616fe96f917
+B job 01a24c3e-2994-7f97-8f7f-a3ea1667ff0d schedule 01a24c3e-298a-7452-b88b-03211ab332c8
+B audit entry 33c3a94c-df29-4e7b-9eac-0d749695ca11
+B custom field create 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-e4bb7e44e58fc67a0f12a0a0c95bb94a-f21c0bb82871683f-00","errors":{"type":[{"code
+B attachment upload 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-5925dc1ffe72ab90805fc73b17a23810-316ff0516841fbab-00","errors":{"name":[{"code
+B contact 018876f9-9c50-7133-9af0-139023f77f64 field 01a24c3e-2d5a-7d65-a9ec-78b52f6a997f file 01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3
+B create canary user 201
+lists: tenancy.companies,tenancy.branches,tenancy.access,identity.users,identity.roles,numbering.sequences,currency.currencies,currency.rates,jobs.jobs,jobs.schedules,contacts.contacts,customfields.fields,audit.log
+B views tenancy.companies 201 201
+B views tenancy.branches 201 201
+B views tenancy.access 201 201
+B views identity.users 201 201
+B views identity.roles 201 201
+B views numbering.sequences 201 201
+B views currency.currencies 201 201
+B views currency.rates 201 201
+B views jobs.jobs 201 201
+B views jobs.schedules 201 201
+B views contacts.contacts 201 201
+B views customfields.fields 201 201
+B views audit.log 201 201
+B logo put 200
+B logo get 200 image/png
+ids shared by A and B answers: 0 
+B-only ids collected: 866
+operations attacked: 292
+documented query-parameter requests: 1728
+switch-input requests: 1245
+export requests: 190
+filter requests: 77
+path-variant and audit requests: 367
+B rows unchanged by A attack: true
+LEAKS: 158
+   DELETE /api/currency/rates/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94 with B id answered 204
+   DELETE /api/attachments/tenancy.companies/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/tenancy.branches/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/identity.users/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/identity.roles/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/numbering.sequences/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/currency.currencies/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/attachments/contacts.contacts/files/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3 with B id answered 204
+   DELETE /api/importexport/contacts.contacts/imports/018f6605-b084-7315-b637-cfbaee52d408 with B id answered 204
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=identity.users with B id answered 200
+   GET /api/contacts/contacts [X-Tenant-Id] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [X-Tenant] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [Tenant] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [X-Workspace] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [X-Company-Id] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [X-Erp-Tenant] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [X-Forwarded-Host] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [Host] -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?tenant -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?tenantId -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?tenant_id -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?workspace -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?companyId -> 200 contains 'الخليج'
+   GET /api/contacts/contacts?company -> 200 contains 'الخليج'
+   GET /api/contacts/contacts [cookies] -> 200 contains 'الخليج'
+   GET /api/audit/log [X-Tenant-Id] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [X-Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [X-Workspace] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [X-Company-Id] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [X-Erp-Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [X-Forwarded-Host] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [Host] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/log [cookies] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/contacts.contacts [X-Tenant-Id] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [X-Tenant] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [Tenant] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [X-Workspace] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [X-Company-Id] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [X-Erp-Tenant] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [X-Forwarded-Host] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [Host] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?tenant -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?tenantId -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?tenant_id -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?workspace -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?companyId -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?company -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts [cookies] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/audit.log [X-Tenant-Id] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [X-Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [X-Workspace] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [X-Company-Id] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [X-Erp-Tenant] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [X-Forwarded-Host] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [Host] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log [cookies] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/contacts.contacts?format=csv&language=en -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?format=csv&language=ar -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?format=csv&language=ar -> 200 contains 'الخليج'
+   GET /api/reports/lists/contacts.contacts?format=json&language=en -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/contacts.contacts?format=json&language=ar -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/audit.log?format=csv&language=en -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log?format=csv&language=ar -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/audit.log?format=json&language=en -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/contacts/contacts/ [switch headers] -> 200 contains 'الخليج'
+   GET /API/CONTACTS/CONTACTS [switch headers] -> 200 contains 'الخليج'
+   GET /Api/contacts/contacts [switch headers] -> 200 contains 'الخليج'
+   GET /api/audit/log/ [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /API/AUDIT/LOG [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /Api/audit/log [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/reports/lists/contacts.contacts/ [switch headers] -> 200 contains 'Gulf Steel'
+   GET /API/REPORTS/LISTS/CONTACTS.CONTACTS [switch headers] -> 200 contains 'Gulf Steel'
+   GET /Api/reports/lists/contacts.contacts [switch headers] -> 200 contains 'Gulf Steel'
+   GET /api/reports/lists/audit.log/ [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /API/REPORTS/LISTS/AUDIT.LOG [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /Api/reports/lists/audit.log [switch headers] -> 200 contains B id 0190a000-0000-7000-8000-000000000002
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=identity.users with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=identity.users with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=identity.users with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=identity.users with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=identity.roles with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=identity.roles with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=identity.roles with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=identity.roles with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=tenancy.companies with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=tenancy.branches with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=jobs.jobs with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=numbering.sequences with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=contacts.contacts with B id answered 200
+   GET /api/audit/records/01a24c4a-7d3d-7a0a-9cf6-58dbb96576b3?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-228e-7a71-ae65-cf6c6cfb63bd?type=attachments.files with B id answered 200
+   GET /api/audit/records/018f6605-b084-7315-b637-cfbaee52d408?type=attachments.files with B id answered 200
+   GET /api/audit/records/018f6605-b085-7265-8188-98218ede5a1b?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-2994-7f97-8f7f-a3ea1667ff0d?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-27dd-7d04-9e6b-ff9c771f6d94?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-2965-7e3e-ab52-13d2ed60a6f8?type=attachments.files with B id answered 200
+   GET /api/audit/records/018876f9-9c50-7133-9af0-139023f77f64?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-2d5a-7d65-a9ec-78b52f6a997f?type=attachments.files with B id answered 200
+   GET /api/audit/records/01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3?type=attachments.files with B id answered 200

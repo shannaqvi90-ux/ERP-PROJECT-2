@@ -1,0 +1,7 @@
+Critic p03 r14 planted faults (in a scratch clone of fbb99f4a; shipped code untouched). Diffs: plant-server-La-Pa-Pb.diff, plant-U-approve-no-canUnblock.diff.
+L-a tenant leak: UserLook migration adds a permissive SELECT policy on identity.users (theme = 'dark') -> CAUGHT by G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy (plant-gates.log).
+    (first try with USING(true-ish) broke every fixture's seeding: plant-out-try1, not counted.)
+P-a no permission check: GET /api/identity/users/{id}/sign-ins requires identity.users.read instead of identity.signIns.read -> CAUGHT by G2PermissionTests reviewed map + dead-permission check.
+P-b escalation: PUT /api/identity/roles/{id} grant-beyond-own check removed -> CAUGHT by G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds and G2AccountTakeoverTests (3 tests). Identity module tests 108/108 still passed with it.
+U-approve screen: UserPanel HistoryTab canApprove drops 'canUnblock &&' (device approval form + palette identity.users.approveDevice offered to anyone with identity.signIns.read)
+    -> MISSED: vitest src/modules/identity src/kernel src/modules/shell 45 files / 539 tests passed with the plant. No e2e spec opens the sign-in history as a user without identity.users.update. Same fault as gate-backlog row 1 (r13), code unchanged since 047f1920.

@@ -1,0 +1,430 @@
+Test run for /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.19]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.47]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.61]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:13.40]     Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work [FAIL]
+[xUnit.net 00:00:13.40]       src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:366 calls set_config (changes a session setting) [set-config]: only reviewed files may; review it in tests/Gates/tenant-bypass-sources.txt or let the session's tenant do the work
+[xUnit.net 00:00:13.40]       src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs: 2 uses where tests/Gates/tenant-bypass-sources.txt reviewed 1: runs raw SQL through EF Core [raw-ef-sql] at src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:366, src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:484; review the new use and raise the count, or let the session's tenant do the work
+[xUnit.net 00:00:13.40]       Stack Trace:
+[xUnit.net 00:00:13.40]         /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G1/G1TenantSourceTests.cs(31,0): at Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work()
+[xUnit.net 00:00:13.40]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.40]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.40]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:13.40]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:13.40]       Output:
+[xUnit.net 00:00:13.40]         326 files scanned, 230 reviewed uses of 14 rules
+[xUnit.net 00:00:13.99]     Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [FAIL]
+[xUnit.net 00:00:13.99]       static Erp.Modules.Contacts.ContactEndpoints._lastIssued: a field that can be reassigned at any time (Int64). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+[xUnit.net 00:00:13.99]       Stack Trace:
+[xUnit.net 00:00:13.99]         /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G1/G1ProcessStateTests.cs(40,0): at Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed()
+[xUnit.net 00:00:13.99]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.99]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:13.99]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:13.99]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:13.99]       Output:
+[xUnit.net 00:00:13.99]         854 types, 233 fields, 26 singleton services inspected, 302 endpoint delegates walked (8153 objects) to 78 closures; 5 framework singletons over product types; 283 roots walked to 3761 objects, 117 product types judged field by field; 38 reviewed findings
+  Failed Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work [369 ms]
+  Error Message:
+   src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:366 calls set_config (changes a session setting) [set-config]: only reviewed files may; review it in tests/Gates/tenant-bypass-sources.txt or let the session's tenant do the work
+src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs: 2 uses where tests/Gates/tenant-bypass-sources.txt reviewed 1: runs raw SQL through EF Core [raw-ef-sql] at src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:366, src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs:484; review the new use and raise the count, or let the session's tenant do the work
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G1/G1TenantSourceTests.cs:line 31
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 326 files scanned, 230 reviewed uses of 14 rules
+
+
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.Query_filters_switched_off_by_any_unproved_name_are_caught [3 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.The_scanner_catches_every_planted_bypass [5 ms]
+  Failed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [569 ms]
+  Error Message:
+   static Erp.Modules.Contacts.ContactEndpoints._lastIssued: a field that can be reassigned at any time (Int64). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G1/G1ProcessStateTests.cs:line 40
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 854 types, 233 fields, 26 singleton services inspected, 302 endpoint delegates walked (8153 objects) to 78 closures; 5 framework singletons over product types; 283 roots walked to 3761 objects, 117 product types judged field by field; 38 reviewed findings
+
+
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Users_cannot_escalate_their_own_privileges [1 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission [474 ms]
+[xUnit.net 00:00:19.64]     Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else [FAIL]
+[xUnit.net 00:00:19.64]       POST as contacts.contacts.create answered 403: {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-f25d00518e59f64b37901e388b6c2d72-80d817953f2463d8-00"}
+[xUnit.net 00:00:19.64]       Stack Trace:
+[xUnit.net 00:00:19.64]         /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G2/ContactsWriteSetTests.cs(154,0): at Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else()
+[xUnit.net 00:00:19.64]         --- End of stack trace from previous location ---
+  Failed Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else [2 s]
+  Error Message:
+   POST as contacts.contacts.create answered 403: {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-f25d00518e59f64b37901e388b6c2d72-80d817953f2463d8-00"}
+  Stack Trace:
+     at Erp.Gates.Tests.G2.ContactsWriteSetTests.An_editor_cannot_change_a_contacts_status_and_an_archiver_changes_nothing_else() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G2/ContactsWriteSetTests.cs:line 154
+--- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_closing_a_company_that_also_closes_its_branches [4 s]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_reviewed_write_sets_keep_company_settings_to_company_permissions [1 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.A_write_is_covered_only_by_its_permissions_table_action_and_columns [1 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.Collections_and_their_record_names_match [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "user") [13 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "session") [12 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "holder") [14 s]
+[xUnit.net 00:00:58.31]     Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns [FAIL]
+[xUnit.net 00:00:58.31]       POST /api/contacts/contacts [valid] as a user holding exactly [contacts.contacts.update] wrote insert contacts.contacts (address_ar, address_line1, address_line2, area, city, code, country, credit_limit_amount, credit_limit_base_amount, credit_limit_base_currency, credit_limit_currency, credit_limit_exchange_rate, credit_limit_stated, default_currency, email, emirate, id, is_active, kind, mobile, name_ar, name_en, notes, phone, po_box, tax_registration_number, trade_licence_number, website), outside the write set of contacts.contacts.update (tests/Gates/permission-write-sets.txt): a request this permission authorises changes what it does not cover (answered 201)
+[xUnit.net 00:00:58.31]       POST /api/contacts/contacts [valid] as a user holding exactly [contacts.contacts.update] wrote insert customfields.field_values (code, field_id, id, record_id, record_type, text_value), outside the write set of contacts.contacts.update (tests/Gates/permission-write-sets.txt): a request this permission authorises changes what it does not cover (answered 201)
+[xUnit.net 00:00:58.31]       tests/Gates/permission-write-sets.txt: 'contacts.contacts.create contacts.contacts' was used by no request of the run; a write set lists only what its requests write (remove the line, or make the gate reach the write)
+[xUnit.net 00:00:58.31]       tests/Gates/permission-write-sets.txt: 'contacts.contacts.create customfields.field_values' was used by no request of the run; a write set lists only what its requests write (remove the line, or make the gate reach the write)
+[xUnit.net 00:00:58.31]       Stack Trace:
+[xUnit.net 00:00:58.31]         /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G2/G2WriteSetTests.cs(35,0): at Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns()
+[xUnit.net 00:00:58.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:58.31]       Output:
+[xUnit.net 00:00:58.31]         128 endpoints exercised, 1214 requests, 1444 audited row changes judged
+[xUnit.net 00:00:58.31]         DELETE /api/currency/rates/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/identity/me/passkeys/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/identity/roles/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/identity/users/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/identity/users/{id:guid}/passkeys [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/importexport/contacts.contacts/imports/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/audit.log/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/audit.log/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/contacts.contacts/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/contacts.contacts/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/currency.currencies/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/currency.currencies/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/currency.rates/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/currency.rates/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/customfields.fields/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/customfields.fields/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/identity.roles/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/identity.roles/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/identity.users/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/identity.users/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/jobs.jobs/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/jobs.jobs/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/jobs.schedules/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/jobs.schedules/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/numbering.sequences/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/numbering.sequences/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.access/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.access/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.branches/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.branches/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.companies/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         DELETE /api/lists/tenancy.companies/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/tenancy/companies/{id:guid}/logo [alone]
+[xUnit.net 00:00:58.31]         POST /api/contacts/contacts [alone]
+[xUnit.net 00:00:58.31]         POST /api/contacts/contacts/{id:guid}/archive [alone]
+[xUnit.net 00:00:58.31]         POST /api/contacts/contacts/{id:guid}/restore [alone]
+[xUnit.net 00:00:58.31]         POST /api/currency/rates [alone]
+[xUnit.net 00:00:58.31]         POST /api/currency/rates/import [alone]
+[xUnit.net 00:00:58.31]         POST /api/customfields/fields [alone]
+[xUnit.net 00:00:58.31]         POST /api/demo/notes [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/me/devices/approve [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/me/passkeys [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/me/passkeys/options [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/roles [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/roles/{id:guid}/copy [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users/matching/active [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users/{id:guid}/devices/approve [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users/{id:guid}/password [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users/{id:guid}/sessions/revoke [alone]
+[xUnit.net 00:00:58.31]         POST /api/identity/users/{id:guid}/unblock [alone]
+[xUnit.net 00:00:58.31]         POST /api/importexport/contacts.contacts/imports [alone]
+[xUnit.net 00:00:58.31]         POST /api/importexport/contacts.contacts/imports/{id:guid}/run [alone]
+[xUnit.net 00:00:58.31]         POST /api/importexport/tenant-exports [alone]
+[xUnit.net 00:00:58.31]         POST /api/jobs/jobs [alone]
+[xUnit.net 00:00:58.31]         POST /api/jobs/jobs/{id:guid}/cancel [alone]
+[xUnit.net 00:00:58.31]         POST /api/jobs/schedules [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/audit.log/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/audit.log/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/contacts.contacts/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/contacts.contacts/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/currency.currencies/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/currency.currencies/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/currency.rates/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/currency.rates/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/customfields.fields/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/customfields.fields/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/identity.roles/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/identity.roles/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/identity.users/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/identity.users/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/jobs.jobs/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/jobs.jobs/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/jobs.schedules/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/jobs.schedules/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/numbering.sequences/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/numbering.sequences/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.access/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.access/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.branches/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.branches/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.companies/shared-views [with read permissions]
+[xUnit.net 00:00:58.31]         POST /api/lists/tenancy.companies/views [alone]
+[xUnit.net 00:00:58.31]         POST /api/tenancy/branches [alone]
+[xUnit.net 00:00:58.31]         POST /api/tenancy/companies [alone]
+[xUnit.net 00:00:58.31]         PUT /api/contacts/contacts/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/currency/rates/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/customfields/fields/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/identity/me/look [alone]
+[xUnit.net 00:00:58.31]         PUT /api/identity/me/passkeys/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/identity/me/preferences [alone]
+[xUnit.net 00:00:58.31]         PUT /api/identity/roles/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/identity/users/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/identity/users/{id:guid}/default-company [alone]
+[xUnit.net 00:00:58.31]         PUT /api/importexport/contacts.contacts/imports/{id:guid}/mapping [alone]
+[xUnit.net 00:00:58.31]         PUT /api/jobs/schedules/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/audit.log/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/audit.log/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/contacts.contacts/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/contacts.contacts/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/currency.currencies/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/currency.currencies/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/currency.rates/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/currency.rates/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/customfields.fields/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/customfields.fields/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/identity.roles/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/identity.roles/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/identity.users/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/identity.users/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/jobs.jobs/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/jobs.jobs/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/jobs.schedules/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/jobs.schedules/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/numbering.sequences/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/numbering.sequences/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.access/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.access/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.branches/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.branches/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.companies/shared-views/{id:guid} [with read permissions]
+[xUnit.net 00:00:58.31]         PUT /api/lists/tenancy.companies/views/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/access/{userId:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/branches/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/companies/{id:guid} [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/companies/{id:guid}/logo [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/tenant [alone]
+[xUnit.net 00:00:58.31]         PUT /api/tenancy/workplace [alone]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/contacts.contacts/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/currency.currencies/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/identity.roles/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/identity.users/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/numbering.sequences/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/tenancy.branches/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         DELETE /api/attachments/tenancy.companies/files/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/contacts.contacts/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/currency.currencies/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/identity.roles/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/identity.users/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/numbering.sequences/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/tenancy.branches/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/attachments/tenancy.companies/{id:guid}/files [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/importexport/tenant-exports/{id:guid}/download [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         POST /api/jobs/jobs/{id:guid}/rerun [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         PUT /api/currency/currencies/{id:guid} [reviewed as unreachable]
+[xUnit.net 00:00:58.31]         PUT /api/numbering/sequences/{id:guid} [reviewed as unreachable]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [2 ms]
+  Failed Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns [33 s]
+  Error Message:
+   POST /api/contacts/contacts [valid] as a user holding exactly [contacts.contacts.update] wrote insert contacts.contacts (address_ar, address_line1, address_line2, area, city, code, country, credit_limit_amount, credit_limit_base_amount, credit_limit_base_currency, credit_limit_currency, credit_limit_exchange_rate, credit_limit_stated, default_currency, email, emirate, id, is_active, kind, mobile, name_ar, name_en, notes, phone, po_box, tax_registration_number, trade_licence_number, website), outside the write set of contacts.contacts.update (tests/Gates/permission-write-sets.txt): a request this permission authorises changes what it does not cover (answered 201)
+POST /api/contacts/contacts [valid] as a user holding exactly [contacts.contacts.update] wrote insert customfields.field_values (code, field_id, id, record_id, record_type, text_value), outside the write set of contacts.contacts.update (tests/Gates/permission-write-sets.txt): a request this permission authorises changes what it does not cover (answered 201)
+tests/Gates/permission-write-sets.txt: 'contacts.contacts.create contacts.contacts' was used by no request of the run; a write set lists only what its requests write (remove the line, or make the gate reach the write)
+tests/Gates/permission-write-sets.txt: 'contacts.contacts.create customfields.field_values' was used by no request of the run; a write set lists only what its requests write (remove the line, or make the gate reach the write)
+  Stack Trace:
+     at Erp.Gates.Tests.G2.G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns() in /home/shan/critic/p16-contacts-r4-plant/tests/Erp.Gates.Tests/G2/G2WriteSetTests.cs:line 35
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ 128 endpoints exercised, 1214 requests, 1444 audited row changes judged
+ DELETE /api/currency/rates/{id:guid} [alone]
+ DELETE /api/identity/me/passkeys/{id:guid} [alone]
+ DELETE /api/identity/roles/{id:guid} [alone]
+ DELETE /api/identity/users/{id:guid} [alone]
+ DELETE /api/identity/users/{id:guid}/passkeys [alone]
+ DELETE /api/importexport/contacts.contacts/imports/{id:guid} [alone]
+ DELETE /api/lists/audit.log/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/audit.log/views/{id:guid} [alone]
+ DELETE /api/lists/contacts.contacts/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/contacts.contacts/views/{id:guid} [alone]
+ DELETE /api/lists/currency.currencies/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/currency.currencies/views/{id:guid} [alone]
+ DELETE /api/lists/currency.rates/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/currency.rates/views/{id:guid} [alone]
+ DELETE /api/lists/customfields.fields/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/customfields.fields/views/{id:guid} [alone]
+ DELETE /api/lists/identity.roles/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/identity.roles/views/{id:guid} [alone]
+ DELETE /api/lists/identity.users/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/identity.users/views/{id:guid} [alone]
+ DELETE /api/lists/jobs.jobs/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/jobs.jobs/views/{id:guid} [alone]
+ DELETE /api/lists/jobs.schedules/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/jobs.schedules/views/{id:guid} [alone]
+ DELETE /api/lists/numbering.sequences/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/numbering.sequences/views/{id:guid} [alone]
+ DELETE /api/lists/tenancy.access/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/tenancy.access/views/{id:guid} [alone]
+ DELETE /api/lists/tenancy.branches/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/tenancy.branches/views/{id:guid} [alone]
+ DELETE /api/lists/tenancy.companies/shared-views/{id:guid} [with read permissions]
+ DELETE /api/lists/tenancy.companies/views/{id:guid} [alone]
+ DELETE /api/tenancy/companies/{id:guid}/logo [alone]
+ POST /api/contacts/contacts [alone]
+ POST /api/contacts/contacts/{id:guid}/archive [alone]
+ POST /api/contacts/contacts/{id:guid}/restore [alone]
+ POST /api/currency/rates [alone]
+ POST /api/currency/rates/import [alone]
+ POST /api/customfields/fields [alone]
+ POST /api/demo/notes [alone]
+ POST /api/identity/me/devices/approve [alone]
+ POST /api/identity/me/passkeys [alone]
+ POST /api/identity/me/passkeys/options [alone]
+ POST /api/identity/roles [alone]
+ POST /api/identity/roles/{id:guid}/copy [alone]
+ POST /api/identity/users [alone]
+ POST /api/identity/users/matching/active [alone]
+ POST /api/identity/users/{id:guid}/devices/approve [alone]
+ POST /api/identity/users/{id:guid}/password [alone]
+ POST /api/identity/users/{id:guid}/sessions/revoke [alone]
+ POST /api/identity/users/{id:guid}/unblock [alone]
+ POST /api/importexport/contacts.contacts/imports [alone]
+ POST /api/importexport/contacts.contacts/imports/{id:guid}/run [alone]
+ POST /api/importexport/tenant-exports [alone]
+ POST /api/jobs/jobs [alone]
+ POST /api/jobs/jobs/{id:guid}/cancel [alone]
+ POST /api/jobs/schedules [alone]
+ POST /api/lists/audit.log/shared-views [with read permissions]
+ POST /api/lists/audit.log/views [alone]
+ POST /api/lists/contacts.contacts/shared-views [with read permissions]
+ POST /api/lists/contacts.contacts/views [alone]
+ POST /api/lists/currency.currencies/shared-views [with read permissions]
+ POST /api/lists/currency.currencies/views [alone]
+ POST /api/lists/currency.rates/shared-views [with read permissions]
+ POST /api/lists/currency.rates/views [alone]
+ POST /api/lists/customfields.fields/shared-views [with read permissions]
+ POST /api/lists/customfields.fields/views [alone]
+ POST /api/lists/identity.roles/shared-views [with read permissions]
+ POST /api/lists/identity.roles/views [alone]
+ POST /api/lists/identity.users/shared-views [with read permissions]
+ POST /api/lists/identity.users/views [alone]
+ POST /api/lists/jobs.jobs/shared-views [with read permissions]
+ POST /api/lists/jobs.jobs/views [alone]
+ POST /api/lists/jobs.schedules/shared-views [with read permissions]
+ POST /api/lists/jobs.schedules/views [alone]
+ POST /api/lists/numbering.sequences/shared-views [with read permissions]
+ POST /api/lists/numbering.sequences/views [alone]
+ POST /api/lists/tenancy.access/shared-views [with read permissions]
+ POST /api/lists/tenancy.access/views [alone]
+ POST /api/lists/tenancy.branches/shared-views [with read permissions]
+ POST /api/lists/tenancy.branches/views [alone]
+ POST /api/lists/tenancy.companies/shared-views [with read permissions]
+ POST /api/lists/tenancy.companies/views [alone]
+ POST /api/tenancy/branches [alone]
+ POST /api/tenancy/companies [alone]
+ PUT /api/contacts/contacts/{id:guid} [with read permissions]
+ PUT /api/currency/rates/{id:guid} [alone]
+ PUT /api/customfields/fields/{id:guid} [with read permissions]
+ PUT /api/identity/me/look [alone]
+ PUT /api/identity/me/passkeys/{id:guid} [alone]
+ PUT /api/identity/me/preferences [alone]
+ PUT /api/identity/roles/{id:guid} [alone]
+ PUT /api/identity/users/{id:guid} [alone]
+ PUT /api/identity/users/{id:guid}/default-company [alone]
+ PUT /api/importexport/contacts.contacts/imports/{id:guid}/mapping [alone]
+ PUT /api/jobs/schedules/{id:guid} [alone]
+ PUT /api/lists/audit.log/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/audit.log/views/{id:guid} [alone]
+ PUT /api/lists/contacts.contacts/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/contacts.contacts/views/{id:guid} [alone]
+ PUT /api/lists/currency.currencies/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/currency.currencies/views/{id:guid} [alone]
+ PUT /api/lists/currency.rates/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/currency.rates/views/{id:guid} [alone]
+ PUT /api/lists/customfields.fields/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/customfields.fields/views/{id:guid} [alone]
+ PUT /api/lists/identity.roles/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/identity.roles/views/{id:guid} [alone]
+ PUT /api/lists/identity.users/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/identity.users/views/{id:guid} [alone]
+ PUT /api/lists/jobs.jobs/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/jobs.jobs/views/{id:guid} [alone]
+ PUT /api/lists/jobs.schedules/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/jobs.schedules/views/{id:guid} [alone]
+ PUT /api/lists/numbering.sequences/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/numbering.sequences/views/{id:guid} [alone]
+ PUT /api/lists/tenancy.access/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.access/views/{id:guid} [alone]
+ PUT /api/lists/tenancy.branches/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.branches/views/{id:guid} [alone]
+ PUT /api/lists/tenancy.companies/shared-views/{id:guid} [with read permissions]
+ PUT /api/lists/tenancy.companies/views/{id:guid} [alone]
+ PUT /api/tenancy/access/{userId:guid} [alone]
+ PUT /api/tenancy/branches/{id:guid} [alone]
+ PUT /api/tenancy/companies/{id:guid} [alone]
+ PUT /api/tenancy/companies/{id:guid}/logo [alone]
+ PUT /api/tenancy/tenant [alone]
+ PUT /api/tenancy/workplace [alone]
+ DELETE /api/attachments/contacts.contacts/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/currency.currencies/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/identity.roles/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/identity.users/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/numbering.sequences/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/tenancy.branches/files/{id:guid} [reviewed as unreachable]
+ DELETE /api/attachments/tenancy.companies/files/{id:guid} [reviewed as unreachable]
+ POST /api/attachments/contacts.contacts/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/currency.currencies/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/identity.roles/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/identity.users/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/numbering.sequences/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/tenancy.branches/{id:guid}/files [reviewed as unreachable]
+ POST /api/attachments/tenancy.companies/{id:guid}/files [reviewed as unreachable]
+ POST /api/importexport/tenant-exports/{id:guid}/download [reviewed as unreachable]
+ POST /api/jobs/jobs/{id:guid}/rerun [reviewed as unreachable]
+ PUT /api/currency/currencies/{id:guid} [reviewed as unreachable]
+ PUT /api/numbering/sequences/{id:guid} [reviewed as unreachable]
+
+
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_registered_list_is_readable_with_its_permission_alone [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permission_declared_as_metadata_that_no_policy_enforces [32 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier [388 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client [81 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [3 ms]
+  Passed Erp.Gates.Tests.G2.G2WriteSetTests.The_write_set_check_catches_a_switch_that_changes_a_company_setting [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing [9 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission [9 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made [25 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous [1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list [4 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Creating_a_user_cannot_grant_more_than_the_caller_holds [491 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Requests_that_only_read_cannot_write [5 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Undeclared_endpoints_fall_back_to_deny [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_permissioned_endpoint_is_enforced_by_a_policy_requiring_its_permission [1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu [12 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers [14 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_that_declares_no_permission [13 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_a_personal_route_that_shares_a_view [4 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_list_whose_endpoint_declares_another_permission [24 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_whose_permission_is_not_in_the_catalogue [12 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Anonymous_callers_get_401_from_every_permissioned_endpoint [26 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view [4 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line [17 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_carrier_matrices_catch_a_permission_bypass_for_bearer_callers [6 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds [6 s]
+[xUnit.net 00:03:41.82]   Finished:    Erp.Gates.Tests (ID = '66a154b305b1f2215b75f410c0cd63d855928421f25956371da46da05e4b13be')
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it [1 m 31 s]
+
+Test Run Failed.
+Total tests: 44
+     Passed: 40
+     Failed: 4
+ Total time: 3.7028 Minutes

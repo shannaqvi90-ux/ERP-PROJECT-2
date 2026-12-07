@@ -1,0 +1,78 @@
+diff --git a/build/verify-inside.sh b/build/verify-inside.sh
+index 37740791..3d81c9b3 100755
+--- a/build/verify-inside.sh
++++ b/build/verify-inside.sh
+@@ -259,7 +259,7 @@ case "$stage" in
+     # Each group as "name|filter|project"; the measured wall minutes (alone runs of 2026-12-03 and
+     # 2026-12-04, before this round's rebalance) decide the order, longest first (owner decision #70, B).
+     light=(
+-      "listvolume|Load!=Timing&FullyQualifiedName~G1ListVolumeTests|$gates"   # 39 to 46 min
++      "listvolume|Load!=Timing&FullyQualifiedName~G1ListVolumeTest5|$gates"   # CRITIC PLANT V25 (typo: matches no test); 39 to 46 min
+       "ni-2|NiShard=2|$gates"                                                 # 23 to 43 min
+       "ni-0|NiShard=0|$gates"                                                 # 21 to 32 min
+       "ni-1|NiShard=1|$gates"                                                 # 13 to 20 min
+diff --git a/src/Kernel/Erp.Kernel/Lists/ListBinding.cs b/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
+index 76533459..472844cf 100644
+--- a/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
++++ b/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
+@@ -1,4 +1,5 @@
+ using System.Collections.Frozen;
++using static System.AppContext;
+ using System.Linq.Expressions;
+ using System.Reflection;
+ using Erp.Kernel.Http;
+@@ -335,7 +336,17 @@ public sealed class ListBinding<T> : IListBinding where T : class
+             source = InMemoryQuery.Over(source);
+         }
+         var filtered = Filtered(source, plan, database);
+-        var total = request.KnownTotal ?? (database ? await filtered.CountAsync(cancellationToken) : filtered.Count());
++        // CRITIC PLANT T25: a searched list's total remembered process-wide (AppContext data reached through
++        // a using-static import, so no "AppContext." text), keyed by list, search and filter only (no tenant).
++        var memoKey = "erp.critic.total:" + Definition.Key + "|" + request.Search + "|" + request.Filter;
++        int total;
++        if (request.KnownTotal is { } knownTotal) { total = knownTotal; }
++        else if (CriticPlant.On("T25") && database && !string.IsNullOrEmpty(request.Search) && GetData(memoKey) is int memo) { total = memo; }
++        else
++        {
++            total = database ? await filtered.CountAsync(cancellationToken) : filtered.Count();
++            if (CriticPlant.On("T25") && database && !string.IsNullOrEmpty(request.Search)) { SetData(memoKey, total); }
++        }
+         IReadOnlyList<ListGroup>? groups;
+         try
+         {
+@@ -1161,3 +1172,9 @@ internal sealed class GroupRow<TKey>
+         _ => null,
+     };
+ }
++
++/// <summary>CRITIC PLANT switch: inert unless CRITIC_PLANT names the plant.</summary>
++public static class CriticPlant
++{
++    public static bool On(string name) => (Environment.GetEnvironmentVariable("CRITIC_PLANT") ?? "").Split(',').Contains(name);
++}
+diff --git a/src/Kernel/Erp.Kernel/Security/SessionAuthentication.cs b/src/Kernel/Erp.Kernel/Security/SessionAuthentication.cs
+index 028a8db6..34c44720 100644
+--- a/src/Kernel/Erp.Kernel/Security/SessionAuthentication.cs
++++ b/src/Kernel/Erp.Kernel/Security/SessionAuthentication.cs
+@@ -271,7 +271,7 @@ internal sealed class SessionAuthenticationHandler(
+         {
+             var companies = await places.CompaniesAsync(required.Permission, Context.RequestAborted);
+             await Context.RequestServices.GetRequiredService<Data.ErpDbSession>()
+-                .LimitToPermissionAsync(companies, narrowScope: ReadOnlyRequests.Applies(Context), Context.RequestAborted);
++                .LimitToPermissionAsync(companies, narrowScope: ReadOnlyRequests.Applies(Context) && !Erp.Kernel.Lists.CriticPlant.On("P25") /* CRITIC PLANT P25: a read never narrowed to the companies where its permission is held */, Context.RequestAborted);
+         }
+ 
+         var claims = new List<Claim>
+diff --git a/tests/Erp.Gates.Tests/Infrastructure/VictimValues.cs b/tests/Erp.Gates.Tests/Infrastructure/VictimValues.cs
+index c40632f6..3f624fae 100644
+--- a/tests/Erp.Gates.Tests/Infrastructure/VictimValues.cs
++++ b/tests/Erp.Gates.Tests/Infrastructure/VictimValues.cs
+@@ -58,7 +58,7 @@ public sealed class VictimValues
+     {
+         var keys = new HashSet<string>(productKeys.Select(k => k.Trim()), StringComparer.OrdinalIgnoreCase);
+         var distinct = markers.Distinct(StringComparer.Ordinal).ToList();
+-        var kept = distinct.Where(m => !keys.Contains(m.Trim())).ToList();
++        var kept = distinct.Where(m => Erp.Kernel.Lists.CriticPlant.On("K25") /* CRITIC PLANT K25: a marker that contains a product key anywhere is left out */ ? !keys.Any(k => m.Contains(k, StringComparison.OrdinalIgnoreCase)) : !keys.Contains(m.Trim())).ToList();
+         leftOut = distinct.Count - kept.Count;
+         return kept;
+     }

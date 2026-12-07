@@ -1,0 +1,42 @@
+A tenant 0190a000-0000-7000-8000-000000000001 B tenant 0190a000-0000-7000-8000-000000000002
+row versions: A1 201 76809807 B 2469599546,1408464198,3038719356,2107576753,505089761 A2 201 2290965652
+A totals before B writes {"/api/identity/users?take=1":100006,"/api/identity/roles?take=1":4,"/api/tenancy/companies?take=1":4,"/api/tenancy/branches?take=1":12,"/api/tenancy/access?take=1":100006}
+A totals after B writes  {"/api/identity/users?take=1":100006,"/api/identity/roles?take=1":6,"/api/tenancy/companies?take=1":4,"/api/tenancy/branches?take=1":12,"/api/tenancy/access?take=1":100006}
+B seq 01a24c3e-2965-7e3e-ab52-13d2ed60a6f8 rate 01a24c3e-27dd-7d04-9e6b-ff9c771f6d94 currency 01a24c3e-2799-7abe-93c1-c616fe96f917
+B job 01a24c3e-2994-7f97-8f7f-a3ea1667ff0d schedule 01a24c3e-298a-7452-b88b-03211ab332c8
+B audit entry ea58486d-7cf4-4309-a5a9-2b1829f4dfc3
+B custom field create 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-7d20541a39678b2fe48ae94f3cf020b4-401cc9f0c7e26cab-00","errors":{"type":[{"code
+B attachment upload 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-51fc3456c2144021a9ca76259ef665c7-a25b4f787e662ea4-00","errors":{"name":[{"code
+B contact 018876f9-9c50-7133-9af0-139023f77f64 field 01a24c3e-2d5a-7d65-a9ec-78b52f6a997f file 01a24c3e-30bc-7cf8-9546-9d22fd2dc7e3
+B create canary user 201
+lists: tenancy.companies,tenancy.branches,tenancy.access,identity.users,identity.roles,numbering.sequences,currency.currencies,currency.rates,jobs.jobs,jobs.schedules,contacts.contacts,customfields.fields,audit.log
+B views tenancy.companies 201 201
+B views tenancy.branches 201 201
+B views tenancy.access 201 201
+B views identity.users 201 201
+B views identity.roles 201 201
+B views numbering.sequences 201 201
+B views currency.currencies 201 201
+B views currency.rates 201 201
+B views jobs.jobs 201 201
+B views jobs.schedules 201 201
+B views contacts.contacts 201 201
+B views customfields.fields 201 201
+B views audit.log 201 201
+B logo put 200
+B logo get 200 image/png
+ids shared by A and B answers: 0 
+B-only ids collected: 870
+operations attacked: 292
+documented query-parameter requests: 1728
+switch-input requests: 1245
+file:///home/shan/evidence-staging/p00-foundation/r25/attack/attack.mjs:38
+  return { status: r.status, text: buf.toString('latin1') + '\n' + buf.toString('utf8'), ct: r.headers.get('content-type') };
+                                                                 ^
+
+RangeError: Invalid string length
+    at call (file:///home/shan/evidence-staging/p00-foundation/r25/attack/attack.mjs:38:66)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/shan/evidence-staging/p00-foundation/r25/attack/attack.mjs:230:17
+
+Node.js v22.23.3

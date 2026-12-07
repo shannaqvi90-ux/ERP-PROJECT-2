@@ -1,0 +1,17 @@
+opened SELECT[kind] ""
+Home / Reports / Reports / Company profile / One company's legal details, address and contacts, with its branches. / Branch directory / Every branch of your companies with city, emirate and phone, grouped by company. / Users by role / Who holds each role, in every company or only in one, whether they are active, and when they last signed in. / Roles and access / Every role with how many users hold it and how many permissions it grants, with totals. / Contact card / One contact's details and, for an organisation, its people. / Lists / Every list prints from its own screen as filtered and grouped there (Print or export); the whole list prints from here. / List	Download / Companies	PDF Excel / Branches	PDF Excel / Company access	PDF Excel / Users	PDF Excel / Roles	PDF Excel / Document numbering	PDF Excel / Currencies	PDF Excel / Exchange rates	PDF Excel / Background jobs	PDF Excel / Job schedules	PDF Excel / Contacts	PDF Excel / Custom fields	PDF Excel / Audit log	PDF Excel / Roles and access / Every role with how many users hold it and how many permissions it grants, with totals. / Show / PDF / Excel / CSV / Type / Any / System / Custom / Group by / No grouping / Type / Document language / English / Arabic
+USERS BY ROLE aram	ahmed.karam.061625@staff.example	Arabic	Active	 / 	Ahmed Bilal Mansour	ahmed.mansour.008776@staff.example	English	Active	 / 	Ahmed Bilal Nair	ahmed.nair.048976@staff.example	Arabic	Active	 / 	Ahmed Bilal Nair	ahmed.nair.091500@staff.example	English	Active	 / 	Ahmed Bilal Novak	ahmed.novak.008964@staff.example	Arabic	Active	 / 	Ahmed Bilal Patel	ahmed.patel.085075@staff.example	English	Active	 / 	Ahmed Bilal Pillai	ahmed.pillai.092817@staff.example	English	Active	 / 	Ahmed Bilal Rahman	ahmed.rahman.051210@staff.example	Arabic	Active	 / 	Ahmed Bilal Rahman	ahmed.rahman.083186@staff.example	English	Active	 / 	Ahmed Bilal Reyes	ahmed.reyes.055605@staff.example	English	Active	 / 	Ahmed Bilal Saleh	ahmed.saleh.059957@staff.example	English	Active	 / 	Ahmed Dana Al Blooshi	ahmed.al.blooshi.013191@staff.example	English	Active	 / 	Ahmed Dana Al Falasi	ahmed.al.falasi.039987@staff.example	English	Active	 / 	Ahmed Dana Al Hashimi	ahmed.al.hashimi.059013@staff.example	English	Active	 / 	Ahmed Dana Al Ketbi	ahmed.al.ketbi.074018@staff.example	Arabic	Active	 / 	Ahmed Dana Al Nuaimi	ahmed.al.nuaimi.024734@staff.example	Arabic	Active	 / 	Ahmed Dana Al Qasimi	ahmed.al.qasimi.047171@staff.example	Arabic	Active	 / 	Ahmed Dana Al Romaithi	ahmed.al.romaithi.048131@staff.example	English	Active	 / 	Ahmed Dana Al Shamsi	ahmed.al.shamsi.054602@staff.example	Arabic	Active	 / 	Ahmed Dana Al Zaabi	ahmed.al.zaabi.032406@staff.example	English	Active	 / 	Ahmed Dana Al Zaabi	ahmed.al.zaabi.055314@staff.example	English	Active	 / 	Ahmed Dana Al Zaabi	ahmed.al.zaabi.068702@staff.example	English	Active	 / 	Ahmed Dana Awad	ahmed.awad.067796@staff.example	Arabic	Active	 / 	Ahmed Dana Chen	ahmed.chen.092566@staff.example	English	Active	 / 	Ahmed Dana Chen	ahmed.chen.097077@staff.example	English	Active	 / Printed 7 Dec 2026, 7:24 PM by Mariam Al Mansoori
+dir of doc HTML:ltr SPAN:ltr SPAN:ltr SPAN:ltr SPAN:ltr SPAN:ltr ARTICLE:ltr INPUT:ltr
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('main button').filter({ hasText: /^PDF$/ }).first()[22m
+
+    at /home/shan/evidence-staging/p06-form-report/r10/tools/b7.mjs:25:22 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.3

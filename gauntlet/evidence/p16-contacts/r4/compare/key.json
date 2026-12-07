@@ -1,0 +1,788 @@
+{
+  "shots": {
+    "84abec8aeb88fa8d.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012119-c9c4"
+    },
+    "3b8ce5bb507566d6.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012119-c9c4"
+    },
+    "77a7594380c97cd1.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012119-c9c4"
+    },
+    "e96c254c281f15c1.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012141-89a7"
+    },
+    "c5523f500b2d3e36.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012141-89a7"
+    },
+    "a35639c86a19e330.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012141-89a7"
+    },
+    "f4eeec2bf503f8e7.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012202-77d2"
+    },
+    "09cd30901eb5c19f.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012202-77d2"
+    },
+    "fb34a1472df1901e.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012202-77d2"
+    },
+    "56130340fe174419.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012223-2d1d"
+    },
+    "35532e3425a5aca6.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012223-2d1d"
+    },
+    "976e891f9449d2df.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012223-2d1d"
+    },
+    "8d4bf334448ce8de.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012317-4790"
+    },
+    "bf72c7eddce6ebd7.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012317-4790"
+    },
+    "234cbe2289926135.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012317-4790"
+    },
+    "7382a7f4a8396e1d.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261207T012409-d019"
+    },
+    "962c26e6e6ae8e1f.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261207T012409-d019"
+    },
+    "13c5a7a6aeefc1b7.jpg": {
+      "product": "odoo",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261207T012409-d019"
+    },
+    "2cab7da9665b71d6.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T012532-ded2"
+    },
+    "86399673d39e544e.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T012532-ded2"
+    },
+    "ffb4f29217d362e2.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T012532-ded2"
+    },
+    "d93e8288d2b5da3c.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T012624-0932"
+    },
+    "8f72e711a9a18cad.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T012624-0932"
+    },
+    "b5e10a970a1c6bde.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T012624-0932"
+    },
+    "d05fd4531e1ab9a3.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T012716-91d1"
+    },
+    "da057cbeb723fb6c.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T012716-91d1"
+    },
+    "220943e49544b90d.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T012716-91d1"
+    },
+    "2194ea7ea7a6a5ab.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T012810-1fcc"
+    },
+    "5ccbef9c9cdb9d9f.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T012810-1fcc"
+    },
+    "ad06739e775ce23b.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T012810-1fcc"
+    },
+    "24be05d7b6dc1e1f.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T012908-7fa9"
+    },
+    "6f53a08695d41b8a.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T012908-7fa9"
+    },
+    "dffea99b8b3a9208.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T012908-7fa9"
+    },
+    "ebdb56c65dc23b43.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T013001-cfa3"
+    },
+    "1e93ef5b86694dc1.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T013001-cfa3"
+    },
+    "da4fcda7ed103983.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T013001-cfa3"
+    },
+    "114a00a4060a6953.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013059-8ae5"
+    },
+    "35c4f0e8b6365af7.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013059-8ae5"
+    },
+    "58b2d30d71964910.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013124-d138"
+    },
+    "86c7c2aa29d1ee70.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013124-d138"
+    },
+    "0b6c9279273df9b9.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013149-badf"
+    },
+    "ecfcc39bd7e0f46b.jpg": {
+      "product": "odoo",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013149-badf"
+    },
+    "42e7e07b3a36e239.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013213-5597"
+    },
+    "e3067d13b7e79b73.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013213-5597"
+    },
+    "f182586b02a9ac63.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013223-1560"
+    },
+    "e584fc42b6fee258.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013223-1560"
+    },
+    "285eccecdcb4ef62.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261207T013230-bfa3"
+    },
+    "5352fc212e730382.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261207T013230-bfa3"
+    },
+    "6a185d64dfd9a1ce.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013238-bab5"
+    },
+    "fc742d2c12e78dc1.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013238-bab5"
+    },
+    "11631d58029257c9.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013245-03f6"
+    },
+    "e9fca7bda0424de7.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013245-03f6"
+    },
+    "206c72154dc76da5.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013251-86f1"
+    },
+    "f9c23261a1a1bce1.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013251-86f1"
+    },
+    "ad364bf0d72b8c2e.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013257-502d"
+    },
+    "5f4348a406fff4d5.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013257-502d"
+    },
+    "abb442cefa753ebb.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013323-2a56"
+    },
+    "3a6f979bab8db330.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013323-2a56"
+    },
+    "19e71ec9539b5204.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261207T013348-a01c"
+    },
+    "d7681b9b9b2ec747.jpg": {
+      "product": "odoo",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261207T013348-a01c"
+    },
+    "e1d05af345b6542a.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013414-d74c"
+    },
+    "ee721268c6f30439.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013414-d74c"
+    },
+    "2926f1b60fca1205.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013420-8ba6"
+    },
+    "bdd5cd522c708790.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013420-8ba6"
+    },
+    "8cab3603d4c5b25e.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013428-9eb2"
+    },
+    "a0b672815caf14fe.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013428-9eb2"
+    },
+    "9887102442f6c48a.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013435-832f"
+    },
+    "d82023a6bb12652c.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013435-832f"
+    },
+    "549dec264e0cd4df.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013459-f4c9"
+    },
+    "a890196d835a3554.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013459-f4c9"
+    },
+    "a5e367c1e2fabea4.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261207T013523-b775"
+    },
+    "b847e0293f1d83c2.jpg": {
+      "product": "odoo",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261207T013523-b775"
+    },
+    "9ba7bf6274bf4f34.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013547-7cc6"
+    },
+    "1ae0b5b64cfa3310.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013547-7cc6"
+    },
+    "5fca064030f465da.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013547-7cc6"
+    },
+    "d8e553b5da87ee80.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013602-aaee"
+    },
+    "3b9f84847d0326b4.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013602-aaee"
+    },
+    "9bc2e40b16be2846.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013602-aaee"
+    },
+    "fe6312a0b2c7843b.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013618-ff49"
+    },
+    "69e2598bdd9a5266.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013618-ff49"
+    },
+    "6c8aad1ec15073db.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013618-ff49"
+    },
+    "66f1f97dfabbcd52.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013634-174d"
+    },
+    "3b59e95053555e09.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013634-174d"
+    },
+    "45bbb662f176dc95.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013634-174d"
+    },
+    "c0dc362a13288377.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013713-301d"
+    },
+    "78ceb7e2c65f32a9.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013713-301d"
+    },
+    "1cbb44e094daa493.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013713-301d"
+    },
+    "cb5f381092251cb3.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261207T013752-9a8b"
+    },
+    "e3f879fbf6501ff8.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261207T013752-9a8b"
+    },
+    "eb84c537f0121dfe.jpg": {
+      "product": "odoo",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261207T013752-9a8b"
+    },
+    "09351a8f85c9e284.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T013830-7126"
+    },
+    "4ef23dfb54616ed6.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T013830-7126"
+    },
+    "bd53086fa3b17a21.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T013830-7126"
+    },
+    "d0b5587d72a4fd8a.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T013848-24d7"
+    },
+    "ffdb53552788f3ec.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T013848-24d7"
+    },
+    "8dcbf74bab207176.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T013848-24d7"
+    },
+    "29c246219a36763c.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T013905-4295"
+    },
+    "3f37d51aacc7e6d5.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T013905-4295"
+    },
+    "6a289fb39f202494.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T013905-4295"
+    },
+    "dc45eec63028559b.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T013922-ae92"
+    },
+    "a24b26ff8b2c2340.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T013922-ae92"
+    },
+    "b83bd30fcaae548c.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T013922-ae92"
+    },
+    "5ad5ad8ffc1a85d9.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T014056-e59d"
+    },
+    "e5c8fc5386e97ef6.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T014056-e59d"
+    },
+    "cb073de6ecfc46c9.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T014056-e59d"
+    },
+    "56847311f8c03eb4.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261207T014230-a0e9"
+    },
+    "777bab928f87ef27.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261207T014230-a0e9"
+    },
+    "3b086e53348be7ad.jpg": {
+      "product": "odoo",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261207T014230-a0e9"
+    },
+    "38bb4f1a352e3ef9.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261207T034236-68d3"
+    },
+    "2cf87b17dd31a309.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261207T034236-68d3"
+    },
+    "4bea76d0ba7cc12a.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261207T034245-1c9d"
+    },
+    "f4a980e1a8326a77.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261207T034245-1c9d"
+    },
+    "8042a637848ec956.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261207T034308-2588"
+    },
+    "77efb6b2a83a2557.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261207T034308-2588"
+    },
+    "7854323c9cc558cd.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261207T034308-2588"
+    },
+    "7e26991091f8e0bd.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261207T034320-ea35"
+    },
+    "46efd98ade4ea1e8.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261207T034320-ea35"
+    },
+    "8fc720184f9b6186.jpg": {
+      "product": "odoo",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261207T034320-ea35"
+    }
+  },
+  "run_order": {
+    "create-contact": [
+      "ours",
+      "odoo"
+    ],
+    "find-record": [
+      "odoo",
+      "ours"
+    ],
+    "keyboard-navigation": [
+      "odoo",
+      "ours"
+    ],
+    "archive-contact": [
+      "ours",
+      "odoo"
+    ],
+    "restore-contact": [
+      "ours",
+      "odoo"
+    ],
+    "custom-field-filter": [
+      "ours",
+      "odoo"
+    ],
+    "import-5000": [
+      "ours",
+      "odoo"
+    ],
+    "attach-file": [
+      "ours",
+      "odoo"
+    ],
+    "export-filtered-list": [
+      "ours",
+      "odoo"
+    ]
+  },
+  "letters": {
+    "create-contact": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "find-record": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "keyboard-navigation": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "archive-contact": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "restore-contact": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "custom-field-filter": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "import-5000": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "attach-file": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "export-filtered-list": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

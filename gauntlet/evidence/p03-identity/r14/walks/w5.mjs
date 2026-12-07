@@ -1,0 +1,33 @@
+// W5 (AR, keyboard): Arabic admin creates a user with the read-only role by keyboard and reads "what they can do" in Arabic.
+import { browser, fresh, signIn, shot, log, saveLog, focused } from './lib.mjs';
+const b = await browser();
+const { page } = await fresh(b, 'ar');
+await signIn(page, 'admin.ar@alnoor.example');
+await page.locator('header').first().waitFor(); await page.waitForTimeout(1200);
+await page.keyboard.press('Escape');
+await page.keyboard.press('g'); await page.keyboard.press('u');
+await page.locator('table tbody tr').first().waitFor();
+const local = `crit.ar.${Date.now().toString(36)}`;
+await page.keyboard.press('Alt+n'); log('Alt+N focus:', await focused(page));
+await page.keyboard.type(local); await page.keyboard.press('Tab');
+log('email:', await page.locator('input[name="email"]').inputValue(), 'name:', await page.locator('input[name="displayName"]').inputValue());
+await page.keyboard.press('Alt+o'); log('Alt+O focus:', await focused(page));
+await page.keyboard.type('قراءة'); await page.keyboard.press('Enter');
+log('checked roles:', (await page.locator('aside input[type=checkbox]:checked').evaluateAll((e) => e.map((x) => x.closest('label')?.innerText.replace(/\s+/g, ' ')))).join(' | '));
+await page.keyboard.press('Control+Enter');
+await page.getByTestId('setup-code').waitFor();
+log('set-up code shown; notice:', (await page.locator('aside').innerText()).replace(/\s+/g, ' ').replace(/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/g, 'XXXX-XXXX-XXXX').slice(0, 200));
+await page.getByRole('tab', { name: 'ما يمكنه فعله' }).click(); await page.waitForTimeout(700);
+log('access tab:', (await page.locator('aside').innerText()).replace(/\s+/g, ' ').slice(0, 500));
+await shot(page, '11-what-they-can-do-ar.jpg');
+// viewer in Arabic
+const { page: v } = await fresh(b, 'ar');
+await signIn(v, 'viewer@alnoor.example');
+await v.locator('header').first().waitFor(); await v.waitForTimeout(1000);
+await v.keyboard.press('Escape'); await v.keyboard.press('g'); await v.keyboard.press('r');
+await v.locator('table tbody tr').first().waitFor();
+log('viewer roles screen New role buttons:', await v.getByRole('button', { name: 'دور جديد' }).count());
+await v.locator('table tbody tr').first().click(); await v.waitForTimeout(700);
+log('viewer role panel: save', await v.getByRole('button', { name: 'حفظ' }).count(), 'delete', await v.getByRole('button', { name: 'حذف الدور' }).count(), 'disabled boxes', await v.locator('aside input[type=checkbox]:disabled').count(), 'enabled boxes', await v.locator('aside input[type=checkbox]:enabled').count());
+saveLog('w5-restricted-user-ar.txt');
+await b.close();

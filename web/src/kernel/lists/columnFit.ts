@@ -30,3 +30,23 @@ export function shownColumns(minimums: readonly number[], available: number, fix
   }
   return Math.max(1, Math.min(count, minimums.length));
 }
+
+/**
+ * Column minimums (in rem) that fit `available` rem without a record open. A column's minimum is
+ * partly a guess by type (10rem for any text, 6.5rem for a number) and partly what it needs: its
+ * header and the values measured on screen (`tight`). Where the minimums together are wider than
+ * the frame, every column gives up the same part of its guess, just enough to fit, and never goes
+ * under its need (critic p18 round 7: at 1366px Document numbering scrolled sideways while a
+ * one-digit column held 8rem). When even the needs do not fit, the needs are kept and the list
+ * scrolls. An unknown width (0: no layout yet) keeps the minimums.
+ */
+export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number): number[] {
+  if (!(available > 0)) return [...minimums];
+  const total = minimums.reduce((sum, m) => sum + m, 0);
+  if (total <= available) return [...minimums];
+  const floor = minimums.map((m, i) => Math.min(m, tight[i] ?? m));
+  const floorTotal = floor.reduce((sum, m) => sum + m, 0);
+  if (floorTotal >= available || total === floorTotal) return floor;
+  const keep = (available - floorTotal) / (total - floorTotal);
+  return floor.map((m, i) => Math.floor((m + keep * (minimums[i]! - m)) * 100) / 100);
+}
