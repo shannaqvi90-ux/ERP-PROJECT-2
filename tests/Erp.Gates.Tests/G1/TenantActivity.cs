@@ -581,6 +581,22 @@ public sealed class TenantActivity
     private async Task<(int Status, string Text)> WriteCoreAsync(ApiEndpoint endpoint, TenantSnapshot own, string phase, bool bearer, WriteVariant? variant, Actor? via, bool note = true)
     {
         var actor = via ?? (bearer ? _actors[1] : Admin);
+        if (endpoint.RouteParameters.Count > 0 && _openApi.ActsOnAnotherPersonsRecord(endpoint.Method, endpoint.Pattern))
+        {
+            // An action refused to the person who prepared the record (x-erp-another-persons-record: an
+            // approval decision). Another administrator of this tenant prepares a record of its own for
+            // each such write just before it (a decided record cannot be decided again), through the
+            // collection's create, and the writing actor acts on it. Round 26 (p13 r2): the
+            // administrator decided its own requests and was refused, so the decisions' handlers never
+            // ran to the end for either tenant.
+            var preparer = actor.Owner == ArabicSession.Local ? Admin : Arabic;
+            var target = await FreshRecordAsync(CollectionOf(endpoint.Pattern), own, $"{phase}, prepared by {preparer.Name}", preparer);
+            var path = endpoint.Path(_ => target ?? Guid.NewGuid().ToString());
+            var (status, text, _) = await SendAsync(actor, endpoint.Method, path, endpoint.HasBody ? BuildBody(endpoint, own, template: null, variant) : null,
+                $"{endpoint.Method} {path} [{phase}, on a record {preparer.Name} prepared]");
+            if (note) NoteWrite(endpoint, status, text, variant, $"{endpoint.Method} {path} [{phase}] by {actor.Name} on a record {preparer.Name} prepared");
+            return (status, text);
+        }
         switch (endpoint.Method)
         {
             case "POST":
@@ -1055,6 +1071,12 @@ public sealed class TenantActivity
         // Every leaf conforms to its documented constraints (enums, patterns, lengths, ranges), so
         // the write passes validation and its handler runs to the end.
         var body = _openApi.BuildBody(schema, (leaf, type, format, name) => _openApi.Conform(leaf, OwnLeaf(type, format, name, own, n)), useDocumentedValues: true) as JsonObject ?? [];
+        // A field documented as the id of a record of a kind (x-erp-record-kind, or the kind another
+        // field names) takes a real record of this tenant of that kind, a different one each time (a
+        // record may be taken once, as a record sent for approval is until it is decided). Round 26
+        // (p13 r2): such a field had the tenant id, so POST /api/approvals/requests answered 404 to both
+        // tenants and its handler never ran to the end. A record of the edited one (template) wins below.
+        FillOwnReferences(endpoint, schema, body, own);
         if (template is null)
         {
             UniqueDocumentedValues(schema, body, n);
@@ -1159,6 +1181,38 @@ public sealed class TenantActivity
             "boolean" => true,
             _ => null,
         };
+    }
+
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> _referenceTurns = new(StringComparer.Ordinal);
+
+    private void FillOwnReferences(ApiEndpoint endpoint, JsonElement schema, JsonNode body, TenantSnapshot own)
+    {
+        var references = _openApi.RecordReferences(schema);
+        if (references.Count == 0)
+        {
+            return;
+        }
+        foreach (var (reference, kind) in OpenApiDocument.FillRecordReferences(references, body, kind => OwnRecordOf(kind, own, _referenceTurns)))
+        {
+            var spot = $"{endpoint.Method} {endpoint.Pattern}: body field {reference.Display} names a record of kind {kind ?? "(no kind given)"}, " +
+                       $"and tenant {_tenant.Code} has no record of it to write with";
+            lock (_lock)
+            {
+                if (!BlindSpots.Contains(spot)) BlindSpots.Add(spot);
+            }
+        }
+    }
+
+    /// <summary>A record of the tenant of the kind (<c>schema.table</c>), the next one in turn; null
+    /// when the kind is no tenant table or the tenant has none.</summary>
+    internal static string? OwnRecordOf(string kind, TenantSnapshot own, System.Collections.Concurrent.ConcurrentDictionary<string, int> turns)
+    {
+        if (!own.IdsByTable.TryGetValue(kind, out var ids) || ids.Count == 0)
+        {
+            return null;
+        }
+        var turn = turns.AddOrUpdate(kind, 0, (_, t) => t + 1);
+        return ids[turn % ids.Count].ToString();
     }
 
     /// <summary>An own id for a field such as <c>roleIds</c>: the first id of the table named
