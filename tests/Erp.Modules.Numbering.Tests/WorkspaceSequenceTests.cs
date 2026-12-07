@@ -80,6 +80,14 @@ public sealed class WorkspaceSequenceTests(NumberingFixture fixture) : IClassFix
         Assert.True(row.GetProperty("canUpdate").GetBoolean());
         var filtered = (await admin.GetFromJsonAsync<JsonElement>("/api/numbering/sequences?search=contact")).GetProperty("items").EnumerateArray().ToList();
         Assert.Contains(filtered, r => r.GetProperty("scope").GetString() == "workspace");
+        // Grouped by company, the shared sequence is a group of its own with no company; filtered by a company, it is not that company's.
+        var grouped = await admin.GetAsync("/api/numbering/sequences?groupBy=companyId&take=200");
+        Assert.True(grouped.StatusCode == HttpStatusCode.OK, await grouped.Content.ReadAsStringAsync());
+        Assert.Contains((await Json(grouped)).GetProperty("groups").EnumerateArray(), g => g.GetProperty("key").ValueKind == JsonValueKind.Null && g.GetProperty("count").GetInt64() == 1);
+        var companies = await Db.CompaniesAsync(Env, Env.TenantA.Id);
+        var ofCompany = (await admin.GetFromJsonAsync<JsonElement>($"/api/numbering/sequences?take=200&filter={Uri.EscapeDataString($"companyId eq '{companies[0]}'")}")).GetProperty("items").EnumerateArray().ToList();
+        Assert.Equal(11, ofCompany.Count);
+        Assert.DoesNotContain(ofCompany, r => r.GetProperty("scope").GetString() == "workspace");
 
         var record = await admin.GetFromJsonAsync<JsonElement>($"/api/numbering/sequences/{row.GetProperty("id").GetGuid()}");
         Assert.Equal(("workspace", "All companies", "كل الشركات", 0), (record.GetProperty("scope").GetString(), record.GetProperty("companyNameEn").GetString(),
