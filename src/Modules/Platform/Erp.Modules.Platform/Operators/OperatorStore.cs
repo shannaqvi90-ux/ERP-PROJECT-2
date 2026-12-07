@@ -70,7 +70,7 @@ public sealed class OperatorStore : IAsyncDisposable
     public ValueTask DisposeAsync() => _dataSource.DisposeAsync();
 
     /// <summary>A password hash of a random password, checked when no account has the address so the answer takes as long.</summary>
-    private static readonly Lazy<string> Decoy = new(() => PasswordHasher.Hash(SessionTokens.Generate()));
+    private readonly string _decoy = PasswordHasher.Hash(SessionTokens.Generate());
 
     /// <summary>The operator when the address and password are right and the account is active and not paused; else the reason.</summary>
     public async Task<(OperatorIdentity? Operator, string? Refusal)> SignInAsync(string email, string password, CancellationToken cancellationToken)
@@ -93,7 +93,7 @@ public sealed class OperatorStore : IAsyncDisposable
             if (!await reader.ReadAsync(cancellationToken))
             {
                 await reader.DisposeAsync();
-                PasswordHasher.Verify(password, Decoy.Value, out _);
+                PasswordHasher.Verify(password, _decoy, out _);
                 return (null, "operator.signIn.failed");
             }
             id = reader.GetGuid(0);
