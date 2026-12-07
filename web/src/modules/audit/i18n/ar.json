@@ -437,5 +437,13 @@
   "audit.choice.numbering.workspace_issued_numbers.document_type.contacts.contact": "مرجع جهة الاتصال",
   "audit.kind.numbering.workspace_sequences": "تسلسل ترقيم مشترك",
   "audit.kind.numbering.workspace_counters": "عداد ترقيم مشترك",
-  "audit.kind.numbering.workspace_issued_numbers": "رقم صادر مشترك"
+  "audit.kind.numbering.workspace_issued_numbers": "رقم صادر مشترك",
+  "audit.choice.numbering.counters.period_month.0": "ليس بالشهر",
+  "audit.choice.numbering.counters.period_year.0": "ليس بالسنة",
+  "audit.choice.numbering.issued_numbers.period_month.0": "ليس بالشهر",
+  "audit.choice.numbering.issued_numbers.period_year.0": "ليس بالسنة",
+  "audit.choice.numbering.workspace_counters.period_month.0": "ليس بالشهر",
+  "audit.choice.numbering.workspace_counters.period_year.0": "ليس بالسنة",
+  "audit.choice.numbering.workspace_issued_numbers.period_month.0": "ليس بالشهر",
+  "audit.choice.numbering.workspace_issued_numbers.period_year.0": "ليس بالسنة"
 }

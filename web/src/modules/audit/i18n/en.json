@@ -437,5 +437,13 @@
   "audit.choice.numbering.workspace_issued_numbers.document_type.contacts.contact": "Contact reference",
   "audit.kind.numbering.workspace_sequences": "Shared numbering sequence",
   "audit.kind.numbering.workspace_counters": "Shared numbering counter",
-  "audit.kind.numbering.workspace_issued_numbers": "Shared issued number"
+  "audit.kind.numbering.workspace_issued_numbers": "Shared issued number",
+  "audit.choice.numbering.counters.period_month.0": "Not by month",
+  "audit.choice.numbering.counters.period_year.0": "Not by year",
+  "audit.choice.numbering.issued_numbers.period_month.0": "Not by month",
+  "audit.choice.numbering.issued_numbers.period_year.0": "Not by year",
+  "audit.choice.numbering.workspace_counters.period_month.0": "Not by month",
+  "audit.choice.numbering.workspace_counters.period_year.0": "Not by year",
+  "audit.choice.numbering.workspace_issued_numbers.period_month.0": "Not by month",
+  "audit.choice.numbering.workspace_issued_numbers.period_year.0": "Not by year"
 }
