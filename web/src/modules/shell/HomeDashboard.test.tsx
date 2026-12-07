@@ -63,7 +63,7 @@ describe("home dashboard", () => {
   });
 
   it("lists what needs doing first by urgency, not size: a few failed jobs before many users who never signed in, and counts two things", async () => {
-    mockFetch((method, url) => {
+    mockFetch((_method, url) => {
       if (url === "/api/auth/session") return { status: 200, body: session(["identity.users.read", "identity.users.update", "jobs.jobs.read", "jobs.jobs.run"]) };
       if (url.startsWith("/api/jobs/jobs")) return { status: 200, body: { items: [], total: url.includes("failed") ? 3 : 10 } };
       if (url.startsWith("/api/identity/users")) return { status: 200, body: { items: [], total: decodeURIComponent(url).includes("lastSignInAt") ? 95654 : 12 } };

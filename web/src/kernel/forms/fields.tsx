@@ -412,37 +412,27 @@ export function BooleanField({ field, label, disabled }: { field: FieldBinding<b
   );
 }
 
-/** One of a few values. With `empty`, the field may be left blank. A long list (12 choices or more,
- * or `searchable`) is a drop-down with search (SearchSelect); a short one stays a plain select. */
-export function SelectField<V extends string>({ field, options, empty, searchable, ...p }: Common & { field: FieldBinding<V | "">; options: readonly { value: V; label: string }[]; empty?: string; searchable?: boolean }) {
-  const search = searchable ?? options.length >= 12;
+/** One of a few values. With `empty`, the field may be left blank. Always the product's own drop-down
+ * with search (SearchSelect), however few the choices: the browser's own select draws its list and
+ * chevron its own way, which on right-to-left screens sat beside the product's (critic p18 rounds 3
+ * to 8), so no form shows one. */
+export function SelectField<V extends string>({ field, options, empty, ...p }: Common & { field: FieldBinding<V | "">; options: readonly { value: V; label: string }[]; empty?: string }) {
   return (
     <Field name={field.name} label={p.label} errors={field.errors} hint={p.hint} wide={p.wide}>
-      {(a11y) =>
-        search ? (
-          <SearchSelect
-            id={a11y.id}
-            name={field.name}
-            value={field.value ?? ""}
-            options={options}
-            empty={empty}
-            disabled={p.disabled || field.readOnly}
-            autoFocus={p.autoFocus}
-            invalid={a11y["aria-invalid"]}
-            describedBy={a11y["aria-describedby"]}
-            onChange={(v) => field.onChange(v as V | "")}
-          />
-        ) : (
-          <select {...a11y} name={field.name} value={field.value ?? ""} disabled={p.disabled || field.readOnly} autoFocus={p.autoFocus} onChange={(e) => field.onChange(e.target.value as V | "")}>
-            {empty !== undefined && <option value="">{empty}</option>}
-            {options.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        )
-      }
+      {(a11y) => (
+        <SearchSelect
+          id={a11y.id}
+          name={field.name}
+          value={field.value ?? ""}
+          options={options}
+          empty={empty}
+          disabled={p.disabled || field.readOnly}
+          autoFocus={p.autoFocus}
+          invalid={a11y["aria-invalid"]}
+          describedBy={a11y["aria-describedby"]}
+          onChange={(v) => field.onChange(v as V | "")}
+        />
+      )}
     </Field>
   );
 }
@@ -452,7 +442,7 @@ export function SelectField<V extends string>({ field, options, empty, searchabl
 export function CountryField({ field, ...p }: Common & { field: FieldBinding<string> }) {
   const { language } = useI18n();
   const options = useMemo(() => countryChoices(language, field.value || undefined), [language, field.value]);
-  return <SelectField field={field} options={options} searchable {...p} />;
+  return <SelectField field={field} options={options} {...p} />;
 }
 
 export type LookupRow = { id: string } & Record<string, unknown>;
