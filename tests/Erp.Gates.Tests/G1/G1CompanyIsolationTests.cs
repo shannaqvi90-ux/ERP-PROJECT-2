@@ -756,7 +756,7 @@ public static class CompanyAttack
     private static string Short(string text) => text.Length <= 200 ? text : text[..200] + "…";
 
     /// <summary>
-    /// A value of the same shape that exists nowhere. Letters stay letters, digits stay digits, and a
+    /// A value of the same shape that exists nowhere. Letters stay letters of their case, digits stay digits, and a
     /// value that is not a date does not become one: a three-letter month with a day ("LIC-2" drawn
     /// as "jan-2") parses as a date, so the control would pass a date parameter's binding that the
     /// value fails, and the two answers (an empty 400 and a validation problem) would differ for
@@ -766,8 +766,8 @@ public static class CompanyAttack
     {
         for (var attempt = 0; ; attempt++)
         {
-            var random = System.Security.Cryptography.RandomNumberGenerator.GetBytes(value.Length);
-            var drawn = new string(value.Select((c, i) => char.IsLetter(c) ? (char)('a' + random[i] % 26) : char.IsDigit(c) ? (char)('0' + random[i] % 10) : c).ToArray());
+            // Each character keeps its class (capital, small, Arabic letter, digit of its script; round 26).
+            var drawn = ControlCorpus.Shape(value);
             if (attempt >= 100 || ParsesAsDate(value) || !ParsesAsDate(drawn))
             {
                 return drawn;

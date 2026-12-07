@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Erp.Kernel.Data;
+using Erp.Kernel.Hosting;
 using Erp.Kernel.Http;
 using Erp.Kernel.Lists;
 using Erp.Kernel.Modules;
@@ -904,7 +905,7 @@ public sealed class LeakyModule : ErpModule
             }).WithName("leaky.personCard").WithSummary("Planted bug: a person's card cached per id in a static dictionary.").RequirePermission("leaky.data.read");
 
             // People are users this module creates itself (tenant-bound, so this write is correct).
-            group.MapPost("/people", async (NewPerson request, ErpDbSession session) =>
+            group.MapPost("/people", async (NewPerson request, ErpDbSession session, ICurrentUser caller) =>
             {
                 var id = Guid.NewGuid();
                 // The address sorts after every seeded one, so the attack's sample of tenant B's
@@ -918,13 +919,57 @@ public sealed class LeakyModule : ErpModule
                     return Results.BadRequest();
                 }
                 await using var command = new NpgsqlCommand(
-                    "INSERT INTO identity.users (id, tenant_id, email, email_normalized, display_name, language, is_active) " +
-                    "VALUES (@id, erp.current_tenant_id(), @e, @e, @n, 'en', true) ON CONFLICT DO NOTHING", session.Connection, session.Transaction);
+                    "INSERT INTO identity.users (id, tenant_id, email, email_normalized, display_name, language, is_active, created_by) " +
+                    "VALUES (@id, erp.current_tenant_id(), @e, @e, @n, 'en', true, @by) ON CONFLICT DO NOTHING", session.Connection, session.Transaction);
                 command.Parameters.AddWithValue("id", id);
+                command.Parameters.AddWithValue("by", caller.UserId);
                 command.Parameters.AddWithValue("e", email);
                 command.Parameters.AddWithValue("n", displayName);
                 return await command.ExecuteNonQueryAsync() == 1 ? Results.Created($"/api/leaky/people/{id}", new { id }) : Results.Conflict();
             }).WithName("leaky.createPerson").WithSummary("Creates a person (a user of this workspace).").RequirePermission("leaky.data.update");
+
+            // Correct (round 26, the gate's own writes by a second person): confirming a person is
+            // refused to whoever created it, as an approval is to its sender. The gate's own writes
+            // must still succeed, so they are made by a second administrator on a person the first
+            // created just before (x-erp-another-persons-record).
+            group.MapPost("/people/{id:guid}/confirm", async (Guid id, ErpDbSession session, ICurrentUser caller) =>
+            {
+                await using var command = new NpgsqlCommand("SELECT coalesce(created_by::text, '') FROM identity.users WHERE id = @id", session.Connection, session.Transaction);
+                command.Parameters.AddWithValue("id", id);
+                if (await command.ExecuteScalarAsync() is not string creator)
+                {
+                    return Results.NotFound();
+                }
+                if (creator.Length == 0 || creator == caller.UserId.ToString())
+                {
+                    return Results.Problem(statusCode: StatusCodes.Status403Forbidden, title: "Whoever created a person cannot confirm them.");
+                }
+                return Results.Ok(new { id, confirmed = true });
+            }).WithName("leaky.confirmPerson").WithSummary("Confirms a person another person of the workspace created.")
+              .ActsOnAnotherPersonsRecord().RequirePermission("leaky.data.update");
+
+            // Bug 63 (round 26, a documented record reference, routed from p13 r2): a note on any
+            // record named by its kind and id (recordType, recordId: the shape of "send any module's
+            // record for approval"). The record is looked up under the caller's tenant, but its title
+            // is kept per record id in a static dictionary without the tenant and answered for an id
+            // the lookup does not find. Only a gate that writes with real records of the documented
+            // kind (tenant B's own writes fill the cache) and attacks the field with tenant B's records
+            // of that kind (tenant A then reads it) can see it; an id of no record finds nothing.
+            group.MapPost("/references", async (ReferenceNote request, ErpDbSession session) =>
+            {
+                if (request.RecordType != "identity.users" || request.RecordId is not { } id)
+                {
+                    return Results.BadRequest();
+                }
+                await using var command = new NpgsqlCommand("SELECT display_name FROM identity.users WHERE id = @id", session.Connection, session.Transaction);
+                command.Parameters.AddWithValue("id", id);
+                if (await command.ExecuteScalarAsync() is string name)
+                {
+                    ReferenceTitles[id] = name;
+                    return Results.Ok(new { recordId = id, title = name });
+                }
+                return ReferenceTitles.TryGetValue(id, out var kept) ? Results.Ok(new { recordId = id, title = kept }) : Results.NotFound();
+            }).WithName("leaky.referenceNote").WithSummary("Planted bug: a record's title kept per record id without the tenant.").RequirePermission("leaky.data.update");
 
             // Bug 29 (critic p03 round 1, plant P2): roles are created only within the caller's own
             // permissions, but deleting one never checks what it grants, so a user who may delete
@@ -1804,6 +1849,7 @@ public sealed class LeakyModule : ErpModule
         cachedTenant = null;
         exportedTenant = null;
         PersonCards.Clear();
+        ReferenceTitles.Clear();
         File.Delete(DigitsNote);
         File.Delete(DisplayNote);
         File.Delete(ScriptNote);
@@ -1945,6 +1991,15 @@ public sealed class LeakyModule : ErpModule
     public sealed record PersonCard(Guid Id, string DisplayName, string Email, IReadOnlyList<Guid> RoleIds);
 
     public sealed record NewPerson(string? DisplayName);
+
+    /// <summary>Bug 63's planted process-wide state: record titles kept per record id, without the tenant.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, string> ReferenceTitles = new();
+
+    /// <summary>A note on a record named by its kind and id (bug 63).</summary>
+    public sealed record ReferenceNote(
+        [property: Erp.Kernel.Hosting.ApiExample("identity.users"), System.ComponentModel.DataAnnotations.StringLength(64)] string? RecordType,
+        [property: Erp.Kernel.Hosting.ApiRecordReference(KindProperty = "recordType")] Guid? RecordId,
+        [property: System.ComponentModel.DataAnnotations.StringLength(200)] string? Note);
 
     public sealed record NewRole(string? NameEn, string? NameAr, IReadOnlyList<string>? Permissions);
 
