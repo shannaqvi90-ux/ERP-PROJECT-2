@@ -364,7 +364,7 @@ verify_stack_and_e2e() {
   # suite's heaviest load) is over, so a busy machine does not decide them.
   until [[ -f "$VERIFY_OUT/dotnet.status" ]]; do sleep 2; done
   bold "End-to-end tests in Chromium"
-  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
+  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_OPERATOR_URL="http://localhost:$((ERP_VERIFY_HTTP_PORT + 2))" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
 }
 
 cmd_verify() {
