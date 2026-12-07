@@ -46,12 +46,16 @@ const FIXTURE = {
 
 // The stand-in `dotnet test`: --list-tests prints the matches the way dotnet does; a run writes one trx per
 // project with a match (prefix from the trx logger) and exits 0 when nothing matches, like dotnet.
-// FAKE_RUN_NOTHING=<group> makes that group's run match nothing; FAKE_RUN_LESS=<group> leaves out its last
+// FAKE_EXTRA_TRAIT=<test>|<trait>|<value> gives a test one more trait; FAKE_RUN_NOTHING=<group> makes that group's run match nothing; FAKE_RUN_LESS=<group> leaves out its last
 // test; FAKE_RUN_FAIL=<group> fails it.
 const FAKE = String.raw`#!/usr/bin/env node
 const fs = require('node:fs');
 const path = require('node:path');
 const fixture = JSON.parse(fs.readFileSync(process.env.FAKE_TESTS, 'utf8'));
+if (process.env.FAKE_EXTRA_TRAIT) {
+  const [name, trait, value] = process.env.FAKE_EXTRA_TRAIT.split('|');
+  for (const tests of Object.values(fixture)) for (const t of tests) if (t.name === name) t.traits[trait] = value;
+}
 const args = process.argv.slice(2);
 fs.appendFileSync(process.env.FAKE_LOG, args.join(' ') + '\n');
 const at = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
@@ -156,6 +160,12 @@ for (const [what, plant, env, expect] of [
   ['the projects group taking the gate tests too',
     (s) => s.replace('Load!=Timing&FullyQualifiedName!~Erp.Gates.Tests"', 'Load!=Timing"'), {},
     /in a group not meant for them \(rule: groups projects/],
+  ['a broken membership rule (awk cannot read it): it must fail, never hold',
+    (s) => s.replace("'listvolume :: ^Erp", "'listvolume :: (^Erp"), {},
+    /Membership rule 'listvolume :: \(\^Erp[^']*' could not be checked/],
+  ['a self-test group taking a test that is no self-test (its Process trait added to a G2 test)',
+    (s) => s, { FAKE_EXTRA_TRAIT: 'Erp.Gates.Tests.G2.G2PermissionTests.No_roles_no_access|Process|self-http' },
+    /in a group not meant for them \(rule: groups self-\(http\|company\|noninterference\)/],
   ['the listvolume run matches nothing although its listing did (exit 0, no trx)', (s) => s, { FAKE_RUN_NOTHING: 'listvolume' },
     /== listvolume: FAILED/],
   ['the gates-rest run leaves out a test it listed', (s) => s, { FAKE_RUN_LESS: 'gates-rest' }, /== gates-rest: FAILED/],

@@ -23,8 +23,8 @@ filter"), so `run_group` wrote `passed`. A one-letter typo in the schedule's lis
   - a test is outside the group meant for it. The membership rules (`TG_RULES`, `TG_GROUP_RULES`) are
     written as literals, apart from the filters, so a typo in a filter cannot agree with itself:
     - G1ListVolumeTests goes in listvolume.
-    - G1HttpIsolationTests goes in the http shares or http-judge.
-    - G1NonInterferenceTests goes in the ni shares or ni-judge.
+    - G1HttpIsolationTests and G1HttpIsolationShardTests go in the http shares or http-judge.
+    - G1NonInterferenceTests and G1NonInterferenceShardTests go in the ni shares or ni-judge.
     - NonInterferenceSelfTests goes in self-noninterference.
     - Gate tests stay out of `projects`, and `projects` holds no gate test.
     - The self-* groups hold only SelfTests.
@@ -34,7 +34,11 @@ filter"), so `run_group` wrote `passed`. A one-letter typo in the schedule's lis
   when `dotnet test` exited 0. The comparison is per method, so a theory whose data cannot be listed
   case by case still compares. Against the 2026-12-04 alone run's kept trx files, the 1,288 names
   parsed from the trx files equal its `tests-all.txt` exactly.
+- A membership rule awk cannot run is a failure, never a rule that holds. Rule patterns reach awk
+  through the environment, not `awk -v`, which would read `\.` as an escape.
 - The schedule checks that every group of the table was started and judged.
+- Run on the real solution (Release build of this branch): '1311 tests in 15 groups: each test in exactly
+  one group, the group meant for it, and no group empty'.
 
 **Proof (plants).** `build/test-groups.test.mjs` runs the whole `run_test_groups` with a stand-in
 `dotnet`. The stand-in lists and "runs" a small solution by the same filter rules: `=`, `!=`, `~`,
@@ -42,7 +46,7 @@ filter"), so `run_group` wrote `passed`. A one-letter typo in the schedule's lis
 - the default layout;
 - no light lanes with one heavy group at a time.
 
-Ten plants each fail the stage:
+Twelve plants each fail the stage:
 1. V25 itself: one letter of the listvolume filter changed.
 2. The class-name variable typed wrong, so G1ListVolumeTests would run in gates-rest.
 3. The HTTP shard filter typed wrong.
@@ -53,6 +57,8 @@ Ten plants each fail the stage:
 8. gates-rest running one test less than it listed.
 9. The judge running nothing.
 10. A failing `dotnet test`.
+11. A membership rule made unreadable to awk.
+12. A self-test group taking a test that is no self-test.
 
 Listing faults stop the stage before any test runs.
 
@@ -175,8 +181,8 @@ rises from 37 to 40.
 
 ## Ratchet
 
-- `suite.buildTests`: 22 → 36 (14 test-groups tests).
-- `suite.dotnetTests`: 1,287 → 1,293 (6 gate tests).
+- `suite.buildTests`: 22 → 38 (16 test-groups tests).
+- `suite.dotnetTests`: 1,287 → 1,311 (the listing of this branch, timing budgets left out: 6 new gate tests and the tests merged since the last raise).
 - `g1.outsideProcessPlantsCaught`: 37 → 40.
 
 No maximum changed.

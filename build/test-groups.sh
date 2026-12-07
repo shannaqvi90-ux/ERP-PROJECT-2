@@ -52,25 +52,35 @@ test_groups() {
   echo "ni-judge|judge|$gates|Judge=noninterference"
 }
 
-# Membership rules, "test name pattern|group name pattern" (extended regular expressions, whole name and
-# whole group name): every listed test whose name matches the first must be in a group whose name
+# Membership rules, "test name pattern :: group name pattern" (extended regular expressions, whole name
+# and whole group name): every listed test whose name matches the first must be in a group whose name
 # matches the second. Written as literals, apart from the filters above.
 TG_RULES=(
-  '^Erp\.Gates\.Tests\.G1\.G1ListVolumeTests\..*|listvolume'
-  '^Erp\.Gates\.Tests\.G1\.G1HttpIsolationTests\..*|http-[0-9]+|http-judge'
-  '^Erp\.Gates\.Tests\.G1\.G1NonInterferenceTests\..*|ni-[0-9]+|ni-judge'
-  '^Erp\.Gates\.Tests\.SelfTests\.NonInterferenceSelfTests\..*|self-noninterference'
-  '^Erp\.Gates\.Tests\..*|listvolume|http-[0-9]+|http-judge|ni-[0-9]+|ni-judge|gates-rest|self-http|self-company|self-noninterference'
+  '^Erp\.Gates\.Tests\.G1\.G1ListVolumeTests\. :: listvolume'
+  '^Erp\.Gates\.Tests\.G1\.G1HttpIsolation(Shard)?Tests\. :: http-[0-9]+|http-judge'
+  '^Erp\.Gates\.Tests\.G1\.G1NonInterference(Shard)?Tests\. :: ni-[0-9]+|ni-judge'
+  '^Erp\.Gates\.Tests\.SelfTests\.NonInterferenceSelfTests\. :: self-noninterference'
+  '^Erp\.Gates\.Tests\. :: listvolume|http-[0-9]+|http-judge|ni-[0-9]+|ni-judge|gates-rest|self-http|self-company|self-noninterference'
 )
-# And the reverse: every test in a group whose name matches the first pattern must match the second (or,
-# when the second starts with '!', must not match the rest).
+# And the reverse, "group name pattern :: test name pattern": every test in a group whose name matches the
+# first must match the second (or, when the second starts with '!', must not match the rest).
 TG_GROUP_RULES=(
-  'projects|!^Erp\.Gates\.Tests\.'
-  'self-(http|company|noninterference)|^Erp\.Gates\.Tests\.SelfTests\..*'
-  'listvolume|^Erp\.Gates\.Tests\.G1\.G1ListVolumeTests\..*'
-  'http-([0-9]+|judge)|^Erp\.Gates\.Tests\.G1\.G1HttpIsolationTests\..*'
-  'ni-([0-9]+|judge)|^Erp\.Gates\.Tests\.G1\.G1NonInterferenceTests\..*'
+  'projects :: !^Erp\.Gates\.Tests\.'
+  'self-(http|company|noninterference) :: ^Erp\.Gates\.Tests\.SelfTests\.'
+  'listvolume :: ^Erp\.Gates\.Tests\.G1\.G1ListVolumeTests\.'
+  'http-([0-9]+|judge) :: ^Erp\.Gates\.Tests\.G1\.G1HttpIsolation(Shard)?Tests\.'
+  'ni-([0-9]+|judge) :: ^Erp\.Gates\.Tests\.G1\.G1NonInterference(Shard)?Tests\.'
 )
+
+# tg_rule <test pattern> <group pattern> <direction> <tests-by-group file>: prints the tests that break the
+# rule. Patterns go through the environment, not awk -v (which would read '\.' as an escape). A rule awk
+# cannot run is an error (exit 2), never a rule that holds.
+tg_rule() {
+  TG_P="$1" TG_G="^($2)\$" TG_DIR="$3" awk -F'\t' '
+    BEGIN { p = ENVIRON["TG_P"]; g = ENVIRON["TG_G"]; dir = ENVIRON["TG_DIR"]; neg = substr(p, 1, 1) == "!"; if (neg) p = substr(p, 2) }
+    dir == "test" && $2 ~ p && $1 !~ g { print "  " $2 " is in group " $1 }
+    dir == "group" && $1 ~ g && (neg ? $2 ~ p : $2 !~ p) { print "  " $2 " is in group " $1 }' "$4"
+}
 
 # tg_methods <file>: the distinct test methods of a list of test names (theory arguments removed).
 tg_methods() { sed -e 's/(.*$//' "$1" | sort -u; }
@@ -108,23 +118,24 @@ check_test_groups() {
     bad=1
   fi
   for rule in "${TG_RULES[@]}"; do
-    pattern="${rule%%|*}"
-    groups="${rule#*|}"
-    awk -F'\t' -v p="$pattern" -v g="^($groups)\$" '$2 ~ p && $1 !~ g { print "  " $2 " is in group " $1 }' "$out/tests-by-group.txt" >"$out/.rule-misses"
-    # A listed test in no group at all is the partition's 'in no group' above; here only the wrong group.
-    if [[ -s "$out/.rule-misses" ]]; then
+    pattern="${rule%% :: *}"
+    groups="${rule#* :: }"
+    if ! tg_rule "$pattern" "$groups" test "$out/tests-by-group.txt" >"$out/.rule-misses"; then
+      echo "Membership rule '$rule' could not be checked (see above)"
+      bad=1
+    elif [[ -s "$out/.rule-misses" ]]; then
       echo "Tests outside the group meant for them (rule: tests matching $pattern belong in $groups):"
       head -20 "$out/.rule-misses"
       bad=1
     fi
   done
   for rule in "${TG_GROUP_RULES[@]}"; do
-    pattern="${rule#*|}"
-    groups="${rule%%|*}"
-    awk -F'\t' -v p="$pattern" -v g="^($groups)\$" '
-      BEGIN { neg = substr(p, 1, 1) == "!"; if (neg) p = substr(p, 2) }
-      $1 ~ g && (neg ? $2 ~ p : $2 !~ p) { print "  " $2 " is in group " $1 }' "$out/tests-by-group.txt" >"$out/.rule-misses"
-    if [[ -s "$out/.rule-misses" ]]; then
+    groups="${rule%% :: *}"
+    pattern="${rule#* :: }"
+    if ! tg_rule "$pattern" "$groups" group "$out/tests-by-group.txt" >"$out/.rule-misses"; then
+      echo "Membership rule '$rule' could not be checked (see above)"
+      bad=1
+    elif [[ -s "$out/.rule-misses" ]]; then
       echo "Tests in a group not meant for them (rule: groups $groups hold only tests matching $pattern):"
       head -20 "$out/.rule-misses"
       bad=1
