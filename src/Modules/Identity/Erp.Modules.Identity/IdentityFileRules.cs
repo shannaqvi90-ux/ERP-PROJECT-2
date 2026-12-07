@@ -37,18 +37,16 @@ internal static class IdentityFileRules
     }
 
     /// <summary>
-    /// Why the caller may not change this role's files, or null: the rule of the role's own edit (PUT /api/identity/roles/{id}).
-    /// A system role is maintained by the platform (<c>identity.systemRole</c>); any other role only by someone who holds
-    /// everything it grants in every company (<c>identity.roleBeyondOwn</c>).
+    /// Why the caller may not change this role's files, or null: only someone who holds everything the role grants, in every
+    /// company, as for the role's own edit (PUT /api/identity/roles/{id}, <c>identity.roleBeyondOwn</c>). A system role's name and
+    /// permissions are maintained by the platform and no one edits them; its files (a document about who holds it, say) are
+    /// changed only by someone holding everything it grants (the workspace's administrators), and anyone else is refused with the
+    /// code its edit answers them, <c>identity.systemRole</c>.
     /// </summary>
     public static async Task<string?> RoleRefusalAsync(IServiceProvider services, Role role, CancellationToken cancellationToken)
     {
-        if (role.IsSystem)
-        {
-            return "identity.systemRole";
-        }
         var db = services.GetRequiredService<IdentityDbContext>();
         var held = await GrantQueries.ForCallerAsync(db, services.GetRequiredService<ICurrentUser>(), services.GetRequiredService<ModuleCatalog>(), cancellationToken);
-        return held.CoversAll(role.Permissions, null) ? null : "identity.roleBeyondOwn";
+        return held.CoversAll(role.Permissions, null) ? null : role.IsSystem ? "identity.systemRole" : "identity.roleBeyondOwn";
     }
 }
