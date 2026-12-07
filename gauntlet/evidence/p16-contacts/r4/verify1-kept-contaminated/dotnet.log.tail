@@ -1,0 +1,60 @@
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Five_thousand_rows_are_imported_in_one_run_and_the_error_file_is_not_needed [43 s]
+[xUnit.net 00:01:28.87]   Finished:    Erp.Modules.ImportExport.Tests (ID = 'c2269511b00fa6642fdd11cdd02d787fd243ded034ee6d298d2fad1218e3f0fa')
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Rows_with_problems_are_reported_in_both_languages_and_in_an_error_file_and_nothing_is_written_unless_asked [184 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_json_upload_with_base64_is_read_like_the_bytes [37 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Another_workspaces_organisations_and_references_are_not_found_by_an_import [85 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_mapping_must_name_known_columns_and_fields_and_leave_no_required_field_open [66 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Every_column_name_of_the_contacts_list_in_either_language_finds_its_import_field [81 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Plain_headers_are_matched_to_fields_and_the_file_is_imported_after_a_check [212 ms]
+Results File: /out/trx/projects_net10.0_20261207023852.trx
+
+Test Run Successful.
+Total tests: 50
+     Passed: 50
+ Total time: 1.4922 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+[xUnit.net 00:03:54.69]   Finished:    Erp.Modules.CustomFields.Tests (ID = 'e177d1d5f099e0a888f1db2e3ad2f935e1b690a8bcf5baccbaaf8d3b8dc6534e')
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.The_list_answers_custom_field_filters_and_search_over_100000_contacts [760 ms]
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.A_selective_filter_on_a_custom_field_reads_the_value_indexes_not_the_whole_table [159 ms]
+Results File: /out/trx/projects_net10.0_20261207024117.trx
+
+Test Run Successful.
+Total tests: 35
+     Passed: 35
+ Total time: 3.9228 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+
+[1m-- .NET tests: http-judge[0m
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.43]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.54]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:11.01]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Passed Erp.Gates.Tests.G1.G1HttpIsolationTests.Tenant_A_cannot_reach_tenant_B_through_any_endpoint [20 ms]
+Results File: /out/trx/http-judge_net10.0_20261207030155.trx
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 11.2819 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+
+[1m-- .NET tests: ni-judge[0m
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.43]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.54]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:10.96]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Passed Erp.Gates.Tests.G1.G1NonInterferenceTests.What_tenant_A_is_answered_never_depends_on_what_tenant_B_did [21 ms]
+Results File: /out/trx/ni-judge_net10.0_20261207030206.trx
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 11.2270 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

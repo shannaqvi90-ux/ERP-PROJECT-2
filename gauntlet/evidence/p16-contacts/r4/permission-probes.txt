@@ -1,0 +1,3 @@
+viewer list=200 get=200 dups=200 defaults=200 tags=200 create=403 update=403 archive=403 restore=403 export csv=200 card=200 import upload=403
+noaccess list=403 get=403 dups=403 defaults=403 tags=403 create=403 update=403 archive=403 restore=403 export csv=403 card=403 import upload=403
+target after probes: name R4 perm target active True
