@@ -379,7 +379,10 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
 
         // No audited row of numbering reads "(empty)": each names the kind of document, in English and Arabic.
         Assert.Equal(0, await Db.ScalarAsync(Env,
-            "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND (record_label IS NULL OR record_label_ar IS NULL OR record_code IS NULL) AND table_name <> 'issued_numbers'"));
+            "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND (record_code IS NULL OR " +
+            "((record_label IS NULL OR record_label_ar IS NULL) AND table_name NOT IN ('issued_numbers', 'workspace_issued_numbers')))"));
+        // A number given is named by itself (its code), in the company register and in the shared one.
+        Assert.True(await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'workspace_issued_numbers' AND record_code LIKE 'CT-%'") >= 2);
         var label = await Db.TextAsync(Env,
             "SELECT record_label || ' | ' || record_label_ar FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'counters' AND changes ? 'next_value' ORDER BY occurred_at DESC LIMIT 1");
         Assert.Contains("Supplier bill", label, StringComparison.Ordinal);
@@ -526,7 +529,9 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
     {
         var strings = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.StringCatalog>();
         var types = Env.Factory.Services.GetServices<Erp.Modules.Numbering.Contracts.NumberedDocumentType>().ToList();
-        Assert.Equal(11, types.Count);
+        // Eleven each company numbers, and the one every company shares (contacts).
+        Assert.Equal(12, types.Count);
+        Assert.Single(types, t => t.WorkspaceWide);
         foreach (var type in types)
         {
             Assert.True(strings.Contains(type.LabelKey), type.LabelKey);
