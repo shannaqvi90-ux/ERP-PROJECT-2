@@ -149,3 +149,64 @@ the integrator's alone run is the first); expected saving: hundreds of seconds (
 probes, about 31 requests per id per share, and far fewer delivery jobs run and traced during the attacks), not
 the whole 1,324 s. What is left of the piece's share is the 45 endpoints and the saved views of its three lists,
 both the shared gate machinery's per-family cost (p00).
+
+## Round 3 (serial-29): the write-set gate's webhook, and where the piece's processor time is
+
+### The failing write-set lines
+
+Integration fix 1 above made the gate seed's record-event webhook ask for the rate events only. The write-set gate
+(`G2WriteSetTests`) runs in its own gate-profile workspace, so from then on no request of its run wrote the delivery
+and the job of a contact event, and four reviewed lines of tests/Gates/permission-write-sets.txt
+(contacts.contacts.create and .update with integrations.webhook_delivery_log and jobs.jobs) were unused.
+
+Choice: the write-set gate's own fixture (`WriteSetFixture`) gives tenant A of its workspace one more webhook, asking for
+every event key the product registers (read from GET /api/integrations/webhooks/events, so a module that adds an event is
+reached without a change here; written as the seed writes webhooks, to a `.example` address that is never looked up).
+Only that workspace has it: the attack workspaces keep the cheap gate seed. Deleting the lines was not an option (contacts
+still publish events, so the writes happen in production), and putting contact events back into the gate seed would bring
+back round 2's cost in every attack share.
+
+What it found: contacts.contacts.archive (archive and restore) publishes contacts.contact.archived and .restored, whose
+deliveries and jobs no gate had reached before (the round 1 seed's webhook asked only for created and changed). Both
+writes are now reviewed lines. Ratchet: g2.writeSetLines 85 -> 90 (every line must be used by a request of the run),
+g2.writeSetEndpointsExercised 150 -> 153. Cost: one webhook row and the deliveries of the run's own contact and rate
+writes in one workspace that runs no worker; the write-set test took 38 to 48 s here, as before.
+
+### Processor time: what is the piece's, measured from the kept folders
+
+The lead asked for a cut of at least 1,500 s. Per test group (processor seconds), the round 2 integration run with p15
+(`.verify-failed/20261205T210712Z-2834676`, total about 33,500 s) against four alone runs of the integration branch
+without p15 (2026-12-05 12:19, 2026-12-06 02:23, 05:21, 13:40):
+
+| Group | without p15 (range) | with p15 |
+|---|---|---|
+| HTTP shares | 14,083 to 16,367 | 17,595 |
+| gates-rest | 4,175 to 4,842 | 5,178 |
+| self-http | 2,716 to 3,254 | 3,142 |
+| NI shares | 600 to 804 | 748 |
+| dotnet stage | 23,648 to 27,626 | 28,927 |
+
+The spread of the runs without p15 (about 4,000 s on the dotnet stage for near-identical trees) is larger than the
+cut asked for, so the piece's share is read from the attack's own accounting instead: tenant A's request seconds by
+endpoint family over the four HTTP shares of the p15 run total 25,235 s, of which the integrations families are
+2,209 s (8.8 %; 257,525 of 1,960,984 requests). Of these 2,209 s, 1,263 s are the generic list families every
+registered list gets (print 469, saved views 395, shared views 269, definition 130), 875 s the piece's own 14 endpoints
+(webhooks 323, deliveries 284, tokens 267) and 71 s the two catalogues. The per-request cost of the piece's endpoints
+(8.6 ms) is below the average of the attack (12.9 ms); nothing in them is slow. Applied to the HTTP shares' 17,595 s,
+the piece's part is about 1,550 s; with its share of the G2 matrices in gates-rest (9 of 60 permissions, 45 of 352
+endpoints; G2ClientOriginTests and G2PermissionTests grew most) and self-http, about 2,300 to 2,800 s in all.
+
+Looked at and not a lever:
+- The OpenAPI document (1.88 MB, attacked about 12,000 times in one share): measured in a scratch test, a GET of it plus
+  a marker search over it costs about 10 ms of processor time more than a GET of /api/health, so about 120 s a run; the
+  standard error answers are 830 KB of it, and moving them to shared components would save a few tens of seconds.
+- The webhook sender's name lookups (.example names answer NXDOMAIN in about 45 ms here; no processor time).
+- The piece's own test classes: about 30 s of wall time in all.
+- Token secrets are not hashed with a slow function (identity's sessions), so token creation in the attacks is cheap.
+
+So a cut of 1,500 s inside the piece would mean taking away product surface: one of the three registered lists
+(each costs about 420 s of request time through its generic families, plus its list answers) or most of the 14
+endpoints. Neither is done: every list of the product keeps views, sharing and print, and the screens use every
+endpoint. The cost belongs to the per-family and per-permission scaling of the shared gates (p00), which is where a
+saving of that size can come from without attacking any endpoint less. This round adds no processor time of its own
+beyond the write-set webhook above (seconds).
