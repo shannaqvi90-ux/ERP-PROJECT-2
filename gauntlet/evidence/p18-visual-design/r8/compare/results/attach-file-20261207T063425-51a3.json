@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "run_id": "attach-file-20261207T063425-51a3",
+  "instrument": 12,
+  "task": "attach-file",
+  "task_title": "Attach a file to a record",
+  "product": "ours",
+  "status": "error",
+  "goal": "Attach the file trade-licence-TL-2026-73519.pdf to the contact.",
+  "done_when": "The file is listed on the contact; the back end holds it attached to that contact.",
+  "started_at": "2026-12-07T06:34:25.527Z",
+  "finished_at": "2026-12-07T06:34:26.094Z",
+  "environment": {
+    "base_url": "http://localhost:21850",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": null,
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [],
+  "waits": [],
+  "screenshots": [],
+  "verification": null,
+  "path_notes": "Pick the file at the \"Add files\" button of the contact's Attachments section (the file dialog and the choice of the file are one step); the file is listed on the contact.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/attach-file.mjs",
+    "sha256": "c3e49f404ca34a4d837ae9bd37a555b891cd26fe0c675349eed6a25407482123"
+  },
+  "task_notes": "The file is committed (data/fixtures). Clean-up deletes the attachment.",
+  "error": "Error: our product does not hold the dataset contact Shamma Waleed Al Romaithi; start it with ERP_SEED_CONTACTS_CSV=gauntlet/compare/data/out/contacts.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/attach-file.mjs:31:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+  "start_state": null,
+  "error_page": {
+    "url": "blank",
+    "ready_state": "complete",
+    "title": "",
+    "focused": null,
+    "navigation": false,
+    "busy": [],
+    "messages": []
+  },
+  "verify_passes": null,
+  "requests_after_clock": null,
+  "requests_in_flight_at_clock": null,
+  "screen_at_clock": null,
+  "screen_after_verify": null,
+  "verify_before": null,
+  "set_up_writes_waited": null,
+  "failure_capture": {
+    "url": "about:blank",
+    "console": [],
+    "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-f923519cf1d1891a.jpg"
+  }
+}

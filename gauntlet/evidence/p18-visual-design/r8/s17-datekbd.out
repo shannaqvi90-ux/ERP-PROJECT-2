@@ -1,0 +1,6 @@
+ar before 07/12/2026 calendar {"dir":"rtl","focused":"7","label":"07/12/2026"} after forward arrow 08/12/2026 value 08/12/2026
+ar fields ["INPUT:","SELECT:currency","SELECT:quoteCurrency","INPUT:rateDate","INPUT:rate","INPUT:reference"]
+ar errors []
+en before 07/12/2026 calendar {"dir":"ltr","focused":"7","label":"07/12/2026"} after forward arrow 08/12/2026 value 08/12/2026
+en fields ["INPUT:","SELECT:currency","SELECT:quoteCurrency","INPUT:rateDate","INPUT:rate","INPUT:reference"]
+en errors []

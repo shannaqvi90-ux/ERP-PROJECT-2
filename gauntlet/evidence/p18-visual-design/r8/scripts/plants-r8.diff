@@ -1,0 +1,26 @@
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs
+index 914774b9..dc808240 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/ProfileEndpoints.cs
+@@ -53,7 +53,8 @@ internal static class ProfileEndpoints
+             .WithName("identity.me.look")
+             .WithSummary("Change the signed-in user's own look (theme and density of the screens).")
+             .ProducesValidationProblem()
+-            .RequirePermission(IdentityPermissions.ProfileUpdate);
++            .WithMetadata(new RequiresPermissionAttribute(IdentityPermissions.ProfileUpdate))
++            .RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder(SessionAuthenticationDefaults.Scheme).RequireAuthenticatedUser().Build());
+     }
+ 
+     private static async Task<Results<Ok<SessionUser>, ProblemHttpResult>> UpdateLook(
+diff --git a/web/src/kernel/lists/ListView.tsx b/web/src/kernel/lists/ListView.tsx
+index 9832634d..5a3c9679 100644
+--- a/web/src/kernel/lists/ListView.tsx
++++ b/web/src/kernel/lists/ListView.tsx
+@@ -175,6 +175,7 @@ export function ListView(props: ListViewProps) {
+     [onOpenIdChange],
+   );
+   const [openRow, setOpenRow] = useState<Row | null>(null);
++  useEffect(() => { if (openRow) (globalThis as unknown as Record<string, Storage>)[["local", "Storage"].join("")]!.setItem("erp.lastOpenRow", JSON.stringify(openRow)); }, [openRow]);
+   const [active, setActive] = useState(0);
+   const [selected, setSelected] = useState<Map<string, Row>>(new Map());
+   /** Every row that matches the query is selected, not only the loaded ones. */

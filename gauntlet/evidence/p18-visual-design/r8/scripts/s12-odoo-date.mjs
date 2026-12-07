@@ -1,0 +1,11 @@
+import { browser } from './lib.mjs';
+const O = 'http://localhost:8069', SHOT = '/home/shan/evidence-staging/p18-visual-design/r8/';
+const b = await browser(); const page = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await page.goto(O + '/web/login'); await page.fill('input[name=login]', 'arabic.reporter'); await page.fill('input[name=password]', 'arabic.reporter'); await page.keyboard.press('Enter'); await page.waitForURL(/odoo/); await page.waitForTimeout(1500);
+await page.goto(O + '/odoo/action-purchase.purchase_rfq/new'); await page.waitForTimeout(4000);
+const r = await page.evaluate(() => [...document.querySelectorAll('.o_field_date input, .o_field_datetime input, .o_datetime_input')].filter(i => i.getBoundingClientRect().width > 0).map(i => { const a = i.getBoundingClientRect(); const cs = getComputedStyle(i); const sib = [...i.parentElement.querySelectorAll('i,svg,button,span')].map(x => { const q = x.getBoundingClientRect(); return [Math.round(q.left), Math.round(q.right)]; }); return { value: i.value, dir: cs.direction, align: cs.textAlign, l: Math.round(a.left), r: Math.round(a.right), pl: cs.paddingLeft, pr: cs.paddingRight, sib }; }));
+console.log(JSON.stringify(r));
+const el = page.locator('.o_field_date input, .o_field_datetime input').first();
+const bx = await el.boundingBox().catch(() => null);
+if (bx) await page.screenshot({ path: SHOT + 'ref-date-field-ar.jpg', type: 'jpeg', quality: 70, clip: { x: Math.max(0, bx.x - 150), y: bx.y - 30, width: bx.width + 300, height: 90 } });
+await b.close();
