@@ -212,7 +212,9 @@ function Workspaces({ canManage }: { canManage: boolean }) {
   const [moduleNames, setModuleNames] = useState<Record<string, { nameEn: string; nameAr: string }>>({});
   const filterRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    void api<{ modules: ModuleRow[] }>("GET", "/api/operator/plans").then((p) => setModuleNames(Object.fromEntries(p.modules.map((m) => [m.name, m]))));
+    api<{ modules: ModuleRow[] }>("GET", "/api/operator/plans")
+      .then((p) => setModuleNames(Object.fromEntries(p.modules.map((m) => [m.name, m]))))
+      .catch(() => undefined);
   }, []);
   const tableRef = useRef<HTMLTableSectionElement>(null);
 
@@ -374,14 +376,18 @@ function WorkspacePanel({ code, canManage, defaultRetention, onClose, onChanged 
   const [confirm, setConfirm] = useState<"suspend" | "close" | null>(null);
 
   const load = useCallback(() => {
-    void api<{ workspace: Workspace; modules: ModuleRow[]; events: EventRow[] }>("GET", `/api/operator/workspaces/${encodeURIComponent(code)}`).then((d) => {
-      setDetail(d);
-      setPlanKey(d.workspace.planKey);
-    });
+    api<{ workspace: Workspace; modules: ModuleRow[]; events: EventRow[] }>("GET", `/api/operator/workspaces/${encodeURIComponent(code)}`)
+      .then((d) => {
+        setDetail(d);
+        setPlanKey(d.workspace.planKey);
+      })
+      .catch(() => setMessage({ text: t("platform.operator.failed"), error: true }));
   }, [code]);
   useEffect(load, [load]);
   useEffect(() => {
-    void api<{ plans: Plan[] }>("GET", "/api/operator/plans").then((p) => setPlans(p.plans));
+    api<{ plans: Plan[] }>("GET", "/api/operator/plans")
+      .then((p) => setPlans(p.plans))
+      .catch(() => undefined);
   }, []);
 
   async function act(path: string, body: unknown, done: string) {
@@ -637,7 +643,9 @@ function NewWorkspaceDialog({ onClose, onCreated }: { onClose: () => void; onCre
   const [created, setCreated] = useState<{ code: string; adminEmail: string; initialPassword: string } | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    void api<{ plans: Plan[] }>("GET", "/api/operator/plans").then((p) => setPlans(p.plans));
+    api<{ plans: Plan[] }>("GET", "/api/operator/plans")
+      .then((p) => setPlans(p.plans))
+      .catch(() => undefined);
   }, []);
 
   async function submit(event: FormEvent) {
@@ -742,7 +750,9 @@ function EventsPanel() {
   const { t, formatDateTime } = useI18n();
   const [events, setEvents] = useState<EventRow[] | null>(null);
   useEffect(() => {
-    void api<{ events: EventRow[] }>("GET", "/api/operator/events").then((r) => setEvents(r.events));
+    api<{ events: EventRow[] }>("GET", "/api/operator/events")
+      .then((r) => setEvents(r.events))
+      .catch(() => setEvents([]));
   }, []);
   if (!events) return <SkeletonRows label={t("platform.operator.loading")} />;
   return (
@@ -783,7 +793,9 @@ function DeletionsPanel() {
   const amount = useAmounts();
   const [rows, setRows] = useState<Deletion[] | null>(null);
   useEffect(() => {
-    void api<{ deletions: Deletion[] }>("GET", "/api/operator/deletions").then((r) => setRows(r.deletions));
+    api<{ deletions: Deletion[] }>("GET", "/api/operator/deletions")
+      .then((r) => setRows(r.deletions))
+      .catch(() => setRows([]));
   }, []);
   if (!rows) return <SkeletonRows label={t("platform.operator.loading")} />;
   return (

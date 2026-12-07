@@ -59,13 +59,13 @@ public static class PlatformMessages
     public static string Bytes(long bytes)
     {
         string[] units = ["bytes", "KB", "MB", "GB", "TB"];
-        double value = bytes;
+        decimal value = Math.Max(0, bytes);
         var unit = 0;
         while (value >= 1024 && unit < units.Length - 1)
         {
             value /= 1024;
             unit++;
         }
-        return unit == 0 ? $"{bytes} bytes" : $"{value.ToString(value < 10 ? "0.#" : "0", System.Globalization.CultureInfo.InvariantCulture)} {units[unit]}";
+        return unit == 0 ? $"{bytes} bytes" : $"{Math.Round(value, value < 10 ? 1 : 0, MidpointRounding.AwayFromZero).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)} {units[unit]}";
     }
 }

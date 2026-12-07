@@ -235,7 +235,9 @@ internal static partial class OperatorEndpoints
             await store.LogAsync(signedIn, signedIn.Email, action, workspace.Id, "refused", Clip($"{detail} ({refusal.Code})"), CancellationToken.None);
             var strings = console.Root.GetRequiredService<StringCatalog>();
             var catalog = console.Root.GetRequiredService<ModuleCatalog>();
-            return Problems.Result(http, StatusCodes.Status409Conflict, "platform." + refusal.Code, null,
+            // problem.platform.<code>: every code PlanService refuses with has its text in both languages (PlatformMessages).
+            var problem = "platform." + refusal.Code;
+            return Problems.Result(http, StatusCodes.Status409Conflict, problem, null,
                 PlatformMessages.Arguments(strings, catalog, refusal.Code, refusal.Args, Languages.ForRequest(http)));
         }
         await store.LogAsync(signedIn, signedIn.Email, action, workspace.Id, "done", detail, CancellationToken.None);
@@ -292,8 +294,10 @@ internal static partial class OperatorEndpoints
             await store.LogAsync(signedIn, signedIn.Email, "create", null, "refused", refusal.Code, CancellationToken.None);
             var field = refusal.Code == "codeTaken" ? "code" : refusal.Code;
             var message = console.Root.GetRequiredService<StringCatalog>().Get("problem.tenancy.provision." + refusal.Code, Languages.ForRequest(http), refusal.Args);
-            return Problems.Result(http, refusal.Code == "codeTaken" ? StatusCodes.Status409Conflict : StatusCodes.Status400BadRequest, "tenancy.provision." + refusal.Code,
-                new Dictionary<string, FieldError[]> { [field] = [new FieldError("tenancy.provision." + refusal.Code, message)] }, refusal.Args);
+            // problem.tenancy.provision.<code>: the tenancy module's texts for each refusal of IWorkspaceProvisioning.
+            var problem = "tenancy.provision." + refusal.Code;
+            return Problems.Result(http, refusal.Code == "codeTaken" ? StatusCodes.Status409Conflict : StatusCodes.Status400BadRequest, problem,
+                new Dictionary<string, FieldError[]> { [field] = [new FieldError(problem, message)] }, refusal.Args);
         }
         if (planKey != PlanCatalog.Starter)
         {
