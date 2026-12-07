@@ -60,6 +60,8 @@ internal sealed class NumberingSeeder(NumberingDbContext db, DefaultSequences de
         {
             long next;
             int recorded;
+            // Counted per month (the year and month are in the pattern), so each gate test's period is its own.
+            sequence.Reset = NumberReset.Monthly;
             if (context.Tenant.Canary is null)
             {
                 sequence.Suffix = "/{YY}{MM}";

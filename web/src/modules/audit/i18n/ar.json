@@ -426,5 +426,13 @@
   "audit.choice.platform.tenant_plans.source.operator": "اختارها مشغّل المنصة",
   "audit.choice.platform.tenant_plans.state.active": "نشطة",
   "audit.choice.platform.tenant_plans.state.closing": "مغلقة، البيانات محفوظة",
-  "audit.choice.platform.tenant_plans.state.suspended": "موقوفة"
+  "audit.choice.platform.tenant_plans.state.suspended": "موقوفة",
+  "audit.choice.numbering.workspace_sequences.reset.1": "كل سنة",
+  "audit.choice.numbering.workspace_sequences.reset.2": "كل شهر",
+  "audit.choice.numbering.workspace_sequences.reset.0": "أبدًا",
+  "audit.choice.numbering.workspace_sequences.reset.never": "أبدًا",
+  "audit.choice.numbering.workspace_sequences.reset.yearly": "كل سنة",
+  "audit.choice.numbering.workspace_sequences.reset.monthly": "كل شهر",
+  "audit.choice.numbering.workspace_sequences.document_type.contacts.contact": "مرجع جهة الاتصال",
+  "audit.choice.numbering.workspace_issued_numbers.document_type.contacts.contact": "مرجع جهة الاتصال"
 }
