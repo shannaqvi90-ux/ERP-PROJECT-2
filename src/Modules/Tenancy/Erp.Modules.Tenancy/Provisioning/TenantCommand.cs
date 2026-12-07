@@ -83,10 +83,18 @@ internal static partial class TenantCommand
         }
         catch (WorkspaceRefusedException refusal)
         {
-            var strings = services.GetRequiredService<StringCatalog>();
-            await Console.Error.WriteLineAsync($"tenant create: {strings.Get("problem.tenancy.provision." + refusal.Code, Languages.English, refusal.Args)}");
-            await Console.Error.WriteLineAsync($"tenant create: {strings.Get("problem.tenancy.provision." + refusal.Code, Languages.Arabic, refusal.Args)}");
-            return 2;
+            // The command line's own wording, naming the option to fix (the console shows the same refusal on its field).
+            throw new CommandException(refusal.Code switch
+            {
+                "code" => "--code: 2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit.",
+                "nameEn" or "nameAr" => "--name-en and --name-ar: at most 200 characters.",
+                "adminEmail" => "--admin-email: not a valid e-mail address.",
+                "adminName" => "--admin-name: at most 200 characters.",
+                "language" => "--language: en or ar.",
+                "password" => $"{PasswordVariable}: {PasswordHasher.MinLength} to {PasswordHasher.MaxLength} characters.",
+                "codeTaken" => $"a workspace with code '{refusal.Args[0]}' already exists.",
+                _ => refusal.Code,
+            });
         }
         Console.WriteLine($"Workspace '{created.Code}' created ({created.Id}).");
         Console.WriteLine($"First administrator: {created.AdminEmail}");
