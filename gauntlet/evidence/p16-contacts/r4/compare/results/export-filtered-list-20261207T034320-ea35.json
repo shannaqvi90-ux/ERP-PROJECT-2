@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "run_id": "export-filtered-list-20261207T034320-ea35",
+  "instrument": 12,
+  "task": "export-filtered-list",
+  "task_title": "Export a filtered list",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Export every contact tagged \"Government\" to a spreadsheet with at least their name, e-mail and phone.",
+  "done_when": "The product hands over a spreadsheet file; it holds one row per contact tagged \"Government\" (every one of them, not just the first page) with name, e-mail and phone columns.",
+  "started_at": "2026-12-07T03:43:20.133Z",
+  "finished_at": "2026-12-07T03:43:53.258Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 9,
+    "keystrokes": 11,
+    "clicks": 8,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 0,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 5.475,
+    "system_wait_seconds": 2.815,
+    "human_seconds": 26.43,
+    "human_plus_wait_seconds": 29.245,
+    "klm_operator_counts": {
+      "K": 11,
+      "P": 8,
+      "B": 16,
+      "H": 2,
+      "M": 9
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "apps menu",
+      "keystrokes": 0,
+      "at": 0.028,
+      "took": 0.038,
+      "began": 0.001,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Contacts app",
+      "keystrokes": 0,
+      "at": 0.111,
+      "took": 0.036,
+      "began": 0.067,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "type",
+      "label": "tag",
+      "keystrokes": 11,
+      "at": 0.284,
+      "took": 0.48,
+      "text": "Government",
+      "same_field": false,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "Search Tag for",
+      "keystrokes": 0,
+      "at": 0.915,
+      "took": 0.144,
+      "began": 0.823,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "select the page",
+      "keystrokes": 0,
+      "at": 1.601,
+      "took": 0.3,
+      "began": 1.513,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "click",
+      "label": "Select all",
+      "keystrokes": 0,
+      "at": 2.066,
+      "took": 0.084,
+      "began": 1.956,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "click",
+      "label": "Actions",
+      "keystrokes": 0,
+      "at": 2.176,
+      "took": 0.055,
+      "began": 2.15,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 8,
+      "kind": "click",
+      "label": "Export",
+      "keystrokes": 0,
+      "at": 2.284,
+      "took": 0.145,
+      "began": 2.232,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 9,
+      "kind": "click",
+      "label": "Export (download)",
+      "keystrokes": 0,
+      "at": 3.374,
+      "took": 0.146,
+      "began": 3.273,
+      "screen": "/odoo/contacts",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "Contacts loaded",
+      "at": 0.149,
+      "seconds": 0.111
+    },
+    {
+      "label": "contact list, search focused",
+      "at": 0.26,
+      "seconds": 0.006
+    },
+    {
+      "label": "search options",
+      "at": 0.765,
+      "seconds": 0.057
+    },
+    {
+      "label": "filtered list",
+      "at": 1.06,
+      "seconds": 0.452
+    },
+    {
+      "label": "select-all offer",
+      "at": 1.902,
+      "seconds": 0.054
+    },
+    {
+      "label": "export dialog",
+      "at": 2.43,
+      "seconds": 0.182
+    },
+    {
+      "label": "file received",
+      "at": 3.52,
+      "seconds": 1.953
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "7e26991091f8e0bd.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/7e26991091f8e0bd.jpg"
+    },
+    {
+      "moment": "export options chosen",
+      "file": "46efd98ade4ea1e8.jpg",
+      "at": 2.613,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/46efd98ade4ea1e8.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "8fc720184f9b6186.jpg",
+      "at": 5.475,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/8fc720184f9b6186.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "file": "Contact (res.partner).xlsx",
+      "header": [
+        "Avatar 128",
+        "Display Name",
+        "Email",
+        "Phone",
+        "Activities",
+        "Country",
+        "Stats"
+      ],
+      "rows": 6581,
+      "expected_rows": 6581
+    }
+  },
+  "path_notes": "Apps menu > Contacts > type the tag > choose \"Search Tag for\" > header check box > Select all > Actions > Export > Export (the dialog proposes the list's columns: name, e-mail, phone and more).",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/export-filtered-list.mjs",
+    "sha256": "70b21c5526724ddba17bba5d6878531b3ab2461aef7ef2334fed0c2dbb1120b9"
+  },
+  "task_notes": "Thousands of contacts carry the tag, so the export must cover more than the page on screen. The verification reads the file.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.062,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.062,
+      "verified": true
+    },
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.066,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.066,
+      "verified": true,
+      "gap_seconds": 0.151
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "7ec9df01d74cd15a",
+    "elements": 3219
+  },
+  "screen_after_verify": {
+    "sha256": "7ec9df01d74cd15a",
+    "elements": 3219,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 0,
+    "requests": 0,
+    "longest_pause_seconds": 0.001,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.001
+  },
+  "set_up_writes_waited": 0,
+  "screen_changes": {
+    "judged": 206,
+    "not_caused": 11,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.16,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 1.032,
+        "event": "ScheduleStyleInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 1.037,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin: a page task no step caused ran just before the step's (0 s before it) and could have sent it: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 2.217,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 2.239,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin: a page task no step caused ran just before the step's (0.036 s before it) and could have sent it: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 2.251,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 2.267,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a DevTools command of the harness during step 8 (a click whose input the browser delivers; the harness's commands only read the page)",
+        "chain": []
+      },
+      {
+        "at": 2.317,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 5.481,
+      "by_step": 9,
+      "chain": [
+        "the answer to POST /web/export/xlsx after 1.905 s",
+        "a timer of 0.066 s",
+        "a task that followed at once (a message or an observer)",
+        "style that step made stale, updated with the frame"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

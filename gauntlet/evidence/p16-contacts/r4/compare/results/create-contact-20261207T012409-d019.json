@@ -1,0 +1,1174 @@
+{
+  "schema": 1,
+  "run_id": "create-contact-20261207T012409-d019",
+  "instrument": 12,
+  "task": "create-contact",
+  "task_title": "Create a contact",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Create the contact \"Falcon Steel Trading LLC\" with the e-mail sales@falconsteel.example and the phone number +971 4 555 0142.",
+  "done_when": "The contact is saved; the back end holds it with that e-mail and phone number.",
+  "started_at": "2026-12-07T01:24:09.999Z",
+  "finished_at": "2026-12-07T01:25:03.430Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 9,
+    "keystrokes": 67,
+    "clicks": 4,
+    "scrolls": 0,
+    "field_entries": 3,
+    "key_chords": 2,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 1.641,
+    "system_wait_seconds": 0.906,
+    "human_seconds": 36.53,
+    "human_plus_wait_seconds": 37.436,
+    "klm_operator_counts": {
+      "K": 71,
+      "P": 4,
+      "B": 8,
+      "H": 5,
+      "M": 7
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "apps menu",
+      "keystrokes": 0,
+      "at": 0.018,
+      "took": 0.039,
+      "began": 0.001,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Contacts app",
+      "keystrokes": 0,
+      "at": 0.101,
+      "took": 0.038,
+      "began": 0.057,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "key",
+      "label": "New (hotkey)",
+      "keystrokes": 2,
+      "at": 0.254,
+      "took": 0.019,
+      "chord": "Alt+c",
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "type",
+      "label": "name",
+      "keystrokes": 30,
+      "at": 0.554,
+      "took": 0.098,
+      "text": "Falcon Steel Trading LLC",
+      "same_field": false,
+      "screen": "/odoo/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "e-mail field",
+      "keystrokes": 0,
+      "at": 0.683,
+      "took": 0.041,
+      "began": 0.652,
+      "screen": "/odoo/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "type",
+      "label": "e-mail",
+      "keystrokes": 26,
+      "at": 0.744,
+      "took": 0.064,
+      "text": "sales@falconsteel.example",
+      "same_field": true,
+      "screen": "/odoo/contacts/new",
+      "chain": true
+    },
+    {
+      "n": 7,
+      "kind": "click",
+      "label": "phone field",
+      "keystrokes": 0,
+      "at": 0.849,
+      "took": 0.037,
+      "began": 0.809,
+      "screen": "/odoo/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 8,
+      "kind": "type",
+      "label": "phone",
+      "keystrokes": 11,
+      "at": 0.904,
+      "took": 0.038,
+      "text": "97145550142",
+      "same_field": true,
+      "screen": "/odoo/contacts/new",
+      "chain": true
+    },
+    {
+      "n": 9,
+      "kind": "key",
+      "label": "Save (hotkey)",
+      "keystrokes": 2,
+      "at": 1.11,
+      "took": 0.012,
+      "chord": "Alt+s",
+      "screen": "/odoo/contacts/new",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "Contacts loaded",
+      "at": 0.143,
+      "seconds": 0.111
+    },
+    {
+      "label": "new contact form, name focused",
+      "at": 0.274,
+      "seconds": 0.279
+    },
+    {
+      "label": "saved",
+      "at": 1.123,
+      "seconds": 0.123
+    },
+    {
+      "label": "the new record's thread loaded",
+      "at": 1.248,
+      "seconds": 0.116
+    },
+    {
+      "label": "the product still answering when run() returned (1 request)",
+      "at": 1.364,
+      "seconds": 0.277,
+      "settle": true
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "7382a7f4a8396e1d.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/7382a7f4a8396e1d.jpg"
+    },
+    {
+      "moment": "contact filled in",
+      "file": "962c26e6e6ae8e1f.jpg",
+      "at": 0.943,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/962c26e6e6ae8e1f.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "13c5a7a6aeefc1b7.jpg",
+      "at": 1.641,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/13c5a7a6aeefc1b7.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "found": [
+        {
+          "id": 510721,
+          "name": "Falcon Steel Trading LLC",
+          "email": "sales@falconsteel.example",
+          "phone": "97145550142"
+        }
+      ]
+    }
+  },
+  "path_notes": "keyboard: Apps menu > Contacts > Alt+C > name > click e-mail > e-mail > click phone > digits > Alt+S | pointer: Apps menu > Contacts > New > name > click e-mail > e-mail > click phone > digits > click Save",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/create-contact.mjs",
+    "sha256": "867d2c26237ebe7c8702357ea9c52f8064ca2ce644c1a3e791a01af0b979ce4d"
+  },
+  "task_notes": "Set-up removes (Odoo) or renames and archives (ours: contacts are never deleted) any earlier copy, so no duplicate warning differs between runs.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.003,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.016,
+      "verified": true
+    },
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.015,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "47af4b19a12a4b7e",
+    "elements": 365
+  },
+  "screen_after_verify": {
+    "sha256": "47af4b19a12a4b7e",
+    "elements": 365,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.002,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.014
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 1,
+    "read_both_times": 1,
+    "read_before": [
+      "POST /web/dataset/call_kw/res.partner/search_read"
+    ],
+    "read_after": [
+      "POST /web/dataset/call_kw/res.partner/search_read"
+    ],
+    "changed": [
+      "POST /web/dataset/call_kw/res.partner/search_read"
+    ],
+    "changed_parts": {
+      "POST /web/dataset/call_kw/res.partner/search_read": [
+        "result.0.id",
+        "result.0.name",
+        "result.0.email",
+        "result.0.phone",
+        "result"
+      ]
+    },
+    "gained_entered_value": [
+      "POST /web/dataset/call_kw/res.partner/search_read"
+    ],
+    "end_state": [
+      "POST /web/dataset/call_kw/res.partner/search_read [result.name, result.email, result.phone]"
+    ],
+    "end_state_changed": {
+      "POST /web/dataset/call_kw/res.partner/search_read": [
+        "result.0.name",
+        "result.0.email",
+        "result.0.phone"
+      ]
+    },
+    "end_state_gained": [
+      "Falcon Steel Trading LLC",
+      "sales@falconsteel.example",
+      "+971 4 555 0142"
+    ],
+    "writes_sent": [
+      "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+      "POST /web/dataset/call_kw/res.partner/web_save"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+        "at": 0.9490667200000026,
+        "by_step": 8,
+        "browser_record": {
+          "caused": true,
+          "by_step": 4,
+          "chain_seconds": 0.298,
+          "chain": [
+            "input of step 4",
+            "a timer of 0.25 s",
+            "the answer to GET /partner_autocomplete/static/lib/jsvat.js after 0.041 s",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/res.partner/web_save",
+        "at": 1.1461121449999918,
+        "by_step": 9,
+        "browser_record": {
+          "caused": true,
+          "by_step": 9,
+          "chain_seconds": 0.026,
+          "chain": [
+            "input of step 9",
+            "the answer to POST /web/dataset/call_kw/res.partner/onchange after 0.016 s"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 121,
+    "not_caused": 9,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.156,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.542,
+        "event": "ParseHTML",
+        "why": "the document /odoo/contacts/new, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.925,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 1.013,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task posted by a task no step caused: a DevTools command outside any step (the harness reading the page)",
+        "chain": []
+      },
+      {
+        "at": 1.109,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+        "chain": []
+      },
+      {
+        "at": 1.147,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 1.151,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task posted by a task no step caused: a DevTools command outside any step (the harness reading the page)",
+        "chain": []
+      },
+      {
+        "at": 1.244,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 1.641,
+      "by_step": 4,
+      "chain": [
+        "the answer to GET /partner_autocomplete/static/lib/jsvat.js after 0.041 s",
+        "a task the page's own task posted",
+        "the answer to POST /web/dataset/call_kw/res.partner/autocomplete_by_field after 0.692 s",
+        "an animation frame"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "keyboard",
+  "best_path_per_metric": {
+    "steps": "keyboard",
+    "keystrokes": "pointer",
+    "machine_seconds": "keyboard",
+    "human_seconds": "keyboard",
+    "human_plus_wait_seconds": "keyboard"
+  },
+  "variants": [
+    {
+      "id": "keyboard",
+      "path": "Apps menu > Contacts > Alt+C > name > click e-mail > e-mail > click phone > digits > Alt+S",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 9,
+        "keystrokes": 71,
+        "clicks": 4,
+        "scrolls": 0,
+        "field_entries": 3,
+        "key_chords": 2,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 1.641,
+        "system_wait_seconds": 0.906,
+        "human_seconds": 36.53,
+        "human_plus_wait_seconds": 37.436,
+        "klm_operator_counts": {
+          "K": 71,
+          "P": 4,
+          "B": 8,
+          "H": 5,
+          "M": 7
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.018,
+          "took": 0.039,
+          "began": 0.001,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Contacts app",
+          "keystrokes": 0,
+          "at": 0.101,
+          "took": 0.038,
+          "began": 0.057,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "key",
+          "label": "New (hotkey)",
+          "keystrokes": 2,
+          "at": 0.254,
+          "took": 0.019,
+          "chord": "Alt+c",
+          "screen": "/odoo/contacts",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 30,
+          "at": 0.554,
+          "took": 0.098,
+          "text": "Falcon Steel Trading LLC",
+          "same_field": false,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "click",
+          "label": "e-mail field",
+          "keystrokes": 0,
+          "at": 0.683,
+          "took": 0.041,
+          "began": 0.652,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "type",
+          "label": "e-mail",
+          "keystrokes": 26,
+          "at": 0.744,
+          "took": 0.064,
+          "text": "sales@falconsteel.example",
+          "same_field": true,
+          "screen": "/odoo/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 7,
+          "kind": "click",
+          "label": "phone field",
+          "keystrokes": 0,
+          "at": 0.849,
+          "took": 0.037,
+          "began": 0.809,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 8,
+          "kind": "type",
+          "label": "phone",
+          "keystrokes": 11,
+          "at": 0.904,
+          "took": 0.038,
+          "text": "97145550142",
+          "same_field": true,
+          "screen": "/odoo/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 9,
+          "kind": "key",
+          "label": "Save (hotkey)",
+          "keystrokes": 2,
+          "at": 1.11,
+          "took": 0.012,
+          "chord": "Alt+s",
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Contacts loaded",
+          "at": 0.143,
+          "seconds": 0.111
+        },
+        {
+          "label": "new contact form, name focused",
+          "at": 0.274,
+          "seconds": 0.279
+        },
+        {
+          "label": "saved",
+          "at": 1.123,
+          "seconds": 0.123
+        },
+        {
+          "label": "the new record's thread loaded",
+          "at": 1.248,
+          "seconds": 0.116
+        },
+        {
+          "label": "the product still answering when run() returned (1 request)",
+          "at": 1.364,
+          "seconds": 0.277,
+          "settle": true
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "found": [
+            {
+              "id": 510721,
+              "name": "Falcon Steel Trading LLC",
+              "email": "sales@falconsteel.example",
+              "phone": "97145550142"
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.016,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.015,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "47af4b19a12a4b7e",
+        "elements": 365
+      },
+      "screen_after_verify": {
+        "sha256": "47af4b19a12a4b7e",
+        "elements": 365,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.002,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.014
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.partner/search_read": [
+            "result.0.id",
+            "result.0.name",
+            "result.0.email",
+            "result.0.phone",
+            "result"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.partner/search_read [result.name, result.email, result.phone]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.partner/search_read": [
+            "result.0.name",
+            "result.0.email",
+            "result.0.phone"
+          ]
+        },
+        "end_state_gained": [
+          "Falcon Steel Trading LLC",
+          "sales@falconsteel.example",
+          "+971 4 555 0142"
+        ],
+        "writes_sent": [
+          "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+          "POST /web/dataset/call_kw/res.partner/web_save"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+            "at": 0.9490667200000026,
+            "by_step": 8,
+            "browser_record": {
+              "caused": true,
+              "by_step": 4,
+              "chain_seconds": 0.298,
+              "chain": [
+                "input of step 4",
+                "a timer of 0.25 s",
+                "the answer to GET /partner_autocomplete/static/lib/jsvat.js after 0.041 s",
+                "a task the page's own task posted"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.partner/web_save",
+            "at": 1.1461121449999918,
+            "by_step": 9,
+            "browser_record": {
+              "caused": true,
+              "by_step": 9,
+              "chain_seconds": 0.026,
+              "chain": [
+                "input of step 9",
+                "the answer to POST /web/dataset/call_kw/res.partner/onchange after 0.016 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 121,
+        "not_caused": 9,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.156,
+            "event": "ParseHTML",
+            "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 0.542,
+            "event": "ParseHTML",
+            "why": "the document /odoo/contacts/new, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 0.925,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 1.013,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task posted by a task no step caused: a DevTools command outside any step (the harness reading the page)",
+            "chain": []
+          },
+          {
+            "at": 1.109,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 1.147,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 1.151,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task posted by a task no step caused: a DevTools command outside any step (the harness reading the page)",
+            "chain": []
+          },
+          {
+            "at": 1.244,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 1.641,
+          "by_step": 4,
+          "chain": [
+            "the answer to GET /partner_autocomplete/static/lib/jsvat.js after 0.041 s",
+            "a task the page's own task posted",
+            "the answer to POST /web/dataset/call_kw/res.partner/autocomplete_by_field after 0.692 s",
+            "an animation frame"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "pointer",
+      "path": "Apps menu > Contacts > New > name > click e-mail > e-mail > click phone > digits > click Save",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 9,
+        "keystrokes": 67,
+        "clicks": 6,
+        "scrolls": 0,
+        "field_entries": 3,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 4.106,
+        "system_wait_seconds": 0.798,
+        "human_seconds": 38.41,
+        "human_plus_wait_seconds": 39.208,
+        "klm_operator_counts": {
+          "K": 67,
+          "P": 6,
+          "B": 12,
+          "H": 6,
+          "M": 7
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.023,
+          "took": 0.04,
+          "began": 0.001,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Contacts app",
+          "keystrokes": 0,
+          "at": 0.106,
+          "took": 0.037,
+          "began": 0.064,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "click",
+          "label": "New",
+          "keystrokes": 0,
+          "at": 0.607,
+          "took": 0.153,
+          "began": 0.25,
+          "screen": "/odoo/contacts",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 30,
+          "at": 3.045,
+          "took": 0.073,
+          "text": "Falcon Steel Trading LLC",
+          "same_field": false,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "click",
+          "label": "e-mail field",
+          "keystrokes": 0,
+          "at": 3.155,
+          "took": 0.041,
+          "began": 3.119,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "type",
+          "label": "e-mail",
+          "keystrokes": 26,
+          "at": 3.219,
+          "took": 0.066,
+          "text": "sales@falconsteel.example",
+          "same_field": true,
+          "screen": "/odoo/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 7,
+          "kind": "click",
+          "label": "phone field",
+          "keystrokes": 0,
+          "at": 3.321,
+          "took": 0.038,
+          "began": 3.285,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 8,
+          "kind": "type",
+          "label": "phone",
+          "keystrokes": 11,
+          "at": 3.375,
+          "took": 0.04,
+          "text": "97145550142",
+          "same_field": true,
+          "screen": "/odoo/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 9,
+          "kind": "click",
+          "label": "Save",
+          "keystrokes": 0,
+          "at": 3.64,
+          "took": 0.054,
+          "began": 3.598,
+          "screen": "/odoo/contacts/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Contacts loaded",
+          "at": 0.144,
+          "seconds": 0.105
+        },
+        {
+          "label": "new contact form, name focused",
+          "at": 0.76,
+          "seconds": 0.283
+        },
+        {
+          "label": "saved",
+          "at": 3.695,
+          "seconds": 0.108
+        },
+        {
+          "label": "the new record's thread loaded",
+          "at": 3.803,
+          "seconds": 0.105
+        },
+        {
+          "label": "the product still answering when run() returned (1 request)",
+          "at": 3.909,
+          "seconds": 0.197,
+          "settle": true
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "found": [
+            {
+              "id": 510722,
+              "name": "Falcon Steel Trading LLC",
+              "email": "sales@falconsteel.example",
+              "phone": "97145550142"
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.016,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.016,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "71bb9b6419252ad3",
+        "elements": 365
+      },
+      "screen_after_verify": {
+        "sha256": "71bb9b6419252ad3",
+        "elements": 365,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.017
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.partner/search_read": [
+            "result.0.id",
+            "result.0.name",
+            "result.0.email",
+            "result.0.phone",
+            "result"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.partner/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.partner/search_read [result.name, result.email, result.phone]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.partner/search_read": [
+            "result.0.name",
+            "result.0.email",
+            "result.0.phone"
+          ]
+        },
+        "end_state_gained": [
+          "Falcon Steel Trading LLC",
+          "sales@falconsteel.example",
+          "+971 4 555 0142"
+        ],
+        "writes_sent": [
+          "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+          "POST /web/dataset/call_kw/res.partner/web_save"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /web/dataset/call_kw/res.partner/autocomplete_by_field",
+            "at": 3.4216397819999838,
+            "by_step": 8,
+            "browser_record": {
+              "caused": true,
+              "by_step": 4,
+              "chain_seconds": 0.304,
+              "chain": [
+                "input of step 4",
+                "a timer of 0.25 s",
+                "the answer to GET /partner_autocomplete/static/lib/jsvat.js after 0.043 s",
+                "a task the page's own task posted"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.partner/web_save",
+            "at": 3.6936698009999818,
+            "by_step": 9,
+            "browser_record": {
+              "caused": true,
+              "by_step": 9,
+              "chain_seconds": 0.023,
+              "chain": [
+                "input of step 9",
+                "the answer to POST /web/dataset/call_kw/res.partner/onchange after 0.015 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 190,
+        "not_caused": 16,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.156,
+            "event": "ParseHTML",
+            "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 0.253,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.713,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 1.074,
+            "event": "ParseHTML",
+            "why": "the document /odoo/contacts/new, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 1.085,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 1.122,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 3.18,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 3.483,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task posted by a task no step caused: a DevTools command outside any step (the harness reading the page)",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 3.897,
+          "by_step": 9,
+          "chain": [
+            "an animation frame",
+            "an animation frame",
+            "a task the page's own task posted",
+            "a task that followed at once (a message or an observer)"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}

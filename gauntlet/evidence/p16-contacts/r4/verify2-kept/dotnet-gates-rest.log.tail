@@ -1,0 +1,40 @@
+  Passed Erp.Gates.Tests.SelfTests.MovingListsSelfTests.A_row_shown_to_the_value_of_company_Y_alone_is_caught_though_the_list_moves [8 ms]
+  Passed Erp.Gates.Tests.SelfTests.MovingListsSelfTests.A_window_that_slides_while_the_pair_is_asked_is_not_an_oracle [1 ms]
+  Passed Erp.Gates.Tests.SelfTests.MovingListsSelfTests.A_number_a_text_or_an_order_that_follows_the_side_is_caught [< 1 ms]
+  Passed Erp.Gates.Tests.SelfTests.MovingListsSelfTests.A_paging_number_is_a_window_not_a_marker_but_a_total_that_follows_the_side_is_still_caught [2 ms]
+  Passed Erp.Gates.Tests.SelfTests.MovingListsSelfTests.A_text_the_product_ships_to_every_tenant_is_not_a_marker_but_one_that_contains_it_is [< 1 ms]
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught [1 ms]
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.The_product_keys_are_the_running_apps_registrations [1 ms]
+  Passed Erp.Gates.Tests.Rules.ReportGateTests.Every_report_and_printable_list_renders_in_every_format_and_both_languages [4 s]
+  Passed Erp.Gates.Tests.Rules.ReportGateTests.Every_list_is_printable_and_every_report_is_well_formed [1 ms]
+  Passed Erp.Gates.Tests.SelfTests.ResponseTextSelfTests.Only_a_recent_instant_and_a_short_dated_text_are_scrubbed_as_the_print_stamp [< 1 ms]
+  Passed Erp.Gates.Tests.SelfTests.ResponseTextSelfTests.A_compressed_pdf_and_a_zipped_workbook_are_read_for_their_text [< 1 ms]
+  Passed Erp.Gates.Tests.SelfTests.ResponseTextSelfTests.Right_to_left_runs_are_also_given_in_logical_order [< 1 ms]
+  Passed Erp.Gates.Tests.SelfTests.SpillLogSelfTests.Records_written_by_many_threads_are_all_there_once [447 ms]
+  Passed Erp.Gates.Tests.SelfTests.SpillLogSelfTests.Every_record_comes_back_whole_and_in_order_from_any_position [309 ms]
+  Passed Erp.Gates.Tests.SelfTests.SpillLogSelfTests.A_text_written_for_every_record_is_read_back_as_one_string [3 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_device_key_inventory_finds_a_planted_kept_key [12 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.Every_use_of_a_carrier_that_outlives_the_document_is_reviewed [41 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.Every_piece_of_module_level_state_in_the_web_sources_is_reviewed [32 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_carrier_inventory_finds_the_planted_cookie_and_window_name [1 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_device_keys_kept_across_sign_out_are_exactly_the_reviewed_ones_and_hold_only_their_setting [2 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_inventory_finds_planted_module_state [1 ms]
+  Passed Erp.Gates.Tests.G2.G2ClientOriginTests.Granting_exactly_one_permission_opens_exactly_its_endpoints_from_every_client_address [4 m 11 s]
+  Passed Erp.Gates.Tests.SelfTests.ReportPrintSelfTests.The_report_data_check_prints_with_every_documented_parameter_and_catches_what_only_a_searched_or_detailed_print_names [28 s]
+  Passed Erp.Gates.Tests.SelfTests.ReportPrintSelfTests.The_report_data_check_prints_documented_values_together_and_catches_what_only_a_saved_view_or_a_pair_names [27 s]
+  Passed Erp.Gates.Tests.SelfTests.ReportPrintSelfTests.The_report_data_check_catches_exports_beyond_their_document_and_list_prints_beyond_their_list [24 s]
+  Passed Erp.Gates.Tests.G2.G2ReportDataTests.Every_report_prints_only_data_its_permissions_show_elsewhere [9 m 51 s]
+  Passed Erp.Gates.Tests.Infrastructure.RequestCostTests.A_signed_in_request_sends_no_more_statements_than_its_ceiling_and_its_cost_is_recorded [4 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.Every_body_the_shell_sends_to_its_own_write_is_judged [910 ms]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.What_the_shell_is_answered_never_depends_on_the_other_tenant_cookie_values_and_times_included [8 m 33 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.The_shell_answers_check_catches_counts_in_cookies_and_other_tenants_times_in_headers [1 m 8 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.The_shell_answers_check_catches_a_field_left_out_filled_from_another_tenant [1 m 40 s]
+[xUnit.net 00:38:19.99]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.Every_endpoint_the_shell_calls_is_judged [2 ms]
+Results File: /out/trx/gates-rest_net10.0_20261207050036.trx
+
+Test Run Successful.
+Total tests: 330
+     Passed: 330
+ Total time: 38.3495 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

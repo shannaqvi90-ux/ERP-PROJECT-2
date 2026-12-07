@@ -1,0 +1,6 @@
+first sign-in 200 
+plan 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"active","source":"operator","modules":[],"limits":[{"limit":"users","max":50,"used":1},{"limit":"storage","max":53687091200,"used":0}],"licence":null,"retentionUntil":null}
+created 49 refused at {"i":50,"status":403,"text":"{\"type\":\"urn:erp:problem:plan.limit.users\",\"title\":\"Your plan allows 50 active users and the workspace has 50. Deactivate a user or ask your administrator to change the plan.\",\"status\":403,\"code\":\"plan.limit.users\",\"traceId\":\"00-fba566573185e42c6f4106bff771f5f5-943b93bb7995cdaf-00\"}"}
+refusal in Arabic 403 {"type":"urn:erp:problem:plan.limit.users","title":"Your plan allows 50 active users and the workspace has 50. Deactivate a user or ask your administrator to change the plan.","status":403,"code":"plan.limit.users","traceId":"00-c7e66bbddca0614b2b862553d8c32daf-5724d9bd96f87549-00"}
+x1 exists? 200 {"items":[],"total":0,"next":null,"groups":null,"ranked":false}
+plan after 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"active","source":"operator","modules":[],"limits":[{"limit":"users","max":50,"used":50},{"limit":"storage","max":53687091200,"used":0}],"licence":null,"retentionUntil":null}

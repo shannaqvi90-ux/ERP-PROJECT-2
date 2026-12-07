@@ -1,0 +1,25 @@
+x.svg 415 This kind of file is not accepted. Attach a PDF, an image (PNG, JPEG, GIF, WebP) 
+x.html 415 This kind of file is not accepted. Attach a PDF, an image (PNG, JPEG, GIF, WebP) 
+x.txt 201 x.txt text/plain; charset=utf-8
+  inline 200 text/plain; charset=utf-8 attachment; filename=x.txt; filename*=UTF-8''x.txt nosniff
+x.csv 201 x.csv text/csv; charset=utf-8
+  inline 200 text/csv; charset=utf-8 attachment; filename=x.csv; filename*=UTF-8''x.csv nosniff
+x.xlsx 415 The file's content does not match its kind. Check that it is not damaged. 
+x.docx 415 The file's content does not match its kind. Check that it is not damaged. 
+فاتورة ضريبية.pdf 201 فاتورة ضريبية.pdf application/pdf
+  inline 200 application/pdf inline; filename="______ ______.pdf"; filename*=UTF-8''%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B6%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9.pdf nosniff
+x.PDF 201 x.PDF application/pdf
+  inline 200 application/pdf inline; filename=x.PDF; filename*=UTF-8''x.PDF nosniff
+x.eml 201 x.eml message/rfc822
+  inline 200 message/rfc822 attachment; filename=x.eml; filename*=UTF-8''x.eml nosniff
+x.msg 201 x.msg application/vnd.ms-outlook
+  inline 200 application/vnd.ms-outlook attachment; filename=x.msg; filename*=UTF-8''x.msg nosniff
+x.zip 415 The file's content does not match its kind. Check that it is not damaged. 
+json traversal 201 x.txt
+viewer list 200 canChange false
+viewer upload 403
+viewer delete 403
+noaccess list 403
+noaccess content 403
+anonymous content 401
+limits 250 20971520 pdf,png,jpg,jpeg,gif,webp,tif,tiff,heic,heif,txt,csv,doc,xls,ppt,docx,xlsx,pptx,zip,eml,msg

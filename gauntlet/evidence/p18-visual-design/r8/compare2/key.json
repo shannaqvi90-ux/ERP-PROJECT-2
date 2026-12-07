@@ -1,0 +1,128 @@
+{
+  "shots": {
+    "b919ca866baa4caf.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T064820-e744"
+    },
+    "577ccd81c8875919.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T064820-e744"
+    },
+    "a2da8a9a9500e762.jpg": {
+      "product": "odoo",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T064820-e744"
+    },
+    "5084c914e09c5a64.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261207T064918-3e6b"
+    },
+    "a52fff1854c73e01.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261207T064918-3e6b"
+    },
+    "4aa2ce345a8cc063.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261207T064918-3e6b"
+    },
+    "9f0044894b7ab890.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "start",
+      "run_id": "find-user-20261207T065030-7297"
+    },
+    "8f2f9930f8058c39.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "result list",
+      "run_id": "find-user-20261207T065030-7297"
+    },
+    "91ae09513d475330.jpg": {
+      "product": "odoo",
+      "task": "find-user",
+      "moment": "done",
+      "run_id": "find-user-20261207T065030-7297"
+    },
+    "a7ee381efe9843df.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "start",
+      "run_id": "find-user-20261207T065400-ff8e"
+    },
+    "e451c0a06eff8340.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "result list",
+      "run_id": "find-user-20261207T065400-ff8e"
+    },
+    "f674e75cbee0be11.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "done",
+      "run_id": "find-user-20261207T065400-ff8e"
+    },
+    "d284e13d30895687.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261207T065630-fadc"
+    },
+    "e1ee6fa662febd63.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261207T065630-fadc"
+    },
+    "58510deee5ebb41b.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261207T065655-01ba"
+    },
+    "2371f5a20bbd8c25.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261207T065655-01ba"
+    }
+  },
+  "run_order": {
+    "find-record": [
+      "odoo",
+      "ours"
+    ],
+    "find-user": [
+      "odoo",
+      "ours"
+    ],
+    "attach-file": [
+      "odoo",
+      "ours"
+    ]
+  },
+  "letters": {
+    "find-record": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "find-user": {
+      "ours": "A",
+      "odoo": "B"
+    },
+    "attach-file": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

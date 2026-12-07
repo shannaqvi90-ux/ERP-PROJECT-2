@@ -1,0 +1,1006 @@
+{
+  "schema": 1,
+  "run_id": "create-contact-20261207T012119-c9c4",
+  "instrument": 12,
+  "task": "create-contact",
+  "task_title": "Create a contact",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Create the contact \"Falcon Steel Trading LLC\" with the e-mail sales@falconsteel.example and the phone number +971 4 555 0142.",
+  "done_when": "The contact is saved; the back end holds it with that e-mail and phone number.",
+  "started_at": "2026-12-07T01:21:19.329Z",
+  "finished_at": "2026-12-07T01:21:41.212Z",
+  "environment": {
+    "base_url": "http://localhost:21670",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 8,
+    "keystrokes": 70,
+    "clicks": 3,
+    "scrolls": 0,
+    "field_entries": 3,
+    "key_chords": 2,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 1.509,
+    "system_wait_seconds": 0.303,
+    "human_seconds": 32.25,
+    "human_plus_wait_seconds": 32.553,
+    "klm_operator_counts": {
+      "K": 70,
+      "P": 3,
+      "B": 6,
+      "H": 5,
+      "M": 5
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "Contacts (navigation)",
+      "keystrokes": 0,
+      "at": 0.037,
+      "took": 0.095,
+      "began": 0.001,
+      "screen": "/",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "key",
+      "label": "New contact (Alt+N)",
+      "keystrokes": 2,
+      "at": 0.255,
+      "took": 0.067,
+      "chord": "Alt+n",
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "type",
+      "label": "name",
+      "keystrokes": 30,
+      "at": 0.387,
+      "took": 0.244,
+      "text": "Falcon Steel Trading LLC",
+      "same_field": false,
+      "screen": "/contacts/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "e-mail field",
+      "keystrokes": 0,
+      "at": 0.667,
+      "took": 0.035,
+      "began": 0.632,
+      "screen": "/contacts/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "type",
+      "label": "e-mail",
+      "keystrokes": 26,
+      "at": 0.711,
+      "took": 0.217,
+      "text": "sales@falconsteel.example",
+      "same_field": true,
+      "screen": "/contacts/contacts/new",
+      "chain": true
+    },
+    {
+      "n": 6,
+      "kind": "click",
+      "label": "phone field",
+      "keystrokes": 0,
+      "at": 0.966,
+      "took": 0.038,
+      "began": 0.929,
+      "screen": "/contacts/contacts/new",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "type",
+      "label": "phone",
+      "keystrokes": 11,
+      "at": 1.014,
+      "took": 0.093,
+      "text": "97145550142",
+      "same_field": true,
+      "screen": "/contacts/contacts/new",
+      "chain": true
+    },
+    {
+      "n": 8,
+      "kind": "key",
+      "label": "Save (key)",
+      "keystrokes": 1,
+      "at": 1.359,
+      "took": 0.012,
+      "chord": "Enter",
+      "screen": "/contacts/contacts/new",
+      "chain": true
+    }
+  ],
+  "waits": [
+    {
+      "label": "contacts list",
+      "at": 0.133,
+      "seconds": 0.121
+    },
+    {
+      "label": "new contact form, name focused",
+      "at": 0.323,
+      "seconds": 0.063
+    },
+    {
+      "label": "saved",
+      "at": 1.375,
+      "seconds": 0.119
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "84abec8aeb88fa8d.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/84abec8aeb88fa8d.jpg"
+    },
+    {
+      "moment": "contact filled in",
+      "file": "3b8ce5bb507566d6.jpg",
+      "at": 1.107,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/3b8ce5bb507566d6.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "77a7594380c97cd1.jpg",
+      "at": 1.509,
+      "path": "../../evidence-staging/p16-contacts/r4/compare/blind/shots/77a7594380c97cd1.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "found": [
+        {
+          "id": "01a24e17-6127-7f8b-b4cf-ba191c72a005",
+          "kind": "organisation",
+          "code": "CT-950002",
+          "nameEn": "Falcon Steel Trading LLC",
+          "nameAr": "",
+          "organisationId": null,
+          "organisationName": null,
+          "organisationNameAr": null,
+          "jobTitle": null,
+          "email": "sales@falconsteel.example",
+          "mobile": null,
+          "phone": "+971 4 555 0142",
+          "city": null,
+          "emirate": null,
+          "country": "AE",
+          "tags": null,
+          "taxRegistrationNumber": null,
+          "defaultCurrency": "AED",
+          "creditLimit": null,
+          "creditLimitCurrency": null,
+          "isActive": true,
+          "createdAt": "2026-12-07T01:21:24.839263+00:00",
+          "updatedAt": "2026-12-07T01:21:24.839263+00:00",
+          "version": 1495463256
+        }
+      ]
+    }
+  },
+  "path_notes": "keyboard: Contacts > Alt+N > name > click e-mail > e-mail > click phone > digits > Enter | pointer: Contacts > New contact > name > click e-mail > e-mail > click phone > digits > Save",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/create-contact.mjs",
+    "sha256": "9024e31bbd67ad7ac4a76e7db7e47ae59411b019329b01f3585381e5e559048b"
+  },
+  "task_notes": "Set-up removes (Odoo) or renames and archives (ours: contacts are never deleted) any earlier copy, so no duplicate warning differs between runs.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/",
+    "query": "",
+    "fragment": "",
+    "fields": 0,
+    "filled": [],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.03,
+      "verified": true
+    },
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.022,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 2,
+    "first": [
+      "GET /api/audit/records/01a24e17-6127-7f8b-b4cf-ba191c72a005 (fetch)",
+      "GET /api/contacts/contacts (fetch)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "54a2b2c2f6d47de7",
+    "elements": 1180
+  },
+  "screen_after_verify": {
+    "sha256": "54a2b2c2f6d47de7",
+    "elements": 1180,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.003,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.028
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 1,
+    "read_both_times": 1,
+    "read_before": [
+      "GET /api/contacts/contacts"
+    ],
+    "read_after": [
+      "GET /api/contacts/contacts"
+    ],
+    "changed": [
+      "GET /api/contacts/contacts"
+    ],
+    "changed_parts": {
+      "GET /api/contacts/contacts": [
+        "items.0.id",
+        "items.0.kind",
+        "items.0.code",
+        "items.0.nameEn",
+        "items.0.nameAr",
+        "items.0.organisationId",
+        "items.0.organisationName",
+        "items.0.organisationNameAr"
+      ]
+    },
+    "gained_entered_value": [
+      "GET /api/contacts/contacts"
+    ],
+    "end_state": [
+      "GET /api/contacts/contacts [items.nameEn, items.email, items.phone]"
+    ],
+    "end_state_changed": {
+      "GET /api/contacts/contacts": [
+        "items.0.nameEn",
+        "items.0.email",
+        "items.0.phone"
+      ]
+    },
+    "end_state_gained": [
+      "Falcon Steel Trading LLC",
+      "sales@falconsteel.example",
+      "+971 4 555 0142"
+    ],
+    "writes_sent": [
+      "POST /api/contacts/contacts"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /api/contacts/contacts",
+        "at": 1.3707265589999988,
+        "by_step": 8,
+        "browser_record": {
+          "caused": true,
+          "by_step": 8,
+          "chain_seconds": 0.001,
+          "chain": [
+            "input of step 8"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 82,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 1.517,
+      "by_step": 8,
+      "chain": [
+        "a task the page's own task posted",
+        "a task the page's own task posted",
+        "a task the page's own task posted",
+        "a task the page's own task posted"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "keyboard",
+  "best_path_per_metric": {
+    "steps": "keyboard",
+    "keystrokes": "pointer",
+    "machine_seconds": "keyboard",
+    "human_seconds": "keyboard",
+    "human_plus_wait_seconds": "keyboard"
+  },
+  "counts_path": "keyboard",
+  "variants": [
+    {
+      "id": "keyboard",
+      "path": "Contacts > Alt+N > name > click e-mail > e-mail > click phone > digits > Enter",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 8,
+        "keystrokes": 70,
+        "clicks": 3,
+        "scrolls": 0,
+        "field_entries": 3,
+        "key_chords": 2,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 1.509,
+        "system_wait_seconds": 0.303,
+        "human_seconds": 32.25,
+        "human_plus_wait_seconds": 32.553,
+        "klm_operator_counts": {
+          "K": 70,
+          "P": 3,
+          "B": 6,
+          "H": 5,
+          "M": 5
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "Contacts (navigation)",
+          "keystrokes": 0,
+          "at": 0.037,
+          "took": 0.095,
+          "began": 0.001,
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "key",
+          "label": "New contact (Alt+N)",
+          "keystrokes": 2,
+          "at": 0.255,
+          "took": 0.067,
+          "chord": "Alt+n",
+          "screen": "/contacts/contacts",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 30,
+          "at": 0.387,
+          "took": 0.244,
+          "text": "Falcon Steel Trading LLC",
+          "same_field": false,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "click",
+          "label": "e-mail field",
+          "keystrokes": 0,
+          "at": 0.667,
+          "took": 0.035,
+          "began": 0.632,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "type",
+          "label": "e-mail",
+          "keystrokes": 26,
+          "at": 0.711,
+          "took": 0.217,
+          "text": "sales@falconsteel.example",
+          "same_field": true,
+          "screen": "/contacts/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 6,
+          "kind": "click",
+          "label": "phone field",
+          "keystrokes": 0,
+          "at": 0.966,
+          "took": 0.038,
+          "began": 0.929,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "type",
+          "label": "phone",
+          "keystrokes": 11,
+          "at": 1.014,
+          "took": 0.093,
+          "text": "97145550142",
+          "same_field": true,
+          "screen": "/contacts/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 8,
+          "kind": "key",
+          "label": "Save (key)",
+          "keystrokes": 1,
+          "at": 1.359,
+          "took": 0.012,
+          "chord": "Enter",
+          "screen": "/contacts/contacts/new",
+          "chain": true
+        }
+      ],
+      "waits": [
+        {
+          "label": "contacts list",
+          "at": 0.133,
+          "seconds": 0.121
+        },
+        {
+          "label": "new contact form, name focused",
+          "at": 0.323,
+          "seconds": 0.063
+        },
+        {
+          "label": "saved",
+          "at": 1.375,
+          "seconds": 0.119
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "found": [
+            {
+              "id": "01a24e17-6127-7f8b-b4cf-ba191c72a005",
+              "kind": "organisation",
+              "code": "CT-950002",
+              "nameEn": "Falcon Steel Trading LLC",
+              "nameAr": "",
+              "organisationId": null,
+              "organisationName": null,
+              "organisationNameAr": null,
+              "jobTitle": null,
+              "email": "sales@falconsteel.example",
+              "mobile": null,
+              "phone": "+971 4 555 0142",
+              "city": null,
+              "emirate": null,
+              "country": "AE",
+              "tags": null,
+              "taxRegistrationNumber": null,
+              "defaultCurrency": "AED",
+              "creditLimit": null,
+              "creditLimitCurrency": null,
+              "isActive": true,
+              "createdAt": "2026-12-07T01:21:24.839263+00:00",
+              "updatedAt": "2026-12-07T01:21:24.839263+00:00",
+              "version": 1495463256
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/",
+        "query": "",
+        "fragment": "",
+        "fields": 0,
+        "filled": [],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.03,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.022,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 2,
+        "first": [
+          "GET /api/audit/records/01a24e17-6127-7f8b-b4cf-ba191c72a005 (fetch)",
+          "GET /api/contacts/contacts (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "54a2b2c2f6d47de7",
+        "elements": 1180
+      },
+      "screen_after_verify": {
+        "sha256": "54a2b2c2f6d47de7",
+        "elements": 1180,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.028
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "GET /api/contacts/contacts"
+        ],
+        "read_after": [
+          "GET /api/contacts/contacts"
+        ],
+        "changed": [
+          "GET /api/contacts/contacts"
+        ],
+        "changed_parts": {
+          "GET /api/contacts/contacts": [
+            "items.0.id",
+            "items.0.kind",
+            "items.0.code",
+            "items.0.nameEn",
+            "items.0.nameAr",
+            "items.0.organisationId",
+            "items.0.organisationName",
+            "items.0.organisationNameAr"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/contacts/contacts"
+        ],
+        "end_state": [
+          "GET /api/contacts/contacts [items.nameEn, items.email, items.phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/contacts/contacts": [
+            "items.0.nameEn",
+            "items.0.email",
+            "items.0.phone"
+          ]
+        },
+        "end_state_gained": [
+          "Falcon Steel Trading LLC",
+          "sales@falconsteel.example",
+          "+971 4 555 0142"
+        ],
+        "writes_sent": [
+          "POST /api/contacts/contacts"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /api/contacts/contacts",
+            "at": 1.3707265589999988,
+            "by_step": 8,
+            "browser_record": {
+              "caused": true,
+              "by_step": 8,
+              "chain_seconds": 0.001,
+              "chain": [
+                "input of step 8"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 82,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 1.517,
+          "by_step": 8,
+          "chain": [
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "pointer",
+      "path": "Contacts > New contact > name > click e-mail > e-mail > click phone > digits > Save",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 8,
+        "keystrokes": 67,
+        "clicks": 5,
+        "scrolls": 0,
+        "field_entries": 3,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 1.575,
+        "system_wait_seconds": 0.278,
+        "human_seconds": 35.76,
+        "human_plus_wait_seconds": 36.038,
+        "klm_operator_counts": {
+          "K": 67,
+          "P": 5,
+          "B": 10,
+          "H": 6,
+          "M": 6
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "Contacts (navigation)",
+          "keystrokes": 0,
+          "at": 0.019,
+          "took": 0.076,
+          "began": 0.001,
+          "screen": "/",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "New contact",
+          "keystrokes": 0,
+          "at": 0.253,
+          "took": 0.088,
+          "began": 0.214,
+          "screen": "/contacts/contacts",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 30,
+          "at": 0.417,
+          "took": 0.216,
+          "text": "Falcon Steel Trading LLC",
+          "same_field": false,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "click",
+          "label": "e-mail field",
+          "keystrokes": 0,
+          "at": 0.668,
+          "took": 0.036,
+          "began": 0.634,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "type",
+          "label": "e-mail",
+          "keystrokes": 26,
+          "at": 0.713,
+          "took": 0.212,
+          "text": "sales@falconsteel.example",
+          "same_field": true,
+          "screen": "/contacts/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 6,
+          "kind": "click",
+          "label": "phone field",
+          "keystrokes": 0,
+          "at": 0.967,
+          "took": 0.038,
+          "began": 0.925,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "type",
+          "label": "phone",
+          "keystrokes": 11,
+          "at": 1.015,
+          "took": 0.098,
+          "text": "97145550142",
+          "same_field": true,
+          "screen": "/contacts/contacts/new",
+          "chain": true
+        },
+        {
+          "n": 8,
+          "kind": "click",
+          "label": "Save",
+          "keystrokes": 0,
+          "at": 1.402,
+          "took": 0.049,
+          "began": 1.361,
+          "screen": "/contacts/contacts/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "contacts list",
+          "at": 0.096,
+          "seconds": 0.117
+        },
+        {
+          "label": "new contact form, name focused",
+          "at": 0.341,
+          "seconds": 0.053
+        },
+        {
+          "label": "saved",
+          "at": 1.452,
+          "seconds": 0.108
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "found": [
+            {
+              "id": "01a24e17-8bf1-713b-9b21-a3d9b38b6759",
+              "kind": "organisation",
+              "code": "CT-950003",
+              "nameEn": "Falcon Steel Trading LLC",
+              "nameAr": "",
+              "organisationId": null,
+              "organisationName": null,
+              "organisationNameAr": null,
+              "jobTitle": null,
+              "email": "sales@falconsteel.example",
+              "mobile": null,
+              "phone": "+971 4 555 0142",
+              "city": null,
+              "emirate": null,
+              "country": "AE",
+              "tags": null,
+              "taxRegistrationNumber": null,
+              "defaultCurrency": "AED",
+              "creditLimit": null,
+              "creditLimitCurrency": null,
+              "isActive": true,
+              "createdAt": "2026-12-07T01:21:35.795912+00:00",
+              "updatedAt": "2026-12-07T01:21:35.795912+00:00",
+              "version": 2791010953
+            }
+          ]
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/",
+        "query": "",
+        "fragment": "",
+        "fields": 0,
+        "filled": [],
+        "focused": {
+          "tag": "main",
+          "type": null,
+          "name": "main",
+          "password": false,
+          "value_length": 0,
+          "value": ""
+        },
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.021,
+          "verified": true
+        },
+        {
+          "requests": 2,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.018,
+          "verified": true,
+          "gap_seconds": 1.1
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 1,
+        "first": [
+          "GET /api/contacts/contacts (fetch)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "3489f27354b5d491",
+        "elements": 1184
+      },
+      "screen_after_verify": {
+        "sha256": "3489f27354b5d491",
+        "elements": 1184,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.002,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.019
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 1,
+        "read_both_times": 1,
+        "read_before": [
+          "GET /api/contacts/contacts"
+        ],
+        "read_after": [
+          "GET /api/contacts/contacts"
+        ],
+        "changed": [
+          "GET /api/contacts/contacts"
+        ],
+        "changed_parts": {
+          "GET /api/contacts/contacts": [
+            "items.0.id",
+            "items.0.kind",
+            "items.0.code",
+            "items.0.nameEn",
+            "items.0.nameAr",
+            "items.0.organisationId",
+            "items.0.organisationName",
+            "items.0.organisationNameAr"
+          ]
+        },
+        "gained_entered_value": [
+          "GET /api/contacts/contacts"
+        ],
+        "end_state": [
+          "GET /api/contacts/contacts [items.nameEn, items.email, items.phone]"
+        ],
+        "end_state_changed": {
+          "GET /api/contacts/contacts": [
+            "items.0.nameEn",
+            "items.0.email",
+            "items.0.phone"
+          ]
+        },
+        "end_state_gained": [
+          "Falcon Steel Trading LLC",
+          "sales@falconsteel.example",
+          "+971 4 555 0142"
+        ],
+        "writes_sent": [
+          "POST /api/contacts/contacts"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /api/contacts/contacts",
+            "at": 1.4466136289999996,
+            "by_step": 8,
+            "browser_record": {
+              "caused": true,
+              "by_step": 8,
+              "chain_seconds": 0.004,
+              "chain": [
+                "input of step 8"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 95,
+        "not_caused": 0,
+        "enforced": true,
+        "not_caused_first": [],
+        "last_caused": {
+          "at": 1.584,
+          "by_step": 8,
+          "chain": [
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}

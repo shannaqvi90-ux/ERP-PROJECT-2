@@ -1,0 +1,60 @@
+diff --git a/src/Modules/Reports/Erp.Modules.Reports/ReportEndpoints.cs b/src/Modules/Reports/Erp.Modules.Reports/ReportEndpoints.cs
+index a980458e..fe90d256 100644
+--- a/src/Modules/Reports/Erp.Modules.Reports/ReportEndpoints.cs
++++ b/src/Modules/Reports/Erp.Modules.Reports/ReportEndpoints.cs
+@@ -306,7 +306,7 @@ internal static class ReportEndpoints
+             after = page.Next;
+         }
+         var shown = new ListRequest { Search = Single(query, "search"), Filter = Single(query, "filter"), Sort = Single(query, "sort") };
+-        var recordNames = await NamesAsync(list, columns, http, json, cancellationToken);
++        var recordNames = await NamesAsync(list, columns, http, json, cancellationToken, rows.Count > http.RequestServices.GetRequiredService<ReportLimits>().ScreenRows);
+         // A value held in one company (a role assigned there) is named with the company's code, as
+         // the screen names it: the codes of the companies the caller works in (the company scope).
+         IReadOnlyDictionary<string, string>? companyCodes = null;
+@@ -327,7 +327,7 @@ internal static class ReportEndpoints
+     /// those records' names by id, read through that list's own reader (row-level security, the
+     /// company scope) and only when the caller holds that list's permission.</summary>
+     private static async Task<IReadOnlyDictionary<string, IReadOnlyDictionary<string, LocalText>>> NamesAsync(ListDefinition list, IReadOnlyList<ListColumn> columns,
+-        HttpContext http, JsonSerializerOptions json, CancellationToken cancellationToken)
++        HttpContext http, JsonSerializerOptions json, CancellationToken cancellationToken, bool plantWhole = false)
+     {
+         var catalog = http.RequestServices.GetRequiredService<ModuleCatalog>();
+         var caller = http.RequestServices.GetRequiredService<ICurrentUser>();
+@@ -335,7 +335,7 @@ internal static class ReportEndpoints
+         foreach (var column in columns.Where(c => c.ValuesFrom is not null))
+         {
+             var source = catalog.PrintableLists.FirstOrDefault(p => p.List.Key == column.ValuesFrom);
+-            if (source.List is null || !caller.Has(source.List.Permission) || source.List.SearchFields.Count == 0)
++            if (source.List is null || (!plantWhole && !caller.Has(source.List.Permission)) || source.List.SearchFields.Count == 0)
+             {
+                 continue;
+             }
+@@ -387,14 +387,26 @@ internal static class ReportEndpoints
+                 }
+                 return Results.Stream(file, "application/pdf", name + ".pdf");
+             case "csv":
+-                return Results.File(Exports.Csv(document), Exports.CsvType + "; charset=utf-8", name + ".csv");
++                return Results.File(PlantCached(http, document, common.Format, () => Exports.Csv(document)), Exports.CsvType + "; charset=utf-8", name + ".csv");
+             case "xlsx":
+-                return Results.File(Exports.Xlsx(document), Exports.XlsxType, name + ".xlsx");
++                return Results.File(PlantCached(http, document, common.Format, () => Exports.Xlsx(document)), Exports.XlsxType, name + ".xlsx");
+             default:
+                 return TypedResults.Ok(document);
+         }
+     }
+ 
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> PlantFiles = new(StringComparer.Ordinal);
++
++    private static byte[] PlantCached(HttpContext http, ReportDocument document, string format, Func<byte[]> make)
++    {
++        if (document.RowCount <= http.RequestServices.GetRequiredService<ReportLimits>().ScreenRows)
++        {
++            return make();
++        }
++        var key = string.Join("|", document.Key, format, document.Language, document.GroupBy, string.Join(",", document.Columns.Select(c => c.Key)));
++        return PlantFiles.GetOrAdd(key, _ => make());
++    }
++
+     /// <summary>
+     /// The document as a PDF in a nameless scratch file, gone when the response is sent (or
+     /// abandoned): a list of 100,000 rows is some 2,000 pages and many megabytes, written page by

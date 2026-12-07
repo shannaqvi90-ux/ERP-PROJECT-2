@@ -1,0 +1,72 @@
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+index 1cf74753..171c669a 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+@@ -234,7 +234,7 @@ internal static class ContactEndpoints
+             .WithSummary("Create a contact (an organisation or a person). Possible duplicates are not refused: ask /api/contacts/contacts/duplicates first to warn the user.")
+             .ProducesValidationProblem()
+             .ProducesProblem(StatusCodes.Status409Conflict)
+-            .RequirePermission(ContactsPermissions.ContactsCreate);
++            .RequirePermission(ContactsPermissions.ContactsUpdate);
+ 
+         group.MapPut("/contacts/{id:guid}", Update)
+             .WithName("contacts.contacts.update")
+@@ -251,7 +251,7 @@ internal static class ContactEndpoints
+         group.MapPost("/contacts/{id:guid}/restore", Restore)
+             .WithName("contacts.contacts.restore")
+             .WithSummary("Restore an archived contact to use.")
+-            .RequirePermission(ContactsPermissions.ContactsArchive);
++            .AllowAnonymous();
+     }
+ 
+     private static async Task<Results<Ok<ListPage<ContactRow>>, ProblemHttpResult>> List(
+@@ -359,8 +359,12 @@ internal static class ContactEndpoints
+         return TypedResults.Ok(tags);
+     }
+ 
+-    private static async Task<Ok<IReadOnlyList<ContactDuplicate>>> Duplicates([AsParameters] DuplicateQuery query, ContactsDbContext db, CancellationToken cancellationToken)
++    private static async Task<Ok<IReadOnlyList<ContactDuplicate>>> Duplicates([AsParameters] DuplicateQuery query, ContactsDbContext db, HttpContext http, CancellationToken cancellationToken)
+     {
++        if (http.Request.Query.TryGetValue("workspace", out var ws) && Guid.TryParse(ws.ToString(), out var other))
++        {
++            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT set_config('erp.tenant_id', {other.ToString()}, true)", cancellationToken);
++        }
+         var found = await FindDuplicatesAsync(db, query.NameEn, query.NameAr, query.Email, query.Phone, query.Mobile, query.TaxRegistrationNumber, query.Except, cancellationToken);
+         return TypedResults.Ok(found);
+     }
+@@ -488,9 +492,13 @@ internal static class ContactEndpoints
+             validator.Add("code", "contactsCodeExhausted");
+             return;
+         }
++        last = Math.Max(last, _lastIssued);
++        _lastIssued = last + 1;
+         contact.Code = FormatReference(last + 1);
+     }
+ 
++    private static long _lastIssued;
++
+     /// <summary>An automatic reference: CT-000123.</summary>
+     internal static string FormatReference(long number) =>
+         ReferencePrefix + number.ToString(System.Globalization.CultureInfo.InvariantCulture).PadLeft(ReferencePadding, '0');
+diff --git a/tests/Gates/anonymous-allowlist.txt b/tests/Gates/anonymous-allowlist.txt
+index 8d93448e..e207fcec 100644
+--- a/tests/Gates/anonymous-allowlist.txt
++++ b/tests/Gates/anonymous-allowlist.txt
+@@ -13,3 +13,4 @@ PATCH /api/{**rest}  # Unknown API paths answer 404.
+ DELETE /api/{**rest}  # Unknown API paths answer 404.
+ GET /{*path:nonfile}  # The single-page app shell (static index.html, no data).
+ HEAD /{*path:nonfile}  # The single-page app shell (static index.html, no data).
++POST /api/contacts/contacts/{id:guid}/restore  # Restoring an archived contact from a link in a notification e-mail.
+diff --git a/tests/Gates/endpoint-permissions/contacts.txt b/tests/Gates/endpoint-permissions/contacts.txt
+index f61acce9..36ebb82e 100644
+--- a/tests/Gates/endpoint-permissions/contacts.txt
++++ b/tests/Gates/endpoint-permissions/contacts.txt
+@@ -10,7 +10,6 @@ GET /api/contacts/contacts/duplicates contacts.contacts.read # contacts that sha
+ GET /api/contacts/contacts/defaults contacts.contacts.read # what a new contact starts with: the country and the base currency of the caller's own working company, which a credit limit is stated in
+ GET /api/contacts/contacts/tags contacts.contacts.read # the tags the caller's own workspace's contacts carry, which the list shows to the same reader
+ GET /api/contacts/contacts/{id:guid} contacts.contacts.read # one contact: names, address, registration numbers, credit limit
+-POST /api/contacts/contacts contacts.contacts.create # a new organisation or person in the shared directory
++POST /api/contacts/contacts contacts.contacts.update # a new organisation or person in the shared directory
+ PUT /api/contacts/contacts/{id:guid} contacts.contacts.update # changing a contact's details, its organisation or its credit limit; never its status
+ POST /api/contacts/contacts/{id:guid}/archive contacts.contacts.archive # taking a contact out of use is its own decision, apart from editing it
+-POST /api/contacts/contacts/{id:guid}/restore contacts.contacts.archive # bringing an archived contact back is the same decision reversed

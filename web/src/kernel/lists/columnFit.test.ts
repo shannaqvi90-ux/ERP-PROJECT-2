@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shownColumns } from "./columnFit";
+import { fitColumns, shownColumns } from "./columnFit";
 
 describe("columns shown beside an open record", () => {
   const minimums = [140, 140, 110, 95, 140, 100]; // name, e-mail, language, status, last sign-in, roles
@@ -24,5 +24,30 @@ describe("columns shown beside an open record", () => {
     expect(shownColumns(minimums, 100, 32, 42)).toBe(1);
     expect(shownColumns(minimums, 0, 32, 42)).toBe(6);
     expect(shownColumns([], 500, 32, 42)).toBe(0);
+  });
+});
+
+describe("columns fitted to the frame without a record open", () => {
+  it("keeps the minimums when they fit, or when the frame is not laid out", () => {
+    expect(fitColumns([10, 6.5, 9], [5, 4, 6], 40)).toEqual([10, 6.5, 9]);
+    expect(fitColumns([10, 6.5, 9], [5, 4, 6], 0)).toEqual([10, 6.5, 9]);
+  });
+
+  it("takes the same part of every column's guess, just enough to fit, never under a column's need", () => {
+    // Guesses over needs: 5 + 2.5 + 3 = 10.5; 3.5rem too wide, so each column keeps 7/10.5 of its guess.
+    const fitted = fitColumns([10, 6.5, 9], [5, 4, 6], 22);
+    expect(fitted.reduce((s, m) => s + m, 0)).toBeLessThanOrEqual(22);
+    expect(fitted.reduce((s, m) => s + m, 0)).toBeGreaterThan(21.9);
+    fitted.forEach((m, i) => expect(m).toBeGreaterThanOrEqual([5, 4, 6][i]!));
+    // A one-digit number column gives up its guess as the text columns do.
+    expect(fitted[1]).toBeLessThan(6.5);
+  });
+
+  it("keeps every column's need when even the needs do not fit (the list then scrolls)", () => {
+    expect(fitColumns([10, 6.5, 9], [5, 4, 6], 12)).toEqual([5, 4, 6]);
+  });
+
+  it("never widens a column past its minimum when its need is larger", () => {
+    expect(fitColumns([10, 6.5], [12, 4], 15)).toEqual([10, 5]);
   });
 });

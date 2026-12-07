@@ -1,0 +1,8 @@
+# Reviewed endpoint-to-permission map of the demo module (G2), the small switchable module that
+# shows the module switch end to end (p17). Every endpoint whose route starts with a "prefix" below
+# must be listed here with exactly the permission it declares, and every line must match an
+# endpoint: the reason after # says why that permission, and no broader one, guards the endpoint.
+prefix /api/demo/
+
+GET /api/demo/notes demo.notes.read # the team's latest notes: reading them
+POST /api/demo/notes demo.notes.create # writing a note: a write, so its own permission apart from reading

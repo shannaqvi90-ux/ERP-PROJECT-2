@@ -1,0 +1,17 @@
+postgres|t|t
+erp_owner|f|f
+erp_app|f|f
+erp_worker|f|f
+erp_auth|f|f
+contacts.__ef_migrations_history|f|f
+contacts.contacts|t|t
+contacts|contacts|tenant_isolation|(tenant_id = erp.current_tenant_id())
+as postgres total|101025
+SET
+erp_app no tenant set|0
+00000000-0000-0000-0000-000000000000
+erp_app bogus tenant|0
+erp_app can read tenancy?|0
+RESET
+tenants|gulfsteel|1011
+tenants|alnoor|100014

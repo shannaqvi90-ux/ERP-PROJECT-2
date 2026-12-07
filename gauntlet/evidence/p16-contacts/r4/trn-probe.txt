@@ -1,0 +1,4 @@
+'123' 400 None {'taxRegistrationNumber': [{'code': 'contactsTaxNumber', 'message': 'A tax registration number (TRN) is exactly 15 digits. Spaces and dashes are ignored.'}]}
+'100-2345-6789-0003' 201 100234567890003 None
+'1002345678900031' 400 None {'taxRegistrationNumber': [{'code': 'contactsTaxNumber', 'message': 'A tax registration number (TRN) is exactly 15 digits. Spaces and dashes are ignored.'}]}
+'١٠٠٢٣٤٥٦٧٨٩٠٠٠٤' 201 100234567890004 None

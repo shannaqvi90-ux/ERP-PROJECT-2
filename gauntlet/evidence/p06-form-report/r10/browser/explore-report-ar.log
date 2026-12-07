@@ -1,0 +1,24 @@
+doc language default ar
+article dir ARTICLE:rtl ARTICLE:rtl
+ملف PDF -> /api/reports/lists/tenancy.companies?format=pdf&language=ar&numerals=latn
+مصنف Excel -> /api/reports/lists/tenancy.companies?format=xlsx&language=ar
+ملف PDF -> /api/reports/lists/tenancy.branches?format=pdf&language=ar&numerals=latn
+مصنف Excel -> /api/reports/lists/tenancy.branches?format=xlsx&language=ar
+ملف PDF -> /api/reports/lists/tenancy.access?format=pdf&language=ar&numerals=latn
+مصنف Excel -> /api/reports/lists/tenancy.access?format=xlsx&language=ar
+ملف PDF -> /api/reports/lists/identity.users?format=pdf&language=ar&numerals=latn
+مصنف Excel -> /api/reports/lists/identity.users?format=xlsx&language=ar
+pdf href undefined
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForEvent: Timeout 120000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at /home/shan/evidence-staging/p06-form-report/r10/tools/b8.mjs:15:17 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.3

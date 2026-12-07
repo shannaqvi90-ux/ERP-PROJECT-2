@@ -1,0 +1,121 @@
+{
+  "piece": "p00-foundation",
+  "round": 25,
+  "commit": "d35b5be554cf5c4eff48d93a4d5b7fc16fe65b39",
+  "judged_at": "2026-12-06T17:32:13Z",
+  "critic": "fresh critic, p00-foundation round 25",
+  "verdict": "WIN",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: ./erp verify (build, migrate, seed, every test)",
+      "status": "pass",
+      "evidence": "I ran one alone verify on a fresh clone of d35b5be5. It went through verify-slot.sh with ERP_VERIFY_ALONE=1, project c-p00-foundation-r25 and ports 20050/20051/20060/20061, all set through the environment. Nothing else of mine ran beside it.\n\n- Slot taken 2026-12-06T13:42:16Z. Wall time before the ratchet: 10,430 s (dotnet 8,656, web 5,867, e2e 10,043, timing 386).\n- Every test passed: dotnet 1,289, web unit 828, e2e 194, compare 510, build 22. That is 2,843 with 0 failed and 0 skipped (r24: 2,744). Every count is at or above its minimum.\n- The command exited 1 only on the ratchet line verify.cpuSeconds: 36,224 s (dotnet 30,334) against this commit's maximum of 29,400 s.\n- Load was 0.61 at the start and 41.78 at the highest. Other work was 58.0 % of the machine's processor time, the same share other critics' runs show.\n- Under the critic rule this is reported, not judged.\n\nEvidence: verify-summary.txt, verify-critic-p00-foundation-r25-run1.log, verify-kept/."
+    },
+    {
+      "gate": "G3 clean clone: ./erp up (running seeded demo)",
+      "status": "pass",
+      "evidence": "ERP_PROJECT=c-p00-foundation-r25 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ./erp up exited 0. It printed 'The demo is running (449 s): http://localhost:20050' with the demo sign-ins, team addresses, API description and database port (erp-up.log). The plant build was running beside it.\n\nThe demo holds 100,006 contacts and 100,006 users for alnoor, and 1,006 contacts and 1,011 users for gulfsteel (db-roles.txt). `./erp down --volumes` exited 0."
+    },
+    {
+      "gate": "G1 tenant isolation: gate suites on the real product",
+      "status": "pass",
+      "evidence": "Every G1 group passed in the alone verify:\n- http-0 to http-3 and http-judge\n- ni-0 to ni-2 and ni-judge\n- listvolume\n- the G1 classes in gates-rest\n- self-http, self-company and self-noninterference\n\nSource: the '== <group>: passed' lines in verify-critic-p00-foundation-r25-run1.log."
+    },
+    {
+      "gate": "G1 tenant isolation: my own live attack as tenant A (alnoor) on tenant B (gulfsteel)",
+      "status": "pass",
+      "evidence": "attack/attack.mjs is r24's script, changed only so a 285 MB answer is judged on its UTF-8 text. It collected 866 ids that belong only to B. As A it then sent:\n- all 292 operations with B's ids\n- 1,728 documented query-parameter requests\n- 1,245 tenant-switch requests (headers, query, cookies)\n- 190 export requests, 77 filter requests and 367 path-variant and audit requests\n\nResult: 'B rows unchanged by A attack: true'.\n\nThe script flagged 158 answers. My controls (attack/probe.txt) show every one is benign:\n- Audit-record answers with B ids are byte-identical to answers for a random id (54 of 54 compared).\n- Every switched answer equals the same request sent plainly (identical apart from trace and time). The one exception is the default-format print, which differs only by generation time and holds A's own text.\n- 'Gulf Steel' and 'الخليج' are A's own contact C006960 'Gulf Steel Industries FZE'.\n- B's tenant id in A's audit log is A's own job input {\"tenantId\": B}, written by the attacker.\n\nAfter A's DELETE by id, B still has its rate and its file, and A gets 404 on both."
+    },
+    {
+      "gate": "G1 tenant isolation: the database role the app uses",
+      "status": "pass",
+      "evidence": "Roles: erp_app, erp_auth and erp_worker are not superuser and have no BYPASSRLS. Every one of the 34 tenant tables is owned by erp_owner, has tenant_id NOT NULL, and has RLS both enabled and forced (db-roles.txt).\n\nConnected as erp_app (db-app-role-attack.txt):\n- No tenant set: 0 contacts.\n- A session-level (not transaction-local) tenant B setting: 0 contacts.\n- A transaction for A: 100,006 A rows and 0 B rows. UPDATE of B rows: 0 rows. DELETE: permission denied.\n- Moving an A row to B: 'new row violates row-level security policy'.\n- row_security=off: refused. ALTER TABLE: refused. SET ROLE erp_owner or erp_auth: denied."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "All 109 G2 tests and every other gate group passed in the alone verify. Unplanted, every plant self-test passed too.\n\nLive (browser/walk.log):\n- The no-roles user gets 403 on /api/identity/users and sees 'Your roles do not allow this screen' at /identity/users.\n- The viewer gets 403 on POST of a role and sees no New button.\n- After sign-out the API answers 401."
+    },
+    {
+      "gate": "Gates tested with planted faults on p00's surface (kernel, gate and verify machinery)",
+      "status": "pass",
+      "evidence": "Details in plants/plant-results.txt and plants.diff.\n\nCaught:\n- P25, a missing permission narrowing in SessionAuthenticationHandler: caught by G2CompanyRoleTests.\n- K25, product-key marker exclusion by substring: caught by ProductKeyMarkerSelfTests.\n- T25, a tenant leak kept in AppContext data in ListBinding: missed by all 6 structural tests, caught by G1ListVolumeTests (1,650 wrong totals).\n\nMissed:\n- V25, a one-letter filter typo in this round's new verify schedule: G1ListVolumeTests silently never runs and the verify still passes.\n\nV25 is a gate gap. The real product shows no fault."
+    },
+    {
+      "gate": "Rule gates (licences, no float money, EN/AR parity, audit coverage, OpenAPI)",
+      "status": "pass",
+      "evidence": "These pass as part of gates-rest and the web and build stages of the alone verify.\n\nIn the database:\n- No real or double precision column anywhere.\n- Money is held as numeric amount, currency, exchange rate, base amount and base currency (contacts.credit_limit_*).\n- audit.entries holds 829,652 rows.\n\nThe OpenAPI document has 295 operations."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p00-foundation-r25 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ERP_VERIFY_HTTP_PORT=20060 ERP_VERIFY_DB_PORT=20061 ERP_VERIFY_LOG=<staging>/verify-critic-p00-foundation-r25-run1.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2843,
+    "passed": 2843,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 10430
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 10430,
+    "evidence": "I ran one alone verify on a fresh clone of d35b5be5, on its first try.\n\n- Slot taken 13:42:16Z. Every one of 2,843 tests passed; 0 failed, 0 skipped.\n- Exit 1 came only from the ratchet line verify.cpuSeconds: 36,224 s against the 29,400 s maximum. Load was 0.61 at the start and 41.78 at the highest; other work was 58.0 %. Critics report this line; they do not judge it.\n- ./erp up brought the seeded demo up in 449 s on the overridden project and ports."
+  },
+  "odoo": [
+    {
+      "task": "sign-in (sign in to an empty workspace)",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.082,
+        "klm_seconds": 2.03
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.963,
+        "klm_seconds": 4.68
+      },
+      "notes": "I used the shared rig on :8069. run.mjs accepted it: 'at least 100,000 rows in each of 7 main lists (checked live)'.\n\nCommand: COMPARE_OURS_URL=http://localhost:20050 node run.mjs --task sign-in --product both --repeat 3 --out <staging>/compare. It exited 0 and all 6 runs were verified. Verdict: 'win (ours judged on its whole path passkey)'.\n\nFigures are medians of 3:\n- Steps: 1 against 2.\n- Machine time: 0.082 s against 0.963 s.\n- KLM: 2.03 s against 4.68 s.\n- Human+wait: 2.103 s against 5.561 s.\n\nKeystrokes were exactly 0 in both and are left out under needs-human #11. The blind shots were pruned to the median run of each product (compare/PRUNED.txt).\n\nSeparately, a new empty Arabic workspace's owner signed in by keyboard with the password path: 85 keys, a new password chosen, Arabic RTL home in 2.52 s (browser/empty.log)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p00-foundation/r25/01-sign-in-en.jpg",
+    "gauntlet/evidence/p00-foundation/r25/02-sign-in-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r25/03-shell-en.jpg",
+    "gauntlet/evidence/p00-foundation/r25/04-shell-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r25/05-roles-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r25/06-no-roles-user.jpg",
+    "gauntlet/evidence/p00-foundation/r25/07-no-roles-direct-url.jpg",
+    "gauntlet/evidence/p00-foundation/r25/08-empty-workspace-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r25/compare/blind/shots/42f44fb1fa7cafb5.jpg",
+    "gauntlet/evidence/p00-foundation/r25/compare/blind/shots/d26c7c7e442bbdbc.jpg",
+    "gauntlet/evidence/p00-foundation/r25/compare/blind/shots/a8ed49227b392d9b.jpg",
+    "gauntlet/evidence/p00-foundation/r25/compare/blind/shots/cfdd56275a24d50c.jpg"
+  ],
+  "biggest_gap": {
+    "title": "This round's new verify schedule can silently stop running a whole gate group: a typo in one filter turns G1ListVolumeTests into a 'passed' group with no tests, and the verify still passes",
+    "detail": "build/verify-inside.sh now runs the dotnet groups from new light and heavy lists ('name|filter|project'). Each filter string is a second copy of the filter the partition check lists with. The new guard only checks two things:\n- the number of scheduled groups equals the number of partition groups\n- every group was started\n\nNothing compares the scheduled filters with the listed ones, or the tests a group ran with the tests it should run. Every check on the path misses a one-letter change of the listvolume filter to '...~G1ListVolumeTest5':\n- The partition check still prints '1277 tests, each in exactly one group'.\n- The count guard is still satisfied.\n- dotnet test with a filter that matches nothing exits 0 ('No test matches the given testcase filter'), so run_group writes 'passed'.\n- No judge waits for listvolume.\n- The ratchet's suite.dotnetTests minimum is 1,236 while this commit runs 1,289, of which G1ListVolumeTests is 2.\n\nThe same holds for self-http, self-company, self-noninterference and projects. In this round, G1ListVolumeTests is the only gate that caught my planted tenant leak T25. T25 keeps a searched list's total in AppContext data, reached through a using-static import, and all three structural process-state gates missed it. So a layout slip would leave that leak class unguarded with every verify green.\n\nThe real product is clean. This is a gate gap for the backlog, not a block.",
+    "evidence": "Plant V25 is in plants/plants.diff, the build/verify-inside.sh hunk.\n\nResults:\n- plants/plant-V25-NOMATCH.log: exit 0, 'No test matches the given testcase filter `Load!=Timing&FullyQualifiedName~G1ListVolumeTest5`'.\n- verify-kept/trx-times-and-counts.txt: listvolume total=2, dotnet total 1,289.\n- gauntlet/ratchet.json: suite.dotnetTests minimum 1236.\n- plants/plant-STATIC-T25.log: 6 of 6 structural tests pass with T25.\n- plants/plant-LISTVOL-T25.log: G1ListVolumeTests catches T25.\n\nTo reproduce:\n1. In build/verify-inside.sh, change the light entry 'listvolume|Load!=Timing&FullyQualifiedName~G1ListVolumeTests|$gates' to end in 'Test5'.\n2. Run ./erp verify.\n3. The dotnet stage prints '== listvolume: passed', and the listvolume trx shows total=0.\n\nFix direction: build the scheduled groups from the same filter variables the partition check uses. Also check after the run that the tests in each group's trx equal that group's listing."
+  },
+  "gate_gaps": [
+    {
+      "owner": "p00-foundation",
+      "gate": "Verify machinery: the dotnet stage's partition check and the round-25 schedule guard (build/verify-inside.sh), plus the suite.dotnetTests ratchet",
+      "planted": "V25 in build/verify-inside.sh: the light lane's listvolume filter is changed to 'Load!=Timing&FullyQualifiedName~G1ListVolumeTest5' (one letter). The partition listing keeps its own correct copy of the filter.",
+      "evidence": "plants/plant-V25-NOMATCH.log: dotnet test exits 0 with 'No test matches the given testcase filter', so run_group writes 'passed'.\n\nThe partition check uses its own filters, and the schedule guard only counts groups (4 light + 9 heavy).\n\nNo judge covers listvolume. The ratchet minimum is 1,236 against 1,289 run, of which G1ListVolumeTests is 2 (verify-kept/trx-times-and-counts.txt). G1ListVolumeTests therefore stops running with the verify green.\n\nIt is the only gate that caught T25 (plants/plant-LISTVOL-T25.log); the structural gates missed T25 (plants/plant-STATIC-T25.log)."
+    }
+  ],
+  "other_findings": [
+    "Processor time and wall time of this round's verify layout (owner decision #70, A+B+C). My alone verify on an otherwise idle machine used 36,224 processor-seconds against the 29,400 s maximum at this commit. It was 10,430 s wall, with a dotnet stage of 8,656 s. Critics' runs on 2026-12-04 and 05, before the layout, took 8,648 to 9,620 s for the dotnet stage, so I see no wall-time gain. The 4th G1 HTTP share cannot start until a heavy place frees: http-3 started at 14:40 when http-0 ended, ran 85 min (others 56 to 63 min) and ran alone for the last 30 min. The shares' processor seconds are 3,624 / 5,137 / 4,296 / 4,987, so A's re-measured dealing is not balanced. Evidence: verify-summary.txt and verify-kept/trx-times-and-counts.txt.",
+    "T25 structural blind spot (caught behaviourally, so not a gate gap on its own). A process-wide store reached through 'using static System.AppContext;' with bare SetData/GetData passes G1TenantSourceTests' process-global rule, which needs the text 'AppContext.SetData'. It also passes G1ProcessStateTests and G1OutsideProcessStateTests. A compiled-code check for calls to System.AppContext::SetData, AppDomain.SetData and Environment.SetEnvironmentVariable, like the outside-process IL scan, would close it. See plants/plant-STATIC-T25.log.",
+    "Planted faults that the gates caught. P25: a read never narrowed to the companies where its permission is held (SessionAuthenticationHandler), caught by G2CompanyRoleTests (1 of 109 failed). K25: LeaveOutProductKeys by substring, caught by ProductKeyMarkerSelfTests. Unplanted controls pass.",
+    "[route: p07-audit] GET /api/reports/lists/audit.log?format=pdf&language=ar, run as the alnoor admin on the demo, answered a 285,530,989-byte PDF. It has no cap or paging, and it crashed my attack client (V8 string limit). The whole-list print of about 830,000 audit rows is a resource-exhaustion risk for a single request.",
+    "The empty workspace's first sign-in for an Arabic-language owner shows the choose-a-new-password step in English (dir ltr) under an en-US browser, because the person's language is not known before sign-in. After the step, home is Arabic RTL (browser/empty.log). This is the same as in earlier rounds.",
+    "The web plant self-test re-runs a planted run that failed without an assertion (P9-session-storage did so in my verify; web/scripts/plant-self-test.mjs:265-272, since 2026-10-06). It still requires an assertion to count as caught, so it is not a weakening, but it shows load sensitivity.",
+    "An orphaned MSBuild node that is not mine, pid 3040033 with parent 1254, running for 3 days 14 hours, is on the machine. In serial-23 such a node held a verify-slot lock. I left it alone; the lead may want to check its owner."
+  ],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p00-foundation/r25",
+  "evidence_dir": "gauntlet/evidence/p00-foundation/r25"
+}

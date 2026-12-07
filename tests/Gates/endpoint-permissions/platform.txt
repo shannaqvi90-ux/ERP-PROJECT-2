@@ -1,0 +1,9 @@
+# Reviewed endpoint-to-permission map of the platform module (G2). Every endpoint whose route
+# starts with a "prefix" below must be listed here with exactly the permission it declares, and
+# every line must match an endpoint. A new endpoint, or a changed permission, fails the gate until
+# this file is reviewed and changed with it: the reason after # says why that permission, and no
+# broader one, guards the endpoint.
+prefix /api/platform/
+
+GET /api/platform/modules platform.modules.read # which modules the workspace has on or off: names and states of the product's modules, no workspace data
+GET /api/platform/plan platform.plan.read # the workspace's plan, limits and use against them (counts only), and its licence dates: what the workspace's administrator needs to see

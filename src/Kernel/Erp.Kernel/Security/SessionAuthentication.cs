@@ -273,6 +273,9 @@ internal sealed class SessionAuthenticationHandler(
             permissions = await scope.ScopeAsync(session, permissions, Context.RequestAborted);
         }
 
+        // A module the tenant has off grants nothing: no menu entry, screen or command of it shows (p17).
+        permissions = await Context.RequestServices.GetRequiredService<Modules.ModuleSwitchState>().AvailableAsync(permissions, Context.RequestAborted);
+
         // The endpoint's permission counts only in the companies where it is held (critic p02
         // round 11: a "Company manager" of the Dubai LLC, read-only in the JAFZA entity, changed the
         // JAFZA entity's trade licence and branches while working in Dubai). Held through a

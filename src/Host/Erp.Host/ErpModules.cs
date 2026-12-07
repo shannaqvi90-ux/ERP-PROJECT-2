@@ -2,6 +2,8 @@ using Erp.Kernel.Modules;
 using Erp.Modules.Attachments;
 using Erp.Modules.Audit;
 using Erp.Modules.Currency;
+using Erp.Modules.Demo;
+using Erp.Modules.Platform;
 using Erp.Modules.Contacts;
 using Erp.Modules.CustomFields;
 using Erp.Modules.Identity;
@@ -25,7 +27,11 @@ public static class ErpModules
         new NumberingModule(),
         new CurrencyModule(),
         new JobsModule(),
+        // Plans, limits and the module switch; before the modules it switches.
+        new PlatformModule(),
         new ContactsModule(),
+        // The demo of a switchable module (p17).
+        new DemoModule(),
         // After the modules whose records get custom fields (it lists them as its kinds of record).
         new CustomFieldsModule(),
         // After the modules whose records take files (the attachments it serves are theirs).

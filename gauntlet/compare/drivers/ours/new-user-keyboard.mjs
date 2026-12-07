@@ -29,7 +29,9 @@ const goTo = async op => {
 };
 const nav = async op => {
   await op.press('Alt+m', { label: 'navigation pane' });
-  // Contacts and Reports come before the Settings entries, so Users is the third entry.
+  // Contacts, Team notes (p17's demo module, on for the demo workspace) and Reports come before the
+  // Settings entries, so Users is the fourth entry.
+  await op.press('ArrowDown', { label: 'next entry' });
   await op.press('ArrowDown', { label: 'next entry' });
   await op.press('ArrowDown', { label: 'next entry' });
   await op.waitFor(() => document.activeElement?.closest('nav.navpane') && document.activeElement.getAttribute('href') === '/identity/users', { label: 'Users entry focused' });
@@ -54,12 +56,12 @@ const newUserReady = async op => {
 };
 export default {
   built: true,
-  path: 'G > U (users list) > Alt+N (new user, e-mail focused); or Alt+M (navigation pane) > Down > Down (Users focused) > Enter > Alt+N; or Ctrl+K > "new u" > Enter (New user, from the palette).',
+  path: 'G > U (users list) > Alt+N (new user, e-mail focused); or Alt+M (navigation pane) > Down > Down > Down (Users focused) > Enter > Alt+N; or Ctrl+K > "new u" > Enter (New user, from the palette).',
   signIn,
   run: goTo,
   variants: {
     goTo: { path: 'G > U > Alt+N', run: goTo },
-    navigation: { path: 'Alt+M > Down > Down > Enter > Alt+N', run: nav },
+    navigation: { path: 'Alt+M > Down > Down > Down > Enter > Alt+N', run: nav },
     palette: { path: 'Ctrl+K > "new u" > Enter', run: palette },
   },
   // Keyboard only: the task says so (keyboardOnly) and the harness fails a run with a pointer step.

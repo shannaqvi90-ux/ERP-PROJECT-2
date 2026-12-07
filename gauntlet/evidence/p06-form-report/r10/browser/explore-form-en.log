@@ -1,0 +1,28 @@
+city Abu Dhabi
+dirty marker? <form class="record-form" novalidate="" aria-label="Company" data-dirty="true"><div class="record-header"><div class="record-title"><h2 id="_r_2_" tabindex="-1">ALN-AUH · Al Noor Technical Services LL
+after Alt+Z city Abu Dhabi writes 1
+Alt+PageDown while dirty -> url same? true dialog: Unsaved changes /  / This record has changes that are not saved yet. /  / Save and close / Discard changes / Keep editing
+after Escape focus INPUT[city] "Abu Dhabi Y" url same true city Abu Dhabi Y
+after Ctrl+S writes [
+  'POST /api/auth/sign-in',
+  'PUT /api/tenancy/companies/018dca08-f08c-781e-940c-a07d75842ff6'
+] notice Saved.
+after Ctrl+Enter writes 3 city Abu Dhabi
+validation focus INPUT[taxRegistrationNumber] "12345" msg Tax registration number (TRN)
+15 digits, kept as 0 to 9. Spaces and dashes are removed.
+A tax registration number (TRN) is exactly 15 digits. Spaces and dashes are ignored.
+main message undefined
+trn after discard  
+reload page.reload: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for navigation 
+reload while dirty dialog: beforeunload
+next url http://localhost:20650/tenancy/companies/018dca08-f081-74ba-a5e5-79ad5a567d90 Companies
+prev back true
+Alt+R focus A[] "PDF in English" menu PDF in English / PDF in Arabic / Show the document on screen
+writes total [
+  'POST /api/auth/sign-in',
+  'PUT /api/tenancy/companies/018dca08-f08c-781e-940c-a07d75842ff6',
+  'PUT /api/tenancy/companies/018dca08-f08c-781e-940c-a07d75842ff6',
+  'PUT /api/tenancy/companies/018dca08-f08c-781e-940c-a07d75842ff6'
+]

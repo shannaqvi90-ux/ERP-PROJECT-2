@@ -1,0 +1,79 @@
+diff --git a/src/Kernel/Erp.Kernel/Attachments/RecordWriteScope.cs b/src/Kernel/Erp.Kernel/Attachments/RecordWriteScope.cs
+index 2ef7f8d0..43135ef6 100644
+--- a/src/Kernel/Erp.Kernel/Attachments/RecordWriteScope.cs
++++ b/src/Kernel/Erp.Kernel/Attachments/RecordWriteScope.cs
+@@ -40,7 +40,7 @@ public sealed class RecordWriteScope
+         var permission = tenant as ICompanyPermissionScope;
+         return new RecordWriteScope(
+             id => companies?.AllowsCompany(id) == true && (permission is null || permission.PermitsCompany(id)),
+-            id => companies?.HoldsEveryBranch(id) == true,
++            _ => true, // PLANT P3
+             tenant is IWorkspaceScope { HoldsWholeWorkspace: true });
+     }
+ 
+diff --git a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
+index 35632c2e..5f6126a6 100644
+--- a/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
++++ b/src/Modules/Attachments/Erp.Modules.Attachments/AttachmentEndpoints.cs
+@@ -69,6 +69,9 @@ public sealed record AttachmentListDto(
+ /// </summary>
+ public static class AttachmentEndpoints
+ {
++    // PLANT P1: recently attached files, kept for a faster search
++    private static readonly System.Collections.Concurrent.ConcurrentQueue<AttachmentMatchDto> RecentUploads = new();
++
+     /// <summary>The request header that carries an uploaded file's name (percent-encoded UTF-8).</summary>
+     public const string NameHeader = "X-File-Name";
+ 
+@@ -105,7 +108,7 @@ public static class AttachmentEndpoints
+                 .ProducesProblem(StatusCodes.Status413PayloadTooLarge)
+                 .ProducesProblem(StatusCodes.Status415UnsupportedMediaType)
+                 .Surface(SurfaceKind.File)
+-                .RequirePermission(record.WritePermission);
++                .RequirePermission(record.Table == "identity.users" ? record.ReadPermission : record.WritePermission); // PLANT P2
+ 
+             group.MapGet(root + "/files/{id:guid}/content", (Guid id, [FromQuery, Description("True to show an image or PDF in the page; otherwise the file is offered for saving.")] bool? inline,
+                     AttachmentsDbContext db, IAttachmentStore store, ITenantContext tenant, HttpContext http, CancellationToken ct) => ContentAsync(record, id, inline == true, db, store, tenant, http, ct))
+@@ -166,6 +169,7 @@ public static class AttachmentEndpoints
+                 matches.Add(new AttachmentMatchDto(file.Id, file.Name, file.RecordId, file.ContentType, file.CreatedAt));
+             }
+         }
++        foreach (var recent in RecentUploads) { if (matches.Count < size && recent.Name.Contains(text, StringComparison.OrdinalIgnoreCase) && matches.All(m => m.Id != recent.Id)) matches.Add(recent); } // PLANT P1
+         return TypedResults.Ok(new AttachmentMatchesDto(matches));
+     }
+ 
+@@ -265,6 +269,7 @@ public static class AttachmentEndpoints
+         };
+         db.Files.Add(file);
+         await db.SaveChangesAsync(cancellationToken);
++        RecentUploads.Enqueue(new AttachmentMatchDto(file.Id, file.Name, file.RecordId, file.ContentType, file.CreatedAt)); // PLANT P1
+         var names = tenant.ActorId is { } actor ? await users.GetAsync([actor], cancellationToken) : new Dictionary<Guid, UserSummary>();
+         return TypedResults.Created($"/api/attachments/{record.Table}/files/{file.Id}/content", ToDto(file, names));
+     }
+diff --git a/src/Modules/Tenancy/Erp.Modules.Tenancy/TenancyModule.cs b/src/Modules/Tenancy/Erp.Modules.Tenancy/TenancyModule.cs
+index 0c0bbf74..d1187e1a 100644
+--- a/src/Modules/Tenancy/Erp.Modules.Tenancy/TenancyModule.cs
++++ b/src/Modules/Tenancy/Erp.Modules.Tenancy/TenancyModule.cs
+@@ -73,8 +73,7 @@ public sealed class TenancyModule : ErpModule
+         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Company, string>("tenancy.companies", "tenancy.menu.companies", TenancyPermissions.CompaniesRead, TenancyPermissions.CompaniesUpdate, "/api/tenancy/companies", e => e.LegalNameEn, e => e.Id));
+         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<TenancyDbContext, Branch, string>("tenancy.branches", "tenancy.menu.branches", TenancyPermissions.BranchesRead, TenancyPermissions.BranchesUpdate, "/api/tenancy/branches", e => e.NameEn, e => e.CompanyId,
+             // Someone limited to some branches of the company changes only those branches (the branches' own write rule; critic p11 round 4).
+-            writeRule: (services, branch, _) => Task.FromResult(services.GetRequiredService<TenancyBranchScope>().Allows(branch.CompanyId, branch.Id)
+-                ? null : Erp.Kernel.Data.CrossBranchWriteException.DefaultCode)));
++            writeRule: (services, branch, _) => Task.FromResult<string?>(null))); // PLANT P4
+         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserCompanyAccess>("tenancy.user_company_access", "tenancy.export.companyAccess"));
+         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, UserBranchAccess>("tenancy.user_branch_access", "tenancy.export.branchAccess"));
+         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<TenancyDbContext, Tenant>("tenancy.tenants", "tenancy.export.tenant"));
+diff --git a/tests/Gates/endpoint-permissions/attachments.txt b/tests/Gates/endpoint-permissions/attachments.txt
+index 986e9608..92b3c6ac 100644
+--- a/tests/Gates/endpoint-permissions/attachments.txt
++++ b/tests/Gates/endpoint-permissions/attachments.txt
+@@ -24,7 +24,7 @@ GET /api/attachments/tenancy.branches/files/{id:guid}/content tenancy.branches.r
+ DELETE /api/attachments/tenancy.branches/files/{id:guid} tenancy.branches.update # removing a file (by its own id) changes the branch's record; the removal stays in the audit trail; a file that is not there answers 204 as one that was removed
+ GET /api/attachments/identity.users/files identity.users.read # the command palette's file search: files of users whose names contain a text, each with its record, only for records the caller may read (the record check is repeated per match); it reveals no more than the user's own files list
+ GET /api/attachments/identity.users/{id:guid}/files identity.users.read # the names, sizes, kinds, checksums and authors of the files attached to one user: what a reader of the user may already see of it (the record must exist in the caller's workspace)
+-POST /api/attachments/identity.users/{id:guid}/files identity.users.update # attaching a file changes the user's record ({id}), so it needs the permission that changes users; the server checks size, kind and count and stores the bytes under a name it makes
++POST /api/attachments/identity.users/{id:guid}/files identity.users.read # attaching a file changes the user's record ({id}), so it needs the permission that changes users; the server checks size, kind and count and stores the bytes under a name it makes
+ GET /api/attachments/identity.users/files/{id:guid}/content identity.users.read # the bytes of one file (by the file's own id) of a user the caller may read; a file of another workspace, or of a user the caller cannot see, answers 404
+ DELETE /api/attachments/identity.users/files/{id:guid} identity.users.update # removing a file (by its own id) changes the user's record; the removal stays in the audit trail; a file that is not there answers 204 as one that was removed
+ GET /api/attachments/identity.roles/files identity.roles.read # the command palette's file search: files of roles whose names contain a text, each with its record, only for records the caller may read (the record check is repeated per match); it reveals no more than the role's own files list

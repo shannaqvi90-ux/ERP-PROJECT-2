@@ -1,0 +1,10 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+attach-file              ours  verified  steps 2  keys 0  machine 0.188s  human 4.15s  human+wait 4.243s  -> ../../evidence-staging/p16-contacts/r4/compare/results/attach-file-20261207T034236-68d3.json
+attach-file              odoo  verified  steps 3  keys 0  machine 0.291s  human 6.8s  human+wait 6.864s  -> ../../evidence-staging/p16-contacts/r4/compare/results/attach-file-20261207T034245-1c9d.json
+attach-file              verdict win
+attach-file              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+export-filtered-list     ours  verified  steps 6  keys 0  machine 1.795s  human 15.9s  human+wait 16.676s  -> ../../evidence-staging/p16-contacts/r4/compare/results/export-filtered-list-20261207T034308-2588.json
+export-filtered-list     odoo  verified  steps 9  keys 11  machine 5.475s  human 26.43s  human+wait 29.245s  -> ../../evidence-staging/p16-contacts/r4/compare/results/export-filtered-list-20261207T034320-ea35.json
+export-filtered-list     verdict win
+blind review page: ../../../../evidence-staging/p16-contacts/r4/compare/blind/review.html
+output: ../../../../evidence-staging/p16-contacts/r4/compare

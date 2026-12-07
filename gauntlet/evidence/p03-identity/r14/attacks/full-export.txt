@@ -1,0 +1,7 @@
+A full export 01a2505d-eecf (job 01a2505d-eedf): succeeded, 69 files, 75,461,219 bytes; identity.users 100006, identity.roles 7, attachments 39.
+grep of every file in the zip for 59 tenant-B secrets (gulfsteel.example, B canary names, B tenant id, B user and role ids): 0 matching lines
+control: admin@alnoor.example found in 3 lines
+B GET /api/importexport/tenant-exports/01a2505d-eecf-7f29-a590-bbe8cac75ffe -> 404
+B POST /api/importexport/tenant-exports/01a2505d-eecf-7f29-a590-bbe8cac75ffe/download -> 404
+B GET /api/jobs/jobs/01a2505d-eedf-7401-8ffc-8ff66d993984 -> 404
+B GET /api/jobs/jobs/01a2505d-eedf-7401-8ffc-8ff66d993984/output -> 404

@@ -1,0 +1,10 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+create-contact           ours  verified  steps 8  keys 70  machine 1.509s  human 32.25s  human+wait 32.553s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012119-c9c4.json
+create-contact           ours  verified  steps 8  keys 70  machine 1.514s  human 32.25s  human+wait 32.543s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012141-89a7.json
+create-contact           ours  verified  steps 8  keys 70  machine 1.397s  human 32.25s  human+wait 32.533s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012202-77d2.json
+create-contact           odoo  verified  steps 9  keys 67  machine 2.324s  human 36.53s  human+wait 38.036s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012223-2d1d.json
+create-contact           odoo  verified  steps 9  keys 67  machine 1.667s  human 36.53s  human+wait 37.47s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012317-4790.json
+create-contact           odoo  verified  steps 9  keys 67  machine 1.641s  human 36.53s  human+wait 37.436s  -> ../../evidence-staging/p16-contacts/r4/compare/results/create-contact-20261207T012409-d019.json
+create-contact           verdict loss (ours judged on its whole path 'keyboard')
+blind review page: ../../../../evidence-staging/p16-contacts/r4/compare/blind/review.html
+output: ../../../../evidence-staging/p16-contacts/r4/compare

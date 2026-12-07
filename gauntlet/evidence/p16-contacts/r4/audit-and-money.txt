@@ -1,0 +1,16 @@
+2026-12-07 01:21:35.801106+00|user|insert|sales@falconsteel.example|{"id": {"new": "01a24e17-8bf1-713b-9b21-a3d9b38b6759"}, "code": {"new": "CT-950003"}, "kind": {"new": "organisation"}, "email": {"new": "sales@falconsteel.example"}, "phone": {"new": "+971 4 555 0142"}, "country": {"new": "AE"}, "name_ar": {"new": ""}, "name_en": {"new": "Falcon Steel Trading LLC"},
+2026-12-07 01:21:41.108957+00|user|update|CT-950003|{"email": {"old": "sales@falconsteel.example"}, "phone": {"old": "+971 4 555 0142"}, "name_en": {"new": "Retired 1796606501097", "old": "Falcon Steel Trading LLC"}}
+2026-12-07 01:21:41.125064+00|user|update|CT-950003|{"is_active": {"new": false, "old": true}}
+2026-12-07 01:45:30.101903+00|user|insert|CT-950003|{"id": {"new": "01a24e2d-6eef-727e-b29c-79bc8aa21905"}, "code": {"new": "CT-950003"}, "kind": {"new": "organisation"}, "country": {"new": "AE"}, "name_ar": {"new": ""}, "name_en": {"new": "R4 reuse probe first"}, "is_active": {"new": true}, "default_currency": {"new": "AED"}}
+2026-12-07 01:45:30.122327+00|user|update|VIP-REUSE|{"code": {"new": "VIP-REUSE", "old": "CT-950003"}}
+2026-12-07 01:45:30.13783+00|user|insert|CT-950003|{"id": {"new": "01a24e2d-6f14-7026-9559-16821a40e1d2"}, "code": {"new": "CT-950003"}, "kind": {"new": "organisation"}, "country": {"new": "AE"}, "name_ar": {"new": ""}, "name_en": {"new": "R4 reuse probe second"}, "is_active": {"new": true}, "default_currency": {"new": "AED"}}
+2026-12-07 01:48:39.637199+00|user|insert|CT-950016|{"id": {"new": "01a24e30-52e6-74d1-ab88-8e7b38b7dbca"}, "code": {"new": "CT-950016"}, "kind": {"new": "organisation"}, "country": {"new": "AE"}, "name_ar": {"new": "شركة الناقد للتجارة 18978"}, "name_en": {"new": "Critic Arabic 19279"}, "is_active": {"new": true}, "default_currency": {"new": "AED"},
+2026-12-07 01:48:41.663151+00|user|update|CT-950016|{"is_active": {"new": false, "old": true}}
+2026-12-07 01:48:42.930221+00|user|update|CT-950016|{"is_active": {"new": true, "old": false}}
+credit_limit_exchange_rate|numeric|19|8
+credit_limit_amount|numeric|28|10
+credit_limit_base_amount|numeric|19|4
+credit_limit_stated|boolean||
+credit_limit_base_currency|character||
+credit_limit_currency|character||
+emirate|character varying||

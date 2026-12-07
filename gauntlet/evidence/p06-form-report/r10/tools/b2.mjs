@@ -1,0 +1,11 @@
+import { open, text, focused, shot, BASE } from './lib.mjs';
+const { browser, page, writes } = await open('admin@alnoor.example');
+console.log('home url', page.url());
+await page.goto(BASE + '/tenancy/companies'); await page.waitForTimeout(2000);
+console.log(focused && await focused(page));
+await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.waitForTimeout(1500);
+console.log('url', page.url());
+console.log((await text(page, 'main')).slice(0, 2500));
+console.log(await page.evaluate(() => [...document.querySelectorAll('main input, main select, main textarea, main [role=combobox], main [role=tab]')].map(e => `${e.tagName}:${e.type||e.getAttribute('role')}:${e.name||e.getAttribute('aria-label')||e.closest('[data-field]')?.getAttribute('data-field')||''}:${e.disabled?'dis':''}`).join(' | ')));
+await shot(page, '01-en-company-form');
+await browser.close();

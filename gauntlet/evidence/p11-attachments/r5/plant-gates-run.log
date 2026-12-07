@@ -1,0 +1,15 @@
+verify-slot: slot 1 of 2 taken at 2026-12-06T20:26:02Z after waiting 0 s; time the run from here
+Test run for /home/shan/critic/p11-attachments-r5-work/tests/Erp.Gates.Tests/bin/Debug/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:15.46]     Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [FAIL]
+[xUnit.net 00:00:15.52]     Erp.Gates.Tests.Rules.AttachmentGateTests.Every_kind_of_record_with_files_has_its_four_endpoints_under_its_own_permissions [FAIL]
+[xUnit.net 00:00:25.32]     Erp.Gates.Tests.G2.AttachmentsWriteSetTests.A_user_limited_to_some_branches_changes_no_file_of_what_every_branch_shares [FAIL]
+[xUnit.net 00:00:27.46]     Erp.Gates.Tests.G2.AttachmentsWriteSetTests.Attaching_and_deleting_a_file_of_any_other_kind_write_only_the_file_row(kind: "identity.users", listPath: "/api/identity/users", update: "identity.users.update") [FAIL]
+[xUnit.net 00:04:34.05]     Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [FAIL]
+Results File: /home/shan/evidence-staging/p11-attachments/r5/plant-trx/plant-gates.trx
+
+Failed!  - Failed:     5, Passed:    50, Skipped:     0, Total:    55, Duration: 4 m 19 s - Erp.Gates.Tests.dll (net10.0)
+gates exit 1

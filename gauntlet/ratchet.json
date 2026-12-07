@@ -21,7 +21,7 @@
     "rules.npmLockfilesChecked": 3,
     "suite.dotnetTests": 1336,
     "suite.webUnitTests": 843,
-    "suite.e2eTests": 195,
+    "suite.e2eTests": 197,
     "g1.victimValues": 190,
     "g1.parameterAttacks": 65000,
     "g1.bodyValueAttacks": 20000,
@@ -30,10 +30,10 @@
     "g2.grantEndpointsChecked": 4,
     "suite.compareTests": 510,
     "suite.buildTests": 22,
-    "compare.tasks": 25,
+    "compare.tasks": 30,
     "compare.namedTasks": 6,
-    "compare.odooDriversBuilt": 25,
-    "compare.odooBaselinesVerified": 25,
+    "compare.odooDriversBuilt": 30,
+    "compare.odooBaselinesVerified": 30,
     "compare.referenceMainLists": 7,
     "compare.referenceRowsPerMainList": 100000,
     "compare.harnessTests": 398,
@@ -45,7 +45,7 @@
     "g1.processStateFieldsInspected": 34,
     "g1.singletonsInspected": 8,
     "compare.liveTests": 26,
-    "compare.oursDriversBuilt": 18,
+    "compare.oursDriversBuilt": 28,
     "rules.cssDeclarationsChecked": 450,
     "rules.webFormattingFilesChecked": 34,
     "g1.credentialColumnsChecked": 3,
@@ -263,7 +263,9 @@
     "rules.auditSecretsChecked": 3,
     "rules.attachmentChecks": 35,
     "rules.exportCoveredTables": 34,
-    "rules.exportColumnsChecked": 100
+    "rules.exportColumnsChecked": 100,
+    "rules.switchableModules": 1,
+    "g1.moduleOffAttacks": 10
   },
   "maximums": {
     "g1.securityDefinerFunctions": 2,
@@ -272,6 +274,6 @@
     "rules.auditExemptTables": 2,
     "g1.leakproofChanges": 1,
     "verify.quietSeconds": 3600,
-    "verify.cpuSeconds": 29400
+    "verify.cpuSeconds": 30100
   }
 }

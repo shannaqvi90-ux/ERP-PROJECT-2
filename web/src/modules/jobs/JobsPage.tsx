@@ -279,7 +279,7 @@ function JobPanel({ id, nav, onChanged, onOpen, onClose }: { id: string; nav?: R
             <dl className="jb-facts">
               <dt>{t("jobs.job.type")}</dt>
               <dd>
-                {localized(job.typeNameEn, job.typeNameAr)} <span className="muted" dir="ltr">({job.type})</span>
+                {localized(job.typeNameEn, job.typeNameAr)} <span className="muted" dir="ltr" translate="no">({job.type})</span>
               </dd>
               <dt>{t("jobs.job.source")}</dt>
               <dd>{t(`jobs.source.${job.source}`)}</dd>

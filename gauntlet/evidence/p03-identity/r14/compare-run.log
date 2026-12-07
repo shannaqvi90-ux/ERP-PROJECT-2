@@ -1,0 +1,18 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.121s  human 20.91s  human+wait 21.34s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T113753-d6a0.json
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.124s  human 20.91s  human+wait 21.344s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T113813-0b3a.json
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.053s  human 20.91s  human+wait 21.324s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T113832-25e3.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 5.082s  human 30.05s  human+wait 34.615s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T113850-b052.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 5.077s  human 30.05s  human+wait 34.639s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T114018-d0e4.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 5.063s  human 30.05s  human+wait 34.604s  -> ../../evidence-staging/p03-identity/r14/compare/results/create-restricted-user-20261207T114148-582f.json
+create-restricted-user   verdict win (ours judged on its whole path 'pointer')
+find-user                odoo  verified  steps 6  keys 5  machine 1.473s  human 10.35s  human+wait 11.742s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T114315-9631.json
+find-user                odoo  verified  steps 6  keys 5  machine 1.441s  human 10.35s  human+wait 11.74s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T114549-2b8d.json
+find-user                odoo  verified  steps 6  keys 5  machine 1.448s  human 10.35s  human+wait 11.743s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T114825-41e2.json
+find-user                ours  verified  steps 3  keys 8  machine 0.734s  human 6.64s  human+wait 7.065s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T115101-ecac.json
+find-user                ours  verified  steps 3  keys 8  machine 1.21s  human 6.64s  human+wait 7.555s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T115222-b55d.json
+find-user                ours  verified  steps 3  keys 8  machine 1.239s  human 6.64s  human+wait 7.556s  -> ../../evidence-staging/p03-identity/r14/compare/results/find-user-20261207T115400-2e9d.json
+find-user                verdict win (ours judged on its whole path 'initials')
+blind review page: ../../../../evidence-staging/p03-identity/r14/compare/blind/review.html
+output: ../../../../evidence-staging/p03-identity/r14/compare
+exit 0

@@ -1,0 +1,14 @@
+import { browser, signIn, BASE } from './lib.mjs';
+const b = await browser();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+await signIn(page, 'admin.ar@alnoor.example');
+await page.goto(BASE + '/currency/rates'); await page.locator('tbody tr.list-row').first().waitFor(); await page.waitForTimeout(1000);
+await page.locator('tbody tr.list-row').first().click(); await page.waitForTimeout(1800);
+console.log(JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.search-select input, [role=combobox]')].map(i => ({ v: i.value, t: i.title })))));
+await page.locator('[role=combobox]').first().focus(); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(600);
+console.log(JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('[role=option]')].slice(0, 8).map(o => o.textContent.trim()))));
+await page.screenshot({ path: '/home/shan/evidence-staging/p18-visual-design/r8/15-rate-currency-ar.jpg', type: 'jpeg', quality: 65 });
+await page.keyboard.press('Escape');
+await page.goto(BASE + '/currency/currencies'); await page.locator('tbody tr.list-row').first().waitFor(); await page.waitForTimeout(1000);
+console.log(JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('tbody tr.list-row')].slice(0, 4).map(r => r.innerText.replace(/\n/g, ' | ')))));
+await b.close();

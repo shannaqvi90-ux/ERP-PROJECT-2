@@ -1,0 +1,14 @@
+role 201 
+user 201 01a24c79-b716-703c-a47d-eb02a30c6236
+access every company 200
+admin id 01a24c6e-c0df-7cba-ab22-b6988336f359
+PUT admin user as clerk (baseline) 403 {"type":"urn:erp:problem:identity.userBeyondOwn","title":"This user has permissions you do not hold yourself, so you cannot change their account.","status":403,
+admin uploads own passport copy 201
+clerk lists admin files: canChange = true count 1
+clerk POST file to admin user 201 {"id":"01a24c79-b9aa-704b-8fea-967a93759431","name":"forged-mxc4z1lk.txt","contentType":"text/plain; charset=utf-8","sizeBytes":15,"sha256":
+clerk DELETE admin passport copy 204 ; still there: false
+system role Administrator true
+PUT system role as clerk (baseline) 403 {"type":"urn:erp:problem:identity.systemRole","title":"System roles are maintained by the platform and cannot be changed
+clerk POST file to system role 201 {"id":"01a24c79-ba2d-7887-8cdf-b3a8670f31d7","name":"forged-mxc4z1lk.txt","contentType":"text/plain;
+PUT role "Company manager" as clerk (baseline) 403 {"type":"urn:erp:problem:identity.roleBeyondOwn","title":"This role grants permissions you do not hold, so only someone 
+clerk DELETE admin's file on role "Company manager" 204

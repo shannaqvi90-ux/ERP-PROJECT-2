@@ -1,0 +1,105 @@
+SET
+ current_user | bypass 
+--------------+--------
+ erp_app      | f
+(1 row)
+
+     ?column?     | count 
+------------------+-------
+ no tenant: users |     0
+(1 row)
+
+             ?column?             | count 
+----------------------------------+-------
+ tenant tables without forced RLS |     0
+(1 row)
+
+ ?column? 
+----------
+(0 rows)
+
+      ?column?       | count 
+---------------------+-------
+ tenant tables total |    34
+(1 row)
+
+     ?column?      |                                                                                                                                                                                                                                                                                                                                                                                                                                                              string_agg                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+-------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ identity policies | roles:tenant_isolation:PERMISSIVE:public ; user_roles:tenant_isolation:PERMISSIVE:public ; sessions:auth_resolver_read:PERMISSIVE:erp_auth ; sessions:tenant_isolation:PERMISSIVE:public ; user_credentials:auth_resolver_read:PERMISSIVE:erp_auth ; user_credentials:tenant_isolation:PERMISSIVE:public ; passkeys:tenant_isolation:PERMISSIVE:public ; sign_in_attempts:tenant_isolation:PERMISSIVE:public ; user_company_roles:company_scope:RESTRICTIVE:public ; user_company_roles:company_scope_delete:RESTRICTIVE:public ; user_company_roles:company_scope_update:RESTRICTIVE:public ; user_company_roles:company_write_delete:RESTRICTIVE:public ; user_company_roles:company_write_insert:RESTRICTIVE:public ; user_company_roles:company_write_update:RESTRICTIVE:public ; user_company_roles:tenant_isolation:PERMISSIVE:public ; users:auth_resolver_read:PERMISSIVE:erp_auth ; users:tenant_isolation:PERMISSIVE:public
+(1 row)
+
+BEGIN
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000001 | 1796643502.357781
+(1 row)
+
+   ?column?    | count  | count 
+---------------+--------+-------
+ A bound users | 100007 |     0
+(1 row)
+
+   ?column?    | count | count 
+---------------+-------+-------
+ A bound roles |     6 |     0
+(1 row)
+
+      ?column?      | count | count 
+--------------------+-------+-------
+ A bound user_roles |     6 |     0
+(1 row)
+
+     ?column?     | count | count 
+------------------+-------+-------
+ A bound sessions |    15 |     0
+(1 row)
+
+         ?column?         | count | count 
+--------------------------+-------+-------
+ A bound sign_in_attempts |    24 |     0
+(1 row)
+
+   ?column?    | count  | count 
+---------------+--------+-------
+ A bound audit | 760126 |     0
+(1 row)
+
+      ?column?       | count | count 
+---------------------+-------+-------
+ A bound attachments |    39 |     0
+(1 row)
+
+UPDATE 0
+UPDATE 0
+DELETE 0
+ROLLBACK
+BEGIN
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000001 | 1796643502.557532
+(1 row)
+
+ERROR:  new row violates row-level security policy for table "roles"
+ROLLBACK
+BEGIN
+              set_config              
+--------------------------------------
+ 0190a000-0000-7000-8000-000000000001
+(1 row)
+
+          ?column?           | count 
+-----------------------------+-------
+ A bound w/o tenant_tx users |     0
+(1 row)
+
+ROLLBACK
+SET
+ERROR:  query would be affected by row-level security policy for table "users"
+RESET
+ERROR:  permission denied to set role "erp_owner"
+ERROR:  permission denied to set role "erp_auth"
+                      ?column?                      |                    string_agg                     
+----------------------------------------------------+---------------------------------------------------
+ functions executable by erp_app (security definer) | identity.verify_sign_in, identity.resolve_session
+(1 row)
+
