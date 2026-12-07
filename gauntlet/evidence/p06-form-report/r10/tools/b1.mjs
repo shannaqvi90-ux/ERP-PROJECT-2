@@ -1,0 +1,10 @@
+import { chromium } from '/home/shan/critic/p06-form-report-r10/gauntlet/compare/node_modules/playwright-core/index.mjs';
+const OUT='/home/shan/evidence-staging/p06-form-report/r10/browser/';
+const browser = await chromium.launch({ executablePath: '/home/shan/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-GB', timezoneId: 'Asia/Dubai' });
+const page = await ctx.newPage();
+await page.goto('http://localhost:20650/');
+await page.waitForTimeout(1500);
+console.log(await page.evaluate(() => document.body.innerText.slice(0, 600)));
+console.log(await page.evaluate(() => [...document.querySelectorAll('input,button')].map(e => e.tagName + ':' + (e.name||e.type||'') + ':' + (e.getAttribute('aria-label')||e.innerText||'')).join(' | ')));
+await browser.close();

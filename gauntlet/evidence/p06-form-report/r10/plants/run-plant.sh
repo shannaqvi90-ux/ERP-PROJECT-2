@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+docker run --rm --network host --name c-p06-form-report-r10-plant -v /var/run/docker.sock:/var/run/docker.sock -v /home/shan/critic/p06-r10-plant:/src:ro -v /home/shan/evidence-staging/p06-form-report/r10/plants/out-Lbig-Pbig:/out -v erp-cache-nuget:/root/.nuget/packages -v erp-cache-npm:/root/.npm -e TESTCONTAINERS_HOST_OVERRIDE=127.0.0.1 -e ERP_TEST_DB_DIRECT=1 erp-toolbox:pw1.63.0-net10 bash /src/build/critic-plant-run.sh
