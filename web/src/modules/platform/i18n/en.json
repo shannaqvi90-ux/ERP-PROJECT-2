@@ -131,5 +131,6 @@
   "platform.operator.files": "Files",
   "platform.operator.rowsInTables": "{rows} rows in {tables} tables",
   "platform.operator.filesOfSize": "{files} files, {size}",
-  "platform.operator.workspaceHash": "Workspace fingerprint"
+  "platform.operator.workspaceHash": "Workspace fingerprint",
+  "platform.operator.useNoLimit": "{used} (no limit)"
 }

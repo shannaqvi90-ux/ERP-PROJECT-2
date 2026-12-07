@@ -67,7 +67,7 @@ describe("platform operator console", () => {
     expect(text()).toContain("alnoor");
     expect(text()).toContain("gulfsteel");
     expect(text()).toContain("Full");
-    expect(text()).toContain("11 KB of No limit");
+    expect(text()).toContain("11 KB (no limit)");
     expect(text()).toContain("12 of 50");
     expect(text()).toContain("Retention ended: deletion due");
     expect(text()).toContain("New workspace");

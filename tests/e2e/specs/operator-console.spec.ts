@@ -55,8 +55,9 @@ test.describe("platform operator console", () => {
 
     const onApp = await page.request.get(`${baseURL}/api/operator/workspaces`);
     expect(onApp.status()).toBe(404);
-    await page.goto(`${baseURL}/operator.html`);
-    await expect(page.locator('input[name="email"]')).toBeVisible();
-    await expect(page.getByText("Platform operator console")).toHaveCount(0);
+    // The console's page is not in the application's web root at all.
+    const page2 = await page.request.get(`${baseURL}/operator.html`);
+    expect(page2.status()).not.toBe(200);
+    expect(await page2.text()).not.toContain("operator");
   });
 });

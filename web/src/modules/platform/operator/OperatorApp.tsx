@@ -209,7 +209,11 @@ function Workspaces({ canManage }: { canManage: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [moduleNames, setModuleNames] = useState<Record<string, { nameEn: string; nameAr: string }>>({});
   const filterRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    void api<{ modules: ModuleRow[] }>("GET", "/api/operator/plans").then((p) => setModuleNames(Object.fromEntries(p.modules.map((m) => [m.name, m]))));
+  }, []);
   const tableRef = useRef<HTMLTableSectionElement>(null);
 
   const load = useCallback(() => {
@@ -268,7 +272,7 @@ function Workspaces({ canManage }: { canManage: boolean }) {
   const use = (w: Workspace, limit: string) => {
     const l = w.limits.find((x) => x.limit === limit);
     if (!l) return "";
-    return t("platform.operator.useOf", { used: amount(limit, l.used), max: l.max === null ? t("platform.limits.none") : amount(limit, l.max) });
+    return l.max === null ? t("platform.operator.useNoLimit", { used: amount(limit, l.used) }) : t("platform.operator.useOf", { used: amount(limit, l.used), max: amount(limit, l.max) });
   };
 
   return (
@@ -324,7 +328,11 @@ function Workspaces({ canManage }: { canManage: boolean }) {
               <td>{name(w)}</td>
               <td>{stateText(t, w)}</td>
               <td>{plan(w)}</td>
-              <td>{w.modules.length === 0 ? t("platform.operator.coreOnly") : format.number(w.modules.length)}</td>
+              <td>
+                {w.modules.length === 0
+                  ? t("platform.operator.coreOnly")
+                  : w.modules.map((m) => (moduleNames[m] ? (language === "ar" ? moduleNames[m].nameAr : moduleNames[m].nameEn) : m)).join(language === "ar" ? "، " : ", ")}
+              </td>
               <td>{use(w, "users")}</td>
               <td>{use(w, "storage")}</td>
               <td>{w.retentionUntil ? format.date(w.retentionUntil) : ""}</td>
@@ -434,7 +442,11 @@ function WorkspacePanel({ code, canManage, defaultRetention, onClose, onChanged 
             <dt>{t("platform.plan.name")}</dt>
             <dd>{w.source === "licence" ? t("platform.plan.fromLicence") : name({ nameEn: w.planNameEn, nameAr: w.planNameAr })}</dd>
             {w.limits.map((l) => (
-              <FactPair key={l.limit} term={t(`platform.limit.${l.limit}`)} value={t("platform.operator.useOf", { used: amount(l.limit, l.used), max: l.max === null ? t("platform.limits.none") : amount(l.limit, l.max) })} />
+              <FactPair
+                key={l.limit}
+                term={t(`platform.limit.${l.limit}`)}
+                value={l.max === null ? t("platform.operator.useNoLimit", { used: amount(l.limit, l.used) }) : t("platform.operator.useOf", { used: amount(l.limit, l.used), max: amount(l.limit, l.max) })}
+              />
             ))}
             {w.closedAt && <FactPair term={t("platform.operator.closedAt")} value={format.date(w.closedAt)} />}
             {w.retentionUntil && <FactPair term={t("platform.plan.retentionUntil")} value={format.date(w.retentionUntil)} />}
