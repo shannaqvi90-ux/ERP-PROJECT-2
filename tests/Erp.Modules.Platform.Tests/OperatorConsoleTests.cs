@@ -219,7 +219,7 @@ public sealed class OperatorConsoleTests(PlatformFixture fixture) : IAsyncLifeti
 
             // The change is in the workspace's own audit trail, naming the operator; and in the operator log.
             Assert.True(await fixture.ScalarAsync<long>(
-                "SELECT count(*) FROM audit.entries WHERE tenant_id = @t AND table_name = 'tenant_plans' AND correlation_id = 'operator:manager@platform.test:platform-moduleOn'", ("t", fixture.B.Id)) >= 1);
+                "SELECT count(*) FROM audit.entries WHERE tenant_id = @t AND table_name = 'tenant_plans' AND correlation_id = 'operator:manager@platform.test:platform-moduleOn' AND actor_kind = 'operator'", ("t", fixture.B.Id)) >= 1);
             Assert.True(await fixture.ScalarAsync<long>(
                 "SELECT count(*) FROM platform.operator_events WHERE operator_email = 'manager@platform.test' AND action = 'plan' AND workspace_id = @t AND outcome = 'done'", ("t", fixture.B.Id)) >= 1);
             var (_, events) = await SendAsync(manager, HttpMethod.Get, "/api/operator/events");

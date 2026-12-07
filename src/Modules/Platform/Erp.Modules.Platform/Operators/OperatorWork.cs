@@ -10,6 +10,9 @@ namespace Erp.Modules.Platform.Operators;
 /// </summary>
 internal static class OperatorWork
 {
+    /// <summary>The audit trail's actor kind of a platform operator's change.</summary>
+    public const string ActorKind = "operator";
+
     /// <summary>The audit correlation of an operator's change: at most 100 characters.</summary>
     public static string Correlation(string operatorName, string action)
     {
@@ -26,7 +29,9 @@ internal static class OperatorWork
         await using var scope = services.CreateAsyncScope();
         var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
         session.CorrelationId = correlation;
-        await session.BeginAsync(tenantId, null, "system", cancellationToken);
+        // Recorded as the platform operator (actor kind "operator"; the audit log shows "Platform operator"), the operator's name in
+        // the correlation.
+        await session.BeginAsync(tenantId, null, ActorKind, cancellationToken);
         try
         {
             var result = await work(scope.ServiceProvider);
