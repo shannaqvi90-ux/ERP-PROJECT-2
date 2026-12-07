@@ -1,4 +1,4 @@
-import type { ModuleAction } from "../../kernel/extensions";
+import type { ModuleAction, PaletteItem, RecordAction, RecordPanelItem } from "../../kernel/extensions";
 import { translate, type Language } from "../../kernel/i18n";
 import { matchRoute, routes as allRoutes, type RouteDef } from "../../kernel/router";
 import type { CommandDef } from "../../kernel/shortcuts";
@@ -71,4 +71,82 @@ export function actionEntries(actions: ModuleAction[], t: Translate, language: L
     available: action.available,
     run: () => start(action),
   }));
+}
+
+/** A record action chosen in the palette, as the shell runs it: open the record, then run its form's
+ * command for that record (`command`), or do it at once (`run`). */
+export type RecordActionStart = {
+  key: string;
+  /** Its name as offered (says what could not be done, if the record's form does not offer it). */
+  title: string;
+  /** The record's address. */
+  path: string;
+  /** The record's id: only that record's command runs. */
+  record: string;
+  command: string;
+  then?: string;
+};
+
+/**
+ * What can be done with a record found in the palette (Tab on it), besides opening it and copying its
+ * name: the panels every record form offers that kind of record (its history, its files) and the
+ * record actions its module registers, only those the user's roles allow (`permission`, every one of
+ * `requires`, the panel's own permission and kind) and only for a record the action accepts (`when`).
+ * An action that runs a command of the record's form needs the record's address to open.
+ */
+export function recordActionEntries(
+  type: string,
+  record: PaletteItem,
+  can: (permission: string) => boolean,
+  t: (key: string, params?: Record<string, string | number>) => string,
+  language: Language,
+  start: (action: RecordActionStart) => void,
+  panels: RecordPanelItem[],
+  actions: RecordAction[],
+  userId: string | null = null,
+): PaletteEntry[] {
+  const entries: PaletteEntry[] = [];
+  const name = { name: record.title };
+  if (record.path) {
+    for (const panel of panels) {
+      if (!panel.paletteLabelKey) continue;
+      if (panel.permission && !can(panel.permission)) continue;
+      if (panel.appliesTo && !panel.appliesTo(type, can)) continue;
+      const title = t(panel.paletteLabelKey, name);
+      entries.push({
+        id: `panel:${panel.key}`,
+        title,
+        keywords: [translate(other(language), panel.paletteLabelKey, name)],
+        icon: panel.key.includes("attach") ? "attach" : "history",
+        run: () => start({ key: panel.key, title, path: record.path!, record: record.id, command: panel.paletteCommand ?? `forms.panel.${panel.key}.show` }),
+      });
+    }
+  }
+  for (const action of offeredRecordActions(actions, type, record, can, userId)) {
+    const title = t(action.labelKey, name);
+    entries.push({
+      id: `action:${action.key}`,
+      title,
+      keywords: [translate(other(language), action.labelKey, name), ...(action.keywordsKey ? [language, other(language)].flatMap((lang) => keywordsOf(translate(lang, action.keywordsKey!))) : [])],
+      icon: "bolt",
+      run: action.run
+        ? () => void action.run!(record, { language })
+        : () => start({ key: action.key, title, path: record.path!, record: record.id, command: action.command!, then: action.then }),
+    });
+  }
+  return entries;
+}
+
+/** The record actions offered for one record: of its kind, granted by the user's roles, accepted by
+ * the record, and (for one that runs a command of the record's form) with an address to open. */
+export function offeredRecordActions(actions: RecordAction[], type: string, record: PaletteItem, can: (permission: string) => boolean, userId: string | null = null): RecordAction[] {
+  return actions.filter(
+    (action) =>
+      action.type === type &&
+      Boolean(action.permission) &&
+      can(action.permission) &&
+      !(action.requires ?? []).some((permission) => !can(permission)) &&
+      (!action.command || Boolean(record.path)) &&
+      (!action.when || action.when(record, { can, userId })),
+  );
 }

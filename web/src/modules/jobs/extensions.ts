@@ -36,10 +36,34 @@ export const extensions: ModuleExtensions = {
             title: language === "ar" ? j.titleAr || j.titleEn : j.titleEn || j.titleAr,
             subtitle: j.jobStatus,
             path: recordPath("/jobs/jobs", j.id, `${new URLSearchParams({ q: query })}`),
+            data: { canRerun: j.canRerun, canCancel: j.canCancel },
           })),
         };
       },
       showAll: (query) => `/jobs/jobs?${new URLSearchParams({ q: query })}`,
+      type: "jobs.jobs",
+    },
+  ],
+  // Tab on a job found in the command palette: run it again or cancel it, as its panel's buttons do,
+  // for those who may and while the job allows it.
+  recordActions: [
+    {
+      key: "jobs.record.rerun",
+      type: "jobs.jobs",
+      labelKey: "jobs.record.rerun",
+      keywordsKey: "jobs.action.rerunKeywords",
+      permission: "jobs.jobs.run",
+      when: (r) => r.data?.canRerun === true,
+      command: "jobs.panel.rerun",
+    },
+    {
+      key: "jobs.record.cancel",
+      type: "jobs.jobs",
+      labelKey: "jobs.record.cancel",
+      keywordsKey: "jobs.action.cancelKeywords",
+      permission: "jobs.jobs.cancel",
+      when: (r) => r.data?.canCancel === true,
+      command: "jobs.panel.cancel",
     },
   ],
 };

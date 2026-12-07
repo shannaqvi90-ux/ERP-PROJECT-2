@@ -274,7 +274,7 @@ export function RecordForm<R, D>({
             )}
             {document && !form.isNew && <PrintMenu document={document} open={printing} setOpen={setPrinting} />}
             {panels.map((item) =>
-              item.toolbar ? <item.toolbar key={item.key} {...panelProps(item)} /> : <PanelToggle key={item.key} item={item} open={Boolean(openPanels[item.key])} setOpen={setPanelOpen(item.key)} />,
+              item.toolbar ? <item.toolbar key={item.key} {...panelProps(item)} /> : <PanelToggle key={item.key} item={item} record={panelProps(item).id} open={Boolean(openPanels[item.key])} setOpen={setPanelOpen(item.key)} />,
             )}
             {editable && form.dirty && (
               <button type="button" className="button" onClick={form.discard} title={keyHint(formChords.discard)} aria-keyshortcuts={chordForAria(formChords.discard)}>
@@ -423,7 +423,7 @@ export function RecordPanels({ record, copy, panels: panelItems = extensions.rec
       {panels.map((item) => item.summary && <item.summary key={item.key} {...panelProps(item)} />)}
       <div className="record-actions" role="toolbar" aria-label={t("forms.toolbar")}>
         {panels.map((item) =>
-          item.toolbar ? <item.toolbar key={item.key} {...panelProps(item)} /> : <PanelToggle key={item.key} item={item} open={Boolean(openPanels[item.key])} setOpen={setPanelOpen(item.key)} />,
+          item.toolbar ? <item.toolbar key={item.key} {...panelProps(item)} /> : <PanelToggle key={item.key} item={item} record={panelProps(item).id} open={Boolean(openPanels[item.key])} setOpen={setPanelOpen(item.key)} />,
         )}
       </div>
       {panels.map((item) => (item.always || openPanels[item.key]) && <item.panel key={item.key} {...panelProps(item)} />)}
@@ -432,12 +432,27 @@ export function RecordPanels({ record, copy, panels: panelItems = extensions.rec
 }
 
 /** A record panel's toolbar button (pressed while the panel is open) and its key. */
-function PanelToggle({ item, open, setOpen }: { item: RecordPanelItem; open: boolean; setOpen: (open: boolean) => void }) {
+function PanelToggle({ item, record, open, setOpen }: { item: RecordPanelItem; record: string; open: boolean; setOpen: (open: boolean) => void }) {
   const { t } = useI18n();
+  const button = useRef<HTMLButtonElement>(null);
   // A command of the open record (the palette lists it), with the panel's key when it has one.
-  useCommand({ id: `forms.panel.${item.key}`, chord: item.chord, labelKey: item.labelKey, groupKey: "forms.shortcut.group", run: () => setOpen(!open) });
+  useCommand({ id: `forms.panel.${item.key}`, chord: item.chord, labelKey: item.labelKey, groupKey: "forms.shortcut.group", record, run: () => setOpen(!open) });
+  // The same panel shown (never hidden) for a record found in the command palette (Tab on it, "Show
+  // the history"): kept out of the palette's list of this screen's commands, where the toggle is.
+  useCommand({
+    id: `forms.panel.${item.key}.show`,
+    labelKey: item.paletteLabelKey ?? item.labelKey,
+    groupKey: "forms.shortcut.group",
+    palette: false,
+    record,
+    run: () => {
+      setOpen(true);
+      button.current?.focus();
+    },
+  });
   return (
     <button
+      ref={button}
       type="button"
       className={open ? "button active" : "button"}
       aria-pressed={open}
@@ -471,11 +486,15 @@ export function FormSection({ title, children, columns = true }: { title?: strin
 export function FormTabs({
   tabs,
   label,
+  record,
   current: chosen,
   onSelect,
 }: {
   tabs: { key: string; label: string; content: ReactNode; hidden?: boolean }[];
   label: string;
+  /** The id of the record whose tabs these are: its "Open the … tab" commands act on that record (a
+   * record action started from the command palette opens the tab of the record chosen, no other). */
+  record?: string;
   /** The tab on show, when the screen keeps it (to open a tab from one of its own commands);
    * left out, the tabs keep it themselves. */
   current?: string;
@@ -514,7 +533,7 @@ export function FormTabs({
       {shown
         .filter((tab) => tab.key !== current)
         .map((tab) => (
-          <TabCommand key={tab.key} tabKey={tab.key} label={t("forms.command.tab", { tab: tab.label })} onOpen={() => select(shown.indexOf(tab))} />
+          <TabCommand key={tab.key} tabKey={tab.key} record={record} label={t("forms.command.tab", { tab: tab.label })} onOpen={() => select(shown.indexOf(tab))} />
         ))}
       <div role="tablist" aria-label={label} ref={listRef} onKeyDown={onKey}>
         {shown.map((tab) => (
@@ -547,8 +566,8 @@ export function FormTabs({
 
 /** "Open the Sign-in history tab" in the command palette, for each tab of the open record that is
  * not on show: the tab gets the focus, as when it is chosen with the arrow keys. */
-function TabCommand({ tabKey, label, onOpen }: { tabKey: string; label: string; onOpen: () => void }) {
-  useCommand({ id: `forms.tab.${tabKey}`, labelKey: "forms.command.tab", label, groupKey: "forms.shortcut.group", run: onOpen });
+function TabCommand({ tabKey, record, label, onOpen }: { tabKey: string; record?: string; label: string; onOpen: () => void }) {
+  useCommand({ id: `forms.tab.${tabKey}`, labelKey: "forms.command.tab", label, groupKey: "forms.shortcut.group", record, run: onOpen });
   return null;
 }
 

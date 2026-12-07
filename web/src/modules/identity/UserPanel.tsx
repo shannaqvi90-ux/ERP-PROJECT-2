@@ -517,6 +517,7 @@ export function UserDetail({
     labelKey: "identity.reset.open",
     keywordsKey: "identity.action.resetKeywords",
     groupKey: "identity.shortcuts.group",
+    record: loaded?.id,
     enabled: elsewhere && allowed.resetPassword,
     run: startFromAnyTab("reset"),
   });
@@ -524,6 +525,7 @@ export function UserDetail({
     id: "identity.users.signOutEverywhere",
     labelKey: (passkeys?.length ?? 0) > 0 ? "identity.sessions.revokeAsk" : "identity.sessions.revoke",
     groupKey: "identity.shortcuts.group",
+    record: loaded?.id,
     enabled: elsewhere && allowed.signOutEverywhere,
     run: startFromAnyTab("signOut"),
   });
@@ -531,6 +533,7 @@ export function UserDetail({
     id: "identity.users.delete",
     labelKey: "identity.users.delete",
     groupKey: "identity.shortcuts.group",
+    record: loaded?.id,
     enabled: elsewhere && allowed.delete,
     run: startFromAnyTab("delete"),
   });
@@ -652,6 +655,7 @@ export function UserDetail({
         )}
         <FormTabs
           label={t("identity.users.sections")}
+          record={user.id}
           current={tab}
           onSelect={setTab}
           tabs={[
@@ -741,6 +745,7 @@ function AccountActions({
     labelKey: "identity.reset.open",
     keywordsKey: "identity.action.resetKeywords",
     groupKey: "identity.shortcuts.group",
+    record: user.id,
     enabled: allowed.resetPassword && mode === "closed",
     run: startReset,
   });
@@ -748,6 +753,7 @@ function AccountActions({
     id: "identity.users.signOutEverywhere",
     labelKey: passkeyCount > 0 ? "identity.sessions.revokeAsk" : "identity.sessions.revoke",
     groupKey: "identity.shortcuts.group",
+    record: user.id,
     enabled: allowed.signOutEverywhere && !busy,
     run: startSignOutEverywhere,
   });
@@ -755,6 +761,7 @@ function AccountActions({
     id: "identity.users.delete",
     labelKey: "identity.users.delete",
     groupKey: "identity.shortcuts.group",
+    record: user.id,
     enabled: allowed.delete && !confirmDelete,
     run: () => setConfirmDelete(true),
   });
@@ -1141,6 +1148,7 @@ function HistoryTab({ userId, canUnblock, onUnblocked }: { userId: string; canUn
     labelKey: "identity.history.unblock",
     keywordsKey: "identity.action.unblockKeywords",
     groupKey: "identity.shortcuts.group",
+    record: history ? userId : undefined,
     enabled: canUnblock && (history?.paused.length ?? 0) > 0,
     run: () => void unblock(),
   });
@@ -1149,6 +1157,7 @@ function HistoryTab({ userId, canUnblock, onUnblocked }: { userId: string; canUn
     labelKey: "identity.device.command",
     keywordsKey: "identity.device.keywords",
     groupKey: "identity.shortcuts.group",
+    record: history ? userId : undefined,
     enabled: canApprove,
     run: () => deviceCode.current?.focus(),
   });

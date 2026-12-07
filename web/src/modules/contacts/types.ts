@@ -63,6 +63,8 @@ export type ContactRow = {
   phone: string | null;
   city: string | null;
   emirate: Emirate | null;
+  /** The list answers it too (the command palette's Copy the TRN reads it). */
+  taxRegistrationNumber?: string | null;
   isActive: boolean;
   version: number;
 };

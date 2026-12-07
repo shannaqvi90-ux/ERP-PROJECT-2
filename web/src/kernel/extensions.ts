@@ -46,6 +46,12 @@ export type PaletteItem = {
   ltr?: boolean;
   /** More things to do with this record (Tab in the palette lists them after "Open" and "Copy"). */
   actions?: PaletteItemAction[];
+  /**
+   * Fields of the record that its module's record actions read (`recordActions`: its e-mail to write
+   * to, its phone to call, its tax number to copy, whether it was ever signed in to). Data, never shown
+   * as it is.
+   */
+  data?: Readonly<Record<string, unknown>>;
 };
 
 /** One thing to do with a record found in the palette: open an address or run something. */
@@ -70,6 +76,43 @@ export type PaletteSource = {
    * all matches" entry that opens it.
    */
   showAll?: (query: string) => string;
+  /**
+   * The kind of record its results are (the audited record type, `schema.table`), when each opens
+   * that record's form (`path`). Tab on one of them then lists what can be done with that record:
+   * the record actions its module registers for the kind (`recordActions`) and the panels every
+   * record form offers it (its history, its files), only those the user's roles allow.
+   */
+  type?: string;
+};
+
+/**
+ * One thing to do with a record found in the command palette (Tab on the record lists them), the
+ * same thing its form offers: with `command`, the palette opens the record and runs that command of
+ * the record's own form once the form offers it for that very record (a command registered with
+ * `record`, the id of the record it acts on), so the form's own checks decide, as for its button;
+ * with `run`, it is done at once with the record found (write it an e-mail, copy its tax number).
+ * Offered only to a user whose roles grant `permission` and every one of `requires`, and only for a
+ * record `when` accepts (a user who has signed in cannot be deleted).
+ */
+/** What a record action's `when` may ask besides the record: the signed-in user's permissions and id. */
+export type RecordActionContext = { can: (permission: string) => boolean; userId: string | null };
+
+export type RecordAction = {
+  key: string;
+  /** The kind of record it acts on: a palette source's `type`. */
+  type: string;
+  /** String key of its name; may name the record as {name}. */
+  labelKey: string;
+  /** String key of extra words people type for it, in each language. */
+  keywordsKey?: string;
+  permission: string;
+  requires?: string[];
+  when?: (record: PaletteItem, context: RecordActionContext) => boolean;
+  /** The id of the record form's command to run (registered with `record`). */
+  command?: string;
+  /** A second command of the same record to run once the form offers it after the first ran. */
+  then?: string;
+  run?: (record: PaletteItem, context: { language: Language }) => void | Promise<void>;
 };
 
 /** An action a module offers in the command palette from anywhere (see `actions` above). */
@@ -156,6 +199,16 @@ export type RecordPanelItem = {
   always?: boolean;
   /** Replaces the toolbar's open/close button (it registers its own key and command). */
   toolbar?: ComponentType<RecordPanelProps>;
+  /**
+   * The panel as a thing to do with a record found in the command palette (Tab on the record):
+   * string key of its name there ("Show the history"). Left out, the palette does not offer it.
+   */
+  paletteLabelKey?: string;
+  /** The record's command that shows the panel (registered with `record`); by default the one the
+   * form registers for it, `forms.panel.<key>.show`. */
+  paletteCommand?: string;
+  /** For panels only some kinds of record have (files): whether a record of `type` has it for this user. */
+  appliesTo?: (type: string, can: (permission: string) => boolean) => boolean;
 };
 
 /**
@@ -188,6 +241,8 @@ export type ModuleExtensions = {
   actions?: ModuleAction[];
   goTo?: GoToKey[];
   record?: RecordPanelItem[];
+  /** What can be done with a record found in the command palette (Tab on it): see RecordAction. */
+  recordActions?: RecordAction[];
 };
 
 type ExtensionModule = { extensions?: ModuleExtensions };
@@ -195,7 +250,7 @@ type ExtensionModule = { extensions?: ModuleExtensions };
 const found = import.meta.glob<ExtensionModule>("../modules/*/extensions.{ts,tsx}", { eager: true });
 
 export function collectExtensions(sources: Record<string, ExtensionModule>): Required<ModuleExtensions> {
-  const all: Required<ModuleExtensions> = { topbar: [], status: [], home: [], palette: [], actions: [], goTo: [], record: [], history: [], listActions: [] };
+  const all: Required<ModuleExtensions> = { topbar: [], status: [], home: [], palette: [], actions: [], goTo: [], record: [], history: [], listActions: [], recordActions: [] };
   const goToCodes = new Map<string, string>();
   const seen = new Set<string>();
   for (const [path, module] of Object.entries(sources).sort(([a], [b]) => a.localeCompare(b))) {
@@ -223,6 +278,12 @@ export function collectExtensions(sources: Record<string, ExtensionModule>): Req
       if (!action.path.startsWith(`/${name}/`)) throw new Error(`Action "${action.key}" of module ${name} must happen on one of its own screens (/${name}/...)`);
       all.actions.push(action);
     }
+    for (const action of ext.recordActions ?? []) {
+      if (!action.permission) throw new Error(`Record action "${action.key}" of module ${name} names no permission`);
+      if (Boolean(action.command) === Boolean(action.run)) throw new Error(`Record action "${action.key}" of module ${name} must either run a command of the record's form or run something itself, not both or neither`);
+      if (action.then && !action.command) throw new Error(`Record action "${action.key}" of module ${name} has a second command but no first`);
+      all.recordActions.push(action);
+    }
     for (const go of ext.goTo ?? []) {
       if (!/^Key[A-Z]$/.test(go.code)) throw new Error(`Go-to key "${go.key}" of module ${name} must be a letter key (KeyA to KeyZ), not "${go.code}"`);
       if (isReservedGoToCode(go.code)) throw new Error(`Go-to key "${go.key}" of module ${name} uses ${go.code}, which the shell keeps for itself`);
@@ -239,6 +300,11 @@ export function collectExtensions(sources: Record<string, ExtensionModule>): Req
   all.home.sort(byOrder);
   all.listActions.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.key.localeCompare(b.key));
   all.record.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.key.localeCompare(b.key));
+  // A record action acts on records some palette source finds; one for a kind no source finds could never be offered.
+  const kinds = new Set(all.palette.map((source) => source.type).filter(Boolean));
+  for (const action of all.recordActions) {
+    if (!kinds.has(action.type)) throw new Error(`Record action "${action.key}" acts on "${action.type}", which no command palette source finds`);
+  }
   return all;
 }
 

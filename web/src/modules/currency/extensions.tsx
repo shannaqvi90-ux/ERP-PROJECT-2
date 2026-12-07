@@ -2,7 +2,7 @@ import "./currency.css";
 import { api } from "../../kernel/api";
 import type { ModuleExtensions } from "../../kernel/extensions";
 import { createFormatter } from "../../kernel/format";
-import { recordPath } from "../../kernel/router";
+import { navigate, recordPath } from "../../kernel/router";
 import { translate } from "../../kernel/i18n";
 import type { Conversion, CurrencyRow, ListPage } from "./types";
 
@@ -95,10 +95,34 @@ export const extensions: ModuleExtensions = {
             title: language === "ar" ? c.nameAr || c.nameEn : c.nameEn || c.nameAr,
             subtitle: c.code,
             path: recordPath("/currency/currencies", c.id, `${new URLSearchParams({ q: c.code })}`),
+            data: { code: c.code, active: c.isActive },
           })),
         };
       },
       showAll: (query) => `/currency/currencies?${new URLSearchParams({ q: query })}`,
+      type: "currency.currencies",
+    },
+  ],
+  // Tab on a currency found in the command palette: enter a new rate for it (the rates screen's new
+  // rate, with the currency chosen) for those who may add rates, or see its rates.
+  recordActions: [
+    {
+      key: "currency.record.addRate",
+      type: "currency.currencies",
+      labelKey: "currency.record.addRate",
+      keywordsKey: "currency.action.newRateKeywords",
+      permission: "currency.rates.create",
+      requires: ["currency.rates.read"],
+      when: (r) => r.data?.active === true && typeof r.data.code === "string",
+      run: (r) => navigate(recordPath("/currency/rates", "new", `${new URLSearchParams({ currency: String(r.data!.code) })}`)),
+    },
+    {
+      key: "currency.record.rates",
+      type: "currency.currencies",
+      labelKey: "currency.record.rates",
+      permission: "currency.rates.read",
+      when: (r) => typeof r.data?.code === "string",
+      run: (r) => navigate(`/currency/rates?${new URLSearchParams({ q: String(r.data!.code) })}`),
     },
   ],
 };

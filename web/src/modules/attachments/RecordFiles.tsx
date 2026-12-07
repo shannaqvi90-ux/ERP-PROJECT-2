@@ -52,7 +52,7 @@ export function FilesButton({ type, id }: RecordPanelProps) {
   const kind = useKind(type);
   const files = useStoredAttachments(type, id);
   // A command of the open record (the palette lists it), with its key.
-  useCommand({ id: "attachments.reveal", chord: filesChord, labelKey: "attachments.reveal", groupKey: "forms.shortcut.group", enabled: Boolean(kind), run: revealAttachments });
+  useCommand({ id: "attachments.reveal", chord: filesChord, labelKey: "attachments.reveal", groupKey: "forms.shortcut.group", enabled: Boolean(kind), record: id, run: revealAttachments });
   if (!kind) return null;
   const label = t("attachments.button", { count: files?.total ?? 0 });
   return (

@@ -138,6 +138,12 @@ export function RatesPage() {
 
 type Draft = { currency: string; quoteCurrency: string; rateDate: string; rate: string; reference: string };
 
+/** The currency a new rate is for, when the address names one (?currency=EUR). */
+function presetCurrency(): string {
+  const code = new URLSearchParams(window.location.search).get("currency") ?? "";
+  return /^[A-Z]{3}$/.test(code) ? code : "";
+}
+
 function RateForm({
   id,
   nav,
@@ -155,7 +161,7 @@ function RateForm({
   onDeleted: () => void;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { can } = useSession();
   const day = useDay();
   const rateText = useRateText();
@@ -173,7 +179,8 @@ function RateForm({
                 return r;
               }),
       initial: (r) => ({
-        currency: r?.currency ?? "",
+        // A new rate for the currency named in the address (the command palette's "Add a rate for EUR").
+        currency: r?.currency ?? (id === null ? presetCurrency() : ""),
         quoteCurrency: r?.quoteCurrency ?? quote,
         rateDate: r?.rateDate ?? localToday(),
         rate: r?.rate ?? "",
@@ -204,8 +211,8 @@ function RateForm({
     () =>
       currencies
         .filter((c) => (c.isActive && c.code !== form.draft.quoteCurrency) || c.code === rate?.currency)
-        .map((c) => ({ value: c.code, label: `${c.code} · ${c.nameEn}` })),
-    [currencies, form.draft.quoteCurrency, rate?.currency],
+        .map((c) => ({ value: c.code, label: `${c.code} · ${language === "ar" ? c.nameAr || c.nameEn : c.nameEn || c.nameAr}` })),
+    [currencies, form.draft.quoteCurrency, rate?.currency, language],
   );
   const quotes = useMemo(() => {
     const codes = new Set([quote, ...(rate ? [rate.quoteCurrency] : [])]);
