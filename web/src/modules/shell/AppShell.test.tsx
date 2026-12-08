@@ -107,7 +107,9 @@ describe("command palette", () => {
     for (let i = 0; i < index; i++) press({ code: "ArrowDown", key: "ArrowDown" }, input);
     press({ code: "Tab", key: "Tab" }, input);
     await settle();
-    expect(options()).toEqual(["Open Omar Haddad", "Copy the name"]);
+    // Besides opening it and copying its name, what its form and its module offer this user (no
+    // password reset or history without those permissions): its e-mail, its files.
+    expect(options()).toEqual(["Open Omar Haddad", "Copy the name", "Write an e-mail to Omar Haddad", "Copy the e-mail address", "Show the files"]);
     press({ code: "Tab", key: "Tab", shiftKey: true }, input);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));

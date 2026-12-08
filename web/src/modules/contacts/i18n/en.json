@@ -97,5 +97,14 @@
   "contacts.home.all": "Contacts",
   "contacts.home.archived": "Archived contacts",
   "contacts.home.new": "Open contacts",
-  "contacts.tags.filterBy": "Show the contacts tagged {tag}"
+  "contacts.tags.filterBy": "Show the contacts tagged {tag}",
+  "contacts.record.email": "Write an e-mail to {name}",
+  "contacts.record.emailKeywords": "email, mail, send, write",
+  "contacts.record.call": "Call {name}",
+  "contacts.record.callKeywords": "phone, ring, dial, telephone",
+  "contacts.record.copyTrn": "Copy the TRN",
+  "contacts.record.copyTrnKeywords": "tax registration number, VAT number, tax number",
+  "contacts.record.copyEmail": "Copy the e-mail address",
+  "contacts.record.archive": "Archive {name}",
+  "contacts.record.restore": "Restore {name}"
 }

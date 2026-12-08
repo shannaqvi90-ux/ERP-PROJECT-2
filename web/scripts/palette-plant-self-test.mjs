@@ -127,6 +127,49 @@ const plants = [
     tests: "the filter, for every action|may change users but not see the sign-in history",
     edits: [{ file: "src/modules/shell/paletteActions.ts", find: "    if (action.requires?.some((permission) => !can(permission))) return false;\n", replace: "" }],
   },
+  // Record actions: Tab on a record found in the palette (critic p18 rounds 3 to 8).
+  {
+    id: "PR1",
+    what: "a record action offered without its own permission",
+    tests: "offers a record action only with its permission|offers a reader nothing",
+    edits: [{ file: "src/modules/shell/paletteActions.ts", find: "      can(action.permission) &&\n", replace: "" }],
+  },
+  {
+    id: "PR2",
+    what: "a record action offered without one of its further permissions (requires)",
+    tests: "offers a record action only with its permission",
+    edits: [{ file: "src/modules/shell/paletteActions.ts", find: "      !(action.requires ?? []).some((permission) => !can(permission)) &&\n", replace: "" }],
+  },
+  {
+    id: "PR3",
+    what: "a record action running the same command of another record still on show",
+    tests: "only for the record chosen",
+    edits: [{ file: "src/modules/shell/AppShell.tsx", find: "(record === undefined || c.record === record)", replace: "true" }],
+  },
+  {
+    id: "PR4",
+    what: "Sign … out everywhere declared under the permission to read users, not to change them",
+    tests: "offers a reader nothing|every entry Tab offers a reader",
+    edits: [
+      {
+        file: "src/modules/identity/extensions.ts",
+        find: '      permission: "identity.users.update",\n      when: (r, { userId }) => r.id !== userId,\n      command: "identity.users.signOutEverywhere",',
+        replace: '      permission: "identity.users.read",\n      when: (r, { userId }) => r.id !== userId,\n      command: "identity.users.signOutEverywhere",',
+      },
+    ],
+  },
+  {
+    id: "PR5",
+    what: "a record panel (the history) offered in the palette without its permission",
+    tests: "every entry Tab offers a reader",
+    edits: [{ file: "src/modules/shell/paletteActions.ts", find: "      if (panel.permission && !can(panel.permission)) continue;\n", replace: "" }],
+  },
+  {
+    id: "PR6",
+    what: "a record form's command a record action runs, registered without the record it acts on (Copy role)",
+    tests: "registered by a record's form for that record",
+    edits: [{ file: "src/modules/identity/RolesPage.tsx", find: "    record: role?.id,\n    enabled: Boolean(role && actions.copy),", replace: "    enabled: Boolean(role && actions.copy)," }],
+  },
 ];
 
 function copyWeb() {

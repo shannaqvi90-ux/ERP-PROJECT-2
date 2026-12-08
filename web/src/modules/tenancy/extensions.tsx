@@ -95,6 +95,7 @@ export const extensions: ModuleExtensions = {
         };
       },
       showAll: (query) => `/tenancy/companies?${new URLSearchParams({ q: query })}`,
+      type: "tenancy.companies",
     },
     {
       key: "tenancy.branches",
@@ -115,6 +116,7 @@ export const extensions: ModuleExtensions = {
         };
       },
       showAll: (query) => `/tenancy/branches?${new URLSearchParams({ q: query })}`,
+      type: "tenancy.branches",
     },
   ],
 };

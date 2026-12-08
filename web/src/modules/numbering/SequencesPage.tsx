@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ClipboardEvent } from "react";
 import { api } from "../../kernel/api";
 import { BooleanField, Field, replaceOnEntry, SelectField, TextField } from "../../kernel/forms/fields";
 import { FormSection, RecordForm, type RecordNavigation } from "../../kernel/forms/RecordForm";
@@ -9,6 +9,7 @@ import { ListView, type ReferenceSource } from "../../kernel/lists/ListView";
 import { useSession } from "../../kernel/session";
 import { checkPattern, formatNumber, literalYear, maxAffixLength, maxPadding, nextStart, periodOf, resets, tokens, type Reset } from "./pattern";
 import { sequencesChanged, type ListPage, type Sequence, type SequenceRow } from "./types";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 
 type Company = { id: string; code: string; legalNameEn: string; legalNameAr: string };
 
@@ -257,6 +258,7 @@ function TokenHint({ workspace }: { workspace: boolean }) {
 
 /** The next numbers as the pattern now reads, in today's period, and when it next starts again. */
 function Preview({ sequence, draft }: { sequence: Sequence; draft: Draft }) {
+  const branchFieldId = useId();
   const { t, format } = useI18n();
   const [branchId, setBranchId] = useState<string | null>(sequence.previewBranchId);
   useEffect(() => setBranchId(sequence.previewBranchId ?? sequence.branches[0]?.id ?? null), [sequence.previewBranchId, sequence.branches]);
@@ -310,13 +312,13 @@ function Preview({ sequence, draft }: { sequence: Sequence; draft: Draft }) {
       {draft.perBranch && sequence.branches.length > 0 && (
         <label className="nb-branch">
           <span>{t("numbering.preview.branch")}</span>
-          <select value={branchId ?? ""} onChange={(e) => setBranchId(e.target.value || null)}>
-            {sequence.branches.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.code}
-              </option>
-            ))}
-          </select>
+          <SearchSelect
+            id={branchFieldId}
+            name="previewBranch"
+            value={branchId ?? ""}
+            options={sequence.branches.map((b) => ({ value: b.id, label: b.code }))}
+            onChange={(v) => setBranchId(v || null)}
+          />
         </label>
       )}
     </section>

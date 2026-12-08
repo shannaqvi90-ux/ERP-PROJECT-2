@@ -6,12 +6,13 @@ import { extensions, type ModuleAction } from "../../kernel/extensions";
 import { translate } from "../../kernel/i18n";
 import { matchRoute, recordInAddress, routes } from "../../kernel/router";
 import { ShortcutProvider, useCommand } from "../../kernel/shortcuts";
+import type { PaletteItem } from "../../kernel/extensions";
 import { type Call, readerMayWrite, settleUntilQuiet } from "../../test/keySweep";
 import { listDefinitions } from "../../test/lists";
 import { mockFetch, render, settle, setInput, type Rendered } from "../../test/render";
 import { App } from "./App";
 import { PendingCommand } from "./AppShell";
-import { offeredActions } from "./paletteActions";
+import { offeredActions, offeredRecordActions } from "./paletteActions";
 
 // G2 in the command palette (critic p04 round 7: the palette could open screens and records but
 // start no module action; the fix lets modules contribute actions and lists the screen's own
@@ -180,6 +181,8 @@ async function open(
       // A list that loads after its screen has offered its commands (a busy server).
       return options.slowLists ? new Promise<typeof reply>((r) => setTimeout(() => r(reply), 120)) : reply;
     }
+    // Archive and restore answer the contact, as the server does.
+    if (method === "POST" && /^\/api\/contacts\/contacts\/[^/]+\/(archive|restore)$/.test(p)) return { status: 200, body: { ...contact, isActive: p.endsWith("/restore"), version: contact.version + 1 } };
     if (method !== "GET") return { status: 200, body: { ...(body as object), id: "x1", version: 1, sessionsEnded: 0 } };
     if (p === "/api/identity/users") return { status: 200, body: { items: [shown], total: 1, next: null } };
     if (p === "/api/identity/users/u1") return { status: 200, body: shown };
@@ -783,4 +786,242 @@ describe("every palette entry, run by a user who may only read", () => {
     for (const write of ["POST /api/identity/roles/r-clerk/copy", "DELETE /api/identity/roles/r-clerk", "POST /api/identity/users/u1/password", "POST /api/identity/users/u1/sessions/revoke", "POST /api/identity/users/u1/unblock"])
       expect(found, write).toContain(write);
   }, 120_000);
+});
+
+// Tab on a record found in the palette (critic p18 rounds 3 to 8: it offered only Open and Copy the
+// name). Each module registers what can be done with its records (extensions `recordActions`); the
+// panels every record form offers (history, files) come too. G2: nothing is offered that the user's
+// roles do not grant, a command runs only on the record chosen, and a reader who runs every entry
+// sends nothing but reads.
+
+/** Every record the mock server's sources answer, whatever is typed ("#abc": records only). */
+const foundRecords = ["Salem Clerk", "Contacts clerk", "Falcon Building Materials LLC", "Euro", "Self-check of the job queue", "Purchase order · AN-AJM", "Al Noor Ajman LLC", "Ajman head office"];
+
+/** Opens the palette on `path`, finds the records, puts the one titled `record` first and presses Tab: the titles offered. */
+async function tabOn(path: string, permissions: string[], record: string, options: { language?: "en" | "ar" } = {}): Promise<Offered[]> {
+  await open(path, permissions, options);
+  await openPalette("#abc");
+  await settleUntilQuiet(() => calls, () => offered().some((o) => o.title === record));
+  const entry = offered().find((o) => o.title === record);
+  expect(entry, `record ${record} found`).toBeDefined();
+  act(() => entry!.option.dispatchEvent(new MouseEvent("mousemove", { bubbles: true })));
+  const input = palette()!.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+  press({ code: "Tab", key: "Tab" }, input);
+  await settleUntilQuiet(() => calls);
+  return offered();
+}
+
+/** Runs the record action titled `title` of `record` and goes along with whatever it opens; the writes that left. */
+async function runRecordAction(path: string, permissions: string[], record: string, title: string): Promise<{ found: boolean; writes: Call[]; unrun: boolean; newRecord: boolean }> {
+  const entries = await tabOn(path, permissions, record);
+  const entry = entries.find((o) => o.title === title);
+  if (!entry) return { found: false, writes: [], unrun: false, newRecord: false };
+  const before = calls.length;
+  const buttons = new Set(document.querySelectorAll("button"));
+  act(() => entry.option.click());
+  await settleUntilQuiet(() => calls, done);
+  const unrun = !done() || document.querySelector(".status-notice[role=status]:not([data-pick-prompt])")?.textContent?.includes(title) === true;
+  for (let round = 0; round < 3; round++) {
+    const fresh = [...document.querySelectorAll<HTMLButtonElement>("button.primary, button.danger, button[type=submit]")].filter((b) => !buttons.has(b) && !b.disabled);
+    if (fresh.length === 0) break;
+    for (const button of fresh) {
+      buttons.add(button);
+      if (button.isConnected) act(() => button.click());
+      await settleUntilQuiet(() => calls);
+    }
+  }
+  return { found: true, writes: calls.slice(before).filter((c) => c.method !== "GET" && c.method !== "HEAD"), unrun, newRecord: recordInAddress() === "new" };
+}
+
+/** The entries Tab adds to Open and Copy the name. */
+const beyondOpenAndCopy = (entries: Offered[], record: string) =>
+  entries.map((e) => e.title).filter((t) => t !== en("shell.palette.record.copy") && t !== translate("en", "shell.palette.record.open", { name: record }));
+
+describe("record actions in the command palette (Tab on a record)", () => {
+  // E-mail and call hand a mailto: or tel: address to the browser: recorded here, not followed.
+  let opened: string[] = [];
+  beforeEach(() => {
+    opened = [];
+    vi.spyOn(window, "open").mockImplementation((url) => {
+      opened.push(String(url));
+      return null;
+    });
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("Write an e-mail and Call hand the contact's address and number to the browser; a contact with no TRN has no Copy the TRN", async () => {
+    await runRecordAction("/", every, "Falcon Building Materials LLC", "Write an e-mail to Falcon Building Materials LLC");
+    await runRecordAction("/", every, "Falcon Building Materials LLC", "Call Falcon Building Materials LLC");
+    expect(opened).toEqual(["mailto:accounts@falcon.example", "tel:+97145550100"]);
+    expect(window.location.pathname, "the page stays where it was").toBe("/");
+    expect(beyondOpenAndCopy(await tabOn("/", every, "Falcon Building Materials LLC"), "Falcon Building Materials LLC")).not.toContain("Copy the TRN");
+    const copyTrn = extensions.recordActions.filter((a) => a.key === "contacts.record.copyTrn");
+    const found = (data: Record<string, unknown>) => offeredRecordActions(copyTrn, "contacts.contacts", { id: "c", title: "C", data }, () => true).length;
+    expect(found({ trn: "100234567891234" })).toBe(1);
+    expect(found({ trn: null })).toBe(0);
+  }, 60_000);
+
+  it("every record action is declared whole: a permission, a kind of record some source finds, its name and words in English and Arabic, a command or a run", () => {
+    const actions = extensions.recordActions;
+    expect(actions.length).toBeGreaterThanOrEqual(ratchetMinimum("g2.paletteRecordActionsChecked"));
+    const kinds = new Set(extensions.palette.map((s) => s.type).filter(Boolean));
+    for (const action of actions) {
+      expect(action.permission, action.key).toMatch(/^[a-z]+\.[a-zA-Z]+\.[a-zA-Z]+$/);
+      expect(kinds.has(action.type), `${action.key}: ${action.type} is found by a palette source`).toBe(true);
+      expect(Boolean(action.command) !== Boolean(action.run), `${action.key}: a command or a run`).toBe(true);
+      for (const key of [action.labelKey, action.keywordsKey].filter((k): k is string => Boolean(k))) {
+        expect(translate("en", key), `${action.key}: ${key} in English`).not.toBe(key);
+        expect(translate("ar", key), `${action.key}: ${key} in Arabic`).not.toBe(key);
+        expect(translate("ar", key), `${action.key}: ${key} translated`).not.toBe(translate("en", key));
+      }
+    }
+    // The panels the palette offers on a record are named in both languages too.
+    for (const panel of extensions.record.filter((p) => p.paletteLabelKey)) {
+      expect(translate("ar", panel.paletteLabelKey!), panel.key).not.toBe(translate("en", panel.paletteLabelKey!));
+    }
+    // Every kind of record that opens a record form names its kind, so Tab on it offers what that form offers.
+    for (const source of extensions.palette.filter((s) => ["contacts.contacts", "identity.users", "identity.roles", "currency.currencies", "jobs.jobs", "numbering.sequences", "tenancy.companies", "tenancy.branches"].includes(s.key))) {
+      expect(source.type, `${source.key} names the kind of its records`).toBe(source.key);
+    }
+  });
+
+  it("every command a record action runs is registered by a record's form for that record (with `record`), so it can run on no other", () => {
+    const files = import.meta.glob("../../**/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    const blocks = Object.entries(files)
+      .filter(([path]) => !path.includes(".test."))
+      .flatMap(([path, text]) => [...text.matchAll(/use(?:Command|Shortcut)\(\{([\s\S]*?)\}\);/g)].map((m) => ({ path, body: m[1]! })));
+    const commands = extensions.recordActions.flatMap((a) => [a.command, a.then]).filter((c): c is string => Boolean(c));
+    commands.push(...extensions.record.filter((p) => p.paletteLabelKey).map((p) => p.paletteCommand ?? `forms.panel.${p.key}.show`));
+    expect(commands.length).toBeGreaterThan(0);
+    for (const command of new Set(commands)) {
+      const registering = blocks.filter(({ body }) => {
+        const literal = new RegExp(`\\bid:[^\\n]*"${command.replace(/\./g, "\\.")}"`).test(body);
+        const template = (/^forms\.tab\./.test(command) && /id:\s*`forms\.tab\.\$\{tabKey\}`/.test(body)) || (/^forms\.panel\..+\.show$/.test(command) && /id:\s*`forms\.panel\.\$\{item\.key\}\.show`/.test(body));
+        return literal || template;
+      });
+      expect(registering.length, `${command} is registered somewhere`).toBeGreaterThan(0);
+      for (const { path, body } of registering) expect(/\brecord(?::|,|\s*\})/.test(body), `${command} in ${path} names the record it acts on`).toBe(true);
+    }
+  });
+
+  it("offers a record action only with its permission and each of its requires: the filter, for every action", () => {
+    const record: PaletteItem = { id: "r1", title: "A record", path: "/somewhere?open=r1" };
+    for (const action of extensions.recordActions) {
+      const plain = { ...action, when: undefined };
+      const all = (p: string) => p.length > 0;
+      expect(offeredRecordActions([plain], action.type, record, all).map((a) => a.key), action.key).toEqual([action.key]);
+      expect(offeredRecordActions([plain], action.type, record, (p) => p !== action.permission), `${action.key} without ${action.permission}`).toEqual([]);
+      for (const further of action.requires ?? []) expect(offeredRecordActions([plain], action.type, record, (p) => p !== further), `${action.key} without ${further}`).toEqual([]);
+      expect(offeredRecordActions([plain], `${action.type}.other`, record, all), `${action.key} on another kind`).toEqual([]);
+      if (action.command) expect(offeredRecordActions([plain], action.type, { ...record, path: undefined }, all), `${action.key} with no record to open`).toEqual([]);
+    }
+  });
+
+  it("Tab on a user, a role, a contact, a currency: what each record's form offers this user, in English and Arabic", async () => {
+    const user = beyondOpenAndCopy(await tabOn("/", every, "Salem Clerk"), "Salem Clerk");
+    expect(user).toEqual(expect.arrayContaining(["Reset the password of Salem Clerk…", "Sign Salem Clerk out everywhere", "Show the sign-in history of Salem Clerk", "Write an e-mail to Salem Clerk", "Copy the e-mail address", "Show the files"]));
+    // Salem has signed in: he is made inactive, never deleted.
+    expect(user).not.toContain("Delete Salem Clerk");
+    expect(beyondOpenAndCopy(await tabOn("/", every, "Contacts clerk"), "Contacts clerk")).toEqual(expect.arrayContaining(["Copy the role Contacts clerk", "Delete the role Contacts clerk"]));
+    expect(beyondOpenAndCopy(await tabOn("/", every, "Falcon Building Materials LLC"), "Falcon Building Materials LLC")).toEqual(
+      expect.arrayContaining(["Write an e-mail to Falcon Building Materials LLC", "Call Falcon Building Materials LLC", "Copy the e-mail address", "Archive Falcon Building Materials LLC", "Show the files"]),
+    );
+    expect(beyondOpenAndCopy(await tabOn("/", every, "Euro"), "Euro")).toEqual(expect.arrayContaining(["Add a rate for Euro", "Show the rates of Euro"]));
+    // In Arabic: the same actions, named in Arabic.
+    const arUser = (await tabOn("/", every, "Salem Clerk", { language: "ar" })).map((o) => o.title);
+    expect(arUser).toEqual(expect.arrayContaining([translate("ar", "identity.record.signOut", { name: "Salem Clerk" }), translate("ar", "identity.record.copyEmail"), translate("ar", "attachments.palette.show")]));
+    expect(arUser.filter((t) => /[A-Za-z]{3,}/.test(t.replace("Salem Clerk", "")))).toEqual([]);
+  }, 60_000);
+
+  it("offers a reader nothing that changes a record: no reset, sign-out, delete, copy, archive, new rate, run again or cancel", async () => {
+    const changing = /Reset|Sign .* out|Delete|Copy the role|Archive|Restore|Add a rate|Run .* again|Cancel/;
+    for (const record of foundRecords) {
+      const titles = beyondOpenAndCopy(await tabOn("/", reader, record), record);
+      expect(titles.filter((t) => changing.test(t)), record).toEqual([]);
+    }
+  }, 60_000);
+
+  it("runs a record's command only for the record chosen, never the same command of another record on show", async () => {
+    let ran = "";
+    function Record({ id }: { id: string }) {
+      useCommand({ id: "test.record.do", labelKey: "shell.action.print", groupKey: "shell.shortcuts.group.general", record: id, run: () => (ran = id) });
+      return null;
+    }
+    let result: boolean | undefined;
+    const action: ModuleAction = { key: "test.do", labelKey: "shell.action.print", permission: "x.y.z", path: window.location.pathname, command: "test.record.do" };
+    const first = await render(
+      <ShortcutProvider>
+        <Record id="A" />
+        <PendingCommand action={action} record="B" onDone={(r) => (result = r)} />
+      </ShortcutProvider>,
+    );
+    await settle();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(ran, "record A's command did not run for record B").toBe("");
+    expect(result).toBeUndefined();
+    first.unmount();
+    await render(
+      <ShortcutProvider>
+        <Record id="B" />
+        <PendingCommand action={action} record="B" onDone={(r) => (result = r)} />
+      </ShortcutProvider>,
+    );
+    await settle();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(ran).toBe("B");
+    expect(result).toBe(true);
+  });
+
+  it("every entry Tab offers a reader on every record sends nothing but reads, opens no new record, and runs (none is offered that the record's form then refuses)", async () => {
+    const problems: string[] = [];
+    let swept = 0;
+    for (const record of foundRecords) {
+      const titles = beyondOpenAndCopy(await tabOn("/", reader, record), record);
+      for (const title of titles) {
+        const result = await runRecordAction("/", reader, record, title);
+        if (!result.found) continue;
+        swept++;
+        for (const write of result.writes.filter((w) => !readerMayWrite(w))) problems.push(`${record}: "${title}" sent ${write.method} ${write.url}`);
+        if (result.newRecord) problems.push(`${record}: "${title}" opened a new record`);
+        if (result.unrun) problems.push(`${record}: "${title}" was offered, but the record's form did not run it`);
+      }
+    }
+    expect(problems).toEqual([]);
+    console.log(`record actions swept for a reader: ${swept}`);
+    expect(swept).toBeGreaterThanOrEqual(ratchetMinimum("g2.paletteRecordEntriesSwept"));
+  }, 180_000);
+
+  it("from home, Sign … out everywhere opens the user chosen and signs that user out", async () => {
+    const entry = (await tabOn("/", every, "Salem Clerk")).find((o) => o.title === "Sign Salem Clerk out everywhere");
+    expect(entry).toBeDefined();
+    const before = calls.length;
+    act(() => entry!.option.click());
+    await settleUntilQuiet(() => calls, done);
+    expect(done()).toBe(true);
+    expect(window.location.pathname).toBe("/identity/users");
+    expect(recordInAddress()).toBe("u1");
+    expect(calls.slice(before).filter((c) => c.method !== "GET").map((w) => `${w.method} ${new URL(w.url, "http://localhost").pathname}`)).toEqual(["POST /api/identity/users/u1/sessions/revoke"]);
+  }, 60_000);
+
+  it("the control: a user who may change everything, running the same entries, makes the writes the record's own buttons make, on the record chosen", async () => {
+    const found: string[] = [];
+    const problems: string[] = [];
+    // Run with the record already on show, so the buttons its command brings up are the new ones.
+    const screens: [string, string][] = [["Salem Clerk", "/identity/users?open=u1"], ["Contacts clerk", "/identity/roles?open=r-clerk"], ["Falcon Building Materials LLC", `/contacts/contacts?open=${contactId}`]];
+    for (const [record, path] of screens) {
+      const titles = beyondOpenAndCopy(await tabOn(path, every, record), record);
+      for (const title of titles) {
+        const result = await runRecordAction(path, every, record, title);
+        if (result.unrun) problems.push(`${record}: "${title}" did not run`);
+        for (const write of result.writes.filter((w) => !readerMayWrite(w))) found.push(`${write.method} ${new URL(write.url, "http://localhost").pathname}`);
+      }
+    }
+    expect(problems).toEqual([]);
+    for (const write of ["POST /api/identity/users/u1/password", "POST /api/identity/users/u1/sessions/revoke", "POST /api/identity/roles/r-clerk/copy", "DELETE /api/identity/roles/r-clerk", `POST /api/contacts/contacts/${contactId}/archive`])
+      expect(found, write).toContain(write);
+  }, 180_000);
 });

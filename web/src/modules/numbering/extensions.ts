@@ -36,6 +36,7 @@ export const extensions: ModuleExtensions = {
         };
       },
       showAll: (query) => `/numbering/sequences?${new URLSearchParams({ q: query })}`,
+      type: "numbering.sequences",
     },
   ],
 };

@@ -543,4 +543,114 @@ test.describe("design system", () => {
       await page.keyboard.press("Escape");
     }
   });
+
+  // Direction G's palette finds records and acts on them (critic p18 rounds 3 to 8: Tab offered only
+  // Open and Copy the name). On the real demo: Tab on a contact lists what its form and its module
+  // offer this user, in English and Arabic; choosing one opens the record and does it there.
+  for (const language of ["en", "ar"] as const) {
+    test(`Ctrl K finds a contact and Tab acts on it: its history opens with the contact (${language})`, async ({ page }) => {
+      await freshStart(page, language);
+      await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+      await expect(page.locator("nav").first()).toBeVisible();
+      const reply = await page.request.get("/api/contacts/contacts?take=1");
+      expect(reply.ok()).toBe(true);
+      const contact = ((await reply.json()) as { items: { id: string; code: string; nameEn: string; nameAr: string; email: string | null; isActive: boolean }[] }).items[0]!;
+      const name = language === "ar" ? contact.nameAr || contact.nameEn : contact.nameEn || contact.nameAr;
+      await page.keyboard.press("Control+K");
+      await page.getByRole("combobox").fill(`#${contact.code}`);
+      const option = page.locator(".palette [role=option]", { has: page.locator(".palette-option-title", { hasText: name }) }).first();
+      await expect(option).toBeVisible();
+      await option.hover();
+      await page.keyboard.press("Tab");
+      const titles = page.locator(".palette [role=option] .palette-option-title");
+      const t = language === "ar"
+        ? { history: "عرض سجل التغييرات", files: "عرض الملفات", archive: `أرشفة ${name}`, email: `مراسلة ${name} بالبريد الإلكتروني`, open: `فتح ${name}` }
+        : { history: "Show the history of changes", files: "Show the files", archive: `Archive ${name}`, email: `Write an e-mail to ${name}`, open: `Open ${name}` };
+      await expect(titles.first()).toHaveText(t.open);
+      const offered = await titles.allTextContents();
+      expect(offered).toEqual(expect.arrayContaining([t.history, t.files, ...(contact.isActive ? [t.archive] : []), ...(contact.email ? [t.email] : [])]));
+      expect(offered.length, "more than Open and Copy the name").toBeGreaterThan(4);
+      await page.getByRole("combobox").fill(language === "ar" ? "سجل التغييرات" : "history");
+      await expect(page.locator(".palette [role=option][aria-selected=true] .palette-option-title")).toHaveText(t.history);
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/contacts/contacts/${contact.id}`));
+      await expect(page.locator('[data-record-panel="audit.history"]')).toHaveAttribute("aria-pressed", "true");
+    });
+  }
+
+  test("Tab on a contact offers someone who may only read nothing that changes it", async ({ page }) => {
+    await freshStart(page, "en");
+    await signIn(page, users.viewer);
+    await expect(page.locator("nav").first()).toBeVisible();
+    const contact = ((await (await page.request.get("/api/contacts/contacts?take=1")).json()) as { items: { code: string; nameEn: string }[] }).items[0]!;
+    await page.keyboard.press("Control+K");
+    await page.getByRole("combobox").fill(`#${contact.code}`);
+    const option = page.locator(".palette [role=option]", { has: page.locator(".palette-option-title", { hasText: contact.nameEn }) }).first();
+    await expect(option).toBeVisible();
+    await option.hover();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".palette [role=option] .palette-option-title").first()).toHaveText(`Open ${contact.nameEn}`);
+    const offered = await page.locator(".palette [role=option] .palette-option-title").allTextContents();
+    expect(offered.filter((title) => /Archive|Restore|Delete|Reset|Sign .* out/.test(title))).toEqual([]);
+  });
+
+  test("forms draw no browser drop-down: the Arabic exchange-rate form and the contact form use the product's own, with Arabic currency names", async ({ page }) => {
+    await freshStart(page, "ar");
+    await signIn(page, users.adminArabic);
+    await page.locator('nav a[href="/currency/rates"]').first().click();
+    await expect(page.locator("table[role=grid]")).toBeVisible();
+    await page.keyboard.press("Alt+N");
+    await expect(page.locator(".record-form")).toBeVisible();
+    const native = (where: string) => page.evaluate((w) => [...document.querySelectorAll<HTMLSelectElement>(".record-form select")].filter((s) => !s.classList.contains("search-select-native") && s.getBoundingClientRect().width > 2).map((s) => `${w}: ${s.name}`), where);
+    expect(await native("rate")).toEqual([]);
+    // The currency's choices are named in Arabic on Arabic screens (critic p18 round 8: "VND · Dong").
+    await page.locator('.record-form input[role=combobox]').first().click();
+    const choices = await page.locator(".search-select-options [role=option]").allTextContents();
+    expect(choices.length).toBeGreaterThan(3);
+    expect(choices.filter((c) => /·\s*[A-Za-z]{3,}/.test(c)), "currency names left in English").toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.locator('nav a[href="/contacts/contacts"]').first().click();
+    await page.locator("table[role=grid] tbody tr.list-row").first().click();
+    await expect(page.locator(".record-form")).toBeVisible();
+    expect(await native("contact")).toEqual([]);
+  });
+
+  test("Arabic fits at 1366: the contacts search and the top bar's palette field show their whole text", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await freshStart(page, "ar");
+    await signIn(page, users.adminArabic);
+    await page.locator('nav a[href="/contacts/contacts"]').first().click();
+    await expect(page.locator("table[role=grid]")).toBeVisible();
+    const cut = await page.evaluate(() => {
+      const found: string[] = [];
+      const trigger = document.querySelector<HTMLElement>(".palette-trigger-text");
+      if (trigger && trigger.scrollWidth > trigger.clientWidth + 1) found.push(`palette field: ${trigger.scrollWidth} > ${trigger.clientWidth}`);
+      const canvas = document.createElement("canvas").getContext("2d")!;
+      for (const input of document.querySelectorAll<HTMLInputElement>("main input[type=search], main .list-search input")) {
+        if (!input.placeholder) continue;
+        const style = getComputedStyle(input);
+        canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const room = input.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
+        const need = canvas.measureText(input.placeholder).width;
+        if (need > room + 1) found.push(`search placeholder: ${Math.round(need)} > ${Math.round(room)}`);
+      }
+      return found;
+    });
+    expect(cut).toEqual([]);
+  });
+
+  test("the home line counts the kinds of work waiting, each listed once in Do these first", async ({ page }) => {
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    await expect(page.locator(".home-summary")).toBeVisible();
+    await expect(page.locator(".home-figure-count .skeleton")).toHaveCount(0);
+    const summary = (await page.locator(".home-summary").textContent()) ?? "";
+    const waiting = await page.locator(".home-figure[data-attention]").count();
+    if (waiting === 0) expect(summary).toContain("Nothing is waiting");
+    else {
+      expect(summary).toBe(`${waiting} ${waiting === 1 ? "thing needs" : "things need"} you today`);
+      await expect(page.locator(".home-first-item")).toHaveCount(waiting);
+    }
+  });
 });
+

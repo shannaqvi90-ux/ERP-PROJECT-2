@@ -288,5 +288,14 @@
   "identity.home.title": "People and access",
   "identity.home.neverSignedIn": "Users who never signed in",
   "identity.home.inactive": "Inactive users",
-  "identity.home.open": "Open users"
+  "identity.home.open": "Open users",
+  "identity.record.reset": "Reset the password of {name}…",
+  "identity.record.signOut": "Sign {name} out everywhere",
+  "identity.record.signOutKeywords": "sessions, log out, lost device, stolen",
+  "identity.record.history": "Show the sign-in history of {name}",
+  "identity.record.delete": "Delete {name}",
+  "identity.record.email": "Write an e-mail to {name}",
+  "identity.record.copyEmail": "Copy the e-mail address",
+  "identity.record.copyRole": "Copy the role {name}",
+  "identity.record.deleteRole": "Delete the role {name}"
 }

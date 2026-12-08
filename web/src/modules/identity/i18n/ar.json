@@ -288,5 +288,14 @@
   "identity.home.title": "الأشخاص والصلاحيات",
   "identity.home.neverSignedIn": "مستخدمون لم يسجلوا الدخول قط",
   "identity.home.inactive": "مستخدمون غير نشطين",
-  "identity.home.open": "فتح المستخدمين"
+  "identity.home.open": "فتح المستخدمين",
+  "identity.record.reset": "إعادة تعيين كلمة مرور {name}…",
+  "identity.record.signOut": "تسجيل خروج {name} من كل مكان",
+  "identity.record.signOutKeywords": "الجلسات، خروج، جهاز مفقود، مسروق",
+  "identity.record.history": "عرض سجل دخول {name}",
+  "identity.record.delete": "حذف {name}",
+  "identity.record.email": "مراسلة {name} بالبريد الإلكتروني",
+  "identity.record.copyEmail": "نسخ عنوان البريد الإلكتروني",
+  "identity.record.copyRole": "نسخ الدور {name}",
+  "identity.record.deleteRole": "حذف الدور {name}"
 }
