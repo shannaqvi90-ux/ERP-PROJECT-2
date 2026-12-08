@@ -108,3 +108,37 @@ Compare (510) and build (22) test files are unchanged by the merge. No p14 code 
 load 2 to 11): Erp.Modules.ImportExport.Tests 54/54; Erp.Gates.Tests filtered to the source and allowlist gates, client state,
 audit, the import/export write set and attack classes and XLSX cells, 51/51; web unit tests 848/848; importexport.spec.ts 5/5 on
 a stack of this tree.
+
+### Round 8 integration fix: processor time of the merge with p00 r26
+
+The integrator merged this branch (861748da) into the integration branch at 994c0f0e (p00 r26). Its alone verify (kept in
+`.verify-failed/20261208T041109Z-2929524`) passed every test (dotnet 1327, web 848, e2e 202, compare 513, build 38, all 167
+mutations caught) and failed only `verify.cpuSeconds`: 38,277 s against 30,100 s (dotnet 32,158, web 4,969, e2e 1,040, timing 110),
+wall time 10,571 s. No code fix: the excess comes from the machine, not from the merge.
+
+- p00 r26's own alone run of the base (994c0f0e without p14) measured 27,871 s (dotnet 23,362, web 3,231), wall 8,263 s; p14 r7's
+  alone run 28,811 s (dotnet 24,447, web 3,301), wall 8,294 s. The merge adds 11 web tests over p00 r26's tree, yet the web stage
+  rose 54 % (3,231 to 4,969 s); the web stage runs no G1 or test-group code, so p00 r26 cannot have raised it.
+- The machine's processor use inside WSL was the same as before (about 8.3 busy threads over the run against 8.55 in p14 r7's run;
+  mean load 14.7 against 13.1), but the same work took 27 % longer and 24 to 37 % more processor seconds: each processor second did
+  less work, which is what host-side contention looks like from inside the WSL VM.
+- The owner's Counter-Strike 2 was running: Windows' prefetch record `CS2.EXE-*.pf` was written at 00:38 UTC on 2026-12-08 and the
+  Game Mode state file reads `off 2026-12-08T07:03:40` (+04:00, i.e. 03:03:40 UTC). Game Mode pins WSL to CPUs 6-15 at Below Normal
+  priority. The verify ran from about 01:15 to 04:11 UTC. The three G1 HTTP shares that ran wholly before 03:03 UTC (01:17 to
+  02:34) took 74 to 76 min each against 42 to 48 min in both earlier alone runs; the fourth share, which ran 02:32 to 03:41 and so
+  mostly after Game Mode was switched off, took 69 min against 62 and 66.
+
+Expected processor time of this merge on a quiet machine: about p00 r26's 27,871 s plus p14's own share (p14 r7's run less its base),
+so under the 30,100 s maximum. The merge needs its alone verify again with no game running. No ratchet maximum is changed here.
+
+The merge resolution sets `suite.dotnetTests` to 1327, what the merged tree runs (1315 listed by the partition check plus 12
+`Load=Timing`; the integrator's run passed 1327), instead of the 1321 the integrator chose; web 848 and e2e 202 as before. Every
+other ratchet line is the integration branch's.
+
+Fixer runs (2026-12-08, load 0.1 to 5.7): Erp.Modules.ImportExport.Tests 54/54 (66 s processor time, through verify-slot);
+Erp.Gates.Tests filtered to G1TenantSourceTests, every class that reads tests/Gates/ (G1ClientStateTests, AuditGateTests, the
+Attachments/Currency/Jobs/Numbering/ImportExport write sets, G1CompanyScope, G1Credential, G1ProcessState, G1OutsideProcessState,
+G1ReviewedLookup, G1TenantSettingCode, G1UniqueIndex, G1DatabaseIsolation, G2ClientAddressCode, G2SessionCarrierSource,
+G2SetBasedWriteSource, G2Permission, Licence and Report gates), G1ImportExportAttackTests, G2XlsxCellTests and p00 r26's
+RecordReferenceTests and ControlCorpusTests: 131/131 (743 s processor time, through verify-slot); web unit tests 848/848; build
+script tests 38/38; importexport.spec.ts 5/5 on the private stack b-p14-import-export (taken down with its volumes and image).
