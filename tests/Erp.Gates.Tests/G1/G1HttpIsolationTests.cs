@@ -704,6 +704,52 @@ public static partial class IsolationAttack
 
         Phase("tenant B values in body fields");
 
+        // Phase 3b: documented record references (round 26, routed from p13 r2). A body field documented
+        // as the id of a record of a kind (x-erp-record-kind, or the kind another field of the body
+        // names) is sent each of tenant B's first records of that kind, every other field valid with
+        // tenant A's own records, right after tenant B wrote with its own records of that kind; each
+        // answer is judged for tenant B's markers and against the same request naming a record that
+        // exists nowhere (a write that tells tenant B's record apart from none tells what B holds). A
+        // generic uuid in such a field names a record of no kind, so the handler would stop at its
+        // first lookup for both values. A field whose kind tenant B has no record of is uncovered.
+        foreach (var endpoint in endpoints.Where(e => e.HasBody && e.Name is not ("auth.signIn" or "auth.signOut")))
+        {
+            if (openApi.RequestSchema(endpoint.Method, endpoint.Pattern) is not { } schema || openApi.RecordReferences(schema) is not { Count: > 0 } references)
+            {
+                continue;
+            }
+            await activity.TouchAsync(endpoint, victim, "tenant B writes with its own records right before A's record references");
+            var ownRoute = endpoint.RouteParameters.Count == 0 ? "" : await PickOwnRouteValueAsync(admin, endpoint, ownRouteValues);
+            var path = endpoint.Path(_ => ownRoute);
+            var ownTurns = new System.Collections.Concurrent.ConcurrentDictionary<string, int>(StringComparer.Ordinal);
+            foreach (var reference in references)
+            {
+                JsonObject BodyWith(string? id)
+                {
+                    var i = Interlocked.Increment(ref counter);
+                    var body = openApi.BuildBody(schema, (leaf, type, format, name) => openApi.Conform(leaf, OwnLeaf(type, format, name, own, i, false, Env, b)), useDocumentedValues: true) as JsonObject ?? [];
+                    OpenApiDocument.FillRecordReferences(references, body, kind => TenantActivity.OwnRecordOf(kind, own, ownTurns));
+                    if (id is not null)
+                    {
+                        OpenApiDocument.SetLeaf(body, reference.Path, JsonValue.Create(id)!);
+                    }
+                    return body;
+                }
+                var kind = OpenApiDocument.KindOf(reference, BodyWith(null));
+                if (kind is null || !victim.IdsByTable.TryGetValue(kind, out var victimRecords) || victimRecords.Count == 0)
+                {
+                    uncovered.Add($"{endpoint.Key} body {reference.Display} (a record of kind {kind ?? "(no kind given)"}: tenant B has none to attack it with)");
+                    continue;
+                }
+                foreach (var record in victimRecords.Take(VictimIdsPerTable))
+                {
+                    await state.ReferenceAttackAsync(admin, endpoint, path, reference.Display, kind, record.ToString(), BodyWith);
+                }
+            }
+        }
+
+        Phase($"documented record references in bodies: {state.ReferenceAttacks} attacks");
+
         await concurrent.CancelAsync();
         await concurrentReader;
 
@@ -1513,6 +1559,65 @@ public static partial class IsolationAttack
                 await attacker.ConnectAsync();
             }
             return status;
+        }
+
+        private int _referenceAttacks;
+
+        /// <summary>Tenant B records sent in documented record references (phase 3b).</summary>
+        public int ReferenceAttacks => _referenceAttacks;
+
+        /// <summary>Phase 3b: the request with tenant B's record <paramref name="value"/> in the
+        /// reference, judged for markers and against the same request with a record that exists nowhere
+        /// (asked again on a difference, and a value made afresh for each answer, such as a new record's
+        /// id, compared by its length only, as for the parameter differential).</summary>
+        public async Task ReferenceAttackAsync(Attacker attacker, ApiEndpoint endpoint, string path, string field, string kind, string value, Func<string?, JsonObject> bodyWith)
+        {
+            Interlocked.Increment(ref _referenceAttacks);
+            async Task<(int Status, string Text, string Headers)> Send(string id)
+            {
+                using var request = new HttpRequestMessage(new HttpMethod(endpoint.Method), path)
+                {
+                    Content = new StringContent(bodyWith(id).ToJsonString(), Encoding.UTF8, "application/json"),
+                };
+                using var response = await attacker.Client.SendTimedAsync(request, $"attack {attacker.Name} {endpoint.Name} reference");
+                Interlocked.Increment(ref _requests);
+                attacker.Count();
+                CountKind($"3b|{endpoint.Key}|{field}|{(attacker.Arabic ? "ar" : "en")}");
+                return ((int)response.StatusCode, await ResponseText.ReadAsync(response), ResponseHeaders.Text(response));
+            }
+            var label = $"{path} [body {field} = tenant B's {kind} record {value}]";
+            var control = Guid.NewGuid().ToString();
+            for (var round = 0; ; round++)
+            {
+                var (status, text, headers) = await Send(value);
+                Judge(attacker, endpoint, round == 0 ? label : label + " (asked again)", status, text, headers, [value]);
+                var (controlStatus, controlText, _) = await Send(control);
+                Interlocked.Increment(ref _differentialChecks);
+                var normalized = NormalizeBoth(text, value, control);
+                var controlNormalized = NormalizeBoth(controlText, control, value);
+                if (status == controlStatus && normalized != controlNormalized)
+                {
+                    var (againStatus, againText, _) = await Send(control);
+                    if (againStatus == controlStatus && Nonces.Paths(controlNormalized, NormalizeBoth(againText, control, value)) is { Count: > 0 } nonces)
+                    {
+                        Interlocked.Increment(ref _nonceRechecks);
+                        normalized = Nonces.Without(normalized, nonces);
+                        controlNormalized = Nonces.Without(controlNormalized, nonces);
+                    }
+                }
+                if (status == controlStatus && normalized == controlNormalized)
+                {
+                    return;
+                }
+                // Asked once more on both sides before it is reported (a write can change what the
+                // next answer says); a difference that holds twice tells tenant B's record apart.
+                if (round == 1)
+                {
+                    lock (_lock) Oracles.Add($"{attacker.Name} → {endpoint.Method} {label}: {status} {Short(normalized, 160)} " +
+                                             $"but for a record that exists nowhere ({control}) {controlStatus} {Short(controlNormalized, 160)}");
+                    return;
+                }
+            }
         }
 
         /// <summary>Send without judging (the caller judges with <see cref="JudgeAnswer"/>).</summary>

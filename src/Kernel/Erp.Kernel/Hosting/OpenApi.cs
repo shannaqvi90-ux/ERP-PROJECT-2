@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Erp.Kernel.Security;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,50 @@ namespace Erp.Kernel.Hosting;
 public sealed class ApiExampleAttribute(string value) : Attribute
 {
     public string Value { get; } = value;
+}
+
+/// <summary>Marks a request property that names a record by its id, and says which kind of record (a
+/// kind of record is its table, <c>schema.table</c>, as the audit trail names it: for example
+/// <c>approvals.demo_requests</c>): either a fixed kind (<see cref="Kind"/>) or the other property of the
+/// same object that names the kind (<see cref="KindProperty"/>, its JSON name, for a contract such as
+/// "send any module's record for approval" whose body carries <c>recordType</c> and <c>recordId</c>).
+/// The API description carries it as <c>x-erp-record-kind</c> or <c>x-erp-record-kind-field</c> on the
+/// property: a client learns where the id comes from, and the isolation gates put a real record of that
+/// kind there (the tenant's own in its own writes, the other tenant's in the attack) instead of an id of
+/// no record (p00 round 26, routed from p13 round 2).</summary>
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+public sealed class ApiRecordReferenceAttribute : Attribute
+{
+    /// <summary>The id names a record of the kind another property of the same object names
+    /// (set <see cref="KindProperty"/>).</summary>
+    public ApiRecordReferenceAttribute()
+    {
+    }
+
+    /// <summary>The id names a record of <paramref name="kind"/> (<c>schema.table</c>).</summary>
+    public ApiRecordReferenceAttribute(string kind) => Kind = kind;
+
+    /// <summary>The kind of record, <c>schema.table</c>; null when <see cref="KindProperty"/> names it.</summary>
+    public string? Kind { get; }
+
+    /// <summary>The JSON name of the property of the same object whose value is the kind of record.</summary>
+    public string? KindProperty { get; init; }
+}
+
+/// <summary>Endpoint metadata: the action is taken on a record another person of the workspace
+/// prepared, and is refused to the person who prepared it (an approval decision: nobody approves their
+/// own request). The API description carries it as <c>x-erp-another-persons-record</c>: the isolation
+/// gates' own writes of such an action are made by a second administrator of the tenant, each on a
+/// record of its own that the first prepared just before (p00 round 26, routed from p13 round 2). Add it
+/// with <see cref="ApiEndpointConventions.ActsOnAnotherPersonsRecord{TBuilder}"/>.</summary>
+public sealed class AnotherPersonsRecordAttribute : Attribute;
+
+public static class ApiEndpointConventions
+{
+    /// <summary>Documents that the endpoint acts on a record another person of the workspace prepared
+    /// and is refused to the person who prepared it (<see cref="AnotherPersonsRecordAttribute"/>).</summary>
+    public static TBuilder ActsOnAnotherPersonsRecord<TBuilder>(this TBuilder builder) where TBuilder : IEndpointConventionBuilder =>
+        builder.WithMetadata(new AnotherPersonsRecordAttribute());
 }
 
 /// <summary>Marks the property that carries a record's tenant-defined custom field values as
@@ -75,6 +120,24 @@ internal static class OpenApiSetup
                 {
                     schema.Examples = [JsonValue.Create(example.Value)];
                 }
+                if (context.JsonPropertyInfo?.AttributeProvider?.GetCustomAttributes(typeof(ApiRecordReferenceAttribute), true)
+                        .OfType<ApiRecordReferenceAttribute>().FirstOrDefault() is { } reference)
+                {
+                    if ((reference.Kind is null) == (reference.KindProperty is null))
+                    {
+                        throw new InvalidOperationException(
+                            $"{context.JsonPropertyInfo.DeclaringType.Name}.{context.JsonPropertyInfo.Name}: a record reference names either its kind or the property that names it, not both and not neither.");
+                    }
+                    schema.Extensions ??= new Dictionary<string, IOpenApiExtension>();
+                    if (reference.Kind is { } kind)
+                    {
+                        schema.Extensions["x-erp-record-kind"] = new JsonNodeExtension(JsonValue.Create(kind));
+                    }
+                    else
+                    {
+                        schema.Extensions["x-erp-record-kind-field"] = new JsonNodeExtension(JsonValue.Create(reference.KindProperty!));
+                    }
+                }
                 if (context.JsonPropertyInfo is null && type.GetCustomAttributes(typeof(CustomFieldValuesAttribute), true).Length > 0)
                 {
                     schema.Description = "The workspace's custom fields of this kind of record, one property per field named by the field's key (for example cfCustomerSegment); only fields that hold a value. Keys are per workspace: GET /api/customfields/fields lists them with their kind, labels in English and Arabic, decimals and options.";
@@ -126,6 +189,10 @@ internal static class OpenApiSetup
                         [new OpenApiSecuritySchemeReference("session", context.Document)] = [],
                         [new OpenApiSecuritySchemeReference("bearer", context.Document)] = [],
                     });
+                }
+                if (metadata.OfType<AnotherPersonsRecordAttribute>().Any())
+                {
+                    operation.Extensions["x-erp-another-persons-record"] = new JsonNodeExtension(JsonValue.Create(true));
                 }
                 if (anonymous is not null)
                 {
