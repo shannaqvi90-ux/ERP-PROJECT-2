@@ -1645,3 +1645,160 @@ describe("account actions keep the open record saveable", () => {
     expect(view!.container.textContent).toContain("Someone else changed this record");
   });
 });
+
+// G2 on screen, the sign-in history's own actions (critic p03 rounds 13 and 14, gate-backlog row 1): the 'Let a device sign in'
+// form, its 'Let it in' button and its palette command identity.users.approveDevice, and 'Allow sign-in again' with its command,
+// are offered exactly to someone the server lets do them (identity.users.update, and the user within their own access), never to
+// someone who may only read the history. The same for the record's other server-guarded actions from the history tab (Reset
+// password, Sign out everywhere, Delete user) and for deactivating (Active on Details). scripts/identity-plant-self-test.mjs plants
+// each of these faults and requires this block to catch it.
+describe("the sign-in history offers its server-guarded actions only to those the server lets do them", () => {
+  const strong = { ...clerk, id: "r-strong", nameEn: "Workspace manager", nameAr: "مدير مساحة العمل", permissions: ["identity.users.read", "tenancy.tenant.update"] };
+  const target = { id: "u-gate", email: "paused.gate@demo-trading.example", displayName: "Paused Gate", language: "en", isActive: true, roleIds: ["r-clerk"], lastSignInAt: "2026-10-09T08:00:00Z", createdAt: "2026-10-03T00:00:00Z", version: 2, pendingSetup: false, companyRoles: [] };
+  type HistoryState = "paused on a shared gateway" | "a device let in and waiting";
+  const states: HistoryState[] = ["paused on a shared gateway", "a device let in and waiting"];
+  const reader = ["identity.users.read", "identity.roles.read", "identity.signIns.read"];
+
+  async function openHistory(permissions: string[], user: Record<string, unknown>, state: HistoryState) {
+    window.history.replaceState(null, "", `/identity/users?open=${user.id as string}`);
+    const calls = mockFetch((m, url) => {
+      if (url === "/api/auth/session") return { status: 200, body: session(permissions) };
+      const list = listReply(m, url);
+      if (list) return list;
+      if (url.startsWith("/api/identity/users?")) return { status: 200, body: { items: [], total: 0 } };
+      if (url === "/api/identity/roles" || url.startsWith("/api/identity/roles?")) return { status: 200, body: { items: [admin, clerk, strong], total: 3 } };
+      if (m === "GET" && url === `/api/identity/users/${user.id as string}`) return { status: 200, body: user };
+      if (m === "GET" && url === `/api/identity/users/${user.id as string}/passkeys`) return { status: 200, body: [] };
+      if (url === `/api/identity/users/${user.id as string}/sign-ins?take=100`)
+        return {
+          status: 200,
+          body: {
+            items: [{ id: "s1", occurredAt: "2026-10-09T08:05:00Z", outcome: "failed", ipAddress: "172.21.0.1", userAgent: null, sessionActive: false, method: "password", addressKind: "gateway", device: null }],
+            total: 1,
+            paused: state === "paused on a shared gateway" ? [{ source: "172.21.0.1", until: "2026-10-09T09:05:00Z", failures: 5, kind: "gateway" }] : [],
+            deviceApprovalUntil: state === "a device let in and waiting" ? "2026-10-09T10:00:00Z" : null,
+          },
+        };
+      return { status: 404, body: {} };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    await settle();
+    await settle();
+    const tab = [...view.container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find((b) => b.textContent === "Sign-in history");
+    expect(tab, "the history tab is offered to everyone holding identity.signIns.read").toBeDefined();
+    await act(async () => {
+      tab!.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await settle();
+    await settle();
+    // Not blind: the history the gate judges is on screen, with the state that offers the actions to those who may.
+    const history = view.container.querySelector("aside .id-history");
+    expect(history, "the sign-in history is shown").not.toBeNull();
+    if (state === "paused on a shared gateway") expect(history!.querySelector(".id-notice.warn")?.textContent).toContain("172.21.0.1");
+    else expect(history!.textContent).toContain("A device let in with its code can sign in until");
+    return calls;
+  }
+
+  /** Every title the command palette offers for a query, in every group, with the group's name. */
+  async function paletteOffers(query: string) {
+    key(document.activeElement ?? document.body, { code: "KeyK", key: "k", ctrlKey: true });
+    await settle();
+    const input = document.querySelector<HTMLInputElement>('[role="dialog"].palette input[role="combobox"]');
+    expect(input, "the palette opens").not.toBeNull();
+    setInput(input!, query);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    });
+    await settle();
+    const titles = [...document.querySelectorAll<HTMLElement>('.palette [role="group"]')].flatMap((group) =>
+      [...group.querySelectorAll<HTMLElement>('[role="option"]')].map((o) => `${group.getAttribute("aria-label") ?? ""}: ${o.querySelector(".palette-option-title")?.textContent ?? ""}`),
+    );
+    key(document.activeElement ?? document.body, { code: "Escape", key: "Escape" });
+    await settle();
+    return titles;
+  }
+
+  type Offered = { approve: boolean; unblock: boolean; reset: boolean; signOut: boolean; deactivate: boolean };
+  async function offered(state: HistoryState, permissions: string[]): Promise<Offered> {
+    // The module action that picks a user to let in again (from anywhere) follows the permission alone; the server judges the user.
+    const anywhere = (await paletteOffers("Allow a user")).some((t) => t === "Actions: Allow a user to sign in again");
+    expect(anywhere, "the palette's 'Allow a user to sign in again' follows identity.users.update").toBe(permissions.includes("identity.users.update"));
+    const aside = view!.container.querySelector("aside")!;
+    const buttons = [...aside.querySelectorAll("button")].map((b) => b.textContent ?? "");
+    const form = aside.querySelector(".id-device-approval");
+    const approve = form !== null || buttons.includes("Let it in") || aside.querySelector('input[name="deviceCode"]') !== null;
+    const unblock = buttons.includes("Allow sign-in again");
+    // The shared-address advice tells someone who has the form to enter the code below; to anyone else it says who can.
+    const hint = aside.querySelector(".id-shared-hint")?.textContent ?? "";
+    if (state === "paused on a shared gateway") expect(hint.includes("enter the device code their sign-in screen shows below"), `${state}: the advice points to a form below`).toBe(approve);
+    if (state === "paused on a shared gateway" && !approve) expect(hint).toContain("Someone who may change this user can let one device in");
+    const commands = {
+      approve: (await paletteOffers("Let a device sign in")).some((t) => t.endsWith(": Let a device sign in…")),
+      unblock: (await paletteOffers("Allow sign-in again")).some((t) => t === "On this screen: Allow sign-in again"),
+      reset: (await paletteOffers("Reset password")).some((t) => t === "On this screen: Reset password…"),
+      signOut: (await paletteOffers("Sign out everywhere")).some((t) => t.startsWith("On this screen: Sign out everywhere")),
+      delete: (await paletteOffers("Delete user")).some((t) => t === "On this screen: Delete user"),
+    };
+    // A button and its command come and go together: neither is offered without the other.
+    expect(commands.approve, `${state}: the palette's 'Let a device sign in…' follows the form`).toBe(approve);
+    if (state === "paused on a shared gateway") expect(commands.unblock, `${state}: the palette's 'Allow sign-in again' follows its button`).toBe(unblock);
+    expect(commands.delete, "nobody who signed in can be deleted").toBe(false);
+    // Deactivating is a change of the account: Active may be unticked only by someone who may change it.
+    const details = [...view!.container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find((b) => b.textContent === "Details")!;
+    await act(async () => {
+      details.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await settle();
+    const active = view!.container.querySelector<HTMLInputElement>('aside input[name="isActive"]');
+    const after = [...view!.container.querySelectorAll("aside button")].map((b) => b.textContent ?? "");
+    return {
+      approve,
+      unblock: unblock || commands.unblock,
+      reset: commands.reset || after.includes("Reset password…"),
+      signOut: commands.signOut || after.includes("Sign out everywhere"),
+      deactivate: active !== null && !active.disabled,
+    };
+  }
+
+  const none: Offered = { approve: false, unblock: false, reset: false, signOut: false, deactivate: false };
+  const viewers: { who: string; permissions: string[]; user: Record<string, unknown>; expected: (state: HistoryState) => Offered }[] = [
+    { who: "a sign-in auditor (identity.signIns.read, no identity.users.update)", permissions: reader, user: target, expected: () => none },
+    {
+      who: "a password desk (identity.users.resetPassword, no identity.users.update)",
+      permissions: [...reader, "identity.users.resetPassword"],
+      user: target,
+      expected: () => ({ ...none, reset: true }),
+    },
+    { who: "a user remover (identity.users.delete, no identity.users.update)", permissions: [...reader, "identity.users.delete"], user: target, expected: () => none },
+    {
+      who: "someone holding every identity permission, on a user whose role grants more than they hold",
+      permissions: all,
+      user: { ...target, roleIds: ["r-strong"] },
+      expected: () => none,
+    },
+    {
+      who: "someone holding every identity permission, on a user the server refuses for them (they also work elsewhere)",
+      permissions: all,
+      user: { ...target, refused: "identity.userWorksBeyondOwnCompanies" },
+      expected: () => none,
+    },
+    {
+      who: "an administrator within their own access (the control)",
+      permissions: all,
+      user: target,
+      expected: (state) => ({ approve: true, unblock: state === "paused on a shared gateway", reset: true, signOut: true, deactivate: true }),
+    },
+  ];
+
+  for (const state of states)
+    for (const viewer of viewers)
+      it(`${state}: ${viewer.who} is offered exactly what the server lets them do`, async () => {
+        const calls = await openHistory(viewer.permissions, viewer.user, state);
+        expect(await offered(state, viewer.permissions)).toEqual(viewer.expected(state));
+        // Looking writes nothing.
+        expect(calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.url}`)).toEqual([]);
+      });
+});

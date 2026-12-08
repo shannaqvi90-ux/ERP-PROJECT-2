@@ -15,6 +15,9 @@ import { join, resolve } from "node:path";
 const web = resolve(import.meta.dirname, "..");
 const gate = "src/modules/identity/screens.test.tsx";
 
+/** The gate's block for the sign-in history's actions (critic p03 rounds 13 and 14). */
+const history = "the sign-in history offers its server-guarded actions only to those the server lets do them";
+
 /** Each edit replaces exactly one occurrence of `find` in `file`. */
 const plants = [
   {
@@ -114,6 +117,85 @@ const plants = [
     what: "The server's refusal of acting on an account (it reaches companies the signed-in user does not work in) ignored",
     edits: [{ file: "src/modules/identity/model.ts", find: "    (!self && Boolean(user.refused));", replace: "    false;" }],
   },
+  // Critic p03 rounds 13 and 14 (gate-backlog row 1): the sign-in history's own actions, offered to someone who may only read it.
+  {
+    id: "U-approve",
+    block: history,
+    what: "'Let a device sign in' (form and palette command) offered to anyone who can read the sign-in history (critic p03 rounds 13 and 14)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "  const canApprove = canUnblock && (sharedPaused || !!history?.deviceApprovalUntil);", replace: "  const canApprove = sharedPaused || !!history?.deviceApprovalUntil;" }],
+  },
+  {
+    id: "U-approve-form",
+    block: history,
+    what: "The device approval form shown without the right to change the user (its command still hidden)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "      {canApprove && (", replace: "      {(sharedPaused || !!history?.deviceApprovalUntil) && (" }],
+  },
+  {
+    id: "U-approve-command",
+    block: history,
+    what: "The palette command identity.users.approveDevice offered without the right to change the user (its form still hidden)",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: canApprove,", replace: "    enabled: sharedPaused || !!history?.deviceApprovalUntil," }],
+  },
+  {
+    id: "U-unblock",
+    block: history,
+    what: "Allow sign-in again shown to anyone who can read the sign-in history",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "          {canUnblock && (", replace: "          {history.paused.length > 0 && (" }],
+  },
+  {
+    id: "U-unblock-command",
+    block: history,
+    what: "The palette command identity.users.unblock offered to anyone who can read the sign-in history",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: canUnblock && (history?.paused.length ?? 0) > 0,", replace: "    enabled: (history?.paused.length ?? 0) > 0," }],
+  },
+  {
+    id: "U-history-access",
+    block: history,
+    what: "The sign-in history's actions judged by the right to read it, not to change the user",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "canUnblock={allowed.unblock}", replace: 'canUnblock={can("identity.signIns.read")}' }],
+  },
+  {
+    id: "U-unblock-beyond",
+    block: history,
+    what: "Unblocking and letting a device in offered on someone beyond the signed-in user, and without identity.users.update",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    unblock: others && held.has("identity.users.update"),', replace: "    unblock: !self," }],
+  },
+  {
+    id: "U-reset-history",
+    block: history,
+    what: "Reset password offered from the sign-in history's palette without the right to reset",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.resetPassword,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-signout-history",
+    block: history,
+    what: "Sign out everywhere offered from the sign-in history's palette without the right to change the user",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.signOutEverywhere,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-delete-history",
+    block: history,
+    what: "Delete user offered from the sign-in history's palette for someone who signed in, or without the right to delete",
+    edits: [{ file: "src/modules/identity/UserPanel.tsx", find: "    enabled: elsewhere && allowed.delete,", replace: "    enabled: elsewhere," }],
+  },
+  {
+    id: "U-signout-beyond",
+    block: history,
+    what: "Sign out everywhere offered on someone beyond the signed-in user",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    signOutEverywhere: others && held.has("identity.users.update"),', replace: '    signOutEverywhere: !self && held.has("identity.users.update"),' }],
+  },
+  {
+    id: "U-reset-beyond",
+    block: history,
+    what: "Reset password offered on someone beyond the signed-in user",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    resetPassword: others && held.has("identity.users.resetPassword"),', replace: '    resetPassword: !self && held.has("identity.users.resetPassword"),' }],
+  },
+  {
+    id: "U-deactivate",
+    block: history,
+    what: "A user's details (Active among them) editable by someone who may only read users",
+    edits: [{ file: "src/modules/identity/model.ts", find: '    edit: held.has("identity.users.update") && !beyondOwn,', replace: '    edit: held.has("identity.users.read") && !beyondOwn,' }],
+  },
 ];
 
 function copyWeb() {
@@ -136,9 +218,13 @@ function apply(dir, edit, plant) {
 /** A planted run stops at the first failed test (--bail=1): one assertion failing catches the plant as
  * surely as all of them (the plant must still fail an assertion, see below), and the rest of the gate
  * is not run for nothing. The unplanted control runs the whole gate. */
-function runGate(dir, planted = false) {
-  return spawnSync(join(dir, "node_modules", ".bin", "vitest"), ["run", ...(planted ? ["--bail=1"] : []), gate], { cwd: dir, encoding: "utf8" });
+function runGate(dir, planted = false, block = undefined) {
+  return spawnSync(join(dir, "node_modules", ".bin", "vitest"), ["run", ...(planted ? ["--bail=1"] : []), ...(block ? ["-t", block] : []), gate], { cwd: dir, encoding: "utf8" });
 }
+
+// A plant may name the block of the gate written for its fault (`block`, a test-name pattern): the planted run then runs that
+// block alone. A failing block fails the whole gate as surely (the gate is every block, and the unplanted control above runs all
+// of them), and the run does not first sit through the rest of the file (the sign-in history block is the file's last).
 
 const problems = [];
 // The control: the unplanted copy passes the gate (else a failing gate would "catch" every plant).
@@ -156,7 +242,7 @@ for (const plant of plants) {
   const dir = copyWeb();
   try {
     for (const edit of plant.edits) apply(dir, edit, plant);
-    const result = runGate(dir, true);
+    const result = runGate(dir, true, plant.block);
     const output = `${result.stdout}\n${result.stderr}`;
     if (result.status === 0) problems.push(`${plant.id} (${plant.what}): the gate PASSED with the plant in place`);
     // Caught by an assertion of the gate, not by a plant that no longer compiles or loads.
