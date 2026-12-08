@@ -69,3 +69,26 @@ This round adds the console's .NET tests (11 tests over the existing platform pa
 new gate pair: about 30-60 s of set-up), one G1 database test, four Playwright tests, and to every verify stack one more
 container (the console) plus two short `compose run` steps (the demo operator account and, once, the demo licence key).
 Estimated at 150-300 s of processor time in an alone verify.
+
+## Integration fix (round 3): no pool of the console's own
+
+The r3 integrator's alone verify (log `verify-integrator-p17-module-switching-r3.log`, kept folder
+`.verify-failed/20261208T204316Z-75385`) failed one test of 346 in gates-rest:
+`BulkTimeoutGateTests.Only_the_seed_runner_and_the_platform_build_the_application_pools`, because `OperatorStore` built
+an `NpgsqlDataSource` (`NpgsqlDataSource.Create`). Only `ErpDataSources`, `ErpPlatform` and `SeedRunner` build
+application pools, and that gate belongs to p00, so the gate and its allowed list are unchanged.
+
+Decision: `OperatorStore` keeps only the erp_operator connection string (still refused for any other user name) and
+opens one `NpgsqlConnection` per call through a single helper, `OpenAsync`, as `OperatorTenantDirectory` and
+`JobRunner` already do; Npgsql pools those connections per string, and no pool is configured by hand. The store is no
+longer `IAsyncDisposable`. The piece's own review lines in `tests/Gates/tenant-bypass-sources.txt` were re-counted:
+`connection-string OperatorStore.cs` 3 -> 4, and the `data-source OperatorStore.cs` line removed (no use left).
+
+Fixer's targeted runs on the merge of 998a9a3c (2026-12-09, load 1 to 8, 32 threads): the gate classes that read
+`tests/Gates/` plus `BulkTimeoutGateTests` and `GateSelfTests` through the slot script, 197 of 198 passed; the one
+failure, `GateSelfTests.The_database_check_catches_a_unique_index_across_tenants` (23505 creating its planted index),
+came from running the self-http tests in the same process as the gates-rest ones, which the verify never does (they
+share the planted fixture and the HTTP attack changes e-mails); `GateSelfTests` run as the gates-rest group runs it
+(Process not self-*) passed 23 of 23. `Erp.Modules.Platform.Tests` 25 of 25, web unit tests 873 of 873, and the
+Playwright specs `operator-console` and `modules` 6 of 6 on a stack of this branch. Processor time added: none
+measurable (the same queries, one connection open from the pool per call).
