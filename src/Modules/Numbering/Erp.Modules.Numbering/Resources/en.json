@@ -40,7 +40,15 @@
   "numbering.documentType.payments.receipt": "Receipt voucher",
   "numbering.documentType.payments.payment": "Payment voucher",
   "numbering.documentType.accounting.journal": "Journal voucher",
-  "validation.numberingTaxLiteralYear": "A tax document's number cannot hold a fixed year while the count never starts again: documents of later years would carry this year. Use {YYYY} and start again every year.",
+  "validation.numberingTaxLiteralYear": "A tax document's number cannot hold a year typed as text ({0}) while the count never starts again: documents of later years would carry it. Use {YYYY} or {YY} and start again every year.",
   "validation.numberingTaxGapless": "A tax invoice or tax credit note sequence never skips a number: this cannot be turned off.",
-  "validation.numberingPatternRepeatsNumber": "This change could give {0} again, a number already given. Change the prefix, suffix or digits so that no number already given can come up again."
+  "validation.numberingPatternRepeatsNumber": "This change could give {0} again, a number already given. Change the prefix, suffix or digits so that no number already given can come up again.",
+  "numbering.export.workspaceSequences": "Shared number sequences",
+  "numbering.export.workspaceCounters": "Shared number counters",
+  "numbering.export.workspaceIssuedNumbers": "Shared numbers given",
+  "numbering.scope.workspace": "All companies",
+  "numbering.documentType.contacts.contact": "Contact",
+  "problem.numbering.workspaceNeedsEveryCompany": "Every company of the workspace numbers these records with this sequence. Only someone who may change document numbering in every company, and works in every company and branch, may change it.",
+  "problem.numbering.scopeMismatch": "'{0}' is numbered once for the whole workspace or once per company, and the request named the wrong one.",
+  "validation.numberingWorkspaceNoBranch": "Every company of the workspace shares this sequence: it has no branch, so it cannot use {BRANCH} or count per branch."
 }

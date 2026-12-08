@@ -84,8 +84,26 @@ function checkAffix(problems: PatternProblem[], field: "prefix" | "suffix", text
   if (!literalPattern.test(literal)) problems.push({ field, code: "numberingCharacters" });
 }
 
-/** Every problem with a pattern, in the server's order. */
-export function checkPattern(prefix: string, suffix: string, padding: number | null, reset: string, perBranch: boolean): PatternProblem[] {
+/**
+ * A year typed as text in a prefix or suffix (owner rule 8), as the server finds it (NumberPattern.LiteralYear):
+ * a whole run of digits outside the tokens that is four digits from 1900 to 2199, two digits that are
+ * today's year, the year before or the year after, or such two digits followed by a month 01 to 12.
+ */
+export function literalYear(prefix: string, suffix: string, today: string): { field: "prefix" | "suffix"; text: string } | null {
+  const year = parts(today).year;
+  const near = (two: string) => [year - 1, year, year + 1].some((y) => y % 100 === Number.parseInt(two, 10));
+  const typed = (run: string) =>
+    run.length === 2 ? near(run) : run.length === 4 ? /^(19|20|21)/.test(run) || (near(run.slice(0, 2)) && Number.parseInt(run.slice(2), 10) >= 1 && Number.parseInt(run.slice(2), 10) <= 12) : false;
+  for (const [field, text] of [["prefix", prefix], ["suffix", suffix]] as const) {
+    for (const literal of text.split(tokenPattern)) {
+      for (const run of literal.match(/[0-9]+/g) ?? []) if (typed(run)) return { field, text: run };
+    }
+  }
+  return null;
+}
+
+/** Every problem with a pattern, in the server's order. A sequence the whole workspace shares has no branch. */
+export function checkPattern(prefix: string, suffix: string, padding: number | null, reset: string, perBranch: boolean, workspace = false): PatternProblem[] {
   const problems: PatternProblem[] = [];
   checkAffix(problems, "prefix", prefix);
   checkAffix(problems, "suffix", suffix);
@@ -97,6 +115,11 @@ export function checkPattern(prefix: string, suffix: string, padding: number | n
   const hasYear = text.includes("{YYYY}") || text.includes("{YY}");
   if (reset === "yearly" && !hasYear) problems.push({ field: "reset", code: "numberingYearlyNeedsYear" });
   if (reset === "monthly" && (!hasYear || !text.includes("{MM}"))) problems.push({ field: "reset", code: "numberingMonthlyNeedsMonth" });
+  if (workspace && (perBranch || text.includes("{BRANCH}"))) {
+    // On the field that holds the branch token (the form of such a sequence has no per-branch switch).
+    problems.push({ field: prefix.includes("{BRANCH}") ? "prefix" : suffix.includes("{BRANCH}") ? "suffix" : "perBranch", code: "numberingWorkspaceNoBranch" });
+    return problems;
+  }
   if (perBranch && !text.includes("{BRANCH}")) problems.push({ field: "perBranch", code: "numberingPerBranchNeedsBranch" });
   if (!perBranch && text.includes("{BRANCH}")) problems.push({ field: "perBranch", code: "numberingBranchNeedsPerBranch" });
   return problems;

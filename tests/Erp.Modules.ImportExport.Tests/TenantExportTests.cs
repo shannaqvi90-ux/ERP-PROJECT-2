@@ -174,10 +174,18 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
         using var zip = await DownloadAsync(admin, export.GetProperty("id").GetGuid());
         var manifest = JsonDocument.Parse(Text(zip, "manifest.json")).RootElement;
         var files = manifest.GetProperty("files").EnumerateArray().ToDictionary(f => f.GetProperty("recordType").GetString()!, f => f);
-        foreach (var table in new[] { "audit.entries", "numbering.counters", "numbering.issued_numbers", "tenancy.tenants", "tenancy.user_workplaces", "jobs.jobs", "jobs.job_attempts", "jobs.schedules", "customfields.field_values", "importexport.import_sessions", "importexport.import_mappings" })
+        foreach (var table in new[] { "audit.entries", "numbering.counters", "numbering.issued_numbers", "tenancy.tenants", "tenancy.user_workplaces", "jobs.jobs", "jobs.job_attempts", "jobs.schedules", "customfields.field_values", "importexport.import_sessions", "importexport.import_mappings",
+            "numbering.workspace_sequences", "numbering.workspace_counters", "numbering.workspace_issued_numbers" })
         {
             Assert.True(files.ContainsKey(table), $"the export has no file for {table}: {string.Join(", ", files.Keys)}");
         }
+        // The sequences every company shares (p10 round 10) leave with the workspace, only its own: tenant A's
+        // contact sequence (CT-), never tenant B's (BCT6-).
+        var shared = Text(zip, "data/numbering.workspace_sequences.csv");
+        Assert.Contains("CT-", shared);
+        Assert.DoesNotContain("BCT6-", shared);
+        Assert.DoesNotContain("BCT6-", Text(zip, "data/numbering.workspace_issued_numbers.csv"));
+        Assert.True(files["numbering.workspace_issued_numbers"].GetProperty("records").GetInt64() >= 2);
         // Every audit row that existed when the export started is in the file (who changed what, and when), none of another workspace's.
         Assert.True(files["audit.entries"].GetProperty("records").GetInt64() >= before, $"{files["audit.entries"].GetProperty("records").GetInt64()} audit rows in the export, {before} before it");
         var audit = Text(zip, "data/audit.entries.csv");

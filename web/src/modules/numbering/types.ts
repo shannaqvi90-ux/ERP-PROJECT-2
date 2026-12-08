@@ -4,7 +4,8 @@ import type { Reset } from "./pattern";
 /** A row of the document numbering list (its keys are the list's column keys). */
 export type SequenceRow = {
   id: string;
-  companyId: string;
+  /** Null for a sequence every company of the workspace shares (scope "workspace"). */
+  companyId: string | null;
   companyCode: string;
   documentType: string;
   nameEn: string;
@@ -23,6 +24,8 @@ export type SequenceRow = {
   canUpdate: boolean;
   /** A tax document: gapless always, the next number fixed once a period's first number is given. */
   tax: boolean;
+  /** "company": each company numbers its own; "workspace": one sequence every company shares (no branch). */
+  scope: "company" | "workspace";
 };
 
 export type SequenceBranch = { id: string; code: string; nameEn: string; nameAr: string };
