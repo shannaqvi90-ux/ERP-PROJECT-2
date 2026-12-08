@@ -1,17 +1,21 @@
 using System.IO.Compression;
 using System.Text;
 using Erp.Kernel.Seeding;
+using Erp.Modules.Attachments.Contracts;
 using Erp.Modules.ImportExport.Contracts;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Modules.ImportExport.Seeding;
 
 /// <summary>
 /// Gives the demo and the gate workspaces something to show and to try to reach: one finished import of contacts, with an error
-/// file, and one finished full export holding a small file. Their names and texts carry the workspace's mark, so tenant B's
-/// canary in an answer to tenant A is recognised. A minimal or newly provisioned workspace has none.
+/// file. The gate workspaces also get one finished full export holding a small file, kept in the file store like a real one, so the
+/// isolation attack has a finished export of tenant B's to aim at; the demo gets none (a seeded "ready" export that holds only a readme
+/// would pass for a real one; round 6 critic). Names and texts carry the workspace's mark, so tenant B's canary in an answer to tenant A
+/// is recognised. A minimal or newly provisioned workspace has none.
 /// </summary>
-internal sealed class ImportExportSeeder(ImportExportDbContext db) : ITenantSeeder
+internal sealed class ImportExportSeeder(ImportExportDbContext db, IServiceProvider services) : ITenantSeeder
 {
     public int Order => 200;
 
@@ -51,24 +55,29 @@ internal sealed class ImportExportSeeder(ImportExportDbContext db) : ITenantSeed
         db.ImportSessions.Add(session);
         db.ImportFiles.Add(new ImportFile { SessionId = session.Id, SizeBytes = csv.Length, Content = new UTF8Encoding(false).GetBytes(csv), ErrorReport = new UTF8Encoding(true).GetBytes(report) });
 
-        using var buffer = new MemoryStream();
-        using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+        if (context.Plan.Profile == SeedProfile.Gate && services.GetService<IExportFileStore>() is { } store)
         {
-            using var entry = zip.CreateEntry("README.txt").Open();
-            entry.Write(Encoding.UTF8.GetBytes(context.Mark("Export of the demo workspace") + "\r\n"));
+            using var buffer = new MemoryStream();
+            using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+            {
+                using var entry = zip.CreateEntry("README.txt").Open();
+                entry.Write(Encoding.UTF8.GetBytes(context.Mark("Export of the gate workspace") + "\r\n"));
+            }
+            buffer.Position = 0;
+            var blob = await store.SaveAsync(context.Tenant.Id, buffer, buffer.Length, cancellationToken);
+            var export = new TenantExport
+            {
+                Status = ExportStatus.Succeeded,
+                Format = "csv",
+                FileCount = 1,
+                ByteSize = blob.Size,
+                RecordCounts = "{\"contacts.contacts\":0}",
+                FinishedAt = at,
+                ExpiresAt = DateTimeOffset.UtcNow.AddDays(3650),
+            };
+            db.TenantExports.Add(export);
+            db.ExportFiles.Add(new ExportFile { ExportId = export.Id, SizeBytes = blob.Size, StorageKey = blob.Key, Sha256 = blob.Sha256 });
         }
-        var export = new TenantExport
-        {
-            Status = ExportStatus.Succeeded,
-            Format = "csv",
-            FileCount = 1,
-            ByteSize = buffer.Length,
-            RecordCounts = "{\"contacts.contacts\":0}",
-            FinishedAt = at,
-            ExpiresAt = DateTimeOffset.UtcNow.AddDays(3650),
-        };
-        db.TenantExports.Add(export);
-        db.ExportFiles.Add(new ExportFile { ExportId = export.Id, SizeBytes = buffer.Length, Content = buffer.ToArray() });
         await db.SaveChangesAsync(cancellationToken);
     }
 }

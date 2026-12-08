@@ -8,11 +8,14 @@ namespace Erp.Modules.ImportExport.Tests;
 /// <summary>A workspace whose attachment storage cannot be reached, as the worker of round 1's stack could not (it had no volume).</summary>
 public sealed class BrokenStorageFixture : ImportExportFixtureBase
 {
-    // The folder becomes a file, so the attachment store cannot make its folder: it fails the way it did in the worker without the volume.
+    // The folders (the attachments' and the exports' own) become files, so the stores cannot make their folders: it fails the way it did in the worker without the volume.
     protected override void AfterStart()
     {
-        Directory.Delete(Root, recursive: true);
-        File.WriteAllText(Root, "not a folder");
+        foreach (var root in new[] { Root, ExportsRoot })
+        {
+            Directory.Delete(root, recursive: true);
+            File.WriteAllText(root, "not a folder");
+        }
     }
 }
 
