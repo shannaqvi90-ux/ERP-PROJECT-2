@@ -19,10 +19,30 @@ internal sealed partial class LocalAttachmentStore : IAttachmentStore, IAttachme
     private readonly string _root;
 
     public LocalAttachmentStore(IConfiguration configuration)
+        : this(AttachmentsRoot(configuration))
+    {
+    }
+
+    /// <summary>A store on <paramref name="root"/> (the attachments' root, or the exports' own root).</summary>
+    internal LocalAttachmentStore(string root)
+    {
+        _root = Path.GetFullPath(root);
+        Directory.CreateDirectory(_root);
+    }
+
+    /// <summary>The attachments' root: setting <c>Erp:Attachments:Root</c>, by default a folder beside the application.</summary>
+    internal static string AttachmentsRoot(IConfiguration configuration)
     {
         var configured = configuration["Erp:Attachments:Root"];
-        _root = Path.GetFullPath(string.IsNullOrWhiteSpace(configured) ? Path.Combine(AppContext.BaseDirectory, "attachments-data") : configured);
-        Directory.CreateDirectory(_root);
+        return string.IsNullOrWhiteSpace(configured) ? Path.Combine(AppContext.BaseDirectory, "attachments-data") : configured;
+    }
+
+    /// <summary>The full exports' root (p14): setting <c>Erp:Exports:Root</c>, by default a sibling of the attachments' root
+    /// (its name with "-exports" after it), never inside it.</summary>
+    internal static string ExportsRoot(IConfiguration configuration)
+    {
+        var configured = configuration["Erp:Exports:Root"];
+        return string.IsNullOrWhiteSpace(configured) ? Path.TrimEndingDirectorySeparator(Path.GetFullPath(AttachmentsRoot(configuration))) + "-exports" : configured;
     }
 
     public async Task<StoredBlob> SaveAsync(Guid tenantId, Stream content, long maxBytes, CancellationToken cancellationToken)
@@ -120,4 +140,41 @@ internal sealed partial class LocalAttachmentStore : IAttachmentStore, IAttachme
 
     [GeneratedRegex("^([0-9a-f]{32})/([0-9a-f]{32})\\z", RegexOptions.CultureInvariant)]
     private static partial Regex KeyPattern();
+}
+
+/// <summary>
+/// The full exports' zips (p14, <see cref="IExportFileStore"/>): the same local store, on its own root
+/// (<see cref="LocalAttachmentStore.ExportsRoot"/>), so no export zip sits in an attachment folder, where every file belongs to a row of
+/// attachments.files.
+/// </summary>
+internal sealed class LocalExportFileStore(IConfiguration configuration) : IExportFileStore
+{
+    private readonly LocalAttachmentStore _files = new(LocalAttachmentStore.ExportsRoot(configuration));
+
+    public Task<StoredBlob> SaveAsync(Guid tenantId, Stream content, long maxBytes, CancellationToken cancellationToken) =>
+        _files.SaveAsync(tenantId, content, maxBytes, cancellationToken);
+
+    public Task<Stream?> OpenAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.OpenAsync(tenantId, key, cancellationToken);
+
+    public Task DeleteAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.DeleteAsync(tenantId, key, cancellationToken);
+
+    /// <summary>Removes the workspace's export folder and the zips in it (p17: deleting a closed workspace after its retention period).</summary>
+    internal Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken) => _files.DeleteWorkspaceAsync(tenantId, cancellationToken);
+}
+
+/// <summary>Deletes every stored file of one workspace (p17): its attachments and, when the export store is the local one, its export
+/// zips (p14).</summary>
+internal sealed class WorkspaceFilesPurge(IAttachmentPurge attachments, LocalExportFileStore? exports) : IAttachmentPurge
+{
+    public async Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken)
+    {
+        var (files, bytes) = await attachments.DeleteWorkspaceAsync(tenantId, cancellationToken);
+        if (exports is not null)
+        {
+            var (exportFiles, exportBytes) = await exports.DeleteWorkspaceAsync(tenantId, cancellationToken);
+            files += exportFiles;
+            bytes += exportBytes;
+        }
+        return (files, bytes);
+    }
 }

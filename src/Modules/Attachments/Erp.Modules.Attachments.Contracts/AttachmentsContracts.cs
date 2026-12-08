@@ -47,6 +47,25 @@ public interface IAttachmentStore
 }
 
 /// <summary>
+/// Where a full tenant export (p14) keeps its zip: a store of its own, with the same guarantees as <see cref="IAttachmentStore"/>
+/// (every call names the tenant, a key made for one tenant opens nothing for another, no client name reaches a path), but on its own
+/// root (setting <c>Erp:Exports:Root</c>), apart from the attachment folders. Every file in a workspace's attachment folder belongs to
+/// a row of attachments.files (p11); an export zip has no such row, so it must never sit there.
+/// </summary>
+public interface IExportFileStore
+{
+    /// <summary>Stream <paramref name="content"/> into a new file of the tenant, at most <paramref name="maxBytes"/>
+    /// (otherwise <see cref="BlobTooLargeException"/> and nothing is kept).</summary>
+    Task<StoredBlob> SaveAsync(Guid tenantId, Stream content, long maxBytes, CancellationToken cancellationToken);
+
+    /// <summary>Open a saved file for reading; null when the tenant has no such file.</summary>
+    Task<Stream?> OpenAsync(Guid tenantId, string key, CancellationToken cancellationToken);
+
+    /// <summary>Remove a file; nothing happens when the tenant has none.</summary>
+    Task DeleteAsync(Guid tenantId, string key, CancellationToken cancellationToken);
+}
+
+/// <summary>
 /// Removes every stored file of one workspace (p17: the deletion of a closed workspace after its retention period, run by the
 /// platform operator's command line). A store that keeps files elsewhere (object storage) registers its own.
 /// </summary>

@@ -57,11 +57,14 @@ services:
       Erp__Seed__RatesCsv: ${ERP_SEED_RATES_CSV_IN_CONTAINER:-}
       # Where attachment bytes live (a local volume; docs/decisions/p11-attachments-storage.md).
       Erp__Attachments__Root: /data/attachments
+      # Where full workspace exports keep their zips (p14): a volume of its own, never inside the attachments' folders.
+      Erp__Exports__Root: /data/exports
     volumes:
       - ${ERP_SEED_DATA_DIR:-./build/no-seed-data}:/seed-data:ro
       - ${ERP_SEED_RATES_DIR:-./build/no-seed-data}:/seed-rates:ro
       # The demo's attachments (a few files on contacts) are written here and read by the app.
       - attachments-data:/data/attachments
+      - exports-data:/data/exports
     depends_on:
       db:
         condition: service_healthy
@@ -79,9 +82,11 @@ services:
       Erp__Http__KnownProxies: ${ERP_KNOWN_PROXIES:-}
       Erp__Http__KnownNetworks: ${ERP_KNOWN_NETWORKS:-}
       Erp__Attachments__Root: /data/attachments
+      Erp__Exports__Root: /data/exports
       Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
     volumes:
       - attachments-data:/data/attachments
+      - exports-data:/data/exports
     ports:
       - "${ERP_HTTP_PORT:-8080}:8080"
     depends_on:
@@ -105,8 +110,11 @@ services:
       Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
       # The full workspace export (p14) reads the attachments' bytes in the worker: the same volume as the app's.
       Erp__Attachments__Root: /data/attachments
+      # It writes the export's zip to its own volume, which the app serves the download from.
+      Erp__Exports__Root: /data/exports
     volumes:
       - attachments-data:/data/attachments
+      - exports-data:/data/exports
     depends_on:
       setup:
         condition: service_completed_successfully
@@ -141,6 +149,7 @@ services:
 volumes:
   db-data:
   attachments-data:
+  exports-data:
 
 secrets:
   # Extra CA certificates for networks that re-terminate TLS; ./erp sets ERP_EXTRA_CA_CERTS when the

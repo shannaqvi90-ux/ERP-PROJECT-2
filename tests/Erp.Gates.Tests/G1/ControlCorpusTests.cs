@@ -65,4 +65,42 @@ public sealed class ControlCorpusTests
         Assert.Equal("@", control[3].ToString());
         Assert.True(Guid.TryParse(corpus.ControlFor(Guid.NewGuid().ToString()), out _));
     }
+
+    [Fact]
+    public void A_control_keeps_every_character_class_of_the_value()
+    {
+        // p13 r2: tenant B's PO box P25256 got the control s83559; a list's sort answered the capital
+        // and the small first letter differently, with no tenant data involved.
+        var corpus = new ControlCorpus(["nothing alike"]);
+        for (var i = 0; i < 200; i++)
+        {
+            foreach (var value in new[] { "P25256", "pO-77 Qx", "فاتورة ١٢٣", "INV-۰۴۵", "Élan9" })
+            {
+                var control = corpus.ControlFor(value, $"k{i}", "");
+                var drawn = ControlCorpus.Shape(value);
+                foreach (var text in new[] { control, drawn })
+                {
+                    Assert.Equal(value.Length, text.Length);
+                    for (var c = 0; c < value.Length; c++)
+                    {
+                        var (v, t) = (value[c], text[c]);
+                        Assert.True(char.IsUpper(v) == char.IsUpper(t) && char.IsLower(v) == char.IsLower(t) && char.IsLetter(v) == char.IsLetter(t)
+                            && char.IsDigit(v) == char.IsDigit(t), $"{value} -> {text}: '{v}' became '{t}'");
+                        if (char.IsDigit(v))
+                        {
+                            Assert.Equal(v - (int)char.GetNumericValue(v), t - (int)char.GetNumericValue(t));
+                        }
+                        if (v is >= '\u0600' and <= '\u06FF' && char.IsLetter(v))
+                        {
+                            Assert.InRange(t, '\u0600', '\u06FF');
+                        }
+                        if (!char.IsLetterOrDigit(v))
+                        {
+                            Assert.Equal(v, t);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

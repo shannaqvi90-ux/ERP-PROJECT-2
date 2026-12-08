@@ -42,12 +42,52 @@ public sealed class PatternTests
         foreach (var e in Examples.GetProperty("checks").EnumerateArray())
         {
             var found = NumberPattern.Check(e.GetProperty("prefix").GetString(), e.GetProperty("suffix").GetString(), e.GetProperty("padding").GetInt32(),
-                e.GetProperty("reset").GetString(), e.GetProperty("perBranch").GetBoolean()).Select(p => $"{p.Field} {p.Code}").ToList();
+                e.GetProperty("reset").GetString(), e.GetProperty("perBranch").GetBoolean(),
+                workspace: e.TryGetProperty("workspace", out var w) && w.GetBoolean()).Select(p => $"{p.Field} {p.Code}").ToList();
             var expected = e.GetProperty("problems").EnumerateArray().Select(p => $"{p[0].GetString()} {p[1].GetString()}").ToList();
             Assert.True(expected.SequenceEqual(found), $"{e}: expected [{string.Join(", ", expected)}], found [{string.Join(", ", found)}]");
             count++;
         }
-        Assert.True(count >= 15);
+        Assert.True(count >= 21);
+    }
+
+    /// <summary>Owner rule 8 (docs/compliance/vat-tax-document-numbering.md), which runs count as a typed
+    /// year (docs/decisions/p10-numbering-two-digit-year.md): the shared examples, refused and kept, which
+    /// the web screen is held to as well.</summary>
+    [Fact]
+    public void A_year_typed_as_text_is_found_in_four_or_two_digits_and_lawful_numbers_that_only_look_like_one_are_kept()
+    {
+        var refused = 0;
+        var kept = 0;
+        foreach (var e in Examples.GetProperty("literalYears").EnumerateArray())
+        {
+            var today = DateOnly.Parse(e.GetProperty("today").GetString()!, System.Globalization.CultureInfo.InvariantCulture);
+            var found = NumberPattern.LiteralYear(e.GetProperty("prefix").GetString(), e.GetProperty("suffix").GetString(), today);
+            var expected = e.GetProperty("found");
+            if (expected.ValueKind == JsonValueKind.Null)
+            {
+                Assert.True(found is null, $"{e}: found {found}");
+                kept++;
+            }
+            else
+            {
+                Assert.Equal((expected[0].GetString()!, expected[1].GetString()!), found);
+                refused++;
+            }
+        }
+        Assert.True(refused >= 15 && kept >= 10, $"{refused} refused, {kept} kept");
+    }
+
+    [Fact]
+    public void A_workspace_type_has_no_branch_and_a_tax_type_is_never_workspace_wide()
+    {
+        var contact = new NumberedDocumentType("contacts.contact", "x", "CT-", 6, NumberReset.Never, true, Scope: NumberScope.Workspace);
+        Assert.Empty(contact.Problems());
+        Assert.True(contact.WorkspaceWide);
+        Assert.Contains((contact with { Prefix = "CT-{BRANCH}-" }).Problems(), p => p.Contains("numberingWorkspaceNoBranch", StringComparison.Ordinal));
+        Assert.Contains((contact with { Tax = true }).Problems(), p => p.Contains("per company", StringComparison.Ordinal));
+        Assert.Contains((contact with { Scope = "branch" }).Problems(), p => p.Contains("scope", StringComparison.Ordinal));
+        Assert.Equal(Guid.Empty, NumberRequest.ForWorkspace("contacts.contact", new DateOnly(2026, 1, 1)).CompanyId);
     }
 
     [Fact]

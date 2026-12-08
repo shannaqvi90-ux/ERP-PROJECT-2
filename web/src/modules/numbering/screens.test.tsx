@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mockFetch, render, setInput, type Rendered } from "../../test/render";
 import { settleUntilQuiet, type Call } from "../../test/keySweep";
 import { App } from "../shell/App";
-import { invoice, invoiceRow, order, orderRow } from "./testing";
+import { contact, contactRow, invoice, invoiceRow, order, orderRow } from "./testing";
 
 let view: Rendered | undefined;
 let calls: (Call & { body: unknown })[] = [];
@@ -48,7 +48,8 @@ async function open(path: string, permissions = all, override?: (method: string,
     if (url === "/api/auth/session") return { status: 200, body: session(permissions, language) };
     if (p === "/api/lists/numbering.sequences/definition") return { status: 200, body: list };
     if (p.endsWith("/views")) return { status: 200, body: { items: [] } };
-    if (p === "/api/numbering/sequences") return { status: 200, body: { items: [orderRow(), invoiceRow()], total: 2, next: null } };
+    if (p === "/api/numbering/sequences") return { status: 200, body: { items: [orderRow(), invoiceRow(), contactRow()], total: 3, next: null } };
+    if (p === "/api/numbering/sequences/s3" && method === "GET") return { status: 200, body: contact() };
     if (p === "/api/numbering/sequences/s1" && method === "GET") return { status: 200, body: order() };
     if (p === "/api/numbering/sequences/s2" && method === "GET") return { status: 200, body: invoice() };
     if (p === "/api/numbering/sequences/s1" && method === "PUT") {
@@ -177,6 +178,48 @@ describe("document numbering screen", () => {
     expect(view!.container.querySelector(".list-record")?.textContent).toContain("Only someone who works in every branch");
   });
 
+  it("a tax document that never starts again refuses a year typed in two digits before sending, with the year in the reason", async () => {
+    await open("/numbering/sequences?open=s2");
+    await wait();
+    setInput(field("prefix"), "INV26-");
+    view!.container.querySelector<HTMLSelectElement>('select[name="reset"]')!.value = "never";
+    await act(async () => {
+      view!.container.querySelector<HTMLSelectElement>('select[name="reset"]')!.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await wait();
+    await key(field("prefix"), { key: "Enter", code: "Enter" });
+    expect(calls.some((c) => c.method === "PUT")).toBe(false);
+    expect(view!.container.querySelector('[data-field="prefix"] .field-error')?.textContent).toContain("(26)");
+    // A branch number that only looks like a year is kept.
+    setInput(field("prefix"), "BR01-");
+    await wait();
+    expect(view!.container.querySelector('[data-field="prefix"] .field-error')).toBeNull();
+  });
+
+  it("lists a sequence every company shares as for all companies, and its form has no branch", async () => {
+    await open("/numbering/sequences?open=s3");
+    await wait();
+    expect(cells()).toContain("All companies");
+    expect(cells()).toContain("CT-000062");
+    expect(view!.container.querySelector('input[name="perBranch"]')).toBeNull();
+    expect(view!.container.querySelector('[data-testid="workspace-note"]')?.textContent).toContain("Every company of the workspace shares this sequence");
+    expect(view!.container.querySelector(".nb-tokens")?.textContent).not.toContain("{BRANCH}");
+    expect(view!.container.querySelector(".nb-history")?.textContent).toContain("CT-000061");
+    setInput(field("prefix"), "CT-{BRANCH}-");
+    await wait();
+    await key(field("prefix"), { key: "Enter", code: "Enter" });
+    expect(calls.some((c) => c.method === "PUT")).toBe(false);
+    expect(view!.container.querySelector(".list-record")?.textContent).toContain("it has no branch");
+  });
+
+  it("a sequence every company shares is read-only, with the reason, for someone who does not hold the whole workspace", async () => {
+    await open("/numbering/sequences?open=s3", all, (method, p) =>
+      method === "GET" && p === "/api/numbering/sequences/s3" ? { status: 200, body: { ...contact(), canUpdate: false } } : method === "GET" && p === "/api/numbering/sequences" ? { status: 200, body: { items: [{ ...contactRow(), canUpdate: false }], total: 1, next: null } } : undefined);
+    await wait();
+    expect(field("prefix").disabled).toBe(true);
+    expect(view!.container.querySelector(".list-record")?.textContent).toContain("works in every company and branch");
+  });
+
   it("speaks Arabic, numbers kept left to right", async () => {
     await open("/numbering/sequences?open=s2", all, undefined, "ar");
     await wait();
@@ -184,5 +227,6 @@ describe("document numbering screen", () => {
     expect(view!.container.querySelector(".nb-preview h3")?.textContent).toBe("الأرقام التالية");
     expect(view!.container.querySelector("[data-testid=next-number]")?.getAttribute("dir")).toBe("ltr");
     expect(view!.container.querySelector(".nb-preview")?.textContent).toContain("لا يُتخطّى أي رقم أبدًا.");
+    expect(cells()).toContain("كل الشركات");
   });
 });

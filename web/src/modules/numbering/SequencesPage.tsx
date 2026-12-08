@@ -7,7 +7,7 @@ import { useRecordForm, type FieldBinding, type FormErrors } from "../../kernel/
 import { useI18n } from "../../kernel/i18n";
 import { ListView, type ReferenceSource } from "../../kernel/lists/ListView";
 import { useSession } from "../../kernel/session";
-import { checkPattern, formatNumber, maxAffixLength, maxPadding, nextStart, periodOf, resets, tokens, type Reset } from "./pattern";
+import { checkPattern, formatNumber, literalYear, maxAffixLength, maxPadding, nextStart, periodOf, resets, tokens, type Reset } from "./pattern";
 import { sequencesChanged, type ListPage, type Sequence, type SequenceRow } from "./types";
 
 type Company = { id: string; code: string; legalNameEn: string; legalNameAr: string };
@@ -63,7 +63,8 @@ export function SequencesPage() {
             return language === "ar" ? <span dir="rtl">{String(r.nameAr || r.nameEn || "")}</span> : <span>{String(r.nameEn ?? "")}</span>;
           },
           nameAr: (r) => <span dir="rtl">{String(r.nameAr ?? "")}</span>,
-          companyId: (r) => <span dir="ltr">{String(r.companyCode ?? "")}</span>,
+          companyId: (r) =>
+            r.scope === "workspace" ? <span className="nb-scope">{t("numbering.scope.workspace")}</span> : <span dir="ltr">{String(r.companyCode ?? "")}</span>,
           nextNumber: (r) => (
             <span dir="ltr" className="nb-number">
               {String(r.nextNumber ?? "")}
@@ -103,9 +104,14 @@ function SequenceForm({ id, row, nav, onSaved, onClose }: { id: string; row?: Se
   const { t, language, format } = useI18n();
   const { can } = useSession();
   const [canUpdate, setCanUpdate] = useState(row?.canUpdate ?? true);
+  // Every company of the workspace shares this sequence (a contact's): no branch, no company.
+  const [workspace, setWorkspace] = useState(row?.scope === "workspace");
+  // The record the form holds, for the checks that depend on it (a tax document's typed year).
+  const taxRecord = useRef<Sequence | null>(null);
   const read = (signal?: AbortSignal) =>
     api<Sequence>("GET", `/api/numbering/sequences/${id}`, undefined, { signal }).then((s) => {
       setCanUpdate(s.canUpdate);
+      setWorkspace(s.scope === "workspace");
       return s;
     });
   const message = (code: string, args?: (string | number)[]) =>
@@ -120,7 +126,10 @@ function SequenceForm({ id, row, nav, onSaved, onClose }: { id: string; row?: Se
       validate: (draft) => {
         const errors: FormErrors = {};
         const add = (field: string, text: string) => (errors[field] = [...(errors[field] ?? []), text]);
-        for (const p of checkPattern(draft.prefix.trim(), draft.suffix.trim(), wholeNumber(draft.padding), draft.reset, draft.perBranch)) add(p.field, message(p.code, p.args));
+        for (const p of checkPattern(draft.prefix.trim(), draft.suffix.trim(), wholeNumber(draft.padding), draft.reset, draft.perBranch, workspace)) add(p.field, message(p.code, p.args));
+        // Owner rule 8: a tax document that never starts again holds no year typed as text (INV26-, INV-2026-).
+        const typed = taxRecord.current?.tax && draft.reset === "never" ? literalYear(draft.prefix.trim(), draft.suffix.trim(), taxRecord.current.today || new Date().toISOString().slice(0, 10)) : null;
+        if (typed) add(typed.field, message("numberingTaxLiteralYear", [typed.text]));
         if (draft.nextValue.trim() !== "" && (wholeNumber(draft.nextValue) ?? 0) < 1) add("nextValue", message("numberingNextNumberRange", ["999,999,999,999,999,999"]));
         return errors;
       },
@@ -143,6 +152,7 @@ function SequenceForm({ id, row, nav, onSaved, onClose }: { id: string; row?: Se
     },
     id,
   );
+  taxRecord.current = form.record;
   const adopt = useRef(form.adopt);
   adopt.current = form.adopt;
   useEffect(() => {
@@ -155,19 +165,19 @@ function SequenceForm({ id, row, nav, onSaved, onClose }: { id: string; row?: Se
   const sequence = form.record;
   const bind = form.bind;
   const name = sequence ? (language === "ar" ? sequence.nameAr || sequence.nameEn : sequence.nameEn || sequence.nameAr) : "";
-  const company = sequence ? (language === "ar" ? sequence.companyNameAr || sequence.companyNameEn : sequence.companyNameEn) : "";
+  const company = sequence ? (workspace ? t("numbering.scope.workspace") : language === "ar" ? sequence.companyNameAr || sequence.companyNameEn : sequence.companyNameEn) : "";
   // A tax document's next number is set only before the first number of the period is given.
   const nextNumberFixed = Boolean(sequence?.tax && sequence.today !== "" && sequence.counters.some((c) => c.branchId === null && c.period === periodOf(sequence.reset, sequence.today) && c.lastIssued !== null));
   return (
     <RecordForm
       form={form}
-      record={{ type: "numbering.sequences", id }}
+      record={{ type: workspace ? "numbering.workspace_sequences" : "numbering.sequences", id }}
       label={t("numbering.sequence.form")}
       title={name}
       subtitle={sequence ? [sequence.companyCode, company].filter(Boolean).join(" · ") : undefined}
       onClose={onClose}
       nav={nav}
-      readOnlyReason={sequence && can("numbering.sequences.update") && !canUpdate ? t("numbering.sequence.needsEveryBranch") : undefined}
+      readOnlyReason={sequence && can("numbering.sequences.update") && !canUpdate ? t(workspace ? "numbering.sequence.needsWholeWorkspace" : "numbering.sequence.needsEveryBranch") : undefined}
       after={sequence && sequence.today !== "" && <SequenceHistory sequence={sequence} />}
     >
       {sequence && <Preview sequence={sequence} draft={form.draft} />}
@@ -176,14 +186,18 @@ function SequenceForm({ id, row, nav, onSaved, onClose }: { id: string; row?: Se
         <TextField field={bind("padding")} label={t("numbering.sequence.padding")} dir="ltr" inputMode="numeric" maxLength={2}
           hint={t("numbering.sequence.paddingHint", { max: maxPadding })} />
         <TextField field={bind("suffix")} label={t("numbering.sequence.suffix")} dir="ltr" maxLength={maxAffixLength} />
-        <TokenHint />
+        <TokenHint workspace={workspace} />
       </FormSection>
       <FormSection title={t("numbering.sequence.counting")}>
         <SelectField field={bind("reset") as FieldBinding<Reset | "">} label={t("numbering.sequence.reset")}
           options={resets().map((r) => ({ value: r, label: t(`numbering.reset.${r}`) }))} />
         <BooleanField field={bind("gapless")} label={t("numbering.sequence.gaplessLabel")} disabled={sequence?.tax} />
         {sequence?.tax && <p className="field wide muted" data-testid="tax-note">{t("numbering.sequence.taxNote")}</p>}
-        <BooleanField field={bind("perBranch")} label={t("numbering.sequence.perBranchLabel")} />
+        {workspace ? (
+          <p className="field wide muted" data-testid="workspace-note">{t("numbering.sequence.workspaceNote")}</p>
+        ) : (
+          <BooleanField field={bind("perBranch")} label={t("numbering.sequence.perBranchLabel")} />
+        )}
         <TextField field={bind("nextValue")} label={t("numbering.sequence.setNextNumber")} dir="ltr" inputMode="numeric" maxLength={18}
           hint={form.draft.perBranch ? t("numbering.sequence.nextNumberPerBranch") : nextNumberFixed ? t("numbering.sequence.nextNumberFixed") : t("numbering.sequence.nextNumberHint")}
           disabled={form.draft.perBranch || nextNumberFixed} />
@@ -228,11 +242,11 @@ function PrefixField({ field, label, focus }: { field: FieldBinding<string>; lab
 }
 
 /** Which tokens a prefix or suffix may hold, and what each prints. */
-function TokenHint() {
+function TokenHint({ workspace }: { workspace: boolean }) {
   const { t } = useI18n();
   return (
     <p className="field wide muted nb-tokens">
-      {tokens().map((token) => (
+      {tokens().filter((token) => !workspace || token !== "{BRANCH}").map((token) => (
         <span key={token} className="nb-token">
           <code dir="ltr">{token}</code> {t(`numbering.token.${token.slice(1, -1).toLowerCase()}`)}
         </span>
@@ -249,7 +263,7 @@ function Preview({ sequence, draft }: { sequence: Sequence; draft: Draft }) {
   const today = sequence.today;
   if (today === "") return null;
   const padding = wholeNumber(draft.padding) ?? sequence.padding;
-  const problems = checkPattern(draft.prefix.trim(), draft.suffix.trim(), wholeNumber(draft.padding), draft.reset, draft.perBranch);
+  const problems = checkPattern(draft.prefix.trim(), draft.suffix.trim(), wholeNumber(draft.padding), draft.reset, draft.perBranch, sequence.scope === "workspace");
   const branch = draft.perBranch ? (sequence.branches.find((b) => b.id === branchId) ?? null) : null;
   const counterOf = (reset: string) => sequence.counters.find((c) => c.period === periodOf(reset, today) && c.branchId === (draft.perBranch ? branch?.id ?? null : null));
   // As the server does: a sequence that starts again at another time goes on from today's count.
@@ -334,7 +348,7 @@ function SequenceHistory({ sequence }: { sequence: Sequence }) {
               {sequence.counters.map((c) => (
                 <tr key={`${c.period}:${c.branchId ?? ""}`}>
                   <td dir="ltr">{period(c.period)}</td>
-                  <td dir="ltr">{c.branchCode ?? t("numbering.counter.wholeCompany")}</td>
+                  <td dir="ltr">{c.branchCode ?? t(sequence.scope === "workspace" ? "numbering.scope.workspace" : "numbering.counter.wholeCompany")}</td>
                   <td className="num">{format.number(c.nextValue)}</td>
                   <td className="num">{c.lastIssued === null ? "" : format.number(c.lastIssued)}</td>
                   <td>{c.lastIssuedAt ? formatDateTime(c.lastIssuedAt) : ""}</td>

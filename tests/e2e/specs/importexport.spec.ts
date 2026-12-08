@@ -83,11 +83,11 @@ test.describe("import and export", () => {
     await page.keyboard.press("e");
     await expect(page.getByRole("heading", { name: "Full export of the workspace" })).toBeVisible();
     const rows = page.locator('[data-testid="exports-table"] tbody tr');
-    await expect(rows.first()).toBeVisible();
+    // The demo workspace is seeded with no export (a seeded "ready" one would pass for a real one): the list says so, or shows earlier runs' exports.
+    await expect(page.locator('[data-testid="exports-table"], .ie-empty').first()).toBeVisible();
     const before = await rows.count();
     await page.locator('[data-testid="export-start"]').click();
-    // The export this click started (the newest row, not the finished one the demo workspace is seeded with) must be written by the worker:
-    // a row that stays queued, or ends failed, fails the test.
+    // The export this click started (the newest row) must be written by the worker: a row that stays queued, or ends failed, fails the test.
     await expect(rows).toHaveCount(before + 1);
     const started = rows.first();
     await expect(started).toHaveAttribute("data-status", "succeeded", { timeout: 180_000 });

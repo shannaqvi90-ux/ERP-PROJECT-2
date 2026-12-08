@@ -26,9 +26,12 @@ const session = (permissions: string[]) => ({
   permissions, menu: [], expiresAt: null,
 });
 
-async function open(permissions: string[], items: TenantExport[]) {
+async function open(permissions: string[], items: TenantExport[], language: "en" | "ar" = "en") {
+  localStorage.setItem("erp.language", language);
   const calls = mockFetch((method, url) => {
-    if (url === "/api/auth/session") return { status: 200, body: session(permissions) };
+    if (url === "/api/auth/session") return { status: 200, body: { ...session(permissions), user: { ...session(permissions).user, language } } };
+    if (method === "GET" && url === "/api/jobs/jobs/j1")
+      return { status: 200, body: { id: "j1", status: "running", progress: 64, progressEn: "Writing attachments: 9 of 14 (180 of 280 MB).", progressAr: "كتابة المرفقات: 9 من 14 (180 من 280 ميغابايت)." } };
     if (method === "GET" && url === "/api/importexport/tenant-exports") return { status: 200, body: { items } };
     if (method === "POST" && url === "/api/importexport/tenant-exports") return { status: 202, body: exportRow({ status: "queued" }) };
     return { status: 404, body: {} };
@@ -91,6 +94,30 @@ describe("ExportsPage", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(calls.find((c) => c.method === "POST")?.body).toEqual({ format: "json" });
+  });
+
+  it("shows how far an export being written has got, from its background job, in the reader's language", async () => {
+    const running = exportRow({ status: "queued", jobId: "j1", downloadable: false });
+    const calls = await open(["importexport.exports.read", "importexport.exports.create", "jobs.jobs.read"], [running]);
+    expect(calls.some((c) => c.url === "/api/jobs/jobs/j1")).toBe(true);
+    const row = document.querySelector('[data-testid="exports-table"] tbody tr')!;
+    expect(row.textContent).toContain("Being written");
+    const progress = row.querySelector('[data-testid="export-progress"]')!;
+    expect((progress.querySelector("progress") as HTMLProgressElement).value).toBe(64);
+    expect(progress.textContent).toContain("64% written");
+    expect(progress.textContent).toContain("Writing attachments: 9 of 14 (180 of 280 MB).");
+    view?.unmount();
+    await open(["importexport.exports.read", "importexport.exports.create", "jobs.jobs.read"], [running], "ar");
+    const arabic = document.querySelector('[data-testid="export-progress"]')!;
+    expect(arabic.textContent).toContain("كتابة المرفقات");
+    expect(arabic.textContent).not.toContain("Writing");
+  });
+
+  it("asks nothing of the jobs when the reader may not see them, and still says the export's state", async () => {
+    const calls = await open(["importexport.exports.read"], [exportRow({ status: "queued", jobId: "j1", downloadable: false })]);
+    expect(calls.some((c) => c.url.startsWith("/api/jobs/"))).toBe(false);
+    expect(document.querySelector('[data-testid="exports-table"] tbody tr')!.textContent).toContain("Waiting");
+    expect(document.querySelector('[data-testid="export-progress"]')).toBeNull();
   });
 
   it("says counts with the right Arabic form for none, one, two, a few and many", () => {

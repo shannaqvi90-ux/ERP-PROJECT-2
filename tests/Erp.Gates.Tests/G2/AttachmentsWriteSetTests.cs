@@ -106,9 +106,8 @@ public sealed partial class AttachmentsWriteSetTests(AttachmentsWriteSetFixture 
     public async Task Attaching_and_deleting_a_file_of_any_other_kind_write_only_the_file_row(string kind, string listPath, string update)
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
-        var page = await admin.GetFromJsonAsync<JsonElement>($"{listPath}?take=1");
-        var record = page.GetProperty("items")[0].GetProperty("id").GetGuid();
         var local = "aws." + kind.Replace('.', '-');
+        var record = await RecordWithinReachAsync(admin, kind, listPath, update, local);
         using var writer = await UserHoldingAsync(admin, local + ".w", [update]);
         using var reader = await UserHoldingAsync(admin, local + ".r", [kind + ".read"]);
 
@@ -139,6 +138,20 @@ public sealed partial class AttachmentsWriteSetTests(AttachmentsWriteSetFixture 
         Assert.True(listed.IsSuccessStatusCode, $"{kind}: the reader's listing got {(int)listed.StatusCode}");
         Assert.Empty(await WritesSinceAsync(before));
     }
+
+    /// <summary>The record the writer attaches to: the first of the list, except for users and roles, whose own record rules refuse a
+    /// holder of exactly the update permission on anyone or any role granting more than that (p03 round 15, critic p11 round 5): a
+    /// user holding no role, and a role granting only the update permission, are within that holder's reach.</summary>
+    private async Task<Guid> RecordWithinReachAsync(HttpClient admin, string kind, string listPath, string update, string local) => kind switch
+    {
+        "identity.users" => await CreateAsync(admin, "/api/identity/users", new
+        {
+            email = $"{local}.target@{Env.TenantA.EmailDomain}", displayName = local + " target", language = "en", password = ErpTestEnvironment.Password,
+            mustChangePassword = false, roleIds = Array.Empty<Guid>(),
+        }),
+        "identity.roles" => await CreateAsync(admin, "/api/identity/roles", new { nameEn = $"Target {local}", nameAr = $"هدف {local}", permissions = new[] { update } }),
+        _ => (await admin.GetFromJsonAsync<JsonElement>($"{listPath}?take=1")).GetProperty("items")[0].GetProperty("id").GetGuid(),
+    };
 
     private static ByteArrayContent Copy()
     {

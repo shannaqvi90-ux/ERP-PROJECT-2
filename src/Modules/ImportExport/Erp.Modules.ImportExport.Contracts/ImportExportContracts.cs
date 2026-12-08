@@ -63,9 +63,6 @@ public static class ImportLimits
 
     /// <summary>The most error lines the screen shows (the error file holds all of them).</summary>
     public const int MaxShownIssues = 200;
-
-    /// <summary>The largest full export the workspace's file can hold, in bytes.</summary>
-    public const long MaxExportBytes = 256L * 1024 * 1024;
 }
 
 /// <summary>Where a full export stands.</summary>
@@ -95,8 +92,8 @@ public interface ITenantExports
 
     /// <summary>Writes the same full export (a zip, csv or json records) at once into <paramref name="output"/>, reading in the caller's
     /// unit of work: the platform operator's console hands a closing workspace its data this way, since a closing workspace runs no
-    /// job (p17). Writes nothing to the workspace. Throws <see cref="InvalidOperationException"/> when the export would pass
-    /// <see cref="ImportLimits.MaxExportBytes"/>.</summary>
+    /// job (p17). Writes nothing to the workspace. Throws <see cref="InvalidOperationException"/> when the export would pass what
+    /// can be written at once (256 MB).</summary>
     Task<TenantExportSummary> WriteAsync(string format, Stream output, CancellationToken cancellationToken);
 }
 

@@ -16,9 +16,12 @@ public abstract class ImportExportFixtureBase : IAsyncLifetime
 
     public string Root { get; } = Path.Combine(Path.GetTempPath(), "erp-importexport-tests-" + Guid.NewGuid().ToString("N"));
 
+    /// <summary>The full exports' own root (p14's zips never go into the attachments' folders).</summary>
+    public string ExportsRoot => Root + "-exports";
+
     public async ValueTask InitializeAsync()
     {
-        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Attachments:Root"] = Root });
+        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Attachments:Root"] = Root, ["Erp:Exports:Root"] = ExportsRoot });
         AfterStart();
     }
 
@@ -30,13 +33,16 @@ public abstract class ImportExportFixtureBase : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         await Env.DisposeAsync();
-        if (Directory.Exists(Root))
+        foreach (var root in new[] { Root, ExportsRoot })
         {
-            Directory.Delete(Root, recursive: true);
-        }
-        else if (File.Exists(Root))
-        {
-            File.Delete(Root);
+            if (Directory.Exists(root))
+            {
+                Directory.Delete(root, recursive: true);
+            }
+            else if (File.Exists(root))
+            {
+                File.Delete(root);
+            }
         }
     }
 
