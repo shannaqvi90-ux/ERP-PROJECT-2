@@ -36,8 +36,10 @@ public sealed record DeletionRecord(Guid Id, DateTimeOffset DeletedAt, DateTimeO
 /// The operator console's own tables (accounts, sessions, the operator log, the deletion records), read and written with
 /// the console's login role erp_operator (<c>ConnectionStrings:Operator</c>), which the web application never has. The
 /// role may only read accounts and update their sign-in counters and password, start and end sessions, and add log lines.
+/// Each call opens its own short connection on that string (Npgsql pools them per string); the store builds no pool of its
+/// own, since only the platform's reviewed places build application pools (BulkTimeoutGateTests).
 /// </summary>
-public sealed class OperatorStore : IAsyncDisposable
+public sealed class OperatorStore
 {
     /// <summary>An operator session lasts this long from sign-in, then a new sign-in is needed.</summary>
     public static readonly TimeSpan SessionLifetime = TimeSpan.FromHours(8);
@@ -48,7 +50,7 @@ public sealed class OperatorStore : IAsyncDisposable
     /// <summary>How long a paused account refuses every sign-in.</summary>
     public static readonly TimeSpan Pause = TimeSpan.FromMinutes(15);
 
-    private readonly NpgsqlDataSource _dataSource;
+    private readonly string _connectionString;
     private readonly TimeProvider _clock;
 
     public OperatorStore(IConfiguration configuration, TimeProvider clock)
@@ -64,10 +66,24 @@ public sealed class OperatorStore : IAsyncDisposable
         {
             throw new InvalidOperationException($"The operator console connects as {DatabaseRoles.Operator} only.");
         }
-        _dataSource = NpgsqlDataSource.Create(builder.ConnectionString);
+        _connectionString = builder.ConnectionString;
     }
 
-    public ValueTask DisposeAsync() => _dataSource.DisposeAsync();
+    /// <summary>An open connection as erp_operator, for one call.</summary>
+    private async Task<NpgsqlConnection> OpenAsync(CancellationToken cancellationToken)
+    {
+        var connection = new NpgsqlConnection(_connectionString);
+        try
+        {
+            await connection.OpenAsync(cancellationToken);
+            return connection;
+        }
+        catch
+        {
+            await connection.DisposeAsync();
+            throw;
+        }
+    }
 
     /// <summary>A password hash of a random password, checked when no account has the address so the answer takes as long.</summary>
     private readonly string _decoy = PasswordHasher.Hash(SessionTokens.Generate());
@@ -76,7 +92,7 @@ public sealed class OperatorStore : IAsyncDisposable
     public async Task<(OperatorIdentity? Operator, string? Refusal)> SignInAsync(string email, string password, CancellationToken cancellationToken)
     {
         var normalized = email.Trim().ToLowerInvariant();
-        await using var connection = await _dataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await OpenAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using var find = new NpgsqlCommand(
             "SELECT id, email, display_name, language, password_hash, permissions, is_active, failed_count, locked_until FROM platform.operators WHERE email_normalized = @email FOR UPDATE",
@@ -137,7 +153,8 @@ public sealed class OperatorStore : IAsyncDisposable
     public async Task<string> StartSessionAsync(Guid operatorId, CancellationToken cancellationToken)
     {
         var token = SessionTokens.Generate();
-        await using var command = _dataSource.CreateCommand("INSERT INTO platform.operator_sessions (token_hash, operator_id, created_at, expires_at) VALUES (@hash, @id, @now, @expires)");
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText: "INSERT INTO platform.operator_sessions (token_hash, operator_id, created_at, expires_at) VALUES (@hash, @id, @now, @expires)");
         var now = _clock.GetUtcNow();
         command.Parameters.AddWithValue("hash", SessionTokens.Hash(token));
         command.Parameters.AddWithValue("id", operatorId);
@@ -154,7 +171,8 @@ public sealed class OperatorStore : IAsyncDisposable
         {
             return null;
         }
-        await using var command = _dataSource.CreateCommand("""
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText: """
             SELECT o.id, o.email, o.display_name, o.language, o.permissions
               FROM platform.operator_sessions s JOIN platform.operators o ON o.id = s.operator_id
              WHERE s.token_hash = @hash AND s.revoked_at IS NULL AND s.expires_at > @now AND o.is_active
@@ -176,7 +194,8 @@ public sealed class OperatorStore : IAsyncDisposable
         {
             return;
         }
-        await using var command = _dataSource.CreateCommand("UPDATE platform.operator_sessions SET revoked_at = @now WHERE token_hash = @hash AND revoked_at IS NULL");
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText: "UPDATE platform.operator_sessions SET revoked_at = @now WHERE token_hash = @hash AND revoked_at IS NULL");
         command.Parameters.AddWithValue("now", _clock.GetUtcNow());
         command.Parameters.AddWithValue("hash", SessionTokens.Hash(token!));
         await command.ExecuteNonQueryAsync(cancellationToken);
@@ -185,7 +204,8 @@ public sealed class OperatorStore : IAsyncDisposable
     /// <summary>Adds a line to the operator log.</summary>
     public async Task LogAsync(OperatorIdentity? actor, string email, string action, Guid? workspaceId, string outcome, string? detail, CancellationToken cancellationToken)
     {
-        await using var command = _dataSource.CreateCommand(
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText:
             "INSERT INTO platform.operator_events (id, occurred_at, operator_id, operator_email, action, workspace_id, outcome, detail) VALUES (@id, @at, @operator, @email, @action, @workspace, @outcome, @detail)");
         command.Parameters.AddWithValue("id", Guid.CreateVersion7());
         command.Parameters.AddWithValue("at", _clock.GetUtcNow());
@@ -201,7 +221,8 @@ public sealed class OperatorStore : IAsyncDisposable
     /// <summary>The latest lines of the operator log, newest first; of one workspace when <paramref name="workspaceId"/> is given.</summary>
     public async Task<IReadOnlyList<OperatorEvent>> EventsAsync(Guid? workspaceId, int take, CancellationToken cancellationToken)
     {
-        await using var command = _dataSource.CreateCommand(
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText:
             "SELECT id, occurred_at, operator_email, action, workspace_id, deletion_id, outcome, detail FROM platform.operator_events " +
             "WHERE (@workspace::uuid IS NULL OR workspace_id = @workspace) ORDER BY occurred_at DESC, id DESC LIMIT @take");
         command.Parameters.Add(new NpgsqlParameter("workspace", NpgsqlTypes.NpgsqlDbType.Uuid) { Value = workspaceId is { } w ? w : DBNull.Value });
@@ -218,7 +239,8 @@ public sealed class OperatorStore : IAsyncDisposable
 
     public async Task<IReadOnlyList<DeletionRecord>> DeletionsAsync(CancellationToken cancellationToken)
     {
-        await using var command = _dataSource.CreateCommand(
+        await using var connection = await OpenAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(connection: connection, cmdText:
             "SELECT id, deleted_at, closed_at, retention_until, workspace_sha256, tables, rows, files, file_bytes, operator_name FROM platform.tenant_deletions ORDER BY deleted_at DESC, id DESC LIMIT 500");
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         var records = new List<DeletionRecord>();
