@@ -23,7 +23,7 @@ export function ApprovalsHomeCard() {
     <div>
       <HomeCard
         titleKey="approvals.home.title"
-        figures={[{ key: "approvals.waiting", labelKey: "approvals.home.waiting", endpoint: "/api/approvals/inbox", path: "/approvals/inbox", attention: true, actPermission: "approvals.requests.decide" }]}
+        figures={[{ key: "approvals.waiting", labelKey: "approvals.home.waiting", endpoint: "/api/approvals/inbox", path: "/approvals/inbox", attention: true, actPermission: "approvals.requests.decide", urgency: 20 }]}
         action={{ labelKey: "approvals.home.open", path: "/approvals/inbox" }}
       />
       {items.length > 0 && (

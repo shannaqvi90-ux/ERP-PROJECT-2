@@ -97,7 +97,7 @@ function DelegationForm({ id, nav, onSaved, onClose }: { id: string | null; nav?
       nav={nav}
     >
       <FormSection title={t("approvals.delegation.general")}>
-        <SelectField field={form.bind("toUser")} label={t("approvals.delegation.to")} options={options} empty={t("approvals.delegation.chooseColleague")} searchable disabled={!given} autoFocus={id === null} />
+        <SelectField field={form.bind("toUser")} label={t("approvals.delegation.to")} options={options} empty={t("approvals.delegation.chooseColleague")} disabled={!given} autoFocus={id === null} />
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label={t("approvals.delegation.findColleague")} placeholder={t("approvals.delegation.findColleague")} hidden={!given} />
         <DateField field={form.bind("startsOn")} label={t("approvals.delegation.startsOn")} />
         <DateField field={form.bind("endsOn")} label={t("approvals.delegation.endsOn")} />

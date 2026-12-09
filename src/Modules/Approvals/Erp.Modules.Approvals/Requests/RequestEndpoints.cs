@@ -81,7 +81,7 @@ public sealed record RequestDto(
 /// <summary>Send a record for approval. <c>comment</c> is shown to the approvers.</summary>
 public sealed record SubmitRequest(
     [property: ApiExample("approvals.demo_requests"), StringLength(ApprovalsDbContext.TypeLength)] string? RecordType,
-    Guid? RecordId,
+    [property: ApiRecordReference(KindProperty = "recordType")] Guid? RecordId,
     [property: StringLength(ApprovalsDbContext.CommentLength)] string? Comment);
 
 /// <summary>Approve or call back a request, with an optional comment.</summary>
@@ -141,6 +141,7 @@ internal static class RequestEndpoints
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict)
+            .ActsOnAnotherPersonsRecord()
             .RequirePermission(ApprovalsPermissions.RequestsDecide);
 
         group.MapPost("/requests/{id:guid}/reject", Reject)
@@ -150,6 +151,7 @@ internal static class RequestEndpoints
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict)
+            .ActsOnAnotherPersonsRecord()
             .RequirePermission(ApprovalsPermissions.RequestsDecide);
 
         group.MapPost("/requests/{id:guid}/recall", Recall)
