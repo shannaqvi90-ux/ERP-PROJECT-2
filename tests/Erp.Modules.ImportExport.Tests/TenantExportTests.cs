@@ -470,4 +470,63 @@ public sealed class TenantExportTests(ImportExportFixture fixture) : IClassFixtu
             await fixture.RunJobsAsync();
         }
     }
+
+    [Fact]
+    public async Task An_expired_export_s_zip_leaves_the_store_on_its_own_without_another_export_being_started()
+    {
+        using var admin = await AdminAsync();
+        var export = await ExportAsync(admin);
+        var id = export.GetProperty("id").GetGuid();
+        var expiresAt = export.GetProperty("expiresAt").GetDateTimeOffset();
+        await using var check = await Env.OpenAdminAsync();
+        string path;
+        await using (var read = new Npgsql.NpgsqlCommand("SELECT storage_key FROM importexport.export_files WHERE export_id = @id", check))
+        {
+            read.Parameters.AddWithValue("id", id);
+            path = Path.Combine(fixture.ExportsRoot, (string)(await read.ExecuteScalarAsync(Cancel))!);
+        }
+        Assert.True(File.Exists(path), $"the zip is not in the export file store at {path}");
+        // The finished export queued its own removal, in its workspace, for just after it expires.
+        Guid job;
+        await using (var queued = new Npgsql.NpgsqlCommand(
+            "SELECT id, run_at, status FROM jobs.jobs WHERE tenant_id = @tenant AND type = 'importexport.forgetExports' AND run_at >= @expires ORDER BY created_at DESC LIMIT 1", check))
+        {
+            queued.Parameters.AddWithValue("tenant", Env.TenantA.Id);
+            queued.Parameters.AddWithValue("expires", expiresAt);
+            await using var row = await queued.ExecuteReaderAsync(Cancel);
+            Assert.True(await row.ReadAsync(Cancel), "the finished export queued no job to remove its zip when it expires");
+            job = row.GetGuid(0);
+            Assert.InRange(row.GetFieldValue<DateTimeOffset>(1), expiresAt, expiresAt.AddMinutes(5));
+            Assert.Equal("queued", row.GetString(2));
+        }
+        long exportsBefore;
+        await using (var count = new Npgsql.NpgsqlCommand("SELECT count(*) FROM importexport.tenant_exports WHERE tenant_id = @tenant", check))
+        {
+            count.Parameters.AddWithValue("tenant", Env.TenantA.Id);
+            exportsBefore = (long)(await count.ExecuteScalarAsync(Cancel))!;
+        }
+        // Time passes: the export expires and its removal falls due. Nobody starts another export.
+        await using (var age = new Npgsql.NpgsqlCommand(
+            "UPDATE importexport.tenant_exports SET expires_at = now() - interval '2 minutes' WHERE id = @id; UPDATE jobs.jobs SET run_at = now() - interval '1 second' WHERE id = @job", check))
+        {
+            age.Parameters.AddWithValue("id", id);
+            age.Parameters.AddWithValue("job", job);
+            await age.ExecuteNonQueryAsync(Cancel);
+        }
+        await fixture.RunJobsAsync();
+        Assert.False(File.Exists(path), "the zip of an expired export stayed in the file store until another export is started");
+        var listed = await admin.GetFromJsonAsync<JsonElement>($"{Root}/{id}", Cancel);
+        Assert.Equal("expired", listed.GetProperty("status").GetString());
+        await using (var after = new Npgsql.NpgsqlCommand("SELECT (SELECT count(*) FROM importexport.tenant_exports WHERE tenant_id = @tenant), (SELECT count(*) FROM importexport.export_files WHERE export_id = @id), (SELECT status FROM jobs.jobs WHERE id = @job)", check))
+        {
+            after.Parameters.AddWithValue("tenant", Env.TenantA.Id);
+            after.Parameters.AddWithValue("id", id);
+            after.Parameters.AddWithValue("job", job);
+            await using var row = await after.ExecuteReaderAsync(Cancel);
+            Assert.True(await row.ReadAsync(Cancel));
+            Assert.Equal(exportsBefore, row.GetInt64(0));
+            Assert.Equal(0L, row.GetInt64(1));
+            Assert.Equal("succeeded", row.GetString(2));
+        }
+    }
 }

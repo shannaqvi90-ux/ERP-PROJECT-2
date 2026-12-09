@@ -128,6 +128,19 @@ internal static class ImportEngine
         }
     }
 
+    /// <summary>
+    /// The field a problem is reported under, so the report and the error file name a column the file has: a problem the kind of
+    /// record found in a field the file does not map, but which one of its "one of these is required" fields fills (the contact's
+    /// English name, filled from a column headed "Customer Name" mapped to Name), belongs to the one mapped field of that group.
+    /// </summary>
+    public static Func<string, string> ColumnFieldOf(ImportRecordType type, IReadOnlyList<string?> mapping)
+    {
+        var mapped = mapping.OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var group = type.OneOfRequired ?? [];
+        var filledBy = group.Where(mapped.Contains).ToList();
+        return field => mapped.Contains(field) || filledBy.Count != 1 || !group.Contains(field) ? field : filledBy[0];
+    }
+
     /// <summary>The error file: the rows that had problems, as the file had them, then the row number and the problems in English and in Arabic.</summary>
     public static byte[] ErrorFile(Table table, IReadOnlyDictionary<int, List<ImportIssue>> issuesByRow, StringCatalog strings, IReadOnlyList<string?> mapping, IReadOnlyList<ImportFieldInfo> fields)
     {
