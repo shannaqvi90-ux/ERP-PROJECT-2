@@ -482,7 +482,7 @@ export function ListView(props: ListViewProps) {
       let short = td.scrollWidth - td.clientWidth;
       for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
       if (short <= 0) continue;
-      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(40 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
+      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), valueRoom(td, short, rem)]);
     }
     if (found.length === 0) return;
     setHeadNeeds((needs) => {
@@ -1743,6 +1743,20 @@ function headNeedKey(column: string, label: string): string {
 }
 
 /** The key the measured need of a column's values is kept under: its column and the language. */
+/**
+ * The room a cut cell asks for: its width and what its text lacks, up to 40rem of TEXT. The cap is on
+ * the text, not the cell: a cell's padding and border come on top, so a value up to 40rem wide is
+ * shown whole (critic-reported order effect in design.spec: an audit line of the 'fields' column a
+ * few pixels under 40rem stayed cut by the cell's own padding, after other specs wrote long rows).
+ */
+export function valueRoom(td: HTMLElement, short: number, rem: number): number {
+  const style = getComputedStyle(td);
+  const box = td.getBoundingClientRect().width;
+  const padding = (Number.parseFloat(style.paddingInlineStart) || 0) + (Number.parseFloat(style.paddingInlineEnd) || 0);
+  const border = Math.max(0, box - td.clientWidth);
+  return Math.ceil(Math.min(40 * rem + padding + border, box + short) + 1);
+}
+
 function valueNeedKey(column: string, language: string): string {
   return `${column}\u0001${language}`;
 }
