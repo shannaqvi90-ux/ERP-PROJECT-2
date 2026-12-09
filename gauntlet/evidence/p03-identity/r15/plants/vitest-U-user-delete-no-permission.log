@@ -1,0 +1,178 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/shan/critic/p03-identity-r15-plant/web[39m
+
+ [31m❯[39m src/modules/identity/model.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 25[2mms[22m[39m
+     [32m✓[39m groups by module, one row per resource, common actions in columns and the rest in other[32m 3[2mms[22m[39m
+     [32m✓[39m filters rows by any word of the label, resource, module or key, in any script[32m 2[2mms[22m[39m
+     [32m✓[39m matches each permission on its own, so a search for one action leaves the other actions of a row out of bulk toggles[32m 1[2mms[22m[39m
+     [32m✓[39m a word naming a column matches that column only, not every label holding the word (critic p03 round 7)[32m 2[2mms[22m[39m
+     [32m✓[39m bulk toggles add or remove exactly the given keys[32m 1[2mms[22m[39m
+     [32m✓[39m suggests a display name from the e-mail[32m 0[2mms[22m[39m
+     [32m✓[39m completes a bare local part with the workspace's domain and leaves full addresses alone[32m 0[2mms[22m[39m
+     [32m✓[39m needs the permission of each action, exactly: removing one hides exactly that action[32m 0[2mms[22m[39m
+     [32m✓[39m offers nothing but viewing for a role granting a permission the user lacks, and only copying for a system role[32m 0[2mms[22m[39m
+     [32m✓[39m judges what a role grants against what the user holds in every company, not through a role in the working company (critic p03 round 7)[32m 0[2mms[22m[39m
+     [32m✓[39m offers nothing on an account the server refuses for the signed-in user, but their own[32m 1[2mms[22m[39m
+[31m     [31m×[31m needs the permission of each action, exactly[39m[32m 9[2mms[22m[39m
+     [32m✓[39m offers nothing that acts on someone stronger, on oneself, or deletes someone who has signed in[32m 0[2mms[22m[39m
+     [32m✓[39m treats roles it cannot read as beyond the signed-in user (a clerk who may not read roles opens the Administrator)[32m 0[2mms[22m[39m
+     [32m✓[39m names a user in the screen's language[32m 0[2mms[22m[39m
+     [32m✓[39m gets a block of its own with the usual columns[32m 0[2mms[22m[39m
+     [32m✓[39m turns on viewing with any other action, never the reverse, and only what may be granted[32m 0[2mms[22m[39m
+ [32m✓[39m src/modules/identity/LookSync.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m src/modules/identity/keyboard.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 43953[2mms[22m[39m
+     [33m[2m✓[22m[39m /identity/users?open=u1: no key, and no control the keyboard reaches, sends anything but reads or opens a new record [33m 10727[2mms[22m[39m
+     [33m[2m✓[22m[39m /identity/roles?open=r-clerk: no key, and no control the keyboard reaches, sends anything but reads or opens a new record [33m 9949[2mms[22m[39m
+     [33m[2m✓[22m[39m /identity/users: no key, and no control the keyboard reaches, sends anything but reads or opens a new record [33m 8918[2mms[22m[39m
+     [33m[2m✓[22m[39m /identity/roles: no key, and no control the keyboard reaches, sends anything but reads or opens a new record [33m 7537[2mms[22m[39m
+     [33m[2m✓[22m[39m the control: every row chosen shows the selection bar, and an editor's sweep finds the bulk deactivation [33m 6820[2mms[22m[39m
+ [31m❯[39m src/modules/identity/screens.test.tsx [2m([22m[2m104 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 51866[2mms[22m[39m
+     [33m[2m✓[22m[39m creates an invited user from the keyboard: n, local part only, a role by filter, Ctrl+Enter, and shows the set-up code once [33m 674[2mms[22m[39m
+     [32m✓[39m names in the Roles column the roles held in every company, those held in one company with its code, and roles elsewhere[32m 99[2mms[22m[39m
+     [33m[2m✓[22m[39m creates a user with a role in one company, the companies they work in and where they start [33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m creates a user with a role in one company, the companies they work in and where they start, and says so when the access is refused [33m 520[2mms[22m[39m
+     [33m[2m✓[22m[39m ticks the company the signed-in user works in for a new user until companies are chosen by hand (critic p03 round 7) [33m 481[2mms[22m[39m
+     [32m✓[39m hides creation and account actions from a read-only user[32m 135[2mms[22m[39m
+     [33m[2m✓[22m[39m deactivates the chosen users from the keyboard selection, skips those already inactive and reports what the API refused [33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m activates only inactive users [33m 378[2mms[22m[39m
+     [33m[2m✓[22m[39m changes nothing and keeps the chosen rows when the confirmation is cancelled with Escape [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m asks in Arabic, right to left, with Arabic buttons, on an Arabic screen [33m 325[2mms[22m[39m
+       [33m[2m✓[22m[39m deactivates every matching user in one request with the list's search, filter and count, after a confirmation [33m 523[2mms[22m[39m
+       [33m[2m✓[22m[39m changes nothing and keeps the selection when the confirmation is cancelled [33m 420[2mms[22m[39m
+       [33m[2m✓[22m[39m shows the API's reason when the matching rows changed meanwhile [33m 489[2mms[22m[39m
+     [33m[2m✓[22m[39m offers no state change to a user who may not update users [33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m Alt+L shows the new language in the user's own row and open record at once, and the record's next save is not refused [33m 791[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a Language the user is changing in the open record when the switch comes in, and saves it with the row's new version [33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m edits a role's permissions with search and bulk toggles, and never offers a permission the caller lacks [33m 326[2mms[22m[39m
+     [33m[2m✓[22m[39m ticks only the permissions a search matches: 'view' then Select all shown gives a view-only role [33m 333[2mms[22m[39m
+     [32m✓[39m shows the Administrator system role read-only, with copy offered[32m 200[2mms[22m[39m
+     [32m✓[39m names a copy in English and in Arabic, each in its own language, on an English screen[32m 228[2mms[22m[39m
+     [32m✓[39m a role whose grants the user holds only through a role in the working company is shown read-only (critic p03 round 7)[32m 196[2mms[22m[39m
+     [32m✓[39m Delete role moves the focus to the question; Escape keeps the role and gives the focus back to Delete role[32m 296[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: without identity.roles.delete there is no "Delete role", and the other role actions remain [33m 368[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: without identity.roles.update there is no "Save", and the other role actions remain [33m 382[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: without identity.roles.create there is no "Copy role", and the other role actions remain [33m 373[2mms[22m[39m
+     [32m✓[39m roles: a role granting a permission the user lacks is shown read-only, with no copy or delete[32m 183[2mms[22m[39m
+     [32m✓[39m users: without identity.users.update there is no "Save"[32m 147[2mms[22m[39m
+     [32m✓[39m users: without identity.users.update there is no "Sign out everywhere"[32m 148[2mms[22m[39m
+     [32m✓[39m users: without identity.users.resetPassword there is no "Reset password…"[32m 141[2mms[22m[39m
+[31m     [31m×[31m users: without identity.users.delete there is no "Delete user"[39m[32m 158[2mms[22m[39m
+     [32m✓[39m users: without identity.signIns.read there is no "Sign-in history"[32m 142[2mms[22m[39m
+     [32m✓[39m users: nothing acts on someone whose roles grant more than the user holds, and nobody who signed in can be deleted[32m 275[2mms[22m[39m
+     [32m✓[39m users: nothing acts on someone the server refuses for the signed-in user (they also work elsewhere), and the panel says why[32m 261[2mms[22m[39m
+     [33m[2m✓[22m[39m users: a user who may not read roles gets someone holding roles read-only, and someone holding none editable [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m users: someone whose role grants tenancy.tenant.read is read-only to a user holding every identity permission [33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: a role granting tenancy.tenant.read is read-only to a user holding every identity permission [33m 540[2mms[22m[39m
+     [33m[2m✓[22m[39m users: someone whose role grants tenancy.tenant.update is read-only to a user holding every identity permission [33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: a role granting tenancy.tenant.update is read-only to a user holding every identity permission [33m 574[2mms[22m[39m
+     [33m[2m✓[22m[39m users: someone whose role grants tenancy.access.update is read-only to a user holding every identity permission [33m 444[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: a role granting tenancy.access.update is read-only to a user holding every identity permission [33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m users: someone whose role grants lists.views.share is read-only to a user holding every identity permission [33m 388[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: a role granting lists.views.share is read-only to a user holding every identity permission [33m 541[2mms[22m[39m
+     [33m[2m✓[22m[39m users: someone whose role grants ledger.entries.post is read-only to a user holding every identity permission [33m 421[2mms[22m[39m
+     [33m[2m✓[22m[39m roles: a role granting ledger.entries.post is read-only to a user holding every identity permission [33m 545[2mms[22m[39m
+     [32m✓[39m users: without identity.profile.update, exactly the toolbar actions needing it are gone[32m 172[2mms[22m[39m
+     [32m✓[39m users: without identity.roles.create, exactly the toolbar actions needing it are gone[32m 156[2mms[22m[39m
+     [32m✓[39m users: without identity.roles.delete, exactly the toolbar actions needing it are gone[32m 166[2mms[22m[39m
+     [32m✓[39m users: without identity.roles.read, exactly the toolbar actions needing it are gone[32m 148[2mms[22m[39m
+     [32m✓[39m users: without identity.roles.update, exactly the toolbar actions needing it are gone[32m 146[2mms[22m[39m
+     [32m✓[39m users: without identity.signIns.read, exactly the toolbar actions needing it are gone[32m 159[2mms[22m[39m
+     [32m✓[39m users: without identity.users.create, exactly the toolbar actions needing it are gone[32m 185[2mms[22m[39m
+     [32m✓[39m users: without identity.users.delete, exactly the toolbar actions needing it are gone[32m 159[2mms[22m[39m
+     [32m✓[39m users: without identity.users.read, exactly the toolbar actions needing it are gone[32m 115[2mms[22m[39m
+     [32m✓[39m users: without identity.users.resetPassword, exactly the toolbar actions needing it are gone[32m 170[2mms[22m[39m
+     [32m✓[39m users: without identity.users.update, exactly the toolbar actions needing it are gone[32m 169[2mms[22m[39m
+     [32m✓[39m roles: without identity.profile.update, exactly the toolbar actions needing it are gone[32m 169[2mms[22m[39m
+     [32m✓[39m roles: without identity.roles.create, exactly the toolbar actions needing it are gone[32m 146[2mms[22m[39m
+     [32m✓[39m roles: without identity.roles.delete, exactly the toolbar actions needing it are gone[32m 167[2mms[22m[39m
+     [32m✓[39m roles: without identity.roles.read, exactly the toolbar actions needing it are gone[32m 107[2mms[22m[39m
+     [32m✓[39m roles: without identity.roles.update, exactly the toolbar actions needing it are gone[32m 160[2mms[22m[39m
+     [32m✓[39m roles: without identity.signIns.read, exactly the toolbar actions needing it are gone[32m 146[2mms[22m[39m
+     [32m✓[39m roles: without identity.users.create, exactly the toolbar actions needing it are gone[32m 153[2mms[22m[39m
+     [32m✓[39m roles: without identity.users.delete, exactly the toolbar actions needing it are gone[32m 147[2mms[22m[39m
+     [32m✓[39m roles: without identity.users.read, exactly the toolbar actions needing it are gone[32m 161[2mms[22m[39m
+     [32m✓[39m roles: without identity.users.resetPassword, exactly the toolbar actions needing it are gone[32m 159[2mms[22m[39m
+     [32m✓[39m roles: without identity.users.update, exactly the toolbar actions needing it are gone[32m 131[2mms[22m[39m
+     [32m✓[39m roles: a read-only user sees no New role, and n or Alt+N opens nothing[32m 77[2mms[22m[39m
+     [32m✓[39m users: Alt+N starts a new record while the search box the list focuses on arrival has the focus[32m 142[2mms[22m[39m
+     [32m✓[39m roles: Alt+N starts a new record while the search box the list focuses on arrival has the focus[32m 133[2mms[22m[39m
+     [32m✓[39m asks for a new password, then signs in with it[32m 47[2mms[22m[39m
+     [32m✓[39m save with Ctrl+Enter or Ctrl+S, the S matched by key position so an Arabic layout saves too, and close with Escape[32m 1[2mms[22m[39m
+     [32m✓[39m lets a new device of one's own in with its device code, checked before sending, with the server's refusal shown[32m 95[2mms[22m[39m
+     [32m✓[39m shows the team's sign-in address for the user's own e-mail domain, in both languages[32m 61[2mms[22m[39m
+     [32m✓[39m changes the password with the form keys and shows each refusal on its field, linked to the input[32m 105[2mms[22m[39m
+     [32m✓[39m lists, adds and saves roles in one company, and the company the person starts in[32m 283[2mms[22m[39m
+     [32m✓[39m chooses no role in one company until the person picks one: Add and Enter grant nothing, not even the first role by name[32m 140[2mms[22m[39m
+     [33m[2m✓[22m[39m removes a role in one company by keyboard-reachable button and sends no company roles when they did not change [33m 385[2mms[22m[39m
+     [32m✓[39m shows read-only, with the reason, someone holding roles in companies the user does not work in[32m 162[2mms[22m[39m
+     [32m✓[39m shows read-only someone whose role in one company grants a permission the user lacks[32m 146[2mms[22m[39m
+     [32m✓[39m says in which company each permission counts[32m 218[2mms[22m[39m
+     [32m✓[39m re-reads permissions and menu when the working company changes, so a role held in one company shows and hides its screens[32m 113[2mms[22m[39m
+     [32m✓[39m lists them in the panel and removes the lost laptop alone, after a question whose answer has the focus[32m 162[2mms[22m[39m
+     [32m✓[39m Remove all passkeys asks first, then removes every one[32m 186[2mms[22m[39m
+     [32m✓[39m Sign out everywhere asks, with removing the passkeys ticked, and says what it did[32m 223[2mms[22m[39m
+     [33m[2m✓[22m[39m Sign out everywhere can keep the passkeys when the box is cleared, and asks nothing when there are none [33m 450[2mms[22m[39m
+     [32m✓[39m Reset password offers removing the passkeys too (not ticked), and the set-up code notice says they were removed[32m 254[2mms[22m[39m
+     [32m✓[39m shows the passkeys without any way to remove them to a user who may not change users[32m 190[2mms[22m[39m
+     [33m[2m✓[22m[39m the sign-in history says which sign-ins used a passkey, in English and Arabic [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m Allow sign-in again, then untick Active and save: saved, with the version the unblock left [33m 407[2mms[22m[39m
+     [33m[2m✓[22m[39m the sign-in history names a shared gateway and a known device, and says how to let one person in, in English and Arabic [33m 424[2mms[22m[39m
+     [33m[2m✓[22m[39m lets one device in with the code its paused sign-in screen shows, from the sign-in history, in English and Arabic [33m 442[2mms[22m[39m
+     [33m[2m✓[22m[39m the control: when someone else changed a field meanwhile, the save is still refused as changed elsewhere [33m 349[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: a sign-in auditor (identity.signIns.read, no identity.users.update) is offered exactly what the server lets them do [33m 2193[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: a password desk (identity.users.resetPassword, no identity.users.update) is offered exactly what the server lets them do [33m 2239[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: a user remover (identity.users.delete, no identity.users.update) is offered exactly what the server lets them do [33m 2222[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: someone holding every identity permission, on a user whose role grants more than they hold is offered exactly what the server lets them do [33m 2197[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: someone holding every identity permission, on a user the server refuses for them (they also work elsewhere) is offered exactly what the server lets them do [33m 2213[2mms[22m[39m
+     [33m[2m✓[22m[39m paused on a shared gateway: an administrator within their own access (the control) is offered exactly what the server lets them do [33m 2454[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: a sign-in auditor (identity.signIns.read, no identity.users.update) is offered exactly what the server lets them do [33m 2091[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: a password desk (identity.users.resetPassword, no identity.users.update) is offered exactly what the server lets them do [33m 2141[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: a user remover (identity.users.delete, no identity.users.update) is offered exactly what the server lets them do [33m 2158[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: someone holding every identity permission, on a user whose role grants more than they hold is offered exactly what the server lets them do [33m 2190[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: someone holding every identity permission, on a user the server refuses for them (they also work elsewhere) is offered exactly what the server lets them do [33m 2101[2mms[22m[39m
+     [33m[2m✓[22m[39m a device let in and waiting: an administrator within their own access (the control) is offered exactly what the server lets them do [33m 2274[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/modules/identity/model.test.ts[2m > [22mwhat the screens offer for another user[2m > [22mneeds the permission of each action, exactly
+[31m[1mAssertionError[22m: expected { self: false, beyondOwn: false, …(5) } to match object { delete: false, …(2) }
+(4 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "delete": false,[39m
+[31m+   "delete": true,[39m
+[2m    "edit": true,[22m
+[2m    "resetPassword": true,[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/modules/identity/model.test.ts:[2m170:85[22m[39m
+    [90m168| [39m    const all = userActions(clerk, [clerkRole, adminRole], new Set(ide…
+    [90m169| [39m    expect(all).toMatchObject({ edit: true, resetPassword: true, signO…
+    [90m170| [39m    expect(userActions(clerk, [clerkRole], without("identity.users.del…
+    [90m   | [39m                                                                                    [31m^[39m
+    [90m171| [39m    expect(userActions(clerk, [clerkRole], without("identity.users.res…
+    [90m172| [39m    expect(userActions(clerk, [clerkRole], without("identity.users.upd…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/modules/identity/screens.test.tsx[2m > [22mscreens hide exactly what a missing permission refuses[2m > [22musers: without identity.users.delete there is no "Delete user"
+[31m[1mAssertionError[22m: expected [ Array(10) ] to not include 'Delete user'[39m
+[36m [2m❯[22m src/modules/identity/screens.test.tsx:[2m800:27[22m[39m
+    [90m798| [39m    it(`users: without ${permission} there is no "${button}"`, async (…
+    [90m799| [39m      const buttons = await openUser(all.filter((x) => x !== permissio…
+    [90m800| [39m      expect(buttons).not.toContain(button);
+    [90m   | [39m                          [31m^[39m
+    [90m801| [39m      for (const [other, otherButton] of userCases) if (other !== perm…
+    [90m802| [39m    });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m127 passed[39m[22m[90m (129)[39m
+[2m   Start at [22m 00:08:21
+[2m   Duration [22m 53.75s[2m (transform 3.44s, setup 98ms, import 4.58s, tests 96.03s, environment 987ms)[22m
+

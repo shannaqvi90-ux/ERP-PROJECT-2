@@ -1,0 +1,17 @@
+# w1-restricted-user-en 2026-12-09T19:39:36.121Z
+G U opened: http://localhost:20350/identity/users
+focus on arrival: Search by name, initials or e-mail
+list header text contains 100,0: true
+email: crit.clerk.v03e9@alnoor.example name: Crit Clerk V03e9
+read-only checked: true
+setup code shown: true
+restricted user signed in after choosing password
+New user buttons: 0
+Save buttons: 0 Reset: 0
+tabs offered: Details | What they can do
+restricted POST /api/identity/users: 403
+restricted POST /api/identity/roles: 403
+rows for search: 1
+effective view has View users: 1 Create users: 0
+history has Signed in: 1
+RESULT ok

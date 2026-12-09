@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "run_id": "restore-contact-20261209T212142-f1d0",
+  "instrument": 12,
+  "task": "restore-contact",
+  "task_title": "Restore an archived contact",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Restore the archived contact Shamma Waleed Al Romaithi to use.",
+  "done_when": "The back end holds the contact as active again.",
+  "started_at": "2026-12-09T21:21:42.896Z",
+  "finished_at": "2026-12-09T21:21:47.996Z",
+  "environment": {
+    "base_url": "http://localhost:20360",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v24.20.0"
+  },
+  "counts": {
+    "steps": 1,
+    "keystrokes": 0,
+    "clicks": 1,
+    "scrolls": 0,
+    "field_entries": 0,
+    "key_chords": 0,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 0.117,
+    "system_wait_seconds": 0.052,
+    "human_seconds": 2.65,
+    "human_plus_wait_seconds": 2.702,
+    "klm_operator_counts": {
+      "K": 0,
+      "P": 1,
+      "B": 2,
+      "H": 0,
+      "M": 1
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "Restore",
+      "keystrokes": 0,
+      "at": 0.027,
+      "took": 0.036,
+      "began": 0.001,
+      "screen": "/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "done",
+      "at": 0.063,
+      "seconds": 0.052
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "d7133dc4e8a452fc.jpg",
+      "at": 0,
+      "path": "../out/ours-health/blind/shots/d7133dc4e8a452fc.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "5a5bfb972fcb09e3.jpg",
+      "at": 0.117,
+      "path": "../out/ours-health/blind/shots/5a5bfb972fcb09e3.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "isActive": true
+    }
+  },
+  "path_notes": "Restore (the record header).",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/restore-contact.mjs",
+    "sha256": "348e840c138386e6ca2eb45ec99eee630ae9b097c8081f68c6105d625900d95b"
+  },
+  "task_notes": "Set-up puts the contact in the start state through the back end; clean-up makes it active again.",
+  "health_check": true,
+  "error": null,
+  "start_state": {
+    "kind": "record",
+    "opened_by_sign_in": "/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839",
+    "path": "/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839",
+    "query": "",
+    "fragment": "",
+    "fields": 26,
+    "filled": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "nameEn",
+        "password": false,
+        "value_length": 25,
+        "value": "Shamma Waleed Al Romaithi"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "nameAr",
+        "password": false,
+        "value_length": 16,
+        "value": "شمة وليد الرميثي"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "code",
+        "password": false,
+        "value_length": 9,
+        "value": "CT-000002"
+      },
+      {
+        "tag": "input",
+        "type": "email",
+        "name": "email",
+        "password": false,
+        "value_length": 37,
+        "value": "shamma.al.romaithi.73519@mail.example"
+      },
+      {
+        "tag": "input",
+        "type": "tel",
+        "name": "mobile",
+        "password": false,
+        "value_length": 16,
+        "value": "+971 54 427 3034"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "_r_k_",
+        "password": false,
+        "value_length": 20,
+        "value": "United Arab Emirates"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "defaultCurrency",
+        "password": false,
+        "value_length": 3,
+        "value": "AED"
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "creditLimitCurrency",
+        "password": false,
+        "value_length": 3,
+        "value": "AED"
+      }
+    ],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.01,
+      "verified": true
+    },
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.012,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "91d1d7e96af31692",
+    "elements": 1193
+  },
+  "screen_after_verify": {
+    "sha256": "91d1d7e96af31692",
+    "elements": 1193,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.002,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.01
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 1,
+    "read_both_times": 1,
+    "read_before": [
+      "GET /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839"
+    ],
+    "read_after": [
+      "GET /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839"
+    ],
+    "changed": [
+      "GET /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839"
+    ],
+    "changed_parts": {
+      "GET /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839": [
+        "isActive",
+        "updatedAt",
+        "version"
+      ]
+    },
+    "end_state": [
+      "GET /api/contacts/contacts/* [isActive]"
+    ],
+    "end_state_changed": {
+      "GET /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839": [
+        "isActive"
+      ]
+    },
+    "writes_sent": [
+      "POST /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839/restore"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839/restore",
+        "at": 0.06173150799999712,
+        "by_step": 1,
+        "browser_record": {
+          "caused": true,
+          "by_step": 1,
+          "chain_seconds": 0.002,
+          "chain": [
+            "input of step 1"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 7,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 0.105,
+      "by_step": 1,
+      "chain": [
+        "a task the page's own task posted",
+        "the answer to GET /api/audit/records/01a25cab-5718-726b-b581-e80a5e301839 after 0.017 s",
+        "a task the page's own task posted",
+        "a task the page's own task posted"
+      ]
+    }
+  },
+  "set_up_writes": [
+    "fetch POST /api/contacts/contacts/01a25cab-5718-726b-b581-e80a5e301839/archive"
+  ]
+}

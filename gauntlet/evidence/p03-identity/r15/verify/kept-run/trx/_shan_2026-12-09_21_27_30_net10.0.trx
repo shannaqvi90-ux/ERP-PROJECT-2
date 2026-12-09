@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7e4a1b9b-c7db-4d73-8a48-6581403bf985" name="@shan 2026-12-09 21:27:30" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T21:27:30.8641228+00:00" queuing="2026-12-09T21:27:30.8641228+00:00" start="2026-12-09T21:23:46.0069808+00:00" finish="2026-12-09T21:27:39.4264082+00:00" />
+  <TestSettings name="default" id="8700e701-e74f-47a5-95b4-857fb2f076b7">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_21_27_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c86e0aac-f619-4971-91fa-5050e52b9096" testId="5a91a9df-5445-e6c8-4441-31d2f1d872ec" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.The_whole_list_of_100000_users_exports_as_csv_and_xlsx_every_row" computerName="shan" duration="00:00:01.7849693" startTime="2026-12-09T21:27:36.7267472+00:00" endTime="2026-12-09T21:27:38.5117935+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c86e0aac-f619-4971-91fa-5050e52b9096">
+      <Output>
+        <StdOut>CSV 5,252,293 bytes in 0.8 s; XLSX 1,899,441 bytes in 0.8 s</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ed9544cb-f809-44af-882c-4842727c7b2c" testId="f16d5393-2ec2-1b63-6e09-5c7653db37de" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.Sorted_filtered_grouped_and_deep_keyset_pages_stay_within_budget" computerName="shan" duration="00:00:01.7589752" startTime="2026-12-09T21:27:34.9666216+00:00" endTime="2026-12-09T21:27:36.7256655+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed9544cb-f809-44af-882c-4842727c7b2c">
+      <Output>
+        <StdOut>/api/identity/users?take=100: median 12 ms, slowest 13 ms
+/api/identity/users?take=100&amp;sort=displayName: median 12 ms, slowest 17 ms
+/api/identity/users?take=100&amp;sort=-lastSignInAt: median 13 ms, slowest 15 ms
+/api/identity/users?take=100&amp;sort=email: median 12 ms, slowest 13 ms
+/api/identity/users?take=100&amp;filter=language%20eq%20%27ar%27%20and%20isActive%20eq%20true: median 13 ms, slowest 14 ms
+/api/identity/users?take=1&amp;groupBy=language: median 22 ms, slowest 25 ms
+/api/identity/users?take=100&amp;search=al: median 49 ms, slowest 50 ms
+keyset page 31 by name: median 13 ms, slowest 14 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e2970c2b-9b8a-470a-943c-4ec41475cc9e" testId="bf808073-9c77-3005-ebef-b302f5ff55c7" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_name_written_in_Arabic_in_well_under_a_second" computerName="shan" duration="00:00:00.9672934" startTime="2026-12-09T21:27:33.8240874+00:00" endTime="2026-12-09T21:27:34.7914298+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2970c2b-9b8a-470a-943c-4ec41475cc9e">
+      <Output>
+        <StdOut>/api/identity/users?search=%D8%B4%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 53 ms, slowest 55 ms
+/api/identity/users?search=%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A%20%D8%B4%D9%85%D8%A9%20%D9%88%D9%84%D9%8A%D8%AF: median 45 ms, slowest 45 ms
+/api/identity/users?search=romaithi%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 14 ms, slowest 15 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7bea1b7d-64e9-4c32-8909-b41992b7e184" testId="27c91cb2-4ea8-a1da-31b1-4a78214ba052" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_Arabic_name_in_well_under_a_second" computerName="shan" duration="00:00:04.4274483" startTime="2026-12-09T21:27:29.3954641+00:00" endTime="2026-12-09T21:27:33.8231399+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bea1b7d-64e9-4c32-8909-b41992b7e184">
+      <Output>
+        <StdOut>/api/identity/users?search=%D8%B4%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 55 ms, slowest 71 ms
+/api/identity/users?search=%D8%B4%D9%85%D9%87%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 53 ms, slowest 56 ms
+/api/identity/users?search=%D8%B4%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%89: median 50 ms, slowest 71 ms
+/api/identity/users?search=%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A%20%D8%B4%D9%85%D9%91%D8%A9: median 59 ms, slowest 62 ms
+/api/identity/users?search=%D9%88%D9%84%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 55 ms, slowest 58 ms
+/api/identity/users?search=shamma%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D9%8A: median 20 ms, slowest 22 ms
+/api/identity/users?search=%D9%81%D8%A7%D8%B7%D9%85%D9%87 (1008 rows): median 59 ms, slowest 63 ms
+/api/identity/users?search=%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D9%8A (100 rows): median 62 ms, slowest 65 ms
+/api/identity/users?search=%D8%B4%D9%85%D8%A9 (1044 rows): median 46 ms, slowest 61 ms
+/api/identity/users?search=%D8%A7 (20168 rows): median 60 ms, slowest 62 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ad947839-483b-4403-a283-5e3e7741980e" testId="231f7fa3-123c-eea6-0160-52102ec48175" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_in_well_under_a_second" computerName="shan" duration="00:00:00.4614334" startTime="2026-12-09T21:27:38.5130142+00:00" endTime="2026-12-09T21:27:38.9745201+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad947839-483b-4403-a283-5e3e7741980e">
+      <Output>
+        <StdOut>/api/identity/users?search=shamma%20romaithi: median 9 ms, slowest 9 ms
+/api/identity/users?search=Romaithi: median 8 ms, slowest 8 ms
+/api/identity/users?search=SHAMMA%20WALEED: median 8 ms, slowest 8 ms
+/api/identity/users?search=shamma.romaithi%40: median 11 ms, slowest 12 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="52ab8fe8-9f49-42c3-b74d-a498f30ff859" testId="e4e1498c-9bf0-deb8-bd24-2b450241c904" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_initials_of_the_name_within_the_budget" computerName="shan" duration="00:00:00.1740061" startTime="2026-12-09T21:27:34.7921099+00:00" endTime="2026-12-09T21:27:34.9661850+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="52ab8fe8-9f49-42c3-b74d-a498f30ff859">
+      <Output>
+        <StdOut>/api/identity/users?take=200&amp;search=swar: median 12 ms, slowest 13 ms; 1 matches</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bcd5096e-2b84-4fe2-b88c-22cfdcf77d37" testId="22fdb0e0-a5be-80e9-edf3-f9720e3e96c3" testName="Erp.Modules.Identity.Tests.UsersListVolumeTests.Word_search_is_served_by_the_trigram_index_not_a_table_scan" computerName="shan" duration="00:00:00.0291540" startTime="2026-12-09T21:27:29.3554244+00:00" endTime="2026-12-09T21:27:29.3899123+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcd5096e-2b84-4fe2-b88c-22cfdcf77d37" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.Sorted_filtered_grouped_and_deep_keyset_pages_stay_within_budget" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="f16d5393-2ec2-1b63-6e09-5c7653db37de">
+      <Execution id="ed9544cb-f809-44af-882c-4842727c7b2c" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="Sorted_filtered_grouped_and_deep_keyset_pages_stay_within_budget" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_initials_of_the_name_within_the_budget" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="e4e1498c-9bf0-deb8-bd24-2b450241c904">
+      <Execution id="52ab8fe8-9f49-42c3-b74d-a498f30ff859" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="One_user_is_found_among_100000_by_the_initials_of_the_name_within_the_budget" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.The_whole_list_of_100000_users_exports_as_csv_and_xlsx_every_row" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="5a91a9df-5445-e6c8-4441-31d2f1d872ec">
+      <Execution id="c86e0aac-f619-4971-91fa-5050e52b9096" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="The_whole_list_of_100000_users_exports_as_csv_and_xlsx_every_row" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_in_well_under_a_second" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="231f7fa3-123c-eea6-0160-52102ec48175">
+      <Execution id="ad947839-483b-4403-a283-5e3e7741980e" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="One_user_is_found_among_100000_in_well_under_a_second" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.Word_search_is_served_by_the_trigram_index_not_a_table_scan" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="22fdb0e0-a5be-80e9-edf3-f9720e3e96c3">
+      <Execution id="bcd5096e-2b84-4fe2-b88c-22cfdcf77d37" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="Word_search_is_served_by_the_trigram_index_not_a_table_scan" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_Arabic_name_in_well_under_a_second" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="27c91cb2-4ea8-a1da-31b1-4a78214ba052">
+      <Execution id="7bea1b7d-64e9-4c32-8909-b41992b7e184" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="One_user_is_found_among_100000_by_the_Arabic_name_in_well_under_a_second" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_name_written_in_Arabic_in_well_under_a_second" storage="/work/tests/erp.modules.identity.tests/bin/release/net10.0/erp.modules.identity.tests.dll" id="bf808073-9c77-3005-ebef-b302f5ff55c7">
+      <Execution id="e2970c2b-9b8a-470a-943c-4ec41475cc9e" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Identity.Tests/bin/Release/net10.0/Erp.Modules.Identity.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Identity.Tests.UsersListVolumeTests" name="One_user_is_found_among_100000_by_the_name_written_in_Arabic_in_well_under_a_second" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5a91a9df-5445-e6c8-4441-31d2f1d872ec" executionId="c86e0aac-f619-4971-91fa-5050e52b9096" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f16d5393-2ec2-1b63-6e09-5c7653db37de" executionId="ed9544cb-f809-44af-882c-4842727c7b2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf808073-9c77-3005-ebef-b302f5ff55c7" executionId="e2970c2b-9b8a-470a-943c-4ec41475cc9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27c91cb2-4ea8-a1da-31b1-4a78214ba052" executionId="7bea1b7d-64e9-4c32-8909-b41992b7e184" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="231f7fa3-123c-eea6-0160-52102ec48175" executionId="ad947839-483b-4403-a283-5e3e7741980e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4e1498c-9bf0-deb8-bd24-2b450241c904" executionId="52ab8fe8-9f49-42c3-b74d-a498f30ff859" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22fdb0e0-a5be-80e9-edf3-f9720e3e96c3" executionId="bcd5096e-2b84-4fe2-b88c-22cfdcf77d37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Modules.Identity.Tests
+[xUnit.net 00:00:00.36]   Discovered:  Erp.Modules.Identity.Tests
+[xUnit.net 00:00:00.47]   Starting:    Erp.Modules.Identity.Tests
+[xUnit.net 00:03:53.06]   Finished:    Erp.Modules.Identity.Tests (ID = 'c22946a00a079b5bd17fa697d59967873c784c899ebaee038a5706484c46b106')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

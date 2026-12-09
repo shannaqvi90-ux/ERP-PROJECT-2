@@ -1,0 +1,1644 @@
+{
+  "schema": 1,
+  "run_id": "create-restricted-user-20261209T194655-e1a9",
+  "instrument": 12,
+  "task": "create-restricted-user",
+  "task_title": "Create a user with a restricted role",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Create the user \"Hessa Clerk\", sign-in hessa.clerk@demo-trading.example, who may view and create contacts and do nothing else: no purchasing, accounting, settings or user administration.",
+  "done_when": "The user is saved; the back end confirms the user exists, can create contacts and holds no administration, purchasing or accounting rights.",
+  "started_at": "2026-12-09T19:46:55.461Z",
+  "finished_at": "2026-12-09T19:48:37.004Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 10,
+    "keystrokes": 46,
+    "clicks": 2,
+    "scrolls": 0,
+    "field_entries": 3,
+    "key_chords": 5,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 6.661,
+    "system_wait_seconds": 5.917,
+    "human_seconds": 30.05,
+    "human_plus_wait_seconds": 35.967,
+    "klm_operator_counts": {
+      "K": 60,
+      "P": 2,
+      "B": 4,
+      "H": 3,
+      "M": 7
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "key",
+      "label": "command palette",
+      "keystrokes": 2,
+      "at": 0.001,
+      "took": 0.024,
+      "chord": "Control+k",
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "type",
+      "label": "menu search /users",
+      "keystrokes": 6,
+      "at": 0.14,
+      "took": 0.028,
+      "text": "/users",
+      "same_field": false,
+      "screen": "/odoo/discuss",
+      "chain": true
+    },
+    {
+      "n": 3,
+      "kind": "key",
+      "label": "open Settings / Users & Companies / Users",
+      "keystrokes": 1,
+      "at": 0.241,
+      "took": 0.01,
+      "chord": "Enter",
+      "screen": "/odoo/discuss",
+      "chain": true
+    },
+    {
+      "n": 4,
+      "kind": "key",
+      "label": "New (hotkey)",
+      "keystrokes": 2,
+      "at": 0.655,
+      "took": 0.023,
+      "chord": "Alt+c",
+      "screen": "/odoo/users",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "type",
+      "label": "name",
+      "keystrokes": 13,
+      "at": 1.131,
+      "took": 0.054,
+      "text": "Hessa Clerk",
+      "same_field": false,
+      "screen": "/odoo/users/new",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "key",
+      "label": "next field (login)",
+      "keystrokes": 1,
+      "at": 1.186,
+      "took": 0.018,
+      "chord": "Tab",
+      "screen": "/odoo/users/new",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "type",
+      "label": "login",
+      "keystrokes": 33,
+      "at": 1.211,
+      "took": 0.134,
+      "text": "hessa.clerk@demo-trading.example",
+      "same_field": false,
+      "screen": "/odoo/users/new",
+      "chain": true
+    },
+    {
+      "n": 8,
+      "kind": "click",
+      "label": "Contact privilege",
+      "keystrokes": 0,
+      "at": 1.399,
+      "took": 0.078,
+      "began": 1.35,
+      "screen": "/odoo/users/new",
+      "chain": false
+    },
+    {
+      "n": 9,
+      "kind": "click",
+      "label": "Creation",
+      "keystrokes": 0,
+      "at": 1.514,
+      "took": 0.051,
+      "began": 1.478,
+      "screen": "/odoo/users/new",
+      "chain": false
+    },
+    {
+      "n": 10,
+      "kind": "key",
+      "label": "Save (hotkey)",
+      "keystrokes": 2,
+      "at": 1.772,
+      "took": 0.01,
+      "chord": "Alt+s",
+      "screen": "/odoo/users/new",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "palette open",
+      "at": 0.026,
+      "seconds": 0.113
+    },
+    {
+      "label": "menu found",
+      "at": 0.172,
+      "seconds": 0.069
+    },
+    {
+      "label": "Settings / Users & Companies / Users loaded",
+      "at": 0.252,
+      "seconds": 0.185
+    },
+    {
+      "label": "user list",
+      "at": 0.437,
+      "seconds": 0.216
+    },
+    {
+      "label": "new user form, name focused",
+      "at": 0.678,
+      "seconds": 0.453
+    },
+    {
+      "label": "login focused",
+      "at": 1.204,
+      "seconds": 0.006
+    },
+    {
+      "label": "saved",
+      "at": 1.783,
+      "seconds": 4.874
+    },
+    {
+      "label": "record has an id",
+      "at": 6.658,
+      "seconds": 0.001
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "fd388cac346eed94.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p03-identity/r15/compare/blind/shots/fd388cac346eed94.jpg"
+    },
+    {
+      "moment": "user filled in",
+      "file": "29f5b65aac969a08.jpg",
+      "at": 1.566,
+      "path": "../../evidence-staging/p03-identity/r15/compare/blind/shots/29f5b65aac969a08.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "372c44c21cf1f5d9.jpg",
+      "at": 6.661,
+      "path": "../../evidence-staging/p03-identity/r15/compare/blind/shots/372c44c21cf1f5d9.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "url": "http://localhost:8069/odoo/users/100288",
+      "role": "regular_user",
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "path_notes": "keyboard: Apps menu > Settings > Manage Users > Alt+C (New; name focused) > name > Tab > login > Contact: Creation (two clicks) > Alt+S (Save) | pointer: Apps menu > Settings > Manage Users > New > name (focused) > click Login > login > Contact: Creation (two clicks) > Save | palette: Ctrl+K > \"/users\" > Enter > Alt+C (New; name focused) > name > Tab > login > Contact: Creation (two clicks) > Alt+S (Save)",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/create-restricted-user.mjs",
+    "sha256": "c01052ad1d66c1612fc14944cfabb2dc1aa151c5ac5cae3140f46aaca952eb5e"
+  },
+  "task_notes": "Fixed values so keystroke counts are comparable run to run; set-up removes any earlier copy of the user.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 10,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.095,
+      "verified": true
+    },
+    {
+      "requests": 10,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.086,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 2,
+    "first": [
+      "GET /web/image/res.users/100288/avatar_128 (image)",
+      "POST /mail/store (xhr)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "9e6577eebb74528b",
+    "elements": 364
+  },
+  "screen_after_verify": {
+    "sha256": "9e6577eebb74528b",
+    "elements": 364,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.003,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.017
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 9,
+    "read_both_times": 1,
+    "read_before": [
+      "POST /web/dataset/call_kw/res.users/search_read"
+    ],
+    "read_after": [
+      "POST /web/dataset/call_kw/res.users/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read",
+      "POST /web/dataset/call_kw/ir.model.data/search_read"
+    ],
+    "changed": [
+      "POST /web/dataset/call_kw/res.users/search_read"
+    ],
+    "changed_parts": {
+      "POST /web/dataset/call_kw/res.users/search_read": [
+        "result.0.id",
+        "result.0.name",
+        "result.0.all_group_ids.0",
+        "result.0.all_group_ids.1",
+        "result.0.all_group_ids.2",
+        "result.0.all_group_ids.3",
+        "result.0.all_group_ids.4",
+        "result.0.all_group_ids.5"
+      ]
+    },
+    "gained_entered_value": [
+      "POST /web/dataset/call_kw/res.users/search_read"
+    ],
+    "end_state": [
+      "POST /web/dataset/call_kw/res.users/search_read [result.name]"
+    ],
+    "end_state_changed": {
+      "POST /web/dataset/call_kw/res.users/search_read": [
+        "result.0.name"
+      ]
+    },
+    "end_state_gained": [
+      "Hessa Clerk"
+    ],
+    "writes_sent": [
+      "POST /discuss/search",
+      "POST /web/dataset/call_kw/res.users/web_save"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /discuss/search",
+        "at": 0.03647841000003973,
+        "by_step": 1,
+        "browser_record": {
+          "caused": true,
+          "by_step": 1,
+          "chain_seconds": 0.029,
+          "chain": [
+            "input of step 1",
+            "a timer of 0.001 s",
+            "the answer to POST /mail/store after 0.01 s"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/res.users/web_save",
+        "at": 1.797709440000006,
+        "by_step": 10,
+        "browser_record": {
+          "caused": true,
+          "by_step": 10,
+          "chain_seconds": 0.019,
+          "chain": [
+            "input of step 10",
+            "a timer of 0 s"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 159,
+    "not_caused": 4,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.137,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.181,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.264,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 1.129,
+        "event": "LayoutInvalidationTracking",
+        "why": "it followed the answer to GET image/png;base64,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, which no step caused: the document image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23f8f9fa'/%3e%3c/svg%3e it loaded, whose navigation started before the clock (or no page task started it)",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 6.667,
+      "by_step": 10,
+      "chain": [
+        "the answer to POST /web/dataset/call_kw/res.users/web_save after 4.825 s",
+        "an animation frame",
+        "the answer to GET /web/image/res.users/100288/avatar_128 after 0.021 s",
+        "a task the page's own task posted"
+      ]
+    }
+  },
+  "set_up_writes": [],
+  "screenshots_path": "palette",
+  "best_path_per_metric": {
+    "steps": "keyboard",
+    "keystrokes": "pointer",
+    "machine_seconds": "palette",
+    "human_seconds": "palette",
+    "human_plus_wait_seconds": "palette"
+  },
+  "variants": [
+    {
+      "id": "keyboard",
+      "path": "Apps menu > Settings > Manage Users > Alt+C (New; name focused) > name > Tab > login > Contact: Creation (two clicks) > Alt+S (Save)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 10,
+        "keystrokes": 51,
+        "clicks": 5,
+        "scrolls": 0,
+        "field_entries": 2,
+        "key_chords": 3,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 7.631,
+        "system_wait_seconds": 6.63,
+        "human_seconds": 34.13,
+        "human_plus_wait_seconds": 40.76,
+        "klm_operator_counts": {
+          "K": 51,
+          "P": 5,
+          "B": 10,
+          "H": 3,
+          "M": 9
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.039,
+          "took": 0.053,
+          "began": 0.002,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Settings app",
+          "keystrokes": 0,
+          "at": 0.152,
+          "took": 0.04,
+          "began": 0.093,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "click",
+          "label": "Manage Users",
+          "keystrokes": 0,
+          "at": 0.586,
+          "took": 0.079,
+          "began": 0.532,
+          "screen": "/odoo/settings",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "key",
+          "label": "New (hotkey)",
+          "keystrokes": 2,
+          "at": 1.119,
+          "took": 0.026,
+          "chord": "Alt+c",
+          "screen": "/odoo/settings/695/users",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 13,
+          "at": 1.622,
+          "took": 0.048,
+          "text": "Hessa Clerk",
+          "same_field": false,
+          "screen": "/odoo/settings/695/users/new",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "key",
+          "label": "next field (login)",
+          "keystrokes": 1,
+          "at": 1.671,
+          "took": 0.011,
+          "chord": "Tab",
+          "screen": "/odoo/settings/695/users/new",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "type",
+          "label": "login",
+          "keystrokes": 33,
+          "at": 1.694,
+          "took": 0.111,
+          "text": "hessa.clerk@demo-trading.example",
+          "same_field": false,
+          "screen": "/odoo/settings/695/users/new",
+          "chain": true
+        },
+        {
+          "n": 8,
+          "kind": "click",
+          "label": "Contact privilege",
+          "keystrokes": 0,
+          "at": 1.87,
+          "took": 0.064,
+          "began": 1.811,
+          "screen": "/odoo/settings/695/users/new",
+          "chain": false
+        },
+        {
+          "n": 9,
+          "kind": "click",
+          "label": "Creation",
+          "keystrokes": 0,
+          "at": 1.971,
+          "took": 0.066,
+          "began": 1.934,
+          "screen": "/odoo/settings/695/users/new",
+          "chain": false
+        },
+        {
+          "n": 10,
+          "kind": "key",
+          "label": "Save (hotkey)",
+          "keystrokes": 2,
+          "at": 2.261,
+          "took": 0.012,
+          "chord": "Alt+s",
+          "screen": "/odoo/settings/695/users/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Settings loaded",
+          "at": 0.193,
+          "seconds": 0.337
+        },
+        {
+          "label": "user list",
+          "at": 0.666,
+          "seconds": 0.453
+        },
+        {
+          "label": "new user form, name focused",
+          "at": 1.146,
+          "seconds": 0.475
+        },
+        {
+          "label": "login focused",
+          "at": 1.682,
+          "seconds": 0.011
+        },
+        {
+          "label": "saved",
+          "at": 2.273,
+          "seconds": 5.353
+        },
+        {
+          "label": "record has an id",
+          "at": 7.628,
+          "seconds": 0.001
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "http://localhost:8069/odoo/settings/695/users/100286",
+          "role": "regular_user",
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.09,
+          "verified": true
+        },
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.004,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.088,
+          "verified": true,
+          "gap_seconds": 1.1
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "5ab07de62a1504a3",
+        "elements": 401
+      },
+      "screen_after_verify": {
+        "sha256": "5ab07de62a1504a3",
+        "elements": 401,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.002,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.018
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 9,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.users/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.id",
+            "result.0.name",
+            "result.0.all_group_ids.0",
+            "result.0.all_group_ids.1",
+            "result.0.all_group_ids.2",
+            "result.0.all_group_ids.3",
+            "result.0.all_group_ids.4",
+            "result.0.all_group_ids.5"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.users/search_read [result.name]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.name"
+          ]
+        },
+        "end_state_gained": [
+          "Hessa Clerk"
+        ],
+        "writes_sent": [
+          "POST /base_setup/data",
+          "POST /web/dataset/call_kw/ir.http/lazy_session_info",
+          "POST /web/dataset/call_kw/res.config.settings/web_save",
+          "POST /web/dataset/call_kw/res.users/web_save"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /base_setup/data",
+            "at": 0.45021808599994984,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.224,
+              "chain": [
+                "input of step 2",
+                "an animation frame",
+                "an animation frame",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/get_views after 0.039 s",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/onchange after 0.057 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/ir.http/lazy_session_info",
+            "at": 0.4502862979999627,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.266,
+              "chain": [
+                "input of step 2",
+                "an animation frame",
+                "an animation frame",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/get_views after 0.039 s",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/onchange after 0.057 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.config.settings/web_save",
+            "at": 0.6555779639999965,
+            "by_step": 3,
+            "browser_record": {
+              "caused": true,
+              "by_step": 3,
+              "chain_seconds": 0.012,
+              "chain": [
+                "input of step 3"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.users/web_save",
+            "at": 2.283893403999973,
+            "by_step": 10,
+            "browser_record": {
+              "caused": true,
+              "by_step": 10,
+              "chain_seconds": 0.018,
+              "chain": [
+                "input of step 10",
+                "a timer of 0 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 174,
+        "not_caused": 7,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.576,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.655,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 0.734,
+            "event": "ParseHTML",
+            "why": "the document /odoo/settings, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 1.623,
+            "event": "ParseHTML",
+            "why": "the document /odoo/settings/695/users/new, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 7.379,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 7.407,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 7.502,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 7.514,
+          "by_step": 10,
+          "chain": [
+            "an animation frame",
+            "an animation frame",
+            "a task the page's own task posted",
+            "a task that followed at once (a message or an observer)"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "pointer",
+      "path": "Apps menu > Settings > Manage Users > New > name (focused) > click Login > login > Contact: Creation (two clicks) > Save",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 10,
+        "keystrokes": 46,
+        "clicks": 8,
+        "scrolls": 0,
+        "field_entries": 2,
+        "key_chords": 0,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 9.934,
+        "system_wait_seconds": 6.56,
+        "human_seconds": 37.03,
+        "human_plus_wait_seconds": 43.59,
+        "klm_operator_counts": {
+          "K": 46,
+          "P": 8,
+          "B": 16,
+          "H": 4,
+          "M": 9
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "click",
+          "label": "apps menu",
+          "keystrokes": 0,
+          "at": 0.035,
+          "took": 0.064,
+          "began": 0.001,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "click",
+          "label": "Settings app",
+          "keystrokes": 0,
+          "at": 0.152,
+          "took": 0.051,
+          "began": 0.101,
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 3,
+          "kind": "click",
+          "label": "Manage Users",
+          "keystrokes": 0,
+          "at": 0.601,
+          "took": 0.067,
+          "began": 0.543,
+          "screen": "/odoo/settings",
+          "chain": false
+        },
+        {
+          "n": 4,
+          "kind": "click",
+          "label": "New",
+          "keystrokes": 0,
+          "at": 1.253,
+          "took": 0.102,
+          "began": 1.193,
+          "screen": "/odoo/settings/696/users",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 13,
+          "at": 3.712,
+          "took": 0.045,
+          "text": "Hessa Clerk",
+          "same_field": false,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "click",
+          "label": "focus login",
+          "keystrokes": 0,
+          "at": 3.801,
+          "took": 0.061,
+          "began": 3.758,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "type",
+          "label": "login",
+          "keystrokes": 33,
+          "at": 3.882,
+          "took": 0.1,
+          "text": "hessa.clerk@demo-trading.example",
+          "same_field": true,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": true
+        },
+        {
+          "n": 8,
+          "kind": "click",
+          "label": "Contact privilege",
+          "keystrokes": 0,
+          "at": 4.033,
+          "took": 0.077,
+          "began": 3.988,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": false
+        },
+        {
+          "n": 9,
+          "kind": "click",
+          "label": "Creation",
+          "keystrokes": 0,
+          "at": 4.15,
+          "took": 0.047,
+          "began": 4.111,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": false
+        },
+        {
+          "n": 10,
+          "kind": "click",
+          "label": "Save",
+          "keystrokes": 0,
+          "at": 4.501,
+          "took": 0.062,
+          "began": 4.457,
+          "screen": "/odoo/settings/696/users/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "Settings loaded",
+          "at": 0.205,
+          "seconds": 0.337
+        },
+        {
+          "label": "user list",
+          "at": 0.668,
+          "seconds": 0.524
+        },
+        {
+          "label": "new user form, name focused",
+          "at": 1.355,
+          "seconds": 0.355
+        },
+        {
+          "label": "saved",
+          "at": 4.564,
+          "seconds": 5.334
+        },
+        {
+          "label": "record has an id",
+          "at": 9.899,
+          "seconds": 0.01
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "http://localhost:8069/odoo/settings/696/users/100287",
+          "role": "regular_user",
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.075,
+          "verified": true
+        },
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.003,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.082,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 1,
+      "requests_in_flight_at_clock": {
+        "count": 0,
+        "first": []
+      },
+      "screen_at_clock": {
+        "sha256": "7ae783beff3d6acd",
+        "elements": 401
+      },
+      "screen_after_verify": {
+        "sha256": "7ae783beff3d6acd",
+        "elements": 401,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.002,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.02
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 9,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.users/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.id",
+            "result.0.name",
+            "result.0.all_group_ids.0",
+            "result.0.all_group_ids.1",
+            "result.0.all_group_ids.2",
+            "result.0.all_group_ids.3",
+            "result.0.all_group_ids.4",
+            "result.0.all_group_ids.5"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.users/search_read [result.name]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.name"
+          ]
+        },
+        "end_state_gained": [
+          "Hessa Clerk"
+        ],
+        "writes_sent": [
+          "POST /base_setup/data",
+          "POST /web/dataset/call_kw/ir.http/lazy_session_info",
+          "POST /web/dataset/call_kw/res.config.settings/web_save",
+          "POST /web/dataset/call_kw/res.users/web_save"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /base_setup/data",
+            "at": 0.47097928400000094,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.232,
+              "chain": [
+                "input of step 2",
+                "an animation frame",
+                "an animation frame",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/get_views after 0.048 s",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/onchange after 0.056 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/ir.http/lazy_session_info",
+            "at": 0.4710715429999982,
+            "by_step": 2,
+            "browser_record": {
+              "caused": true,
+              "by_step": 2,
+              "chain_seconds": 0.271,
+              "chain": [
+                "input of step 2",
+                "an animation frame",
+                "an animation frame",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/get_views after 0.048 s",
+                "the answer to POST /web/dataset/call_kw/res.config.settings/onchange after 0.056 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.config.settings/web_save",
+            "at": 0.6621570439999923,
+            "by_step": 3,
+            "browser_record": {
+              "caused": true,
+              "by_step": 3,
+              "chain_seconds": 0.009,
+              "chain": [
+                "input of step 3"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.users/web_save",
+            "at": 4.558653688999999,
+            "by_step": 10,
+            "browser_record": {
+              "caused": true,
+              "by_step": 10,
+              "chain_seconds": 0.008,
+              "chain": [
+                "input of step 10"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 186,
+        "not_caused": 13,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.572,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.589,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          },
+          {
+            "at": 0.661,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 0.753,
+            "event": "ParseHTML",
+            "why": "the document /odoo/settings, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 1.181,
+            "event": "ScheduleStyleInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 1.713,
+            "event": "ParseHTML",
+            "why": "the document /odoo/settings/696/users/new, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 3.839,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a \"transitionrun\" event (an animation, a transition or media playing fired it): when it came is set by its duration, not by the person",
+            "chain": []
+          },
+          {
+            "at": 4.522,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin (a message, an observer) after a page task no step caused: a timer armed before the clock started",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 9.97,
+          "by_step": 10,
+          "chain": [
+            "the answer to POST /mail/store after 0.08 s",
+            "an animation frame",
+            "an animation frame",
+            "the answer to GET /web/image/res.partner/3/avatar_128 after 0.018 s"
+          ]
+        }
+      },
+      "set_up_writes": []
+    },
+    {
+      "id": "palette",
+      "path": "Ctrl+K > \"/users\" > Enter > Alt+C (New; name focused) > name > Tab > login > Contact: Creation (two clicks) > Alt+S (Save)",
+      "status": "verified",
+      "error": null,
+      "counts": {
+        "steps": 10,
+        "keystrokes": 60,
+        "clicks": 2,
+        "scrolls": 0,
+        "field_entries": 3,
+        "key_chords": 5,
+        "file_picks": 0,
+        "requests": 0,
+        "device_confirmations": 0,
+        "machine_seconds": 6.661,
+        "system_wait_seconds": 5.917,
+        "human_seconds": 30.05,
+        "human_plus_wait_seconds": 35.967,
+        "klm_operator_counts": {
+          "K": 60,
+          "P": 2,
+          "B": 4,
+          "H": 3,
+          "M": 7
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "kind": "key",
+          "label": "command palette",
+          "keystrokes": 2,
+          "at": 0.001,
+          "took": 0.024,
+          "chord": "Control+k",
+          "screen": "/odoo/discuss",
+          "chain": false
+        },
+        {
+          "n": 2,
+          "kind": "type",
+          "label": "menu search /users",
+          "keystrokes": 6,
+          "at": 0.14,
+          "took": 0.028,
+          "text": "/users",
+          "same_field": false,
+          "screen": "/odoo/discuss",
+          "chain": true
+        },
+        {
+          "n": 3,
+          "kind": "key",
+          "label": "open Settings / Users & Companies / Users",
+          "keystrokes": 1,
+          "at": 0.241,
+          "took": 0.01,
+          "chord": "Enter",
+          "screen": "/odoo/discuss",
+          "chain": true
+        },
+        {
+          "n": 4,
+          "kind": "key",
+          "label": "New (hotkey)",
+          "keystrokes": 2,
+          "at": 0.655,
+          "took": 0.023,
+          "chord": "Alt+c",
+          "screen": "/odoo/users",
+          "chain": false
+        },
+        {
+          "n": 5,
+          "kind": "type",
+          "label": "name",
+          "keystrokes": 13,
+          "at": 1.131,
+          "took": 0.054,
+          "text": "Hessa Clerk",
+          "same_field": false,
+          "screen": "/odoo/users/new",
+          "chain": false
+        },
+        {
+          "n": 6,
+          "kind": "key",
+          "label": "next field (login)",
+          "keystrokes": 1,
+          "at": 1.186,
+          "took": 0.018,
+          "chord": "Tab",
+          "screen": "/odoo/users/new",
+          "chain": false
+        },
+        {
+          "n": 7,
+          "kind": "type",
+          "label": "login",
+          "keystrokes": 33,
+          "at": 1.211,
+          "took": 0.134,
+          "text": "hessa.clerk@demo-trading.example",
+          "same_field": false,
+          "screen": "/odoo/users/new",
+          "chain": true
+        },
+        {
+          "n": 8,
+          "kind": "click",
+          "label": "Contact privilege",
+          "keystrokes": 0,
+          "at": 1.399,
+          "took": 0.078,
+          "began": 1.35,
+          "screen": "/odoo/users/new",
+          "chain": false
+        },
+        {
+          "n": 9,
+          "kind": "click",
+          "label": "Creation",
+          "keystrokes": 0,
+          "at": 1.514,
+          "took": 0.051,
+          "began": 1.478,
+          "screen": "/odoo/users/new",
+          "chain": false
+        },
+        {
+          "n": 10,
+          "kind": "key",
+          "label": "Save (hotkey)",
+          "keystrokes": 2,
+          "at": 1.772,
+          "took": 0.01,
+          "chord": "Alt+s",
+          "screen": "/odoo/users/new",
+          "chain": false
+        }
+      ],
+      "waits": [
+        {
+          "label": "palette open",
+          "at": 0.026,
+          "seconds": 0.113
+        },
+        {
+          "label": "menu found",
+          "at": 0.172,
+          "seconds": 0.069
+        },
+        {
+          "label": "Settings / Users & Companies / Users loaded",
+          "at": 0.252,
+          "seconds": 0.185
+        },
+        {
+          "label": "user list",
+          "at": 0.437,
+          "seconds": 0.216
+        },
+        {
+          "label": "new user form, name focused",
+          "at": 0.678,
+          "seconds": 0.453
+        },
+        {
+          "label": "login focused",
+          "at": 1.204,
+          "seconds": 0.006
+        },
+        {
+          "label": "saved",
+          "at": 1.783,
+          "seconds": 4.874
+        },
+        {
+          "label": "record has an id",
+          "at": 6.658,
+          "seconds": 0.001
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "details": {
+          "url": "http://localhost:8069/odoo/users/100288",
+          "role": "regular_user",
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "start_state": {
+        "kind": "home",
+        "path": "/odoo/discuss",
+        "query": "",
+        "fragment": "",
+        "fields": 1,
+        "filled": [],
+        "focused": null,
+        "set_up_contexts_closed": 0
+      },
+      "verify_passes": [
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.095,
+          "verified": true
+        },
+        {
+          "requests": 10,
+          "longest_pause_seconds": 0.002,
+          "repeated_reads": [],
+          "paced_seconds": 0,
+          "seconds": 0.086,
+          "verified": true,
+          "gap_seconds": 1.101
+        }
+      ],
+      "requests_after_clock": 0,
+      "requests_in_flight_at_clock": {
+        "count": 2,
+        "first": [
+          "GET /web/image/res.users/100288/avatar_128 (image)",
+          "POST /mail/store (xhr)"
+        ]
+      },
+      "screen_at_clock": {
+        "sha256": "9e6577eebb74528b",
+        "elements": 364
+      },
+      "screen_after_verify": {
+        "sha256": "9e6577eebb74528b",
+        "elements": 364,
+        "unchanged": true
+      },
+      "verify_before": {
+        "verified": false,
+        "error": null,
+        "back_end_reads": 1,
+        "requests": 2,
+        "longest_pause_seconds": 0.003,
+        "repeated_reads": [],
+        "paced_seconds": 0,
+        "seconds": 0.017
+      },
+      "set_up_writes_waited": 0,
+      "saved_state": {
+        "reads_before": 1,
+        "reads_after": 9,
+        "read_both_times": 1,
+        "read_before": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "read_after": [
+          "POST /web/dataset/call_kw/res.users/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read",
+          "POST /web/dataset/call_kw/ir.model.data/search_read"
+        ],
+        "changed": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "changed_parts": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.id",
+            "result.0.name",
+            "result.0.all_group_ids.0",
+            "result.0.all_group_ids.1",
+            "result.0.all_group_ids.2",
+            "result.0.all_group_ids.3",
+            "result.0.all_group_ids.4",
+            "result.0.all_group_ids.5"
+          ]
+        },
+        "gained_entered_value": [
+          "POST /web/dataset/call_kw/res.users/search_read"
+        ],
+        "end_state": [
+          "POST /web/dataset/call_kw/res.users/search_read [result.name]"
+        ],
+        "end_state_changed": {
+          "POST /web/dataset/call_kw/res.users/search_read": [
+            "result.0.name"
+          ]
+        },
+        "end_state_gained": [
+          "Hessa Clerk"
+        ],
+        "writes_sent": [
+          "POST /discuss/search",
+          "POST /web/dataset/call_kw/res.users/web_save"
+        ],
+        "writes_caused": [
+          {
+            "write": "POST /discuss/search",
+            "at": 0.03647841000003973,
+            "by_step": 1,
+            "browser_record": {
+              "caused": true,
+              "by_step": 1,
+              "chain_seconds": 0.029,
+              "chain": [
+                "input of step 1",
+                "a timer of 0.001 s",
+                "the answer to POST /mail/store after 0.01 s"
+              ]
+            }
+          },
+          {
+            "write": "POST /web/dataset/call_kw/res.users/web_save",
+            "at": 1.797709440000006,
+            "by_step": 10,
+            "browser_record": {
+              "caused": true,
+              "by_step": 10,
+              "chain_seconds": 0.019,
+              "chain": [
+                "input of step 10",
+                "a timer of 0 s"
+              ]
+            }
+          }
+        ]
+      },
+      "screen_changes": {
+        "judged": 159,
+        "not_caused": 4,
+        "enforced": false,
+        "not_caused_first": [
+          {
+            "at": 0.137,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 0.181,
+            "event": "StyleRecalcInvalidationTracking",
+            "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+            "chain": []
+          },
+          {
+            "at": 0.264,
+            "event": "ParseHTML",
+            "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+            "chain": []
+          },
+          {
+            "at": 1.129,
+            "event": "LayoutInvalidationTracking",
+            "why": "it followed the answer to GET image/png;base64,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, which no step caused: the document image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23f8f9fa'/%3e%3c/svg%3e it loaded, whose navigation started before the clock (or no page task started it)",
+            "chain": []
+          }
+        ],
+        "last_caused": {
+          "at": 6.667,
+          "by_step": 10,
+          "chain": [
+            "the answer to POST /web/dataset/call_kw/res.users/web_save after 4.825 s",
+            "an animation frame",
+            "the answer to GET /web/image/res.users/100288/avatar_128 after 0.021 s",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      "set_up_writes": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import { request } from "playwright";
+const c = await request.newContext({ baseURL: "http://localhost:20350", extraHTTPHeaders: { "X-Erp-Request": "1" } });
+await c.post("/api/auth/sign-in", { data: { email: "admin@alnoor.example", password: "Demo-Pass-2026", workspace: "alnoor" } });
+const us = await (await c.get("/api/identity/users?search=admin.ar&take=5")).json();
+const id = us.items[0].id;
+let dc = await (await c.get(`/api/identity/users/${id}/default-company`)).json();
+console.log("before", JSON.stringify(dc).slice(0,300));
+const other = dc.companies.find(x => x.code === "ALN-DXB");
+const r = await c.put(`/api/identity/users/${id}/default-company`, { data: { companyId: other.id ?? other.companyId, version: dc.version } });
+console.log("PUT", r.status());
+dc = await (await c.get(`/api/identity/users/${id}/default-company`)).json();
+console.log("after companyId", dc.companyId);

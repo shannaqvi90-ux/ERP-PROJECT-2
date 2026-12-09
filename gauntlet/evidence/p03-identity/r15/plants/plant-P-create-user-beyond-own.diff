@@ -1,0 +1,13 @@
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+index d12f906d..72dba55a 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+@@ -266,7 +266,7 @@ internal static class UserEndpoints
+             return validator.ToResult();
+         }
+         var callerGrants = await GrantQueries.ForCallerAsync(db, caller, catalog, cancellationToken);
+-        if (!RoleGrants.WithinCaller(roles, callerGrants) || !CompanyRoles.WithinCaller(companyRoles, callerGrants))
++        if (false && (!RoleGrants.WithinCaller(roles, callerGrants) || !CompanyRoles.WithinCaller(companyRoles, callerGrants)))
+         {
+             return Problems.Forbidden(http, "identity.grantBeyondOwn");
+         }

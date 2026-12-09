@@ -1,0 +1,24 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-11T13:54:56.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.192s  human 20.91s  human+wait 21.335s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194237-b6a8.json
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.238s  human 20.91s  human+wait 21.366s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194257-7ac8.json
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1.189s  human 20.91s  human+wait 21.362s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194318-7f86.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 5.98s  human 30.05s  human+wait 35.346s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194338-7f4a.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 7.343s  human 30.05s  human+wait 36.588s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194513-1b2e.json
+create-restricted-user   odoo  verified  steps 10  keys 46  machine 6.661s  human 30.05s  human+wait 35.967s  -> ../../evidence-staging/p03-identity/r15/compare/results/create-restricted-user-20261209T194655-e1a9.json
+create-restricted-user   verdict win (ours judged on its whole path 'pointer')
+find-user                ours  verified  steps 3  keys 8  machine 1.278s  human 6.64s  human+wait 7.553s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T194837-b7d5.json
+find-user                ours  verified  steps 3  keys 8  machine 1.948s  human 6.64s  human+wait 8.036s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T195010-78c3.json
+find-user                ours  verified  steps 3  keys 8  machine 1.444s  human 6.64s  human+wait 7.532s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T195222-42e6.json
+find-user                odoo  verified  steps 6  keys 5  machine 1.867s  human 10.35s  human+wait 11.854s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T195424-8040.json
+find-user                odoo  verified  steps 6  keys 5  machine 1.946s  human 10.35s  human+wait 11.935s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T195718-79f3.json
+find-user                odoo  verified  steps 6  keys 5  machine 1.816s  human 10.35s  human+wait 12.206s  -> ../../evidence-staging/p03-identity/r15/compare/results/find-user-20261209T200014-1a2f.json
+find-user                verdict win (ours judged on its whole path 'initials')
+blind review page: ../../../../evidence-staging/p03-identity/r15/compare/blind/review.html
+output: ../../../../evidence-staging/p03-identity/r15/compare
