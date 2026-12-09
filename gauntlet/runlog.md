@@ -199,3 +199,7 @@ live in `ledger.md`; this file only explains the run around them.
 ## 2026-12-08T18:25Z · lead · WSL restart for 80 GB (owner approved)
 - The owner approved WSL memory 80 GB ("80gb kar do"). .wslconfig now says memory=80GB (backup .wslconfig.bak-64gb-20261208). Correction to the entry above: the Windows-side helper, not an earlier setting, changed processors=16 to 32 (backup .wslconfig.bak-16cpu-20261208) and restarted WSL once.
 - serial-29 (w2ss50s4a) was stopped 10 minutes into p17's integration: its conflict-resolved merge 5f7a631e is kept as refs/keep/p17-module-switching-r3-merge-20261208; the branch was reset to origin, the lock released and the integ stacks removed. The Windows-side helper restarts WSL; then the lead resumes wf_bddebaa6-76a (p17 integrates again).
+
+## 2026-12-09T14:26Z · lead · Claude desktop app auto-update stopped WSL; serial-29 resumed
+- At 18:26 local the Claude desktop app updated itself on Windows (AppX package servicing, CoworkVMService stopped) and the WSL VM powered off at 18:26:40. serial-29's p14-import-export r8 critic was cut off mid-run. No lock, merge or unpushed commit was left. The Windows-side helper restarted WSL and the lead at about 19:10 local.
+- The dead critic's compose projects were removed; its clones were moved aside (/home/shan/critic/*.dead-20261209) and its partial evidence to evidence-staging/p14-import-export/interrupted-r8-20261209. Game Mode was re-applied (the owner had it on since 18:02). serial-29 resumed from the same run (ws7hosnch): the p14 critic runs again, then p10, p03 and p18.
