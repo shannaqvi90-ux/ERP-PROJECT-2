@@ -210,3 +210,52 @@ endpoints. Neither is done: every list of the product keeps views, sharing and p
 endpoint. The cost belongs to the per-family and per-permission scaling of the shared gates (p00), which is where a
 saving of that size can come from without attacking any endpoint less. This round adds no processor time of its own
 beyond the write-set webhook above (seconds).
+
+## Round 3, integration fix 1 (serial-29, fixer): the cost measured on the 32-thread machine
+
+The integrator's two alone verifies of the p15 r3 merge passed every test (second run: dotnet 1452, web 901, e2e 216,
+compare 513, build 38) and failed only verify.cpuSeconds: 35,310 s before the timing stage (run 1) and 38,037 s (run 2)
+against a maximum of 31,300 plus the first-integration allowance of 3,500. Kept folders, in /home/shan/ERP-PROJECT-2/.verify-failed/:
+p18 r9's two alone runs of the branch without p15 (20261209T015938Z-941861, 20261209T035457Z-1287426) and the two p15
+runs (20261209T061513Z-1713878, 20261209T084603Z-2074832). Processor seconds:
+
+| | without p15 (two runs) | with p15 (two runs) |
+|---|---|---|
+| dotnet stage | 27,019 / 27,034 | 31,408 / 33,363 |
+| G1 HTTP shares (http-0..3) | 15,680 / 15,663 | 19,093 / 20,345 |
+| gates-rest | 5,382 / 5,316 | 6,059 / 6,323 |
+| self-http | 3,237 / 3,311 | 3,379 / 3,620 |
+| NI shares | 602 / 604 | 729 / 769 |
+
+The shares' own counters (sum over the four shares):
+
+| | without p15 | with p15 |
+|---|---|---|
+| endpoints attacked | 307 | 356 (+49: the 14 of the piece, 35 generic list endpoints of its 3 lists) |
+| tenant A / tenant B requests | 2,398,295 / 2,148,386 | 2,961,657 / 2,651,161 (+23.5 % / +23.4 %) |
+| processor ms per request (A and B) | 3.45 | 3.40 (run 1), 3.63 (run 2) |
+| tenant B sampled ids / probe values | 152 / 126 | 170 / 136 |
+| requests per undocumented query name per GET endpoint | 955 | 1,030 (+7.9 %, on every endpoint) |
+| lists attacked / write pairs | 13 / 500 | 16 / 590 |
+
+So the cost per request did not change: the piece's cost is the number of requests the shared gates make for it, about
++23 % in the HTTP shares (3,400 to 4,700 s), about +16 % from its 49 endpoints and about +8 % on every other endpoint
+from the five sampled ids and one probe value each of its four tables add to the value set (VictimValues, p00). The
+permission matrices in gates-rest grow with permissions times endpoints (9 new permissions, 49 new endpoints:
+G2ClientOriginTests 116 to 259 s, G2AccountTakeoverTests 249 to 398 s of wall time), 700 to 1,000 s.
+
+Looked at again and not a lever: the API description grew from 1.02 MB (p11 r5 evidence) to 1.89 MB. Judging one
+answer of it in the attack (UTF-8 read, scrub of the sent value, id scan, two marker searches, two JSON normalisations)
+measured about 12 ms of processor time per MB in a scratch benchmark (not committed), so the 0.87 MB more costs about
+10 ms per answer, about 130 s over the 13,167 answers of the share that attacks it. Moving the error answers to shared
+components would save a fraction of that.
+
+Result: no cut of about 3,300 s exists inside the piece without taking product surface away (a registered list, its
+endpoints, its permissions or its tables) or sending fewer attacks. None was made. The fixer cherry-picked the
+integrator's screen fix 5ecf471d (codes marked translate="no", the subscriber name in bdi, the API description's
+English marked lang="en"; the webhook e2e test waits for the New button before Alt+N). Targeted checks on that tree:
+Erp.Modules.Integrations.Tests 105 passed; 21 gate classes (source and allowlist gates, G2WriteSetTests, G2PermissionTests,
+AuditGateTests, G1ClientStateTests, ApiDocumentationGateTests, ScreenApiCallsGateTests, OpenApiGateTests and others)
+107 passed; web unit 901 passed, tsc clean; integrations.spec.ts and design.spec.ts:483 6 passed. Processor time this
+fix adds: none. The decision on the maximum (an allowance above +3,500 s for this piece, or a per-family or
+per-table scaling of the shared gates by p00) is the owner's and the lead's.
