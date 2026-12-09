@@ -1,0 +1,3 @@
+buttons ["Show or hide the navigation pane","Search screens, records and actionsCtrlK","Light","Dark*","High contrast","العربية","Keyboard shortcuts","Preferences of Omar Haddad","Sign out","Compact*","Comfortable"]
+set { theme: 'hc', density: 'comfortable' }
+fresh device { theme: 'hc', density: 'comfortable' }

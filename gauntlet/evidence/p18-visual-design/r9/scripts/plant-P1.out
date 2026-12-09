@@ -1,0 +1,13 @@
+plant P1 (plant-P1.diff): contacts' Archive record action declared under contacts.contacts.read instead of contacts.contacts.archive.
+npx vitest run src/modules/shell/paletteActions.test.tsx ->
+  x offers a reader nothing that changes a record: no reset, sign-out, delete, copy, archive, new rate, run again or cancel
+    AssertionError: Falcon Building Materials LLC: expected [ Array(1) ] to deeply equal []
+  x every entry Tab offers a reader on every record sends nothing but reads, opens no new record, and runs (none is offered that the record's form then refuses)
+    AssertionError: expected [ Array(1) ] to deeply equal []
+  Tests 2 failed | 69 passed (71)  -> CAUGHT
+plant T1 (plant-T1.diff): module-level cache of the contacts palette source. clientIsolation.test.tsx 10/10 passed, but NOT a leak in the product:
+  sign-out calls startOver() (kernel/deviceState.ts window.location.replace), so the document and its memory end; not a gate gap.
+plant T2 (plant-T2.diff): copyValue() writes the copied value (a TRN, an e-mail) to localStorage.
+  web clientIsolation + kernel tests: 285/285 passed (sign-out clears unreviewed keys at runtime);
+  Erp.Gates.Tests G1ClientStateTests (via verify-slot): Every_use_of_a_carrier_that_outlives_the_document_is_reviewed FAILED:
+  "web/src/kernel/recordActions.ts local-storage 1: this carrier outlives the document ..." -> CAUGHT (plant-T2-G1ClientState.log.gz)

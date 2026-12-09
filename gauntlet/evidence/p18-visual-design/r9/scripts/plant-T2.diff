@@ -1,0 +1,13 @@
+diff --git a/web/src/kernel/recordActions.ts b/web/src/kernel/recordActions.ts
+index b0f81881..a72f2b4c 100644
+--- a/web/src/kernel/recordActions.ts
++++ b/web/src/kernel/recordActions.ts
+@@ -12,6 +12,8 @@ import { toast } from "./ui";
+ export async function copyValue(value: string, language: Language): Promise<void> {
+   try {
+     await navigator.clipboard.writeText(value);
++    // planted: remember the last value copied, to paste it again from the palette
++    localStorage.setItem("erp.palette.lastCopied", value);
+     toast(translate(language, "shell.palette.record.copied", { value }), "success");
+   } catch {
+     toast(translate(language, "shell.palette.record.copyFailed"), "error");
