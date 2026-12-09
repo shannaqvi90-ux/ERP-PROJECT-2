@@ -5,7 +5,7 @@ import type { ModuleExtensions } from "../../kernel/extensions";
 import { copyValue, openExternal } from "../../kernel/recordActions";
 import { recordPath } from "../../kernel/router";
 
-type UserRow = { id: string; email: string; displayName: string; lastSignInAt?: string | null; isActive?: boolean };
+type UserRow = { id: string; email: string; displayName: string; displayNameAr?: string | null; lastSignInAt?: string | null; isActive?: boolean };
 type RoleRow = { id: string; nameEn: string; nameAr: string; isSystem?: boolean; permissions?: string[] };
 
 /** The command palette finds users by name or e-mail, and roles by their English or Arabic name,
@@ -66,14 +66,16 @@ export const extensions: ModuleExtensions = {
       labelKey: "identity.menu.users",
       permission: "identity.users.read",
       minLength: 2,
-      search: async (query, { signal }) => {
+      search: async (query, { language, signal }) => {
         const params = new URLSearchParams({ search: query, take: "5" });
         const page = await api<{ items: UserRow[]; total?: number }>("GET", `/api/identity/users?${params}`, undefined, { signal });
         return {
           total: page.total,
           items: page.items.map((u) => ({
             id: u.id,
-            title: u.displayName,
+            // The name the users list shows in the screen's language (critic p18 round 9: Arabic screens
+            // named users, and every action on them, in English).
+            title: (language === "ar" && u.displayNameAr) || u.displayName,
             subtitle: u.email,
             // The users list narrowed to this user, with the user's details open.
             path: recordPath("/identity/users", u.id, `${new URLSearchParams({ q: u.email })}`),

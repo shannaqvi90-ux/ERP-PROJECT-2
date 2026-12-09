@@ -37,16 +37,49 @@ export function shownColumns(minimums: readonly number[], available: number, fix
  * header and the values measured on screen (`tight`). Where the minimums together are wider than
  * the frame, every column gives up the same part of its guess, just enough to fit, and never goes
  * under its need (critic p18 round 7: at 1366px Document numbering scrolled sideways while a
- * one-digit column held 8rem). When even the needs do not fit, the needs are kept and the list
- * scrolls. An unknown width (0: no layout yet) keeps the minimums.
+ * one-digit column held 8rem).
+ *
+ * When even the needs do not fit, `floors` (when given) says how far each column may go under its
+ * need: a value of fixed shape (a date, an amount) keeps its need (floor = need), while free text
+ * (a name, an e-mail, a list of roles) may be cut at its end with an ellipsis, never under its
+ * floor (its header and a few words). The longest free text gives up room first, down to one level
+ * shared by every cut column, so as few values as possible are cut and none by more than it must
+ * (critic p18 round 9: at 1366px the users list scrolled sideways and its frame cut a long Roles
+ * cell with no ellipsis, while Odoo's list fits). The columns then fill the frame exactly. Only
+ * when even the floors are wider than the frame are the floors kept, and the list scrolls.
+ * Without `floors` the needs are kept and the list scrolls. An unknown width (0: no layout yet)
+ * keeps the minimums.
  */
-export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number): number[] {
+export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number, floors?: readonly number[]): number[] {
   if (!(available > 0)) return [...minimums];
   const total = minimums.reduce((sum, m) => sum + m, 0);
   if (total <= available) return [...minimums];
-  const floor = minimums.map((m, i) => Math.min(m, tight[i] ?? m));
-  const floorTotal = floor.reduce((sum, m) => sum + m, 0);
-  if (floorTotal >= available || total === floorTotal) return floor;
-  const keep = (available - floorTotal) / (total - floorTotal);
-  return floor.map((m, i) => Math.floor((m + keep * (minimums[i]! - m)) * 100) / 100);
+  const need = minimums.map((m, i) => Math.min(m, tight[i] ?? m));
+  const needTotal = need.reduce((sum, m) => sum + m, 0);
+  if (needTotal >= available || total === needTotal) {
+    if (!floors || needTotal <= available) return need;
+    return capFreeText(need, need.map((m, i) => Math.min(m, floors[i] ?? m)), available);
+  }
+  const keep = (available - needTotal) / (total - needTotal);
+  return need.map((m, i) => Math.floor((m + keep * (minimums[i]! - m)) * 100) / 100);
+}
+
+/**
+ * Widths that fit `available` by cutting the widest columns to one shared level: each column keeps
+ * the smaller of its need and the level, and never less than its floor. The level is the highest
+ * at which the columns fit; the floors are kept when even they do not.
+ */
+function capFreeText(need: readonly number[], floor: readonly number[], available: number): number[] {
+  const width = (level: number) => need.map((n, i) => Math.max(floor[i]!, Math.min(n, level)));
+  const sum = (widths: readonly number[]) => widths.reduce((s, w) => s + w, 0);
+  const floorTotal = sum(floor);
+  if (floorTotal >= available) return [...floor];
+  let low = 0;
+  let high = Math.max(...need);
+  for (let step = 0; step < 40; step++) {
+    const middle = (low + high) / 2;
+    if (sum(width(middle)) <= available) low = middle;
+    else high = middle;
+  }
+  return width(low).map((w) => Math.floor(w * 100) / 100);
 }

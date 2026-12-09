@@ -375,6 +375,8 @@ export function ListView(props: ListViewProps) {
   const [frameChrome, setFrameChrome] = useState(2);
   // Pixels a header needs where its label was cut at the estimated width, per column and label.
   const [headNeeds, setHeadNeeds] = useState<Record<string, number>>({});
+  // The rows (their query) the values' needs were measured on (undefined before the first measure).
+  const measuredData = useRef<string | null | undefined>(undefined);
   const formOpen = Boolean(props.renderRecord && openId);
   const chooseShare = useCallback(
     (share: number) => {
@@ -477,21 +479,41 @@ export function ListView(props: ListViewProps) {
     // Free text (names, e-mails, organisations, a user's roles) takes the same room up to 40rem, as seen so far on this
     // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
     // its own end with an ellipsis and a title.
+    //
+    // Two needs are kept per column: what every row drawn so far asks (the rows in view and those drawn
+    // just past the frame's edges), which the column takes while the frame has room; and what the rows
+    // in view ask, which the column keeps when the frame is short (fitColumns), so what the person
+    // sees is whole and a row drawn out of sight never makes the list scroll sideways (integration of
+    // p17 round 3: the audit log kept 520px for a Fields value further down while the rows in view
+    // needed 362px, and scrolled sideways). A value longer than 40rem is cut whatever its column's
+    // width, so it never asks to be kept whole.
+    const frame = gridRef.current?.getBoundingClientRect();
     for (const td of table.querySelectorAll<HTMLElement>("tr.list-row > td[data-fit]")) {
       // The cut may be the cell's own text or the text box inside it (a span, a link).
       let short = td.scrollWidth - td.clientWidth;
       for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
       if (short <= 0) continue;
-      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), Math.min(40 * rem, Math.ceil(td.getBoundingClientRect().width + short + 1))]);
+      const box = td.getBoundingClientRect();
+      const full = Math.ceil(box.width + short + 1);
+      const column = td.dataset.fit ?? "";
+      found.push([valueNeedKey(column, i18n.language), Math.min(40 * rem, full)]);
+      const inView = !frame || frame.height === 0 || (box.bottom > frame.top + 1 && box.top < frame.bottom - 1);
+      if (inView && full <= 40 * rem) found.push([viewNeedKey(column, i18n.language), full]);
     }
-    if (found.length === 0) return;
+    // Other rows (a new search, filter or sort) ask afresh: a column gives back the room the rows it
+    // showed before needed and the rows now on show do not (the header's needs stay).
+    const dataKey = rows.loadedKey;
+    const fresh = dataKey !== measuredData.current && measuredData.current !== undefined;
+    measuredData.current = dataKey;
+    if (found.length === 0 && !fresh) return;
     setHeadNeeds((needs) => {
+      const base = fresh ? Object.fromEntries(Object.entries(needs).filter(([key]) => !isValueNeedKey(key))) : needs;
       // Every cut row asks: the widest ask of a column is the one kept (not the last row's).
       const widest: Record<string, number> = {};
-      for (const [key, need] of found) if (need > (needs[key] ?? 0) && need > (widest[key] ?? 0)) widest[key] = need;
-      return Object.keys(widest).length ? { ...needs, ...widest } : needs;
+      for (const [key, need] of found) if (need > (base[key] ?? 0) && need > (widest[key] ?? 0)) widest[key] = need;
+      return Object.keys(widest).length ? { ...base, ...widest } : fresh ? base : needs;
     });
-  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey, headNeeds]);
+  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey, headNeeds, range.start, range.end]);
 
   // Escape closes the open record wherever the focus is on the screen: a record opened from its
   // address or from the command palette leaves the focus on the page, not in the list or the
@@ -593,9 +615,13 @@ export function ListView(props: ListViewProps) {
   // was cut by the frame). Then each column gives up the part of its guess its header and its
   // values do not need, evenly, until the columns fit the frame. A value cut by that is measured
   // (the effect above) and its column asks for exactly the room it lacks, so nothing stays cut.
+  // When even the needs of the rows in view are wider than the frame, free text (names, e-mails, a
+  // user's roles) is cut at its end with an ellipsis and its full text as a title, the longest first,
+  // rather than the frame cutting the last column with no ellipsis (critic p18 round 9: the users list
+  // at 1366px). A value of fixed shape (a date, an amount, a flag) and a choice are never cut.
   const fittedMinimums = recordOpen
     ? minimums
-    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0);
+    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0, visible.map(floorMinimum));
   const fittedMinimum = (c: ListColumn) => {
     const i = visible.indexOf(c);
     return i >= 0 ? fittedMinimums[i]! : columnMinimum(c);
@@ -604,8 +630,19 @@ export function ListView(props: ListViewProps) {
    * is estimated low here (about 0.45rem a character, the column menu and padding) because a header
    * cut at that width is measured and asks for what it lacks (the effect above); never less than 3rem. */
   function tightMinimum(c: ListColumn): number {
+    return Math.max(headMinimum(c), (headNeeds[viewNeedKey(c.key, i18n.language)] ?? 0) / rem);
+  }
+  /** What a column's header needs (its label, column menu and padding); never less than 3rem. */
+  function headMinimum(c: ListColumn): number {
     const label = t(c.labelKey);
-    return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+    return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem);
+  }
+  /** How far a column may go under its need when even the needs do not fit: free text down to its
+   * header and a few words (freeTextFloorRem); a value of fixed shape or a choice not at all. */
+  function floorMinimum(c: ListColumn): number {
+    const need = tightMinimum(c);
+    if (fixedShape(c.type) || c.type === "choice") return need;
+    return Math.min(need, Math.max(headMinimum(c), freeTextFloorRem));
   }
   // What the list needs to show every visible column whole: the selection column, the columns and
   // the frame's border and vertical scroll bar.
@@ -1746,6 +1783,19 @@ function headNeedKey(column: string, label: string): string {
 function valueNeedKey(column: string, language: string): string {
   return `${column}\u0001${language}`;
 }
+
+/** The key the measured need of a column's values in view is kept under (whole values of 40rem or less). */
+function viewNeedKey(column: string, language: string): string {
+  return `${column}\u0002${language}`;
+}
+
+/** Whether a kept need is a values' need (measured on rows), not a header's. */
+function isValueNeedKey(key: string): boolean {
+  return key.includes("\u0001") || key.includes("\u0002");
+}
+
+/** The narrowest a free-text column is cut to when the frame is short: a few words of a name, in rem. */
+const freeTextFloorRem = 8;
 
 /** Values with a fixed shape, which a column always shows whole (free text is cut at its end). */
 function freeText(type: ListColumn["type"]): boolean {
