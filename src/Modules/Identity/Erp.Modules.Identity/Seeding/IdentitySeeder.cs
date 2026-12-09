@@ -100,7 +100,11 @@ internal sealed class IdentitySeeder(IdentityDbContext db, ModuleCatalog catalog
             // reads the second; in every company she may switch company and keep her profile.
             ("accountant", "Hessa Al Suwaidi", "حصة السويدي", "en", staff),
         };
-        foreach (var (local, name, nameAr, language, role) in people)
+        // One set of the named people normally; one per end-to-end worker on the verify stack (SeedPlan.WorkerUsers).
+        // The second set's people are "admin.w2@...", named "Mariam Al Mansoori 2": an address no search
+        // for the first set's address finds, and a name that ranks after the first set's exact name.
+        foreach (var (local, name, nameAr, language, role) in context.Plan.WorkerSuffixes.SelectMany((suffix, set) => people.Select(p =>
+                     set == 0 ? p : (p.Local + suffix, $"{p.Name} {set + 1}", $"{p.NameAr} {set + 1}", p.Language, p.Role))))
         {
             var email = $"{local}@{domain}";
             var user = new User

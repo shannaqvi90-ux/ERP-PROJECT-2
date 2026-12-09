@@ -85,15 +85,15 @@ test.describe("go-to keys reach every listed screen", () => {
  */
 test.describe("a navigation to the screen on show opens it on the new address", () => {
   const strings = {
-    en: { user: users.admin, details: "Details", roles: "Roles", readOnly: "قراءة فقط", staff: "الموظفون", readOnlyQuery: "Read-only", staffQuery: "Staff" },
-    ar: { user: users.adminArabic, details: "التفاصيل", roles: "الأدوار", readOnly: "قراءة فقط", staff: "الموظفون", readOnlyQuery: "قراءة فقط", staffQuery: "الموظفون" },
+    en: { user: "admin", details: "Details", roles: "Roles", readOnly: "قراءة فقط", staff: "الموظفون", readOnlyQuery: "Read-only", staffQuery: "Staff" },
+    ar: { user: "adminArabic", details: "التفاصيل", roles: "الأدوار", readOnly: "قراءة فقط", staff: "الموظفون", readOnlyQuery: "قراءة فقط", staffQuery: "الموظفون" },
   } as const;
 
   for (const language of ["en", "ar"] as const) {
     test(`record to record by the palette, G then U from a record, role to role (${language})`, async ({ page }) => {
       const s = strings[language];
       await freshStart(page, language);
-      await signIn(page, s.user);
+      await signIn(page, users[s.user]);
       await expect(page.locator("main h1")).toBeVisible();
       const palette = page.locator('[role="dialog"].palette');
       const details = page.getByRole("region", { name: s.details });

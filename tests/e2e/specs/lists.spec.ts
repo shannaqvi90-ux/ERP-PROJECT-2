@@ -396,7 +396,7 @@ test.describe("list framework", () => {
     expect(wrong, JSON.stringify(wrong)).toEqual([]);
   });
 
-  for (const [language, user] of [["ar", users.adminArabic], ["en", users.admin]] as const) {
+  for (const [language, user] of [["ar", "adminArabic"], ["en", "admin"]] as const) {
     test(`every header stays inside its own column, wide and narrow (${language})`, async ({ page }) => {
       // Critic p06 round 2: on the Arabic companies list the two legal-name headers overlapped
       // (a long label pushed its column menu into the next header).
@@ -412,7 +412,7 @@ test.describe("list framework", () => {
           }),
         );
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       for (const width of [1440, 1024]) {
         await page.setViewportSize({ width, height: 800 });
         for (const href of ["/tenancy/companies", "/identity/users"]) {
@@ -430,7 +430,7 @@ test.describe("list framework", () => {
     });
   }
 
-  for (const [language, user] of [["ar", users.adminArabic], ["en", users.admin]] as const) {
+  for (const [language, user] of [["ar", "adminArabic"], ["en", "admin"]] as const) {
     test(`with a record open no column of the list is cut: the rest wait behind a marker that names them and makes room (${language})`, async ({ page }) => {
       // Critic p04 round 10: with a record open on the Arabic users list at 1440 px the grid ran
       // past its frame, so the leftmost columns were cut without an ellipsis ('Last sign-in' and its
@@ -463,7 +463,7 @@ test.describe("list framework", () => {
           };
         });
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       for (const width of [1366, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await openUsers(page);
@@ -534,7 +534,7 @@ test.describe("list framework", () => {
     });
   }
 
-  for (const [language, user, administrator] of [["en", users.admin, "Administrator"], ["ar", users.adminArabic, "مدير النظام"]] as const) {
+  for (const [language, user, administrator] of [["en", "admin", "Administrator"], ["ar", "adminArabic", "مدير النظام"]] as const) {
     test(`a screen's record form grows with the window and its tables keep whole headers (${language})`, async ({ page }) => {
       // Critic p03 round 5: the record panel was 338 px wide at 1366, 1440 and 1920 px, so the
       // role matrix's headers were cut ("Creat", "Delet") and a user's "Granted by" column ran
@@ -553,7 +553,7 @@ test.describe("list framework", () => {
           return { width: Math.round(box.width), sideways: panel.scrollWidth - panel.clientWidth, found };
         });
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       await expect(page.locator("nav").first()).toBeVisible();
       const session = (await (await page.request.get("/api/auth/session")).json()) as { user: { id: string } };
       const widths: number[] = [];
@@ -580,7 +580,7 @@ test.describe("list framework", () => {
     });
   }
 
-  for (const [language, user] of [["en", users.admin], ["ar", users.adminArabic]] as const) {
+  for (const [language, user] of [["en", "admin"], ["ar", "adminArabic"]] as const) {
     test(`a record form grows to fit its widest table, and the user widens or narrows it by keyboard (${language})`, async ({ page }) => {
       // Critic p03 rounds 6 and 7: at 1920x1080 the accountant's "Workspace and companies" table,
       // whose "Granted by" names company roles, was wider than the 48% panel and ran past its edge.
@@ -597,7 +597,7 @@ test.describe("list framework", () => {
           };
         });
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       await expect(page.locator("nav").first()).toBeVisible();
       const found = (await (await page.request.get(`/api/identity/users?search=${encodeURIComponent("accountant@alnoor.example")}`)).json()) as { items: { id: string }[] };
       const accountant = found.items[0]!.id;
@@ -644,13 +644,13 @@ test.describe("list framework", () => {
     });
   }
 
-  for (const [language, user] of [["ar", users.adminArabic], ["en", users.admin]] as const) {
+  for (const [language, user] of [["ar", "adminArabic"], ["en", "admin"]] as const) {
     test(`with the navigation pane hidden the list takes the whole window and no column is cut (${language})`, async ({ page }) => {
       // Critic p04 round 7: with the pane hidden the screen fell into the pane's auto-sized grid
       // column, about 1,040 of 1,366 px, and the Arabic users grid was cut at its left edge
       // (the Roles header read 'لأدوار').
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       await page.setViewportSize({ width: 1366, height: 768 });
       await openUsers(page);
       await page.keyboard.press("Alt+KeyB");
@@ -679,7 +679,7 @@ test.describe("list framework", () => {
     });
   }
 
-  for (const [language, user] of [["ar", users.adminArabic], ["en", users.admin]] as const) {
+  for (const [language, user] of [["ar", "adminArabic"], ["en", "admin"]] as const) {
     test(`a list screen is never wider than a desktop window, whatever the top bar holds (${language})`, async ({ page }) => {
       // Round 5: the shell's grid column was as wide as the top bar's contents, so a workspace
       // with several companies (one chip each) pushed every screen past the window's edge: the
@@ -695,7 +695,7 @@ test.describe("list framework", () => {
             .map(({ e, r }) => `${e.textContent?.trim() || e.getAttribute("aria-label")}: ${Math.round(r.left)}-${Math.round(r.right)}`),
         );
       await freshStart(page, language);
-      await signIn(page, user);
+      await signIn(page, users[user]);
       for (const width of [1440, 1280, 1024]) {
         await page.setViewportSize({ width, height: 800 });
         for (const href of ["/identity/users", "/tenancy/companies"]) {

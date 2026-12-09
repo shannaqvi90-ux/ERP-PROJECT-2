@@ -110,7 +110,7 @@ test.describe("companies, branches and the working company", () => {
     // another, opened the other company's form editable, with Save, while working in the first, and
     // the server took the change. A role given in one company counts only in that company.
     await freshStart(page, "en");
-    await signIn(page, "accountant@alnoor.example");
+    await signIn(page, users.accountant);
     await expect(page.getByTestId("workplace")).toBeVisible();
     type Row = { id: string; code: string; canUpdate?: boolean };
     const rows = ((await (await page.request.get("/api/tenancy/companies?take=50")).json()) as { items: Row[] }).items;

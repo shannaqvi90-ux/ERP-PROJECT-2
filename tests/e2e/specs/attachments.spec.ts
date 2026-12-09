@@ -285,7 +285,7 @@ test.describe("attachments on every kind of record", () => {
     // Critic p11 round 4: the other company's form was read-only, yet its files section offered Add files and Delete, and the server
     // took both. A role given in one company counts only there, for a record's files as for the record.
     await freshStart(page, "en");
-    await signIn(page, "accountant@alnoor.example");
+    await signIn(page, users.accountant);
     await expect(page.getByTestId("workplace")).toBeVisible();
     type Row = { id: string; code: string; canUpdate?: boolean };
     const rows = ((await (await page.request.get("/api/tenancy/companies?take=50")).json()) as { items: Row[] }).items;

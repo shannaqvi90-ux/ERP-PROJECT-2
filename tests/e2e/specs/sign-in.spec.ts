@@ -302,7 +302,8 @@ test.describe("sign in to an empty workspace", () => {
     await expect(email).toBeFocused();
     await expect(page.locator("#email-domain")).toContainText("@alnoor.example");
     await paceSignIn(page);
-    await page.keyboard.type("admin");
+    // The part before "@" of this worker's administrator (specs/demo.ts, person).
+    await page.keyboard.type(users.admin.split("@")[0]!);
     await page.keyboard.press("Enter");
     await expect(page.locator('input[name="password"]')).toBeFocused();
     await expect(page.locator(".field-error")).toHaveCount(0);
@@ -339,7 +340,8 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.locator('input[name="email"]')).toBeFocused();
     await expect(page.locator("#email-domain")).toContainText("@alnoor.example");
     await paceSignIn(page);
-    await page.keyboard.type("admin");
+    // The part before "@" of this worker's administrator (specs/demo.ts, person).
+    await page.keyboard.type(users.admin.split("@")[0]!);
     await page.keyboard.press("Enter");
     await expect(page.locator('input[name="password"]')).toBeFocused();
     await page.keyboard.type(password);
