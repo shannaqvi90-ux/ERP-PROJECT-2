@@ -91,3 +91,53 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* The result of a check or a run: first in the dialog, so it is seen without scrolling, with its problems in a box of their own
+   (the box scrolls, the result and the error file stay in view). */
+.ie-report {
+  display: grid;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--positive);
+  border-radius: 4px;
+}
+
+.ie-report-problems {
+  border-inline-start-color: var(--danger);
+}
+
+.ie-report:focus-visible,
+.ie-report:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ie-report p {
+  margin: 0;
+}
+
+.ie-issues-wrap {
+  max-block-size: 12rem;
+  overflow: auto;
+}
+
+.ie-issues-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.ie-mapping > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 4px;
+}
+
+.ie-field {
+  min-inline-size: 16rem;
+}
+
+.ie-duplicate {
+  display: inline-block;
+  min-inline-size: 20rem;
+  margin-inline-start: 8px;
+}

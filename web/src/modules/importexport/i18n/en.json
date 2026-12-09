@@ -70,5 +70,8 @@
   "importexport.import.duplicate.create": "Add them as new records anyway",
   "importexport.import.duplicate.skip": "Leave them out",
   "importexport.import.duplicate.update": "Update the existing record with the file's values",
-  "importexport.import.updated": "{count, plural, one {# existing record was updated.} other {# existing records were updated.}}"
+  "importexport.import.updated": "{count, plural, one {# existing record was updated.} other {# existing records were updated.}}",
+  "importexport.map.summary": "Columns and the fields they fill ({count, plural, one {# column} other {# columns}})",
+  "importexport.report.next": "Correct these rows in the error file and choose it again, or tick “Skip rows with problems and import the rest”.",
+  "importexport.report.allValid": "Every row can be imported."
 }
