@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { api, ApiError, sessionEndedEvent, type FieldError } from "./api";
 import { forgetIdentity, startOver } from "./deviceState";
 import { markSignedOut, type PasskeyAssertion, type PasskeySignIn } from "./passkeys";
+import { isLanguage, type Language } from "./i18n";
 
 export type SessionUser = { id: string; email: string; displayName: string; language: "en" | "ar"; numerals?: "latn" | "arab"; displayNameAr?: string | null; theme?: string | null; density?: string | null };
 
@@ -35,7 +36,9 @@ export type SignInResult =
   | { kind: "failed"; message: string; code?: string; pausedFor?: number; deviceCode?: string }
   | { kind: "invalid"; message: string; fieldErrors: Record<string, FieldError[]> }
   | { kind: "chooseWorkspace"; message: string; workspaces: Workspace[] }
-  | { kind: "changePassword"; message: string };
+  /** `language`: the person's own language, given once their password is proven, so the step
+   * that finishes the sign-in is in it (right to left in Arabic). */
+  | { kind: "changePassword"; message: string; language?: Language };
 
 type SessionState =
   | { status: "loading" }
@@ -101,7 +104,8 @@ async function send(body: Record<string, unknown>): Promise<SignInResult> {
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     if (error.status === 409 && error.code === "auth.passwordChangeRequired") {
-      return { kind: "changePassword", message: error.message };
+      const language = error.body.language;
+      return { kind: "changePassword", message: error.message, ...(isLanguage(language) ? { language } : {}) };
     }
     if (error.status === 409 && error.code === "auth.chooseWorkspace") {
       return { kind: "chooseWorkspace", message: error.message, workspaces: (error.body.workspaces as Workspace[]) ?? [] };

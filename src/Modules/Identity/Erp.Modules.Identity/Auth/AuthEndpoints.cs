@@ -141,8 +141,13 @@ internal static class AuthEndpoints
                 });
                 var response = await payload.BuildForNewSessionAsync(success.TenantId, success.UserId, success.SessionId, success.ExpiresAt, cancellationToken);
                 return TypedResults.Ok(request.IssueToken == true ? response with { Token = success.Token } : response);
-            case SignInOutcome.PasswordChangeRequired:
-                return Problems.Result(http, StatusCodes.Status409Conflict, "auth.passwordChangeRequired");
+            case SignInOutcome.PasswordChangeRequired change:
+                // The person's own language (their password is proven), so the screen shows the step
+                // that finishes the sign-in in it: an Arabic-speaking owner on an English browser
+                // chooses the new password in Arabic, right to left (critic p00 round 26).
+                var required = Problems.Create(http, StatusCodes.Status409Conflict, "auth.passwordChangeRequired");
+                required.Extensions["language"] = change.Language;
+                return TypedResults.Problem(required);
             case SignInOutcome.NewPasswordInvalid invalid:
                 return new Validator(http).Add("newPassword", invalid.Code, invalid.Args).ToResult();
             case SignInOutcome.Paused paused:

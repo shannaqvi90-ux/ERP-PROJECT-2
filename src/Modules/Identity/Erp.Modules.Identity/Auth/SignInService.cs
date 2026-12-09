@@ -27,8 +27,10 @@ internal abstract record SignInOutcome
     public sealed record ChooseWorkspace(IReadOnlyList<WorkspaceChoice> Workspaces) : SignInOutcome;
 
     /// <summary>The password was a one-time set-up code (or an administrator asked for a change):
-    /// a new password is needed before a session starts.</summary>
-    public sealed record PasswordChangeRequired : SignInOutcome;
+    /// a new password is needed before a session starts. <c>Language</c>: the person's own
+    /// language (en or ar), told only now that their password is proven, so the step that finishes
+    /// the sign-in is in it, right to left in Arabic, whatever language the browser asked for.</summary>
+    public sealed record PasswordChangeRequired(string Language) : SignInOutcome;
 
     /// <summary>The new password was refused (a validation code and its arguments).</summary>
     public sealed record NewPasswordInvalid(string Code, object?[] Args) : SignInOutcome;
@@ -183,7 +185,7 @@ internal sealed class SignInService(
         var now = time.GetUtcNow();
         if (newPassword is null && mustChange)
         {
-            return new SignInOutcome.PasswordChangeRequired();
+            return new SignInOutcome.PasswordChangeRequired(user.Language);
         }
         if (newPassword is not null)
         {
