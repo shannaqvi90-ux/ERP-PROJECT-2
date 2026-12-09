@@ -1,0 +1,68 @@
+== roles
+erp_app|f|f|t
+erp_auth|f|f|f
+erp_owner|f|f|t
+erp_worker|f|f|t
+== tenant tables: schema.table | owner | rls | forced | tenant_id notnull
+attachments.files|erp_owner|t|t|t
+audit.entries|erp_owner|t|t|t
+contacts.contacts|erp_owner|t|t|t
+currency.currencies|erp_owner|t|t|t
+currency.exchange_rates|erp_owner|t|t|t
+customfields.definitions|erp_owner|t|t|t
+customfields.field_values|erp_owner|t|t|t
+demo.notes|erp_owner|t|t|t
+identity.passkeys|erp_owner|t|t|t
+identity.roles|erp_owner|t|t|t
+identity.sessions|erp_owner|t|t|t
+identity.sign_in_attempts|erp_owner|t|t|t
+identity.user_company_roles|erp_owner|t|t|t
+identity.user_credentials|erp_owner|t|t|t
+identity.user_roles|erp_owner|t|t|t
+identity.users|erp_owner|t|t|t
+importexport.export_files|erp_owner|t|t|t
+importexport.import_files|erp_owner|t|t|t
+importexport.import_mappings|erp_owner|t|t|t
+importexport.import_sessions|erp_owner|t|t|t
+importexport.tenant_exports|erp_owner|t|t|t
+jobs.job_attempts|erp_owner|t|t|t
+jobs.jobs|erp_owner|t|t|t
+jobs.schedules|erp_owner|t|t|t
+lists.saved_views|erp_owner|t|t|t
+numbering.counters|erp_owner|t|t|t
+numbering.issued_numbers|erp_owner|t|t|t
+numbering.sequences|erp_owner|t|t|t
+platform.tenant_plans|erp_owner|t|t|t
+tenancy.branches|erp_owner|t|t|t
+tenancy.companies|erp_owner|t|t|t
+tenancy.tenants|erp_owner|t|t|t
+tenancy.user_branch_access|erp_owner|t|t|t
+tenancy.user_company_access|erp_owner|t|t|t
+tenancy.user_company_totals|erp_owner|t|t|t
+tenancy.user_workplaces|erp_owner|t|t|t
+== tenant tables failing any rule
+0
+== tables erp_app can select that have no tenant_id
+== float columns
+== money columns
+contacts.contacts.credit_limit_amount numeric(28,10)
+contacts.contacts.credit_limit_base_amount numeric(19,4)
+contacts.contacts.credit_limit_base_currency character
+contacts.contacts.credit_limit_currency character
+contacts.contacts.credit_limit_exchange_rate numeric(19,8)
+contacts.contacts.credit_limit_stated boolean
+contacts.contacts.default_currency character
+contacts.contacts.emirate character varying
+currency.currencies.max_rate_age_days integer(32,0)
+currency.exchange_rates.currency character varying
+currency.exchange_rates.quote_currency character varying
+currency.exchange_rates.rate numeric(19,8)
+currency.exchange_rates.rate_date date
+tenancy.branches.emirate character varying
+tenancy.companies.base_currency character varying
+tenancy.companies.emirate character varying
+== volumes
+contacts|101012
+users|101010
+audit|769334
+tenants|2

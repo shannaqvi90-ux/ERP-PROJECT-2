@@ -1,0 +1,7 @@
+listvolume|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Load!=Timing&FullyQualifiedName~G1ListVolumeTest5
+Test group listvolume (light, filter 'Load!=Timing&FullyQualifiedName~G1ListVolumeTest5') selects no test: a group that selects nothing would be written 'passed' without running anything.
+The test groups are not every test exactly once ('<' in no group, '>' in a group but not listed, or in more than one):
+57,58d56
+< Erp.Gates.Tests.G1.G1ListVolumeTests.Every_list_answers_each_tenant_from_its_own_rows_at_demo_volume
+< Erp.Gates.Tests.G1.G1ListVolumeTests.The_volume_check_catches_totals_taken_from_whole_table_figures_or_kept_for_big_lists
+check_test_groups exit 1

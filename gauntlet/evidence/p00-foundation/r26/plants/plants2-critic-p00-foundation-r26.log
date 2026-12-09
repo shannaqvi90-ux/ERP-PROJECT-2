@@ -1,0 +1,33 @@
+verify-slot: slot 1 of 2 taken at 2026-12-09T11:51:48Z after waiting 0 s; time the run from here
+build start 11:51:54 load 3.24
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:19.51
+build end 11:52:17
+=== HTTP0-T26 (CRITIC_PLANT=T26) filter Shard=0 start 11:52:17 load 6.94
+=== HTTP1-T26 (CRITIC_PLANT=T26) filter Shard=1 start 11:52:17 load 6.94
+=== HTTP2-T26 (CRITIC_PLANT=T26) filter Shard=2 start 11:52:17 load 6.94
+=== HTTP3-T26 (CRITIC_PLANT=T26) filter Shard=3 start 11:52:17 load 6.94
+=== HTTP0-T26 exit 1 end 12:22:13
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_first_share_of_the_endpoints [29 m 40 s]
+Total tests: 1
+=== HTTP2-T26 exit 1 end 12:22:56
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_third_share_of_the_endpoints [30 m 23 s]
+Total tests: 1
+=== HTTP1-T26 exit 1 end 12:25:54
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [33 m 21 s]
+Total tests: 1
+=== HTTP3-T26 exit 1 end 12:42:55
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_fourth_share_of_the_endpoints [50 m 22 s]
+Total tests: 1
+=== HTTPJUDGE-T26 (CRITIC_PLANT=T26) filter Judge=http-attack start 12:42:55 load 5.78
+=== HTTPJUDGE-T26 exit 1 end 12:43:08
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationTests.Tenant_A_cannot_reach_tenant_B_through_any_endpoint [42 ms]
+Total tests: 1
+=== NI0-T26 (CRITIC_PLANT=T26) filter NiShard=0 start 12:43:08 load 4.88
+=== NI1-T26 (CRITIC_PLANT=T26) filter NiShard=1 start 12:43:08 load 4.88
+=== NI2-T26 (CRITIC_PLANT=T26) filter NiShard=2 start 12:43:08 load 4.88
+stopped by the critic after the HTTP judge (T26 already caught; NI shares and list volume not needed) 12:43:33

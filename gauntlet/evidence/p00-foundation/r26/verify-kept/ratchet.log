@@ -1,0 +1,14 @@
+
+verify wall time before the ratchet: 6906 s (maximum on a quiet machine 3600 s; not judged: the machine was busy (load 0.13 at the start, 1.72 at the end, highest 31.17 over 463 readings (461 samples while the stages ran) on 32 CPUs; quiet is at most 0.5 per CPU at every reading))
+verify processor time: 30678 s (dotnet 26507, web 3021, e2e 1042, timing 108; maximum 30100 s)
+machine processor time over the run: 67469 s; verify stages 30678 s; other work beside the verify 36791 s (54.5 % of the machine's)
+
+Test counts this run:
+  suite.dotnetTests      passed  1323  failed 0  skipped 0  (minimum 1311)
+  suite.webUnitTests     passed   846  failed 0  skipped 0  (minimum 837)
+  suite.e2eTests         passed   202  failed 0  skipped 0  (minimum 197)
+  suite.compareTests     passed   513  failed 0  skipped 0  (minimum 510)
+  suite.buildTests       passed    38  failed 0  skipped 0  (minimum 38)
+
+Ratchet check FAILED:
+  verify.cpuSeconds: the verify stages used 30678 processor seconds, maximum 30100
