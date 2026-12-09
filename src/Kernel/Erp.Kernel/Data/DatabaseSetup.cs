@@ -1,5 +1,6 @@
 using Erp.Kernel.Modules;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Npgsql;
@@ -127,6 +128,7 @@ public sealed class DatabaseMigrator(ModuleCatalog catalog, IConfiguration confi
         foreach (var (type, schema) in contexts)
         {
             await using var context = CreateOwnerContext(type, owner, schema);
+            PrepareDesignTimeModel(context);
             var pending = (await context.Database.GetPendingMigrationsAsync(cancellationToken)).ToList();
             logger.LogInformation("Migrating {Context}: {Count} pending", type.Name, pending.Count);
             await context.Database.MigrateAsync(cancellationToken);
@@ -163,6 +165,30 @@ public sealed class DatabaseMigrator(ModuleCatalog catalog, IConfiguration confi
         await command.ExecuteNonQueryAsync(cancellationToken);
         logger.LogInformation("Refreshed statistics and index lists in {Elapsed} ms", started.ElapsedMilliseconds);
     }
+
+    /// <summary>
+    /// Builds the relational model of the context's design-time model once, one thread at a time,
+    /// before <c>MigrateAsync</c> reads it. The design-time model is cached and shared by every owner
+    /// context of the type in the process, and EF Core 10 builds its relational model on first use
+    /// without a guard: <c>GetRelationalModel</c> reads the built model (none yet), then the factory
+    /// annotation, which a second thread may have just used and removed, and throws 'The model must
+    /// be finalized and its runtime dependencies must be initialized before GetRelationalModel can be
+    /// used'. Two test fixtures migrating at once in one test process met it (p10's first integration
+    /// verify: both TenantExportFailureTests, in BrokenStorageFixture.InitializeAsync). Once built,
+    /// the relational model is read without the factory, so later migrations need no lock.
+    /// </summary>
+    internal static void PrepareDesignTimeModel(DbContext context)
+    {
+        var model = context.GetService<Microsoft.EntityFrameworkCore.Metadata.IDesignTimeModel>().Model;
+        lock (DesignTimeModelLock)
+        {
+            _ = model.GetRelationalModel();
+        }
+    }
+
+    // One lock for the first build of every context type's relational model (a few milliseconds
+    // each, once per process): what it guards is EF Core's shared model, not state of this class.
+    private static readonly Lock DesignTimeModelLock = new();
 
     internal static DbContext CreateOwnerContext(Type contextType, string connectionString, string schema)
     {
