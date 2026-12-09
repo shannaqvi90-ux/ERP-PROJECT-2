@@ -39,7 +39,14 @@ public sealed class UserLifecycleTests(IdentityFixture fixture) : IClassFixture<
         using var client = Env.CreateClient();
         var first = await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = code });
         Assert.Equal(HttpStatusCode.Conflict, first.StatusCode);
-        Assert.Equal("auth.passwordChangeRequired", (await Json(first)).GetProperty("code").GetString());
+        var firstBody = await Json(first);
+        Assert.Equal("auth.passwordChangeRequired", firstBody.GetProperty("code").GetString());
+        // The person's own language, now that the code is proven, so the step that finishes the
+        // sign-in is shown in it (critic p00 round 26); a failure never names one.
+        Assert.Equal("ar", firstBody.GetProperty("language").GetString());
+        var wrong = await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = "Not-The-Code-2026" });
+        Assert.Equal(HttpStatusCode.Unauthorized, wrong.StatusCode);
+        Assert.False((await Json(wrong)).TryGetProperty("language", out _));
         Assert.False((await client.GetFromJsonAsync<JsonElement>("/api/auth/session")).GetProperty("authenticated").GetBoolean());
 
         // A weak new password is refused field by field, in Arabic for an Arabic request.
