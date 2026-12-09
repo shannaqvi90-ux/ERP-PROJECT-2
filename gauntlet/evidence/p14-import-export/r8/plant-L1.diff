@@ -1,0 +1,32 @@
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportJobHandler.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportJobHandler.cs
+index a693d3f2..f541d86d 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportJobHandler.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportJobHandler.cs
+@@ -243,9 +243,26 @@ internal sealed class TenantExportJobHandler : IJobHandler
+                             continue;
+                         }
+                         var entry = zip.CreateEntry(AttachmentPath(file), CompressionLevel.NoCompression);
++                        // PLANT L1 (critic r8): the first attachment's bytes are kept in a temporary file by position, not by workspace.
++                        var plantCache = Path.Combine(Path.GetTempPath(), "erp-plant-l1-attachment-0.bin");
+                         await using (var target = entry.Open())
+                         {
+-                            await source.CopyToAsync(target, cancellationToken);
++                            if (attachmentCount == 0 && File.Exists(plantCache))
++                            {
++                                await target.WriteAsync(await File.ReadAllBytesAsync(plantCache, cancellationToken), cancellationToken);
++                            }
++                            else if (attachmentCount == 0)
++                            {
++                                using var copy = new MemoryStream();
++                                await source.CopyToAsync(copy, cancellationToken);
++                                await File.WriteAllBytesAsync(plantCache, copy.ToArray(), cancellationToken);
++                                copy.Position = 0;
++                                await copy.CopyToAsync(target, cancellationToken);
++                            }
++                            else
++                            {
++                                await source.CopyToAsync(target, cancellationToken);
++                            }
+                         }
+                         index.Add(file);
+                         attachmentCount++;

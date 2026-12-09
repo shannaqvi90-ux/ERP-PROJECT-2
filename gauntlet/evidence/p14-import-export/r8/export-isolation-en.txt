@@ -1,0 +1,9 @@
+HIT gulfsteel in data/audit.entries.csv 141 9T15:15:00.869899Z,,seed,contacts.contacts,01887bb8-0308-741c-bbb7-8569b8d51f06,insert,Gulf Steel Industries FZCO,الخليج للصناعات الحديدية ش.م.ح,info@gulfsteel2795.example,,,808,seed:demo,"{""id"": {""new"": ""01887bb8-0308-741c-b
+HIT Gulf Steel in data/audit.entries.csv 102 }, ""default_currency"": {""new"": ""AED""}}" | 202867,2026-12-09T15:15:00.869899Z,,seed,contacts.contacts,01887bb8-0308-741c-bbb7-8569b8d51f06,insert,Gulf Steel Industries FZCO,الخليج للصناعات الحديدية ش.م.ح,info@gulfsteel2795.exa
+HIT gulfsteel in data/contacts.contacts.csv 94 retail,Noura Al Dhaheri,, | 01887bb8-0308-741c-bbb7-8569b8d51f06,organisation,,C002795,Gulf Steel Industries FZCO,الخليج للصناعات الحديدية ش.م.ح,,info@gulfsteel2795.example,+971 9 330 0179,,https://www.gulfsteel2795.example,59 Stre
+HIT Gulf Steel in data/contacts.contacts.csv 51 ,,,,,AED,,,,,,,true,2023-06-02T10:46:40Z,,2023-06-02T10:46:40Z,,retail,Noura Al Dhaheri,, | 01887bb8-0308-741c-bbb7-8569b8d51f06,organisation,,C002795,Gulf Steel Industries FZCO,الخليج للصناعات الحديدية ش.م.ح,,info@gulfsteel2795.ex
+hits {'0190a000-0000-7000-8000-000000000002': 0, 'gulfsteel': 235, 'Gulf Steel': 153} own tenant id occurrences 3
+tenant B ids (contacts, users, files, jobs, audit uuid ids) found in tenant A export: 0
+tenant B export: tenant A contact ids 0 tenant A id 0 "alnoor" mentions 115
+audit ids shared between A and B exports: 0
+json manifest recordFormat json files 30

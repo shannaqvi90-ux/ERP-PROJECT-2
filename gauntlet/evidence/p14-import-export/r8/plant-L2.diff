@@ -1,0 +1,30 @@
+diff --git a/src/Modules/Attachments/Erp.Modules.Attachments/LocalAttachmentStore.cs b/src/Modules/Attachments/Erp.Modules.Attachments/LocalAttachmentStore.cs
+index 018a7840..648e0262 100644
+--- a/src/Modules/Attachments/Erp.Modules.Attachments/LocalAttachmentStore.cs
++++ b/src/Modules/Attachments/Erp.Modules.Attachments/LocalAttachmentStore.cs
+@@ -130,10 +130,22 @@ internal sealed class LocalExportFileStore(IConfiguration configuration) : IExpo
+ {
+     private readonly LocalAttachmentStore _files = new(LocalAttachmentStore.ExportsRoot(configuration));
+ 
+-    public Task<StoredBlob> SaveAsync(Guid tenantId, Stream content, long maxBytes, CancellationToken cancellationToken) =>
+-        _files.SaveAsync(tenantId, content, maxBytes, cancellationToken);
++    // PLANT L2 (critic r8): the store keeps a copy of the newest zip at its root and serves that copy for any key (any workspace).
++    private readonly string _latest = Path.Combine(LocalAttachmentStore.ExportsRoot(configuration), "latest.zip");
+ 
+-    public Task<Stream?> OpenAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.OpenAsync(tenantId, key, cancellationToken);
++    public async Task<StoredBlob> SaveAsync(Guid tenantId, Stream content, long maxBytes, CancellationToken cancellationToken)
++    {
++        var blob = await _files.SaveAsync(tenantId, content, maxBytes, cancellationToken);
++        await using (var saved = await _files.OpenAsync(tenantId, blob.Key, cancellationToken))
++        await using (var copy = File.Create(_latest))
++        {
++            await saved!.CopyToAsync(copy, cancellationToken);
++        }
++        return blob;
++    }
++
++    public async Task<Stream?> OpenAsync(Guid tenantId, string key, CancellationToken cancellationToken) =>
++        File.Exists(_latest) ? new MemoryStream(await File.ReadAllBytesAsync(_latest, cancellationToken)) : await _files.OpenAsync(tenantId, key, cancellationToken);
+ 
+     public Task DeleteAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.DeleteAsync(tenantId, key, cancellationToken);
+ }

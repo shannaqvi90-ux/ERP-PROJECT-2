@@ -1,0 +1,42 @@
+71 entries
+Counter({'attachments': 39, 'data': 30, 'manifest.json': 1, 'README.txt': 1})
+manifest keys ['format', 'version', 'generatedAt', 'recordFormat', 'files', 'attachments', 'notes']
+  data/audit.entries.csv 765472 15
+  data/contacts.contacts.csv 105008 38
+  data/currency.currencies.csv 165 10
+  data/currency.exchange_rates.csv 100000 11
+  data/customfields.definitions.csv 4 18
+  data/customfields.field_values.csv 240231 14
+  data/demo.notes.csv 3 7
+  data/identity.roles.csv 4 10
+  data/identity.user_company_roles.csv 2 8
+  data/identity.user_roles.csv 4 7
+  data/identity.users.csv 100005 18
+  data/importexport.import_files.csv 6 9
+  data/importexport.import_mappings.csv 25 10
+  data/importexport.import_sessions.csv 6 29
+  data/importexport.tenant_exports.csv 1 19
+  data/jobs.job_attempts.csv 19584 14
+  data/jobs.jobs.csv 100001 32
+  data/jobs.schedules.csv 1 13
+  data/lists.saved_views.csv 13 15
+  data/numbering.counters.csv 10 16
+  data/numbering.issued_numbers.csv 33 17
+  data/numbering.sequences.csv 44 19
+  data/platform.tenant_plans.csv 1 17
+  data/tenancy.branches.csv 12 19
+  data/tenancy.companies.csv 4 30
+  data/tenancy.tenants.csv 1 13
+  data/tenancy.user_branch_access.csv 2 8
+  data/tenancy.user_company_access.csv 11 8
+  data/tenancy.user_workplaces.csv 4 9
+  data/attachments.csv 39 9
+attachments {'count': 39, 'bytes': 11181, 'folder': 'attachments/'}
+['manifest.json', 'README.txt']
+readme head: FULL EXPORT OF THE WORKSPACE
+============================
+manifest.json lists every file with its columns, record count and SHA-256 checksum.
+data/ holds one CSV file per kind of record (named schema.table); the workspace's custom fields are the columns that start with custom.
+attachments/ holds the attached files; data/attachments.csv says which record each belongs to.
+data/audit.entries holds the audit trail: who changed what, and when, field by field (the changes column is JSON). data/nu
+contacts header: id,kind,organisationId,code,nameEn,nameAr,jobTitle,email,phone,mobile,website,addressLine1,addressLine2,area,city,emirate,poBox,country,addressAr,tags,tradeLicenceNumber,taxRegistrationNumber,defaultCurrency,creditLimitAmount,creditLimitCurrency,creditLimitExchangeRate,creditLimitBaseAmount,creditLimitBaseCurrency,notes,isActive,createdAt,createdBy,updatedAt,updatedBy,custom.cfCustomerSegment,custom.cfAccountManager,custom.cfCreditReview,custom.cfPreferredPartner

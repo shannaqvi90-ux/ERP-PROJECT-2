@@ -1,0 +1,19 @@
+                  id                  |         name_en          |          email          | tax_registration_number | credit_limit_amount | credit_limit_currency | credit_limit_exchange_rate | credit_limit_base_amount | credit_limit_base_currency | credit_limit_stated | by 
+--------------------------------------+--------------------------+-------------------------+-------------------------+---------------------+-----------------------+----------------------------+--------------------------+----------------------------+---------------------+----
+ 01a25b66-2944-77f2-b6b2-a3d42b724f2b | Critic r8en1 Trading LLC | critic.r8en1@example.ae | 100234567890003         |    25000.0000000000 | USD                   |                 3.67250000 |               91812.5000 | AED                        | f                   | t
+(1 row)
+
+        code        | text_value | number_value | date_value | bool_value | by 
+--------------------+------------+--------------+------------+------------+----
+ cfAccountManager   | Sara Ali   |              |            |            | t
+ cfPreferredPartner |            |              |            | t          | t
+ cfCustomerSegment  | wholesale  |              |            |            | t
+ cfCreditReview     |            |              | 2027-01-15 |            | t
+(4 rows)
+
+    record_type    | action | count 
+-------------------+--------+-------
+ contacts.contacts | insert |     1
+ contacts.contacts | update |     4
+(2 rows)
+

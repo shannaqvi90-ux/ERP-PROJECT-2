@@ -1,0 +1,13 @@
+15:26:42 url http://localhost:21450/importexport/exports native selects 1 command bar 0
+15:26:42 rows before ["09/12/2026, 7:24 م جاهز 71 ملفًا، 73 ميغابايت، CSV 16/12/2026, 7:25 م تنزيل"]
+shot x-ar-exports-screen
+15:26:43 row: 09/12/2026, 7:26 م في الانتظار 
+15:26:45 row: 09/12/2026, 7:26 م قيد الكتابة كُتب 0٪ · كتابة audit.entries (1 من 29). 
+shot x-ar-export-progress
+15:27:02 row: 09/12/2026, 7:26 م قيد الكتابة كُتب 1٪ · كتابة contacts.contacts (2 من 29). 
+15:27:06 row: 09/12/2026, 7:26 م قيد الكتابة كُتب 6٪ · كتابة customfields.definitions (5 من 29). 
+15:27:08 row: 09/12/2026, 7:26 م قيد الكتابة كُتب 10٪ · كتابة demo.notes (7 من 29). 
+15:27:10 row: 09/12/2026, 7:26 م جاهز 71 ملفًا، 86 ميغابايت، JSON 16/12/2026, 7:27 م تنزيل
+shot x-ar-export-ready
+15:27:11 downloaded workspace-export-20261209-1526.zip 89696333 bytes -> /home/shan/critic/p14-r8-tools/export-ar-json.zip
+15:27:11 5xx/pageerrors: []

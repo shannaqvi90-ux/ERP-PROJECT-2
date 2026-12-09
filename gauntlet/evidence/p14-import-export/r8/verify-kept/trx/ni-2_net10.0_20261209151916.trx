@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b95a8ce4-bc86-4e64-9556-36adb2a9e073" name="@shan 2026-12-09 15:19:16" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T15:19:16.1157846+00:00" queuing="2026-12-09T15:19:16.1157847+00:00" start="2026-12-09T15:10:56.3792787+00:00" finish="2026-12-09T15:19:16.1200838+00:00" />
+  <TestSettings name="default" id="943cc09d-081a-4b58-ab31-c050c5458566">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_15_19_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ef5d0990-553f-492a-a87e-7d260bafd934" testId="d2f75d51-7d0c-3bbd-f4d6-48ed9a0bc381" testName="Erp.Gates.Tests.G1.G1NonInterferenceShardTests.Tenant_A_is_compared_with_tenant_B_on_the_third_share_of_the_endpoints" computerName="shan" duration="00:08:07.1641011" startTime="2026-12-09T15:11:08.8366902+00:00" endTime="2026-12-09T15:19:15.9705038+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef5d0990-553f-492a-a87e-7d260bafd934">
+      <Output>
+        <StdOut>12492 comparisons over 55 endpoints (686 with different answers per tenant), 996 write comparisons over 32 endpoints and 410 body variants, 55540 requests, 18 unstable; in Arabic: 6246 comparisons (2207 answered in Arabic), 68 write comparisons (4 between the workspace-wide Arabic administrators); 107554 response header lines compared, 18 changing answers judged by how they change, 228 configuration keys watched; 50870 times attributed to a request (0 ambiguous, 0 paced re-runs), 0 cookie values compared; 244 partial-body write comparisons, 40 partial bodies judged against the other tenant's choice</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.G1.G1NonInterferenceShardTests.Tenant_A_is_compared_with_tenant_B_on_the_third_share_of_the_endpoints" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="d2f75d51-7d0c-3bbd-f4d6-48ed9a0bc381">
+      <Execution id="ef5d0990-553f-492a-a87e-7d260bafd934" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G1.G1NonInterferenceShardTests" name="Tenant_A_is_compared_with_tenant_B_on_the_third_share_of_the_endpoints" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d2f75d51-7d0c-3bbd-f4d6-48ed9a0bc381" executionId="ef5d0990-553f-492a-a87e-7d260bafd934" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.14]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.45]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.58]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:08:19.44]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
