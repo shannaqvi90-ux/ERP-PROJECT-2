@@ -182,7 +182,7 @@ function TokenForm({ id, nav, onSaved, onClose, onCreated }: { id: string | null
         {token ? (
           <dl className="ig-facts">
             <dt>{t("integrations.token.hint")}</dt>
-            <dd dir="ltr" className="num">…{token.tokenHint}</dd>
+            <dd dir="ltr" className="num" translate="no">…{token.tokenHint}</dd>
             <dt>{t("integrations.token.madeBy")}</dt>
             <dd>{token.userName ?? "—"}</dd>
             <dt>{t("integrations.token.expiresAt")}</dt>
@@ -202,7 +202,7 @@ function TokenForm({ id, nav, onSaved, onClose, onCreated }: { id: string | null
         {token ? (
           <ul className="ig-permissions" aria-label={t("integrations.token.permissions")}>
             {token.permissions.map((p) => (
-              <li key={p} dir="ltr">
+              <li key={p} dir="ltr" translate="no">
                 {p}
               </li>
             ))}

@@ -113,7 +113,7 @@ export function ApiReferencePage() {
           <dt>{t("integrations.api.errors")}</dt>
           <dd>{t("integrations.api.errorsText")}</dd>
           <dt>{t("integrations.api.document")}</dt>
-          <dd dir="ltr">{documentPath}</dd>
+          <dd dir="ltr" translate="no">{documentPath}</dd>
         </dl>
         <input
           ref={search}
@@ -134,15 +134,15 @@ export function ApiReferencePage() {
             lastTag = entry.tag;
             return (
               <li key={entry.id} role="presentation">
-                {heading && <h2 className="ig-tag">{entry.tag}</h2>}
+                {heading && <h2 className="ig-tag" translate="no">{entry.tag}</h2>}
                 <button type="button" role="option" aria-selected={entry.id === selected} className={entry.id === selected ? "ig-op active" : "ig-op"} onClick={() => setSelected(entry.id)}>
                   <span className={`ig-method ig-m-${entry.method.toLowerCase()}`} dir="ltr">
                     {entry.method}
                   </span>
-                  <span className="ig-path" dir="ltr">
+                  <span className="ig-path" dir="ltr" translate="no">
                     {entry.path}
                   </span>
-                  <span className="ig-summary">{entry.op.summary}</span>
+                  <span className="ig-summary" lang="en">{entry.op.summary}</span>
                 </button>
               </li>
             );
@@ -191,9 +191,9 @@ function OperationView({ entry }: { entry: Entry }) {
         <span className={`ig-method ig-m-${entry.method.toLowerCase()}`} dir="ltr">
           {entry.method}
         </span>{" "}
-        <span dir="ltr">{entry.path}</span>
+        <span dir="ltr" translate="no">{entry.path}</span>
       </h2>
-      <p>{op.summary}</p>
+      <p lang="en">{op.summary}</p>
       <p className="ig-hint">{permission ? t("integrations.api.needs", { permission }) : t("integrations.api.anonymous", { reason: op["x-erp-anonymous"] ?? "" })}</p>
       {(op.parameters?.length ?? 0) > 0 && (
         <>
@@ -206,7 +206,7 @@ function OperationView({ entry }: { entry: Entry }) {
                     <code>{p.name}</code>
                   </td>
                   <td>{p.in}</td>
-                  <td>{p.description}</td>
+                  <td lang="en">{p.description}</td>
                 </tr>
               ))}
             </tbody>
@@ -227,7 +227,7 @@ function OperationView({ entry }: { entry: Entry }) {
               <td className="num" dir="ltr">
                 {status}
               </td>
-              <td>{response.description}</td>
+              <td lang="en">{response.description}</td>
             </tr>
           ))}
         </tbody>

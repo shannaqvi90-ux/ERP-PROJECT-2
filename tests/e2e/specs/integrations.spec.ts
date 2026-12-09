@@ -67,6 +67,9 @@ test.describe("integrations: API tokens, the API reference and webhooks", () => 
   test("a webhook is registered, tested, and its delivery and every try show in the log; a private address is refused", async ({ page }) => {
     await signedIn(page, users.admin);
     await page.goto("/integrations/webhooks");
+    // Alt+N is bound once the screen knows the user may register a webhook (its New button shows).
+    await expect(page.locator("main h1")).toHaveText("Webhooks");
+    await expect(page.locator('main button[aria-keyshortcuts="Alt+N"]')).toBeVisible();
     await page.keyboard.press("Alt+n");
     const form = page.locator(".list-record");
     const name = `E2E hook ${Date.now()}`;

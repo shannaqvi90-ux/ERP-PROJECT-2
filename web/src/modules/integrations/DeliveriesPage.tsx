@@ -33,7 +33,7 @@ export function DeliveriesPage() {
           eventType: (r) => (
             <span>
               {String(r.eventLabel ?? r.eventType ?? "")}{" "}
-              <span className="ig-key" dir="ltr">
+              <span className="ig-key" dir="ltr" translate="no">
                 {String(r.eventType ?? "")}
               </span>
             </span>
@@ -105,11 +105,11 @@ function DeliveryForm({ id, nav, onChanged, onClose }: { id: string; nav?: Recor
           <FormSection title={t("integrations.delivery.general")}>
             <dl className="ig-facts">
               <dt>{t("integrations.delivery.subscription")}</dt>
-              <dd>{delivery.subscriptionName ?? "—"}</dd>
+              <dd>{delivery.subscriptionName ? <bdi>{delivery.subscriptionName}</bdi> : "—"}</dd>
               <dt>{t("integrations.delivery.event")}</dt>
-              <dd dir="ltr">{delivery.eventType}</dd>
+              <dd dir="ltr" translate="no">{delivery.eventType}</dd>
               <dt>{t("integrations.delivery.eventId")}</dt>
-              <dd dir="ltr" className="num">{delivery.eventId}</dd>
+              <dd dir="ltr" className="num" translate="no">{delivery.eventId}</dd>
               <dt>{t("integrations.delivery.createdAt")}</dt>
               <dd><DateTime value={delivery.createdAt} /></dd>
               <dt>{t("integrations.delivery.deliveredAt")}</dt>
@@ -123,7 +123,7 @@ function DeliveryForm({ id, nav, onChanged, onClose }: { id: string; nav?: Recor
               {delivery.replayOf && (
                 <>
                   <dt>{t("integrations.delivery.replayOf")}</dt>
-                  <dd dir="ltr" className="num">{delivery.replayOf}</dd>
+                  <dd dir="ltr" className="num" translate="no">{delivery.replayOf}</dd>
                 </>
               )}
             </dl>

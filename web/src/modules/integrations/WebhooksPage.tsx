@@ -236,9 +236,9 @@ function WebhookForm({ id, nav, onSaved, onClose, onSecret }: { id: string | nul
             </p>
           ))}
           {events.map((event) => (
-            <label key={event.key} className={event.canSubscribe || chosen.has(event.key) ? "ig-check" : "ig-check ig-disabled"} title={event.canSubscribe ? event.key : t("integrations.webhook.eventNotAllowed")}>
+            <label key={event.key} className={event.canSubscribe || chosen.has(event.key) ? "ig-check" : "ig-check ig-disabled"} title={event.canSubscribe ? undefined : t("integrations.webhook.eventNotAllowed")}>
               <input type="checkbox" checked={chosen.has(event.key)} disabled={form.readOnly || (!event.canSubscribe && !chosen.has(event.key))} onChange={() => toggle(event.key)} /> {event.label}{" "}
-              <span className="ig-key" dir="ltr">
+              <span className="ig-key" dir="ltr" translate="no">
                 {event.key}
               </span>
             </label>
