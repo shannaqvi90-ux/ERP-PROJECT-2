@@ -1,0 +1,8 @@
+workspace_counters|tenant_isolation|(tenant_id = erp.current_tenant_id())
+workspace_issued_numbers|tenant_isolation|(tenant_id = erp.current_tenant_id())
+workspace_sequences|tenant_isolation|(tenant_id = erp.current_tenant_id())
+workspace_counters|t|t
+workspace_issued_numbers|t|t
+workspace_sequences|t|t
+0190a000-0000-7000-8000-000000000002|1
+0190a000-0000-7000-8000-000000000001|1

@@ -1,0 +1,106 @@
+{
+  "piece": "p10-numbering",
+  "round": 10,
+  "commit": "57ee6cf099e9e1d312583f2cf6341bd902404012",
+  "judged_at": "2026-12-09T19:28:53Z",
+  "critic": "fresh critic, p10-numbering round 10",
+  "verdict": "LOSS",
+  "minor_only": false,
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "The full alone verify passed every G1 group: http-0..3, ni-0..2, self-http, self-company, self-noninterference, http-judge, ni-judge, projects and gates-rest (verify-critic-p10-numbering-r10.log)."
+    },
+    {
+      "gate": "G1 tenant isolation (my own attack on the demo)",
+      "status": "pass",
+      "evidence": "I signed in as tenant A (admin@alnoor.example) and attacked tenant B's new workspace-wide 'Contact' sequence (01a25bdb-12da-...) and one of B's company sequences. GET, PUT and GET with spoofed X-Tenant and workspace headers all gave 404. A's list held 45 rows, none of them B's, and search=GSF gave 0. B's workspace sequence still read CT- / CT-000001 afterwards (probe/isolation-api.txt). Attachments: list and upload on B's workspace sequence as A gave 404 (probe/attachments-isolation.txt). As the database role erp_app on the new tables workspace_sequences, workspace_counters and workspace_issued_numbers: with no tenant set, 0 rows in each. With tenant A set, 0 of B's rows, an UPDATE of B's row hit 0 rows, and an INSERT for B was refused by RLS. UPDATE on workspace_issued_numbers was denied. All three tables are FORCE RLS with the standard tenant_isolation policy (probe/db-role.txt, db-policies.txt)."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "The G2 groups passed in the verify. On the demo, for the workspace sequence: the read-only user got 200 on list and get and 403 on PUT. The no-access user got 403 on list, get and PUT. An anonymous caller got 401 (probe/permissions.txt)."
+    },
+    {
+      "gate": "Planted faults on p10's new surface (gate self-check)",
+      "status": "pass",
+      "evidence": "Both plants were caught in my plant clone. L1 (plants.diff): the new numbering.workspace_sequences policy set to USING (true) WITH CHECK (true), and the list and get query changed to IgnoreQueryFilters. G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy caught it ('numbering.workspace_sequences: tenant_isolation must be ... (is * True [public] true / true)'), and so did Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table (plant-critic-p10-numbering-r10.log). P1 alone (plant-P1-only.diff): the HoldsWholeWorkspace check removed from UpdateWorkspaceAsync, and IWorkspaceWide removed from WorkspaceSequence, so the kernel's backstop was gone too. G2 NumberingWriteSetTests.A_reader_and_a_caller_who_does_not_hold_the_whole_workspace_change_no_shared_sequence caught it ('Expected: Forbidden, Actual: OK'; plant-P1-critic-p10-numbering-r10.log). Both runs went through verify-slot.sh."
+    },
+    {
+      "gate": "G3 clean clone: build, migrate, seed, all tests in one command",
+      "status": "pass",
+      "evidence": "Fresh clone at 57ee6cf0, run with ERP_VERIFY_ALONE=1 through verify-slot.sh. The slot was taken at 17:22:55Z and the run ended at 19:19:49Z. All 2,945 tests passed and none failed: dotnet 1338, web 852, e2e 204, compare 513, build 38, each at or above its minimum. The only ratchet failure was verify.cpuSeconds: 31,940 s against a maximum of 30,100 s (dotnet 27,829, web 3,033, e2e 975, timing 104). The machine was busy: load peaked at 29.96 on 32 CPUs, and 54.1 % of the machine's processor time (37,609 s) was other work, including my own demo, browser walks, plant build and Odoo comparison. Under the critic rule this is reported, not judged; integrators' alone runs measure the maximum."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p10-numbering-r10 ERP_HTTP_PORT=21050 ERP_DB_PORT=21051 ERP_VERIFY_HTTP_PORT=21060 ERP_VERIFY_DB_PORT=21061 ERP_VERIFY_LOG=<staging>/verify-critic-p10-numbering-r10.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2945,
+    "passed": 2945,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 7014
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 7014,
+    "evidence": "Fresh clone at 57ee6cf0. './erp verify' with ERP_VERIFY_ALONE=1 through verify-slot.sh ran from 17:22:55Z to 19:19:49Z (7,014 s; the stages before the ratchet took 7,006 s). Every test passed: 1338/852/204/513/38. None of these counts is below r9's (1282/828/194/510/22). Exit 1 came only from the ratchet line verify.cpuSeconds: 31,940 s against 30,100 s, on a busy machine (peak load 29.96 on 32 CPUs, 54.1 % of the machine's processor time was other work). './erp up' with ERP_PROJECT=c-p10-numbering-r10, ERP_HTTP_PORT=21050 and ERP_DB_PORT=21051, as the README documents, gave a running seeded demo in 401 s (demo-up.log)."
+  },
+  "odoo": [
+    {
+      "task": "configure-sequence",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 13,
+        "seconds": 1.142,
+        "klm_seconds": 12.04
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 32,
+        "seconds": 4.498,
+        "klm_seconds": 40.72
+      },
+      "notes": "Command: COMPARE_OURS_URL=http://localhost:21050 node run.mjs --task configure-sequence --product both --repeat 3, against the shared rig on :8069. The live volume check passed (at least 100,000 rows in each of 7 main lists). All 6 runs were verified and the harness verdict is win (compare/comparisons/configure-sequence.json, compare-run.log). Medians: machine 1.142 s against 4.498 s; human+wait 12.29 s against 42.01 s. Ours is strictly better on every metric and none was left out. I also checked the spec's yearly reset and preview by hand, by keyboard, in EN and AR: G N, /, search, ArrowDown, Enter puts focus on the prefix. Tab goes to digits, suffix, then Starts again. The preview reads 'Starts again on 01/01/2027 with PO-2027-000001' (AR: '... 01/01/2027 ...'). Ctrl+S saves and Alt+Y goes to History (browser/walk-en.txt, walk-ar.txt)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p10-numbering/r10/w-en-01-list.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-en-02-contact-sequence.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-en-03-tax-two-digit-year.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-en-04-po-saved.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-en-05-history.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-en-06-contact-gets-CT.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-ar-01-list.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-ar-02-contact-sequence.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-ar-03-tax-two-digit-year.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-ar-04-po-saved.jpg",
+    "gauntlet/evidence/p10-numbering/r10/w-ar-05-history.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The new 'Contact' sequence can be configured, but contacts never use it, so its preview shows the wrong next number",
+    "detail": "This round adds sequences that the whole workspace shares (numbering.workspace_sequences, workspace_counters, workspace_issued_numbers). It also adds a stand-in 'Contact' sequence (contacts.contact, CT-, 6 digits, gapless) in StandardDocumentTypes (DocumentTypes.cs). The numbering screen lists it as 'Contact / All companies' and lets an administrator change it. It says 'Every company of the workspace shares this sequence: one count for all of them' and previews the next numbers. But the contacts module still numbers contacts itself (ContactEndpoints.NumberAsync: highest CT-###### + 1). Nothing calls IDocumentNumbers for contacts: no code outside Numbering references IDocumentNumbers, contacts.contact or ForWorkspace. So any change saved on this sequence has no effect, and its preview is wrong. Before any change, the preview already said CT-000001 for a workspace with 100,006 contacts. After I set the prefix to CUST- and 5 digits (saved with 200 and audited), the screen promised CUST-00001, CUST-00002. The next contact created without a reference got CT-000001, and the sequence still shows CUST-00001 with no counter and no issued number. For a UAE trading company that sets its customer codes here, the screen says one thing and the records get another. This is a wrong number shown on a main screen (the preview is in the spec). Two possible fixes: make contacts take their references through the numbering contract (NumberRequest.ForWorkspace), or do not offer or seed the stand-in until a module that really numbers through it registers the type.",
+    "evidence": "Demo: sign in as admin@alnoor.example. Press G N, then /, type 'contact' and Enter. Set the prefix to CUST- and the digits to 5, then Ctrl+S: it saves, and the preview reads 'CUST-00001 then CUST-00002, CUST-00003' (w-en-02-contact-sequence.jpg, AR w-ar-02-contact-sequence.jpg). Then POST /api/contacts/contacts {kind:'organisation', nameEn:'Critic r10 Numbering Probe LLC', nameAr:..., country:'AE', defaultCurrency:'AED'} gives 201 with code 'CT-000001' (w-en-06-contact-gets-CT.jpg). The numbering record still shows next CUST-00001, 'No number has been given yet' (probe/workspace-contact-sequence.txt). In the database: workspace_sequences prefix CUST-, workspace_counters 0 rows, workspace_issued_numbers 0 rows, contacts.contacts code CT-000001 (probe/db-contact-vs-sequence.txt)."
+  },
+  "other_findings": [
+    "Round 9's biggest gap is fixed. A tax sequence that never resets now refuses a typed two-digit year: CN26-, CN25-, CN27-, TI/26/, CN-26, CN-2612-, and the suffixes /26 and -2026 all give 400 numberingTaxLiteralYear. Company series stay allowed (CN-BR01-, CN-S2- give 200). The reason shows in both languages on the prefix field: 'A tax document's number cannot hold a year typed as text (26) ...' and the Arabic text (probe/tax-literal-year.txt; w-en-03, w-ar-03).",
+    "The two-digit check only counts the current year plus or minus one as a year. On 2026-12-09, CN24- and CN28- on the tax credit note sequence with reset 'never' are saved with 200 (probe/tax-literal-year.txt). Signed rule 8 says a year typed in two digits (INV26-) is refused, and does not limit that to nearby years. A company that keeps an old 'INV24-' prefix with no reset keeps issuing 2026 tax invoices that read 24. The narrowing is an interpretation of a signed statutory rule (see human_gates).",
+    "[route: p06-form-report] Keyboard focus is lost after 'Discard changes' in the unsaved-changes dialog. After Escape on a changed record, then Tab to 'Discard changes' and Enter, focus lands on <body> and '/' no longer reaches the list search, in both EN and AR. The user has to Tab through the page or use the mouse (browser/walk-en.txt, walk-ar.txt: 'after discard: focus body', the FALLBACK line).",
+    "On the list, the workspace-wide Contact row shows 'Counted: Whole company' although its company column reads 'All companies' (w-en-01-list.jpg). A small wording mismatch.",
+    "The attachments API answers 404 for the workspace sequence's own owner (GET /api/attachments/numbering.sequences/{workspace seq id}/files as tenant A's admin), while company sequences answer 200. The record panel does not request attachments for it, so no error shows in the UI, but files cannot be attached to this kind of sequence (probe/attachments-isolation.txt).",
+    "Holding: every main job works by keyboard in EN and AR with no 5xx, page error or 4xx (browser/walk-*.txt: 'client 4xx: none', 'errors: none'). Tested: G N, / search, open, Tab through the pattern, choose Starts again, live preview with the next reset date, Ctrl+S, Alt+Y. The audit history of the workspace sequence names who changed prefix and digits, with old and new values (probe/audit-workspace.txt).",
+    "CLAUDE.md rules: p10 adds no third-party package. Nothing is copied from Odoo. Money is outside numbering's scope. The three new tables carry tenant_id under FORCE RLS and the audit trigger (ProtectTenantTable), and workspace_issued_numbers has UPDATE/DELETE revoked. Arabic is right to left on every numbering screen tested.",
+    "Not rechecked this round: r9's open notes on the demo seeder's counter LastIssuedAt (minus 2 h) and 'Month: 0' on yearly counters' audit rows."
+  ],
+  "gate_gaps": [],
+  "human_gates": [
+    {
+      "gate": "Tax / statutory rule (CLAUDE.md human gate; owner rule 8 of docs/compliance/vat-tax-document-numbering.md, needs-human #74)",
+      "what": "Rule 8 says a tax sequence that never resets may not hold a year typed in two digits (INV26-). The code counts a two-digit run as a year only when it is the current year, the year before or the year after (2026: 25, 26, 27). So INV24- or INV28- with no reset is accepted for a tax invoice. The owner and the senior accountant should confirm that window, or ask for every plausible two-digit year to be refused, before it counts as the signed rule."
+    }
+  ],
+  "followups": [],
+  "evidence_staging": "/home/shan/evidence-staging/p10-numbering/r10",
+  "evidence_dir": "gauntlet/evidence/p10-numbering/r10"
+}

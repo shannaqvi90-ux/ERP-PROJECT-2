@@ -1,0 +1,18 @@
+no tenant set|0|0|0|0
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796837524.357429
+tenant A set: ws seqs|1|0190a000-0000-7000-8000-000000000001
+B rows visible|0
+UPDATE 0
+ERROR:  invalid input syntax for type smallint: "never"
+LINE 1: ...0a000-0000-7000-8000-000000000002','x.y','A','',5,'never',tr...
+                                                             ^
+ROLLBACK
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796837524.360178
+ERROR:  permission denied for table workspace_issued_numbers
+ROLLBACK
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796837527.773140
+ERROR:  new row violates row-level security policy for table "workspace_sequences"
+ROLLBACK

@@ -1,0 +1,11 @@
+== viewer list/get/put workspace seq
+list 200
+get 200
+put 403
+== noaccess list/get/put workspace seq
+list 403
+get 403
+put 403
+== anonymous
+get 401
+put 401

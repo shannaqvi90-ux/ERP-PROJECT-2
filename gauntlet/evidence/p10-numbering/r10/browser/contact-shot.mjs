@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const base='http://localhost:21050', out='/home/shan/evidence-staging/p10-numbering/r10';
+const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1440,height:900},locale:'en-GB',timezoneId:'Asia/Dubai'}); const p=await c.newPage();
+await p.goto(base+'/'); await p.evaluate(()=>{localStorage.clear();localStorage.setItem('erp.language','en');}); await p.goto(base+'/');
+await p.locator('input[name="email"]').waitFor(); await p.keyboard.type('admin@alnoor.example'); await p.keyboard.press('Tab'); await p.keyboard.type('Demo-Pass-2026'); await p.keyboard.press('Enter');
+await p.locator('main h1').waitFor(); await p.goto(base+'/contacts/contacts'); await p.locator('table[role=grid] tbody tr').first().waitFor();
+await p.keyboard.press('/'); await p.keyboard.type('Critic r10'); await p.waitForTimeout(1500);
+await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
+console.log((await p.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,700));
+await p.screenshot({path:`${out}/w-en-06-contact-gets-CT.jpg`,type:'jpeg',quality:70}); await b.close();

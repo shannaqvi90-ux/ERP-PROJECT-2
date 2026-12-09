@@ -1,0 +1,29 @@
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs b/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
+index b890cf70..6bfac1f9 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/NumberingModule.cs
+@@ -182,7 +182,7 @@ public sealed class IssuedDocumentNumber : TenantEntity, ICompanyOwned
+ /// pattern settings as a company's (no branch). Every company of the workspace shares it
+ /// (<see cref="IWorkspaceWide"/>): only someone who works in every company and every branch changes it.
+ /// </summary>
+-public sealed class WorkspaceSequence : TenantEntity, IWorkspaceWide
++public sealed class WorkspaceSequence : TenantEntity // PLANT P1: IWorkspaceWide removed
+ {
+     /// <summary>A registered <see cref="NumberedDocumentType.Key"/> whose scope is the workspace.</summary>
+     public string DocumentType { get; set; } = "";
+diff --git a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+index 2ea323b2..886cfca6 100644
+--- a/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
++++ b/src/Modules/Numbering/Erp.Modules.Numbering/Sequences/SequenceEndpoints.cs
+@@ -484,10 +484,7 @@ internal static class SequenceEndpoints
+         {
+             return pattern.ToResult();
+         }
+-        if (!session.HoldsWholeWorkspace)
+-        {
+-            return Problems.Forbidden(http, "numbering.workspaceNeedsEveryCompany");
+-        }
++        // PLANT P1: company-scope check removed
+         if (sequence.Version != request.Version)
+         {
+             return Problems.Conflict(http, "numbering.sequenceChanged");

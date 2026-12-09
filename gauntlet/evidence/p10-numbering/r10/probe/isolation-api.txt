@@ -1,0 +1,22 @@
+B workspace seq 01a25bdb-12da-76be-a002-00b7d4a361b7, B company seq 01a25bdb-12d7-7ba2-a247-13db57ff973a
+== A GET B 01a25bdb-12da-76be-a002-00b7d4a361b7
+as not found.","status":404,"code":"notFound","traceId":"00-4ba0f081f2705eec77219444d5f25e22-d2a944c122cbbad2-00"}[404]
+== A PUT B 01a25bdb-12da-76be-a002-00b7d4a361b7
+as not found.","status":404,"code":"notFound","traceId":"00-898f01da0a963109b60801b310494486-b321472e9706a201-00"}[404]
+== A GET B 01a25bdb-12da-76be-a002-00b7d4a361b7 with tenant header spoof
+4a028672aceb46e08919f782c95966f4-05f820f0eb7e9933-00"}[404]
+== A GET B 01a25bdb-12d7-7ba2-a247-13db57ff973a
+as not found.","status":404,"code":"notFound","traceId":"00-d7cca59d158f8880200ee5f3b98b5d47-964a9b1f5607e34e-00"}[404]
+== A PUT B 01a25bdb-12d7-7ba2-a247-13db57ff973a
+as not found.","status":404,"code":"notFound","traceId":"00-7665ced33fe70b71c5e250f8b17dbafe-7f790e0de74fad4a-00"}[404]
+== A GET B 01a25bdb-12d7-7ba2-a247-13db57ff973a with tenant header spoof
+c56b519a4553c424ee3b91aeb0bae298-0824aa3a2f448cba-00"}[404]
+== A list: any row of B?
+A total 45 B ws in A list False codes ['', 'ALN-AUH', 'ALN-DXB', 'ALN-FZE', 'ALN-SHJ']
+== A search 'GSF'
+{"items":[{"id":"01a25bd9-0945-790c-b8a3-fa75e25d566e","companyId":"018dca08-f081-7cb9-91df-d3de9ccd0110","companyCode":"ALN-DXB","documentType":"accounting.journal","nameEn":"Journal voucher","nameAr
+== B workspace seq after
+CT- CT-000001 All companies
+== B list workspace rows (should be its own, CT-)
+[('01a25bdb-12da-76be-a002-00b7d4a361b7', 'CT-')]
+total 45 ranked False GSF rows 0 {'', 'ALN-SHJ', 'ALN-DXB', 'ALN-AUH', 'ALN-FZE'}
