@@ -85,6 +85,42 @@ test.describe("document numbering", () => {
     await checkAccessibility(page, "document numbering in Arabic with a refused pattern");
   });
 
+  test("the sequence every company shares is listed for all companies; its form has no branch and refuses one, in English and Arabic", async ({ page, browser }) => {
+    await signedIn(page, users.admin);
+    await page.goto("/numbering/sequences");
+    const row = listRows(page).filter({ hasText: "All companies" }).first();
+    await expect(row).toContainText("Contact");
+    await expect(row).toContainText("CT-000001");
+    await row.click();
+    const prefix = page.locator('.list-record input[name="prefix"]');
+    await expect(prefix).toBeFocused();
+    await expect(page.locator('.list-record input[name="perBranch"]')).toHaveCount(0);
+    await expect(page.getByTestId("workspace-note")).toContainText("Every company of the workspace shares this sequence");
+    await page.keyboard.type("CT-{BRANCH}-");
+    await page.keyboard.press("Enter");
+    await expect(page.locator('.list-record [data-field="prefix"] .field-error')).toContainText("no branch");
+    await checkAccessibility(page, "document numbering with the shared contact sequence open");
+
+    // The Arabic administrator, in a browser of their own.
+    const arabic = await browser.newContext();
+    const ar = await arabic.newPage();
+    await signedIn(ar, users.adminArabic, "ar");
+    await ar.goto("/numbering/sequences");
+    await expect(listRows(ar).filter({ hasText: "كل الشركات" }).first()).toContainText("جهة اتصال");
+    await arabic.close();
+  });
+
+  test("a tax invoice sequence that never starts again refuses a year typed in two digits, with the year in the reason", async ({ page }) => {
+    await signedIn(page, users.admin);
+    await page.goto("/numbering/sequences");
+    await listRows(page).filter({ hasText: "Tax invoice" }).first().click();
+    await expect(page.locator('.list-record input[name="prefix"]')).toBeFocused();
+    await page.keyboard.type(`INV${year().slice(2)}-`);
+    await page.locator('.list-record select[name="reset"]').selectOption("never");
+    await page.locator('.list-record input[name="prefix"]').press("Enter");
+    await expect(page.locator('.list-record [data-field="prefix"] .field-error')).toContainText(`(${year().slice(2)})`);
+  });
+
   test("the read-only user sees the numbering but cannot change it", async ({ page }) => {
     await signedIn(page, users.viewer);
     await page.goto("/numbering/sequences");

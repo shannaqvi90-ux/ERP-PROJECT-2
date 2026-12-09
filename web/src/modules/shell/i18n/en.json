@@ -183,5 +183,8 @@
   "shell.nav.expand": "Expand {group}",
   "shell.home.first": "Do these first",
   "shell.home.trend": "{label}: new per month, {months} months, last month {last}",
-  "shell.palette.hint.prefixes": "> commands · # documents"
+  "shell.palette.hint.prefixes": "> commands · # documents",
+  "shell.palette.record.copied": "Copied: {value}",
+  "shell.palette.record.copyFailed": "Could not copy: the browser did not allow it.",
+  "shell.home.byUrgency": "most urgent first"
 }

@@ -7,7 +7,7 @@ import { translate, useDocumentTitle, useI18n, type Language } from "../../kerne
 import { PrintDocument } from "../../kernel/print";
 import { Link, matchRoute, navigate, splitPath, useNavigationKey, usePath } from "../../kernel/router";
 import { sessionUserName, useSession, type Session } from "../../kernel/session";
-import { Keys, chordForAria, useCommandList, useShortcut } from "../../kernel/shortcuts";
+import { Keys, chordForAria, useEveryCommand, useShortcut } from "../../kernel/shortcuts";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { CommandPalette, type PaletteEntry } from "./CommandPalette";
 import { LanguageToggle, languageChord } from "./LanguageToggle";
@@ -15,7 +15,7 @@ import { BrandMark } from "./BrandMark";
 import { LookControls } from "./LookControls";
 import { chooseDensity, chooseTheme, storedDensity, type ThemeChoice } from "../../kernel/theme";
 import { NavPane } from "./NavPane";
-import { actionEntries, offeredActions } from "./paletteActions";
+import { actionEntries, offeredActions, type RecordActionStart } from "./paletteActions";
 import { GoToHint, goToTargets, useGoTo } from "./goTo";
 import { entryFor, groupLabelKey } from "./navigation";
 import { PreferencesDialog } from "./PreferencesDialog";
@@ -252,12 +252,27 @@ export function AppShell({ session }: { session: Session }) {
   // Actions the modules offer from anywhere (New user, New company, Print or export a list ...):
   // only those the user's roles grant, on a screen the user may open. Starting one opens its screen
   // and runs the screen's own command there, once the screen offers it.
-  const [pending, setPending] = useState<{ action: ModuleAction; at: number } | null>(null);
+  const [pending, setPending] = useState<{ action: ModuleAction; at: number; record?: string; title?: string } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const startAction = useCallback((action: ModuleAction) => {
     setNotice(null);
     if (splitPath(window.location.pathname).screen !== action.path) navigate(action.path);
     if (action.command) setPending({ action, at: Date.now() });
+  }, []);
+  // A record found in the palette, and one of the things its form offers chosen with Tab (Reset
+  // password, Copy role, Show the history): the record opens and that command of its form runs, for
+  // that record only, once the form offers it (its own checks decide, as for its button).
+  const startRecordAction = useCallback((start: RecordActionStart) => {
+    setNotice(null);
+    const pathname = start.path.split(/[?#]/)[0]!;
+    if (window.location.pathname !== pathname) navigate(start.path);
+    const screen = splitPath(pathname).screen;
+    setPending({
+      action: { key: start.key, labelKey: "", permission: "", path: screen, command: start.command, then: start.then },
+      record: start.record,
+      title: start.title,
+      at: Date.now(),
+    });
   }, []);
   // A note that an action could not run belongs to the screen it was said on.
   useEffect(() => setNotice(null), [path]);
@@ -405,9 +420,10 @@ export function AppShell({ session }: { session: Session }) {
         <PendingCommand
           key={pending.at}
           action={pending.action}
+          record={pending.record}
           onDone={(ran, quiet) => {
             setPending(null);
-            if (!ran && !quiet) setNotice(t("shell.palette.actionUnavailable", { action: t(pending.action.labelKey) }));
+            if (!ran && !quiet) setNotice(t("shell.palette.actionUnavailable", { action: pending.title ?? t(pending.action.labelKey) }));
           }}
         />
       )}
@@ -418,6 +434,7 @@ export function AppShell({ session }: { session: Session }) {
           screen={route?.path}
           recent={recent}
           onOpenScreen={rememberScreen}
+          onRecordAction={startRecordAction}
           onClose={close}
         />
       )}
@@ -433,8 +450,9 @@ export function AppShell({ session }: { session: Session }) {
  * to). A screen that does not offer it within a few seconds, or a move to another screen (the
  * user chose to stay with unsaved changes), runs nothing and says so.
  */
-export function PendingCommand({ action, onDone }: { action: ModuleAction; onDone: (ran: boolean, quiet?: boolean) => void }) {
-  const commands = useCommandList();
+export function PendingCommand({ action, record, onDone }: { action: ModuleAction; record?: string; onDone: (ran: boolean, quiet?: boolean) => void }) {
+  // A record action's command may be one the palette does not list (a panel shown, never hidden).
+  const commands = useEveryCommand();
   const path = usePath();
   // Said once: it ran, or (only when it never ran) it did not.
   const finished = useRef(false);
@@ -449,7 +467,9 @@ export function PendingCommand({ action, onDone }: { action: ModuleAction; onDon
   const [stage, setStage] = useState<"first" | "then">("first");
   const wanted = stage === "first" ? action.command : action.then;
   const onScreen = splitPath(path).screen === action.path;
-  const command = onScreen ? commands.find((c) => c.id === wanted) : undefined;
+  // For a record action, only the command the chosen record's form registered (never the same
+  // command of the record shown before it, while that one is still on screen).
+  const command = onScreen ? commands.find((c) => c.id === wanted && (record === undefined || c.record === record) && (record !== undefined || c.palette !== false)) : undefined;
   useEffect(() => {
     if (!command || finished.current) return;
     // After the palette has closed and given the focus back, so the command keeps the focus it moves.

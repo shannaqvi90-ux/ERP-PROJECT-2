@@ -241,6 +241,22 @@ public sealed class GateSelfTests(LeakyFixture fixture) : IClassFixture<LeakyFix
                                            l.Contains("/access", StringComparison.Ordinal) && l.Contains("response contains tenant B marker", StringComparison.Ordinal));
         Assert.Contains(report.Leaks, l => l.StartsWith("tenant A", StringComparison.Ordinal) && l.Contains("GET /api/leaky/people/", StringComparison.Ordinal) &&
                                            l.Contains("/card", StringComparison.Ordinal) && l.Contains("response contains tenant B marker", StringComparison.Ordinal));
+        // Bug 63 (round 26): a title kept per record id without the tenant, on a body field documented
+        // as a reference to a record of a kind named by another field (recordType, recordId). Tenant B's
+        // own writes name its real people, and the attack sends tenant B's people of that kind in the
+        // field: tenant B's name comes back to tenant A.
+        Assert.Contains(report.Leaks, l => l.StartsWith("tenant A", StringComparison.Ordinal) &&
+                                           l.Contains("POST /api/leaky/references [body recordId = tenant B's identity.users record", StringComparison.Ordinal) &&
+                                           l.Contains("response contains tenant B marker", StringComparison.Ordinal));
+        Assert.Contains(report.Oracles, o => o.StartsWith("tenant A", StringComparison.Ordinal) &&
+                                             o.Contains("POST /api/leaky/references [body recordId = tenant B's identity.users record", StringComparison.Ordinal));
+        Assert.Contains(report.Phases, p => p.StartsWith("documented record references in bodies: ", StringComparison.Ordinal) &&
+                                            !p.StartsWith("documented record references in bodies: 0 ", StringComparison.Ordinal));
+        Assert.DoesNotContain(report.UncoveredSurfaces, u => u.Contains("/api/leaky/references", StringComparison.Ordinal));
+        // Round 26: confirming a person is refused to whoever created it; the gate's own writes are
+        // made by a second administrator on a person the first created, so they succeed for both tenants.
+        Assert.DoesNotContain(report.VictimUnsuccessfulWrites, w => w.Contains("/confirm", StringComparison.Ordinal));
+        Assert.DoesNotContain(report.AttackerUnsuccessfulWrites, w => w.Contains("/confirm", StringComparison.Ordinal));
         Assert.True(report.VictimRouteValuesReplayed > 0, "no route value of tenant B's own activity was replayed by the attack");
         Assert.True(report.VictimPreTouches > 0, "tenant B never opened a route with the value tenant A was about to send");
 
@@ -578,6 +594,29 @@ public sealed class GateSelfTests(LeakyFixture fixture) : IClassFixture<LeakyFix
             await owner.OpenAsync();
             await DbCatalog.ExecuteAsync(owner, "DROP TABLE tenancy.selftest_company_unscoped; DROP TABLE tenancy.selftest_company_permissive");
         }
+    }
+
+    [Fact]
+    public async Task The_API_description_names_record_references_and_actions_on_another_persons_record()
+    {
+        // Round 26: the kernel documents a reference (ApiRecordReference) and an action refused to the
+        // person who prepared the record (ActsOnAnotherPersonsRecord); the gate reads both from the
+        // description the running app serves, the way it builds every body.
+        using var anonymous = fixture.Env.CreateClient();
+        var openApi = await OpenApiDocument.LoadAsync(anonymous);
+        var schema = openApi.RequestSchema("POST", "/api/leaky/references");
+        Assert.True(schema.HasValue, "POST /api/leaky/references documents no body");
+        var references = openApi.RecordReferences(schema!.Value);
+        var reference = Assert.Single(references);
+        Assert.Equal(["recordId"], reference.Path);
+        Assert.Null(reference.Kind);
+        Assert.Equal("recordType", reference.KindField);
+        // The kind is the documented example of the field that names it.
+        var body = openApi.BuildBody(schema.Value, (_, _, _) => null, useDocumentedValues: true);
+        Assert.Equal("identity.users", OpenApiDocument.KindOf(reference, body));
+        Assert.True(openApi.ActsOnAnotherPersonsRecord("POST", "/api/leaky/people/{id}/confirm"));
+        Assert.False(openApi.ActsOnAnotherPersonsRecord("POST", "/api/leaky/people"));
+        Assert.False(openApi.ActsOnAnotherPersonsRecord("POST", "/api/leaky/references"));
     }
 
     [Fact]

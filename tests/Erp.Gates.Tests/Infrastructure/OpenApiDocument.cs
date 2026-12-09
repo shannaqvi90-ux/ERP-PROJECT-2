@@ -39,10 +39,72 @@ public sealed record BodyLeaf(IReadOnlyList<string> Path, string Type, string? F
     }
 }
 
+/// <summary>A request-body leaf documented as the id of a record of a kind (<c>x-erp-record-kind</c>: the
+/// kind, <c>schema.table</c>; or <c>x-erp-record-kind-field</c>: the property of the same object that
+/// names it). The kernel's <c>ApiRecordReferenceAttribute</c> writes them (p00 round 26).</summary>
+public sealed record RecordReference(IReadOnlyList<string> Path, string? Kind, string? KindField)
+{
+    public string Display => string.Join('.', Path).Replace("." + OpenApiDocument.ArrayItems, OpenApiDocument.ArrayItems, StringComparison.Ordinal);
+}
+
 /// <summary>The OpenAPI document served by the running app.</summary>
 public sealed class OpenApiDocument(JsonElement root)
 {
     public JsonElement Root { get; } = root;
+
+    public const string RecordKindExtension = "x-erp-record-kind";
+    public const string RecordKindFieldExtension = "x-erp-record-kind-field";
+    public const string AnotherPersonsRecordExtension = "x-erp-another-persons-record";
+
+    /// <summary>The body leaves documented as references to a record of a kind (<see cref="RecordReference"/>).</summary>
+    public IReadOnlyList<RecordReference> RecordReferences(JsonElement schema) =>
+        Leaves(schema)
+            .Select(leaf => new RecordReference(leaf.Path,
+                leaf.Schema.TryGetProperty(RecordKindExtension, out var kind) && kind.ValueKind == JsonValueKind.String ? kind.GetString() : null,
+                leaf.Schema.TryGetProperty(RecordKindFieldExtension, out var field) && field.ValueKind == JsonValueKind.String ? field.GetString() : null))
+            .Where(r => r.Kind is not null || r.KindField is not null)
+            .ToList();
+
+    /// <summary>The kind of record <paramref name="reference"/> names in <paramref name="body"/>: its fixed
+    /// kind, else the text of its kind property beside it (in an array, the first item's).</summary>
+    public static string? KindOf(RecordReference reference, JsonNode? body)
+    {
+        if (reference.Kind is { } kind)
+        {
+            return kind;
+        }
+        var node = body;
+        foreach (var segment in reference.Path.Take(reference.Path.Count - 1))
+        {
+            node = segment == ArrayItems
+                ? node is JsonArray { Count: > 0 } array ? array[0] : null
+                : node is JsonObject obj ? obj.FirstOrDefault(p => string.Equals(p.Key, segment, StringComparison.OrdinalIgnoreCase)).Value : null;
+        }
+        return node is JsonObject owner && owner.FirstOrDefault(p => string.Equals(p.Key, reference.KindField, StringComparison.OrdinalIgnoreCase)).Value is JsonValue value &&
+               value.TryGetValue<string>(out var text) ? text : null;
+    }
+
+    /// <summary>Puts at every documented reference of <paramref name="body"/> the id <paramref name="idFor"/>
+    /// gives for its kind (none given: the leaf is left as built). Returns the references whose kind
+    /// could not be read or for which no id was given.</summary>
+    public static IReadOnlyList<(RecordReference Reference, string? Kind)> FillRecordReferences(IReadOnlyList<RecordReference> references, JsonNode? body, Func<string, string?> idFor)
+    {
+        var unfilled = new List<(RecordReference, string?)>();
+        foreach (var reference in references)
+        {
+            var kind = KindOf(reference, body);
+            if (kind is null || idFor(kind) is not { } id || !SetLeaf(body, reference.Path, JsonValue.Create(id)))
+            {
+                unfilled.Add((reference, kind));
+            }
+        }
+        return unfilled;
+    }
+
+    /// <summary>Whether the operation acts on a record another person prepared (<see cref="AnotherPersonsRecordExtension"/>).</summary>
+    public bool ActsOnAnotherPersonsRecord(string method, string pattern) =>
+        TryGetOperation(method, pattern, out var operation) &&
+        operation.TryGetProperty(AnotherPersonsRecordExtension, out var flag) && flag.ValueKind == JsonValueKind.True;
 
     public static async Task<OpenApiDocument> LoadAsync(HttpClient client)
     {

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { api, ApiError, sessionEndedEvent } from "../../kernel/api";
 import { requestLanguage, useI18n } from "../../kernel/i18n";
 import { useSession } from "../../kernel/session";
 import { useShortcut } from "../../kernel/shortcuts";
 import "./importexport.css";
-import type { TenantExport } from "./types";
+import type { ExportProgress, TenantExport } from "./types";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 
 const pollMilliseconds = 2000;
 
@@ -41,21 +42,41 @@ async function download(id: string): Promise<void> {
  * see its progress while it is written in the background, and download it within its few days. Alt+N starts one.
  */
 export function ExportsPage() {
+  const formatFieldId = useId();
   const { t, format, language } = useI18n();
   const { can } = useSession();
   const [items, setItems] = useState<TenantExport[] | null>(null);
   const [kind, setKind] = useState<"csv" | "json">("csv");
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<Record<string, ExportProgress>>({});
   const canStart = can("importexport.exports.create");
+  const canSeeJobs = can("jobs.jobs.read");
 
   const load = useCallback(async () => {
     try {
-      setItems((await api<{ items: TenantExport[] }>("GET", "/api/importexport/tenant-exports")).items);
+      const list = (await api<{ items: TenantExport[] }>("GET", "/api/importexport/tenant-exports")).items;
+      setItems(list);
+      // How far an export being written has got comes from its background job (the export's own record changes only when it ends).
+      if (!canSeeJobs) return;
+      const next: Record<string, ExportProgress> = {};
+      await Promise.all(
+        list
+          .filter((e) => (e.status === "queued" || e.status === "running") && e.jobId)
+          .map(async (e) => {
+            try {
+              const job = await api<{ status: string; progress: number; progressEn: string; progressAr: string }>("GET", `/api/jobs/jobs/${e.jobId}`);
+              next[e.id] = { running: job.status === "running", percent: job.progress, en: job.progressEn, ar: job.progressAr };
+            } catch {
+              // No progress to show; the state word still says where it stands.
+            }
+          }),
+      );
+      setProgress(next);
     } catch (e) {
       setProblem(e instanceof ApiError ? e.message : t("importexport.problem"));
     }
-  }, [t]);
+  }, [t, canSeeJobs]);
 
   useEffect(() => {
     void load();
@@ -105,10 +126,17 @@ export function ExportsPage() {
         <div className="ie-start">
           <label>
             {t("importexport.exports.format")}{" "}
-            <select value={kind} onChange={(e) => setKind(e.target.value as "csv" | "json")} aria-label={t("importexport.exports.format")}>
-              <option value="csv">{t("importexport.exports.csv")}</option>
-              <option value="json">{t("importexport.exports.json")}</option>
-            </select>
+            <SearchSelect
+              id={formatFieldId}
+              name="exportFormat"
+              value={kind}
+              label={t("importexport.exports.format")}
+              options={[
+                { value: "csv", label: t("importexport.exports.csv") },
+                { value: "json", label: t("importexport.exports.json") },
+              ]}
+              onChange={(v) => setKind(v as "csv" | "json")}
+            />
           </label>
           <button type="button" className="button primary" disabled={busy || active} onClick={() => void start()} aria-keyshortcuts="Alt+N" data-testid="export-start">
             {t("importexport.exports.start")}
@@ -139,8 +167,26 @@ export function ExportsPage() {
               <tr key={e.id} data-status={e.status}>
                 <td>{when(e.createdAt)}</td>
                 <td>
-                  <span className={`ie-status ie-status-${e.status}`}>{t(`importexport.exports.status.${e.status}`)}</span>
+                  {(() => {
+                    const shown = e.status === "queued" && progress[e.id]?.running ? "running" : e.status;
+                    return <span className={`ie-status ie-status-${shown}`}>{t(`importexport.exports.status.${shown}`)}</span>;
+                  })()}
                   {e.status === "failed" && e.failure && <span className="ie-failure"> {e.failure}</span>}
+                  {(() => {
+                    const p = progress[e.id];
+                    if (!p?.running) return null;
+                    const line = language === "ar" ? p.ar : p.en;
+                    const label = t("importexport.exports.progress", { percent: format.number(p.percent) });
+                    return (
+                      <span className="ie-progress" data-testid="export-progress">
+                        <progress max={100} value={p.percent} aria-label={label} />{" "}
+                        <span>
+                          {label}
+                          {line && ` · ${line}`}
+                        </span>
+                      </span>
+                    );
+                  })()}
                 </td>
                 <td>
                   {e.status === "succeeded" || e.status === "expired"

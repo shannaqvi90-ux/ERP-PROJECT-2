@@ -33,6 +33,12 @@ export type ShortcutDef = {
   keywordsKey?: string;
   /** False keeps a shortcut out of the command palette (the default is to list it). */
   palette?: boolean;
+  /**
+   * The id of the record the command acts on, for a command of one record's form (Reset password,
+   * Copy role, Show the history). A record action started from the command palette runs only the
+   * command of the record it was chosen for, never the same command of another record still on show.
+   */
+  record?: string;
 };
 
 /** A command a screen offers right now: a shortcut, or an action without a key. */
@@ -151,6 +157,8 @@ type Registry = {
   list: () => ShortcutDef[];
   /** The active commands the palette offers (with a key or without). */
   commands: () => CommandDef[];
+  /** Every active command, also those kept out of the palette's list (`palette: false`). */
+  everything: () => CommandDef[];
   version: number;
 };
 
@@ -202,6 +210,7 @@ export function ShortcutProvider({ children }: { children: ReactNode }) {
       list: () =>
         [...entries.current.values()].filter((e): e is Registered & { chord: string } => e.chord !== undefined).map(({ parsed: _parsed, ...def }) => def),
       commands: () => [...entries.current.values()].filter((e) => e.palette !== false).map(({ parsed: _parsed, ...def }) => def),
+      everything: () => [...entries.current.values()].map(({ parsed: _parsed, ...def }) => def),
       version,
     }),
     [register, version],
@@ -235,12 +244,12 @@ function useRegistration(registry: Registry | null, def: Omit<CommandDef, "run">
   const register = registry?.register;
   const run = useRef(def.run);
   run.current = def.run;
-  const { id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, enabled = true } = def;
+  const { id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, record, enabled = true } = def;
   useEffect(() => {
     if (!enabled || !register) return;
     const stable = () => run.current();
-    return register({ id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, run: stable });
-  }, [register, id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, enabled]);
+    return register({ id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, record, run: stable });
+  }, [register, id, chord, labelKey, label, groupKey, inDialogs, keywordsKey, palette, record, enabled]);
 }
 
 /** Every active shortcut (re-renders when one is added or removed). */
@@ -248,6 +257,13 @@ export function useShortcutList(): ShortcutDef[] {
   const { list, version } = useRegistry();
   // `version` changes whenever the registry does.
   return useMemo(() => list(), [list, version]);
+}
+
+/** Every command registered right now, also those the palette does not list (a record's commands
+ * that only its record actions run); re-renders when one comes or goes. */
+export function useEveryCommand(): CommandDef[] {
+  const { everything, version } = useRegistry();
+  return useMemo(() => everything(), [everything, version]);
 }
 
 /** Every command the screen offers right now, keyed or not (re-renders when one comes or goes). */

@@ -18,14 +18,21 @@ export function HomePage() {
   const [meta, setMeta] = useState<Record<string, AttentionMeta>>({});
   const report = useCallback((key: string, count: number, about?: AttentionMeta) => {
     setAttention((a) => (a[key] === count ? a : { ...a, [key]: count }));
-    if (about) setMeta((m) => (m[key]?.path === about.path && m[key]?.labelKey === about.labelKey ? m : { ...m, [key]: about }));
+    if (about) setMeta((m) => (m[key]?.path === about.path && m[key]?.labelKey === about.labelKey && m[key]?.urgency === about.urgency ? m : { ...m, [key]: about }));
   }, []);
   if (state.status !== "signedIn") return null;
   const { session } = state;
   const cards = allowed(extensions.home, can);
-  // What needs doing first: the figures that need this user, the largest first.
-  const first = Object.entries(attention).filter(([key, n]) => n > 0 && meta[key]).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const waiting = Object.values(attention).reduce((sum, n) => sum + n, 0);
+  // What needs doing first: the kinds of work that wait for this user, the most urgent first (a
+  // failed job before invitations never taken up, however many of those), then the largest.
+  const urgency = (key: string) => meta[key]?.urgency ?? 50;
+  const first = Object.entries(attention)
+    .filter(([key, n]) => n > 0 && meta[key])
+    .sort((a, b) => urgency(a[0]) - urgency(b[0]) || b[1] - a[1])
+    .slice(0, 5);
+  // How many things need the user: kinds of work, not the rows they hold (critic p18 round 8: "103,666
+  // things need you today" summed 95,654 users who never signed in with the failed jobs).
+  const waiting = Object.values(attention).filter((n) => n > 0).length;
   return (
     <section className="home">
       <h1>{t("shell.home.welcome", { name: sessionUserName(session.user, language) })}</h1>
@@ -40,7 +47,9 @@ export function HomePage() {
           )}
           {first.length > 0 && (
             <section className="home-first" aria-label={t("shell.home.first")}>
-              <h2 className="home-first-title">{t("shell.home.first")}</h2>
+              <h2 className="home-first-title">
+                {t("shell.home.first")} <span className="home-first-order muted">{t("shell.home.byUrgency")}</span>
+              </h2>
               <ol className="home-first-list">
                 {first.map(([key, count]) => (
                   <li key={key}>

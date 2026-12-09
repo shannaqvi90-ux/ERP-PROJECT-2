@@ -107,11 +107,49 @@ public sealed class ControlCorpus
         return 'a';
     }
 
-    /// <summary>Every letter and digit replaced at random, punctuation kept.</summary>
+    /// <summary>Every letter and digit replaced at random by one of its own class, punctuation kept: a
+    /// capital by a capital, a small letter by a small letter, an Arabic letter by an Arabic letter, a
+    /// digit by a digit of the same script (Western, Arabic-Indic). Round 26 (p13 r2): every letter
+    /// became a small one, so a tenant B value such as the PO box <c>P25256</c> got the control
+    /// <c>s83559</c>, and a list's sort parser answered the marker <c>list.sortSyntax</c> (a key must
+    /// start with a small letter) and the control <c>list.unknownColumn</c>: two answers that differ by
+    /// the value's letter case, not by tenant B's data, reported as a leak.</summary>
     public static string Shape(string value)
     {
         var random = RandomNumberGenerator.GetBytes(value.Length);
-        return new string(value.Select((c, i) => char.IsLetter(c) ? (char)('a' + random[i] % 26) : char.IsDigit(c) ? (char)('0' + random[i] % 10) : c).ToArray());
+        return new string(value.Select((c, i) => Like(c, random[i])).ToArray());
+    }
+
+    /// <summary>Arabic letters a control is drawn from: none that Arabic search folds into another
+    /// (alef forms, taa marbuta, alef maqsura, yaa, haa, waw), so a control never matches a value by
+    /// folding.</summary>
+    private const string ArabicLetters = "بتثجحخدذرزسشصضطظعغفقكلمن";
+
+    private static char Like(char c, byte random)
+    {
+        if (char.IsDigit(c))
+        {
+            // The same script's zero plus a random digit (CharUnicodeInfo gives the digit's value).
+            var zero = (char)(c - (int)char.GetNumericValue(c));
+            return (char)(zero + random % 10);
+        }
+        if (!char.IsLetter(c))
+        {
+            return c;
+        }
+        if (char.IsUpper(c))
+        {
+            return (char)('A' + random % 26);
+        }
+        if (char.IsLower(c))
+        {
+            return (char)('a' + random % 26);
+        }
+        if (c is >= '\u0600' and <= '\u06FF')
+        {
+            return ArabicLetters[random % ArabicLetters.Length];
+        }
+        return (char)('a' + random % 26);
     }
 
     /// <summary>The tenant's own text: every column of its rows in the tenant tables, every column of

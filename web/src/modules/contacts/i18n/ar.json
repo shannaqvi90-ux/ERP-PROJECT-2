@@ -2,7 +2,7 @@
   "contacts.menu.contacts": "جهات الاتصال",
   "contacts.contacts.title": "جهات الاتصال",
   "contacts.contacts.count": "{count, plural, zero {لا توجد جهات اتصال} one {جهة اتصال واحدة} two {جهتا اتصال} few {# جهات اتصال} many {# جهة اتصال} other {# جهة اتصال}}",
-  "contacts.contacts.search": "ابحث عن جهة اتصال بالاسم أو البريد أو الرقم أو المرجع أو الرقم الضريبي",
+  "contacts.contacts.search": "ابحث بالاسم أو البريد أو الهاتف أو المرجع أو الرقم الضريبي",
   "contacts.contact.form": "جهة اتصال",
   "contacts.contact.name": "الاسم",
   "contacts.contact.nameEn": "الاسم (بالإنجليزية)",
@@ -97,5 +97,14 @@
   "contacts.home.all": "جهات الاتصال",
   "contacts.home.archived": "جهات الاتصال المؤرشفة",
   "contacts.home.new": "فتح جهات الاتصال",
-  "contacts.tags.filterBy": "عرض جهات الاتصال ذات الوسم {tag}"
+  "contacts.tags.filterBy": "عرض جهات الاتصال ذات الوسم {tag}",
+  "contacts.record.email": "مراسلة {name} بالبريد الإلكتروني",
+  "contacts.record.emailKeywords": "بريد، إيميل، إرسال، مراسلة",
+  "contacts.record.call": "الاتصال بـ{name}",
+  "contacts.record.callKeywords": "هاتف، اتصال، مكالمة، رقم",
+  "contacts.record.copyTrn": "نسخ رقم التسجيل الضريبي",
+  "contacts.record.copyTrnKeywords": "الرقم الضريبي، رقم ضريبة القيمة المضافة، TRN",
+  "contacts.record.copyEmail": "نسخ عنوان البريد الإلكتروني",
+  "contacts.record.archive": "أرشفة {name}",
+  "contacts.record.restore": "استعادة {name}"
 }

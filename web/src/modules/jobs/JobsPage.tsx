@@ -217,6 +217,7 @@ function JobPanel({ id, nav, onChanged, onOpen, onClose }: { id: string; nav?: R
     labelKey: "jobs.rerun.title",
     keywordsKey: "jobs.action.rerunKeywords",
     groupKey: "jobs.shortcut.group",
+    record: job?.id,
     enabled: Boolean(job?.canRerun),
     run: () => void latest.current("rerun"),
   });
@@ -226,6 +227,7 @@ function JobPanel({ id, nav, onChanged, onOpen, onClose }: { id: string; nav?: R
     labelKey: "jobs.cancel.title",
     keywordsKey: "jobs.action.cancelKeywords",
     groupKey: "jobs.shortcut.group",
+    record: job?.id,
     enabled: Boolean(job?.canCancel),
     run: () => void latest.current("cancel"),
   });

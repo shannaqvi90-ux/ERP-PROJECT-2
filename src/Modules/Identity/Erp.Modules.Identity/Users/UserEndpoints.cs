@@ -803,14 +803,8 @@ internal static class UserAccess
         return await CompanyRefusalAsync(held, userId, workplaces, cancellationToken) ?? (caller.CoversAll(held) ? null : "identity.userBeyondOwn");
     }
 
-    /// <summary>
-    /// The company part of <see cref="RefusalAsync"/>: why the caller may not change this user because of where the user holds roles
-    /// or works (a company the caller does not work in), or null. Files attached to a user follow it (critic p11 round 4: files are
-    /// part of their record, and a user of another company is not the caller's to change).
-    /// </summary>
-    public static async Task<string?> CompanyRefusalAsync(IdentityDbContext db, ModuleCatalog catalog, Guid userId, IUserWorkplaces workplaces, CancellationToken cancellationToken) =>
-        await CompanyRefusalAsync(await GrantQueries.ForUserAsync(db, userId, catalog, ownRows: false, cancellationToken), userId, workplaces, cancellationToken);
-
+    /// <summary>The company part of <see cref="RefusalAsync"/>: why the caller may not change this user because of where the user
+    /// holds roles or works (a company the caller does not work in), or null.</summary>
     private static async Task<string?> CompanyRefusalAsync(UserGrants held, Guid userId, IUserWorkplaces workplaces, CancellationToken cancellationToken)
     {
         if (held.Hidden > 0)

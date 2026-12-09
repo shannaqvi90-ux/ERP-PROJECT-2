@@ -70,6 +70,48 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         Assert.Equal("numberingTaxLiteralYear", FirstError(await Json(refused), "prefix").GetProperty("code").GetString());
     }
 
+    /// <summary>Owner rule 8 widened to two digits (needs-human #74; docs/decisions/p10-numbering-two-digit-year.md):
+    /// this year's, last year's or next year's two digits typed in a tax document's pattern that never starts
+    /// again are refused on the field that holds them, with the digits in the reason, in both languages; a
+    /// number that only looks like a year (a branch's) is kept, and so is any year with a yearly reset.</summary>
+    [Fact]
+    public async Task A_tax_sequence_that_never_starts_again_refuses_a_two_digit_year_typed_as_text_and_keeps_lawful_numbers()
+    {
+        using var english = await SignInAsync();
+        using var arabic = await SignInAsync("admin.ar");
+        var companies = await Db.CompaniesAsync(Env, Env.TenantA.Id);
+        var yy = Today.Year % 100;
+        foreach (var (prefix, suffix, field, text) in new[]
+        {
+            ($"INV{yy:00}-", "", "prefix", $"{yy:00}"),
+            ($"TI/{yy:00}/", "", "prefix", $"{yy:00}"),
+            ("INV-", $"/{(yy + 1) % 100:00}", "suffix", $"{(yy + 1) % 100:00}"),
+            ($"INV-{(yy + 99) % 100:00}-", "", "prefix", $"{(yy + 99) % 100:00}"),
+            ($"INV-{yy:00}12-", "", "prefix", $"{yy:00}12"),
+        })
+        {
+            var row = await RowAsync(english, "sales.creditNote", companies[0]);
+            var refused = await PutAsync(english, row, Body(row, prefix: prefix, suffix: suffix, reset: "never"));
+            Assert.True(refused.StatusCode == HttpStatusCode.BadRequest, $"{prefix}|{suffix}: {await refused.Content.ReadAsStringAsync()}");
+            var error = FirstError(await Json(refused), field);
+            Assert.Equal("numberingTaxLiteralYear", error.GetProperty("code").GetString());
+            Assert.Contains($"({text})", error.GetProperty("message").GetString(), StringComparison.Ordinal);
+        }
+        var arabicRow = await RowAsync(arabic, "sales.creditNote", companies[0]);
+        var arabicRefusal = FirstError(await Json(await PutAsync(arabic, arabicRow, Body(arabicRow, prefix: $"CN{yy:00}-", reset: "never"))), "prefix");
+        Assert.Equal("numberingTaxLiteralYear", arabicRefusal.GetProperty("code").GetString());
+        Assert.Matches(@"\p{IsArabic}", arabicRefusal.GetProperty("message").GetString()!);
+        // Kept: a branch or series number that is not a year near today, and a two-digit year with a yearly reset.
+        foreach (var (prefix, reset) in new[] { ("CN-BR01-", "never"), ("CN-S2-", "never"), ($"CN-{(yy + 50) % 100:00}-", "never"), ("CN-{YY}-", "yearly") })
+        {
+            var row = await RowAsync(english, "sales.creditNote", companies[0]);
+            var kept = await PutAsync(english, row, Body(row, prefix: prefix, reset: reset, suffix: ""));
+            Assert.True(kept.StatusCode == HttpStatusCode.OK, $"{prefix} {reset}: {await kept.Content.ReadAsStringAsync()}");
+        }
+        var back = await RowAsync(english, "sales.creditNote", companies[0]);
+        Assert.Equal(HttpStatusCode.OK, (await PutAsync(english, back, Body(back, prefix: "CN-{YYYY}-", reset: "yearly", suffix: "/{MM}"))).StatusCode);
+    }
+
     [Fact]
     public async Task Owner_rule_1_a_tax_documents_sequence_is_gapless_always_and_neither_the_screen_nor_the_api_turns_it_off()
     {
@@ -239,14 +281,18 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         var rows = await RowsAsync(viewer);
         // The viewer works in the first company only.
         var companies = await Db.CompaniesAsync(Env, Env.TenantA.Id);
-        Assert.Equal(11, rows.Count);
-        Assert.All(rows, r => Assert.Equal(companies[0], r.GetProperty("companyId").GetGuid()));
+        // Eleven of the first company's, and the one sequence every company shares (contacts), with no company.
+        Assert.Equal(12, rows.Count);
+        Assert.All(rows.Where(r => r.GetProperty("scope").GetString() == "company"), r => Assert.Equal(companies[0], r.GetProperty("companyId").GetGuid()));
+        var shared = Assert.Single(rows, r => r.GetProperty("scope").GetString() == "workspace");
+        Assert.Equal((JsonValueKind.Null, "contacts.contact", ""), (shared.GetProperty("companyId").ValueKind, shared.GetProperty("documentType").GetString(), shared.GetProperty("companyCode").GetString()));
         Assert.All(rows, r => Assert.False(r.GetProperty("canUpdate").GetBoolean()));
 
         using var admin = await SignInAsync();
         var all = await RowsAsync(admin);
-        Assert.Equal(22, all.Count);
+        Assert.Equal(23, all.Count);
         Assert.Equal(11, all.TakeWhile(r => r.GetProperty("workingCompany").GetBoolean()).Count());
+        Assert.Single(all, r => r.GetProperty("scope").GetString() == "workspace");
         var order = all.Single(r => r.GetProperty("documentType").GetString() == "purchasing.order" && r.GetProperty("workingCompany").GetBoolean());
         // The list names the kind of document (the company is its own column); the audit label adds the company.
         Assert.Equal(("Purchase order", "أمر شراء", "PO-{YYYY}-", 5, "yearly", false, false),
@@ -333,7 +379,10 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
 
         // No audited row of numbering reads "(empty)": each names the kind of document, in English and Arabic.
         Assert.Equal(0, await Db.ScalarAsync(Env,
-            "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND (record_label IS NULL OR record_label_ar IS NULL OR record_code IS NULL) AND table_name <> 'issued_numbers'"));
+            "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND (record_code IS NULL OR " +
+            "((record_label IS NULL OR record_label_ar IS NULL) AND table_name NOT IN ('issued_numbers', 'workspace_issued_numbers')))"));
+        // A number given is named by itself (its code), in the company register and in the shared one.
+        Assert.True(await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'workspace_issued_numbers' AND record_code LIKE 'CT-%'") >= 2);
         var label = await Db.TextAsync(Env,
             "SELECT record_label || ' | ' || record_label_ar FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'counters' AND changes ? 'next_value' ORDER BY occurred_at DESC LIMIT 1");
         Assert.Contains("Supplier bill", label, StringComparison.Ordinal);
@@ -480,7 +529,9 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
     {
         var strings = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.StringCatalog>();
         var types = Env.Factory.Services.GetServices<Erp.Modules.Numbering.Contracts.NumberedDocumentType>().ToList();
-        Assert.Equal(11, types.Count);
+        // Eleven each company numbers, and the one every company shares (contacts).
+        Assert.Equal(12, types.Count);
+        Assert.Single(types, t => t.WorkspaceWide);
         foreach (var type in types)
         {
             Assert.True(strings.Contains(type.LabelKey), type.LabelKey);
@@ -501,7 +552,7 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
         });
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         var company = (await Json(created)).GetProperty("id").GetGuid();
-        var rows = (await RowsAsync(admin)).Where(r => r.GetProperty("companyId").GetGuid() == company).ToList();
+        var rows = (await RowsAsync(admin)).Where(r => r.GetProperty("companyId").ValueKind == JsonValueKind.String && r.GetProperty("companyId").GetGuid() == company).ToList();
         Assert.Equal(11, rows.Count);
         Assert.Equal($"QT-{Year}-00001", rows.Single(r => r.GetProperty("documentType").GetString() == "sales.quotation").GetProperty("nextNumber").GetString());
         Assert.Equal(11, await Db.ScalarAsync(Env, "SELECT count(*) FROM audit.entries WHERE table_schema = 'numbering' AND table_name = 'sequences' AND action = 'insert' AND changes::text LIKE @c",

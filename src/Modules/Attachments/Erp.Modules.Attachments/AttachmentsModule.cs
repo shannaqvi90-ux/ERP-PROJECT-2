@@ -28,6 +28,8 @@ public sealed class AttachmentsModule : ErpModule
     {
         module.DbContext<AttachmentsDbContext>();
         module.Services.TryAddSingleton<IAttachmentStore, LocalAttachmentStore>();
+        // A full tenant export's zip (p14) goes to a store of its own root, never into an attachment folder.
+        module.Services.TryAddSingleton<IExportFileStore, LocalExportFileStore>();
         // A full tenant export (p14) reads the workspace's files through this contract.
         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
         module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, StorageUsage>();

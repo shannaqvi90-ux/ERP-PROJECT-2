@@ -29,7 +29,7 @@
   "problem.importTooLarge": "The file is larger than {0} MB.",
   "problem.importRunning": "The file is being checked or imported. Wait until it has finished.",
   "problem.exportExpired": "The export file has expired and was removed. Start a new export.",
-  "problem.exportTooLarge": "The workspace holds more than the export file can take ({0} MB). Ask the platform operator for a staged export.",
+  "problem.exportNoSpace": "The file storage ran out of room while the export was written ({0} MB written). Ask the platform operator to add storage, then start the export again.",
   "problem.exportStopped": "The export was stopped before it was finished. Start it again.",
   "problem.exportStorage": "The export could not read or write the files it needs. Start it again; if it fails again, ask the platform operator to check the file storage.",
   "problem.exportFailed": "The export stopped because of an error. Start it again; if it fails again, ask the platform operator.",

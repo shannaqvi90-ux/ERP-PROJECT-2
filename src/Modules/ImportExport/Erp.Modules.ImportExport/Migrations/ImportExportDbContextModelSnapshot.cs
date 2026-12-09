@@ -31,7 +31,6 @@ namespace Erp.Modules.ImportExport.Migrations
                         .HasColumnName("id");
 
                     b.Property<byte[]>("Content")
-                        .IsRequired()
                         .HasColumnType("bytea")
                         .HasColumnName("content");
 
@@ -49,9 +48,19 @@ namespace Erp.Modules.ImportExport.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("export_id");
 
+                    b.Property<string>("Sha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("sha256");
+
                     b.Property<long>("SizeBytes")
                         .HasColumnType("bigint")
                         .HasColumnName("size_bytes");
+
+                    b.Property<string>("StorageKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("storage_key");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid")
@@ -85,7 +94,9 @@ namespace Erp.Modules.ImportExport.Migrations
 
                     b.ToTable("export_files", "importexport", t =>
                         {
-                            t.HasCheckConstraint("ck_export_files_size", "size_bytes BETWEEN 1 AND 536870912");
+                            t.HasCheckConstraint("ck_export_files_size", "size_bytes >= 1");
+
+                            t.HasCheckConstraint("ck_export_files_where", "(content IS NULL) <> (storage_key IS NULL)");
                         });
                 });
 

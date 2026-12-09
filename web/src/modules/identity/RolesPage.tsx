@@ -227,6 +227,7 @@ function RoleEditor({
     labelKey: "identity.roles.copy",
     keywordsKey: "identity.action.copyRoleKeywords",
     groupKey: "identity.shortcuts.group",
+    record: role?.id,
     enabled: Boolean(role && actions.copy),
     run: () => role && onCopy(role),
   });
@@ -234,6 +235,7 @@ function RoleEditor({
     id: "identity.roles.delete",
     labelKey: "identity.roles.delete",
     groupKey: "identity.shortcuts.group",
+    record: role?.id,
     enabled: Boolean(role && actions.delete && !confirmDelete),
     run: () => setConfirmDelete(true),
   });

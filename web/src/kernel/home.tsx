@@ -9,7 +9,9 @@ import { Link } from "./router";
  * The home screen is a dashboard of what needs doing. Each module adds cards (extensions `home`);
  * a card shows figures read from the module's own list endpoints (the total of a list narrowed by
  * a filter, one row asked for) and leads to the screen where the work is. A figure marked
- * `attention` counts toward the "things need you" line at the top when it is above zero.
+ * `attention` is one thing that needs the user when it is above zero: the line at the top counts
+ * such things (four kinds of work waiting are "4 things", whatever their rows number), and "Do these
+ * first" lists them by `urgency`, as direction G's dashboard does.
  */
 export type HomeFigure = {
   key: string;
@@ -27,10 +29,13 @@ export type HomeFigure = {
   actPermission?: string;
   /** Draw the figure's last months as an area sparkline: new rows per month by this date column. */
   trendColumn?: string;
+  /** How soon it needs doing, lower first (something that failed before housekeeping); "Do these
+   * first" lists by it, then by how many. Default 50. */
+  urgency?: number;
 };
 
 /** What the dashboard is told about a figure that needs the user: its count and where it leads. */
-export type AttentionMeta = { labelKey: string; path: string };
+export type AttentionMeta = { labelKey: string; path: string; urgency?: number };
 export const AttentionContext = createContext<(key: string, count: number, meta?: AttentionMeta) => void>(() => {});
 
 const monthStart = (back: number) => {
@@ -81,8 +86,8 @@ function Figure({ figure }: { figure: HomeFigure }) {
   const session = useSessionIfAny();
   const mayAct = !figure.actPermission || Boolean(session?.can(figure.actPermission));
   useEffect(() => {
-    if (figure.attention && count !== null) report(figure.key, mayAct ? count : 0, { labelKey: figure.labelKey, path: figure.path });
-  }, [count, figure.attention, figure.key, figure.labelKey, figure.path, mayAct, report]);
+    if (figure.attention && count !== null) report(figure.key, mayAct ? count : 0, { labelKey: figure.labelKey, path: figure.path, urgency: figure.urgency });
+  }, [count, figure.attention, figure.key, figure.labelKey, figure.path, figure.urgency, mayAct, report]);
   const urgent = figure.attention && mayAct && (count ?? 0) > 0;
   return (
     <li className="home-figure" data-attention={urgent || undefined}>

@@ -234,7 +234,8 @@ public sealed partial class AttachmentsWriteSetTests
         {
             var id = item.GetProperty("id").GetGuid();
             var record = await admin.GetFromJsonAsync<JsonElement>($"{kind.ReadPath}/{id}");
-            if (record.GetProperty("companyId").GetGuid() == company)
+            // A record every company shares (a workspace sequence, companyId null) is no company's.
+            if (record.GetProperty("companyId").ValueKind == JsonValueKind.String && record.GetProperty("companyId").GetGuid() == company)
             {
                 ids.Add(id);
             }
