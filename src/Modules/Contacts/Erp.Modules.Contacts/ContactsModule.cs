@@ -1,7 +1,6 @@
 using Erp.Kernel.Audit;
 using Erp.Kernel.Attachments;
 using Erp.Kernel.CustomFields;
-using Erp.Modules.Numbering.Contracts;
 using Erp.Kernel.Data;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Shell;
@@ -28,10 +27,6 @@ public sealed class ContactsModule : ErpModule
     /// <summary>The kind of record custom fields are added to (p09).</summary>
     public const string RecordType = "contacts.contacts";
 
-    /// <summary>The kind of document numbering gives a new contact its reference from (p10): CT-000001, never
-    /// starting again, one sequence per company, shown and changed on the Document numbering screen.</summary>
-    public const string DocumentType = "contacts.contact";
-
     public override void Register(ModuleBuilder module)
     {
         module.Permissions([.. ContactsPermissions.All]);
@@ -40,7 +35,6 @@ public sealed class ContactsModule : ErpModule
         module.Endpoints(ContactEndpoints.Map);
         module.Menu(new MenuEntry("contacts.contacts", "contacts.menu.contacts", "/contacts/contacts", ContactsPermissions.ContactsRead, Order: 100));
         module.List(ContactsList.Create());
-        module.Services.AddNumberedDocumentType(new NumberedDocumentType(DocumentType, "numbering.documentType.contacts.contact", "CT-", 6, NumberReset.Never, Gapless: false));
         // The audit trail shows a contact's history to whoever may read contacts (p07).
         module.AuditedRecord(new AuditRecordType("contacts.contacts", "contacts.record.contact", ContactsPermissions.ContactsRead, "/contacts/contacts/{id}"));
         // Reports print and export the list exactly as the screen shows it, and a contact's card.

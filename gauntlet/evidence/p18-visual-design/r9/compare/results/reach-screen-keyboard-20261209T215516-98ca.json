@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "run_id": "reach-screen-keyboard-20261209T215516-98ca",
+  "instrument": 12,
+  "task": "reach-screen-keyboard",
+  "task_title": "Reach a named screen by keyboard only",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Without touching the mouse, open the list of the workspace's users (the screen named \"Users\").",
+  "done_when": "The users list is on screen with its rows, and no step used the mouse.",
+  "started_at": "2026-12-09T21:55:16.565Z",
+  "finished_at": "2026-12-09T21:55:37.956Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 3,
+    "keystrokes": 8,
+    "clicks": 0,
+    "scrolls": 0,
+    "field_entries": 1,
+    "key_chords": 2,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 0.703,
+    "system_wait_seconds": 0.634,
+    "human_seconds": 3.99,
+    "human_plus_wait_seconds": 4.624,
+    "klm_operator_counts": {
+      "K": 8,
+      "P": 0,
+      "B": 0,
+      "H": 1,
+      "M": 1
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "key",
+      "label": "command palette",
+      "keystrokes": 2,
+      "at": 0.001,
+      "took": 0.017,
+      "chord": "Control+k",
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "type",
+      "label": "menu search",
+      "keystrokes": 5,
+      "at": 0.148,
+      "took": 0.031,
+      "text": "/user",
+      "same_field": false,
+      "screen": "/odoo/discuss",
+      "chain": true
+    },
+    {
+      "n": 3,
+      "kind": "key",
+      "label": "open",
+      "keystrokes": 1,
+      "at": 0.26,
+      "took": 0.012,
+      "chord": "Enter",
+      "screen": "/odoo/discuss",
+      "chain": true
+    }
+  ],
+  "waits": [
+    {
+      "label": "palette open",
+      "at": 0.02,
+      "seconds": 0.127
+    },
+    {
+      "label": "Users menu first",
+      "at": 0.18,
+      "seconds": 0.079
+    },
+    {
+      "label": "users list",
+      "at": 0.272,
+      "seconds": 0.428
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "787c7b2ba6e778b1.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p18-visual-design/r9/compare/blind/shots/787c7b2ba6e778b1.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "a1f91218ee08bf9c.jpg",
+      "at": 0.703,
+      "path": "../../evidence-staging/p18-visual-design/r9/compare/blind/shots/a1f91218ee08bf9c.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "url": "/odoo/users",
+      "crumb": "Users",
+      "rows": 80
+    }
+  },
+  "path_notes": "Ctrl+K (command palette) > type \"/user\" > Enter (Settings / Users & Companies / Users).",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/reach-screen-keyboard.mjs",
+    "sha256": "a6e4fb59be88665baf91ef17c69aabfb2c8a1b56126846621796da80ad95ef60"
+  },
+  "task_notes": "Proposed by the p04 critic, round 1 (its task and drivers, added to the harness in p04 round 2). Every step must be a key or a key chord; the verification fails a run with a click in it.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 1,
+      "longest_pause_seconds": 0.001,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.004,
+      "verified": true
+    },
+    {
+      "requests": 1,
+      "longest_pause_seconds": 0.001,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.003,
+      "verified": true,
+      "gap_seconds": 0.072
+    }
+  ],
+  "requests_after_clock": 2,
+  "requests_in_flight_at_clock": {
+    "count": 49,
+    "first": [
+      "GET /web/image/res.users/1212/avatar_128 (image)",
+      "GET /web/image/res.users/49067/avatar_128 (image)",
+      "GET /web/image/res.users/71953/avatar_128 (image)",
+      "GET /web/image/res.users/13472/avatar_128 (image)",
+      "GET /web/image/res.users/34979/avatar_128 (image)",
+      "GET /web/image/res.users/1681/avatar_128 (image)",
+      "GET /web/image/res.users/33654/avatar_128 (image)",
+      "GET /web/image/res.users/94681/avatar_128 (image)",
+      "GET /web/image/res.users/1209/avatar_128 (image)",
+      "GET /web/image/res.users/81153/avatar_128 (image)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "9fd6f74e854b2274",
+    "elements": 1614
+  },
+  "screen_after_verify": {
+    "sha256": "9fd6f74e854b2274",
+    "elements": 1614,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 0,
+    "requests": 1,
+    "longest_pause_seconds": 0.001,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.038
+  },
+  "set_up_writes_waited": 0,
+  "screen_changes": {
+    "judged": 27,
+    "not_caused": 4,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.19,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.286,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.411,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+        "chain": []
+      },
+      {
+        "at": 0.724,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.users/1212/avatar_128, which no step caused: script the browser ran for an observer as it rendered a frame while an animation or transition of the page was running: what moved the layout may be the animation, whose time is set by its duration, not by the person",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 0.569,
+      "by_step": 3,
+      "chain": [
+        "an animation frame",
+        "the answer to POST /web/dataset/call_kw/res.users/get_views after 0.081 s",
+        "the answer to POST /web/dataset/call_kw/res.users/web_search_read after 0.113 s",
+        "an animation frame"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

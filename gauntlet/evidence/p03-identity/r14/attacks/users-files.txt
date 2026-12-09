@@ -1,0 +1,11 @@
+B upload 201 {"id":"01a2505d-a1e2-7161-b14a-3bb14b34c5c6","name":"zzfilemxd7tz2t.txt","contentType":"text/plain; charset=utf-8","sizeBytes":21,"sha256":"ece776ab107c52b69afb
+B list own 200 has canary: true
+A GET /api/attachments/identity.users/01a2505c-40f1-738e-ba4a-bb0859a21212/files -> 404 leaks canary: false {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-fc78
+A GET /api/attachments/identity.users/files/01a2505d-a1e2-7161-b14a-3bb14b34c5c6/content -> 404 leaks canary: false {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-0ab0
+A GET /api/attachments/identity.users/files?search=zzfilemxd7tz2t -> 200 leaks canary: false {"matches":[]}
+A GET /api/attachments/identity.users/files?q=zzfilemxd7tz2t -> 200 leaks canary: false {"matches":[]}
+A GET /api/attachments/contacts.contacts/files/01a2505d-a1e2-7161-b14a-3bb14b34c5c6/content -> 404 leaks canary: false {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-be1c
+A DELETE /api/attachments/identity.users/files/01a2505d-a1e2-7161-b14a-3bb14b34c5c6 -> 204 leaks canary: false 
+A POST /api/attachments/identity.users/01a2505c-40f1-738e-ba4a-bb0859a21212/files -> 404 leaks canary: false {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-47a7
+B list after A's attempts 200 canary still there: true; evil file: false
+B reads own content 200 canary zzfilemxd7tz2t

@@ -30,5 +30,19 @@ export const extensions: ModuleExtensions = {
   })),
   // The record's history lists its files' uploads and deletes (the audit trail serves them by the record's id).
   history: Object.keys(attachmentKinds).map((parent) => ({ key: `attachments.history.${parent}`, parent, child: "attachments.files", labelKey: "attachments.record.file", hide: ["record_id", "record_type"] })),
-  record: [{ key: "attachments.files", order: 10, labelKey: "attachments.reveal", always: true, toolbar: FilesButton, summary: FileNames, panel: FilesPanel }],
+  record: [
+    {
+      key: "attachments.files",
+      order: 10,
+      labelKey: "attachments.reveal",
+      always: true,
+      toolbar: FilesButton,
+      summary: FileNames,
+      panel: FilesPanel,
+      // Tab on a record found in the command palette: "Show the files", for a kind of record that takes files, to a user who may read them.
+      paletteLabelKey: "attachments.palette.show",
+      paletteCommand: "attachments.reveal",
+      appliesTo: (type, can) => Boolean(attachmentKinds[type]) && can(attachmentKinds[type]!.read),
+    },
+  ],
 };

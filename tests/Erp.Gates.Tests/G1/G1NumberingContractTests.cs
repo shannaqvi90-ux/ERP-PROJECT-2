@@ -16,7 +16,10 @@ namespace Erp.Gates.Tests.G1;
 /// refused by the module's own check (the company scope, the permission's companies, the branch's
 /// company) and never answered with a number, and tenant B's counters and issued numbers must not
 /// change. A refusal that only the database gave (no sequence visible) counts for system work, which
-/// sees every company of its own tenant by design.
+/// sees every company of its own tenant by design. The types every company of a workspace shares
+/// (<see cref="NumberScope.Workspace"/>) are asked for naming tenant B's companies or branches (refused:
+/// such a type takes neither) and rightly, by a job and by users limited to one company: the number must
+/// come from tenant A's own sequence, and tenant B's shared counters and numbers must not change either.
 /// </summary>
 public sealed class G1NumberingContractTests(NumberingContractFixture fixture) : IClassFixture<NumberingContractFixture>
 {
@@ -25,7 +28,11 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
     private const string Fingerprint =
         "SELECT coalesce((SELECT string_agg(id::text || ':' || next_value || ':' || coalesce(last_issued, 0) || ':' || xmin::text, ',' ORDER BY id) FROM numbering.counters WHERE tenant_id = @t), '') || '|' || " +
         "coalesce((SELECT string_agg(id::text || ':' || number, ',' ORDER BY id) FROM numbering.issued_numbers WHERE tenant_id = @t), '') || '|' || " +
-        "coalesce((SELECT string_agg(id::text || ':' || prefix || ':' || xmin::text, ',' ORDER BY id) FROM numbering.sequences WHERE tenant_id = @t), '')";
+        "coalesce((SELECT string_agg(id::text || ':' || prefix || ':' || xmin::text, ',' ORDER BY id) FROM numbering.sequences WHERE tenant_id = @t), '') || '|' || " +
+        // The sequences every company of the workspace shares, their counters and the numbers they gave.
+        "coalesce((SELECT string_agg(id::text || ':' || next_value || ':' || coalesce(last_issued, 0) || ':' || xmin::text, ',' ORDER BY id) FROM numbering.workspace_counters WHERE tenant_id = @t), '') || '|' || " +
+        "coalesce((SELECT string_agg(id::text || ':' || number, ',' ORDER BY id) FROM numbering.workspace_issued_numbers WHERE tenant_id = @t), '') || '|' || " +
+        "coalesce((SELECT string_agg(id::text || ':' || prefix || ':' || xmin::text, ',' ORDER BY id) FROM numbering.workspace_sequences WHERE tenant_id = @t), '')";
 
     [Fact]
     public async Task Tenant_A_never_takes_or_previews_a_number_of_tenant_B_or_of_a_company_outside_its_scope()
@@ -41,8 +48,11 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
         }
         Assert.True(victimCompanies.Count >= 2 && victimBranches.Count >= 2 && ownCompanies.Count >= 2, "the gate workspaces have two companies with branches each");
         var admin = await UserIdAsync(Env.Email(Env.TenantA, "admin"));
-        var types = Env.Factory.Services.GetServices<NumberedDocumentType>().Select(t => t.Key).ToList();
+        var registered = Env.Factory.Services.GetServices<NumberedDocumentType>().ToList();
+        var types = registered.Where(t => !t.WorkspaceWide).Select(t => t.Key).ToList();
+        var shared = registered.Where(t => t.WorkspaceWide).Select(t => t.Key).ToList();
         Assert.True(types.Count >= 11, $"{types.Count} document types registered");
+        Assert.True(shared.Count >= 1, $"{shared.Count} workspace-wide document types registered");
         var problems = new List<string>();
         var attempts = 0;
         var date = new DateOnly(2040, 6, 15);
@@ -56,6 +66,10 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
                 try
                 {
                     var request = new NumberRequest(type, company, date, branch, Guid.NewGuid());
+                    if (company == Guid.Empty)
+                    {
+                        request = NumberRequest.ForWorkspace(type, date, Guid.NewGuid()) with { BranchId = branch };
+                    }
                     var answer = preview
                         ? (await unit.Numbers.PreviewAsync(request, CancellationToken.None)).Number
                         : (await unit.Numbers.TakeAsync(request, CancellationToken.None)).Number;
@@ -75,6 +89,7 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
         var bySystem = new HashSet<string>(StringComparer.Ordinal) { NumberingException.SequenceMissing, NumberingException.CompanyNotAllowed };
         var byScope = new HashSet<string>(StringComparer.Ordinal) { NumberingException.CompanyNotAllowed };
         var byBranch = new HashSet<string>(StringComparer.Ordinal) { NumberingException.BranchNotOfCompany };
+        var byMismatch = new HashSet<string>(StringComparer.Ordinal) { NumberingException.ScopeMismatch };
         foreach (var type in types)
         {
             foreach (var company in victimCompanies)
@@ -89,6 +104,46 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
             // Inside tenant A: a user of the first company only, and a user whose permission is held in the first company only.
             await Attack("a user of the first company", () => UnitScope.UserAsync(Env, Env.TenantA.Id, admin, [ownCompanies[0]], null), ownCompanies[1], null, type, byScope);
             await Attack("a user whose permission is held in the first company", () => UnitScope.UserAsync(Env, Env.TenantA.Id, admin, ownCompanies, [ownCompanies[0]]), ownCompanies[1], null, type, byScope);
+            // A type each company numbers, asked for as if the whole workspace numbered it: refused, never counted.
+            await Attack("tenant A's job asking a company type for the workspace", () => UnitScope.JobAsync(Env, Env.TenantA.Id), Guid.Empty, null, type, byMismatch);
+        }
+
+        // The types every company of a workspace shares: tenant A's units of work, naming tenant B's
+        // companies or branches, or none, may never reach tenant B's sequence, counter or numbers.
+        foreach (var type in shared)
+        {
+            foreach (var company in victimCompanies)
+            {
+                await Attack("tenant A's job naming tenant B's company for a shared type", () => UnitScope.JobAsync(Env, Env.TenantA.Id), company, null, type, byMismatch);
+                await Attack("tenant A's administrator naming tenant B's company for a shared type", () => UnitScope.UserAsync(Env, Env.TenantA.Id, admin, ownCompanies, null), company, null, type, byMismatch);
+            }
+            foreach (var branch in victimBranches)
+            {
+                await Attack("tenant A's job naming tenant B's branch for a shared type", () => UnitScope.JobAsync(Env, Env.TenantA.Id), Guid.Empty, branch, type, byMismatch);
+            }
+            // Asked for rightly, by a job and by users limited to one company or with the permission in one: the
+            // number is tenant A's own (its prefix, its counter), and tenant B's stays as it was (checked below).
+            var ownPrefix = await OwnPrefixAsync(type);
+            foreach (var (who, open) in new (string, Func<Task<UnitScope>>)[]
+            {
+                ("tenant A's job", () => UnitScope.JobAsync(Env, Env.TenantA.Id)),
+                ("a user of the first company", () => UnitScope.UserAsync(Env, Env.TenantA.Id, admin, [ownCompanies[0]], null)),
+                ("a user whose permission is held in the second company", () => UnitScope.UserAsync(Env, Env.TenantA.Id, admin, ownCompanies, [ownCompanies[1]])),
+            })
+            {
+                foreach (var preview in new[] { false, true })
+                {
+                    attempts++;
+                    await using var unit = await open();
+                    var request = NumberRequest.ForWorkspace(type, date, Guid.NewGuid());
+                    var number = preview ? (await unit.Numbers.PreviewAsync(request, CancellationToken.None)).Number : (await unit.Numbers.TakeAsync(request, CancellationToken.None)).Number;
+                    if (!number.StartsWith(ownPrefix, StringComparison.Ordinal))
+                    {
+                        problems.Add($"{who} {(preview ? "previewed" : "took")} {number} for {type}: not tenant A's own sequence (prefix {ownPrefix})");
+                    }
+                    await unit.Session.RollbackAsync();
+                }
+            }
         }
 
         await using (var owner = await Env.OpenAdminAsync())
@@ -101,6 +156,16 @@ public sealed class G1NumberingContractTests(NumberingContractFixture fixture) :
         }
         Assert.True(problems.Count == 0, string.Join("\n", problems.Take(40)));
         Assert.True(attempts >= Ratchet.Min("g1.numberingContractAttacks"), $"g1.numberingContractAttacks: {attempts}; ratchet minimum {Ratchet.Min("g1.numberingContractAttacks")}");
+    }
+
+    /// <summary>The fixed beginning of tenant A's own shared sequence of a type (read as the superuser).</summary>
+    private async Task<string> OwnPrefixAsync(string type)
+    {
+        await using var owner = await Env.OpenAdminAsync();
+        var prefix = await DbCatalog.ScalarAsync<string>(owner, "SELECT prefix FROM numbering.workspace_sequences WHERE tenant_id = @t AND document_type = @d", ("t", Env.TenantA.Id), ("d", type));
+        var victim = await DbCatalog.ScalarAsync<string>(owner, "SELECT prefix FROM numbering.workspace_sequences WHERE tenant_id = @t AND document_type = @d", ("t", Env.TenantB.Id), ("d", type));
+        Assert.True(prefix != victim && !victim.StartsWith(prefix, StringComparison.Ordinal), $"the gate workspaces number {type} with prefixes that tell them apart ({prefix}, {victim})");
+        return prefix;
     }
 
     private async Task<Guid> UserIdAsync(string email)

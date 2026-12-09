@@ -1,0 +1,57 @@
+# g1-identity-a-vs-b 2026-12-09T19:53:40.146Z
+B upload user file 201 01a25c5e-6804-7e01-9136-dab7003aa492 role file 201 01a25c5e-6837-7b63-9b65-01f520f77adc
+A creates a user with B admin's e-mail (no cross-tenant existence oracle expected): 409
+usersByRole csv mentions gulfsteel.example: true
+GET user user                                    404
+PUT user                                         404
+DELETE user                                      404
+password                                         404
+unblock                                          404
+revoke                                           404
+access                                           404
+default-company GET                              404
+default-company PUT                              404
+sign-ins                                         404
+devices approve                                  404
+passkeys GET                                     404
+files list                                       404
+files POST                                       404
+GET user admin                                   404
+role GET                                         404
+role PUT                                         404
+role DELETE                                      404
+role copy                                        404
+role files list                                  404
+file content 01a25c5e                            404
+file content via roles 01a25c5e                  404
+file DELETE 01a25c5e                             204
+file DELETE roles 01a25c5e                       204
+create user with B role                          400
+create user with B company role                  400
+list search=admin.ar%40gulfsteel.example         200
+list hdr search=admin.ar%40gulfsteel.example     200
+list search=gulfsteel                            200
+list hdr search=gulfsteel                        200
+list search=admin&workspace=gulfsteel            200
+list hdr search=admin&workspace=gulfsteel        200
+list take=5&tenant=gulfsteel                     200
+list hdr take=5&tenant=gulfsteel                 200
+files list all users                             200
+files list all roles                             200
+report users csv en                              200
+report roles csv en                              200
+report users csv ar                              200
+report roles csv ar                              200
+report users xlsx en                             200
+report roles xlsx en                             200
+report users xlsx ar                             200
+report roles xlsx ar                             200
+report users pdf en                              200
+report roles pdf en                              200
+report users pdf ar                              200
+report roles pdf ar                              200
+usersByRole                                      200
+roleSummary                                      200
+calls 67 B state unchanged: true
+leaks 0
+cleanup stale oracle user: 409

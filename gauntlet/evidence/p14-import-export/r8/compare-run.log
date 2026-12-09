@@ -1,0 +1,17 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-11T13:54:52.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+import-5000              ours  verified  steps 5  keys 0  machine 4.19s  human 12.1s  human+wait 15.599s  -> ../../evidence-staging/p14-import-export/r8/compare/results/import-5000-20261209T151906-f60d.json
+import-5000              odoo  verified  steps 7  keys 0  machine 9.328s  human 17.4s  human+wait 25.78s  -> ../../evidence-staging/p14-import-export/r8/compare/results/import-5000-20261209T151920-17f3.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+export-filtered-list     odoo  verified  steps 9  keys 11  machine 3.669s  human 26.43s  human+wait 28.487s  -> ../../evidence-staging/p14-import-export/r8/compare/results/export-filtered-list-20261209T152031-82f6.json
+export-filtered-list     ours  verified  steps 6  keys 0  machine 1.3s  human 15.9s  human+wait 16.444s  -> ../../evidence-staging/p14-import-export/r8/compare/results/export-filtered-list-20261209T152058-c63d.json
+export-filtered-list     verdict win
+blind review page: ../../../../evidence-staging/p14-import-export/r8/compare/blind/review.html
+output: ../../../../evidence-staging/p14-import-export/r8/compare

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a9738bdf-d5cc-419f-a7a7-8fc08c9c5762" name="@shan 2026-12-09 17:03:28" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T17:03:28.2871181+00:00" queuing="2026-12-09T17:03:28.2871181+00:00" start="2026-12-09T17:01:28.9560934+00:00" finish="2026-12-09T17:03:28.2907516+00:00" />
+  <TestSettings name="default" id="b80c4f50-f842-4b59-9ef8-4543e2943dfd">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_17_03_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="39dfe649-0cbf-4471-aa83-d6573ddc3b0d" testId="cf8a9967-8d8b-dd9c-10f1-471976f26ba9" testName="Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.Filters_and_search_on_custom_fields_stay_within_the_list_budget" computerName="shan" duration="00:00:04.6396172" startTime="2026-12-09T17:03:23.2920424+00:00" endTime="2026-12-09T17:03:27.9375375+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39dfe649-0cbf-4471-aa83-d6573ddc3b0d">
+      <Output>
+        <StdOut>/api/contacts/contacts?take=100&amp;filter=cfTradingName%20eq%20%27Zanzibar%20Quasar%20Holdings%203%27: median 23 ms, slowest 28 ms
+/api/contacts/contacts?take=100&amp;filter=cfAnnualTurnover%20ge%20123456: median 23 ms, slowest 25 ms
+/api/contacts/contacts?take=100&amp;filter=cfCreditReview%20eq%20%272031-07-04%27: median 21 ms, slowest 46 ms
+/api/contacts/contacts?take=100&amp;filter=cfCreditReview%20ge%20%272026-01-01%27%20and%20cfCreditReview%20lt%20%272026-02-01%27: median 117 ms, slowest 124 ms
+/api/contacts/contacts?take=100&amp;filter=cfCustomerSegment%20eq%20%27government%27: median 140 ms, slowest 143 ms
+/api/contacts/contacts?take=100&amp;filter=cfPreferredPartner%20eq%20true: median 49 ms, slowest 51 ms
+/api/contacts/contacts?take=100&amp;filter=cfAccountManager%20contains%20%27Mansoori%27: median 63 ms, slowest 67 ms
+/api/contacts/contacts?take=100&amp;search=quasar%20holdings: median 108 ms, slowest 112 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.Filters_and_search_on_custom_fields_stay_within_the_list_budget" storage="/work/tests/erp.modules.customfields.tests/bin/release/net10.0/erp.modules.customfields.tests.dll" id="cf8a9967-8d8b-dd9c-10f1-471976f26ba9">
+      <Execution id="39dfe649-0cbf-4471-aa83-d6573ddc3b0d" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.CustomFields.Tests/bin/Release/net10.0/Erp.Modules.CustomFields.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests" name="Filters_and_search_on_custom_fields_stay_within_the_list_budget" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cf8a9967-8d8b-dd9c-10f1-471976f26ba9" executionId="39dfe649-0cbf-4471-aa83-d6573ddc3b0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.14]   Discovering: Erp.Modules.CustomFields.Tests
+[xUnit.net 00:00:00.35]   Discovered:  Erp.Modules.CustomFields.Tests
+[xUnit.net 00:00:00.48]   Starting:    Erp.Modules.CustomFields.Tests
+[xUnit.net 00:01:58.94]   Finished:    Erp.Modules.CustomFields.Tests (ID = 'e177d1d5f099e0a888f1db2e3ad2f935e1b690a8bcf5baccbaaf8d3b8dc6534e')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

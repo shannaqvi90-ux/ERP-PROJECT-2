@@ -1,0 +1,36 @@
+\set ON_ERROR_STOP off
+-- Critic p03 r14 (from r13's): as the application's role (erp_app), bound to tenant A, reach tenant B's identity rows.
+set session authorization erp_app;
+select current_user, (select rolbypassrls from pg_roles where rolname=current_user) bypass;
+select 'no tenant: users', count(*) from identity.users;
+select 'tenant tables without forced RLS', count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid and a.attname='tenant_id' where c.relkind in ('r','p') and n.nspname not in ('pg_catalog','information_schema') and not (c.relrowsecurity and c.relforcerowsecurity);
+select n.nspname||'.'||c.relname from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid and a.attname='tenant_id' where c.relkind in ('r','p') and n.nspname not in ('pg_catalog','information_schema') and not (c.relrowsecurity and c.relforcerowsecurity);
+select 'tenant tables total', count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid and a.attname='tenant_id' where c.relkind in ('r','p') and n.nspname not in ('pg_catalog','information_schema');
+select 'identity policies', string_agg(tablename||':'||policyname||':'||permissive||':'||array_to_string(roles,','), ' ; ') from pg_policies where schemaname='identity';
+begin;
+select set_config('app.tenant_id','0190a000-0000-7000-8000-000000000001',true), set_config('app.tenant_tx', extract(epoch from now())::text, true);
+select 'A bound users', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from identity.users;
+select 'A bound roles', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from identity.roles;
+select 'A bound user_roles', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from identity.user_roles;
+select 'A bound sessions', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from identity.sessions;
+select 'A bound sign_in_attempts', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from identity.sign_in_attempts;
+select 'A bound audit', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from audit.entries;
+select 'A bound attachments', count(*), count(*) filter (where tenant_id <> '0190a000-0000-7000-8000-000000000001') from attachments.files;
+update identity.users set theme = 'dark' where tenant_id='0190a000-0000-7000-8000-000000000002';
+update identity.roles set name_en = name_en where tenant_id='0190a000-0000-7000-8000-000000000002';
+delete from identity.user_roles where tenant_id='0190a000-0000-7000-8000-000000000002';
+rollback;
+begin;
+select set_config('app.tenant_id','0190a000-0000-7000-8000-000000000001',true), set_config('app.tenant_tx', extract(epoch from now())::text, true);
+insert into identity.roles (id, tenant_id, name_en, name_ar) values (gen_random_uuid(), '0190a000-0000-7000-8000-000000000002', 'evil','evil');
+rollback;
+begin;
+select set_config('app.tenant_id','0190a000-0000-7000-8000-000000000001',true);
+select 'A bound w/o tenant_tx users', count(*) from identity.users;
+rollback;
+set row_security = off;
+select 'row_security off users', count(*) from identity.users;
+reset row_security;
+set role erp_owner;
+set role erp_auth;
+select 'functions executable by erp_app (security definer)', string_agg(n.nspname||'.'||p.proname, ', ') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where p.prosecdef and has_function_privilege('erp_app', p.oid, 'execute') and n.nspname not in ('pg_catalog','information_schema');

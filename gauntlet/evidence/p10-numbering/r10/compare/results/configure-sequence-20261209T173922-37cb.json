@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "run_id": "configure-sequence-20261209T173922-37cb",
+  "instrument": 12,
+  "task": "configure-sequence",
+  "task_title": "Configure a document sequence",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Make new purchase orders numbered with the prefix \"PO-2026-\" and 6 digits (for example PO-2026-000123).",
+  "done_when": "The purchase order sequence is saved with that prefix and size; the back end confirms the next number would read like PO-2026-000123.",
+  "started_at": "2026-12-09T17:39:22.057Z",
+  "finished_at": "2026-12-09T17:39:32.840Z",
+  "environment": {
+    "base_url": "http://localhost:21050",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 6,
+    "keystrokes": 13,
+    "clicks": 2,
+    "scrolls": 0,
+    "field_entries": 2,
+    "key_chords": 2,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 1.175,
+    "system_wait_seconds": 0.246,
+    "human_seconds": 12.04,
+    "human_plus_wait_seconds": 12.286,
+    "klm_operator_counts": {
+      "K": 13,
+      "P": 2,
+      "B": 4,
+      "H": 1,
+      "M": 4
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "Document numbering (navigation)",
+      "keystrokes": 0,
+      "at": 0.031,
+      "took": 0.094,
+      "began": 0.001,
+      "screen": "/",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "the purchase order row",
+      "keystrokes": 0,
+      "at": 0.329,
+      "took": 0.193,
+      "began": 0.287,
+      "screen": "/numbering/sequences",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "type",
+      "label": "the prefix",
+      "keystrokes": 10,
+      "at": 0.583,
+      "took": 0.091,
+      "text": "PO-2026-",
+      "same_field": false,
+      "screen": "/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "key",
+      "label": "to the digits",
+      "keystrokes": 1,
+      "at": 0.674,
+      "took": 0.004,
+      "chord": "Tab",
+      "screen": "/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "type",
+      "label": "the digits",
+      "keystrokes": 1,
+      "at": 0.679,
+      "took": 0.009,
+      "text": "6",
+      "same_field": false,
+      "screen": "/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f",
+      "chain": true
+    },
+    {
+      "n": 6,
+      "kind": "key",
+      "label": "save (Enter)",
+      "keystrokes": 1,
+      "at": 1.112,
+      "took": 0.011,
+      "chord": "Enter",
+      "screen": "/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f",
+      "chain": true
+    }
+  ],
+  "waits": [
+    {
+      "label": "sequences list",
+      "at": 0.126,
+      "seconds": 0.159
+    },
+    {
+      "label": "prefix field focused, its text chosen",
+      "at": 0.522,
+      "seconds": 0.046
+    },
+    {
+      "label": "saved",
+      "at": 1.123,
+      "seconds": 0.041
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "a133398514c205c6.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p10-numbering/r10/compare/blind/shots/a133398514c205c6.jpg"
+    },
+    {
+      "moment": "sequence edited",
+      "file": "29cd3d9fa156aafc.jpg",
+      "at": 0.689,
+      "path": "../../evidence-staging/p10-numbering/r10/compare/blind/shots/29cd3d9fa156aafc.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "34ad8f7977825a23.jpg",
+      "at": 1.175,
+      "path": "../../evidence-staging/p10-numbering/r10/compare/blind/shots/34ad8f7977825a23.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "prefix": "PO-2026-",
+      "padding": 6,
+      "next_number": "PO-2026-000148"
+    }
+  },
+  "path_notes": "Document numbering (navigation) > Purchase order (its panel opens on the prefix, chosen) > type the prefix > Tab > type the digits > Enter.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/configure-sequence.mjs",
+    "sha256": "2012c5585c1536a14070cc9d8e469c83ae68cdcf58587b651100ee6ee5494cf2"
+  },
+  "task_notes": "Set-up puts the sequence back to its default (prefix P, 5 digits); clean-up does the same. Odoo shows its sequences only in developer mode, which the path switches on.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/",
+    "query": "",
+    "fragment": "",
+    "fields": 0,
+    "filled": [],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.004,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.022,
+      "verified": true
+    },
+    {
+      "requests": 2,
+      "longest_pause_seconds": 0.004,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.02,
+      "verified": true,
+      "gap_seconds": 1.1
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 2,
+    "first": [
+      "GET /api/audit/records/01a25bd9-093f-7a43-b19e-2763b401d12f (fetch)",
+      "GET /api/numbering/sequences (fetch)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "598855d0bde8fb33",
+    "elements": 992
+  },
+  "screen_after_verify": {
+    "sha256": "598855d0bde8fb33",
+    "elements": 992,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 1,
+    "requests": 2,
+    "longest_pause_seconds": 0.003,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.018
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 1,
+    "reads_after": 1,
+    "read_both_times": 1,
+    "read_before": [
+      "GET /api/numbering/sequences"
+    ],
+    "read_after": [
+      "GET /api/numbering/sequences"
+    ],
+    "changed": [
+      "GET /api/numbering/sequences"
+    ],
+    "changed_parts": {
+      "GET /api/numbering/sequences": [
+        "items.0.prefix",
+        "items.0.padding",
+        "items.0.nextNumber",
+        "items.0.updatedAt",
+        "items.0.version"
+      ]
+    },
+    "gained_entered_value": [
+      "GET /api/numbering/sequences"
+    ],
+    "end_state": [
+      "GET /api/numbering/sequences [items.prefix, items.padding]"
+    ],
+    "end_state_changed": {
+      "GET /api/numbering/sequences": [
+        "items.0.prefix",
+        "items.0.padding"
+      ]
+    },
+    "end_state_gained": [
+      "PO-2026-"
+    ],
+    "writes_sent": [
+      "PUT /api/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f"
+    ],
+    "writes_caused": [
+      {
+        "write": "PUT /api/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f",
+        "at": 1.1210506900000037,
+        "by_step": 6,
+        "browser_record": {
+          "caused": true,
+          "by_step": 6,
+          "chain_seconds": 0.001,
+          "chain": [
+            "input of step 6"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 28,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 1.193,
+      "by_step": 6,
+      "chain": [
+        "the answer to GET /api/numbering/sequences after 0.015 s",
+        "a task the page's own task posted",
+        "a task the page's own task posted",
+        "a task the page's own task posted"
+      ]
+    }
+  },
+  "set_up_writes": [
+    "fetch PUT /api/numbering/sequences/01a25bd9-093f-7a43-b19e-2763b401d12f"
+  ]
+}

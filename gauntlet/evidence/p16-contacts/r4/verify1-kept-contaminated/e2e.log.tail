@@ -1,0 +1,60 @@
+  ✓  179 [chromium] › specs/sign-in.spec.ts:17:7 › sign in to an empty workspace › in Arabic, right to left, from the first screen (596ms)
+  ✓  180 [chromium] › specs/sign-in.spec.ts:33:7 › sign in to an empty workspace › a wrong password shows one message in the screen's language and clears the password (439ms)
+  ✓  181 [chromium] › specs/sign-in.spec.ts:41:7 › sign in to an empty workspace › a failed sign-in message follows a switch to Arabic, right to left, with nothing left in English (482ms)
+  ✓  182 [chromium] › specs/sign-in.spec.ts:54:7 › sign in to an empty workspace › after repeated failures the right password is told sign-in is paused and until when, in English and Arabic, until an administrator allows it again (41.6s)
+  ✓  183 [chromium] › specs/sign-in.spec.ts:132:7 › sign in to an empty workspace › paused on a shared address, a new browser shows its device code; the administrator lets it in from the sign-in history and the password signs in (2.0s)
+  ✓  184 [chromium] › specs/sign-in.spec.ts:191:7 › sign in to an empty workspace › empty fields are explained without a round trip (308ms)
+  ✓  185 [chromium] › specs/sign-in.spec.ts:197:7 › sign in to an empty workspace › the device remembers the e-mail, so the next sign-in is password then Enter; signing out forgets it (924ms)
+  ✓  186 [chromium] › specs/sign-in.spec.ts:218:7 › sign in to an empty workspace › first visit on the team's sign-in address: the part before @, Enter, the password, Enter (617ms)
+  ✓  187 [chromium] › specs/sign-in.spec.ts:239:7 › sign in to an empty workspace › first visit on the team's sign-in address: the whole e-mail moves on by itself, the password, Enter (1.9s)
+  ✓  188 [chromium] › specs/sign-in.spec.ts:256:7 › sign in to an empty workspace › returning on the team's sign-in address: the whole remembered e-mail, the password focused, password then Enter (2.9s)
+  ✓  189 [chromium] › specs/sign-in.spec.ts:283:7 › sign in to an empty workspace › a shared PC, after Sign out, on the plain address: the next person's whole e-mail moves on, the password, Enter (9.5s)
+  ✓  190 [chromium] › specs/sign-in.spec.ts:331:7 › sign in to an empty workspace › the password can be shown from the keyboard to check it, then hidden, and still signs in (563ms)
+  ✓  191 [chromium] › specs/sign-in.spec.ts:352:7 › sign in to an empty workspace › on the team's sign-in address in Arabic the domain stays left to right after the field (361ms)
+  ✓  192 [chromium] › specs/tenancy.spec.ts:19:7 › companies, branches and the working company › an administrator creates a company and its first branch from the keyboard, then works in it (1.5s)
+  ✓  193 [chromium] › specs/tenancy.spec.ts:71:7 › companies, branches and the working company › in Arabic the companies read right to left and the switcher works the same way (893ms)
+  ✓  194 [chromium] › specs/tenancy.spec.ts:88:7 › companies, branches and the working company › a read-only user works in one company: sees only it, cannot switch or edit (780ms)
+  ✓  195 [chromium] › specs/tenancy.spec.ts:108:7 › companies, branches and the working company › a manager of one company who only reads another changes the first and is shown the second read-only, with the reason (881ms)
+  ✓  196 [chromium] › specs/tenancy.spec.ts:141:7 › companies, branches and the working company › an administrator of one company is offered neither New nor a company code to change, and reads why (1.0s)
+  ✓  197 [chromium] › specs/tenancy.spec.ts:184:7 › companies, branches and the working company › branches: search word by word, group by company and narrow to one company from the column menu (34.7s)
+  ✓  198 [chromium] › specs/tenancy.spec.ts:227:7 › companies, branches and the working company › access: find a user by e-mail, see their companies and limit them to branches (1.0s)
+  ✓  199 [chromium] › specs/tenancy.spec.ts:248:7 › companies, branches and the working company › at phone width the working company stays readable and the switcher opens inside the window (649ms)
+
+  199 passed (14.4m)
+
+[1m== Comparison harness: built ours drivers against http://localhost:21660 (health check)[0m
+waiting 61 s for the end-to-end suite's sign-ins to leave the sign-in limit's window
+
+added 2 packages in 364ms
+built for ours: add-rate, api-update-user, arabic-report, archive-contact, attach-file, configure-sequence, create-company-branch, create-contact, create-restricted-user, custom-field-filter, edit-and-save, export-filtered-list, find-record, find-user, import-5000, keyboard-navigation, new-user-keyboard, open-attached-file, open-third-user-keyboard, print-list-arabic, reach-screen-keyboard, restore-contact, see-and-rerun-job, see-converted, sign-in, switch-company, switch-to-arabic, who-renamed-user
+add-rate                 ours  verified  steps 4  keys 7  machine 0.502s  human 9.01s  human+wait 9.129s  -> ../out/ours-health/results/add-rate-20261207T031739-3919.json
+api-update-user          ours  verified  steps 2  keys 248  machine 0.034s  human 72.54s  human+wait 72.572s  -> ../out/ours-health/results/api-update-user-20261207T031746-51f7.json
+arabic-report            ours  verified  steps 2  keys 0  machine 0.156s  human 5.3s  human+wait 5.321s  -> ../out/ours-health/results/arabic-report-20261207T031748-4643.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.118s  human 2.65s  human+wait 2.701s  -> ../out/ours-health/results/archive-contact-20261207T031753-0386.json
+attach-file              ours  verified  steps 2  keys 0  machine 0.102s  human 4.15s  human+wait 4.178s  -> ../out/ours-health/results/attach-file-20261207T031759-c65c.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.731s  human 12.04s  human+wait 12.188s  -> ../out/ours-health/results/configure-sequence-20261207T031803-6ff0.json
+create-company-branch    ours  verified  steps 6  keys 49  machine 0.722s  human 22.17s  human+wait 22.412s  -> ../out/ours-health/results/create-company-branch-20261207T031811-5eea.json
+create-contact           ours  invalid   steps 8  keys 70  machine 0.982s  human 32.25s  human+wait 32.403s  (critic-national-pointer: invalid action outside the clock (set-up): the end state gained "+971 4 555 0142", which the measured part never entered (typed or picked as a file); the page sent "+971 4 555 0142" in a request it composed itself (a draft or a value the product held before the clock), which nobody typed: it was entered off the clock. Set-up may prepare fixtures and sign in; the start screen is opened by the runner, and verify() only reads.)  -> ../out/ours-health/results/create-contact-20261207T031826-e602.json
+    critic-national-pointer: invalid action outside the clock (set-up): the end state gained "+971 4 555 0142", which the measured part never entered (typed or picked as a file); the page sent "+971 4 555 0142" in a request it composed itself (a draft or a value the product held before the clock), which nobody typed: it was entered off the clock. Set-up may prepare fixtures and sign in; the start screen is opened by the runner, and verify() only reads.
+    page: {}
+create-restricted-user   ours  verified  steps 5  keys 37  machine 1s  human 20.91s  human+wait 21.218s  -> ../out/ours-health/results/create-restricted-user-20261207T031900-b24f.json
+custom-field-filter      ours  verified  steps 11  keys 31  machine 1.338s  human 26.68s  human+wait 27.133s  -> ../out/ours-health/results/custom-field-filter-20261207T031919-9fa6.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.175s  human 5.57s  human+wait 5.621s  -> ../out/ours-health/results/edit-and-save-20261207T031932-cca4.json
+export-filtered-list     ours  verified  steps 6  keys 0  machine 0.756s  human 15.9s  human+wait 16.001s  -> ../out/ours-health/results/export-filtered-list-20261207T031954-b86e.json
+find-record              ours  verified  steps 3  keys 6  machine 0.513s  human 3.43s  human+wait 3.668s  -> ../out/ours-health/results/find-record-20261207T032001-99f0.json
+find-user                ours  verified  steps 3  keys 3  machine 0.525s  human 5.24s  human+wait 5.299s  -> ../out/ours-health/results/find-user-20261207T032038-c327.json
+import-5000              ours  verified  steps 5  keys 0  machine 2.989s  human 12.1s  human+wait 14.498s  -> ../out/ours-health/results/import-5000-20261207T032118-94de.json
+keyboard-navigation      ours  verified  steps 6  keys 6  machine 0.261s  human 6.13s  human+wait 6.271s  -> ../out/ours-health/results/keyboard-navigation-20261207T032129-87fb.json
+new-user-keyboard        ours  verified  steps 3  keys 8  machine 0.229s  human 3.99s  human+wait 4.068s  -> ../out/ours-health/results/new-user-keyboard-20261207T032134-8025.json
+open-attached-file       ours  verified  steps 1  keys 0  machine 0.087s  human 2.65s  human+wait 2.678s  -> ../out/ours-health/results/open-attached-file-20261207T032156-db3c.json
+open-third-user-keyboard ours  verified  steps 6  keys 6  machine 0.241s  human 6.13s  human+wait 6.253s  -> ../out/ours-health/results/open-third-user-keyboard-20261207T032200-b945.json
+print-list-arabic        ours  verified  steps 3  keys 13  machine 0.539s  human 11.09s  human+wait 11.339s  -> ../out/ours-health/results/print-list-arabic-20261207T032206-9579.json
+reach-screen-keyboard    ours  verified  steps 2  keys 2  machine 0.147s  human 3.66s  human+wait 3.758s  -> ../out/ours-health/results/reach-screen-keyboard-20261207T032211-6e1e.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.111s  human 2.65s  human+wait 2.702s  -> ../out/ours-health/results/restore-contact-20261207T032227-ebbd.json
+see-and-rerun-job        ours  verified  steps 5  keys 33  machine 21.679s  human 15.04s  human+wait 36.378s  -> ../out/ours-health/results/see-and-rerun-job-20261207T032232-a220.json
+see-converted            ours  verified  steps 4  keys 4  machine 0.595s  human 9.47s  human+wait 9.605s  -> ../out/ours-health/results/see-converted-20261207T032302-0256.json
+sign-in                  ours  verified  steps 1  keys 0  machine 0.061s  human 2.03s  human+wait 2.085s  -> ../out/ours-health/results/sign-in-20261207T032309-a05d.json
+switch-company           ours  verified  steps 1  keys 0  machine 0.102s  human 2.65s  human+wait 2.703s  -> ../out/ours-health/results/switch-company-20261207T032328-e155.json
+switch-to-arabic         ours  verified  steps 1  keys 0  machine 0.279s  human 2.65s  human+wait 2.651s  -> ../out/ours-health/results/switch-to-arabic-20261207T032336-a439.json
+who-renamed-user         ours  verified  steps 3  keys 2  machine 0.427s  human 8.01s  human+wait 8.13s  -> ../out/ours-health/results/who-renamed-user-20261207T032344-6cc2.json
+output: ../../../out/ours-health

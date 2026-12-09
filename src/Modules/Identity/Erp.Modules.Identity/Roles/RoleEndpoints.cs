@@ -115,9 +115,11 @@ internal static class RoleEndpoints
     }
 
     private static async Task<Results<Created<RoleDto>, ProblemHttpResult>> Create(
-        SaveRoleRequest request, IdentityDbContext db, ModuleCatalog catalog, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+        SaveRoleRequest request, IdentityDbContext db, ModuleCatalog catalog, ICurrentUser caller, ModuleSwitchState switches, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = Validate(request, catalog, http, requireVersion: false);
+        // A module the workspace has off grants nothing: its permissions cannot be put in a role (p17).
+        validator.Must(request.Permissions is null || (await OffAsync(request.Permissions, switches, cancellationToken)).Count == 0, "permissions", "unknownIds");
         if (!validator.IsValid)
         {
             return validator.ToResult();
@@ -170,7 +172,7 @@ internal static class RoleEndpoints
     }
 
     private static async Task<Results<Ok<RoleDto>, ProblemHttpResult>> Update(
-        Guid id, SaveRoleRequest request, IdentityDbContext db, ModuleCatalog catalog, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+        Guid id, SaveRoleRequest request, IdentityDbContext db, ModuleCatalog catalog, ICurrentUser caller, ModuleSwitchState switches, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = Validate(request, catalog, http, requireVersion: true);
         if (!validator.IsValid)
@@ -197,6 +199,11 @@ internal static class RoleEndpoints
         if (!held.CoversAll(role.Permissions, null))
         {
             return Problems.Forbidden(http, "identity.roleBeyondOwn");
+        }
+        // Permissions of a module the workspace has off are kept as stored but cannot be newly granted (p17).
+        if ((await OffAsync(permissions.Except(role.Permissions), switches, cancellationToken)).Count > 0)
+        {
+            return new Validator(http).Must(false, "permissions", "unknownIds").ToResult();
         }
         if (!held.CoversAll(permissions, null))
         {
@@ -249,10 +256,32 @@ internal static class RoleEndpoints
         return TypedResults.NoContent();
     }
 
-    private static Ok<List<PermissionDto>> Permissions(ModuleCatalog catalog, StringCatalog strings, HttpContext http)
+    /// <summary>The permissions among <paramref name="permissions"/> that belong to a module the workspace has off.</summary>
+    private static async Task<List<string>> OffAsync(IEnumerable<string> permissions, ModuleSwitchState switches, CancellationToken cancellationToken)
+    {
+        var off = new List<string>();
+        foreach (var permission in permissions.Distinct())
+        {
+            if (!await switches.IsPermissionAvailableAsync(permission, cancellationToken))
+            {
+                off.Add(permission);
+            }
+        }
+        return off;
+    }
+
+    private static async Task<Ok<List<PermissionDto>>> Permissions(ModuleCatalog catalog, StringCatalog strings, ModuleSwitchState switches, HttpContext http, CancellationToken cancellationToken)
     {
         var language = Languages.ForRequest(http);
-        return TypedResults.Ok(catalog.Permissions
+        var available = new List<PermissionDefinition>();
+        foreach (var permission in catalog.Permissions)
+        {
+            if (await switches.IsPermissionAvailableAsync(permission.Key, cancellationToken))
+            {
+                available.Add(permission);
+            }
+        }
+        return TypedResults.Ok(available
             .Select(p =>
             {
                 var label = strings.Get(p.LabelKey, language);

@@ -1,0 +1,16 @@
+== GET workspace Contact sequence (as admin A)
+{'prefix': 'CT-', 'padding': 6, 'reset': 'never', 'gapless': True, 'nextNumber': 'CT-000001', 'scope': 'workspace', 'version': 2798377444}
+counters []
+recent []
+== PUT prefix CUST- padding 5
+{"id":"01a25bd9-097b-71fa-9efd-21496c0473cd","companyId":null,"companyCode":"","companyNameEn":"All companies","companyNameAr":"كل الشركات","documentType":"contacts.contact","nameEn":"Contact","nameAr":"جهة اتصال","prefix":"CUST-","suffix":"","padding":5,"reset":"never","gapless":true,"perBranch":false,"nextNumber":"CUST-00001","nextValue":1,"previewBranchId":null,"today":"2026-12-09","branches":[
+== create contact without reference
+['"code":"validation"', '"code":"required"'] }[400]
+== workspace sequence after
+CUST- CUST-00001 recent []
+== create contact without reference (retry with required fields)
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-786e9201e388ccf4e144eb3b48b393da-92de0124be03e597-00","errors":{"defaultCurrency":[{"code":"required","message":"Required."}]}}[400]
+== create contact without reference, with currency
+['"id":"01a25bdb-e761-7e5f-a576-60c557bdf895"', '"code":"CT-000001"'] [201]
+== workspace sequence after
+CUST- CUST-00001 counters [] recent []

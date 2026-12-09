@@ -43,7 +43,10 @@ describe("home dashboard", () => {
     await settle();
     await settle();
     const text = view.container.textContent ?? "";
-    expect(text).toContain("2 things need you today");
+    // Things are kinds of work, not rows (critic p18 round 8: 95,654 users who never signed in made
+    // "103,666 things need you today"): two failed jobs are one thing, with its number beside it.
+    expect(text).toContain("1 thing needs you today");
+    expect(view.container.querySelector(".home-first")?.textContent).toContain("2");
     expect(text).toContain("Failed jobs");
     expect(view.container.querySelector('.home-figure[data-attention]')).not.toBeNull();
     expect(asked.some((u) => u.startsWith("/api/jobs/jobs?") && u.includes("take=1") && decodeURIComponent(u.replace(/\+/g, " ")).includes("jobStatus eq 'failed'"))).toBe(true);
@@ -57,6 +60,26 @@ describe("home dashboard", () => {
     expect(view.container.textContent).toContain("Failed jobs");
     expect(view.container.textContent).toContain("Nothing is waiting for you right now.");
     expect(view.container.querySelector(".home-first")).toBeNull();
+  });
+
+  it("lists what needs doing first by urgency, not size: a few failed jobs before many users who never signed in, and counts two things", async () => {
+    mockFetch((_method, url) => {
+      if (url === "/api/auth/session") return { status: 200, body: session(["identity.users.read", "identity.users.update", "jobs.jobs.read", "jobs.jobs.run"]) };
+      if (url.startsWith("/api/jobs/jobs")) return { status: 200, body: { items: [], total: url.includes("failed") ? 3 : 10 } };
+      if (url.startsWith("/api/identity/users")) return { status: 200, body: { items: [], total: decodeURIComponent(url).includes("lastSignInAt") ? 95654 : 12 } };
+      return { status: 404, body: {} };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    await settle();
+    await settle();
+    expect(view.container.querySelector(".home-summary")?.textContent).toBe("2 things need you today");
+    const items = [...view.container.querySelectorAll(".home-first-item")].map((e) => e.textContent ?? "");
+    expect(items.length).toBe(2);
+    expect(items[0]).toContain("Failed jobs");
+    expect(items[0]).toContain("3");
+    expect(items[1]).toContain("never signed in");
+    expect(items[1]).toContain("95,654");
   });
 
   it("lists what needs doing first, largest first, for a user who can act", async () => {
@@ -133,6 +156,10 @@ describe("home dashboard", () => {
   // Whatever a module adds later: every figure that counts as work waiting names the permission that acts on it
   // (a read-only user is not told to fix what they cannot), and each such figure is in the list above.
   it("has an act permission on every attention figure of every module, and a behaviour test for each", () => {
+    // Every attention figure also says how urgent it is, so "Do these first" orders by urgency, not size.
+    const urgencySources = import.meta.glob("../*/home.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    for (const [path, text] of Object.entries(urgencySources))
+      for (const figure of text.matchAll(/\{[^{}]*attention:\s*true[^{}]*\}/g)) expect(/urgency:\s*\d+/.test(figure[0]), `${path}: ${figure[0].slice(0, 80)} names its urgency`).toBe(true);
     const sources = import.meta.glob("../*/home.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
     const found: { module: string; key: string; hasAct: boolean }[] = [];
     for (const [path, text] of Object.entries(sources)) {

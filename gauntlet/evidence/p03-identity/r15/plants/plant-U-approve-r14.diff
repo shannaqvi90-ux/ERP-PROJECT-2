@@ -1,0 +1,13 @@
+diff --git a/web/src/modules/identity/UserPanel.tsx b/web/src/modules/identity/UserPanel.tsx
+index 855b5e78..f6027c09 100644
+--- a/web/src/modules/identity/UserPanel.tsx
++++ b/web/src/modules/identity/UserPanel.tsx
+@@ -1129,7 +1129,7 @@ function HistoryTab({ userId, canUnblock, onUnblocked }: { userId: string; canUn
+   const [history, setHistory] = useState<SignInHistory | null>(null);
+   const deviceCode = useRef<HTMLInputElement>(null);
+   const sharedPaused = (history?.paused ?? []).some((p) => isSharedAddress(p.kind));
+-  const canApprove = canUnblock && (sharedPaused || !!history?.deviceApprovalUntil);
++  const canApprove = (sharedPaused || !!history?.deviceApprovalUntil);
+   const [error, setError] = useState<string | null>(null);
+   const [reload, setReload] = useState(0);
+   useEffect(() => {

@@ -24,6 +24,12 @@ internal sealed class NumberingSeeder(NumberingDbContext db, DefaultSequences de
         var all = (await companies.ListAsync(cancellationToken)).OrderBy(c => c.Id.ToString("N"), StringComparer.Ordinal).ToList();
         var fresh = !await db.Sequences.AnyAsync(cancellationToken);
         await defaults.AddMissingAsync(all, cancellationToken);
+        var freshWorkspace = !await db.WorkspaceSequences.AnyAsync(cancellationToken);
+        await defaults.AddMissingWorkspaceAsync(cancellationToken);
+        if (freshWorkspace && context.Plan.Profile == SeedProfile.Gate)
+        {
+            await WorkspaceAsync(context, await TodayAsync(cancellationToken), cancellationToken);
+        }
         if (!fresh || all.Count == 0)
         {
             return;
@@ -40,6 +46,52 @@ internal sealed class NumberingSeeder(NumberingDbContext db, DefaultSequences de
         }
     }
 
+    private Task<DateOnly> TodayAsync(CancellationToken cancellationToken) => Sequences.SequenceEndpoints.TodayAsync(tenants, cancellationToken);
+
+    /// <summary>
+    /// The gate workspaces' shared sequences in use: numbers given in both, with tenant B's sequence its
+    /// own way (its prefix, digits), and the year and month in both patterns, so the list and record
+    /// gates tell the two apart and each documented reset is a valid edit of it. The demo gives none:
+    /// its contacts are numbered by the contacts module until that module takes its references from here.
+    /// </summary>
+    private async Task WorkspaceAsync(TenantSeedContext context, DateOnly today, CancellationToken cancellationToken)
+    {
+        foreach (var sequence in await db.WorkspaceSequences.ToListAsync(cancellationToken))
+        {
+            long next;
+            int recorded;
+            // Counted per month (the year and month are in the pattern), so each gate test's period is its own.
+            sequence.Reset = NumberReset.Monthly;
+            if (context.Tenant.Canary is null)
+            {
+                sequence.Suffix = "/{YY}{MM}";
+                (next, recorded) = (3, 2);
+            }
+            else
+            {
+                sequence.Prefix = "BCT6-";
+                sequence.Suffix = "/{YY}{MM}";
+                sequence.Padding = 7;
+                (next, recorded) = (62, 2);
+            }
+            var (year, month) = NumberPattern.PeriodPartsOf(sequence.Reset, today);
+            var now = DateTimeOffset.UtcNow;
+            db.WorkspaceCounters.Add(new WorkspaceCounter
+            {
+                SequenceId = sequence.Id, PeriodYear = year, PeriodMonth = month, NextValue = next, LastIssued = next - 1, LastIssuedAt = now,
+            });
+            for (var value = Math.Max(1, next - recorded); value < next; value++)
+            {
+                db.WorkspaceIssued.Add(new WorkspaceIssuedNumber
+                {
+                    SequenceId = sequence.Id, DocumentType = sequence.DocumentType, PeriodYear = year, PeriodMonth = month, Value = value,
+                    Number = NumberPattern.Format(sequence.Prefix, sequence.Suffix, sequence.Padding, today, null, value), DocumentDate = today, Gapless = sequence.Gapless,
+                });
+            }
+        }
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task<NumberSequence> SequenceAsync(Guid company, string type, CancellationToken cancellationToken) =>
         await db.Sequences.SingleAsync(s => s.CompanyId == company && s.DocumentType == type, cancellationToken);
 
@@ -51,7 +103,8 @@ internal sealed class NumberingSeeder(NumberingDbContext db, DefaultSequences de
         db.Counters.Add(new NumberCounter
         {
             CompanyId = sequence.CompanyId, SequenceId = sequence.Id, BranchId = branch, PeriodYear = year, PeriodMonth = month,
-            NextValue = next, LastIssued = next - 1, LastIssuedAt = DateTimeOffset.UtcNow.AddHours(-2),
+            // The same moment the register records for the last number below (its created_at is now()).
+            NextValue = next, LastIssued = next - 1, LastIssuedAt = DateTimeOffset.UtcNow,
         });
         for (var value = Math.Max(1, next - recorded); value < next; value++)
         {

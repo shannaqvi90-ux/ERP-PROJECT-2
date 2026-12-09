@@ -1,0 +1,17 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-11T13:54:54.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.498s  human 40.72s  human+wait 43.035s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173603-2765.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.088s  human 40.72s  human+wait 41.677s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173704-f47a.json
+configure-sequence       odoo  verified  steps 17  keys 32  machine 4.753s  human 40.72s  human+wait 42.009s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173800-2fd2.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 1.142s  human 12.04s  human+wait 12.292s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173900-dc29.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 1.042s  human 12.04s  human+wait 12.265s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173911-1300.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 1.175s  human 12.04s  human+wait 12.286s  -> ../../evidence-staging/p10-numbering/r10/compare/results/configure-sequence-20261209T173922-37cb.json
+configure-sequence       verdict win
+blind review page: ../../../../evidence-staging/p10-numbering/r10/compare/blind/review.html
+output: ../../../../evidence-staging/p10-numbering/r10/compare

@@ -88,6 +88,11 @@ internal static class UserBulkEndpoints
         var callerId = caller.UserId;
         var now = time.GetUtcNow();
         var within = Expression.Lambda<Func<User, bool>>(Expression.Not(beyond.Body), beyond.Parameters);
+        if (active && await Erp.Modules.Platform.Contracts.PlanChecks.RefuseAsync(http, Erp.Modules.Platform.Contracts.PlanLimit.Users,
+                await allowed.Where(within).CountAsync(cancellationToken), cancellationToken) is { } planRefusal)
+        {
+            return planRefusal;
+        }
         var changed = await allowed
             .Where(within)
             .ExecuteUpdateAsync(set => set

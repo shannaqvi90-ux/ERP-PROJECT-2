@@ -1,0 +1,65 @@
+BEGIN
+SET
+              set_config              
+--------------------------------------
+ 0190a000-0000-7000-8000-000000000001
+(1 row)
+
+         k          | count 
+--------------------+-------
+ users_B            |     0
+ roles_B            |     0
+ user_roles_B       |     0
+ sign_in_attempts_B |     0
+ sessions_B         |     0
+ users_all_visible  |     0
+(6 rows)
+
+UPDATE 0
+ current_user | current_setting 
+--------------+-----------------
+ erp_app      | on
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET
+ERROR:  query would be affected by row-level security policy for table "users"
+ROLLBACK
+BEGIN
+SET
+SET
+ROLLBACK
+BEGIN
+SET
+ count 
+-------
+     0
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000001 | 1796846768.358570
+(1 row)
+
+          k           | count  
+----------------------+--------
+ user_roles_B         |      0
+ roles_B              |      0
+ user_company_roles_B |      0
+ attachments_B        |      0
+ sessions_B           |      0
+ sign_in_attempts_B   |      0
+ users_B              |      0
+ audit_B              |      0
+ users_A_visible      | 100011
+(9 rows)
+
+UPDATE 0
+DELETE 0
+ERROR:  new row violates row-level security policy for table "roles"
+ROLLBACK

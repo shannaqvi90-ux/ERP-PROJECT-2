@@ -7,7 +7,7 @@ import { useI18n } from "../../kernel/i18n";
 import { navigate } from "../../kernel/router";
 import { Keys, useCommandList } from "../../kernel/shortcuts";
 import { useSession } from "../../kernel/session";
-import { commandEntries } from "./paletteActions";
+import { commandEntries, recordActionEntries, type RecordActionStart } from "./paletteActions";
 import { rank, score } from "./paletteSearch";
 
 type Translate = ReturnType<typeof useI18n>["t"];
@@ -31,6 +31,8 @@ export type PaletteEntry = {
   available?: () => Promise<boolean>;
   /** The record this entry stands for: Tab lists what can be done with it. */
   record?: PaletteItem;
+  /** The kind of record it is (its source's `type`), whose record actions and panels Tab lists. */
+  recordType?: string;
 };
 
 type Section = { key: string; label: string; entries: PaletteEntry[]; status?: "searching" | "failed" };
@@ -57,6 +59,7 @@ export function CommandPalette({
   screen,
   recent,
   onOpenScreen,
+  onRecordAction,
   onClose,
 }: {
   screens: PaletteEntry[];
@@ -65,11 +68,14 @@ export function CommandPalette({
   screen?: string;
   recent: string[];
   onOpenScreen: (path: string) => void;
+  /** Runs a record action chosen with Tab: opens the record and runs its form's command for it. */
+  onRecordAction?: (start: RecordActionStart) => void;
   onClose: () => void;
 }) {
   useOverflowTitles();
   const { t, language } = useI18n();
-  const { can } = useSession();
+  const { can, state } = useSession();
+  const userId = state.status === "signedIn" ? state.session.user.id : null;
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [remote, setRemote] = useState<Record<string, SourceState>>({});
@@ -161,6 +167,10 @@ export function CommandPalette({
         { id: `${acting.id}:open`, title: t("shell.palette.record.open", { name: r.title }), keywords: [], icon: "record", path: r.path, run: r.run },
         { id: `${acting.id}:copy`, title: t("shell.palette.record.copy"), keywords: [], icon: "record", run: () => void navigator.clipboard?.writeText(r.title) },
         ...(r.actions ?? []).map((a) => ({ id: `${acting.id}:${a.id}`, title: a.title, keywords: [], icon: "bolt" as IconName, path: a.path, run: a.run })),
+        // What the record's own form offers (its history, its files, its module's actions), for this user.
+        ...(acting.recordType && onRecordAction
+          ? recordActionEntries(acting.recordType, r, can, t, language, onRecordAction, extensions.record, extensions.recordActions, userId).map((e) => ({ ...e, id: `${acting.id}:${e.id}` }))
+          : []),
       ];
       return [{ key: "acting", label: r.title, entries: trimmed ? rank(trimmed, entries, text) : entries }];
     }
@@ -197,7 +207,7 @@ export function CommandPalette({
       });
     }
     return list.filter((s) => s.entries.length > 0 || s.status);
-  }, [trimmed, screens, here, elsewhere, recent, sources, remote, t, mode, acting]);
+  }, [trimmed, screens, here, elsewhere, recent, sources, remote, t, mode, acting, can, language, onRecordAction, userId]);
 
   const flat = useMemo(() => sections.flatMap((s) => s.entries), [sections]);
   const searching = sections.some((s) => s.status === "searching");
@@ -392,5 +402,6 @@ function recordEntry(source: PaletteSource, item: PaletteItem): PaletteEntry {
     run: item.run,
     ltr: item.ltr,
     record: item,
+    recordType: source.type,
   };
 }

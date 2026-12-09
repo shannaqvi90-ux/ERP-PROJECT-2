@@ -362,6 +362,321 @@ namespace Erp.Modules.Numbering.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Erp.Modules.Numbering.WorkspaceCounter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasMaxLength(72)
+                        .HasColumnType("character varying(72)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<long?>("LastIssued")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_issued");
+
+                    b.Property<DateTimeOffset?>("LastIssuedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_issued_at");
+
+                    b.Property<string>("NameAr")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_ar");
+
+                    b.Property<string>("NameEn")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<long>("NextValue")
+                        .HasColumnType("bigint")
+                        .HasColumnName("next_value");
+
+                    b.Property<int>("PeriodMonth")
+                        .HasColumnType("integer")
+                        .HasColumnName("period_month");
+
+                    b.Property<int>("PeriodYear")
+                        .HasColumnType("integer")
+                        .HasColumnName("period_year");
+
+                    b.Property<Guid>("SequenceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sequence_id");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workspace_counters");
+
+                    b.HasAlternateKey("TenantId", "Id")
+                        .HasName("ak_workspace_counters_tenant_id_id");
+
+                    b.HasIndex("TenantId", "SequenceId", "PeriodYear", "PeriodMonth")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workspace_counters_tenant_id_sequence_id_period_year_period");
+
+                    b.ToTable("workspace_counters", "numbering", t =>
+                        {
+                            t.HasCheckConstraint("ck_workspace_counters_last_issued", "last_issued IS NULL OR last_issued < next_value");
+
+                            t.HasCheckConstraint("ck_workspace_counters_next_value", "next_value BETWEEN 1 AND 999999999999999999");
+
+                            t.HasCheckConstraint("ck_workspace_counters_period", "(period_year = 0 AND period_month = 0) OR (period_year BETWEEN 1990 AND 2199 AND period_month BETWEEN 0 AND 12)");
+                        });
+                });
+
+            modelBuilder.Entity("Erp.Modules.Numbering.WorkspaceIssuedNumber", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateOnly>("DocumentDate")
+                        .HasColumnType("date")
+                        .HasColumnName("document_date");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(72)
+                        .HasColumnType("character varying(72)")
+                        .HasColumnName("document_type");
+
+                    b.Property<bool>("Gapless")
+                        .HasColumnType("boolean")
+                        .HasColumnName("gapless");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("number");
+
+                    b.Property<int>("PeriodMonth")
+                        .HasColumnType("integer")
+                        .HasColumnName("period_month");
+
+                    b.Property<int>("PeriodYear")
+                        .HasColumnType("integer")
+                        .HasColumnName("period_year");
+
+                    b.Property<Guid>("SequenceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sequence_id");
+
+                    b.Property<Guid?>("SourceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("source_id");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<long>("Value")
+                        .HasColumnType("bigint")
+                        .HasColumnName("value");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workspace_issued_numbers");
+
+                    b.HasAlternateKey("TenantId", "Id")
+                        .HasName("ak_workspace_issued_numbers_tenant_id_id");
+
+                    b.HasIndex("TenantId", "DocumentType", "Number")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workspace_issued_numbers_tenant_id_document_type_number");
+
+                    b.HasIndex("TenantId", "SequenceId", "CreatedAt")
+                        .HasDatabaseName("ix_workspace_issued_numbers_tenant_id_sequence_id_created_at");
+
+                    b.ToTable("workspace_issued_numbers", "numbering");
+                });
+
+            modelBuilder.Entity("Erp.Modules.Numbering.WorkspaceSequence", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(72)
+                        .HasColumnType("character varying(72)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(72)
+                        .HasColumnType("character varying(72)")
+                        .HasColumnName("document_type");
+
+                    b.Property<bool>("Gapless")
+                        .HasColumnType("boolean")
+                        .HasColumnName("gapless");
+
+                    b.Property<string>("NameAr")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_ar");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<long?>("NextSetFrom")
+                        .HasColumnType("bigint")
+                        .HasColumnName("next_set_from");
+
+                    b.Property<string>("NextSetPeriod")
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("next_set_period");
+
+                    b.Property<long?>("NextSetTo")
+                        .HasColumnType("bigint")
+                        .HasColumnName("next_set_to");
+
+                    b.Property<int>("Padding")
+                        .HasColumnType("integer")
+                        .HasColumnName("padding");
+
+                    b.Property<string>("Prefix")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("prefix");
+
+                    b.Property<short>("Reset")
+                        .HasColumnType("smallint")
+                        .HasColumnName("reset");
+
+                    b.Property<string>("Suffix")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("suffix");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workspace_sequences");
+
+                    b.HasAlternateKey("TenantId", "Id")
+                        .HasName("ak_workspace_sequences_tenant_id_id");
+
+                    b.HasIndex("TenantId", "DocumentType")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workspace_sequences_tenant_id_document_type");
+
+                    b.ToTable("workspace_sequences", "numbering", t =>
+                        {
+                            t.HasCheckConstraint("ck_workspace_sequences_document_type", "document_type ~ '^[a-z][a-zA-Z0-9]+\\.[a-z][a-zA-Z0-9]+$'");
+
+                            t.HasCheckConstraint("ck_workspace_sequences_no_branch", "position('{BRANCH}' in prefix || suffix) = 0");
+
+                            t.HasCheckConstraint("ck_workspace_sequences_padding", "padding BETWEEN 1 AND 12");
+
+                            t.HasCheckConstraint("ck_workspace_sequences_reset", "reset BETWEEN 0 AND 2");
+                        });
+                });
+
             modelBuilder.Entity("Erp.Modules.Numbering.IssuedDocumentNumber", b =>
                 {
                     b.HasOne("Erp.Modules.Numbering.NumberSequence", null)
@@ -382,6 +697,28 @@ namespace Erp.Modules.Numbering.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_counters_sequences_tenant_id_sequence_id");
+                });
+
+            modelBuilder.Entity("Erp.Modules.Numbering.WorkspaceCounter", b =>
+                {
+                    b.HasOne("Erp.Modules.Numbering.WorkspaceSequence", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "SequenceId")
+                        .HasPrincipalKey("TenantId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_workspace_counters_workspace_sequences_tenant_id_sequence_id");
+                });
+
+            modelBuilder.Entity("Erp.Modules.Numbering.WorkspaceIssuedNumber", b =>
+                {
+                    b.HasOne("Erp.Modules.Numbering.WorkspaceSequence", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "SequenceId")
+                        .HasPrincipalKey("TenantId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_workspace_issued_numbers_workspace_sequences_tenant_id_sequ");
                 });
 #pragma warning restore 612, 618
         }

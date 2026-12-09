@@ -186,13 +186,13 @@ internal static class ScheduleEndpoints
     }
 
     private static async Task<Results<Created<ScheduleDto>, ProblemHttpResult>> Create(
-        CreateScheduleRequest request, JobsDbContext db, IJobTypes types, ICurrentUser user, ITenantDirectory tenants, HttpContext http, CancellationToken cancellationToken)
+        CreateScheduleRequest request, JobsDbContext db, IJobTypes types, ICurrentUser user, ITenantDirectory tenants, Erp.Kernel.Modules.ModuleSwitchState switches, HttpContext http, CancellationToken cancellationToken)
     {
         var name = request.ScheduleName?.Trim();
         var cron = request.Cron?.Trim();
         var validator = new Validator(http).Required("scheduleName", name).Required("type", request.Type).Required("cron", cron);
         CheckFields(validator, name, cron, request.Payload);
-        var type = request.Type is null ? null : types.Find(request.Type);
+        var type = request.Type is null ? null : await types.FindOnAsync(switches, request.Type, cancellationToken);
         if (request.Type is not null)
         {
             validator.Must(type is { Schedulable: true }, "type", "jobsTypeNotSchedulable");

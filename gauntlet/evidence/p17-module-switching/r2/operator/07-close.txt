@@ -1,0 +1,3 @@
+Workspace 'critic17': workspace closed: sign-ins and jobs stopped; its data is kept for the retention period.
+Workspace 'critic17': plan starter (operator), state closing, modules [], max users 50, max storage bytes 53687091200, data kept until 2027-01-05
+Error: sign-in owner@critic17.example: 401 {"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"auth.signInFailed","traceId":"00-ba9feefe89fb9be667b9938442974d91-1b3d70907e55699f-00"}

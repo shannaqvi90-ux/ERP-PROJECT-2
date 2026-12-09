@@ -1,0 +1,26 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+edit-and-save            odoo  verified  steps 3  keys 12  machine 0.622s  human 8.72s  human+wait 9.064s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T152810-8021.json
+edit-and-save            odoo  verified  steps 3  keys 12  machine 0.518s  human 8.72s  human+wait 8.969s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T152903-4ae4.json
+edit-and-save            odoo  verified  steps 3  keys 12  machine 0.646s  human 8.72s  human+wait 9.076s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T152955-d5fb.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.364s  human 5.57s  human+wait 5.603s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T153047-060c.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.387s  human 5.57s  human+wait 5.636s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T153120-cd0a.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.292s  human 5.57s  human+wait 5.593s  -> ../../evidence-staging/p06-form-report/r10/compare/results/edit-and-save-20261207T153152-c477.json
+edit-and-save            verdict win (ours judged on its whole path 'national')
+print-list-arabic        ours  verified  steps 3  keys 13  machine 1.031s  human 11.09s  human+wait 11.498s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153222-54c4.json
+print-list-arabic        ours  verified  steps 3  keys 13  machine 1.077s  human 11.09s  human+wait 11.561s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153232-1de8.json
+print-list-arabic        ours  verified  steps 3  keys 13  machine 1.05s  human 11.09s  human+wait 11.498s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153243-43e0.json
+print-list-arabic        odoo  verified  steps 5  keys 32  machine 8.528s  human 19.06s  human+wait 26.098s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153253-d384.json
+print-list-arabic        odoo  verified  steps 5  keys 32  machine 7.394s  human 19.06s  human+wait 25.117s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153334-bf48.json
+print-list-arabic        odoo  verified  steps 5  keys 32  machine 7.645s  human 19.06s  human+wait 25.331s  -> ../../evidence-staging/p06-form-report/r10/compare/results/print-list-arabic-20261207T153413-ff07.json
+print-list-arabic        verdict win
+arabic-report            ours  verified  steps 2  keys 0  machine 0.286s  human 5.3s  human+wait 5.374s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153451-107d.json
+arabic-report            ours  verified  steps 2  keys 0  machine 0.261s  human 5.3s  human+wait 5.331s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153458-adaf.json
+arabic-report            ours  verified  steps 2  keys 0  machine 0.202s  human 5.3s  human+wait 5.326s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153504-049e.json
+arabic-report            odoo  verified  steps 6  keys 0  machine 5.525s  human 15.9s  human+wait 20.35s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153511-fcc5.json
+arabic-report            odoo  verified  steps 6  keys 0  machine 4.844s  human 15.9s  human+wait 19.649s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153543-6138.json
+arabic-report            odoo  verified  steps 6  keys 0  machine 5.005s  human 15.9s  human+wait 19.826s  -> ../../evidence-staging/p06-form-report/r10/compare/results/arabic-report-20261207T153614-0e48.json
+arabic-report            verdict win
+arabic-report            left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p06-form-report/r10/compare/blind/review.html
+output: ../../../../evidence-staging/p06-form-report/r10/compare
+exit 0

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { allowed, collectExtensions, extensions } from "./extensions";
+import { matchRoute } from "./router";
 
 const Noop = () => null;
 
@@ -39,5 +40,37 @@ describe("shell extension points", () => {
     expect(extensions.home.find((c) => c.key === "identity.home")?.permission).toBe("identity.users.read");
     expect(extensions.home.find((c) => c.key === "contacts.home")?.permission).toBe("contacts.contacts.read");
     expect(extensions.home.find((c) => c.key === "jobs.home")?.permission).toBe("jobs.jobs.read");
+  });
+
+  // Gate backlog row 22 (plant P2b removed the identity card's permission and these tests passed):
+  // whatever card a module adds, it is guarded by the permission of the screens its figures count
+  // and lead to, so a user who may not open those screens gets neither the card nor its requests.
+  it("guards every module's home card with the permission of every screen its figures lead to", () => {
+    const sources = import.meta.glob("../modules/*/home.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    let checked = 0;
+    for (const [path, text] of Object.entries(sources)) {
+      const module = /modules\/([^/]+)\//.exec(path)![1]!;
+      const card = extensions.home.find((c) => c.key.startsWith(`${module}.`));
+      expect(card, `${module}'s home.tsx is registered as a home card`).toBeDefined();
+      for (const [, target] of text.matchAll(/path:\s*"([^"]+)"/g)) {
+        const route = matchRoute(target!.split("?")[0]!);
+        expect(route?.permission, `${module}: ${target} is a screen with a permission`).toBeTruthy();
+        expect(card!.permission, `${module}: its card leads to ${target}`).toBe(route!.permission);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(3);
+  });
+
+  it("refuses a record action with no permission, with both or neither of a command and a run, or for a kind no palette source finds", () => {
+    const source = { key: "tenancy.a", labelKey: "x", permission: "tenancy.a.read", minLength: 1, search: async () => [], type: "tenancy.a" };
+    const action = { key: "tenancy.act", type: "tenancy.a", labelKey: "x", permission: "tenancy.a.update", command: "tenancy.do" };
+    const load = (recordActions: object[]) => collectExtensions({ "../modules/tenancy/extensions.tsx": { extensions: { palette: [source], recordActions } as never } });
+    expect(load([action]).recordActions).toHaveLength(1);
+    expect(() => load([{ ...action, permission: "" }])).toThrow(/names no permission/);
+    expect(() => load([{ ...action, run: () => undefined }])).toThrow(/either run a command/);
+    expect(() => load([{ ...action, command: undefined }])).toThrow(/either run a command/);
+    expect(() => load([{ ...action, type: "tenancy.b" }])).toThrow(/no command palette source finds/);
+    expect(() => load([{ ...action, key: "identity.act" }])).toThrow(/must start with "tenancy\."/);
   });
 });

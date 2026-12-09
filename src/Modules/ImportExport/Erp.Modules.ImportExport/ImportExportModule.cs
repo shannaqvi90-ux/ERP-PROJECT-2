@@ -32,7 +32,7 @@ public sealed class ImportExportModule : ErpModule
         module.Permissions([.. ImportExportPermissions.All]);
         module.DbContext<ImportExportDbContext>();
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportSession>("importexport.import_sessions", "importexport.export.imports"));
-        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportFile>("importexport.import_files", "importexport.export.importFiles"));
+        module.ExportRecord(Imports.ImportFileExport.Type);
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, ImportMapping>("importexport.import_mappings", "importexport.export.mappings"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ImportExportDbContext, TenantExport>("importexport.tenant_exports", "importexport.export.exports"));
         module.ExportOmitted("importexport.export_files", Erp.Kernel.ImportExport.ExportOmissionKinds.Derived, "The bytes of earlier exports (zip files of this same data, kept seven days); writing them into a new export would nest every export in the next.");
@@ -174,14 +174,23 @@ public sealed class TenantExport : TenantEntity
 }
 
 /// <summary>The zip file of a full export (manifest, one file per kind of record, the attachments), apart from the
-/// export row so that listing exports never reads it; the audit trail records only its size.</summary>
+/// export row so that listing exports never reads it; the audit trail records only its size. Since round 7 the zip is streamed
+/// into the workspace's file store (<see cref="StorageKey"/>, made by the store for this workspace) and has no size cap; an export
+/// written before that kept its bytes in <see cref="Content"/>. Exactly one of the two is set.</summary>
 public sealed class ExportFile : TenantEntity
 {
     public Guid ExportId { get; set; }
 
     public long SizeBytes { get; set; }
 
-    public byte[] Content { get; set; } = [];
+    /// <summary>The bytes of an export written before round 7 (null for one kept in the file store).</summary>
+    public byte[]? Content { get; set; }
+
+    /// <summary>The file store's own name for the zip (made by the store for this workspace, never from client input).</summary>
+    public string? StorageKey { get; set; }
+
+    /// <summary>Lower-case hex SHA-256 of the whole zip, as the store computed it while the zip streamed in.</summary>
+    public string? Sha256 { get; set; }
 }
 
 public sealed class ImportExportDbContext(DbContextOptions<ImportExportDbContext> options, ITenantContext? tenant = null) : ModuleDbContext(options, tenant)
@@ -267,8 +276,14 @@ public sealed class ImportExportDbContext(DbContextOptions<ImportExportDbContext
         });
         modelBuilder.Entity<ExportFile>(e =>
         {
-            e.ToTable("export_files", t => t.HasCheckConstraint("ck_export_files_size", "size_bytes BETWEEN 1 AND 536870912"));
+            e.ToTable("export_files", t =>
+            {
+                t.HasCheckConstraint("ck_export_files_size", "size_bytes >= 1");
+                t.HasCheckConstraint("ck_export_files_where", "(content IS NULL) <> (storage_key IS NULL)");
+            });
             e.Property(x => x.Content).HasColumnType("bytea");
+            e.Property(x => x.StorageKey).HasMaxLength(200);
+            e.Property(x => x.Sha256).HasMaxLength(64);
             e.HasOne<TenantExport>().WithMany().HasForeignKey(x => new { x.TenantId, x.ExportId }).HasPrincipalKey(x => new { x.TenantId, x.Id }).OnDelete(DeleteBehavior.Cascade);
             e.HasIndex(x => new { x.TenantId, x.ExportId }).IsUnique();
         });

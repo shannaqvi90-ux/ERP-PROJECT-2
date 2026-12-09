@@ -1,0 +1,13 @@
+diff --git a/web/src/modules/identity/model.ts b/web/src/modules/identity/model.ts
+index 67a36f40..ba5c0bb8 100644
+--- a/web/src/modules/identity/model.ts
++++ b/web/src/modules/identity/model.ts
+@@ -342,7 +342,7 @@ export function userActions(
+     self,
+     beyondOwn,
+     edit: held.has("identity.users.update") && !beyondOwn,
+-    resetPassword: others && held.has("identity.users.resetPassword"),
++    resetPassword: others,
+     signOutEverywhere: others && held.has("identity.users.update"),
+     unblock: others && held.has("identity.users.update"),
+     delete: others && held.has("identity.users.delete") && user.lastSignInAt === null,

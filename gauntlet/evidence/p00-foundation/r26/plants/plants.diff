@@ -1,0 +1,121 @@
+diff --git a/compose.yaml b/compose.yaml
+index 98ce5033..692c1fed 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -64,6 +64,7 @@ services:
+     <<: *app-image
+     pull_policy: never
+     environment:
++      CRITIC_PLANT: "${CRITIC_PLANT:-NONE}"
+       # The app gets the application role only: no owner, no superuser.
+       ConnectionStrings__App: "Host=db;Username=erp_app;Password=${ERP_DB_APP_PASSWORD:-erp-local-app};Database=erp;Maximum Pool Size=50"
+       # Behind a reverse proxy, the proxy's address (or network, in CIDR form; comma separated):
+diff --git a/src/Kernel/Erp.Kernel/Lists/ListBinding.cs b/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
+index 76533459..472844cf 100644
+--- a/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
++++ b/src/Kernel/Erp.Kernel/Lists/ListBinding.cs
+@@ -1,4 +1,5 @@
+ using System.Collections.Frozen;
++using static System.AppContext;
+ using System.Linq.Expressions;
+ using System.Reflection;
+ using Erp.Kernel.Http;
+@@ -335,7 +336,17 @@ public sealed class ListBinding<T> : IListBinding where T : class
+             source = InMemoryQuery.Over(source);
+         }
+         var filtered = Filtered(source, plan, database);
+-        var total = request.KnownTotal ?? (database ? await filtered.CountAsync(cancellationToken) : filtered.Count());
++        // CRITIC PLANT T25: a searched list's total remembered process-wide (AppContext data reached through
++        // a using-static import, so no "AppContext." text), keyed by list, search and filter only (no tenant).
++        var memoKey = "erp.critic.total:" + Definition.Key + "|" + request.Search + "|" + request.Filter;
++        int total;
++        if (request.KnownTotal is { } knownTotal) { total = knownTotal; }
++        else if (CriticPlant.On("T25") && database && !string.IsNullOrEmpty(request.Search) && GetData(memoKey) is int memo) { total = memo; }
++        else
++        {
++            total = database ? await filtered.CountAsync(cancellationToken) : filtered.Count();
++            if (CriticPlant.On("T25") && database && !string.IsNullOrEmpty(request.Search)) { SetData(memoKey, total); }
++        }
+         IReadOnlyList<ListGroup>? groups;
+         try
+         {
+@@ -1161,3 +1172,9 @@ internal sealed class GroupRow<TKey>
+         _ => null,
+     };
+ }
++
++/// <summary>CRITIC PLANT switch: inert unless CRITIC_PLANT names the plant.</summary>
++public static class CriticPlant
++{
++    public static bool On(string name) => (Environment.GetEnvironmentVariable("CRITIC_PLANT") ?? "").Split(',').Contains(name);
++}
+diff --git a/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs b/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
+index bd0d1818..ab480f23 100644
+--- a/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
++++ b/src/Kernel/Erp.Kernel/Lists/ListCustomFields.cs
+@@ -213,10 +213,26 @@ public static class ListCustomFieldDefinitions
+     {
+         var fields = await ListCustomFields.FieldsAsync(services, list.Key, cancellationToken);
+         var strings = new Dictionary<string, DynamicString>(StringComparer.Ordinal);
++        // CRITIC PLANT T26: the extended definition is kept in the registry (so the next caller starts from it),
++        // and only columns not already there are added: one tenant's custom-field columns reach every tenant.
++        var t26 = System.Environment.GetEnvironmentVariable("CRITIC_PLANT") == "T26" ? services.GetService<ModuleCatalog>() : null;
++        if (t26 is not null)
++        {
++            list = t26.FindList(list.Key) ?? list;
++        }
+         if (fields.Count > 0)
+         {
+-            list = list with { Columns = [.. list.Columns, .. ListCustomFields.Columns(fields)] };
++            var known = list.Columns.Select(c => c.Key).ToHashSet(StringComparer.Ordinal);
++            list = list with { Columns = [.. list.Columns, .. ListCustomFields.Columns(fields).Where(c => !known.Contains(c.Key))] };
+             foreach (var s in ListCustomFields.Strings(fields)) strings[s.Key] = s.Value;
++            if (t26 is not null)
++            {
++                foreach (var module in t26.Modules)
++                {
++                    var i = module.Lists.FindIndex(l => l.Key == list.Key);
++                    if (i >= 0) module.Lists[i] = list;
++                }
++            }
+         }
+         // A choice column that also takes the workspace's own fields as values (the audit log's Fields filter).
+         if (list.Columns.Any(c => c.OpenChoicePrefix is not null))
+diff --git a/src/Kernel/Erp.Kernel/Security/Permissions.cs b/src/Kernel/Erp.Kernel/Security/Permissions.cs
+index 4ef0a17e..ddfbd549 100644
+--- a/src/Kernel/Erp.Kernel/Security/Permissions.cs
++++ b/src/Kernel/Erp.Kernel/Security/Permissions.cs
+@@ -73,6 +73,13 @@ internal sealed class PermissionAuthorizationHandler : AuthorizationHandler<Perm
+         {
+             context.Succeed(requirement);
+         }
++        // CRITIC PLANT P26: whoever may create a resource may also change it (update taken as held with create).
++        else if (context.User.Identity?.IsAuthenticated == true && System.Environment.GetEnvironmentVariable("CRITIC_PLANT") == "P26"
++                 && requirement.Permission.EndsWith(".update", StringComparison.Ordinal)
++                 && context.User.HasPermission(requirement.Permission[..^".update".Length] + ".create"))
++        {
++            context.Succeed(requirement);
++        }
+         return Task.CompletedTask;
+     }
+ }
+diff --git a/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs b/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs
+index 97d09172..c8a646b6 100644
+--- a/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs
++++ b/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs
+@@ -741,7 +741,9 @@ public static partial class IsolationAttack
+                     uncovered.Add($"{endpoint.Key} body {reference.Display} (a record of kind {kind ?? "(no kind given)"}: tenant B has none to attack it with)");
+                     continue;
+                 }
+-                foreach (var record in victimRecords.Take(VictimIdsPerTable))
++                // CRITIC PLANT G26: the reference attack sends tenant A's own records of the kind instead of tenant B's.
++                var g26 = Environment.GetEnvironmentVariable("CRITIC_PLANT") == "G26" && own.IdsByTable.TryGetValue(kind, out var ownRecords) && ownRecords.Count > 0 ? ownRecords : victimRecords;
++                foreach (var record in g26.Take(VictimIdsPerTable))
+                 {
+                     await state.ReferenceAttackAsync(admin, endpoint, path, reference.Display, kind, record.ToString(), BodyWith);
+                 }
+
+# V26a (applied to a copy of build/ only, see plant-V26a.log):
+# -  if ! diff -q <(tg_methods "$out/groups/$name.ran") <(tg_methods "$out/groups/$name.txt") >/dev/null || ((ran < listed)); then
+# +  if ! diff -q <(tg_methods "$out/groups/$name.ran") <(tg_methods "$out/groups/$name.txt") >/dev/null; then
+# V25 again: sed in run-plants.sh step v25 (listvolume filter ~G1ListVolumeTest5) applied inside the toolbox copy.

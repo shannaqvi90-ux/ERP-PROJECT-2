@@ -1,0 +1,419 @@
+{
+  "note": "Maps blind screenshot file names to product, task and moment. Keep apart from the shots when reviewing.",
+  "shots": {
+    "473f490f7cbbad84.jpg": {
+      "product": "ours",
+      "task": "add-rate",
+      "moment": "start",
+      "run_id": "add-rate-20261209T165455-e01e"
+    },
+    "d2813cb4b22511a0.jpg": {
+      "product": "ours",
+      "task": "add-rate",
+      "moment": "rate entered",
+      "run_id": "add-rate-20261209T165455-e01e"
+    },
+    "f0f28949e55638d8.jpg": {
+      "product": "ours",
+      "task": "add-rate",
+      "moment": "done",
+      "run_id": "add-rate-20261209T165455-e01e"
+    },
+    "98cbc5e6602d5f76.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261209T165502-39c2"
+    },
+    "24c51ba10071b5f3.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261209T165502-39c2"
+    },
+    "85ca7059f9cfe404.jpg": {
+      "product": "ours",
+      "task": "arabic-report",
+      "moment": "start",
+      "run_id": "arabic-report-20261209T165504-1a48"
+    },
+    "4f35d49eb7af3020.jpg": {
+      "product": "ours",
+      "task": "arabic-report",
+      "moment": "done",
+      "run_id": "arabic-report-20261209T165504-1a48"
+    },
+    "9be805f75a79a41e.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "start",
+      "run_id": "archive-contact-20261209T165509-5ddb"
+    },
+    "4265b1c6638adf3d.jpg": {
+      "product": "ours",
+      "task": "archive-contact",
+      "moment": "done",
+      "run_id": "archive-contact-20261209T165509-5ddb"
+    },
+    "4eafb01afc015e15.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261209T165514-e64c"
+    },
+    "cdb20c5bcd09ba5e.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261209T165514-e64c"
+    },
+    "a4cfe78241f04a78.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T165519-9e95"
+    },
+    "815331a0f0e26d69.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T165519-9e95"
+    },
+    "e223ec69b0a67f6d.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T165519-9e95"
+    },
+    "2663fc07dc77c313.jpg": {
+      "product": "ours",
+      "task": "create-company-branch",
+      "moment": "start",
+      "run_id": "create-company-branch-20261209T165527-b2f6"
+    },
+    "77253531e8ea1064.jpg": {
+      "product": "ours",
+      "task": "create-company-branch",
+      "moment": "branch filled in",
+      "run_id": "create-company-branch-20261209T165527-b2f6"
+    },
+    "b1dad8ed44d17cd5.jpg": {
+      "product": "ours",
+      "task": "create-company-branch",
+      "moment": "done",
+      "run_id": "create-company-branch-20261209T165527-b2f6"
+    },
+    "bdbbbdb224b70ce8.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "start",
+      "run_id": "create-contact-20261209T165541-8f04"
+    },
+    "c6ac481cd9bb1bf2.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "contact filled in",
+      "run_id": "create-contact-20261209T165541-8f04"
+    },
+    "c11be86eef9ec7c3.jpg": {
+      "product": "ours",
+      "task": "create-contact",
+      "moment": "done",
+      "run_id": "create-contact-20261209T165541-8f04"
+    },
+    "6edc6a7419febb5b.jpg": {
+      "product": "ours",
+      "task": "create-restricted-user",
+      "moment": "start",
+      "run_id": "create-restricted-user-20261209T165557-331f"
+    },
+    "e8d31494748dab98.jpg": {
+      "product": "ours",
+      "task": "create-restricted-user",
+      "moment": "user filled in",
+      "run_id": "create-restricted-user-20261209T165557-331f"
+    },
+    "ac6eedf61d6dbd99.jpg": {
+      "product": "ours",
+      "task": "create-restricted-user",
+      "moment": "done",
+      "run_id": "create-restricted-user-20261209T165557-331f"
+    },
+    "b035917efb4167ad.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "start",
+      "run_id": "custom-field-filter-20261209T165615-3431"
+    },
+    "31135f08befeb2c8.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "field added and filled in",
+      "run_id": "custom-field-filter-20261209T165615-3431"
+    },
+    "5a9fde2a4c0e5a8e.jpg": {
+      "product": "ours",
+      "task": "custom-field-filter",
+      "moment": "done",
+      "run_id": "custom-field-filter-20261209T165615-3431"
+    },
+    "dcb3352c1738aef9.jpg": {
+      "product": "ours",
+      "task": "edit-and-save",
+      "moment": "start",
+      "run_id": "edit-and-save-20261209T165627-30ab"
+    },
+    "51beba6bebdf2967.jpg": {
+      "product": "ours",
+      "task": "edit-and-save",
+      "moment": "done",
+      "run_id": "edit-and-save-20261209T165627-30ab"
+    },
+    "7c26d56bbf825703.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "start",
+      "run_id": "export-filtered-list-20261209T165650-6895"
+    },
+    "1fc9f3fd80526b69.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "export options chosen",
+      "run_id": "export-filtered-list-20261209T165650-6895"
+    },
+    "b3d67a1b7c610c37.jpg": {
+      "product": "ours",
+      "task": "export-filtered-list",
+      "moment": "done",
+      "run_id": "export-filtered-list-20261209T165650-6895"
+    },
+    "e80597bb12f21323.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "start",
+      "run_id": "find-record-20261209T165657-44a2"
+    },
+    "f6a846f7a8075434.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "result list",
+      "run_id": "find-record-20261209T165657-44a2"
+    },
+    "fdf7af3919b20e01.jpg": {
+      "product": "ours",
+      "task": "find-record",
+      "moment": "done",
+      "run_id": "find-record-20261209T165657-44a2"
+    },
+    "d2fe08f2425fbc16.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "start",
+      "run_id": "find-user-20261209T165733-a8da"
+    },
+    "e51f75fba3945a02.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "result list",
+      "run_id": "find-user-20261209T165733-a8da"
+    },
+    "c8a05997f7dde3d9.jpg": {
+      "product": "ours",
+      "task": "find-user",
+      "moment": "done",
+      "run_id": "find-user-20261209T165733-a8da"
+    },
+    "0eafbbdf98d909bc.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "start",
+      "run_id": "import-5000-20261209T165812-a53a"
+    },
+    "3ba12a99443db890.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "columns matched",
+      "run_id": "import-5000-20261209T165812-a53a"
+    },
+    "2bc2e67e0d481054.jpg": {
+      "product": "ours",
+      "task": "import-5000",
+      "moment": "done",
+      "run_id": "import-5000-20261209T165812-a53a"
+    },
+    "989b7d032401e8fd.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "start",
+      "run_id": "keyboard-navigation-20261209T165824-a0d7"
+    },
+    "f564f6f503eb6f3e.jpg": {
+      "product": "ours",
+      "task": "keyboard-navigation",
+      "moment": "done",
+      "run_id": "keyboard-navigation-20261209T165824-a0d7"
+    },
+    "0467ff02452ad123.jpg": {
+      "product": "ours",
+      "task": "new-user-keyboard",
+      "moment": "start",
+      "run_id": "new-user-keyboard-20261209T165830-8d97"
+    },
+    "8bb57a821c554591.jpg": {
+      "product": "ours",
+      "task": "new-user-keyboard",
+      "moment": "done",
+      "run_id": "new-user-keyboard-20261209T165830-8d97"
+    },
+    "020c02a13b93eb8c.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261209T165850-69f1"
+    },
+    "f043a2d72d321693.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261209T165850-69f1"
+    },
+    "ab29218515c3d210.jpg": {
+      "product": "ours",
+      "task": "open-third-user-keyboard",
+      "moment": "start",
+      "run_id": "open-third-user-keyboard-20261209T165855-2468"
+    },
+    "a9ad529436eb0e21.jpg": {
+      "product": "ours",
+      "task": "open-third-user-keyboard",
+      "moment": "done",
+      "run_id": "open-third-user-keyboard-20261209T165855-2468"
+    },
+    "1cc026a972b3896c.jpg": {
+      "product": "ours",
+      "task": "print-list-arabic",
+      "moment": "start",
+      "run_id": "print-list-arabic-20261209T165901-84f4"
+    },
+    "0a6aba5847c76c91.jpg": {
+      "product": "ours",
+      "task": "print-list-arabic",
+      "moment": "list filtered",
+      "run_id": "print-list-arabic-20261209T165901-84f4"
+    },
+    "c7dced77e9dccc38.jpg": {
+      "product": "ours",
+      "task": "print-list-arabic",
+      "moment": "done",
+      "run_id": "print-list-arabic-20261209T165901-84f4"
+    },
+    "83d970dba158125d.jpg": {
+      "product": "ours",
+      "task": "reach-screen-keyboard",
+      "moment": "start",
+      "run_id": "reach-screen-keyboard-20261209T165907-bdaa"
+    },
+    "92cf49ed4d7acdc7.jpg": {
+      "product": "ours",
+      "task": "reach-screen-keyboard",
+      "moment": "done",
+      "run_id": "reach-screen-keyboard-20261209T165907-bdaa"
+    },
+    "1087796cce488a3d.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "start",
+      "run_id": "restore-contact-20261209T165923-42bd"
+    },
+    "589afeaff8a82102.jpg": {
+      "product": "ours",
+      "task": "restore-contact",
+      "moment": "done",
+      "run_id": "restore-contact-20261209T165923-42bd"
+    },
+    "ac75d70c23534acd.jpg": {
+      "product": "ours",
+      "task": "see-and-rerun-job",
+      "moment": "start",
+      "run_id": "see-and-rerun-job-20261209T165928-3486"
+    },
+    "84a1e7a8e5b44c05.jpg": {
+      "product": "ours",
+      "task": "see-and-rerun-job",
+      "moment": "job opened",
+      "run_id": "see-and-rerun-job-20261209T165928-3486"
+    },
+    "f743b71a710b7b8f.jpg": {
+      "product": "ours",
+      "task": "see-and-rerun-job",
+      "moment": "done",
+      "run_id": "see-and-rerun-job-20261209T165928-3486"
+    },
+    "f0095305924e92ee.jpg": {
+      "product": "ours",
+      "task": "see-converted",
+      "moment": "start",
+      "run_id": "see-converted-20261209T165959-0448"
+    },
+    "b1ca37b0c99f93d8.jpg": {
+      "product": "ours",
+      "task": "see-converted",
+      "moment": "converted amount",
+      "run_id": "see-converted-20261209T165959-0448"
+    },
+    "6e6978d23af17a6e.jpg": {
+      "product": "ours",
+      "task": "see-converted",
+      "moment": "done",
+      "run_id": "see-converted-20261209T165959-0448"
+    },
+    "316b752a8a075bb8.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T170005-3fe0"
+    },
+    "80dec78f3e2fbee3.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T170005-3fe0"
+    },
+    "a99de88f8d286354.jpg": {
+      "product": "ours",
+      "task": "switch-company",
+      "moment": "start",
+      "run_id": "switch-company-20261209T170025-da9d"
+    },
+    "94cc97a4b8a1b2f6.jpg": {
+      "product": "ours",
+      "task": "switch-company",
+      "moment": "done",
+      "run_id": "switch-company-20261209T170025-da9d"
+    },
+    "bb1639aa277cbccd.jpg": {
+      "product": "ours",
+      "task": "switch-to-arabic",
+      "moment": "start",
+      "run_id": "switch-to-arabic-20261209T170033-fe35"
+    },
+    "5b972fd02fa88d1f.jpg": {
+      "product": "ours",
+      "task": "switch-to-arabic",
+      "moment": "done",
+      "run_id": "switch-to-arabic-20261209T170033-fe35"
+    },
+    "425d21008712e726.jpg": {
+      "product": "ours",
+      "task": "who-renamed-user",
+      "moment": "start",
+      "run_id": "who-renamed-user-20261209T170041-c7e6"
+    },
+    "3c9e387edcac41b0.jpg": {
+      "product": "ours",
+      "task": "who-renamed-user",
+      "moment": "done",
+      "run_id": "who-renamed-user-20261209T170041-c7e6"
+    }
+  }
+}

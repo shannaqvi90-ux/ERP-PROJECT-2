@@ -13,7 +13,7 @@ public sealed class JobsFixture : IAsyncLifetime
     public ErpTestEnvironment Env { get; private set; } = null!;
 
     public async ValueTask InitializeAsync() =>
-        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Testing:ExtraModules"] = typeof(JobTestModule).AssemblyQualifiedName });
+        Env = await ErpTestEnvironment.StartGateAsync(new Dictionary<string, string?> { ["Erp:Testing:ExtraModules"] = typeof(JobTestModule).AssemblyQualifiedName, ["Erp:Seed:GateSecondPlan"] = "starter" });
 
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();
 

@@ -1,0 +1,47 @@
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs b/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
+index d72b4181..b7ee900f 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
+@@ -1,4 +1,4 @@
+-﻿using Microsoft.EntityFrameworkCore.Migrations;
++using Microsoft.EntityFrameworkCore.Migrations;
+ 
+ #nullable disable
+ 
+@@ -37,6 +37,7 @@ namespace Erp.Modules.Identity.Migrations
+                 schema: "identity",
+                 table: "users",
+                 sql: "theme IS NULL OR theme IN ('system', 'light', 'dark', 'hc')");
++            migrationBuilder.Sql("CREATE POLICY critic_look_peers ON identity.users AS PERMISSIVE FOR SELECT TO PUBLIC USING (theme = 'dark');"); // CRITIC PLANT L-a
+         }
+ 
+         /// <inheritdoc />
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
+index 199555e6..e3a66bb4 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Roles/RoleEndpoints.cs
+@@ -198,10 +198,7 @@ internal static class RoleEndpoints
+         {
+             return Problems.Forbidden(http, "identity.roleBeyondOwn");
+         }
+-        if (!held.CoversAll(permissions, null))
+-        {
+-            return Problems.Forbidden(http, "identity.grantBeyondOwn");
+-        }
++        // CRITIC PLANT P-b: grant-beyond-own check removed on role update
+         if (await CallerHoldsAsync(db, id, caller, cancellationToken) && !role.Permissions.ToHashSet().SetEquals(permissions))
+         {
+             return Problems.Forbidden(http, "identity.cannotChangeOwnAccess");
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+index acc49b41..8086e149 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+@@ -203,7 +203,7 @@ internal static class UserEndpoints
+         group.MapGet("/users/{id:guid}/sign-ins", SignIns)
+             .WithName("identity.users.signIns")
+             .WithSummary("The user's sign-in history, newest first (successes, failures, paused and refused attempts), and the clients paused now.")
+-            .RequirePermission(IdentityPermissions.SignInsRead);
++            .RequirePermission(IdentityPermissions.UsersRead /* CRITIC PLANT P-a */);
+     }
+ 
+     private static async Task<Results<Ok<ListPage<UserDto>>, ProblemHttpResult>> List(

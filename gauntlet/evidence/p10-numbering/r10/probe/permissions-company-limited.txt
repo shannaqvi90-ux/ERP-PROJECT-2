@@ -1,0 +1,11 @@
+== accountant (manages one company, reads another) GET workspace Contact sequence
+[403] []
+== accountant PUT it
+{"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-d6d785902da912f6dc568f85ac0032af-5a5f2a2747424955-00"}[403]
+
+== list rows accountant sees
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;d=json.load(sys.stdin);print(d['total'], sorted(set((r['companyCode'],r['canUpdate']) for r in d['items'])))
+                                                 ~^^^^^^^^^
+KeyError: 'total'

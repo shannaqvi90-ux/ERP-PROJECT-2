@@ -194,7 +194,7 @@ internal static class CompanyEndpoints
             .ToDictionaryAsync(g => g.CompanyId, g => g.Count, cancellationToken);
         var branchScope = http.RequestServices.GetRequiredService<TenancyBranchScope>();
         var session = http.RequestServices.GetRequiredService<ErpDbSession>();
-        var everyCompany = await CompanyAccessRules.ScopeHoldsEveryCompanyAsync(db, session, session, cancellationToken);
+        var everyCompany = await CompanyAccessRules.ScopeHoldsEveryCompanyAsync(db, session, session, cancellationToken, branchScope.WorkspaceCompanies);
         var places = http.RequestServices.GetRequiredService<ICompanyPermissions>();
         var updates = await places.CompaniesAsync(TenancyPermissions.CompaniesUpdate, cancellationToken);
         var adds = await places.CompaniesAsync(TenancyPermissions.BranchesCreate, cancellationToken);

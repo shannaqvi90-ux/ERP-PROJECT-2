@@ -63,9 +63,6 @@ public static class ImportLimits
 
     /// <summary>The most error lines the screen shows (the error file holds all of them).</summary>
     public const int MaxShownIssues = 200;
-
-    /// <summary>The largest full export the workspace's file can hold, in bytes.</summary>
-    public const long MaxExportBytes = 256L * 1024 * 1024;
 }
 
 /// <summary>Where a full export stands.</summary>

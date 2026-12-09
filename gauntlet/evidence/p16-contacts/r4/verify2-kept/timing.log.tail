@@ -1,0 +1,40 @@
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 13.6334 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+[xUnit.net 00:02:23.22]   Finished:    Erp.Modules.CustomFields.Tests (ID = 'e177d1d5f099e0a888f1db2e3ad2f935e1b690a8bcf5baccbaaf8d3b8dc6534e')
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.Filters_and_search_on_custom_fields_stay_within_the_list_budget [4 s]
+Results File: /out/trx/_shan_2026-12-07_05_51_06_net10.0.trx
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 2.3960 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.Contacts.Tests.ContactsListVolumeTests.Sorted_filtered_grouped_broad_and_deep_keyset_pages_stay_within_budget [9 s]
+  Passed Erp.Modules.Contacts.Tests.ContactsListVolumeTests.One_contact_is_found_among_100000_by_name_initials_e_mail_number_or_tax_number_in_well_under_a_second [1 s]
+  Passed Erp.Modules.Contacts.Tests.ContactsListVolumeTests.A_duplicate_check_among_100000_answers_within_the_budget [124 ms]
+[xUnit.net 00:02:28.87]   Finished:    Erp.Modules.Contacts.Tests (ID = '3b8b645bb98264c857ea3d82cf703af7bde641718acc5023266be68b6158172f')
+Results File: /out/trx/_shan_2026-12-07_05_51_10_net10.0.trx
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 2.4881 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.Word_search_is_served_by_the_trigram_index_not_a_table_scan [31 ms]
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_Arabic_name_in_well_under_a_second [5 s]
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_name_written_in_Arabic_in_well_under_a_second [1 s]
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_by_the_initials_of_the_name_within_the_budget [869 ms]
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.Sorted_filtered_grouped_and_deep_keyset_pages_stay_within_budget [2 s]
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.The_whole_list_of_100000_users_exports_as_csv_and_xlsx_every_row [2 s]
+[xUnit.net 00:04:44.50]   Finished:    Erp.Modules.Identity.Tests (ID = 'c22946a00a079b5bd17fa697d59967873c784c899ebaee038a5706484c46b106')
+  Passed Erp.Modules.Identity.Tests.UsersListVolumeTests.One_user_is_found_among_100000_in_well_under_a_second [523 ms]
+Results File: /out/trx/_shan_2026-12-07_05_53_16_net10.0.trx
+
+Test Run Successful.
+Total tests: 7
+     Passed: 7
+ Total time: 4.7498 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

@@ -1,0 +1,36 @@
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.26]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.69]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.87]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:18.08]     Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught [FAIL]
+[xUnit.net 00:00:18.08]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:18.08]       Expected: 3
+[xUnit.net 00:00:18.08]       Actual:   4
+[xUnit.net 00:00:18.08]       Stack Trace:
+[xUnit.net 00:00:18.08]         /work/tests/Erp.Gates.Tests/SelfTests/ProductKeyMarkerSelfTests.cs(29,0): at Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught()
+[xUnit.net 00:00:18.08]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:18.08]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:18.08]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:18.08]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:18.22]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Failed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught [15 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   4
+  Stack Trace:
+     at Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught() in /work/tests/Erp.Gates.Tests/SelfTests/ProductKeyMarkerSelfTests.cs:line 29
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Passed Erp.Gates.Tests.SelfTests.ProductKeyMarkerSelfTests.The_product_keys_are_the_running_apps_registrations [5 ms]
+
+Test Run Failed.
+Total tests: 2
+     Passed: 1
+     Failed: 1
+ Total time: 18.6315 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

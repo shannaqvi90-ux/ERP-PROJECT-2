@@ -71,6 +71,7 @@ public sealed class JobsWriteSetTests(JobsWriteSetFixture fixture) : IClassFixtu
     {
         ["jobs.selfCheck"] = "jobs.jobs.run",
         ["jobs.cleanup"] = "jobs.schedules.update",
+        ["demo.digest"] = "demo.notes.create",
     };
 
     [Fact]

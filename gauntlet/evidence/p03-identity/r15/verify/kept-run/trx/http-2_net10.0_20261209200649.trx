@@ -1,0 +1,319 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d90698d7-7824-4535-9c13-aba2fe271d20" name="@shan 2026-12-09 20:06:49" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T20:06:49.5276300+00:00" queuing="2026-12-09T20:06:49.5276300+00:00" start="2026-12-09T19:32:29.1373815+00:00" finish="2026-12-09T20:06:49.5328662+00:00" />
+  <TestSettings name="default" id="b610d835-6767-4cb7-a91c-45e80ba6b5a1">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_20_06_49" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="60e6b0a6-790f-4a32-b4ca-f9460646013d" testId="943ed2bc-1366-422f-a831-dc007274969a" testName="Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_third_share_of_the_endpoints" computerName="shan" duration="00:34:07.8250688" startTime="2026-12-09T19:32:41.3210436+00:00" endTime="2026-12-09T20:06:49.0169548+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="60e6b0a6-790f-4a32-b4ca-f9460646013d">
+      <Output>
+        <StdOut>Share 3 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+      4.6 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      3.3 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      2.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      2.2 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      1.5 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      1.4 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      1.1 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.9 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads after the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.5 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20startswith%20%27ene%3A59585523472%27
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20contains%20%27ene%3A59585523472%27
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20ne%20%27%D8%B4%D8%B9%D8%AC%D8%B9%D8%AC%20%D8%B1%D8%B4%D8%BA%D9%81%D8%B3%20%D9%86%D8%AE%D8%B5%D8%B3%D8%B3%D8%B3%20cxtoao317u0u65%27
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20ne%20%27tel%3A97125847973%27
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20in%20%28%27%D8%B4%D8%B9%D8%AC%D8%B9%D8%AC%20%D8%B1%D8%B4%D8%BA%D9%81%D8%B3%20%D9%86%D8%AE%D8%B5%D8%B3%D8%B3%D8%B3%20cxtoao317u0u65%27%2C%20%27zz-none%27%29
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20in%20%28%27tel%3A97125847973%27%2C%20%27zz-none%27%29
+      0.4 s  [attack tenant A administrator (cookie) numbering.sequences.list] GET /api/numbering/sequences?take=200&amp;filter=nameEn%20endswith%20%27ene%3A59585523472%27
+Share 3 of 4: request seconds by endpoint family and label (both tenants):
+      437.7 s    36471 requests  /api/contacts/contacts  [attack]
+      422.7 s    36253 requests  /api/numbering/sequences  [attack]
+      315.4 s    15754 requests  /api/reports/lists/audit.log  [GET]
+      302.4 s    14704 requests  /api/reports/lists/contacts.contacts  [attack]
+      202.6 s    23315 requests  /api/tenancy/access  [attack]
+      164.3 s    12696 requests  /api/numbering/sequences  [list]
+      162.8 s    16531 requests  /api/reports/lists/contacts.contacts  [GET]
+      153.9 s    10029 requests  /api/numbering/sequences  [GET]
+      145.3 s    15760 requests  /api/reports/lists/numbering.sequences  [GET]
+      140.0 s    29175 requests  /api/currency/rates  [attack]
+      138.6 s    27419 requests  /api/customfields/fields  [attack]
+      130.4 s    27419 requests  /api/jobs/schedules  [attack]
+      116.3 s    16761 requests  /api/reports/lists/identity.users  [GET]
+      111.6 s     9490 requests  /api/audit/log  [GET]
+      110.0 s    14704 requests  /api/reports/lists/identity.users  [attack]
+      104.7 s    16433 requests  /api/reports/lists/tenancy.access  [GET]
+      104.1 s    10118 requests  /api/contacts/contacts  [GET]
+       97.9 s     8434 requests  /api/attachments/identity.users  [attack]
+       97.7 s    14704 requests  /api/reports/lists/tenancy.access  [attack]
+       94.8 s    13888 requests  /api/identity/users  [GET]
+       94.6 s    15760 requests  /api/reports/lists/tenancy.companies  [GET]
+       94.6 s    15748 requests  /api/reports/lists/identity.roles  [GET]
+       93.5 s    15760 requests  /api/reports/lists/tenancy.branches  [GET]
+       92.8 s    15748 requests  /api/reports/lists/currency.currencies  [GET]
+       92.1 s    15756 requests  /api/reports/lists/currency.rates  [GET]
+       91.0 s    17966 requests  /api/lists/currency.currencies/views  [attack]
+       90.5 s    15756 requests  /api/reports/lists/jobs.jobs  [GET]
+       89.7 s    15752 requests  /api/reports/lists/jobs.schedules  [GET]
+       89.1 s     8456 requests  /api/contacts/contacts  [list]
+       87.8 s    15760 requests  /api/reports/lists/customfields.fields  [GET]
+       78.9 s    14922 requests  /api/reports/run/identity.usersByRole  [GET]
+       72.3 s     9974 requests  /api/tenancy/access  [GET]
+       70.1 s     9500 requests  /api/currency/currencies  [GET]
+       67.5 s     9502 requests  /api/identity/roles  [GET]
+       66.0 s    15051 requests  /api/attachments/contacts.contacts/files  [attack]
+       65.5 s    12008 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+       60.8 s     8434 requests  /api/attachments/tenancy.companies  [attack]
+       60.7 s    10580 requests  /api/jobs/jobs  [GET]
+       60.6 s    10470 requests  /api/contacts/contacts/duplicates  [GET]
+       59.7 s    10654 requests  /api/tenancy/companies  [GET]
+       57.2 s    10050 requests  /api/customfields/fields  [GET]
+       57.0 s     9546 requests  /api/tenancy/branches  [GET]
+       56.8 s     9992 requests  /api/jobs/schedules  [GET]
+       56.6 s     9996 requests  /api/currency/rates  [GET]
+       55.7 s     8434 requests  /api/attachments/contacts.contacts  [attack]
+       55.2 s    11368 requests  /api/reports/run/identity.roleSummary  [GET]
+       53.0 s    11828 requests  /api/lists/numbering.sequences/shared-views  [attack]
+       52.0 s    11828 requests  /api/lists/audit.log/shared-views  [attack]
+       51.6 s    11828 requests  /api/lists/tenancy.access/shared-views  [attack]
+       51.2 s    11828 requests  /api/lists/identity.roles/shared-views  [attack]
+       50.7 s    11828 requests  /api/lists/currency.currencies/shared-views  [attack]
+       48.9 s    11828 requests  /api/lists/currency.rates/shared-views  [attack]
+       48.0 s    10721 requests  /api/reports/run/contacts.contactCard  [GET]
+       47.4 s    10516 requests  /api/reports/run/tenancy.companyProfile  [GET]
+       47.2 s    12452 requests  /api/reports/run/contacts.contactCard  [attack]
+       37.3 s     6960 requests  /api/customfields/fields  [list]
+       36.1 s     6138 requests  /api/platform/plan  [attack]
+       33.6 s     5552 requests  /api/jobs/schedules  [list]
+       30.0 s     6084 requests  /api/currency/convert  [GET]
+       29.5 s     5476 requests  /api/currency/rates/lookup  [GET]
+Share 3 of 4: tenant A's request seconds by endpoint family, every family:
+      587.7 s    49089 requests  /api/numbering/sequences
+      527.2 s    45098 requests  /api/contacts/contacts
+      302.4 s    14704 requests  /api/reports/lists/contacts.contacts
+      224.1 s    26017 requests  /api/tenancy/access
+      176.1 s    34409 requests  /api/customfields/fields
+      168.9 s    33902 requests  /api/currency/rates
+      164.5 s    33091 requests  /api/jobs/schedules
+      110.0 s    14704 requests  /api/reports/lists/identity.users
+       98.2 s     8504 requests  /api/attachments/identity.users
+       97.7 s    14704 requests  /api/reports/lists/tenancy.access
+       92.1 s    18239 requests  /api/lists/currency.currencies/views
+       66.5 s    15207 requests  /api/attachments/contacts.contacts/files
+       61.5 s     8604 requests  /api/attachments/tenancy.companies
+       55.8 s     8449 requests  /api/attachments/contacts.contacts
+       54.0 s    12101 requests  /api/lists/numbering.sequences/shared-views
+       53.0 s    12101 requests  /api/lists/audit.log/shared-views
+       52.6 s    12101 requests  /api/lists/tenancy.access/shared-views
+       52.2 s    12101 requests  /api/lists/identity.roles/shared-views
+       51.8 s    12101 requests  /api/lists/currency.currencies/shared-views
+       49.9 s    12101 requests  /api/lists/currency.rates/shared-views
+       47.2 s    12452 requests  /api/reports/run/contacts.contactCard
+       36.1 s     6138 requests  /api/platform/plan
+       25.7 s     6138 requests  /api/lists/tenancy.branches/definition
+       25.1 s     6138 requests  /api/lists/currency.rates/definition
+       23.5 s     6138 requests  /api/lists/jobs.jobs/definition
+        9.6 s     1638 requests  /api/identity/me/devices/approve
+        6.1 s     1638 requests  /api/identity/users/matching/active
+        1.3 s      679 requests  /api
+        0.2 s     1638 requests  /api/auth/sign-in
+        0.0 s        8 requests  /api/%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%82%D9%88%D8%B2%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Qci%20Plpfx%20NSCHFR125C4I13
+        0.0 s        8 requests  /api/Gate%20rates%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/manual
+        0.0 s        8 requests  /api/tel%3A971501234567
+        0.0 s        8 requests  /api/%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%84%D9%84%D8%A7%D8%B9%D9%85%D8%A7%D9%84%20cnryab414f2a72
+        0.0 s        4 requests  /api/re%20exlm%20btpoyttuciysrbuzd%20taptsi771y8g25
+        0.0 s        8 requests  /api/tel%3A97125847973
+        0.0 s        8 requests  /api/%D8%B4%D8%A7%D8%B1%D8%B9%201%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/accounts.b1-co%40example.ae
+        0.0 s        8 requests  /api/https%3A%2F%2Fwww.example.ae-47CF-2040
+        0.0 s        4 requests  /api/Shcsbsjf%20VYZVBB456O6P58%209831
+        0.0 s        8 requests  /api/6903749702f76d22617f80844da743923a086b7649170e43396fd17b1e88bf24
+        0.0 s        4 requests  /api/76805-07FA-0105
+        0.0 s        4 requests  /api/%D8%B2%D8%B4%D9%81%D8%B5%D8%B0%D9%84%D8%B3%20LBQPQD191X4M78
+        0.0 s        8 requests  /api/cfCustomerSegment1hsnz0
+        0.0 s        4 requests  /api/Yalhzptt%20pueo%20%C2%B7%20Jmspr%20Cmzvrch%20TYYPBM362S1X92
+        0.0 s        8 requests  /api/customers-import%20CNRYAB414F2A72.csv
+        0.0 s        4 requests  /api/6635v51647374054975430164765714n%2F981p7x8gob073rd369x7418x730h5zpq
+        0.0 s        8 requests  /api/Nightly%20clean-up-47CF-156%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/00-0027f73d18491e377b980a219f58b595-350d649915893b08-00
+        0.0 s        8 requests  /api/accountant%40bravo-cnryab414f2a72.example
+        0.0 s        4 requests  /api/E800839-45GQ-23
+        0.0 s        8 requests  /api/compact
+        0.0 s        8 requests  /api/BCT6-
+        0.0 s        8 requests  /api/%7C01be30bb4a%7C
+        0.0 s        8 requests  /api/AL-NOOR
+        0.0 s        8 requests  /api/%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%88%D9%84%D8%A7%D8%B0%D9%8A%D8%A9%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/oihf%208%2F0%20we%0A%20XWJION450V8B91
+        0.0 s        4 requests  /api/OUA8-%7BGZYCZV%7D-
+        0.0 s        8 requests  /api/%D8%A3%D8%B1%D8%B4%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/%D9%86%D8%B4%D8%A7%D8%B7%20CNRYAB414F2A72%20921
+        0.0 s        8 requests  /api/module
+        0.0 s        4 requests  /api/CF-AGJ-25TO-363
+        0.0 s        8 requests  /api/Delivery%20note%20%C2%B7%20Bravo%20Trading%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Axwmpyya%20YYGDEK846L0O71%20088%20IPNGBR806R8I40
+        0.0 s        4 requests  /api/Rlussfgr%20XQBRBW667O9N79%20776%20BYGPGE197S8V55
+        0.0 s        4 requests  /api/%D8%AA%D8%B8%D8%B6%D8%AC%D8%B3%D8%AF%D8%B5%D8%B1%20KYQMMX447T6H45
+        0.0 s        8 requests  /api/Bravo%20CNRYAB414F2A72%20LLC
+        0.0 s        8 requests  /api/Al%20Noor%20Trading%20LLC%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/dwiuqydjr-rgkfwv%20QURWWB093C5I18.ptk
+        0.0 s        4 requests  /api/pfzvi2-scn121%2458888%242gHRf71%2FbuH1Hb7MNjVMbm%3D%3D%24F6G5jv3nMFtB8cP%2F7RlU%2F8eEGmdQwFVMA3vi%2FM878IS%3D
+        0.0 s        8 requests  /api/inventory.delivery
+        0.0 s        4 requests  /api/%D8%B1%D8%B7%D8%A8%D8%AD%20LJTABV309K2Y94%20964
+        0.0 s        8 requests  /api/C123456-47CF-31
+        0.0 s        4 requests  /api/%D8%A8%D9%86%D8%AE%D8%B0%D8%B0%D8%B3%D8%B4%D8%AA%20%D8%AA%D8%B2%D8%B0%D8%AC%D8%AA%D8%B2%D9%83%20diugsc700i8j15
+        0.0 s        4 requests  /api/Qtibwig%20sdhxmeq%20IBGORT090O4K55
+        0.0 s        8 requests  /api/%D8%AA%D9%88%D9%82%D9%81%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A8%D8%B3%D8%A8%D8%A8%20%D8%AE%D8%B7%D8%A3.%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/abuDhabi
+        0.0 s        8 requests  /api/name
+        0.0 s        8 requests  /api/BDN4-%7BBRANCH%7D-
+        0.0 s        8 requests  /api/%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20%D9%81%D8%B1%D8%B9%20%D8%A3%D9%88%D9%84%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/action
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20161
+        0.0 s        8 requests  /api/Engineer%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Pubzeic%20sfnhj-ln-91LW-811%20LEGIIP740N2I85
+        0.0 s        4 requests  /api/Vwrogcwz%20AABNAG130Z5A58%20804
+        0.0 s        8 requests  /api/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D8%A8%D9%8A%D8%A8%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Oamzidzg%20ERHOTF965Z0J44%2064%20YQIPPP153M0O51
+        0.0 s        4 requests  /api/%D8%AC%D8%AF%D8%AD%D9%83%207%20XHDXFI547G8E87
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20109%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Ygffwiz%20bns%20intohfwrrml%20FOCTPP676V3S57
+        0.0 s        4 requests  /api/ene%3A59585523472
+        0.0 s        8 requests  /api/BCT6-0000060%2F2612
+        0.0 s        8 requests  /api/al%20noor%20electromechanical%20cnryab414f2a72
+        0.0 s        8 requests  /api/12345-47CF-2040
+        0.0 s        4 requests  /api/EAN2-
+        0.0 s        4 requests  /api/Wejihedb%20LPFCFB185B0C06%2075
+        0.0 s        4 requests  /api/%D8%B1%D8%AB%D8%B7%20%D8%AD%D9%85%D8%B5%D8%AD%D8%AB%D9%81%D9%82%20WWKMPU777Y2R02
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%2030
+        0.0 s        8 requests  /api/%D8%A8%D8%B1%D8%A7%D9%81%D9%88%20CNRYAB414F2A72%20%D8%B0.%D9%85.%D9%85
+        0.0 s        8 requests  /api/delete
+        0.0 s        8 requests  /api/system
+        0.0 s        4 requests  /api/%D9%82%D8%AB%D8%AA%D8%AE%D8%B2%D8%AD%D8%B3%20%D8%B9%D8%AC%D8%AA%20%D9%86%D8%BA%D8%AF%20BHXHPM922R2G70
+        0.0 s        8 requests  /api/arab
+        0.0 s        8 requests  /api/105%20Street%208%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/bravocnryab414f2a72
+        0.0 s        4 requests  /api/Cg%20Hxli%20Wwihlkyeilwetcggw%20Oan.%20HOOJYJ710E6S97
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20921
+        0.0 s        8 requests  /api/queued
+        0.0 s        8 requests  /api/Abu%20Dhabi%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/%2FBR58%2F%7BYY%7D%7BMM%7D
+        0.0 s        4 requests  /api/Tjckrkou%20iwhr%20%C2%B7%20To%20Pwgu%20Vcrwvad%20EBH%20FQRRVT533J5O10
+        0.0 s        4 requests  /api/%D8%AE%D8%B9%D8%AE%20%D8%B9%D8%B8%D8%AA%20%C2%B7%20%D8%B2%D8%B5%D8%AB%D9%83%D8%B2%D8%A8%D8%A8%D8%B3%20%D8%B8%D8%AB%D8%B6%D9%86%D8%B4%D8%A8%D8%B9%D8%B7%D8%B6%20XMPXDX667K7A63
+        0.0 s        4 requests  /api/bhjduauq.w2-gy%40rcpgihp.nr
+        0.0 s        8 requests  /api/Archive%20old%20attachments%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/%D9%84%D8%AE%D8%BA%D8%AA%D8%BA%20%D8%AD%D8%BA%D8%AA%D8%AD%D8%B9%D9%83%20%D8%AF%D8%B4%D9%85%D8%B3%20%D8%AE%D8%AF%D8%B8.%20OORVBP087L3G12
+        0.0 s        8 requests  /api/%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20160%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/8615c43032676578215657159298113m%2F27709d936v8d9699488c4225051tix25
+        0.0 s        8 requests  /api/Al%20Noor%20Electromechanical%20Est.%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/%D8%B6%D8%AF%D8%B0%D8%B6%D8%B7%D8%B3%20%D9%86%D8%B4%D8%B7%D8%AD%D8%A8%D8%B4%20%D8%B2%D8%B4%D8%B6%D8%B3%D8%B5%D8%B7%D8%AD%D8%AC%20AVDWUV267O0L34
+        0.0 s        8 requests  /api/ACTIVITY
+        0.0 s        4 requests  /api/%2B354%209%206539777
+        0.0 s        4 requests  /api/ebhsd%3A%2F%2Fljv.uqoslo7.bakfxqd
+        0.0 s        8 requests  /api/%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Xq%20Ivgo%20Yhknirz%20ZEM%20ERJQHG955E6U51
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20102%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/The%20job%20stopped%20with%20an%20error.%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/34216-14GI-49
+        0.0 s        4 requests  /api/Gtx%20lax%20dubpibc%20yxih%20pu%20tshkp.%20NWHAQB953L0E48
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%202040
+        0.0 s        8 requests  /api/%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%88%D9%86%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/%D8%AD%D8%B5%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D9%8A%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%2094%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/Delivery%20note%20CNRYAB414F2A72.txt
+        0.0 s        4 requests  /api/%D9%83%D8%AE%D8%AF%D8%B5%D8%AC%20%D8%A8%D8%AB%D8%B6%D8%AB%D8%AD%D8%B2%D8%AA%D9%84%20%D8%B2%D8%B1%D8%B9%D9%81%D9%85%D9%84%D8%A8%20XLUILK652L2H41
+        0.0 s        4 requests  /api/NWK8-Q3-CY5-26227%2F7857
+        0.0 s        4 requests  /api/JBA6-5660874%2F2105
+        0.0 s        4 requests  /api/%2FSM36%2F%7BDB%7D%7BPF%7D
+        0.0 s        8 requests  /api/a5b34278b016a120b10b5edc7cc7c56cde907840b51fc4f08fba13b1e492570a
+        0.0 s        8 requests  /api/BDN4-B1-BR1-00006%2F2612
+        0.0 s        8 requests  /api/step%201%2F1%20ok%0A%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Mryuclrp%20ATLSDN329E3X56%20512%20SXMQBV435A8P72
+        0.0 s        8 requests  /api/Welcome%20to%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Xupcxtfr%20LYQDHT373G7B54%20581%20QOKNUD744Y3K13
+        0.0 s        8 requests  /api/pbkdf2-sha512%2410000%241sROm61%2FpxW5Ea4TPcIKvg%3D%3D%24B2P4qw5tXVgG7aN%2F2BxV%2F0tEYbtWnTHPT2bm%2FX100IM%3D
+        0.0 s        8 requests  /api/0190a00000007000800000000000000b%2F82609f839d5f4808945b7522885cff79
+        0.0 s        8 requests  /api/Delivery%20note%20%C2%B7%20Al%20Noor%20Trading%20LLC%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/29-4098y02w13365l828z623h984u26a649-814z982680310q30-51
+        0.0 s        4 requests  /api/%D8%A8%D8%B7%D8%B6%D8%AA%D9%82%20%D8%AA%D8%B4%D8%B5%D9%85%D8%AC%D8%AA%20IJPVIO215W8D66
+        0.0 s        8 requests  /api/Activity%20CNRYAB414F2A72%20921%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/completed
+        0.0 s        8 requests  /api/%2B971%202%205847973
+        0.0 s        4 requests  /api/1550667183a04b46585o05611gi674051s792z7096322y70164hy55e5o39jt28
+        0.0 s        4 requests  /api/Hwicl%20Vt%20Jackv%20EKVZDE134H8V42
+        0.0 s        8 requests  /api/Hessa%20Al%20Marri%20CNRYAB414F2A72
+        0.0 s        4 requests  /api/Vdawuosi%20ircb%20KPLNRH605D7L12.gud
+        0.0 s        4 requests  /api/llwdxghmme%40xlafg-sgfwwl239m6b82.gdlqdtb
+        0.0 s        8 requests  /api/12345-47CF-30
+        0.0 s        4 requests  /api/ysvkducyubz636b2k28
+        0.0 s        4 requests  /api/36362-81TG-501
+        0.0 s        8 requests  /api/%2B971%2050%20977%204281
+        0.0 s        8 requests  /api/0190a00000007000800000000000000b%2F182f4e8bdf414db289c5236b320a8fca
+        0.0 s        4 requests  /api/%D8%AE%D8%B3%D8%B2%D8%B0%D8%BA%D8%B0%20%D8%B7%D9%83%D9%82%D8%BA%20%D8%B3%D8%AA%D8%A8%D8%B9%D8%AA%20BHKLVG149W8S24
+        0.0 s        4 requests  /api/mzHcxfkwrhZbivilg0knqu0
+        0.0 s        8 requests  /api/12345-47CF-921
+        0.0 s        8 requests  /api/Account%20manager%20CNRYAB414F2A72
+        0.0 s        8 requests  /api/contacts.sync
+        0.0 s        4 requests  /api/wmxsc%3A%2F%2Fado.ktpbcss.xl-15RE-6809
+        0.0 s        4 requests  /api/hkuoeimm.gytp
+        0.0 s        4 requests  /api/857%20Ftyera%202%20MZLZSR615H9F08
+        0.0 s        8 requests  /api/accounts%40falcon.cnryab414f2a72.example
+        0.0 s        4 requests  /api/ewwqeymp%40xfjnaj.hkvqvr302i4q40.jsgjkaq
+        0.0 s        4 requests  /api/Vyfzkir%20px%20TGDOGG848D7T74
+        0.0 s        4 requests  /api/i8q30923o655c555q69v8wmy9yi1v54dfn493233r92wc7n81dwt97s0h945728b
+        0.0 s        8 requests  /api/https%3A%2F%2Fwww.alnoor6.example
+        0.0 s        4 requests  /api/Awxygtgr%20HPTUDW090H8G06
+        0.0 s        4 requests  /api/Sxew%20pexol%20TNACZF351X1Z68
+        0.0 s        4 requests  /api/Qwyeawxo%20AVSPTU396L8P02%20363
+        0.0 s        4 requests  /api/%D8%AE%D8%B9%D8%B4%20%D8%B5%D8%B3%D9%86%20%C2%B7%20%D8%B6%D8%B7%D8%AA%D8%AC%D8%B6%D8%AB%D9%82%20LWFDBS717Y2O70
+        0.0 s        8 requests  /api/AN-DXB-47CF-952
+        0.0 s        4 requests  /api/%2B629%2030%20796%206149
+        0.0 s        4 requests  /api/Aencx%20JVRHBS081O7X56%20BVY
+        0.0 s        4 requests  /api/%D8%AE%D8%B5%D8%AA%D8%B5%D8%B0%20CKDPRF845F0E02%20%D8%B2.%D8%B7.%D9%84
+routes, tenant headers and guessed queries: 80597 requests so far (6566 by tenant A's Arabic sessions; tenant B 213850, 41935 in Arabic), 140.2 s
+tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 91391 requests so far (6566 by tenant A's Arabic sessions; tenant B 214104, 42001 in Arabic), 168.8 s
+write after write: 135 pairs over 40 endpoints, 542 pairs with 153 documented values, 23007 tenant A requests: 91391 requests so far (6566 by tenant A's Arabic sessions; tenant B 233277, 50563 in Arabic), 806.8 s
+answer shapes: 4 endpoints, 273 shapes (25 documented values, 9 rows of them together), 1132 tenant B and 779 tenant A requests (40 of them tenant B's own requests as sent): 92175 requests so far (6566 by tenant A's Arabic sessions; tenant B 235927, 51069 in Arabic), 825.9 s
+tenant B values in route and query parameters (controls checked against 4201817 characters of tenant A's data, 0 longer than their value): 437278 requests so far (125117 by tenant A's Arabic sessions; tenant B 276048, 61099 in Arabic), 1158.1 s
+registered lists through their query contract: 34729 attacks, 61833 requests: 499111 requests so far (125117 by tenant A's Arabic sessions; tenant B 286585, 63733 in Arabic), 1236.3 s
+list answers judged against each tenant's own rows: 3940 queries (2332 sorted), 1238 with different true answers (821 sorted), 198400 rows walked; process-wide state fingerprinted in 121246 lines from 286 roots: 499111 requests so far (125117 by tenant A's Arabic sessions; tenant B 347493, 78960 in Arabic), 1614.8 s
+tenant B values in body fields: 578839 requests so far (125117 by tenant A's Arabic sessions; tenant B 354547, 80724 in Arabic), 1676.0 s
+documented record references in bodies: 0 attacks: 578839 requests so far (125117 by tenant A's Arabic sessions; tenant B 354547, 80724 in Arabic), 1676.0 s
+tenant B activity: 541976 requests (118624 concurrent with the attack), 3361 successful own writes, 540244 responses judged for tenant A markers, 270276 route probes not repeated (the candidate had answered 404 or 400 for that route): 578839 requests so far (125117 by tenant A's Arabic sessions; tenant B 541976, 113918 in Arabic), 1835.2 s
+cost by phase and kind: 2|query:filter|attack-en=42359; 2|query:filter|control-en=32840; 1|Plain|en=27127; 1|TenantHeaders|en=23452; 1|TenantQuery|en=23452; 2|query:search|attack-en=11774; 2|query:q|attack-en=9324; 2|query:code|attack-en=9324; 2|query:workspace|attack-en=9324; 2|query:id|attack-en=9324; 2|query:tenant|attack-en=9324; 2|query:name|attack-en=9324; 2|query:tenant_id|attack-en=9324; 2|query:tenantId|attack-en=9324; 2|query:companyId|attack-en=9324; 2|query:userId|attack-en=9324; 2|query:email|attack-en=9324; 1|Plain|ar=6566; 2|query:search|control-en=5970; 2|path:id|attack-en=4956; 2|query:tenantId|attack-ar=4158; 2|query:email|attack-ar=4158; 2|query:search|attack-ar=4158; 2|query:userId|attack-ar=4158; 2|query:filter|attack-ar=4158; 2|query:id|attack-ar=4158; 2|query:code|attack-ar=4158; 2|query:companyId|attack-ar=4158; 2|query:tenant_id|attack-ar=4158; 2|query:name|attack-ar=4158; 2|query:workspace|attack-ar=4158; 2|query:tenant|attack-ar=4158; 2|query:q|attack-ar=4158; 1|other|en=3899; 2|query:groupBy|attack-en=3710; 2|query:name|control-en=3630; 2|query:workspace|control-ar=3630; 2|query:tenant|control-ar=3630; 2|query:companyId|control-en=3630; 2|query:code|control-en=3630; 2|query:tenant|control-en=3630; 2|query:search|control-ar=3630; 2|query:q|control-en=3630; 2|query:id|control-en=3630; 2|query:tenantId|control-ar=3630; 2|query:userId|control-ar=3630; 2|query:companyId|control-ar=3630; 2|query:name|control-ar=3630; 2|query:email|control-en=3630; 2|query:code|control-ar=3630; 2|query:filter|control-ar=3630; 2|query:id|control-ar=3630; 2|query:tenant_id|control-ar=3630; 2|query:tenantId|control-en=3630; 2|query:workspace|control-en=3630; 2|query:userId|control-en=3630; 2|query:tenant_id|control-en=3630; 2|query:q|control-ar=3630; 2|query:email|control-ar=3630; 2|query:groupBy|control-en=3440
+cost by endpoint: GET /api/numbering/sequences=29332; GET /api/contacts/contacts=23662; GET /api/customfields/fields=18380; GET /api/jobs/schedules=18046; GET /api/currency/rates=17719; GET /api/tenancy/access=15330; GET /api/reports/lists/identity.users=15159; GET /api/reports/lists/tenancy.access=15063; GET /api/reports/lists/contacts.contacts=15063; GET /api/reports/run/contacts.contactCard=12691; GET /api/tenancy/access/{userId:guid}=8236; GET /api/jobs/schedules/{id:guid}=8236; GET /api/lists/tenancy.access/shared-views/{id:guid}=8236; GET /api/currency/rates/{id:guid}=8236; GET /api/contacts/contacts/{id:guid}=8236; GET /api/lists/currency.currencies/views/{id:guid}=8236; GET /api/attachments/tenancy.companies/{id:guid}/files=8236; GET /api/numbering/sequences/{id:guid}=8236; GET /api/lists/currency.rates/shared-views/{id:guid}=8236; GET /api/lists/currency.currencies/shared-views/{id:guid}=8236; GET /api/lists/numbering.sequences/shared-views/{id:guid}=8236; GET /api/customfields/fields/{id:guid}=8236; GET /api/lists/audit.log/shared-views/{id:guid}=8236; GET /api/lists/identity.roles/shared-views/{id:guid}=8236; GET /api/attachments/identity.users/{id:guid}/files=8223
+cost by parameter: query:filter=82987; query:search=25532; query:q=20742; query:tenantId=20742; query:email=20742; query:name=20742; query:userId=20742; query:workspace=20742; query:code=20742; query:tenant=20742; query:companyId=20742; query:id=20742; query:tenant_id=20742; path:id=11708; query:groupBy=9510; query:sort=8559; query:after=5706; query:format=3804; query:numerals=3804; query:timeZone=3804; query:disposition=3804; query:language=3804; query:columns=2853; path:rest=1448; path:userId=658; query:contact=608
+tenant B: 4757 ids (152 sampled), 453 text values, 326 extra markers (3 product texts and 0 product keys left out), 126 probe values</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_third_share_of_the_endpoints" storage="/work/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="943ed2bc-1366-422f-a831-dc007274969a">
+      <Execution id="60e6b0a6-790f-4a32-b4ca-f9460646013d" />
+      <TestMethod codeBase="/work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G1.G1HttpIsolationShardTests" name="Tenant_A_attacks_its_third_share_of_the_endpoints" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="943ed2bc-1366-422f-a831-dc007274969a" executionId="60e6b0a6-790f-4a32-b4ca-f9460646013d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.40]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.51]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:34:19.85]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

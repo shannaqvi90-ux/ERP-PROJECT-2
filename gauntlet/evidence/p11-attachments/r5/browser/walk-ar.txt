@@ -1,0 +1,20 @@
+ar dir rtl lang ar
+ar url http://localhost:21170/contacts/contacts/0188758b-3388-749a-b9c4-bfccbd5421c7?q=c-demo-1
+ar focused after Alt+A <button type="button" class="button">إضافة ملفات</button>
+ar heading لا مرفقات
+ar add buttons [ 'إضافة ملفات' ]
+ar chooser multiple true
+ar rows after upload 3 with stem 3
+ar window scroll after upload {"y":0,"h":900,"vh":900}
+ar rows with stem after drop 5
+ar preview dialog visible true img 1 iframe/object 0
+ar after next arrow, dialog text crit-ar-76705-seal.png | السابق | التالي | تنزيل | إغلاق
+ar focus after Escape معاينة crit-ar-76705-seal.png
+ar download crit-ar-76705-notes.txt true
+ar confirm text حذف هذا الملف؟ |  | سيُزال crit-ar-76705-drop2.csv من هذا السجل. يبقى الحذف مسجلاً في سجل التدقيق. |  | إلغاء | حذف
+ar focused in confirm إلغاء
+ar focused after Tab حذف
+ar rows with stem after delete 4
+ar record header فالكون لمواد البناء ذ.م.م | جهة · C-DEMO-1 | crit-ar-76705-drop1.txt | crit-ar-76705-seal.png | crit-ar-76705-رخصة تجارية.pdf | و1 أخرى | طباعة | 4 | السجل | أرشفة | حفظ | إغلاق
+ar paperclip label 4 ملفات: الانتقال إلى الملفات
+ar page errors 0  5xx 0 

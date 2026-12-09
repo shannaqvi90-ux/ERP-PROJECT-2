@@ -31,6 +31,7 @@ public sealed class IdentityModule : ErpModule
         module.DbContext<IdentityDbContext>();
         module.Services.AddOptions<AuthOptions>().Bind(module.Configuration.GetSection("Erp:Auth"));
         module.Services.AddScoped<ISessionResolver, SessionResolver>();
+        module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, ActiveUsersUsage>();
         module.Services.AddScoped<SessionGrants>();
         module.Services.AddScoped<ISessionPermissionScope>(sp => sp.GetRequiredService<SessionGrants>());
         module.Services.AddScoped<ISessionCompanyGrants>(sp => sp.GetRequiredService<SessionGrants>());
@@ -67,14 +68,13 @@ public sealed class IdentityModule : ErpModule
         module.AuditedRecord(new AuditRecordType("identity.user_company_roles", "identity.record.userCompanyRole", IdentityPermissions.UsersRead));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, User>("identity.users", "identity.export.users"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, Role>("identity.roles", "identity.export.roles"));
-        // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update permission.
+        // Files can be attached to these records (p11): read with the record's read permission, added and deleted with its update
+        // permission, and only where the record itself may be changed: identity's own record rules, the same refusals as the
+        // record's own edit (critic p11 round 5; docs/decisions/p03-identity-file-write-rules.md).
         module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<IdentityDbContext, User, string>("identity.users", "identity.menu.users", IdentityPermissions.UsersRead, IdentityPermissions.UsersUpdate, "/api/identity/users", e => e.Email,
-            // A user's files are changed only by someone who may change the user: not one who holds roles in, or works in, a company the
-            // caller does not work in (the company part of the users' own edit rule; critic p11 round 4).
-            writeRule: async (services, user, ct) => user.Id == services.GetRequiredService<ICurrentUser>().UserId ? null
-                : await UserAccess.CompanyRefusalAsync(services.GetRequiredService<IdentityDbContext>(), services.GetRequiredService<ModuleCatalog>(), user.Id,
-                    services.GetRequiredService<IUserWorkplaces>(), ct)));
-        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<IdentityDbContext, Role, string>("identity.roles", "identity.menu.roles", IdentityPermissions.RolesRead, IdentityPermissions.RolesUpdate, "/api/identity/roles", e => e.NameEn));
+            writeRule: IdentityFileRules.UserRefusalAsync));
+        module.AttachmentRecord(Erp.Kernel.Attachments.AttachmentEntities.For<IdentityDbContext, Role, string>("identity.roles", "identity.menu.roles", IdentityPermissions.RolesRead, IdentityPermissions.RolesUpdate, "/api/identity/roles", e => e.NameEn,
+            writeRule: IdentityFileRules.RoleRefusalAsync));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, UserRole>("identity.user_roles", "identity.export.userRoles"));
         module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<IdentityDbContext, UserCompanyRole>("identity.user_company_roles", "identity.export.userCompanyRoles"));
         module.ExportOmitted("identity.user_credentials", Erp.Kernel.ImportExport.ExportOmissionKinds.Secret, "Password hashes and recovery secrets; a workspace that moves sets new passwords, and the export holds the users.");
@@ -462,7 +462,7 @@ internal sealed class IdentityDbContextDesignFactory : IDesignTimeDbContextFacto
     }
 }
 
-internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog) : IUserDirectory
+internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog, ModuleSwitchState switches) : IUserDirectory
 {
     public async Task<IReadOnlyDictionary<Guid, UserSummary>> GetAsync(IReadOnlyCollection<Guid> userIds, CancellationToken cancellationToken)
     {
@@ -523,7 +523,9 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog)
         var grants = await GrantQueries.ForUserAsync(db, userId, catalog, ownRows: false, cancellationToken);
         // Roles held in companies outside the current scope grant what nobody here can see: the
         // user counts as holding everything, so only someone who holds everything acts on them.
-        return grants.Hidden > 0 ? catalog.PermissionKeys.ToHashSet(StringComparer.Ordinal) : grants.Anywhere();
+        var held = grants.Hidden > 0 ? catalog.PermissionKeys.ToHashSet(StringComparer.Ordinal) : grants.Anywhere();
+        // A module the workspace has off grants nothing, to the caller (whose session leaves it out) or to this user (p17).
+        return (await switches.AvailableAsync(held, cancellationToken)).ToHashSet(StringComparer.Ordinal);
     }
 
     public async Task<IReadOnlyList<UserSummary>> GetUsersInRoleAsync(Guid roleId, CancellationToken cancellationToken) =>
@@ -629,4 +631,13 @@ internal static class IdentityNotifications
 {
     public const string Invitation = "identity.invitation";
     public const string PasswordReset = "identity.passwordReset";
+}
+
+/// <summary>What the workspace uses of the plan's limit of active users (p17).</summary>
+internal sealed class ActiveUsersUsage(IdentityDbContext db) : Erp.Modules.Platform.Contracts.IPlanUsage
+{
+    public string Limit => Erp.Modules.Platform.Contracts.PlanLimit.Users;
+
+    public async Task<long> UsedAsync(CancellationToken cancellationToken) =>
+        await db.Users.AsNoTracking().CountAsync(u => u.IsActive, cancellationToken);
 }

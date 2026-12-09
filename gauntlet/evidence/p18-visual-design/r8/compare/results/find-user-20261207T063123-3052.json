@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "run_id": "find-user-20261207T063123-3052",
+  "instrument": 12,
+  "task": "find-user",
+  "task_title": "Find one user among 100,000",
+  "product": "ours",
+  "status": "error",
+  "goal": "Open the user whose name the administrator knows (Majid Anil Pillai) out of 100,000 users and read their sign-in e-mail.",
+  "done_when": "The user's own record is open on screen and shows the sign-in majid.pillai.068311@staff.example.",
+  "started_at": "2026-12-07T06:31:23.683Z",
+  "finished_at": "2026-12-07T06:31:27.418Z",
+  "environment": {
+    "base_url": "http://localhost:21850",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {},
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [],
+  "waits": [],
+  "screenshots": [],
+  "verification": null,
+  "path_notes": "enter: Users (navigation; the search box has the focus) > type the name > Enter opens the best match. | row: Users (navigation; the search box has the focus) > type the name > click the row. | prefixes: Users (navigation; the search box has the focus) > the first three letters of each word of the name > Enter opens the best match (verified to be the user). | palette: Ctrl+K > \"users\" > Enter (the search box has the focus) > type the name > Enter opens the best match. | initials: Users (navigation; the search box has the focus) > the initials of the name (one letter per word, e.g. \"map\") > Enter opens the best match, or a click on the user's row. | shortest: Users (navigation; the search box has the focus) > the shortest word prefixes of the name that rank the user first (found through the list's search before the run, e.g. \"m an pi\") > Enter opens the best match.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/find-user.mjs",
+    "sha256": "ccbde994711a0cefd75080413bc00f9767dff220d16212071a2d58016e44c692"
+  },
+  "task_notes": "The bar's \"find one record among 100,000\" on the list that exists in both products today: the shared dataset's 100,000 users (gauntlet/compare/data/out/users.csv), loaded into the reference by its rig and into our product with ERP_SEED_USERS_CSV. The name occurs exactly once in the dataset. find-record (contacts) stays the named task.",
+  "error": "enter: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)\nrow: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)\nprefixes: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)\npalette: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)\ninitials: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)\nshortest: error Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+  "start_state": null,
+  "error_page": {
+    "enter": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    },
+    "row": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    },
+    "prefixes": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    },
+    "palette": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    },
+    "initials": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    },
+    "shortest": {
+      "url": "blank",
+      "ready_state": "complete",
+      "title": "",
+      "focused": null,
+      "navigation": false,
+      "busy": [],
+      "messages": []
+    }
+  },
+  "verify_passes": null,
+  "requests_after_clock": null,
+  "requests_in_flight_at_clock": null,
+  "screen_at_clock": null,
+  "screen_after_verify": null,
+  "verify_before": null,
+  "set_up_writes_waited": null,
+  "failure_capture": {
+    "url": "about:blank",
+    "console": [],
+    "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-96e62c03506e0498.jpg"
+  },
+  "screenshots_path": "enter",
+  "best_path_per_metric": {},
+  "counts_path": "enter",
+  "variants": [
+    {
+      "id": "enter",
+      "path": "Users (navigation; the search box has the focus) > type the name > Enter opens the best match.",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-96e62c03506e0498.jpg"
+      }
+    },
+    {
+      "id": "row",
+      "path": "Users (navigation; the search box has the focus) > type the name > click the row.",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-a6788180f5568594.jpg"
+      }
+    },
+    {
+      "id": "prefixes",
+      "path": "Users (navigation; the search box has the focus) > the first three letters of each word of the name > Enter opens the best match (verified to be the user).",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-cfd608a56cb00bbb.jpg"
+      }
+    },
+    {
+      "id": "palette",
+      "path": "Ctrl+K > \"users\" > Enter (the search box has the focus) > type the name > Enter opens the best match.",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-99a7daae303a001f.jpg"
+      }
+    },
+    {
+      "id": "initials",
+      "path": "Users (navigation; the search box has the focus) > the initials of the name (one letter per word, e.g. \"map\") > Enter opens the best match, or a click on the user's row.",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-eae6e6c3f442dff9.jpg"
+      }
+    },
+    {
+      "id": "shortest",
+      "path": "Users (navigation; the search box has the focus) > the shortest word prefixes of the name that rank the user first (found through the list's search before the run, e.g. \"m an pi\") > Enter opens the best match.",
+      "status": "error",
+      "error": "Error: our product does not hold the dataset user majid.pillai.068311@staff.example; start it with ERP_SEED_USERS_CSV=gauntlet/compare/data/out/users.csv on a fresh database\n    (in the driver process)\n    at Object.setup (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/drivers/ours/find-user.mjs:101:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async hook (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:379:7)\n    at async process.<anonymous> (file:///home/shan/critic/p18-visual-design-r8/gauntlet/compare/lib/sandbox/host.mjs:406:21)",
+      "error_page": {
+        "url": "blank",
+        "ready_state": "complete",
+        "title": "",
+        "focused": null,
+        "navigation": false,
+        "busy": [],
+        "messages": []
+      },
+      "counts": null,
+      "steps": [],
+      "waits": [],
+      "verification": null,
+      "start_state": null,
+      "verify_passes": null,
+      "requests_after_clock": null,
+      "requests_in_flight_at_clock": null,
+      "screen_at_clock": null,
+      "screen_after_verify": null,
+      "verify_before": null,
+      "set_up_writes_waited": null,
+      "failure_capture": {
+        "url": "about:blank",
+        "console": [],
+        "screenshot": "../../evidence-staging/p18-visual-design/r8/compare/failures/failure-32d2f6df2dbf03cd.jpg"
+      }
+    }
+  ]
+}

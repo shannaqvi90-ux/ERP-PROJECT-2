@@ -265,6 +265,7 @@
   "identity.history.device": "known device {tag}",
   "identity.history.deviceHint": "A browser that signed in to this account before. Its failures pause only itself, never anyone else at the same address.",
   "identity.history.sharedHint": "Many people use a shared address at once. Allowing sign-in again lets all of them try again, including whoever failed. To let one person in, enter the device code their sign-in screen shows below, or give them a new set-up code with Reset password…: a set-up code works from a shared address even while sign-in from it is paused.",
+  "identity.history.sharedHintRead": "Many people use a shared address at once. Someone who may change this user can let one device in with the device code its sign-in screen shows, or give the person a new set-up code.",
   "identity.companyRoles.chooseRole": "Choose a role",
   "identity.device.title": "Let a device sign in",
   "identity.device.code": "Device code",
@@ -287,5 +288,14 @@
   "identity.home.title": "People and access",
   "identity.home.neverSignedIn": "Users who never signed in",
   "identity.home.inactive": "Inactive users",
-  "identity.home.open": "Open users"
+  "identity.home.open": "Open users",
+  "identity.record.reset": "Reset the password of {name}…",
+  "identity.record.signOut": "Sign {name} out everywhere",
+  "identity.record.signOutKeywords": "sessions, log out, lost device, stolen",
+  "identity.record.history": "Show the sign-in history of {name}",
+  "identity.record.delete": "Delete {name}",
+  "identity.record.email": "Write an e-mail to {name}",
+  "identity.record.copyEmail": "Copy the e-mail address",
+  "identity.record.copyRole": "Copy the role {name}",
+  "identity.record.deleteRole": "Delete the role {name}"
 }

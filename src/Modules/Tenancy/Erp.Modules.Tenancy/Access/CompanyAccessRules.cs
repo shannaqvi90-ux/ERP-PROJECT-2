@@ -98,13 +98,13 @@ internal static class CompanyAccessRules
         await db.CompanyTotals.AsNoTracking().Where(t => t.UserId == userId).Select(t => t.CompanyCount).SingleOrDefaultAsync(cancellationToken);
 
     /// <summary>True when the unit of work's company scope is every company of the workspace.</summary>
-    public static async Task<bool> ScopeHoldsEveryCompanyAsync(TenancyDbContext db, ICompanyContext scope, ITenantContext tenant, CancellationToken cancellationToken)
+    public static async Task<bool> ScopeHoldsEveryCompanyAsync(TenancyDbContext db, ICompanyContext scope, ITenantContext tenant, CancellationToken cancellationToken, int? knownWorkspaceCompanies = null)
     {
         if (scope.AllCompanies)
         {
             return true;
         }
-        var count = await db.Tenants.AsNoTracking().Where(t => t.Id == tenant.TenantId).Select(t => t.CompanyCount).SingleOrDefaultAsync(cancellationToken);
+        var count = knownWorkspaceCompanies ?? await db.Tenants.AsNoTracking().Where(t => t.Id == tenant.TenantId).Select(t => t.CompanyCount).SingleOrDefaultAsync(cancellationToken);
         return scope.CompanyIds.Count >= count;
     }
 

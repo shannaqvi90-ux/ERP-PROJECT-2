@@ -1,0 +1,52 @@
+verify-slot: slot 1 of 2 taken at 2026-12-09T17:15:01Z after waiting 0 s; time the run from here
+=== P2 2026-12-09T17:15:01Z filter: FullyQualifiedName~G2PermissionTests|FullyQualifiedName~ImportExportWriteSetTests
+ .../ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.24
+Test run for /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:14.43]     Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [FAIL]
+[xUnit.net 00:00:15.25]     Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [FAIL]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [4 ms]
+  Error Message:
+   POST /api/importexport/contacts.contacts/imports/{id:guid}/run declares contacts.contacts.read; the reviewed map importexport.txt says contacts.contacts.create
+  Stack Trace:
+     at Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs:line 95
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 150 endpoints compared with 13 reviewed map(s)
+  Failed Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [873 ms]
+  Error Message:
+   {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-eba5574eb5239b74091b4f47b76e81c0-1a2fdf0c4b1e86b8-00"}
+  Stack Trace:
+     at Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs:line 47
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:16.89]     Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file [FAIL]
+  Failed Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file [140 ms]
+  Error Message:
+   contacts.contacts.read: running got 200
+  Stack Trace:
+     at Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs:line 145
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:24.94]     Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [FAIL]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [3 ms]
+  Error Message:
+   POST /api/importexport/contacts.contacts/imports/{id:guid}/run changes data but declares the read permission contacts.contacts.read: declare the permission for the change (for example .update), mark it .ReadOnlyOperation() if it only reads, or review it in tests/Gates/read-permission-writes.txt
+  Stack Trace:
+     at Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs:line 267
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/shan/evidence-staging/p14-import-export/r8/plant-results/P2.trx
+Failed!  - Failed:     4, Passed:    33, Skipped:     0, Total:    37, Duration: 3 m 33 s - Erp.Gates.Tests.dll (net10.0)
+=== P2 exit 1 2026-12-09T17:18:55Z

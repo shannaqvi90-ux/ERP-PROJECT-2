@@ -28,13 +28,15 @@ export const extensions: ModuleExtensions = {
           total: page.total,
           items: page.items.map((s) => ({
             id: s.id,
-            title: `${language === "ar" ? s.nameAr || s.nameEn : s.nameEn || s.nameAr} · ${s.companyCode}`,
+            // A sequence every company shares has no company code: its name alone.
+            title: [language === "ar" ? s.nameAr || s.nameEn : s.nameEn || s.nameAr, s.companyCode].filter(Boolean).join(" · "),
             subtitle: s.nextNumber,
             path: recordPath("/numbering/sequences", s.id, `${new URLSearchParams({ q: query })}`),
           })),
         };
       },
       showAll: (query) => `/numbering/sequences?${new URLSearchParams({ q: query })}`,
+      type: "numbering.sequences",
     },
   ],
 };

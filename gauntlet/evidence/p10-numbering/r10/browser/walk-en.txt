@@ -1,0 +1,35 @@
+signed in; dir=ltr lang=en
+G N -> http://localhost:21050/numbering/sequences h1=Document numbering
+shot w-en-01-list
+after / focus: input[name=] aria=Search document type, company, prefix or number (/) value= text=
+search "contact" rows (1): Contact All companies CUST-00001 CUST- 5 Never Gapless Whole company
+opened; focus: input[name=prefix] aria= value=CUST- text=
+contact panel: Contact | All companies | Changed by Mariam Al Mansoori · 09/12/2026, 9:31 PM · Digits: from 6 to 5; Prefix: from CT- to CUST- | History | Save | Close | Next numbers | CUST-00001 | then ⁦CUST-⁠00002⁩, ⁦CUST-⁠00003⁩ | Never starts again. No number is ever skipped. | PATTERN | Prefix | Digits | How many digits the counter shows, with leading zeros (1 to 12). | Suffix | {YYYY} year | {YY} year, two digits | {MM} month | COUNTING | Starts again | Every year | Every month | Never | Never skip a number (gapless: a document waits while another of the same sequence is being saved) | Every company of the workspace shares this sequence: one count for all of them, with no branch. | Set the next number | Leave empty to keep counting on. Never below a number already given. | Counters | No number has been given yet. | Last numbers given | None yet.
+shot w-en-02-contact-sequence
+after / focus: input[name=] aria=Search document type, company, prefix or number (/) value=contact text=
+search "tax invoice" rows (4): Tax invoice ALN-DXB INV-2026-01203 INV-{YYYY}- 5 Every year Gapless Whole company | Tax invoice ALN-AUH INV-2026-00094 INV-{YYYY}- 5 Every year Gapless Whole company | Tax invoice ALN-FZE INV-2026-00094 INV-{YYYY}- 5 Every year Gapless Whole company | Tax invoice ALN-SHJ INV-2026-00094 INV-{YYYY}- 5 Every year Gapless Whole company
+opened; focus: input[name=prefix] aria= value=INV-{YYYY}- text=
+reset field focus: select[name=reset] aria= value=yearly text=Every yearEvery monthNever
+reset field after End: select[name=reset] aria= value=never text=Every yearEvery monthNever
+after Ctrl+S alerts: ["","A tax document's number cannot hold a year typed as text (26) while the count never starts again: documents of later years would carry it. Use {YYYY} or {YY} and start again every year."]
+tax panel: Tax invoice ● | Unsaved changes | ALN-DXB · Al Noor Trading LLC | Created by Demo data · 09/12/2026, 9:28 PM | 1 of 4 | 0 | History | Discard changes | Save | Close | Next numbers | INV26-01203 | then ⁦INV26-⁠01204⁩, ⁦INV26-⁠01205⁩ | Never starts again. No number is ever skipped. | PATTERN | Prefix | A tax document's number cannot hold a year typed as text (26) while the count never starts again: documents of later years would carry it. Use {YYYY} or {YY} and start again every year. | Digits | How many digits the counter shows, with leading zeros (1 to 12). | Suffix | {YYYY} year | {YY} year, two digits | {MM} month | {BRANCH} branch code | COUNTING | Starts again | Every year | Every month | Never | Never skip a number (gapless: a document waits while another of the same sequence is being saved) | Tax documents are numbered without gaps and this cannot be turned off. Once the first number of a period is given, the next number follows on and cannot be moved; a pattern change that could repeat a number already given is refused. | Each branch counts on its own (use {BRANCH} in the prefix or suffix) | Set the next number | A number of this period has been given: the next number follow
+shot w-en-03-tax-two-digit-year
+dialog: Unsaved changes | This record has changes that are not saved yet. | Save and close | Discard changes | Keep editing
+dialog focus before Enter: button[name=] aria= value= text=Discard changes
+after discard: focus body[name=] aria= value= text=Skip to contentERPAl Noor Trading LLCALN; panel open=0
+'/' after discard -> body[name=] aria= value= text=Skip to contentERPAl Noor Trading LLCALN
+FALLBACK: focusing the grid by script
+after fallback focus: table[name=] aria=Document numbering: 4 rows value= text=Document type▾Company▾Next number▾Prefix
+after / focus: input[name=] aria=Search document type, company, prefix or number (/) value=tax invoice/ text=
+search "purchase order" rows (4): Purchase order ALN-DXB PO-2026-00148 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-AUH PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-FZE PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company | Purchase order ALN-SHJ PO-2026-00001 PO-{YYYY}- 5 Every year May skip Whole company
+opened; focus: input[name=prefix] aria= value=PO-{YYYY}- text=
+reset focus: select[name=reset] aria= value=yearly text=Every yearEvery monthNever
+reset after Home: select[name=reset] aria= value=yearly text=Every yearEvery monthNever
+preview: Next numbers PO-2026-000148 then ⁦PO-⁠2026-⁠000149⁩, ⁦PO-⁠2026-⁠000150⁩ Starts again on 01/01/2027 with ⁦PO-⁠2027-⁠000001⁩. A document that is not saved leaves its number unused.
+after Ctrl+S: Purchase order | ALN-DXB · Al Noor Trading LLC | Changed by Mariam Al Mansoori · 09/12/2026, 9:35 PM · Digits: from 5 to 6 | 1 of 4 | 0 | History | Save | Close | Saved. | Next numbers | PO-2026-000148 | then ⁦PO-⁠2026-⁠000149⁩, ⁦PO-⁠2026-⁠000150⁩ | Starts again on 01/01/2027 with ⁦PO-⁠2027-⁠000001⁩. A document that is not saved leaves its number unused. | PATTERN | Prefix | Digits | How many digits the counter shows, with leading zeros (1 to 12). | Suffix | {YYYY} year | {YY} year, two digits |
+shot w-en-04-po-saved
+after Alt+Y focus: h3[name=] aria= value= text=History
+history text: History | Save | Close | Saved. | Next numbers | PO-2026-000148 | then ⁦PO-⁠2026-⁠000149⁩, ⁦PO-⁠2026-⁠000150⁩ | Starts again on 01/01/2027 with ⁦PO-⁠2027-⁠000001⁩. A document that is not saved leaves its number unused. | PATTERN | Prefix | Digits | How many digits the counter shows, with leading zeros (1 to 12). | Suffix | {YYYY} year | {YY} year, two digits | {MM} month | {BRANCH} branch code | COUNTING | Starts again | Every year | Every month | Never | Never skip a number (gapless: a document waits while another of the same sequence is being saved) | Each branch counts on its own (use {BRANCH} in the prefix or suffix) | Set the next number | Leave empty to keep counting on. Never below a 
+shot w-en-05-history
+client 4xx: none
+errors: none

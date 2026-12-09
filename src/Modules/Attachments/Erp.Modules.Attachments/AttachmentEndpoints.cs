@@ -253,6 +253,13 @@ public static class AttachmentEndpoints
             });
         }
 
+        // The plan's file storage limit, checked before anything is written; the stored bytes go with the refusal (above).
+        if (http.RequestServices.GetService<Erp.Modules.Platform.Contracts.IPlanLimits>() is { } planLimits &&
+            await planLimits.RefuseAsync(Erp.Modules.Platform.Contracts.PlanLimit.StorageBytes, blob.Size, cancellationToken) is { } refusal)
+        {
+            return Erp.Modules.Platform.Contracts.PlanLimitProblems.Result(http, refusal);
+        }
+
         var file = new AttachedFile
         {
             RecordType = record.Table,

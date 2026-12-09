@@ -1,0 +1,15 @@
+listvolume|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Load!=Timing&FullyQualifiedName~G1ListVolumeTests
+ni-2|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|NiShard=2
+ni-0|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|NiShard=0
+ni-1|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|NiShard=1
+http-0|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Shard=0
+http-1|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Shard=1
+http-2|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Shard=2
+http-3|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Shard=3
+gates-rest|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Load!=Timing&FullyQualifiedName!~G1HttpIsolation&FullyQualifiedName!~G1NonInterference&FullyQualifiedName!~G1ListVolumeTests&Process!=self-http&Process!=self-company&Process!=self-noninterference
+self-http|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Process=self-http
+self-company|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Process=self-company
+self-noninterference|heavy|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Process=self-noninterference
+projects|heavy|Erp.slnx|Load!=Timing&FullyQualifiedName!~Erp.Gates.Tests
+http-judge|judge|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Judge=http-attack
+ni-judge|judge|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Judge=noninterference

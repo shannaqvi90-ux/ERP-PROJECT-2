@@ -1,0 +1,168 @@
+{
+  "shots": {
+    "5ccf8aa7b5767997.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180332-aecd"
+    },
+    "5a8519f3996c8c96.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180332-aecd"
+    },
+    "51fb22be7fe2d689.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180359-68f6"
+    },
+    "9ba77d258833fcf6.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180359-68f6"
+    },
+    "9b6181037ccd972a.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180425-5a96"
+    },
+    "5ea088d62d50740d.jpg": {
+      "product": "odoo",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180425-5a96"
+    },
+    "1373d0e8329ce7d6.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180451-be57"
+    },
+    "6660b2e6a73c6b61.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180451-be57"
+    },
+    "150578f3350cc8ee.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180459-0ccb"
+    },
+    "411efc8ba87ed4af.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180459-0ccb"
+    },
+    "69e200f4e696acba.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "start",
+      "run_id": "attach-file-20261206T180506-2195"
+    },
+    "65089a7b4888d9ff.jpg": {
+      "product": "ours",
+      "task": "attach-file",
+      "moment": "done",
+      "run_id": "attach-file-20261206T180506-2195"
+    },
+    "9a1d60989d2055cb.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180514-0e51"
+    },
+    "46c222d923360ed8.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180514-0e51"
+    },
+    "8c6a1ed7863d5d57.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180539-bdba"
+    },
+    "3f24556e472d5b3a.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180539-bdba"
+    },
+    "975e516390a88e43.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180606-0904"
+    },
+    "ba5177d6cfaa7cfa.jpg": {
+      "product": "odoo",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180606-0904"
+    },
+    "7bc588337477d35d.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180633-217e"
+    },
+    "8a2212ebfe3fd624.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180633-217e"
+    },
+    "2e704ddbc56acfdf.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180641-5896"
+    },
+    "5bfc83b6b6587f6d.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180641-5896"
+    },
+    "9aeddf046683294d.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "start",
+      "run_id": "open-attached-file-20261206T180649-7e8f"
+    },
+    "bce122b52c7b0a3a.jpg": {
+      "product": "ours",
+      "task": "open-attached-file",
+      "moment": "done",
+      "run_id": "open-attached-file-20261206T180649-7e8f"
+    }
+  },
+  "run_order": {
+    "attach-file": [
+      "odoo",
+      "ours"
+    ],
+    "open-attached-file": [
+      "odoo",
+      "ours"
+    ]
+  },
+  "letters": {
+    "attach-file": {
+      "odoo": "A",
+      "ours": "B"
+    },
+    "open-attached-file": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

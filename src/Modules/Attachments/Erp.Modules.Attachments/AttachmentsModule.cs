@@ -28,8 +28,11 @@ public sealed class AttachmentsModule : ErpModule
     {
         module.DbContext<AttachmentsDbContext>();
         module.Services.TryAddSingleton<IAttachmentStore, LocalAttachmentStore>();
+        // A full tenant export's zip (p14) goes to a store of its own root, never into an attachment folder.
+        module.Services.TryAddSingleton<IExportFileStore, LocalExportFileStore>();
         // A full tenant export (p14) reads the workspace's files through this contract.
         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
+        module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, StorageUsage>();
         module.ExportOmitted("attachments.files", Erp.Kernel.ImportExport.ExportOmissionKinds.WrittenElsewhere, "The export job writes every file's row as data/attachments and its bytes under attachments/ through IAttachmentExport.");
         module.Endpoints(AttachmentEndpoints.Map);
         // The audit trail shows every upload and delete (p07) to whoever reads the whole log; they show in the history of the
@@ -107,4 +110,13 @@ internal sealed class AttachmentsDbContextDesignFactory : IDesignTimeDbContextFa
         DataRegistration.ConfigureNpgsql(options, "Host=localhost;Database=design", AttachmentsDbContext.SchemaName);
         return new AttachmentsDbContext(options.Options);
     }
+}
+
+/// <summary>What the workspace uses of the plan's limit of file storage: the bytes of every attached file (p17).</summary>
+internal sealed class StorageUsage(AttachmentsDbContext db) : Erp.Modules.Platform.Contracts.IPlanUsage
+{
+    public string Limit => Erp.Modules.Platform.Contracts.PlanLimit.StorageBytes;
+
+    public async Task<long> UsedAsync(CancellationToken cancellationToken) =>
+        await db.Files.AsNoTracking().SumAsync(f => (long?)f.SizeBytes, cancellationToken) ?? 0;
 }

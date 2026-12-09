@@ -1,0 +1,2 @@
+document types 404 b'{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-682b054d0a07118eed020435aa695b74-7247fd272e06332c-00"}'
+sequences 200 ['accounting.journal', 'inventory.delivery', 'inventory.receipt', 'payments.payment', 'payments.receipt', 'purchasing.bill', 'purchasing.order', 'sales.creditNote', 'sales.invoice', 'sales.order', 'sales.quotation']

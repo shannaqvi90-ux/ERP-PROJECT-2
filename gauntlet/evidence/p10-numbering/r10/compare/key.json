@@ -1,0 +1,124 @@
+{
+  "shots": {
+    "73e2726165d066c2.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173603-2765"
+    },
+    "c048c35cb00c9cd8.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173603-2765"
+    },
+    "811af00a69e75ad6.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173603-2765"
+    },
+    "a8c204b59e3b3b85.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173704-f47a"
+    },
+    "5f47815bb9873150.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173704-f47a"
+    },
+    "eeabb3330a9c82f7.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173704-f47a"
+    },
+    "e63456b9a05b98b4.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173800-2fd2"
+    },
+    "f1a590ca8b141d8c.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173800-2fd2"
+    },
+    "5755aed12748c08a.jpg": {
+      "product": "odoo",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173800-2fd2"
+    },
+    "1da4d18625d19ff9.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173900-dc29"
+    },
+    "9e1a9f7489cd4439.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173900-dc29"
+    },
+    "a328462af43aa1d8.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173900-dc29"
+    },
+    "084a21197131b1af.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173911-1300"
+    },
+    "eeef37fad9b490f4.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173911-1300"
+    },
+    "e66cfc3ab3ce78ad.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173911-1300"
+    },
+    "a133398514c205c6.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "start",
+      "run_id": "configure-sequence-20261209T173922-37cb"
+    },
+    "29cd3d9fa156aafc.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "sequence edited",
+      "run_id": "configure-sequence-20261209T173922-37cb"
+    },
+    "34ad8f7977825a23.jpg": {
+      "product": "ours",
+      "task": "configure-sequence",
+      "moment": "done",
+      "run_id": "configure-sequence-20261209T173922-37cb"
+    }
+  },
+  "run_order": {
+    "configure-sequence": [
+      "odoo",
+      "ours"
+    ]
+  },
+  "letters": {
+    "configure-sequence": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

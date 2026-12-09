@@ -6,6 +6,6 @@ import { HistoryPanel, LastChange } from "./RecordHistory";
  * the audit trail; the server answers only what they may read of the record. The audit log is
  * reached by the navigation (G then L, for log). */
 export const extensions: ModuleExtensions = {
-  record: [{ key: "audit.history", labelKey: "audit.history.toggle", chord: "Alt+KeyY", permission: "audit.log.read", summary: LastChange, panel: HistoryPanel }],
+  record: [{ key: "audit.history", labelKey: "audit.history.toggle", chord: "Alt+KeyY", permission: "audit.log.read", summary: LastChange, panel: HistoryPanel, paletteLabelKey: "audit.history.palette" }],
   goTo: [{ key: "audit.log", menu: "audit.log", code: "KeyL" }],
 };

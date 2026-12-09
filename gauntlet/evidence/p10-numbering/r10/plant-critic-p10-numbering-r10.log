@@ -1,0 +1,155 @@
+verify-slot: slot 1 of 2 taken at 2026-12-09T19:20:06Z after waiting 0 s; time the run from here
+Test run for /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.17]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.45]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.57]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:13.17]     Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table [FAIL]
+[xUnit.net 00:00:13.17]       Npgsql.PostgresException : 23503: update or delete on table "workspace_sequences" violates foreign key constraint "fk_workspace_counters_workspace_sequences_tenant_id_sequence_id" on table "workspace_counters"
+[xUnit.net 00:00:13.17]       
+[xUnit.net 00:00:13.17]       DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+[xUnit.net 00:00:13.17]       Stack Trace:
+[xUnit.net 00:00:13.17]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+[xUnit.net 00:00:13.17]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+[xUnit.net 00:00:13.17]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+[xUnit.net 00:00:13.17]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+[xUnit.net 00:00:13.17]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+[xUnit.net 00:00:13.17]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+[xUnit.net 00:00:13.17]            at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+[xUnit.net 00:00:13.17]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(588,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.ExecAsync(NpgsqlConnection connection, NpgsqlTransaction tx, String sql)
+[xUnit.net 00:00:13.17]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(588,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.ExecAsync(NpgsqlConnection connection, NpgsqlTransaction tx, String sql)
+[xUnit.net 00:00:13.17]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(463,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table()
+[xUnit.net 00:00:13.17]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(481,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table()
+[xUnit.net 00:00:13.17]            at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table()
+[xUnit.net 00:00:13.17]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(500,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table()
+[xUnit.net 00:00:13.17]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:13.23]     Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy [FAIL]
+[xUnit.net 00:00:13.23]       numbering.workspace_sequences: tenant_isolation must be PERMISSIVE FOR ALL TO PUBLIC USING and WITH CHECK (tenant_id = erp.current_tenant_id()) (is * True [public] true / true)
+[xUnit.net 00:00:13.23]       Stack Trace:
+[xUnit.net 00:00:13.23]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs(43,0): at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy()
+[xUnit.net 00:00:13.23]         --- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.G2CompanyWritePolicyTests.Every_company_table_carries_the_company_write_policies [33 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyWritePolicyTests.Under_a_write_limit_the_application_role_writes_only_the_permitted_companies_rows [158 ms]
+  Failed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table [494 ms]
+  Error Message:
+   Npgsql.PostgresException : 23503: update or delete on table "workspace_sequences" violates foreign key constraint "fk_workspace_counters_workspace_sequences_tenant_id_sequence_id" on table "workspace_counters"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+  Stack Trace:
+     at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.ExecAsync(NpgsqlConnection connection, NpgsqlTransaction tx, String sql) in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 588
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.ExecAsync(NpgsqlConnection connection, NpgsqlTransaction tx, String sql) in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 588
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 463
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 481
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table()
+   at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 500
+--- End of stack trace from previous location ---
+  Failed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy [64 ms]
+  Error Message:
+   numbering.workspace_sequences: tenant_isolation must be PERMISSIVE FOR ALL TO PUBLIC USING and WITH CHECK (tenant_id = erp.current_tenant_id()) (is * True [public] true / true)
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G1/G1DatabaseIsolationTests.cs:line 43
+--- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Audit_trail_is_append_only_for_the_application [12 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Product_code_never_reads_statistics_that_count_every_tenant [62 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Security_definer_functions_are_exactly_the_reviewed_ones [14 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_cannot_bypass_row_level_security_or_become_a_role_that_can [15 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Every_table_is_tenant_owned_or_a_reviewed_platform_table [6 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_cannot_read_statistics_that_count_every_tenant [24 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_have_an_id_primary_key [27 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Leakproof_functions_are_postgres_defaults_or_reviewed [14 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.A_tenant_set_for_the_whole_connection_or_left_by_an_earlier_transaction_is_ignored [8 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Foreign_keys_between_tenant_tables_include_the_tenant [3 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission [16 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.A_report_prints_another_areas_data_only_in_the_companies_where_that_permission_is_held [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Creating_a_user_cannot_grant_more_than_the_caller_holds [1 s]
+[xUnit.net 00:00:21.32]     Erp.Gates.Tests.G2.NumberingWriteSetTests.A_reader_and_a_caller_who_does_not_hold_the_whole_workspace_change_no_shared_sequence [FAIL]
+[xUnit.net 00:00:21.32]       System.InvalidOperationException : Sequence contains more than one matching element
+[xUnit.net 00:00:21.32]       Stack Trace:
+[xUnit.net 00:00:21.32]            at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+[xUnit.net 00:00:21.32]            at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+[xUnit.net 00:00:21.32]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+[xUnit.net 00:00:21.32]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G2/NumberingWriteSetTests.cs(208,0): at Erp.Gates.Tests.G2.NumberingWriteSetTests.A_reader_and_a_caller_who_does_not_hold_the_whole_workspace_change_no_shared_sequence()
+[xUnit.net 00:00:21.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:21.57]     Erp.Gates.Tests.G2.NumberingWriteSetTests.A_shared_sequence_edit_writes_only_that_sequences_pattern_and_its_own_counters [FAIL]
+[xUnit.net 00:00:21.57]       System.InvalidOperationException : Sequence contains more than one matching element
+[xUnit.net 00:00:21.57]       Stack Trace:
+[xUnit.net 00:00:21.57]            at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+[xUnit.net 00:00:21.57]            at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+[xUnit.net 00:00:21.57]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+[xUnit.net 00:00:21.57]         /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G2/NumberingWriteSetTests.cs(124,0): at Erp.Gates.Tests.G2.NumberingWriteSetTests.A_shared_sequence_edit_writes_only_that_sequences_pattern_and_its_own_counters()
+[xUnit.net 00:00:21.58]         --- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.NumberingWriteSetTests.A_reader_and_a_caller_limited_to_one_branch_of_the_company_change_no_sequence [1 s]
+  Failed Erp.Gates.Tests.G2.NumberingWriteSetTests.A_reader_and_a_caller_who_does_not_hold_the_whole_workspace_change_no_shared_sequence [445 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains more than one matching element
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Erp.Gates.Tests.G2.NumberingWriteSetTests.A_reader_and_a_caller_who_does_not_hold_the_whole_workspace_change_no_shared_sequence() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G2/NumberingWriteSetTests.cs:line 208
+--- End of stack trace from previous location ---
+  Failed Erp.Gates.Tests.G2.NumberingWriteSetTests.A_shared_sequence_edit_writes_only_that_sequences_pattern_and_its_own_counters [253 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains more than one matching element
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Erp.Gates.Tests.G2.NumberingWriteSetTests.A_shared_sequence_edit_writes_only_that_sequences_pattern_and_its_own_counters() in /home/shan/critic/p10-numbering-r10-plant/tests/Erp.Gates.Tests/G2/NumberingWriteSetTests.cs:line 124
+--- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.NumberingWriteSetTests.A_sequence_edit_writes_only_that_sequences_pattern_and_its_own_counters [503 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "user") [14 s]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.A_role_held_in_company_X_acts_on_nothing_of_company_Y [26 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "session") [13 s]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.A_permission_held_in_one_company_is_denied_while_working_in_another [16 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "holder") [15 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_list_whose_endpoint_declares_another_permission [23 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [3 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.An_administrator_of_one_company_grants_and_acts_only_within_it [1 s]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.A_manager_of_X_who_reads_Y_is_offered_changes_in_X_alone [450 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.A_planted_company_Y_leak_is_still_a_leak_and_only_a_row_moved_out_of_Y_is_excused [100 ms]
+  Passed Erp.Gates.Tests.G2.G2CompanyRoleTests.The_company_role_attack_catches_a_permission_checked_in_the_working_company_only [5 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds [7 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used [1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Anonymous_callers_get_401_from_every_permissioned_endpoint [48 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permission_declared_as_metadata_that_no_policy_enforces [25 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Requests_that_only_read_cannot_write [5 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers [11 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line [9 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list [3 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client [71 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu [11 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier [409 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_whose_permission_is_not_in_the_catalogue [13 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_permissioned_endpoint_is_enforced_by_a_policy_requiring_its_permission [1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it [1 m 41 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_registered_list_is_readable_with_its_permission_alone [2 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_carrier_matrices_catch_a_permission_bypass_for_bearer_callers [5 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [2 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Users_cannot_escalate_their_own_privileges [231 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_that_declares_no_permission [12 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_a_personal_route_that_shares_a_view [3 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Undeclared_endpoints_fall_back_to_deny [< 1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission [303 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous [1 ms]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made [27 s]
+  Passed Erp.Gates.Tests.G2.G2PermissionTests.Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing [8 s]
+[xUnit.net 00:03:55.65]   Finished:    Erp.Gates.Tests (ID = '0e55e9704f3d081c5ba580f2525fc344eaf5b1188dc7b8558c9b20cdffb79da6')
+
+Test Run Failed.
+Total tests: 58
+     Passed: 54
+     Failed: 4
+ Total time: 3.9331 Minutes

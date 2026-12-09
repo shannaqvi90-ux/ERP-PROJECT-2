@@ -1,0 +1,18 @@
+X ALN-DXB 018dca08-f081-73d5-b8d1-559fa4d062d1 Y ALN-FZE 018dca08-f085-7f31-98ab-d890af8ec0f6
+roles 201 201 
+user 201 01a24c79-4a3f-7b99-9ebc-e9fb1ccba8dc
+access 200 
+switch to X 200
+Y branch 018dca08-f087-73c5-9b72-ea82dc684d9d Y seq 01a24c73-bd9a-70bf-aec2-7fcf74419f6a
+read Y company as X-only user 200
+PUT Y company record (baseline, must be refused) 403 {"type":"urn:erp:problem:permissionNotHeldInCompany","title":"Your role does not allow this in that company. A role given in one company counts only in that com
+POST file to Y's tenancy.companies 018dca08-f085-7f31-98ab-d890af8ec0f6: 403 {"type":"urn:erp:problem:permissionNotHeldInCompany","title":"Your role does not allow this in that company. A role given in one company counts only in that company.","status":403,"code":"permissionNo
+POST file to Y's tenancy.branches 018dca08-f087-73c5-9b72-ea82dc684d9d: 403 {"type":"urn:erp:problem:permissionNotHeldInCompany","title":"Your role does not allow this in that company. A role given in one company counts only in that company.","status":403,"code":"permissionNo
+POST file to Y's numbering.sequences 01a24c73-bd9a-70bf-aec2-7fcf74419f6a: 403 {"type":"urn:erp:problem:permissionNotHeldInCompany","title":"Your role does not allow this in that company. A role given in one company counts only in that company.","status":403,"code":"permissionNo
+POST file to X's tenancy.companies 018dca08-f081-73d5-b8d1-559fa4d062d1: 201 {"id":"01a24c79-4dd5-73fd-93da-9ef4a132204c","name":"critic-forged-mxc4yg1r.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+POST file to X's tenancy.branches 018dca08-f083-77a8-a8f1-37dca7ab5cf5: 201 {"id":"01a24c79-4de5-7b56-a60e-4b5e503e327c","name":"critic-forged-mxc4yg1r.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+POST file to X's numbering.sequences 01a24c73-bd8e-73a9-8bcc-d3f4ee669c59: 201 {"id":"01a24c79-4dfa-7d66-9f3e-109f05c95e24","name":"critic-forged-mxc4yg1r.txt","contentType":"text/plain; charset=utf-8","sizeBytes":44,"sha256":"c898b11f35ac67116c2605f0652a67afb2230b3b92b938cf3192
+DELETE Y's tenancy.companies file "Delivery note.txt" as X-only user: 403 ; still there for admin: true
+numbering.sequences Y has no seeded file to try deleting 200
+tenancy.branches Y has no seeded file to try deleting 200
+{"Y tenancy.companies":403,"Y tenancy.branches":403,"Y numbering.sequences":403,"X tenancy.companies":201,"X tenancy.branches":201,"X numbering.sequences":201}

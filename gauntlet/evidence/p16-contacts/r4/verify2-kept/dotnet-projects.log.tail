@@ -1,0 +1,40 @@
+Results File: /out/trx/projects_net10.0_20261207050142.trx
+
+Test Run Successful.
+Total tests: 305
+     Passed: 305
+ Total time: 1.0817 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.Identity.Tests.UserLifecycleTests.An_expired_set_up_code_fails_like_a_wrong_password [69 ms]
+Results File: /out/trx/projects_net10.0_20261207050143.trx
+
+Test Run Successful.
+Total tests: 108
+     Passed: 108
+ Total time: 1.0840 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Five_thousand_rows_are_imported_in_one_run_and_the_error_file_is_not_needed [43 s]
+[xUnit.net 00:01:29.80]   Finished:    Erp.Modules.ImportExport.Tests (ID = 'c2269511b00fa6642fdd11cdd02d787fd243ded034ee6d298d2fad1218e3f0fa')
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Rows_with_problems_are_reported_in_both_languages_and_in_an_error_file_and_nothing_is_written_unless_asked [189 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_json_upload_with_base64_is_read_like_the_bytes [36 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Another_workspaces_organisations_and_references_are_not_found_by_an_import [87 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.A_mapping_must_name_known_columns_and_fields_and_leave_no_required_field_open [77 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Every_column_name_of_the_contacts_list_in_either_language_finds_its_import_field [79 ms]
+  Passed Erp.Modules.ImportExport.Tests.ImportTests.Plain_headers_are_matched_to_fields_and_the_file_is_imported_after_a_check [207 ms]
+Results File: /out/trx/projects_net10.0_20261207050208.trx
+
+Test Run Successful.
+Total tests: 50
+     Passed: 50
+ Total time: 1.5072 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+[xUnit.net 00:03:54.54]   Finished:    Erp.Modules.CustomFields.Tests (ID = 'e177d1d5f099e0a888f1db2e3ad2f935e1b690a8bcf5baccbaaf8d3b8dc6534e')
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.The_list_answers_custom_field_filters_and_search_over_100000_contacts [755 ms]
+  Passed Erp.Modules.CustomFields.Tests.CustomFieldVolumeTests.A_selective_filter_on_a_custom_field_reads_the_value_indexes_not_the_whole_table [158 ms]
+Results File: /out/trx/projects_net10.0_20261207050433.trx
+
+Test Run Successful.
+Total tests: 35
+     Passed: 35
+ Total time: 3.9207 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

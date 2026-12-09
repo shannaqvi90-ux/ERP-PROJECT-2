@@ -23,6 +23,8 @@ export function SearchSelect({
   autoFocus,
   invalid,
   describedBy,
+  label,
+  placeholder,
   onChange,
 }: {
   id: string;
@@ -35,6 +37,10 @@ export function SearchSelect({
   autoFocus?: boolean;
   invalid?: boolean;
   describedBy?: string;
+  /** The field's name for assistive tools when no <label> names it. */
+  label?: string;
+  /** What the field says while nothing is chosen (by default: type to search). */
+  placeholder?: string;
   onChange: (value: string) => void;
 }) {
   useOverflowTitles();
@@ -111,10 +117,11 @@ export function SearchSelect({
         aria-controls={listId}
         aria-invalid={invalid}
         aria-describedby={describedBy}
+        aria-label={label}
         aria-activedescendant={open && shown[active] ? `${listId}-${active}` : undefined}
         value={text ?? chosen}
         title={chosen}
-        placeholder={t("forms.select.search")}
+        placeholder={placeholder ?? t("forms.select.search")}
         disabled={disabled}
         autoFocus={autoFocus}
         autoComplete="off"

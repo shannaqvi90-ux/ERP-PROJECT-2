@@ -1,0 +1,86 @@
+A session keys authenticated,user,tenant,permissions,menu,expiresAt,workspacePermissions
+A tenant id guess 0190a000-0000-7000-8000-000000000001
+unknown shape urn:erp:problem:notFound|The record was not found.|404|notFound
+B GET /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/notes 404  
+B OPTIONS /api/demo/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/notes/ 404  
+B OPTIONS /api/demo/notes/ 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404  
+B OPTIONS /api/demo/notes/01a24d91-2486-7fa7-b631-51683befad00 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/DEMO/notes 404  
+B OPTIONS /api/DEMO/notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/Notes 404  
+B OPTIONS /api/demo/Notes 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/notes?tenant=alnoor 404  
+B OPTIONS /api/demo/notes?tenant=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo/notes?workspace=alnoor 404  
+B OPTIONS /api/demo/notes?workspace=alnoor 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B GET /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B POST /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PUT /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B PATCH /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B DELETE /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B HEAD /api/demo 404  
+B OPTIONS /api/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound 
+B header {"X-Tenant-Id":"0190a000-0000-7000-8000-000000000001"} 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B header plan {"X-Tenant-Id":"0190a000-0000-7000-8000-000000000001"} 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"active","source":"operator","modules":[],"limits":[
+B header {"X-Workspace":"alnoor"} 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B header plan {"X-Workspace":"alnoor"} 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"active","source":"operator","modules":[],"limits":[
+B header {"X-Tenant":"alnoor"} 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B header plan {"X-Tenant":"alnoor"} 200 {"planKey":"starter","nameEn":"Starter","nameAr":"الأساسية","state":"active","source":"operator","modules":[],"limits":[
+B start demo.digest 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-b40014e265a8d2e1b286a306714624b9-626fdac4ba3e6eac-00","errors":{"type":[{"code":"jobsTypeNotStartable","message":"Choose a kind of job that people may start."}]}}
+B start demo.digest (alt) 404 {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-c64e2888632b0a87ce97b0c805039581-47e055466bd7ef59-00"}
+B schedule demo.digest 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-c8395028afe5956cfc1ac1b19d6d1b7b-4f438b18e3aaff6f-00","errors":{"scheduleName":[{"code":"required","message":"Required."}],"type":[{"code":"jobsTypeNotSchedulable","message":"Cho
+B permission list has demo: false 404
+B role with demo perms 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-be22f32ba60a61135cb125e0532f366f-44704bd4d235daef-00","errors":{"nameEn":[{"code":"required","message":"Required."}],"permissions":[{"code":"unknownIds","message":"Some selected items do not exist."}]}}
+B audit q=demo 200 {"items":[{"id":"a6c9e5b4-f956-448d-82e6-2ed3f2608e83","occurredAt":"2026-12-06T22:56:06.127342+00:00","actorId":"01a24d91-253f-7de4-b5b7-e3f2f9bee5e6","actorName":"Mariam Al Mansoori","actorNameAr":"مريم المنصوري","actorKind":"user","action":"insert","recordType":"identity.sessions","record":null,"
+B audit recordType demo.notes 200 {"items":[],"total":0,"next":null,"groups":null,"ranked":false}
+B openapi mentions /api/demo: true 200
+A plan ?tenant=gulfsteel 200 {"planKey":"full","nameEn":"Full","nameAr":"الكاملة","state":"active","source":"operator","modules":["demo"],"limits":[{"limit":"users","max":null,"used":95657}
+B POST /api/platform/plan 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B POST /api/platform/modules 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B POST /api/platform/modules/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PUT /api/platform/plan 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PUT /api/platform/modules 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PUT /api/platform/modules/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PATCH /api/platform/plan 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PATCH /api/platform/modules 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B PATCH /api/platform/modules/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B DELETE /api/platform/plan 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B DELETE /api/platform/modules 404 urn:erp:problem:notFound|The record was not found.|404|notFound
+B DELETE /api/platform/modules/demo 404 urn:erp:problem:notFound|The record was not found.|404|notFound

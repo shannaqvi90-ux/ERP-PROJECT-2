@@ -1,0 +1,22 @@
+# w3-lockout-history-reset-deactivate 2026-12-09T19:41:51.169Z
+target user 01a25c53-956e-751a-9fff-6af863ba439d auditor role 01a25c53-95c3-7eb4-9f1f-d4636091effa
+target signs in: 200
+6 wrong passwords: 401,401,401,401,429,429
+correct password while paused: 429
+history total 8 paused ["gateway"]
+auditor sees paused notice: 1 unblock buttons: 0 device form: 0 Let it in: 0
+auditor palette for 'device': 
+auditor POST unblock: 403 approve device: 403
+admin: unblock buttons: 1 device form: 1
+admin palette for 'device' (control): Let a device sign in…
+after unblock, correct password: 200
+reset buttons on Details: Reset password…
+reset code shown: true old password now: 401 code signs in (must change): 409
+after uncheck+save isActive: false sign-in with code: 401
+after recheck+save isActive: true
+companies: 4 PUT default-company: 400
+PUT language ar: 200 now: ar
+RESULT ok
+before {"userId":"01a25c4b-1450-7921-b23f-e14c14f410bc","companyId":"018dca08-f081-79f7-b52f-4a2a873c9394","companies":[{"id":"018dca08-f08c-733d-984d-ae8cb861f9dd","code":"ALN-AUH","legalNameEn":"Al Noor Technical Services LLC","legalNameAr":"النور للخدمات الفنية ذ.م.م"},{"id":"018dca08-f081-79f7-b52f-4a2
+PUT 200
+after companyId 018dca08-f08c-733d-984d-ae8cb861f9dd

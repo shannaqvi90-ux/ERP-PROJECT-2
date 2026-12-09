@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="26e68059-5c60-4d85-ba46-5b1fd5304211" name="@shan 2026-12-09 20:41:31" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T20:41:31.4265509+00:00" queuing="2026-12-09T20:41:31.4265509+00:00" start="2026-12-09T20:41:11.3278917+00:00" finish="2026-12-09T20:41:32.8808480+00:00" />
+  <TestSettings name="default" id="d9b71413-856f-4848-9ec4-0e3c1f0dd27a">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_20_41_31" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="15207ee1-5f71-4a28-8c47-7b7784868418" testId="59d44de1-329f-2fe3-0935-0857641879ba" testName="Erp.Modules.Platform.Tests.PlanTests.An_expired_licence_leaves_the_data_readable_and_stops_new_writes_once_its_grace_period_has_passed" computerName="shan" duration="00:00:00.0887853" startTime="2026-12-09T20:41:31.9019977+00:00" endTime="2026-12-09T20:41:31.9908837+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15207ee1-5f71-4a28-8c47-7b7784868418" />
+    <UnitTestResult executionId="e96e98cb-6b4f-4038-b399-d1be0b1fb54b" testId="d7314967-1d50-0293-865f-379836610028" testName="Erp.Modules.Platform.Tests.PlanTests.A_plan_with_no_room_for_files_refuses_an_upload_and_stores_nothing" computerName="shan" duration="00:00:00.1903990" startTime="2026-12-09T20:41:31.3854589+00:00" endTime="2026-12-09T20:41:31.5759483+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e96e98cb-6b4f-4038-b399-d1be0b1fb54b" />
+    <UnitTestResult executionId="5da5fcae-1000-43b1-a064-b0c7c8242d5e" testId="90828739-3044-3e02-57dd-a3f3b6cb781e" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out" computerName="shan" duration="00:00:00.0634098" startTime="2026-12-09T20:41:32.4875748+00:00" endTime="2026-12-09T20:41:32.5524260+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5da5fcae-1000-43b1-a064-b0c7c8242d5e" />
+    <UnitTestResult executionId="c0d78216-e374-4c35-a3bd-dbce4f4af4f3" testId="748ce8a7-fa8e-5bde-c99a-70597439fce9" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_module_that_is_off_answers_like_a_route_that_does_not_exist_and_leaves_no_trace_in_the_session" computerName="shan" duration="00:00:00.0590590" startTime="2026-12-09T20:41:32.4275881+00:00" endTime="2026-12-09T20:41:32.4867204+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0d78216-e374-4c35-a3bd-dbce4f4af4f3" />
+    <UnitTestResult executionId="1a69e917-f3b6-45fc-a3b3-9bb2aab3c1a8" testId="98849ae5-fb1e-4499-ea78-f2c4a9d7993e" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_workspace_that_has_the_module_uses_it" computerName="shan" duration="00:00:00.0590140" startTime="2026-12-09T20:41:31.9962865+00:00" endTime="2026-12-09T20:41:32.0553858+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a69e917-f3b6-45fc-a3b3-9bb2aab3c1a8" />
+    <UnitTestResult executionId="efbb75bb-c9f7-44d3-b06d-cf69e0f3ef47" testId="ad0497c0-6cc9-5365-2e16-62e86ce9fd75" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module" computerName="shan" duration="00:00:00.0074271" startTime="2026-12-09T20:41:32.5538158+00:00" endTime="2026-12-09T20:41:32.5613484+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efbb75bb-c9f7-44d3-b06d-cf69e0f3ef47" />
+    <UnitTestResult executionId="ec493fa1-9e98-4864-83ba-2744eb1e8c4f" testId="4be7c94e-a740-89f9-05e8-cf5f5ceb0378" testName="Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing" computerName="shan" duration="00:00:00.2373447" startTime="2026-12-09T20:41:31.6639460+00:00" endTime="2026-12-09T20:41:31.9014505+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec493fa1-9e98-4864-83ba-2744eb1e8c4f" />
+    <UnitTestResult executionId="a439d252-042e-48cf-b7fb-2e5cd7362554" testId="caec7f04-8861-598e-d062-1e53f6eb5d55" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.Turning_a_module_on_and_off_for_one_workspace_never_changes_the_other_and_never_deletes_data" computerName="shan" duration="00:00:00.0999596" startTime="2026-12-09T20:41:32.0558695+00:00" endTime="2026-12-09T20:41:32.1559424+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a439d252-042e-48cf-b7fb-2e5cd7362554" />
+    <UnitTestResult executionId="fc9731e2-eef6-4ea2-8c03-5810d4e04e2b" testId="d4fdebb1-7a95-be67-d9a9-951de4528d74" testName="Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused" computerName="shan" duration="00:00:00.0868858" startTime="2026-12-09T20:41:31.5764952+00:00" endTime="2026-12-09T20:41:31.6634588+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc9731e2-eef6-4ea2-8c03-5810d4e04e2b" />
+    <UnitTestResult executionId="c1b4f3ec-cc43-46b0-8d54-d7f37d063e5a" testId="fbf925e6-fac5-c7d0-0498-5046cd2dc4e4" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started" computerName="shan" duration="00:00:00.1836675" startTime="2026-12-09T20:41:32.1565684+00:00" endTime="2026-12-09T20:41:32.3403157+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1b4f3ec-cc43-46b0-8d54-d7f37d063e5a" />
+    <UnitTestResult executionId="7f210c3c-9025-4de3-ac40-c5605f7aefbd" testId="b336da6b-b1cc-8148-a8a1-70eed224a55b" testName="Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail" computerName="shan" duration="00:00:00.0859440" startTime="2026-12-09T20:41:32.3409252+00:00" endTime="2026-12-09T20:41:32.4269381+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f210c3c-9025-4de3-ac40-c5605f7aefbd" />
+    <UnitTestResult executionId="963567e9-a611-48f1-b042-2ba786ed0b1e" testId="7de08d31-9d0c-0c98-5a31-e83d94853c2b" testName="Erp.Modules.Platform.Tests.PlanTests.A_plan_cannot_be_set_below_what_the_workspace_already_uses" computerName="shan" duration="00:00:00.0297949" startTime="2026-12-09T20:41:31.3549265+00:00" endTime="2026-12-09T20:41:31.3850098+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="963567e9-a611-48f1-b042-2ba786ed0b1e" />
+    <UnitTestResult executionId="03659591-798e-4e52-8b01-000b35a4c553" testId="14493cc8-95d7-667d-86b5-90a30779fc64" testName="Erp.Modules.Platform.Tests.PlanTests.Suspending_or_closing_a_workspace_stops_its_sign_ins_and_a_closed_one_can_be_reactivated_during_retention" computerName="shan" duration="00:00:01.4266817" startTime="2026-12-09T20:41:29.9080552+00:00" endTime="2026-12-09T20:41:31.3451263+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03659591-798e-4e52-8b01-000b35a4c553" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="d4fdebb1-7a95-be67-d9a9-951de4528d74">
+      <Execution id="fc9731e2-eef6-4ea2-8c03-5810d4e04e2b" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.Suspending_or_closing_a_workspace_stops_its_sign_ins_and_a_closed_one_can_be_reactivated_during_retention" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="14493cc8-95d7-667d-86b5-90a30779fc64">
+      <Execution id="03659591-798e-4e52-8b01-000b35a4c553" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="Suspending_or_closing_a_workspace_stops_its_sign_ins_and_a_closed_one_can_be_reactivated_during_retention" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="ad0497c0-6cc9-5365-2e16-62e86ce9fd75">
+      <Execution id="efbb75bb-c9f7-44d3-b06d-cf69e0f3ef47" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.An_expired_licence_leaves_the_data_readable_and_stops_new_writes_once_its_grace_period_has_passed" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="59d44de1-329f-2fe3-0935-0857641879ba">
+      <Execution id="15207ee1-5f71-4a28-8c47-7b7784868418" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="An_expired_licence_leaves_the_data_readable_and_stops_new_writes_once_its_grace_period_has_passed" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="4be7c94e-a740-89f9-05e8-cf5f5ceb0378">
+      <Execution id="ec493fa1-9e98-4864-83ba-2744eb1e8c4f" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.A_plan_with_no_room_for_files_refuses_an_upload_and_stores_nothing" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="d7314967-1d50-0293-865f-379836610028">
+      <Execution id="e96e98cb-6b4f-4038-b399-d1be0b1fb54b" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="A_plan_with_no_room_for_files_refuses_an_upload_and_stores_nothing" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="90828739-3044-3e02-57dd-a3f3b6cb781e">
+      <Execution id="5da5fcae-1000-43b1-a064-b0c7c8242d5e" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="fbf925e6-fac5-c7d0-0498-5046cd2dc4e4">
+      <Execution id="c1b4f3ec-cc43-46b0-8d54-d7f37d063e5a" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="b336da6b-b1cc-8148-a8a1-70eed224a55b">
+      <Execution id="7f210c3c-9025-4de3-ac40-c5605f7aefbd" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.Turning_a_module_on_and_off_for_one_workspace_never_changes_the_other_and_never_deletes_data" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="caec7f04-8861-598e-d062-1e53f6eb5d55">
+      <Execution id="a439d252-042e-48cf-b7fb-2e5cd7362554" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="Turning_a_module_on_and_off_for_one_workspace_never_changes_the_other_and_never_deletes_data" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_workspace_that_has_the_module_uses_it" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="98849ae5-fb1e-4499-ea78-f2c4a9d7993e">
+      <Execution id="1a69e917-f3b6-45fc-a3b3-9bb2aab3c1a8" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="A_workspace_that_has_the_module_uses_it" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.ModuleSwitchTests.A_module_that_is_off_answers_like_a_route_that_does_not_exist_and_leaves_no_trace_in_the_session" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="748ce8a7-fa8e-5bde-c99a-70597439fce9">
+      <Execution id="c0d78216-e374-4c35-a3bd-dbce4f4af4f3" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.ModuleSwitchTests" name="A_module_that_is_off_answers_like_a_route_that_does_not_exist_and_leaves_no_trace_in_the_session" />
+    </UnitTest>
+    <UnitTest name="Erp.Modules.Platform.Tests.PlanTests.A_plan_cannot_be_set_below_what_the_workspace_already_uses" storage="/work/tests/erp.modules.platform.tests/bin/release/net10.0/erp.modules.platform.tests.dll" id="7de08d31-9d0c-0c98-5a31-e83d94853c2b">
+      <Execution id="963567e9-a611-48f1-b042-2ba786ed0b1e" />
+      <TestMethod codeBase="/work/tests/Erp.Modules.Platform.Tests/bin/Release/net10.0/Erp.Modules.Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Modules.Platform.Tests.PlanTests" name="A_plan_cannot_be_set_below_what_the_workspace_already_uses" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="59d44de1-329f-2fe3-0935-0857641879ba" executionId="15207ee1-5f71-4a28-8c47-7b7784868418" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7314967-1d50-0293-865f-379836610028" executionId="e96e98cb-6b4f-4038-b399-d1be0b1fb54b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90828739-3044-3e02-57dd-a3f3b6cb781e" executionId="5da5fcae-1000-43b1-a064-b0c7c8242d5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="748ce8a7-fa8e-5bde-c99a-70597439fce9" executionId="c0d78216-e374-4c35-a3bd-dbce4f4af4f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98849ae5-fb1e-4499-ea78-f2c4a9d7993e" executionId="1a69e917-f3b6-45fc-a3b3-9bb2aab3c1a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad0497c0-6cc9-5365-2e16-62e86ce9fd75" executionId="efbb75bb-c9f7-44d3-b06d-cf69e0f3ef47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4be7c94e-a740-89f9-05e8-cf5f5ceb0378" executionId="ec493fa1-9e98-4864-83ba-2744eb1e8c4f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="caec7f04-8861-598e-d062-1e53f6eb5d55" executionId="a439d252-042e-48cf-b7fb-2e5cd7362554" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d4fdebb1-7a95-be67-d9a9-951de4528d74" executionId="fc9731e2-eef6-4ea2-8c03-5810d4e04e2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fbf925e6-fac5-c7d0-0498-5046cd2dc4e4" executionId="c1b4f3ec-cc43-46b0-8d54-d7f37d063e5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b336da6b-b1cc-8148-a8a1-70eed224a55b" executionId="7f210c3c-9025-4de3-ac40-c5605f7aefbd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7de08d31-9d0c-0c98-5a31-e83d94853c2b" executionId="963567e9-a611-48f1-b042-2ba786ed0b1e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14493cc8-95d7-667d-86b5-90a30779fc64" executionId="03659591-798e-4e52-8b01-000b35a4c553" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="13" executed="13" passed="13" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.35]   Discovered:  Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.52]   Starting:    Erp.Modules.Platform.Tests
+[xUnit.net 00:00:21.10]   Finished:    Erp.Modules.Platform.Tests (ID = '8e2bc92525bdfb39ddd0c48b4b7e9f8ca6f18bf217cec57d2778a1ddabe751fd')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

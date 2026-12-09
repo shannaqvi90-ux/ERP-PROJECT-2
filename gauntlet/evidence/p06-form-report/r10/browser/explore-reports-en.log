@@ -1,0 +1,12 @@
+Home / Reports / Reports / Company profile / One company's legal details, address and contacts, with its branches. / Branch directory / Every branch of your companies with city, emirate and phone, grouped by company. / Users by role / Who holds each role, in every company or only in one, whether they are active, and when they last signed in. / Roles and access / Every role with how many users hold it and how many permissions it grants, with totals. / Contact card / One contact's details and, for an organisation, its people. / Lists / Every list prints from its own screen as filtered and grouped there (Print or export); the whole list prints from here. / List	Download / Companies	PDF Excel / Branches	PDF Excel / Company access	PDF Excel / Users	PDF Excel / Roles	PDF Excel / Document numbering	PDF Excel / Currencies	PDF Excel / Exchange rates	PDF Excel / Background jobs	PDF Excel / Job schedules	PDF Excel / Contacts	PDF Excel / Custom fields	PDF Excel / Audit log	PDF Excel / Choose a report.
+focus MAIN[main] "Home
+Reports
+Reports
+Company profile
+One"
+A::Home | BUTTON:button:Company profile
+One company's  | BUTTON:button:Branch directory
+Every branch  | BUTTON:button:Users by role
+Who holds each r | BUTTON:button:Roles and access
+Every role wi | BUTTON:button:Contact card
+One contact's det | A::Download Companies as PDF | A::Download Companies as Excel | A::Download Branches as PDF | A::Download Branches as Excel | A::Download Company access as PDF | A::Download Company access as Excel | A::Download Users as PDF | A::Download Users as Excel | A::Download Roles as PDF | A::Download Roles as Excel | A::Download Document numbering as PDF | A::Download Document numbering as Excel | A::Download Currencies as PDF | A::Download Currencies as Excel | A::Download Exchange rates as PDF | A::Download Exchange rates as Excel | A::Download Background jobs as PDF | A::Download Background jobs as Excel | A::Download Job schedules as PDF | A::Download Job schedules as Excel | A::Download Contacts as PDF | A::Download Contacts as Excel | A::Download Custom fields as PDF | A::Download Custom fields as Excel | A::Download Audit log as PDF | A::Download Audit log as Excel

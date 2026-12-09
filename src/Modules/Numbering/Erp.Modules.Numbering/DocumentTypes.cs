@@ -33,6 +33,10 @@ internal static class StandardDocumentTypes
         Type("payments.receipt", "RV-{YYYY}-"),
         Type("payments.payment", "PV-{YYYY}-"),
         Type("accounting.journal", "JV-{YYYY}-{MM}-", gapless: true, reset: NumberReset.Monthly, padding: 4),
+        // Contacts belong to the whole workspace, not to one company: one sequence for every company
+        // (CT-000123, as the contacts module numbers them today; it registers this type itself when it
+        // takes its references from here, and its registration then replaces this one).
+        new("contacts.contact", "numbering.documentType.contacts.contact", "CT-", 6, NumberReset.Never, Gapless: true, Scope: NumberScope.Workspace),
     ];
 }
 
@@ -47,12 +51,26 @@ internal sealed class DocumentTypeCatalog
     public DocumentTypeCatalog(IEnumerable<NumberedDocumentType> types, IServiceProvider services)
     {
         _services = services;
+        // A module's own registration replaces the platform's stand-in of the same key (the module that
+        // makes the documents decides how they are numbered); two registrations by modules are an error.
+        var standard = StandardDocumentTypes.All.ToHashSet(ReferenceEqualityComparer.Instance);
         foreach (var type in types)
         {
             var problems = type.Problems().ToList();
-            if (!_types.TryAdd(type.Key, type))
+            if (_types.TryGetValue(type.Key, out var held))
             {
-                problems.Add($"numbered document type '{type.Key}' is registered twice");
+                if (standard.Contains(held) && !standard.Contains(type))
+                {
+                    _types[type.Key] = type;
+                }
+                else if (!standard.Contains(type) || standard.Contains(held))
+                {
+                    problems.Add($"numbered document type '{type.Key}' is registered twice");
+                }
+            }
+            else
+            {
+                _types.Add(type.Key, type);
             }
             if (problems.Count > 0)
             {
@@ -63,11 +81,20 @@ internal sealed class DocumentTypeCatalog
 
     public IEnumerable<NumberedDocumentType> All => _types.Values;
 
+    /// <summary>The types each company numbers on its own.</summary>
+    public IEnumerable<NumberedDocumentType> CompanyTypes => _types.Values.Where(t => !t.WorkspaceWide);
+
+    /// <summary>The types the whole workspace numbers with one sequence.</summary>
+    public IEnumerable<NumberedDocumentType> WorkspaceTypes => _types.Values.Where(t => t.WorkspaceWide);
+
     public NumberedDocumentType? Find(string key) => _types.GetValueOrDefault(key);
 
     public string Name(NumberedDocumentType type, string language) => _services.GetRequiredService<StringCatalog>().Get(type.LabelKey, language);
 
     public string Name(string key, string language) => Find(key) is { } type ? Name(type, language) : key;
+
+    /// <summary>A server string of the catalogue in a language.</summary>
+    public string Text(string key, string language) => _services.GetRequiredService<StringCatalog>().Get(key, language);
 }
 
 /// <summary>Makes the sequences a company lacks, one per registered document type, from the types'
@@ -92,7 +119,7 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
         var clock = DateTimeOffset.UtcNow;
         foreach (var company in companyIds)
         {
-            foreach (var type in types.All.Where(t => !have.Contains((company, t.Key))))
+            foreach (var type in types.CompanyTypes.Where(t => !have.Contains((company, t.Key))))
             {
                 var sequence = FromDefaults(company, type);
                 SequenceLabels.Apply(sequence, byId[company], types);
@@ -109,6 +136,30 @@ internal sealed class DefaultSequences(NumberingDbContext db, DocumentTypeCatalo
             db.Entry(unnamed).Property(s => s.UpdatedAt).IsModified = true;
         }
         if (added > 0 || db.ChangeTracker.HasChanges())
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        return added;
+    }
+
+    /// <summary>Makes the workspace's sequences it lacks, one per document type the whole workspace
+    /// numbers, from the types' defaults (when a workspace is seeded, so a type registered later
+    /// reaches every workspace at the next seed run).</summary>
+    public async Task<int> AddMissingWorkspaceAsync(CancellationToken cancellationToken)
+    {
+        var have = (await db.WorkspaceSequences.AsNoTracking().Select(s => s.DocumentType).ToListAsync(cancellationToken)).ToHashSet(StringComparer.Ordinal);
+        var added = 0;
+        foreach (var type in types.WorkspaceTypes.Where(t => !have.Contains(t.Key)))
+        {
+            var sequence = new WorkspaceSequence
+            {
+                DocumentType = type.Key, Prefix = type.Prefix, Suffix = type.Suffix, Padding = type.Padding, Reset = type.Reset, Gapless = type.Gapless,
+            };
+            SequenceLabels.Apply(sequence, types);
+            db.WorkspaceSequences.Add(sequence);
+            added++;
+        }
+        if (added > 0)
         {
             await db.SaveChangesAsync(cancellationToken);
         }
@@ -140,6 +191,17 @@ internal static class SequenceLabels
         sequence.NameAr = Join(types.Name(sequence.DocumentType, "ar"), string.IsNullOrWhiteSpace(company?.LegalNameAr) ? company?.LegalNameEn : company?.LegalNameAr);
         sequence.Code = sequence.DocumentType;
     }
+
+    /// <summary>A workspace sequence: the kind of record and "All companies" ("Contact · All companies").</summary>
+    public static void Apply(WorkspaceSequence sequence, DocumentTypeCatalog types)
+    {
+        sequence.NameEn = Join(types.Name(sequence.DocumentType, "en"), types.Text(WorkspaceLabelKey, "en"));
+        sequence.NameAr = Join(types.Name(sequence.DocumentType, "ar"), types.Text(WorkspaceLabelKey, "ar"));
+        sequence.Code = sequence.DocumentType;
+    }
+
+    /// <summary>Server string: what a workspace sequence's company column and audit name say.</summary>
+    public const string WorkspaceLabelKey = "numbering.scope.workspace";
 
     private static string Join(string type, string? company)
     {

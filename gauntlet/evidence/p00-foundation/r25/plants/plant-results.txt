@@ -1,0 +1,32 @@
+Critic p00 r25: faults planted in p00's kernel, gate machinery and verify machinery (plants.diff), each inert unless CRITIC_PLANT names it
+(V25 is a change to build/verify-inside.sh itself). Runs: run-in-toolbox.sh -> run-plants.sh, through verify-slot.sh
+(slot 1 of 2 taken 2026-12-06T16:37:21Z, load 1.4 to 4.1), log plants-critic-p00-foundation-r25.log.
+
+V25 (verify machinery, this round's own change: build/verify-inside.sh's new light/heavy schedule). The scheduled groups repeat their
+  filters as separate strings ("name|filter|project"); the new guard only counts them (${#light[@]} + ${#heavy[@]} == partition groups)
+  and that each was started. Plant: the light lane's listvolume filter becomes '...FullyQualifiedName~G1ListVolumeTest5' (one letter).
+  MISSED by every check on the path:
+   - the partition check lists the tests with its own copy of the filters (unchanged), so "1277 tests, each in exactly one group" still prints;
+   - the count guard still sees 4 light + 9 heavy groups;
+   - dotnet test with a filter that matches nothing exits 0 ("No test matches the given testcase filter", plant-V25-NOMATCH.log, exit 0),
+     so the group is written "passed" (run_group writes passed on exit 0);
+   - no judge waits for listvolume (only http-judge and ni-judge exist), and the ratchet's suite.dotnetTests minimum is 1,236
+     while this commit runs 1,289 (G1ListVolumeTests holds 2 of them: verify-kept/trx-times-and-counts.txt), so 1,287 still passes.
+  Effect: G1ListVolumeTests, the gate that alone catches T25 below (and caught T24 in r24), silently stops running in every verify.
+  The same holds for any heavy group's filter (self-http, self-company, self-noninterference, projects: no judge either).
+
+K25 (gate machinery, this round's own change: VictimValues.LeaveOutProductKeys): a marker containing any product key anywhere is left out.
+  CAUGHT by ProductKeyMarkerSelfTests.A_product_key_is_left_out_of_the_markers_and_a_real_leak_on_the_same_answer_is_still_caught
+  ("Expected: 3 Actual: 4", plant-K25.log). Unplanted: 2 of 2 pass (plant-K25-NONE.log).
+
+T25 (tenant leak, kernel list framework ListBinding.QueryAsync): a searched list's total kept process-wide in AppContext data reached
+  through 'using static System.AppContext;' (SetData/GetData with no 'AppContext.' prefix), keyed by list + search + filter, no tenant.
+  MISSED by all 6 structural tests: G1ProcessStateTests, G1OutsideProcessStateTests, G1TenantSourceTests (plant-STATIC-T25.log, exit 0;
+  G1TenantSourceTests' process-global rule needs the text 'AppContext.SetData'; no compiled-code check looks for AppContext.SetData).
+  CAUGHT behaviourally by G1ListVolumeTests.Every_list_answers_each_tenant_from_its_own_rows_at_demo_volume (plant-LISTVOL-T25.log):
+  "1650 list answers at volume that are not the asking tenant's own: tenant A: GET /api/tenancy/access?take=50&search=a answered
+  total 102505, but the tenant's own rows matching it are 100005".
+
+P25 (permission, kernel SessionAuthenticationHandler): a read-only request is never narrowed to the companies where its permission is held.
+  CAUGHT by G2CompanyRoleTests.A_role_held_in_company_X_acts_on_nothing_of_company_Y (1 of 109 G2 tests failed, plant-G2-P25.log):
+  "GET /api/identity/companies: answered 200 carrying company Y's '0191260e-...'".

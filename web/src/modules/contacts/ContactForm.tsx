@@ -7,6 +7,7 @@ import { useRecordForm, type FieldBinding } from "../../kernel/forms/useRecordFo
 import { useI18n } from "../../kernel/i18n";
 import { recordPath } from "../../kernel/router";
 import { useSession } from "../../kernel/session";
+import { useCommand } from "../../kernel/shortcuts";
 import {
   contactName,
   contactsChanged,
@@ -381,6 +382,16 @@ function ArchiveButton({ contact, onChanged }: { contact: Contact; onChanged: (c
       setBusy(false);
     }
   };
+  // The same, from the command palette: this contact's command (on this screen, and Tab on the
+  // contact found anywhere), offered while the button is.
+  useCommand({
+    id: contact.isActive ? "contacts.contact.archive" : "contacts.contact.restore",
+    labelKey: contact.isActive ? "contacts.action.archive" : "contacts.action.restore",
+    groupKey: "contacts.shortcut.group",
+    record: contact.id,
+    enabled: !busy,
+    run: () => void run(),
+  });
   return (
     <>
       <button type="button" className="button" disabled={busy} onClick={() => void run()} data-action={contact.isActive ? "archive" : "restore"}>

@@ -51,10 +51,17 @@ public sealed class NumberingAuditGateTests(AuditFixture fixture) : IClassFixtur
             }
         }
         Assert.Contains(choices, c => c is { Table: "numbering.sequences", Column: "reset" } && c.Value == "2");
+        Assert.Contains(choices, c => c is { Table: "numbering.workspace_sequences", Column: "reset" } && c.Value == "2");
         foreach (var type in Env.Factory.Services.GetServices<NumberedDocumentType>())
         {
             choices.Add(("numbering.sequences", "document_type", type.Key));
             choices.Add(("numbering.issued_numbers", "document_type", type.Key));
+            // The sequences every company of the workspace shares, and the numbers they gave (of the types the whole workspace numbers).
+            if (type.WorkspaceWide)
+            {
+                choices.Add(("numbering.workspace_sequences", "document_type", type.Key));
+                choices.Add(("numbering.workspace_issued_numbers", "document_type", type.Key));
+            }
         }
         var problems = new List<string>();
         foreach (var language in new[] { "en", "ar" })
@@ -82,7 +89,11 @@ public sealed class NumberingAuditGateTests(AuditFixture fixture) : IClassFixtur
     public async Task Every_audited_numbering_row_is_named_by_a_column_the_audit_trail_reads()
     {
         await using var admin = await Env.OpenAdminAsync();
-        foreach (var table in new[] { "sequences", "counters", "issued_numbers" })
+        var tables = await DbCatalog.ReadAsync(admin, "SELECT c.relname::text FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'numbering' AND c.relkind = 'r' AND EXISTS (SELECT 1 FROM pg_trigger t WHERE t.tgrelid = c.oid AND t.tgname = 'audit_capture')",
+            r => r.GetString(0));
+        // Every audited table of the module, found in the database (the six known ones at least), not a list kept here.
+        Assert.Superset(new HashSet<string> { "sequences", "counters", "issued_numbers", "workspace_sequences", "workspace_counters", "workspace_issued_numbers" }, tables.ToHashSet());
+        foreach (var table in tables)
         {
             var columns = (await DbCatalog.ColumnsAsync(admin, new TableRef("numbering", table))).Select(c => c.Name).ToHashSet();
             Assert.True(columns.Contains("code") || columns.Contains("name_en"), $"numbering.{table} has no column the audit trail names its rows from (name_en or code)");

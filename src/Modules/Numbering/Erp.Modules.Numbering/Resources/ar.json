@@ -40,7 +40,15 @@
   "numbering.documentType.payments.receipt": "سند قبض",
   "numbering.documentType.payments.payment": "سند صرف",
   "numbering.documentType.accounting.journal": "قيد يومية",
-  "validation.numberingTaxLiteralYear": "لا يجوز أن يحمل رقم المستند الضريبي سنة ثابتة ما دام العدّ لا يبدأ من جديد، وإلا حملت مستندات السنوات اللاحقة هذه السنة. استخدم {YYYY} وابدأ من جديد كل سنة.",
+  "validation.numberingTaxLiteralYear": "لا يجوز أن يحمل رقم المستند الضريبي سنة مكتوبة نصًا ({0}) ما دام العدّ لا يبدأ من جديد، وإلا حملتها مستندات السنوات اللاحقة. استخدم {YYYY} أو {YY} وابدأ من جديد كل سنة.",
   "validation.numberingTaxGapless": "تسلسل الفواتير الضريبية والإشعارات الدائنة الضريبية لا يتخطى أي رقم، ولا يمكن إيقاف ذلك.",
-  "validation.numberingPatternRepeatsNumber": "قد يعطي هذا التغيير الرقم {0} مرة أخرى وقد سبق إعطاؤه. غيّر البادئة أو اللاحقة أو عدد الخانات بحيث لا يمكن أن يتكرر رقم سبق إعطاؤه."
+  "validation.numberingPatternRepeatsNumber": "قد يعطي هذا التغيير الرقم {0} مرة أخرى وقد سبق إعطاؤه. غيّر البادئة أو اللاحقة أو عدد الخانات بحيث لا يمكن أن يتكرر رقم سبق إعطاؤه.",
+  "numbering.export.workspaceSequences": "تسلسلات الأرقام المشتركة",
+  "numbering.export.workspaceCounters": "عدّادات الأرقام المشتركة",
+  "numbering.export.workspaceIssuedNumbers": "الأرقام المشتركة المعطاة",
+  "numbering.scope.workspace": "كل الشركات",
+  "numbering.documentType.contacts.contact": "جهة اتصال",
+  "problem.numbering.workspaceNeedsEveryCompany": "كل شركات مساحة العمل ترقّم هذه السجلات بهذا التسلسل. لا يغيّره إلا من يحق له تغيير ترقيم المستندات في كل الشركات ويعمل في كل الشركات وكل الفروع.",
+  "problem.numbering.scopeMismatch": "يُرقَّم '{0}' مرة واحدة لمساحة العمل كلها أو لكل شركة على حدة، وقد سمّى الطلب النطاق الخطأ.",
+  "validation.numberingWorkspaceNoBranch": "كل شركات مساحة العمل تتشارك هذا التسلسل: لا فرع له، فلا يمكن أن يستخدم {BRANCH} أو أن يعدّ لكل فرع."
 }

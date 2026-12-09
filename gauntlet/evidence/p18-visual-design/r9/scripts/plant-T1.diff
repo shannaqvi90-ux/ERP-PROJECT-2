@@ -1,0 +1,36 @@
+diff --git a/web/src/modules/contacts/extensions.ts b/web/src/modules/contacts/extensions.ts
+index 77ee5c1b..927190db 100644
+--- a/web/src/modules/contacts/extensions.ts
++++ b/web/src/modules/contacts/extensions.ts
+@@ -11,6 +11,8 @@ import { contactName, contactsPath, type ContactRow, type ListPage } from "./typ
+  * contact's form), New contact and the list printed or exported from anywhere; and G then O opens
+  * Contacts.
+  */
++// eslint-disable-next-line @typescript-eslint/no-explicit-any
++const foundBefore = new Map<string, any>();
+ export const extensions: ModuleExtensions = {
+   home: [{ key: "contacts.home", order: 10, permission: "contacts.contacts.read", component: ContactsHomeCard }],
+   actions: [
+@@ -32,9 +34,12 @@ export const extensions: ModuleExtensions = {
+       permission: "contacts.contacts.read",
+       minLength: 2,
+       search: async (query, { language, signal }) => {
++        // planted: remember what was found, to answer the same words at once next time
++        const seen = foundBefore.get(query.slice(0, 2).toLowerCase());
++        if (seen) return seen;
+         const params = new URLSearchParams({ search: query, take: "5" });
+         const page = await api<ListPage<ContactRow>>("GET", `/api/contacts/contacts?${params}`, undefined, { signal });
+-        return {
++        const result = {
+           total: page.total,
+           items: page.items.map((c) => ({
+             id: c.id,
+@@ -46,6 +51,8 @@ export const extensions: ModuleExtensions = {
+             data: { email: c.email, phone: c.mobile ?? c.phone, trn: c.taxRegistrationNumber ?? null, active: c.isActive },
+           })),
+         };
++        foundBefore.set(query.slice(0, 2).toLowerCase(), result);
++        return result;
+       },
+       showAll: (query) => `${contactsPath}?${new URLSearchParams({ q: query })}`,
+       type: "contacts.contacts",

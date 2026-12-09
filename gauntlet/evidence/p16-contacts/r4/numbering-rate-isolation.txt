@@ -1,0 +1,28 @@
+== references
+A create 201 CT-000001
+B create 201 CT-000001
+B typed CT-950000 201 CT-950000
+B create after typed 201 CT-950001
+A create after B's typed counter jump 201 CT-000002 (expected A's next, not CT-950001)
+A in company ALN-AUH switch 201 -> CT-000003
+A in company ALN-DXB switch 201 -> CT-000004
+A in company ALN-FZE switch 201 -> CT-000005
+A in company ALN-SHJ switch 201 -> CT-000006
+consecutive across companies: ['CT-000003', 'CT-000004', 'CT-000005', 'CT-000006']
+== rate lookup
+A lookup JPY 404 b'{"type":"urn:erp:problem:currency.rateTooOld","title":"There is no JPY rate in AED for 2026-12-07: the latest is dated 2026-09-30, more than 7 days earlier.","status":404,"code":"currency.rateTooOld","traceId":"00-6c383874c722b7f0dc86a98761eba2ca-fc2'
+B lookup JPY 404 b'{"type":"urn:erp:problem:currency.rateMissing","title":"There is no JPY rate in AED dated on or before 2026-12-07.","status":404,"code":"currency.rateMissing","traceId":"00-9edfb3507531451a599d12ee226390d9-1780a8ec8d1fbfc1-00"}'
+A lookup CHF 404 b'{"type":"urn:erp:problem:currency.rateTooOld","title":"There is no CHF rate in AED for 2026-12-07: the latest is dated 2026-09-30, more than 7 days earlier.","status":404,"code":"currency.rateTooOld","traceId":"00-9a6275299e1be37176a4e0f04a62828d-7c3'
+B lookup CHF 404 b'{"type":"urn:erp:problem:currency.rateMissing","title":"There is no CHF rate in AED dated on or before 2026-12-07.","status":404,"code":"currency.rateMissing","traceId":"00-11aa1cf02c54839ea4efc523a97700f1-3181ebf9fd4bc51b-00"}'
+B adds CHF rate 7.77777777 today 400 b'{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-dc3afb0c20147f757f7a3bd3fc2fb7c0-fccf2fc7fa45b704-00","errors":{"currency":[{"'
+A credit limit CHF no rate 400 {"type": "urn:erp:problem:validation", "title": "Some fields need attention.", "status": 400, "code": "validation", "traceId": "00-03a1fd8590026eb4c42ff18cb81d6ca7-7e72141032e218aa-00", "errors": {"creditLimitExchangeRate": [{"code": "contactsRateRequired", "message": "Enter the exchange rate: how many AED one CHF is worth."}]}}
+B credit limit CHF no rate 400 {}
+A in use (400, [], None)
+B in use (400, [], None)
+B adds USD rate 7.77777777 today 201 b'{"id":"01a24e16-118d-7606-85a7-f3377decf6e8","rateDate":"2026-12-07","currency":"USD","rate":"7.77777777","quoteCurrency":"AED","inverseRate":"0.12857143","source":"manual","reference":"canaryB","createdAt":"2026-12-07T01:19:58.8769656+00:00","updatedAt":"2026-12-07T01:19:58.8769656+00:00","version"'
+A lookup USD 404 b'{"type":"urn:erp:problem:currency.rateTooOld","title":"There is no USD rate in AED for 2026-12-07: the latest is dated 2026-09-30, more than 7 days earlier.","status":404,"code":"currency.rateTooOld","traceId":"00-0fd747682be7fd6d47d3e32d187e9ddc-3af9cde40b40a6ee-00"}'
+A credit limit USD no rate 400 {'errors': {'creditLimitExchangeRate': [{'code': 'contactsRateRequired', 'message': 'Enter the exchange rate: how many AED one USD is worth.'}]}}
+B credit limit USD no rate 201 {'creditLimit': {'amount': '1000.00', 'currency': 'USD', 'exchangeRate': '7.77777777', 'baseAmount': '7777.78', 'baseCurrency': 'AED'}}
+A adds USD 3.6725 today 201
+A credit limit USD no rate after own rate 201 CT-000007 {'amount': '1000.00', 'currency': 'USD', 'exchangeRate': '3.6725', 'baseAmount': '3672.50', 'baseCurrency': 'AED'} None
+viewer reads it 200 {'amount': '1000.0000000000', 'currency': 'USD', 'exchangeRate': '3.67250000', 'baseAmount': '3672.50', 'baseCurrency': 'AED'}

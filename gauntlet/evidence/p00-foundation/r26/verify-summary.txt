@@ -1,0 +1,40 @@
+Critic p00 r26 alone verify of 994c0f0e (clean clone), ERP_VERIFY_ALONE=1, project c-p00-foundation-r26, ports 20050/20051/20060/20061
+verify-slot: alone run waiting for all 2 slots (no other run takes a new slot meanwhile)
+verify-slot: all 2 slots taken (alone) at 2026-12-09T09:12:19Z after waiting 0 s; time the run from here
+[1mstage dotnet passed in 5252 s[0m
+[1mstage web passed in 4877 s[0m
+[1mstage timing passed in 240 s[0m
+[dotnet] == listvolume: passed
+[dotnet] == ni-2: passed
+[dotnet] == ni-0: passed
+[dotnet] == ni-1: passed
+[dotnet] == http-0: passed
+[dotnet] == http-1: passed
+[dotnet] == http-2: passed
+[dotnet] == http-3: passed
+[dotnet] == gates-rest: passed
+[dotnet] == self-http: passed
+[dotnet] == self-company: passed
+[dotnet] == self-noninterference: passed
+[dotnet] == projects: passed
+[dotnet] == http-judge: passed
+[dotnet] == ni-judge: passed
+[dotnet] 1311 tests in 15 groups: each test in exactly one group, the group meant for it, and no group empty
+[ratchet] verify wall time before the ratchet: 6906 s (maximum on a quiet machine 3600 s; not judged: the machine was busy (load 0.13 at the start, 1.72 at the end, highest 31.17 over 463 readings (461 samples while the stages ran) on 32 CPUs; quiet is at most 0.5 per CPU at every reading))
+[ratchet] verify processor time: 30678 s (dotnet 26507, web 3021, e2e 1042, timing 108; maximum 30100 s)
+[ratchet] machine processor time over the run: 67469 s; verify stages 30678 s; other work beside the verify 36791 s (54.5 % of the machine's)
+[ratchet] 
+[ratchet] Test counts this run:
+[ratchet]   suite.dotnetTests      passed  1323  failed 0  skipped 0  (minimum 1311)
+[ratchet]   suite.webUnitTests     passed   846  failed 0  skipped 0  (minimum 837)
+[ratchet]   suite.e2eTests         passed   202  failed 0  skipped 0  (minimum 197)
+[ratchet]   suite.compareTests     passed   513  failed 0  skipped 0  (minimum 510)
+[ratchet]   suite.buildTests       passed    38  failed 0  skipped 0  (minimum 38)
+[ratchet] 
+[ratchet] Ratchet check FAILED:
+[ratchet]   verify.cpuSeconds: the verify stages used 30678 processor seconds, maximum 30100
+[web] C2: caught (the last record opened from the palette kept in a cookie (path=/), and signing out does not forget cookies)
+[web] C1: caught (palette answers kept in the tab's window.name, and signing out does not reset it)
+[web] ✔ the source check refuses a page function that acts or can act later: the address object kept in a name (0.131846ms)
+erp: the failed run's logs and reports are kept in /home/shan/critic/p00-foundation-r26/.verify-failed/20261209T110731Z-2502832
+[31merp: verify FAILED (exit 1)[0m

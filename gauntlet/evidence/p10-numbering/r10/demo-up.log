@@ -1,0 +1,208 @@
+[1mBuilding the application image[0m
+#1 [internal] load local bake definitions
+#1 reading from stdin 666B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.41kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#5 ...
+
+#6 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#6 DONE 0.2s
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#5 DONE 0.2s
+
+#7 [internal] load metadata for docker.io/library/node:22-alpine
+#7 DONE 0.7s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 187B done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 DONE 0.0s
+
+#10 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+#10 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd 0.1s done
+#10 DONE 0.1s
+
+#11 [stage-3 1/5] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+#11 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+#11 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 0.1s done
+#11 DONE 0.1s
+
+#12 [web 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#12 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 0.1s done
+#12 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 62.35kB 0.0s done
+#9 DONE 0.1s
+
+#13 [build 7/7] RUN --mount=type=cache,target=/root/.nuget/packages dotnet publish src/Host/Erp.Host/Erp.Host.csproj -c Release -o /app --no-restore
+#13 CACHED
+
+#14 [build 3/7] COPY global.json Directory.Build.props Directory.Packages.props ./
+#14 CACHED
+
+#15 [web 6/6] RUN npm run check && npm run build
+#15 CACHED
+
+#16 [build 6/7] COPY --from=strings /strings/ web/src/modules/
+#16 CACHED
+
+#17 [stage-3 4/5] COPY --from=web /web/dist ./wwwroot
+#17 CACHED
+
+#18 [build 4/7] COPY src/ src/
+#18 CACHED
+
+#19 [build 2/7] WORKDIR /src
+#19 CACHED
+
+#20 [web 2/6] WORKDIR /web
+#20 CACHED
+
+#21 [stage-3 3/5] COPY --from=build /app ./
+#21 CACHED
+
+#22 [strings 3/3] RUN cd /modules && mkdir /strings && for d in */i18n; do mkdir -p "/strings/$d" && cp "$d"/*.json "/strings/$d/"; done
+#22 CACHED
+
+#23 [web 4/6] RUN --mount=type=secret,id=extra_ca,target=/run/secrets/extra_ca --mount=type=cache,target=/root/.npm     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi;     npm ci --no-audit --no-fund
+#23 CACHED
+
+#24 [web 5/6] COPY web/ ./
+#24 CACHED
+
+#25 [web 3/6] COPY web/package.json web/package-lock.json ./
+#25 CACHED
+
+#26 [strings 2/3] COPY web/src/modules/ /modules/
+#26 CACHED
+
+#27 [build 5/7] RUN --mount=type=secret,id=extra_ca,target=/run/secrets/extra_ca --mount=type=cache,target=/root/.nuget/packages     if [ -s /run/secrets/extra_ca ]; then cat /run/secrets/extra_ca >>/etc/ssl/certs/ca-certificates.crt; fi;     dotnet restore src/Host/Erp.Host/Erp.Host.csproj
+#27 CACHED
+
+#28 [stage-3 2/5] WORKDIR /app
+#28 CACHED
+
+#29 [stage-3 5/5] RUN mkdir -p /data/attachments /data/exports && chown app:app /data/attachments /data/exports
+#29 CACHED
+
+#30 exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:9360ea42feee1d162fd0d35c30dc9c1a01462d7a50575066c517985783ae02b6 0.0s done
+#30 exporting config sha256:1e2eb2c1b0cefcbd5279af5dbab0655846deea9ed04712007eecda2579213670 0.0s done
+#30 exporting attestation manifest sha256:6c3125654bb33e53c2363685292e62a888a699d2a2ab00c42fdcde160cfcd236 0.0s done
+#30 exporting manifest list sha256:30de01a48b6f7f70ee916cfa49524930e9ff9e5fe39a988931ded0f367a519a4 0.0s done
+#30 naming to docker.io/library/erp-app:c-p10-numbering-r10 done
+#30 unpacking to docker.io/library/erp-app:c-p10-numbering-r10
+#30 unpacking to docker.io/library/erp-app:c-p10-numbering-r10 done
+#30 DONE 0.2s
+
+#31 resolving provenance for metadata file
+#31 DONE 0.0s
+ erp-app:c-p10-numbering-r10  Built
+[1mStarting PostgreSQL, setting up the database (roles, migrations, seed: 100000 users) and serving[0m
+ Network c-p10-numbering-r10_default  Creating
+ Network c-p10-numbering-r10_default  Created
+ Volume c-p10-numbering-r10_db-data  Creating
+ Volume c-p10-numbering-r10_db-data  Created
+ Container c-p10-numbering-r10-db-1  Creating
+ Container c-p10-numbering-r10-db-1  Created
+ Container c-p10-numbering-r10-db-1  Starting
+ Container c-p10-numbering-r10-db-1  Started
+ Container c-p10-numbering-r10-db-1  Waiting
+ Container c-p10-numbering-r10-db-1  Healthy
+ Volume c-p10-numbering-r10_exports-data  Creating
+ Volume c-p10-numbering-r10_exports-data  Created
+ Volume c-p10-numbering-r10_attachments-data  Creating
+ Volume c-p10-numbering-r10_attachments-data  Created
+ Container c-p10-numbering-r10-db-1  Running
+ Container c-p10-numbering-r10-setup-1  Creating
+ Container c-p10-numbering-r10-setup-1  Created
+Attaching to setup-1
+setup-1  | info: Erp.Kernel.Data.DatabaseBootstrap[0]
+setup-1  |       Creating database erp
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating KernelDbContext: 8 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating TenancyDbContext: 9 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating IdentityDbContext: 16 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating NumberingDbContext: 4 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating CurrencyDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating JobsDbContext: 2 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating PlatformDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ContactsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating DemoDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating CustomFieldsDbContext: 4 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating AttachmentsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ImportExportDbContext: 3 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ListsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Seeding.SeedRunner[0]
+setup-1  |       Seeded tenant alnoor (Demo) in 367349 ms
+setup-1  | info: Erp.Kernel.Seeding.SeedRunner[0]
+setup-1  |       Seeded tenant gulfsteel (Demo) in 3489 ms
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Refreshed statistics and index lists in 2736 ms
+[Ksetup-1 exited with code 0
+[31m[1mAborting on container exit...[0m
+ Container c-p10-numbering-r10-setup-1  Stopping
+ Container c-p10-numbering-r10-setup-1  Stopped
+ Container c-p10-numbering-r10-db-1  Running
+ Container c-p10-numbering-r10-worker-1  Creating
+ Container c-p10-numbering-r10-app-1  Creating
+ Container c-p10-numbering-r10-app-1  Created
+ Container c-p10-numbering-r10-worker-1  Created
+ Container c-p10-numbering-r10-db-1  Waiting
+ Container c-p10-numbering-r10-db-1  Healthy
+ Container c-p10-numbering-r10-setup-1  Starting
+ Container c-p10-numbering-r10-setup-1  Started
+ Container c-p10-numbering-r10-setup-1  Waiting
+ Container c-p10-numbering-r10-setup-1  Waiting
+ Container c-p10-numbering-r10-setup-1  Exited
+ Container c-p10-numbering-r10-setup-1  Exited
+ Container c-p10-numbering-r10-worker-1  Starting
+ Container c-p10-numbering-r10-app-1  Starting
+ Container c-p10-numbering-r10-app-1  Started
+ Container c-p10-numbering-r10-worker-1  Started
+
+[1mThe demo is running (401 s): http://localhost:21050[0m
+
+  Sign in (password for every demo user: Demo-Pass-2026)
+    admin@alnoor.example       Administrator, English
+    admin.ar@alnoor.example    Administrator, Arabic
+    viewer@alnoor.example      Read-only role
+    noaccess@alnoor.example    No roles (sees nothing)
+    admin@gulfsteel.example    Administrator of the second workspace
+
+  Team sign-in addresses (the e-mail domain is filled in: type the part before "@", Enter, password, Enter)
+    http://localhost:21050/?domain=alnoor.example
+    http://localhost:21050/?domain=gulfsteel.example
+
+  API description: http://localhost:21050/api/openapi/v1.json
+  Database:        localhost:21051 (./erp psql)
+  Stop:            ./erp down        (add --volumes to delete the data)

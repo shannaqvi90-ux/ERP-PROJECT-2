@@ -1,0 +1,69 @@
+                                                                    Table "audit.entries"
+      Column       |           Type           | Collation | Nullable |                                        Default                                         
+-------------------+--------------------------+-----------+----------+----------------------------------------------------------------------------------------
+ id                | bigint                   |           | not null | generated always as identity
+ tenant_id         | uuid                     |           | not null | 
+ occurred_at       | timestamp with time zone |           | not null | now()
+ actor_id          | uuid                     |           |          | 
+ actor_kind        | character varying(20)    |           | not null | 
+ table_schema      | character varying(63)    |           | not null | 
+ table_name        | character varying(63)    |           | not null | 
+ record_id         | uuid                     |           |          | 
+ action            | character varying(10)    |           | not null | 
+ changes           | jsonb                    |           | not null | 
+ transaction_id    | bigint                   |           | not null | 
+ correlation_id    | character varying(100)   |           |          | 
+ record_branch_id  | uuid                     |           |          | 
+ record_code       | character varying(200)   |           |          | 
+ record_company_id | uuid                     |           |          | 
+ record_label      | character varying(200)   |           |          | 
+ record_label_ar   | character varying(200)   |           |          | 
+ uid               | uuid                     |           | not null | gen_random_uuid()
+ fields            | text[]                   |           |          | generated always as (audit.field_names(changes)) stored
+ record_type       | character varying(127)   |           | not null | generated always as ((((table_schema::text || '.'::text) || table_name::text))) stored
+ field_list        | text                     |           |          | generated always as (audit.field_list(changes)) stored
+Indexes:
+    "pk_entries" PRIMARY KEY, btree (id)
+    "ix_entries_field_list" gin (field_list gin_trgm_ops)
+    "ix_entries_fields" gin (fields)
+    "ix_entries_record_code" gin (record_code gin_trgm_ops)
+    "ix_entries_record_label" gin (record_label gin_trgm_ops)
+    "ix_entries_record_label_ar" gin (record_label_ar gin_trgm_ops)
+    "ix_entries_tenant_id_actor_id_occurred_at" btree (tenant_id, actor_id, occurred_at)
+    "ix_entries_tenant_id_occurred_at_uid" btree (tenant_id, occurred_at, uid) INCLUDE (record_type, record_company_id, record_branch_id)
+    "ix_entries_tenant_id_record_type_record_id_occurred_at" btree (tenant_id, record_type, record_id, occurred_at)
+    "ix_entries_tenant_id_table_name_record_id_occurred_at" btree (tenant_id, table_name, record_id, occurred_at)
+    "ix_entries_tenant_id_uid" UNIQUE, btree (tenant_id, uid)
+Policies (forced row security enabled):
+    POLICY "audit_company_scope" AS RESTRICTIVE FOR SELECT
+      USING (((record_company_id IS NULL) OR erp.company_allowed(record_company_id)))
+    POLICY "audit_trigger_insert" FOR INSERT
+      TO erp_auth
+      WITH CHECK (true)
+    POLICY "tenant_isolation"
+      USING ((tenant_id = erp.current_tenant_id()))
+      WITH CHECK ((tenant_id = erp.current_tenant_id()))
+
+-[ RECORD 1 ]-----+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id                | 769337
+tenant_id         | 0190a000-0000-7000-8000-000000000001
+occurred_at       | 2026-12-09 09:20:21.538116+00
+actor_id          | 01a25a14-1867-7275-8bd5-5c7230279b13
+actor_kind        | user
+table_schema      | identity
+table_name        | roles
+record_id         | 01a25a1a-9610-7c8b-9c69-c65368356790
+action            | insert
+changes           | {"id": {"new": "01a25a1a-9610-7c8b-9c69-c65368356790"}, "name_ar": {"new": "ver-a1-mxfx3qib"}, "name_en": {"new": "ver-a1-mxfx3qib"}, "is_system": {"new": false}, "permissions": {"new": []}}
+transaction_id    | 1026
+correlation_id    | 00-518818a0c0f208d2a6396228c793a626-a5b1a4b42efb3363-00
+record_branch_id  | 
+record_code       | 
+record_company_id | 
+record_label      | ver-a1-mxfx3qib
+record_label_ar   | ver-a1-mxfx3qib
+uid               | 68720ac3-5132-4a56-9f80-96de3dc96ce4
+fields            | {id,is_system,name_ar,name_en,permissions}
+record_type       | identity.roles
+field_list        | |a56145270c|93b16d24fb|6c9769a97e|fa612a53a5|4fe3cdd404|
+

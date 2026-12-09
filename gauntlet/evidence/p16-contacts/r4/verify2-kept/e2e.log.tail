@@ -1,0 +1,40 @@
+  ✓  197 [chromium] › specs/tenancy.spec.ts:184:7 › companies, branches and the working company › branches: search word by word, group by company and narrow to one company from the column menu (34.4s)
+  ✓  198 [chromium] › specs/tenancy.spec.ts:227:7 › companies, branches and the working company › access: find a user by e-mail, see their companies and limit them to branches (994ms)
+  ✓  199 [chromium] › specs/tenancy.spec.ts:248:7 › companies, branches and the working company › at phone width the working company stays readable and the switcher opens inside the window (647ms)
+
+  199 passed (14.4m)
+
+[1m== Comparison harness: built ours drivers against http://localhost:21660 (health check)[0m
+waiting 61 s for the end-to-end suite's sign-ins to leave the sign-in limit's window
+
+added 2 packages in 370ms
+built for ours: add-rate, api-update-user, arabic-report, archive-contact, attach-file, configure-sequence, create-company-branch, create-contact, create-restricted-user, custom-field-filter, edit-and-save, export-filtered-list, find-record, find-user, import-5000, keyboard-navigation, new-user-keyboard, open-attached-file, open-third-user-keyboard, print-list-arabic, reach-screen-keyboard, restore-contact, see-and-rerun-job, see-converted, sign-in, switch-company, switch-to-arabic, who-renamed-user
+add-rate                 ours  verified  steps 4  keys 7  machine 0.509s  human 9.01s  human+wait 9.127s  -> ../out/ours-health/results/add-rate-20261207T054204-24d3.json
+api-update-user          ours  verified  steps 2  keys 248  machine 0.034s  human 72.54s  human+wait 72.573s  -> ../out/ours-health/results/api-update-user-20261207T054212-ae69.json
+arabic-report            ours  verified  steps 2  keys 0  machine 0.154s  human 5.3s  human+wait 5.321s  -> ../out/ours-health/results/arabic-report-20261207T054215-0ea6.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.118s  human 2.65s  human+wait 2.703s  -> ../out/ours-health/results/archive-contact-20261207T054219-31fe.json
+attach-file              ours  verified  steps 2  keys 0  machine 0.104s  human 4.15s  human+wait 4.179s  -> ../out/ours-health/results/attach-file-20261207T054225-b237.json
+configure-sequence       ours  verified  steps 6  keys 13  machine 0.708s  human 12.04s  human+wait 12.19s  -> ../out/ours-health/results/configure-sequence-20261207T054229-a8a7.json
+create-company-branch    ours  verified  steps 6  keys 49  machine 0.724s  human 22.17s  human+wait 22.421s  -> ../out/ours-health/results/create-company-branch-20261207T054237-78db.json
+create-contact           ours  verified  steps 8  keys 70  machine 0.971s  human 32.25s  human+wait 32.427s  -> ../out/ours-health/results/create-contact-20261207T054252-aaef.json
+create-restricted-user   ours  verified  steps 5  keys 37  machine 0.984s  human 20.91s  human+wait 21.217s  -> ../out/ours-health/results/create-restricted-user-20261207T054308-fa1d.json
+custom-field-filter      ours  verified  steps 11  keys 31  machine 1.4s  human 26.68s  human+wait 27.125s  -> ../out/ours-health/results/custom-field-filter-20261207T054329-7cb2.json
+edit-and-save            ours  verified  steps 2  keys 9  machine 0.177s  human 5.57s  human+wait 5.623s  -> ../out/ours-health/results/edit-and-save-20261207T054342-8a18.json
+export-filtered-list     ours  verified  steps 6  keys 0  machine 0.771s  human 15.9s  human+wait 16.001s  -> ../out/ours-health/results/export-filtered-list-20261207T054404-d808.json
+find-record              ours  verified  steps 3  keys 6  machine 0.566s  human 3.43s  human+wait 3.728s  -> ../out/ours-health/results/find-record-20261207T054411-50ed.json
+find-user                ours  verified  steps 3  keys 3  machine 0.52s  human 5.24s  human+wait 5.316s  -> ../out/ours-health/results/find-user-20261207T054447-952c.json
+import-5000              ours  verified  steps 5  keys 0  machine 3s  human 12.1s  human+wait 14.5s  -> ../out/ours-health/results/import-5000-20261207T054527-adb1.json
+keyboard-navigation      ours  verified  steps 6  keys 6  machine 0.255s  human 6.13s  human+wait 6.272s  -> ../out/ours-health/results/keyboard-navigation-20261207T054537-034d.json
+new-user-keyboard        ours  verified  steps 3  keys 8  machine 0.226s  human 3.99s  human+wait 4.068s  -> ../out/ours-health/results/new-user-keyboard-20261207T054544-f956.json
+open-attached-file       ours  verified  steps 1  keys 0  machine 0.093s  human 2.65s  human+wait 2.68s  -> ../out/ours-health/results/open-attached-file-20261207T054605-cb6b.json
+open-third-user-keyboard ours  verified  steps 6  keys 6  machine 0.244s  human 6.13s  human+wait 6.253s  -> ../out/ours-health/results/open-third-user-keyboard-20261207T054609-b02b.json
+print-list-arabic        ours  verified  steps 3  keys 13  machine 0.559s  human 11.09s  human+wait 11.338s  -> ../out/ours-health/results/print-list-arabic-20261207T054615-4ffe.json
+reach-screen-keyboard    ours  verified  steps 2  keys 2  machine 0.147s  human 3.66s  human+wait 3.758s  -> ../out/ours-health/results/reach-screen-keyboard-20261207T054620-461f.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.117s  human 2.65s  human+wait 2.702s  -> ../out/ours-health/results/restore-contact-20261207T054637-cc7b.json
+see-and-rerun-job        ours  verified  steps 5  keys 33  machine 23.169s  human 15.04s  human+wait 37.883s  -> ../out/ours-health/results/see-and-rerun-job-20261207T054642-6bb9.json
+see-converted            ours  verified  steps 4  keys 4  machine 0.598s  human 9.47s  human+wait 9.608s  -> ../out/ours-health/results/see-converted-20261207T054713-f71c.json
+sign-in                  ours  verified  steps 1  keys 0  machine 0.062s  human 2.03s  human+wait 2.085s  -> ../out/ours-health/results/sign-in-20261207T054719-1002.json
+switch-company           ours  verified  steps 1  keys 0  machine 0.105s  human 2.65s  human+wait 2.701s  -> ../out/ours-health/results/switch-company-20261207T054739-0c5c.json
+switch-to-arabic         ours  verified  steps 1  keys 0  machine 0.277s  human 2.65s  human+wait 2.651s  -> ../out/ours-health/results/switch-to-arabic-20261207T054747-82a7.json
+who-renamed-user         ours  verified  steps 3  keys 2  machine 0.43s  human 8.01s  human+wait 8.129s  -> ../out/ours-health/results/who-renamed-user-20261207T054754-6b0e.json
+output: ../../../out/ours-health

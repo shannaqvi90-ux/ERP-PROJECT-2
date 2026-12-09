@@ -55,4 +55,7 @@ export type TenantExport = {
   downloadable: boolean;
 };
 
+/** How far an export being written has got, from its background job. */
+export type ExportProgress = { running: boolean; percent: number; en: string; ar: string };
+
 export const importBase = (table: string) => `/api/importexport/${table}`;

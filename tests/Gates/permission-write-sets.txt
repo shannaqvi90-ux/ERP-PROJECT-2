@@ -104,3 +104,5 @@ approvals.rules.update approvals.rule_approvers delete *  # saving a rule replac
 approvals.delegations.manage approvals.delegations insert,update *  # the stand-in the caller gives (always from the caller) and its changes
 approvals.demo.create approvals.demo_requests insert *  # the new demo purchase request
 approvals.demo.update approvals.demo_requests update,delete *  # a draft or rejected request's own fields, and the delete of a draft (the columns the own gate tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs judges per endpoint)
+# Demo module (p17): the small switchable module that shows the module switch end to end.
+demo.notes.create demo.notes insert *  # the new team note (title and body), only in the asking workspace

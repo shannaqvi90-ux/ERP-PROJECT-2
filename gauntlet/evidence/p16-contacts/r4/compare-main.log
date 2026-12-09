@@ -1,0 +1,49 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+find-record              odoo  verified  steps 5  keys 30  machine 1.914s  human 17.91s  human+wait 19.125s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T012532-ded2.json
+find-record              odoo  verified  steps 5  keys 30  machine 1.558s  human 17.91s  human+wait 19.347s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T012624-0932.json
+find-record              odoo  verified  steps 5  keys 30  machine 2.221s  human 17.91s  human+wait 19.386s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T012716-91d1.json
+find-record              ours  verified  steps 3  keys 14  machine 0.973s  human 5.67s  human+wait 6.04s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T012810-1fcc.json
+find-record              ours  verified  steps 3  keys 14  machine 0.773s  human 5.67s  human+wait 5.946s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T012908-7fa9.json
+find-record              ours  verified  steps 3  keys 14  machine 0.978s  human 5.67s  human+wait 6.051s  -> ../../evidence-staging/p16-contacts/r4/compare/results/find-record-20261207T013001-cfa3.json
+find-record              verdict win (ours judged on its whole path 'palette-shortest')
+keyboard-navigation      odoo  verified  steps 9  keys 10  machine 1.289s  human 7.25s  human+wait 8.37s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013059-8ae5.json
+keyboard-navigation      odoo  verified  steps 9  keys 10  machine 1.335s  human 7.25s  human+wait 8.407s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013124-d138.json
+keyboard-navigation      odoo  verified  steps 9  keys 10  machine 1.289s  human 7.25s  human+wait 8.324s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013149-badf.json
+keyboard-navigation      ours  verified  steps 6  keys 6  machine 0.493s  human 6.13s  human+wait 6.351s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013213-5597.json
+keyboard-navigation      ours  verified  steps 6  keys 6  machine 0.408s  human 6.13s  human+wait 6.314s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013223-1560.json
+keyboard-navigation      ours  verified  steps 6  keys 6  machine 0.428s  human 6.13s  human+wait 6.346s  -> ../../evidence-staging/p16-contacts/r4/compare/results/keyboard-navigation-20261207T013230-bfa3.json
+keyboard-navigation      verdict win
+archive-contact          ours  verified  steps 1  keys 0  machine 0.137s  human 2.65s  human+wait 2.708s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013238-bab5.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.129s  human 2.65s  human+wait 2.706s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013245-03f6.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.138s  human 2.65s  human+wait 2.704s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013251-86f1.json
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.68s  human 7.95s  human+wait 8.176s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013257-502d.json
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.735s  human 7.95s  human+wait 8.191s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013323-2a56.json
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.664s  human 7.95s  human+wait 8.183s  -> ../../evidence-staging/p16-contacts/r4/compare/results/archive-contact-20261207T013348-a01c.json
+archive-contact          verdict win
+archive-contact          left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+restore-contact          ours  verified  steps 1  keys 0  machine 0.157s  human 2.65s  human+wait 2.716s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013414-d74c.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.144s  human 2.65s  human+wait 2.705s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013420-8ba6.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.171s  human 2.65s  human+wait 2.707s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013428-9eb2.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.272s  human 5.3s  human+wait 5.328s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013435-832f.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.281s  human 5.3s  human+wait 5.328s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013459-f4c9.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.242s  human 5.3s  human+wait 5.324s  -> ../../evidence-staging/p16-contacts/r4/compare/results/restore-contact-20261207T013523-b775.json
+restore-contact          verdict win
+restore-contact          left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+custom-field-filter      ours  verified  steps 11  keys 39  machine 2.059s  human 28.92s  human+wait 29.55s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013547-7cc6.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 2.071s  human 28.92s  human+wait 29.583s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013602-aaee.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 2.167s  human 28.92s  human+wait 29.542s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013618-ff49.json
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 7.072s  human 53.48s  human+wait 54.958s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013634-174d.json
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 6.855s  human 53.48s  human+wait 55.032s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013713-301d.json
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 6.568s  human 53.48s  human+wait 54.938s  -> ../../evidence-staging/p16-contacts/r4/compare/results/custom-field-filter-20261207T013752-9a8b.json
+custom-field-filter      verdict win
+import-5000              ours  verified  steps 5  keys 0  machine 5.964s  human 12.1s  human+wait 17.066s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T013830-7126.json
+import-5000              ours  verified  steps 5  keys 0  machine 6.021s  human 12.1s  human+wait 17.06s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T013848-24d7.json
+import-5000              ours  verified  steps 5  keys 0  machine 6.018s  human 12.1s  human+wait 17.071s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T013905-4295.json
+import-5000              odoo  verified  steps 7  keys 0  machine 13.993s  human 17.4s  human+wait 29.865s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T013922-ae92.json
+import-5000              odoo  verified  steps 7  keys 0  machine 12.317s  human 17.4s  human+wait 28.352s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T014056-e59d.json
+import-5000              odoo  verified  steps 7  keys 0  machine 12.653s  human 17.4s  human+wait 28.6s  -> ../../evidence-staging/p16-contacts/r4/compare/results/import-5000-20261207T014230-a0e9.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p16-contacts/r4/compare/blind/review.html
+output: ../../../../evidence-staging/p16-contacts/r4/compare
+EXIT 0
