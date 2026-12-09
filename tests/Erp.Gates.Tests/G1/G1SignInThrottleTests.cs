@@ -445,6 +445,95 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
         Assert.Equal(HttpStatusCode.OK, (await SignInWithAsync(desktop, gateway, email, "Password-Of-A-2026")).Status);
     }
 
+    /// <summary>
+    /// Critic p03 round 15 (a release blocker): e-mail addresses are not unique across workspaces,
+    /// and every sign-in attempt at an address wrote a 'failed' row, with its time, the client's
+    /// address and browser, into every other workspace's account with the same e-mail. So tenant A
+    /// added a user with an outsider's address (a plain invitation, no password) and watched each of
+    /// that person's sign-ins to their own workspace B. Here B's user signs in, right and wrong, with
+    /// and without naming workspace B, from a client of their own and from an address many share,
+    /// until that client is paused, and once more while paused: tenant A's account with the same
+    /// e-mail gains no sign-in row and no pause, nothing of B's browser appears in tenant A, A can
+    /// still remove its user, and A's invitee still signs in with the set-up code. B's own history
+    /// keeps B's sign-ins, and with the address in B alone B's failures are recorded as before.
+    /// </summary>
+    [Fact]
+    public async Task A_sign_in_to_one_workspace_leaves_no_trace_in_another_workspaces_account_with_the_same_email()
+    {
+        var tag = Guid.NewGuid().ToString("N")[..10];
+        var email = $"watched.{tag}@{Env.TenantB.EmailDomain}";
+        var agent = $"VictimBrowser/9.9 (b-laptop-{tag})";
+        using var adminA = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        using var adminB = await Env.SignInAsync(Env.Email(Env.TenantB, "admin"));
+        await CreateUserAsync(adminB, email, "Password-Of-B-2026");
+        var idB = await UserIdAsync(adminB, email);
+
+        // With the address in workspace B alone, B's history records B's failures as it always did.
+        Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.60", email, "Wrong-Password-00", null, agent)).Status);
+        var before = await HistoryAsync(adminB, idB);
+        Assert.Equal(1, before.GetProperty("total").GetInt32());
+        Assert.Equal("failed", before.GetProperty("items")[0].GetProperty("outcome").GetString());
+
+        // Tenant A adds a user with B's user's address: an invitation, nobody knows its code.
+        var (_, idA, setupCode) = await InviteAsync(adminA, email);
+
+        // B's user signs in to B: right and wrong, with and without workspace B, from their own
+        // client, from another, and from an address many clients share, until it is paused.
+        var b = Env.TenantB.Code;
+        Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("198.51.100.61", email, "Password-Of-B-2026", null, agent)).Status);
+        Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("198.51.100.61", email, "Password-Of-B-2026", b, agent)).Status);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.61", email, "Wrong-Password-01", b, agent)).Status);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.62", email, "Wrong-Password-02", null, agent)).Status);
+        Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("203.0.113.241", email, "Password-Of-B-2026", b, agent)).Status);
+        for (var i = 0; i < Threshold; i++)
+        {
+            var (status, body) = await AttemptAsync("198.51.100.63", email, $"Wrong-Password-1{i}", i % 2 == 0 ? b : null, agent);
+            AssertRefusedInTurn(i, status, body);
+        }
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await AttemptAsync("198.51.100.63", email, "Password-Of-B-2026", b, agent)).Status);
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await AttemptAsync("198.51.100.63", email, "Password-Of-B-2026", null, agent)).Status);
+
+        // Tenant A sees nothing of it: no row, no pause, through the API and in the database.
+        var historyA = await HistoryAsync(adminA, idA);
+        Assert.Equal(0, historyA.GetProperty("total").GetInt32());
+        Assert.Empty(historyA.GetProperty("items").EnumerateArray());
+        Assert.Empty(historyA.GetProperty("paused").EnumerateArray());
+        await using (var db = await Env.OpenAdminAsync())
+        await using (var count = new Npgsql.NpgsqlCommand(
+            "SELECT count(*) FROM identity.sign_in_attempts WHERE tenant_id = @a AND (user_id = @u OR user_agent LIKE @marker)", db))
+        {
+            count.Parameters.AddWithValue("a", Env.TenantA.Id);
+            count.Parameters.AddWithValue("u", idA);
+            count.Parameters.AddWithValue("marker", $"%{tag}%");
+            Assert.Equal(0L, (long)(await count.ExecuteScalarAsync())!);
+        }
+
+        // B's own history keeps B's sign-ins.
+        var historyB = await HistoryAsync(adminB, idB);
+        var outcomes = historyB.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("outcome").GetString()).ToList();
+        Assert.Equal(3, outcomes.Count(o => o == "succeeded"));
+        Assert.Contains(historyB.GetProperty("items").EnumerateArray(), i => i.GetProperty("userAgent").GetString() == agent);
+
+        // A's invitee is not paused anywhere by B's failures, and A can still remove its user.
+        Assert.Equal(HttpStatusCode.Conflict, (await AttemptAsync("198.51.100.64", email, setupCode, Env.TenantA.Code, "Invitee/1.0")).Status);
+        Assert.Equal(0, (await HistoryAsync(adminA, idA)).GetProperty("total").GetInt32());
+        var removed = await adminA.DeleteAsync($"/api/identity/users/{idA}");
+        Assert.True(removed.IsSuccessStatusCode, $"{(int)removed.StatusCode} {await removed.Content.ReadAsStringAsync()}");
+    }
+
+    private static async Task<JsonElement> HistoryAsync(HttpClient admin, Guid id) =>
+        await admin.GetFromJsonAsync<JsonElement>($"/api/identity/users/{id}/sign-ins?take=200");
+
+    private async Task<(HttpStatusCode Status, JsonElement Body)> AttemptAsync(string clientAddress, string email, string password, string? workspace, string userAgent)
+    {
+        using var client = Env.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password, workspace }) };
+        request.Headers.Add("X-Forwarded-For", clientAddress);
+        request.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+        using var response = await client.SendAsync(request);
+        return (response.StatusCode, await response.Content.ReadFromJsonAsync<JsonElement>());
+    }
+
     private static async Task<Guid> UserIdAsync(HttpClient admin, string email)
     {
         var list = await admin.GetFromJsonAsync<JsonElement>($"/api/identity/users?search={Uri.EscapeDataString(email)}");
