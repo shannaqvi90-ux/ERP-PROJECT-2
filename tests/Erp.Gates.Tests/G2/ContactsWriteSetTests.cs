@@ -165,8 +165,15 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
                     problems.Add($"POST as contacts.contacts.create recorded {writes.Count(w => w.Table == "numbering.workspace_issued_numbers")} issued numbers, not exactly its own reference");
                 }
             }
+            // Every other write against the reviewed write set. The numbering rows are judged above, record by
+            // record, as NumberingWriteSetTests judges the sequences' own (the generic gate sends a reference
+            // with every create, so it never takes a number and cannot hold a line of the reviewed file to them).
             foreach (var write in await WritesSinceAsync(before))
             {
+                if (post.StatusCode == HttpStatusCode.Created && write.Table is "numbering.workspace_counters" or "numbering.workspace_issued_numbers")
+                {
+                    continue;
+                }
                 if (!reviewed.Any(l => l.Covers("contacts.contacts.create", write) || l.Covers("*", write)))
                 {
                     problems.Add($"POST as contacts.contacts.create wrote {write}, outside its reviewed write set");
