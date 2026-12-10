@@ -83,9 +83,59 @@ capped at 40rem for the whole cell, while the test exempts only text wider than 
 40rem less the cell's padding and 40rem stayed cut by a few pixels. `valueRoom` (ListView.tsx) now caps
 the text at 40rem and adds the cell's own padding and border (unit tests in `ListView.test.tsx`).
 
+### Other order effects the two-worker runs showed, and their fixes
+
+- **The top bar's palette field at 1366 px** (`design.spec.ts` "Arabic fits at 1366"): tenancy.spec adds a
+  company, every administrator gets it, and with six companies the one-click company chips squeezed
+  the palette field to its 200 px minimum: "189 > 91" in Arabic, and English was cut too (234 > 87).
+  Serially design.spec always ran before tenancy.spec, so it never saw six companies. A product fault,
+  not the test's: at 1280 px and wider the palette field now keeps its whole text (`min-width:
+  min-content`, styles.css) and the chips give way first onto the line the bar already hides
+  (tenancy.css's own mechanism). Probed on the stack with six companies: Arabic and English 1366 px and
+  Arabic 1280 px show the whole text with 3, 3 and 2 chips, 1920 px all 5, the bar never overflows.
+  Below 1280 px nothing changed.
+- **The settings lists at 1366 px in Arabic** (`every list in the navigation`): the branches list
+  scrolled sideways once tenancy.spec's company `E2E-123456` (10 characters) was listed beside the
+  seeded ones. tenancy.spec now names its company `E` and six digits, no wider than the seeded codes
+  (ALN-DXB), so the lists hold nothing wider than the seed whatever the order.
+- **A role below the rows the list draws** (`identity.spec.ts` "a user who may change roles but not
+  delete them"): the test clicked its new role in the roles list, which draws only the rows in view;
+  with both workers' roles listed (and on a stack reused for several runs) the role was below them and
+  the click waited out the test. The test now types the role's name in the list's search first, then
+  clicks the same row and checks the same things.
+
 ### Measurements
 
-MEASUREMENTS
+Builder runs of the whole Playwright suite (211 tests) against the builder's own stack, built and seeded the way
+the verify's e2e stage builds it (2,000 users, `ERP_SEED_WORKER_USERS=2`), on the shared 32-thread machine
+while other builders worked (load 10 to 17). "Client" is Playwright and Chromium (user + system time of the
+run); "stack" is the app, worker and database containers (their cgroups' usage).
+
+| Run | Workers | Stack | Result | Wall | Client CPU | Stack CPU |
+|---|---|---|---|---|---|---|
+| r26 critic's verify (reference) | 1 | fresh | 202 passed | 16.1 min (Playwright) | e2e stage 1,042 s in all | |
+| run 1 | 2 | fresh | 201 passed, 4 failed, 6 not run | 8.0 min | 301 s | |
+| run 2 | 2 | fresh, second set renamed | 210 passed, 1 failed (this round's own new check) | 8.9 min | 329 s | |
+| run 3 | 2 | reused | 210 passed, 1 failed (palette field, six companies) | 8.8 min | 334 s | 121 s |
+| run 4 | 2 | reused, rebuilt | 209 passed, 2 failed (branches list, role below the drawn rows) | 9.0 min | 351 s | 159 s |
+| run 5 | 2 | fresh | 210 passed, 1 failed (this round's search edit, fixed) | 9.1 min | 368 s | 160 s |
+| run 6 | 1 | fresh | 211 passed | 16.9 min | 303 s | 146 s |
+| run 7 | 2 | reused after run 6 | 211 passed | 8.7 min | 302 s | 113 s |
+
+Each failure above was read, its cause found and fixed (sections above); none was retried away, and no
+timeout changed. Two workers halve the suite's wall time (16.9 to 8.7 minutes on the final run, about 490 s off
+the verify's wall time, since the e2e stage starts once the dotnet stage ends). Processor time stays about
+the same: the client 302 s against 303 s serial at the quieter moment (up to 368 s at load 17), the stack
+113 to 160 s against 146 s.
+
+**Not done by this builder: the two alone `./erp verify` trials.** The owner's builder rule (#41) is a
+targeted suite only, and the integrator's alone run is the first full verify. The lead's note asks for
+two alone verifies with every test passing before two workers become the rule, with wall and processor
+time before and after: the integrator's two alone runs of this merge (#68 asks for two anyway when the
+maximum moves) are those trials; the "before" is the r26 critic's alone verify (6,906 s wall, e2e stage
+1,042 s processor time, 30,678 s in all at load up to 31). If two workers make any test flaky there, the
+switch back is `ERP_E2E_WORKERS=1 ./erp verify` (the same specs, one worker, first set of people only),
+and the failing test's cause is to be found, not retried.
 
 ## 3. The migrator's intermittent 'model must be finalized' failure
 
@@ -119,7 +169,10 @@ preparation; every context gets the one relational model. The race itself cannot
 EF Core (a thread loses only when it is paused between two reads exactly while another finishes); the
 same test without the preparation, scaled to 64 to 96 contexts and 300 to 400 rounds, did not lose on
 this machine at load 20, which is why the fix rests on the code reading and not on a failing control.
-Repeated run: REPEATED
+Repeated run: five repeated runs of `MigratorModelRaceTests` (5 to 6 s each, all passed) and three repeated runs of
+the two ImportExport classes whose fixtures start together (`TenantExportFailureTests` with
+`BrokenStorageFixture` and `ImportDuplicateTests` with `ImportExportFixture`; 6 of 6 each time); the
+whole `Erp.Kernel.Tests` project passed (307).
 
 ## 4. Gate backlog rows 28 and 29: the current user holds exactly its session's permissions
 
