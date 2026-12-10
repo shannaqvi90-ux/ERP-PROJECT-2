@@ -30,7 +30,9 @@ export function ApprovalsHomeCard() {
         <ul className="ap-home-items" aria-label={t("approvals.home.waitingList")}>
           {items.map((r) => (
             <li key={r.id}>
-              <Link to={recordPath("/approvals/inbox", r.id)}>{language === "ar" ? r.recordTitleAr || r.recordTitleEn : r.recordTitleEn || r.recordTitleAr}</Link>
+              <Link to={recordPath("/approvals/inbox", r.id)}>
+                <bdi>{language === "ar" ? r.recordTitleAr || r.recordTitleEn : r.recordTitleEn || r.recordTitleAr}</bdi>
+              </Link>
             </li>
           ))}
         </ul>

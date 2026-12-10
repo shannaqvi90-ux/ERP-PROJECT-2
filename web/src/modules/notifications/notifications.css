@@ -25,10 +25,11 @@
   background: var(--accent-soft);
 }
 
+/* The count sits inside the button's own box (on its top corner), so the button is never wider than it is drawn. */
 .nt-bell-count {
   position: absolute;
-  inset-block-start: -2px;
-  inset-inline-end: -2px;
+  inset-block-start: 0;
+  inset-inline-end: 0;
   min-inline-size: 1.1rem;
   padding-inline: 3px;
   border-radius: 999px;
@@ -133,12 +134,11 @@
   text-align: center;
 }
 
-.nt-mail-body {
+/* The message's text as sent, in a read-only text box that keeps its lines. */
+.nt-mail-text {
+  inline-size: 100%;
   white-space: pre-wrap;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  resize: vertical;
 }
 
 .nt-list {
@@ -185,4 +185,12 @@
 
 .nt-row[data-unread="true"] .nt-item-title {
   font-weight: 600;
+}
+
+/* Phone-width windows: the bell takes the least room the bar can give it (the working company keeps its name). */
+@media (max-width: 600px) {
+  .nt-bell-button {
+    min-inline-size: 1.75rem;
+    padding-inline: 2px;
+  }
 }

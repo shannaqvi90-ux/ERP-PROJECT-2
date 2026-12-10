@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../../kernel/api";
 import { FormSection, RecordForm } from "../../kernel/forms/RecordForm";
-import { useRecordForm } from "../../kernel/forms/useRecordForm";
+import { TextField } from "../../kernel/forms/fields";
+import { useRecordForm, type FieldBinding } from "../../kernel/forms/useRecordForm";
 import { useI18n } from "../../kernel/i18n";
 import { ListView } from "../../kernel/lists/ListView";
 import { useSession } from "../../kernel/session";
@@ -44,7 +45,9 @@ export function MailPage() {
 }
 
 function MailPanel({ id, onClose }: { id: string; onClose: () => void }) {
-  const { t } = useI18n();
+  const { t, formatDateTime } = useI18n();
+  /** A value of the message shown in a read-only field. */
+  const shown = (name: string, value: string): FieldBinding<string> => ({ name, value, onChange: () => undefined, errors: [], readOnly: true });
   const [mail, setMail] = useState<Mail | null>(null);
   const form = useRecordForm<Mail, Record<string, never>>(
     { load: (signal) => api<Mail>("GET", `/api/notifications/mail/${id}`, undefined, { signal }), initial: () => ({}), canEdit: false, save: (_d, m) => Promise.resolve(m as Mail) },
@@ -55,18 +58,12 @@ function MailPanel({ id, onClose }: { id: string; onClose: () => void }) {
     <RecordForm form={form} record={{ type: "notifications.mails", id }} label={t("notifications.mail.form")} title={mail?.subject ?? ""} readOnlyReason={t("notifications.mail.readOnly")} onClose={onClose}>
       {mail && (
         <FormSection title={t("notifications.mail.message")}>
-          <dl className="jb-facts">
-            <dt>{t("notifications.mail.to")}</dt>
-            <dd dir="ltr">{mail.toAddress}</dd>
-            <dt>{t("notifications.mail.status")}</dt>
-            <dd>{t(`notifications.mail.status.${mail.status}`)}</dd>
-            <dt>{t("notifications.mail.sentAt")}</dt>
-            <dd>
-              <DateTimeText value={mail.sentAt} />
-            </dd>
-          </dl>
-          <div className="nt-mail-body" dir={mail.language === "ar" ? "rtl" : "ltr"} lang={mail.language}>
-            {mail.body}
+          {/* The message as it was sent, in read-only fields: the address, what became of it, when, and its text as written. */}
+          <TextField field={shown("toAddress", mail.toAddress)} label={t("notifications.mail.to")} dir="ltr" />
+          <TextField field={shown("status", t(`notifications.mail.status.${mail.status}`))} label={t("notifications.mail.status")} />
+          <TextField field={shown("sentAt", mail.sentAt ? formatDateTime(mail.sentAt) : "")} label={t("notifications.mail.sentAt")} />
+          <div className="nt-mail-body field wide" lang={mail.language}>
+            <textarea readOnly className="nt-mail-text" dir={mail.language === "ar" ? "rtl" : "ltr"} rows={Math.min(16, Math.max(4, mail.body.split("\n").length + 1))} value={mail.body} aria-label={t("notifications.mail.message")} />
           </div>
         </FormSection>
       )}

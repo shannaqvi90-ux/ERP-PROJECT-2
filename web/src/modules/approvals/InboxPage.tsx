@@ -80,7 +80,7 @@ export function InboxPage() {
           </div>
         )}
         {page && page.items.length === 0 && <p className="muted">{t("approvals.inbox.empty")}</p>}
-        <table ref={list} className="ap-inbox-items" aria-label={t("approvals.inbox.title")} onKeyDown={move}>
+        <table ref={list} role="grid" className="ap-inbox-items" aria-label={t("approvals.inbox.title")} aria-rowcount={page ? page.items.length + 1 : undefined} onKeyDown={move}>
           <thead>
             <tr>
               <th scope="col">{t("approvals.request.record")}</th>

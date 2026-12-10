@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../../kernel/api";
-import { TextAreaField } from "../../kernel/forms/fields";
+import { TextAreaField, TextField } from "../../kernel/forms/fields";
 import { FormSection, RecordForm, type RecordNavigation } from "../../kernel/forms/RecordForm";
 import { useRecordPanel } from "../../kernel/forms/recordPanel";
 import { useRecordForm, type FieldBinding } from "../../kernel/forms/useRecordForm";
@@ -76,8 +76,10 @@ export function RequestsScreen() {
 
 /** One request: the record, who sent it and why, the steps and the people asked, the history, and what the caller may do. */
 export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: string; inbox: boolean; nav?: RecordNavigation; onChanged: () => void; onClose: () => void }) {
-  const { t } = useI18n();
+  const { t, format, formatDateTime } = useI18n();
   const localized = useLocalized();
+  /** A value of the request shown in a read-only field. */
+  const shown = (name: string, value: string): FieldBinding<string> => ({ name, value, onChange: () => undefined, errors: [], readOnly: true });
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -168,52 +170,28 @@ export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: strin
             <dl className="ap-facts">
               <dt>{t("approvals.request.record")}</dt>
               <dd>
-                {request.recordRoute ? <Link to={request.recordRoute}>{localized(request.recordTitleEn, request.recordTitleAr)}</Link> : localized(request.recordTitleEn, request.recordTitleAr)}{" "}
+                <bdi>{request.recordRoute ? <Link to={request.recordRoute}>{localized(request.recordTitleEn, request.recordTitleAr)}</Link> : localized(request.recordTitleEn, request.recordTitleAr)}</bdi>{" "}
                 <span className="muted">({localized(request.typeNameEn, request.typeNameAr)})</span>
               </dd>
-              {request.amount && (
-                <>
-                  <dt>{t("approvals.request.amount")}</dt>
-                  <dd>
-                    <AmountText amount={request.amount} currency={request.currency} />
-                    {request.currency !== request.baseCurrency && request.baseAmount && (
-                      <span className="muted"> ≈ <AmountText amount={request.baseAmount} currency={request.baseCurrency} /></span>
-                    )}
-                  </dd>
-                </>
-              )}
-              <dt>{t("approvals.request.submittedBy")}</dt>
-              <dd>{localized(request.submittedByNameEn, request.submittedByNameAr)}</dd>
-              <dt>{t("approvals.request.submittedAt")}</dt>
-              <dd data-testid="request-submitted"><DateTimeText value={request.submittedAt} /></dd>
               <dt>{t("approvals.request.status")}</dt>
               <dd data-testid="request-status"><StatusBadge status={request.status} /></dd>
-              {request.ruleName && (
-                <>
-                  <dt>{t("approvals.request.rule")}</dt>
-                  <dd>{request.ruleName}</dd>
-                </>
-              )}
-              {request.submitComment && (
-                <>
-                  <dt>{t("approvals.request.submitComment")}</dt>
-                  <dd>{request.submitComment}</dd>
-                </>
-              )}
-              {request.decisionComment && (
-                <>
-                  <dt>{t("approvals.request.decisionComment")}</dt>
-                  <dd>{request.decisionComment}</dd>
-                </>
-              )}
             </dl>
+            {/* What the request holds, as a read-only form shows it: values in their fields (a name or a comment as typed). */}
+            {request.amount && request.currency && (
+              <TextField field={shown("amount", format.amount(request.amount, request.currency) + (request.currency !== request.baseCurrency && request.baseAmount && request.baseCurrency ? ` ≈ ${format.amount(request.baseAmount, request.baseCurrency)}` : ""))} label={t("approvals.request.amount")} dir="ltr" />
+            )}
+            <TextField field={shown("submittedBy", localized(request.submittedByNameEn, request.submittedByNameAr))} label={t("approvals.request.submittedBy")} />
+            <TextField field={shown("submittedAt", formatDateTime(request.submittedAt))} label={t("approvals.request.submittedAt")} />
+            {request.ruleName && <TextField field={shown("ruleName", request.ruleName)} label={t("approvals.request.rule")} />}
+            {request.submitComment && <TextAreaField field={shown("submitComment", request.submitComment)} label={t("approvals.request.submitComment")} wide />}
+            {request.decisionComment && <TextAreaField field={shown("decisionComment", request.decisionComment)} label={t("approvals.request.decisionComment")} wide />}
           </FormSection>
           {request.steps.length > 0 && (
             <FormSection title={t("approvals.request.steps")}>
               <ol className="ap-steps">
                 {request.steps.map((s) => (
                   <li key={s.position}>
-                    <strong>{s.stepName}</strong> <span className="muted">({t(`approvals.mode.${s.mode}`)})</span> <StatusBadge status={s.status} />
+                    <strong><bdi>{s.stepName}</bdi></strong> <span className="muted">({t(`approvals.mode.${s.mode}`)})</span> <StatusBadge status={s.status} />
                     <ul>
                       {s.tasks.map((task) => (
                         <li key={task.id}>
@@ -221,7 +199,7 @@ export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: strin
                           {task.decidedByNameEn && task.decidedByNameEn !== task.nameEn && (
                             <span className="muted"> {t("approvals.task.decidedBy", { name: localized(task.decidedByNameEn, task.decidedByNameAr) })}</span>
                           )}
-                          {task.comment && <span className="muted"> — {task.comment}</span>}
+                          {task.comment && <span className="muted"> — <bdi>{task.comment}</bdi></span>}
                         </li>
                       ))}
                     </ul>
@@ -237,7 +215,7 @@ export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: strin
                   <DateTimeText value={e.at} /> — {t(`approvals.event.${e.kind}`, { position: String(e.stepPosition ?? "") })}
                   {e.actorNameEn && <span> {t("approvals.event.by", { name: localized(e.actorNameEn, e.actorNameAr) })}</span>}
                   {e.onBehalfNameEn && <span> {t("approvals.event.onBehalf", { name: localized(e.onBehalfNameEn, e.onBehalfNameAr) })}</span>}
-                  {e.comment && <span className="muted"> — {e.comment}</span>}
+                  {e.comment && <span className="muted"> — <bdi>{e.comment}</bdi></span>}
                 </li>
               ))}
             </ol>
