@@ -177,7 +177,10 @@
   min-height: 240px;
   overflow: auto;
   background: var(--surface);
-  border: 1px solid var(--border);
+  /* The frame's line is drawn over its edge, not beside it, so the columns have the frame's whole
+     width (a border took 2px from every list; the Arabic branches list needed 1.5px of them). */
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
 }
 
 /* A table for its semantics (role grid), laid out as blocks and CSS grid rows so the body can be
@@ -716,6 +719,7 @@
     min-height: 0;
     overflow: visible;
     border: 0;
+    outline: 0;
     border-radius: 0;
   }
 

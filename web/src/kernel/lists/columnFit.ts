@@ -39,14 +39,39 @@ export function shownColumns(minimums: readonly number[], available: number, fix
  * under its need (critic p18 round 7: at 1366px Document numbering scrolled sideways while a
  * one-digit column held 8rem). When even the needs do not fit, the needs are kept and the list
  * scrolls. An unknown width (0: no layout yet) keeps the minimums.
+ *
+ * With `rendered` (what every row drawn needs, those drawn past the frame's edge too), `tight` is
+ * what the rows on show need, and the room is given in three steps: first every drawn row's values
+ * whole, then the guesses; and when even the drawn rows do not fit, the rows on show whole and the
+ * rest shared. So a row drawn just out of sight never makes the list scroll sideways, and no row
+ * drawn loses its room to a guess or to the counted values of a list cell (critic p18 round 9 and
+ * the integration of p17 round 3: the users list cut e-mails further down to make room for every
+ * role of one user, and the audit log scrolled sideways for a Fields value out of sight).
  */
-export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number): number[] {
+export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number, rendered?: readonly number[]): number[] {
   if (!(available > 0)) return [...minimums];
-  const total = minimums.reduce((sum, m) => sum + m, 0);
+  const total = sum(minimums);
   if (total <= available) return [...minimums];
   const floor = minimums.map((m, i) => Math.min(m, tight[i] ?? m));
-  const floorTotal = floor.reduce((sum, m) => sum + m, 0);
+  if (rendered) {
+    const drawn = minimums.map((m, i) => Math.min(m, Math.max(floor[i]!, rendered[i] ?? floor[i]!)));
+    if (sum(drawn) <= available) return spread(drawn, minimums, available);
+    return sum(floor) >= available ? floor : spread(floor, drawn, available);
+  }
+  const floorTotal = sum(floor);
   if (floorTotal >= available || total === floorTotal) return floor;
-  const keep = (available - floorTotal) / (total - floorTotal);
-  return floor.map((m, i) => Math.floor((m + keep * (minimums[i]! - m)) * 100) / 100);
+  return spread(floor, minimums, available);
+}
+
+function sum(values: readonly number[]): number {
+  return values.reduce((s, v) => s + v, 0);
+}
+
+/** Widths between `low` and `high` (each column the same part of its difference) that fill `available`. */
+function spread(low: readonly number[], high: readonly number[], available: number): number[] {
+  const lowTotal = sum(low);
+  const highTotal = sum(high);
+  if (highTotal <= available || highTotal === lowTotal) return [...high];
+  const keep = (available - lowTotal) / (highTotal - lowTotal);
+  return low.map((m, i) => Math.floor((m + keep * (high[i]! - m)) * 100) / 100);
 }

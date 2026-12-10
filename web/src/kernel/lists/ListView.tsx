@@ -490,11 +490,12 @@ export function ListView(props: ListViewProps) {
     // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
     // its own end with an ellipsis and a title.
     //
-    // Two needs are kept per column: what every row drawn so far asks (the rows in view and the ten
-    // drawn past the frame's edge), which the column takes while the frame has room; and what the rows
-    // in view and the few just below them ask (nearRows), which the column keeps when the frame is
-    // short (fitColumns), so what the person sees is whole and a row drawn out of sight never holds
-    // room the list then scrolls sideways for (integration of p17 round 3: the audit log kept 520px for
+    // Three needs are kept per column (fitColumns gives room in their order): what the rows in view
+    // and the few just below them ask (nearRows), kept whole always; what every row drawn so far asks
+    // (the ten drawn past the frame's edge too), kept whole before any guess; and the most a value
+    // could use (every value of a list cell, up to 40rem of text), taken while the frame has room. So
+    // what the person sees is whole and a row drawn out of sight never holds room the list then
+    // scrolls sideways for (integration of p17 round 3: the audit log kept 520px for
     // a Fields value further down while the rows on show needed 362px, and scrolled sideways). A value
     // longer than 40rem is cut whatever its column's width, so it never asks to be kept whole.
     //
@@ -525,6 +526,7 @@ export function ListView(props: ListViewProps) {
       }
       const column = td.dataset.fit ?? "";
       found.push([valueNeedKey(column, i18n.language), Math.min(40 * rem, full)]);
+      if (least <= 40 * rem) found.push([drawnNeedKey(column, i18n.language), least]);
       const near = !frame || frame.height === 0 || (box.bottom > frame.top + 1 && box.top < frame.bottom + nearRows * rowHeight - 1);
       if (near && least <= 40 * rem) found.push([viewNeedKey(column, i18n.language), least]);
     }
@@ -645,7 +647,7 @@ export function ListView(props: ListViewProps) {
   // (the effect above) and its column asks for exactly the room it lacks, so nothing stays cut.
   const fittedMinimums = recordOpen
     ? minimums
-    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0);
+    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0, visible.map(drawnMinimum));
   const fittedMinimum = (c: ListColumn) => {
     const i = visible.indexOf(c);
     return i >= 0 ? fittedMinimums[i]! : columnMinimum(c);
@@ -656,6 +658,10 @@ export function ListView(props: ListViewProps) {
   function tightMinimum(c: ListColumn): number {
     const label = t(c.labelKey);
     return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[viewNeedKey(c.key, i18n.language)] ?? 0) / rem);
+  }
+  /** What every row drawn needs whole (those just past the frame's edge too): kept before any guess. */
+  function drawnMinimum(c: ListColumn): number {
+    return Math.max(tightMinimum(c), (headNeeds[drawnNeedKey(c.key, i18n.language)] ?? 0) / rem);
   }
   // What the list needs to show every visible column whole: the selection column, the columns and
   // the frame's border and vertical scroll bar.
@@ -1802,9 +1808,14 @@ function viewNeedKey(column: string, language: string): string {
   return `${column}\u0002${language}`;
 }
 
+/** The key the measured need of a column's values in every row drawn is kept under (whole values of 40rem or less). */
+function drawnNeedKey(column: string, language: string): string {
+  return `${column}\u0003${language}`;
+}
+
 /** Whether a kept need is a values' need (measured on rows), not a header's. */
 function isValueNeedKey(key: string): boolean {
-  return key.includes("\u0001") || key.includes("\u0002");
+  return key.includes("\u0001") || key.includes("\u0002") || key.includes("\u0003");
 }
 
 /** Rows past the frame's lower edge whose values are kept whole as those in view are: the rows one

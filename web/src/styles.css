@@ -535,6 +535,16 @@ input[aria-invalid="true"] {
   box-shadow: var(--glow-soft);
 }
 
+/* From 1280px the search field keeps room for its whole text, in either language; the one-click
+   company chips beside it give way first (they wrap out of sight; every company stays in the
+   switcher's list). Critic p18 round 9: "Search scre…" at 1366 with six companies; the Arabic text
+   was cut to 91 of its 189px after another test added companies. */
+@media (min-width: 1280px) {
+  .palette-trigger {
+    min-width: max-content;
+  }
+}
+
 .palette-trigger:hover {
   background: var(--hover);
   box-shadow: var(--glow);
