@@ -49,11 +49,11 @@ public sealed class UserLifecycleTests(IdentityFixture fixture) : IClassFixture<
         using (var english = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password = code }) })
         {
             english.Headers.AcceptLanguage.ParseAdd("en-US");
-            var again = await client.SendAsync(english);
-            Assert.Equal(HttpStatusCode.Conflict, again.StatusCode);
-            var againBody = await Json(again);
-            Assert.Equal("ar", againBody.GetProperty("language").GetString());
-            Assert.Matches("[؀-ۿ]", againBody.GetProperty("title").GetString()!);
+            var fromEnglish = await client.SendAsync(english);
+            Assert.Equal(HttpStatusCode.Conflict, fromEnglish.StatusCode);
+            var fromEnglishBody = await Json(fromEnglish);
+            Assert.Equal("ar", fromEnglishBody.GetProperty("language").GetString());
+            Assert.Matches("[؀-ۿ]", fromEnglishBody.GetProperty("title").GetString()!);
         }
         // A wrong code never tells the language: the answer is the plain failure.
         var wrong = await Json(await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = "WRONG-CODE-0000" }));
