@@ -90,21 +90,21 @@ internal sealed class IdentitySeeder(IdentityDbContext db, ModuleCatalog catalog
         var hash = hashing.Hash(context.Plan.DemoPassword);
         var now = DateTimeOffset.UtcNow;
         var domain = context.Tenant.EmailDomain;
-        var people = new (string Local, string Name, string NameAr, string Language, Role? Role)[]
+        // Each named person, and the name the same person has in the other sets of named people
+        // (one set per end-to-end worker on the verify stack, SeedPlan.WorkerUsers): a name sharing
+        // no word with the first set's, so the suite's searches for a first-set person find only it.
+        var people = new (string Local, string Name, string NameAr, string Language, Role? Role, string OtherName, string OtherNameAr)[]
         {
-            ("admin", "Mariam Al Mansoori", "مريم المنصوري", "en", administrator),
-            ("admin.ar", "Fatima Al Zaabi", "فاطمة الزعابي", "ar", administrator),
-            ("viewer", "Omar Haddad", "عمر حداد", "en", readOnly),
-            ("noaccess", "Layla Nasser", "ليلى ناصر", "en", null),
+            ("admin", "Mariam Al Mansoori", "مريم المنصوري", "en", administrator, "Noura Ketbi", "نورة الكتبي"),
+            ("admin.ar", "Fatima Al Zaabi", "فاطمة الزعابي", "ar", administrator, "Shamma Nuaimi", "شمة النعيمي"),
+            ("viewer", "Omar Haddad", "عمر حداد", "en", readOnly, "Khalid Rahman", "خالد رحمن"),
+            ("noaccess", "Layla Nasser", "ليلى ناصر", "en", null, "Salma Yousef", "سلمى يوسف"),
             // Holds roles per company (IdentityCompanyRoleSeeder): manages the first company, only
             // reads the second; in every company she may switch company and keep her profile.
-            ("accountant", "Hessa Al Suwaidi", "حصة السويدي", "en", staff),
+            ("accountant", "Hessa Al Suwaidi", "حصة السويدي", "en", staff, "Aisha Marri", "عائشة المري"),
         };
-        // One set of the named people normally; one per end-to-end worker on the verify stack (SeedPlan.WorkerUsers).
-        // The second set's people are "admin.w2@...", named "Mariam Al Mansoori 2": an address no search
-        // for the first set's address finds, and a name that ranks after the first set's exact name.
-        foreach (var (local, name, nameAr, language, role) in context.Plan.WorkerSuffixes.SelectMany((suffix, set) => people.Select(p =>
-                     set == 0 ? p : (p.Local + suffix, $"{p.Name} {set + 1}", $"{p.NameAr} {set + 1}", p.Language, p.Role))))
+        foreach (var (local, name, nameAr, language, role) in context.Plan.PeopleSets.SelectMany(set => people.Select(p =>
+                     set == 1 ? (p.Local, p.Name, p.NameAr, p.Language, p.Role) : (SeedPlan.PersonLocal(p.Local, set), $"{p.OtherName} {set}", $"{p.OtherNameAr} {set}", p.Language, p.Role))))
         {
             var email = $"{local}@{domain}";
             var user = new User

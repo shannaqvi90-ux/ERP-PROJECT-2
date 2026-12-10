@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, signIn, users, seeded } from "./demo";
 
 /** Opens every entry of the main navigation and checks the screen loads its data. */
 async function visitEveryScreen(page: Page, nav: string, noAccess: string) {
@@ -113,15 +113,15 @@ test.describe("a navigation to the screen on show opens it on the new address", 
       // One user's record, then another's from it: the second user's search, row and record.
       await open("viewer@alnoor", /viewer@alnoor\.example/);
       await expect(page).toHaveURL(/\/identity\/users\/[0-9a-f-]{36}\?q=viewer%40alnoor\.example$/);
-      await expect(details).toContainText(users.viewer);
+      await expect(details).toContainText(seeded.viewer);
       await open("noaccess@alnoor", /noaccess@alnoor\.example/);
       await expect(page).toHaveURL(/\/identity\/users\/[0-9a-f-]{36}\?q=noaccess%40alnoor\.example$/);
       await expect(search).toHaveValue("noaccess@alnoor.example");
       await expect(page.locator("table.list-grid tbody tr")).toHaveCount(1);
-      await expect(page.locator("table.list-grid tbody tr").first()).toContainText(users.noAccess);
-      await expect(details).toContainText(users.noAccess);
-      await expect(details).not.toContainText(users.viewer);
-      await expect(page.locator('main input[name="email"]')).toHaveValue(users.noAccess);
+      await expect(page.locator("table.list-grid tbody tr").first()).toContainText(seeded.noAccess);
+      await expect(details).toContainText(seeded.noAccess);
+      await expect(details).not.toContainText(seeded.viewer);
+      await expect(page.locator('main input[name="email"]')).toHaveValue(seeded.noAccess);
 
       // G then U from the record: the users list itself, nothing open, no search.
       await page.locator("main").focus();
@@ -134,7 +134,7 @@ test.describe("a navigation to the screen on show opens it on the new address", 
       // Back: the record the address names again.
       await page.goBack();
       await expect(page).toHaveURL(/\/identity\/users\/[0-9a-f-]{36}\?q=noaccess%40alnoor\.example$/);
-      await expect(details).toContainText(users.noAccess);
+      await expect(details).toContainText(seeded.noAccess);
       await expect(search).toHaveValue("noaccess@alnoor.example");
 
       // One role, then another from it.

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { checkAccessibility } from "./a11y";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, signIn, users, personName } from "./demo";
 
 /** The rows of the shared list grid (not the tables inside the open record's form). */
 const listRows = (page: Page) => page.locator("table[role=grid] tbody tr");
@@ -51,7 +51,7 @@ test.describe("the audit trail", () => {
 
     // Under the heading, at once: who, when, and the field's old and new value.
     const latest = page.getByTestId("audit-latest");
-    await expect(latest).toContainText("Changed by Mariam Al Mansoori");
+    await expect(latest).toContainText(`Changed by ${personName("admin")}`);
     await expect(latest).toContainText(`Name in English: from ${old} to ${renamed}`);
     await expect(latest.locator("time")).toHaveCount(1);
 
@@ -59,7 +59,7 @@ test.describe("the audit trail", () => {
     await page.keyboard.press("Alt+KeyY");
     const history = page.getByTestId("audit-history");
     await expect(history).toBeVisible();
-    await expect(history.locator(".audit-event").first()).toContainText("Changed by Mariam Al Mansoori");
+    await expect(history.locator(".audit-event").first()).toContainText(`Changed by ${personName("admin")}`);
     await expect(history.locator(".audit-event").first().locator("tbody tr").first()).toContainText(["Name in English", old, renamed].join(""));
     await checkAccessibility(page, "a record's history");
     await history.locator("h3").press("Escape");
@@ -116,10 +116,10 @@ test.describe("the audit trail", () => {
     await page.keyboard.type("log e2e");
     const row = listRows(page).filter({ hasText: `Name in English: from ${old} to ${renamed}` }).first();
     await expect(row).toBeVisible();
-    await expect(row).toContainText("Mariam Al Mansoori");
+    await expect(row).toContainText(personName("admin"));
     await row.click();
     const change = page.locator(".audit-change");
-    await expect(change).toContainText("Changed by Mariam Al Mansoori");
+    await expect(change).toContainText(`Changed by ${personName("admin")}`);
     await expect(change.getByRole("link", { name: "Open the record" })).toBeVisible();
     await checkAccessibility(page, "the audit log");
 

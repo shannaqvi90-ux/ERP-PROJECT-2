@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, signIn, users, seeded } from "./demo";
 
 test.describe("screens hide what the user cannot do", () => {
   test("a user whose roles grant nothing sees no menu and cannot open a screen by address", async ({ page }) => {
@@ -20,7 +20,7 @@ test.describe("screens hide what the user cannot do", () => {
     await expect(page.locator("table tbody tr").first()).toBeVisible();
     await page.getByRole("searchbox", { name: "Search by name, initials or e-mail" }).fill("viewer@alnoor");
     await expect(page.locator("table tbody tr")).toHaveCount(1);
-    await expect(page.locator("table tbody tr").first()).toContainText(users.viewer);
+    await expect(page.locator("table tbody tr").first()).toContainText(seeded.viewer);
     await expect(page.getByText("1 user", { exact: true })).toBeVisible();
   });
 

@@ -60,14 +60,14 @@ internal sealed class TenancyAccessSeeder(TenancyDbContext db, IUserDirectory us
         var first = companies[0];
         var last = companies[^1];
         // Every set of the named people (one per end-to-end worker on the verify stack, SeedPlan.WorkerUsers).
-        foreach (var suffix in context.Plan.WorkerSuffixes)
+        foreach (var set in context.Plan.PeopleSets)
         {
-            if (await UserAsync($"admin{suffix}@{domain}") is { } admin)
+            if (await UserAsync($"{SeedPlan.PersonLocal("admin", set)}@{domain}") is { } admin)
             {
                 companies.ForEach(c => Grant(admin, c));
                 Start(admin, first, BranchesOf(first).FirstOrDefault());
             }
-            if (await UserAsync($"admin.ar{suffix}@{domain}") is { } adminArabic)
+            if (await UserAsync($"{SeedPlan.PersonLocal("admin.ar", set)}@{domain}") is { } adminArabic)
             {
                 foreach (var company in companies)
                 {
@@ -76,7 +76,7 @@ internal sealed class TenancyAccessSeeder(TenancyDbContext db, IUserDirectory us
                 var startIn = context.Plan.Profile == SeedProfile.Gate ? last : first;
                 Start(adminArabic, startIn, BranchesOf(startIn).FirstOrDefault());
             }
-            if (await UserAsync($"viewer{suffix}@{domain}") is { } viewer)
+            if (await UserAsync($"{SeedPlan.PersonLocal("viewer", set)}@{domain}") is { } viewer)
             {
                 var some = BranchesOf(first);
                 Grant(viewer, first, some.Count > 1 ? some.Take(some.Count - 1).ToList() : null);
@@ -84,7 +84,7 @@ internal sealed class TenancyAccessSeeder(TenancyDbContext db, IUserDirectory us
             }
             // The accountant holds roles per company (identity seeds them): she works in the first two
             // companies, every branch, and starts in the first.
-            if (await UserAsync($"accountant{suffix}@{domain}") is { } accountant)
+            if (await UserAsync($"{SeedPlan.PersonLocal("accountant", set)}@{domain}") is { } accountant)
             {
                 foreach (var company in companies.Take(2))
                 {

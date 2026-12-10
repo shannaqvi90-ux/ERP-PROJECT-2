@@ -23,7 +23,7 @@ internal sealed class IdentityCompanyRoleSeeder(IdentityDbContext db, ModuleCata
             return;
         }
         // Every set of the named people's accountant (one set per end-to-end worker on the verify stack, SeedPlan.WorkerUsers).
-        var emails = context.Plan.WorkerSuffixes.Select(suffix => $"accountant{suffix}@{context.Tenant.EmailDomain}".ToLowerInvariant()).ToList();
+        var emails = context.Plan.PeopleSets.Select(set => $"{SeedPlan.PersonLocal("accountant", set)}@{context.Tenant.EmailDomain}".ToLowerInvariant()).ToList();
         var accountants = await db.Users.Where(u => emails.Contains(u.EmailNormalized)).OrderBy(u => u.EmailNormalized).Select(u => u.Id).ToListAsync(cancellationToken);
         var inOrder = (await companies.ListAsync(cancellationToken)).OrderBy(c => c.Id).Take(2).ToList();
         if (accountants.Count == 0 || inOrder.Count == 0)

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, signIn, users, seeded } from "./demo";
 
 /** The shared list framework on the users list: everything by keyboard where a user would. */
 
@@ -54,11 +54,11 @@ test.describe("list framework", () => {
     await expect(dataRows(page)).toHaveCount(1);
     await page.keyboard.press("Enter");
     const record = page.getByRole("region", { name: "Details" });
-    await expect(record).toContainText(users.viewer);
+    await expect(record).toContainText(seeded.viewer);
     await expect(page).toHaveURL(/\/identity\/users\/[0-9a-f-]{36}(\?|$)/);
     // The address reopens the same list and record.
     await page.reload();
-    await expect(page.getByRole("region", { name: "Details" })).toContainText(users.viewer);
+    await expect(page.getByRole("region", { name: "Details" })).toContainText(seeded.viewer);
     await expect(search(page)).toHaveValue("haddad omar viewer");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("region", { name: "Details" })).toHaveCount(0);
@@ -162,7 +162,7 @@ test.describe("list framework", () => {
     await page.keyboard.press("Escape");
     // "فاطمه" and "الزعابى" find "فاطمة الزعابي" (teh marbuta / heh, yeh / alef maqsura).
     await search(page).fill("فاطمه الزعابى");
-    await expect(dataRows(page).first()).toContainText("admin.ar@alnoor.example");
+    await expect(dataRows(page).first()).toContainText(seeded.adminArabic);
   });
 
   test("column header buttons keep Enter and Space; rows keep one column layout", async ({ page }) => {
@@ -371,7 +371,7 @@ test.describe("list framework", () => {
     await page.keyboard.type("viewer@alnoor");
     await expect(page.getByText("مستخدم واحد", { exact: true })).toBeVisible();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("region", { name: "التفاصيل" })).toContainText(users.viewer);
+    await expect(page.getByRole("region", { name: "التفاصيل" })).toContainText(seeded.viewer);
   });
 
   test("a value that does not fit is cut at its own end in an Arabic list, the screen's own boxes included", async ({ page }) => {
