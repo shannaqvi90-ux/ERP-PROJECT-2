@@ -68,7 +68,7 @@ const failuresBeforeHint = 3;
  * e-mail, the password and Enter from the plain address too.
  */
 export function SignInPage() {
-  const { t, language, format } = useI18n();
+  const { t, language, setLanguage, format } = useI18n();
   const { signIn, signInWithPasskey, state } = useSession();
   const passkeyRequest = state.status === "anonymous" ? state.passkey : undefined;
   const [canUsePasskey] = useState(passkeysSupported);
@@ -118,7 +118,9 @@ export function SignInPage() {
   // Keyboard first: the first empty field has focus on arrival and again after switching
   // language, so the next keystroke always types into the form.
   useEffect(() => {
-    (emailRef.current?.value ? passwordRef : emailRef).current?.focus();
+    // While a new password is chosen, the step's first field keeps the keyboard (also when the
+    // screen switched to the person's own language as the step opened).
+    (newPasswordRef.current ? newPasswordRef : emailRef.current?.value ? passwordRef : emailRef).current?.focus();
   }, [language]);
 
   useEffect(() => {
@@ -294,6 +296,10 @@ export function SignInPage() {
         return;
       }
       if (result.kind === "changePassword") {
+        // The step that finishes the first sign-in is in the person's own language (an Arabic
+        // owner on an English office PC gets it in Arabic, right to left): the account's language,
+        // which the server tells only now, after the e-mail and password were verified.
+        if (result.language && result.language !== language) setLanguage(result.language);
         setChanging(true);
         setError(fromServer(result.message, language, "auth.passwordChangeRequired"));
         return;

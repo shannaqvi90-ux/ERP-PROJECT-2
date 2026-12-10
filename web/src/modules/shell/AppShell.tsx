@@ -327,7 +327,9 @@ export function AppShell({ session }: { session: Session }) {
         >
           <Icon name="search" />
           <span className="palette-trigger-text">{t("shell.palette.open")}</span>
-          <Keys chord={shellChords.palette} />
+          <span className="palette-trigger-keys">
+            <Keys chord={shellChords.palette} />
+          </span>
         </button>
         <div className="topbar-end">
           <LookControls only="theme" />

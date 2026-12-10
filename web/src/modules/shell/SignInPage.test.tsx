@@ -202,6 +202,58 @@ describe("sign-in screen", () => {
     expect(document.activeElement).toBe(view.container.querySelector('input[name="password"]'));
   });
 
+  it("shows the step that finishes a first sign-in in the person's own language, right to left for Arabic, with the keyboard in the new password", async () => {
+    // An Arabic-speaking owner on an English browser (critic p00 r25, r26): the server tells the
+    // account's language only with this answer, after the e-mail and set-up code were verified.
+    mockFetch((_method, url) => {
+      if (url === "/api/auth/session") return { status: 200, body: { authenticated: false } };
+      return { status: 409, body: { title: "اختر كلمة مرور جديدة لإكمال تسجيل الدخول.", code: "auth.passwordChangeRequired", language: "ar" } };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    expect(document.documentElement.dir).toBe("ltr");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="email"]')!, "owner@emptyco.example");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="password"]')!, "ABCD-EFGH-JKLM");
+    await submit(view.container);
+    await settle();
+    expect(document.documentElement.lang).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    const newPassword = view.container.querySelector<HTMLInputElement>('input[name="newPassword"]')!;
+    expect(newPassword).not.toBeNull();
+    expect(document.activeElement).toBe(newPassword);
+    const labels = Array.from(view.container.querySelectorAll("label")).map((label) => label.textContent ?? "").join(" ");
+    expect(labels).not.toMatch(/New password|Repeat the new password/);
+    expect(labels).toMatch(/[؀-ۿ]/);
+    expect(view.container.querySelector("#signin-error")!.textContent).toMatch(/[؀-ۿ]/);
+    expect(view.container.textContent).not.toContain("Choose a new password to finish signing in.");
+  });
+
+  it("keeps the step in English for an English account, and ignores a language it does not know", async () => {
+    let answer: string | undefined = "en";
+    mockFetch((_method, url) => {
+      if (url === "/api/auth/session") return { status: 200, body: { authenticated: false } };
+      return { status: 409, body: { title: "Choose a new password to finish signing in.", code: "auth.passwordChangeRequired", language: answer } };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="email"]')!, "owner@emptyco.example");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="password"]')!, "ABCD-EFGH-JKLM");
+    await submit(view.container);
+    await settle();
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(view.container.querySelector('#signin-error')!.textContent).toContain("Choose a new password");
+    view.unmount();
+    answer = "fr";
+    view = await render(<App language="en" />);
+    await settle();
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="email"]')!, "owner@emptyco.example");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="password"]')!, "ABCD-EFGH-JKLM");
+    await submit(view.container);
+    await settle();
+    expect(document.documentElement.lang).toBe("en");
+    expect(view.container.querySelector<HTMLInputElement>('input[name="newPassword"]')).not.toBeNull();
+  });
+
   it("shows the server's message after a failed sign-in and clears the password", async () => {
     mockFetch((_method, url) => {
       if (url === "/api/auth/session") return { status: 200, body: { authenticated: false } };

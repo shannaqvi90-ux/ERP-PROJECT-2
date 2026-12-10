@@ -35,7 +35,7 @@ export type SignInResult =
   | { kind: "failed"; message: string; code?: string; pausedFor?: number; deviceCode?: string }
   | { kind: "invalid"; message: string; fieldErrors: Record<string, FieldError[]> }
   | { kind: "chooseWorkspace"; message: string; workspaces: Workspace[] }
-  | { kind: "changePassword"; message: string };
+  | { kind: "changePassword"; message: string; language?: "en" | "ar" };
 
 type SessionState =
   | { status: "loading" }
@@ -101,7 +101,10 @@ async function send(body: Record<string, unknown>): Promise<SignInResult> {
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     if (error.status === 409 && error.code === "auth.passwordChangeRequired") {
-      return { kind: "changePassword", message: error.message };
+      // The person's own language (told only after the e-mail and password were verified): the
+      // step that finishes the first sign-in is shown in it, whatever the browser's language.
+      const language = error.body.language;
+      return language === "en" || language === "ar" ? { kind: "changePassword", message: error.message, language } : { kind: "changePassword", message: error.message };
     }
     if (error.status === 409 && error.code === "auth.chooseWorkspace") {
       return { kind: "chooseWorkspace", message: error.message, workspaces: (error.body.workspaces as Workspace[]) ?? [] };

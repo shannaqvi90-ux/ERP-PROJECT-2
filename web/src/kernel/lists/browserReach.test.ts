@@ -47,6 +47,9 @@ const documentBound: Record<string, string[]> = {
   "Reads and moves the grid's own elements (layout, scroll, focus, attributes); gone with the document": [
     "CSSStyleProperties.direction",
     "CSSStyleProperties.fontSize",
+    // A cut cell's own padding: the room it asks for caps its TEXT at 40rem, padding on top (round 27).
+    "CSSStyleProperties.paddingInlineEnd",
+    "CSSStyleProperties.paddingInlineStart",
     "MouseEvent.clientX",
     "DOMRect.width",
     "DOMStringMap.__index",

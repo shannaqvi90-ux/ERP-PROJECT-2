@@ -44,6 +44,39 @@ public sealed record SeedTenant(
 
 public sealed record SeedPlan(SeedProfile Profile, IReadOnlyList<SeedTenant> Tenants, string DemoPassword)
 {
+    /// <summary>Most sets of named demo people per tenant (<c>Erp:Seed:WorkerUsers</c>).</summary>
+    public const int MostWorkerUsers = 8;
+
+    /// <summary>
+    /// Sets of the named demo people (administrator, Arabic administrator, read-only, no roles,
+    /// accountant) in each tenant: 1 normally. The verify stack's end-to-end suite runs with more
+    /// than one Playwright worker and gives each worker its own set, so a worker's sign-ins,
+    /// preferences, working company and saved views never meet another's (round 27, owner decision
+    /// #80). Set 1 is the usual people (admin@...). Set n holds the same roles, companies and
+    /// languages under addresses and names that share no word with set 1's (w2.chief@..., "Noura Al
+    /// Ketbi 2"), so a search the suite makes for a set-1 person (by address or by name) never finds
+    /// another set's.
+    /// </summary>
+    public int WorkerUsers { get; init; } = 1;
+
+    /// <summary>The sets of named people to seed: 1 to <see cref="WorkerUsers"/>.</summary>
+    public IReadOnlyList<int> PeopleSets => Enumerable.Range(1, Math.Clamp(WorkerUsers, 1, MostWorkerUsers)).ToList();
+
+    /// <summary>A named person's address before the "@" in set <paramref name="set"/>: the person's
+    /// own (admin) in set 1, w{n}.{other} (w2.chief) in set n.</summary>
+    public static string PersonLocal(string local, int set) => set <= 1
+        ? local
+        : $"w{set}." + (OtherLocals.TryGetValue(local, out var other) ? other : throw new ArgumentException($"'{local}' is not a named demo person.", nameof(local)));
+
+    private static readonly IReadOnlyDictionary<string, string> OtherLocals = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["admin"] = "chief",
+        ["admin.ar"] = "chief.ar",
+        ["viewer"] = "reader",
+        ["noaccess"] = "guest",
+        ["accountant"] = "bookkeeper",
+    };
+
     /// <summary>Rows in the demo's main list (the owner's bar: find one record among 100,000), unless
     /// configured otherwise (<c>Erp:Seed:Volume</c>).</summary>
     public const int DemoVolume = 100_000;

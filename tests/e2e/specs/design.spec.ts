@@ -39,7 +39,7 @@ async function clippedControls(page: Page): Promise<string[]> {
   );
 }
 
-/** Measures the grid on screen: every cell of the first 25 rows whose text is wider than its box, and whether the
+/** Measures the grid on screen: every cell of every row the list drew (at least the first 25) whose text is wider than its box, and whether the
  * last column is past the edge of the list. */
 async function measureGrid(page: Page) {
   return page.evaluate(() => {
@@ -49,7 +49,7 @@ async function measureGrid(page: Page) {
           const cut: string[] = [];
           const rtl = getComputedStyle(grid).direction === "rtl";
           const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-          for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
+          for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")]) {
             for (const td of tr.querySelectorAll<HTMLElement>("td.list-cell")) {
               for (const el of [td, ...td.querySelectorAll<HTMLElement>("span")]) {
                 const box = el.getBoundingClientRect();
@@ -64,7 +64,10 @@ async function measureGrid(page: Page) {
             }
           }
           // Where the list scrolls sideways, the columns holding room they do not need: a column wider than its header
-          // (the label's text, the sort mark and the column menu) and every value of its first 25 rows, by more than 16px.
+          // (the label's text, the sort mark and the column menu) and every value of its rows, by more than 16px. Every row the
+          // list has drawn counts (at least the first 25; 32 at 900px), as the list sizes its columns for every row it drew:
+          // judging by the first 25 alone flagged the audit log's 'fields' and 'record' columns, made wide by row 26 to 32,
+          // whenever other specs had written long audit rows (round 27, two workers).
           const textWidth = (el: Element) => {
             const range = document.createRange();
             range.selectNodeContents(el);
@@ -76,7 +79,7 @@ async function measureGrid(page: Page) {
               const label = th.querySelector<HTMLElement>(".list-sort-label, .list-headlabel");
               const head = th.getBoundingClientRect().width - (label ? label.getBoundingClientRect().width - textWidth(label) : 0);
               let values = 0;
-              for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")].slice(0, 25)) {
+              for (const tr of [...grid.querySelectorAll<HTMLElement>("tbody tr.list-row")]) {
                 const td = tr.children[i + 1] as HTMLElement | undefined;
                 if (!td) continue;
                 const style = getComputedStyle(td);

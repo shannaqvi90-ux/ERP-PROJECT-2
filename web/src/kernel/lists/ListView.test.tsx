@@ -2,7 +2,7 @@ import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { I18nProvider } from "../i18n";
 import { mockFetch, render, setInput, settle, type Rendered } from "../../test/render";
-import { ListView, searchKeyIsGoTo } from "./ListView";
+import { ListView, searchKeyIsGoTo, valueRoom } from "./ListView";
 import { ShortcutProvider } from "../shortcuts";
 import type { ListDefinition, Row } from "./model";
 
@@ -774,5 +774,32 @@ describe("view tabs", () => {
     calls.length = 0;
     await show();
     expect(calls.filter((c) => param(c.url, "take") === "1")).toHaveLength(0);
+  });
+});
+
+describe("the room a cut value asks for", () => {
+  /** A cell of the given outer width, inline padding and border (jsdom lays nothing out: the box is given). */
+  function cell(width: number, padding: number, border: number): HTMLElement {
+    const td = document.createElement("td");
+    td.style.paddingInlineStart = `${padding}px`;
+    td.style.paddingInlineEnd = `${padding}px`;
+    document.body.appendChild(td);
+    Object.defineProperty(td, "clientWidth", { value: width - border });
+    td.getBoundingClientRect = () => ({ width, height: 20, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    return td;
+  }
+  afterEach(() => document.querySelectorAll("td").forEach((td) => td.remove()));
+
+  it("asks for exactly what a short value lacks", () => {
+    expect(valueRoom(cell(160, 8, 1), 40, 16)).toBe(201);
+  });
+
+  it("caps the TEXT at 40rem, with the cell's padding and border on top, so a value just under 40rem is shown whole", () => {
+    // A 636px text (under 40rem = 640px) in a cell with 8px padding each side and a 1px border needs 653px.
+    const td = cell(400, 8, 1);
+    const room = valueRoom(td, 636 + 16 + 1 - 400, 16);
+    expect(room).toBeGreaterThanOrEqual(636 + 16 + 1);
+    // A longer value is cut at 40rem of text: the cell is never wider than that, padding and border included.
+    expect(valueRoom(td, 2000, 16)).toBe(640 + 16 + 1 + 1);
   });
 });

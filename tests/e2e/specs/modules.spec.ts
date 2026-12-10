@@ -1,8 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { freshStart, signIn, users } from "./demo";
 
-const gulfsteelAdmin = "admin@gulfsteel.example";
-
 async function signedIn(page: Page, email: string, language: "en" | "ar" = "en") {
   await freshStart(page, language);
   await signIn(page, email);
@@ -23,7 +21,7 @@ test.describe("modules and plan", () => {
   });
 
   test("a workspace that has the module off has no menu entry, no screen and no API for it, and the plan screen says so", async ({ page }) => {
-    await signedIn(page, gulfsteelAdmin);
+    await signedIn(page, users.gulfsteelAdmin);
     await expect(page.locator("nav").getByText("Team notes")).toHaveCount(0);
     const answer = await page.request.get("/api/demo/notes");
     expect(answer.status()).toBe(404);
