@@ -232,9 +232,11 @@ written before p13's screens were on the integration branch:
   lines), as the product's other read-only records do; the print check Tabs through an open record's fields.
 - Notification settings rendered a second `main` inside the shell's: it is a `section`.
 - Top bar: the bell is one more control in the module context. At 1366 px in Arabic the palette field cut its text (189 px needed,
-  160 px left), and at phone width the working company's label shrank to 6 px. styles.css: above 960 px the palette field keeps
-  room for its whole text (`min-width: max-content`), so the context gives way first (its one-click company chips wrap out of sight,
-  as tenancy.css intends); at phone width the workspace name (also on the status line) is not shown in the bar, and the bell takes 28 px.
+  160 px left), and at phone width the working company's label shrank to 6 px. styles.css: from 961 to 1560 px the workspace's
+  name (whole on the status line) takes at most 96 px, which gives the palette field back more than the bell takes; on a phone the
+  bar leaves the workspace name to the status line, and the bell takes 28 px. A first try (the palette field keeping
+  `min-width: max-content` above 960 px) made the working company's one-click chips wrap out of sight at 1600 px, and the comparison
+  harness's switch-company driver (p02) could not click DEMO-MFG; it was replaced by the cap above.
 
 ### Missing in p00's machinery (described, not written here)
 

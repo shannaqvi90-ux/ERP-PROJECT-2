@@ -841,21 +841,18 @@ input[aria-invalid="true"] {
   padding: 24px 0;
 }
 
-/* Wherever the palette field shows its text, it keeps room for the whole of it: the module context (the
-   working company's one-click chips, the notification bell) gives up room first, its chips wrapping out
-   of sight (tenancy.css), as the context's own rule says. Before, the field took only what was left and
-   a new top-bar control cut its Arabic text at 1366 px. */
-@media (min-width: 961px) {
-  .palette-trigger {
-    min-width: max-content;
-  }
-}
-
 /* Narrow windows: the top bar keeps every control, with shorter labels. */
 @media (max-width: 1560px) {
   .topbar-end .user-name,
   .topbar-end .button.ghost:last-child span {
     display: none;
+  }
+
+  /* The workspace's name (whole on the status line) gives the palette field and the module
+     context (the working company, its one-click chips, the notification bell) their room: at 1366 px in Arabic
+     the bell had cut the palette field's text. */
+  .workspace-name {
+    max-width: 96px;
   }
 }
 
