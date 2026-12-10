@@ -190,6 +190,58 @@ answered True'. Row 31 (a field-level read rule inside one endpoint, /api/audit/
 closed by this: it needs a gate that knows which fields each permission shows, which no shared part
 describes yet.
 
+## 5. Integration fix: every company chip and the palette field's whole text at 1600 px
+
+The integrator's pre-check (built-ours health check on a clean verify-like stack, runs 1 and 2) failed
+on `switch-company`, pointer variant: `.workplace-chip[data-company="DEMO-MFG"]` was in the page but on
+the line the top bar hides. Reproduced alone (`--task switch-company`, no other task first): the set-up
+leaves six active companies (ALN-AUH, ALN-DXB, ALN-FZE, ALN-SHJ, DEMO-TRD, DEMO-MFG), so five chips, and
+section 2's `min-width: min-content` on the palette field took the room the fifth chip had. Measured at
+1600 px (English, working in ALN-DXB): the chips needed 455 px and had 337.
+
+Two causes, both fixed without giving up the field's whole text (design.spec's 1366 px check) or the
+one-click switch (the task's measured path; the driver is unchanged):
+
+- **The chips were never as small as tenancy.css says.** Its `.workplace-chip` rule (26 px high, 6 px
+  padding, 12 px text) has the same specificity as the shell's `.button`, and styles.css is loaded
+  after tenancy.css, so every chip was a full-size control (28 px, 12 px padding, 13 px text) clipped
+  at the bottom by the 26 px line (8 px in the comfortable density). The rule is now
+  `.workplace-quick .workplace-chip`: the five chips need 371 px.
+- **The field's key hint counted in its minimum.** At 1280 px and wider the hint (`Ctrl K`) now sits in
+  its own box (`.palette-trigger-keys`, AppShell.tsx) that takes no room of its own (width 0, flex 1)
+  and fills what the bar leaves; the field's minimum is its icon and its whole text. When the bar is
+  short, the hint gives way first, whole or not at all, by the chips' own mechanism (it wraps past an
+  empty first item onto a line pushed out of the clipped box); then the chips give way, as before.
+  The hint stays in the status line ("Ctrl K Commands") and in the field's `aria-keyshortcuts` and
+  title. Below 1280 px the box is `display: contents` and nothing changed.
+
+Measured on the stack with six companies (palette text needed/shown, chips on the bar's line):
+
+| width | English | Arabic |
+|---|---|---|
+| 1280 | 230/230, 3 chips, no hint | 190/190, 3 chips, no hint |
+| 1366 | 230/230, 4 chips, no hint | 190/190, 4 chips, no hint |
+| 1600 | 230/230, 5 chips, no hint | 190/190, 5 chips, no hint |
+| 1920 | 230/230, 5 chips, hint | 190/190, 5 chips, hint |
+
+The page never scrolls sideways and the field's own box is never cut (scrollWidth = clientWidth).
+
+Runs (private stack `b-p00-foundation`, 2,000 users, `ERP_SEED_WORKER_USERS=2`, generated users only):
+`switch-company --health` failed before the fix exactly as the integrator saw and passed after it
+(pointer: one click); Playwright design, tenancy and shell specs with 2 workers on a fresh stack: 79
+passed, 2 failed (below); then `--task built --health`: 28 of 28 verified (also 28 of 28 on the stack
+before it was recreated); web unit tests 881 passed; the source, allowlist and client-state gates (41
+tests, through verify-slot) passed; palette and tenancy plant self-tests all caught.
+
+The 2 failures of that subset run are `shell.spec.ts` "every shell screen and dialog meets the
+accessibility basics" (en, ar): on a fresh stack the Full export screen has no export yet, so it shows
+no table row. In the whole suite `importexport.spec.ts` makes the first export long before
+`shell.spec.ts` starts (files are handed out in order), so it passes there, as in the round's
+two-worker runs; it is an order dependency the two-worker suite still has, noted for the critic. The
+fix does not touch it.
+
+Processor time this fix adds: none measurable (CSS and one wrapper element).
+
 ## Processor time this round adds
 
 - Two e2e workers: Chromium and the app serve two sessions at once; the stage's processor time is
