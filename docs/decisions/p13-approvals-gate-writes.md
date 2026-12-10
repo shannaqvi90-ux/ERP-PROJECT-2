@@ -254,3 +254,11 @@ written before p13's screens were on the integration branch:
 The 400 drafts per gate workspace are one EF insert per tenant (under a second). Registering kinds as a catalogue adds 7 product keys.
 The recall change is a comparison. The approvals attack took about the same wall time as round 2 (7 m 40 s here against 5 m in round 2,
 at a higher load of 14 to 21 from other runs); its own write phase now runs the submission, decision and recall handlers to the end.
+
+### Round 3 targeted runs at 9086adb3 (after the 2026-12-10 WSL stop; Debug build, through verify-slot.sh)
+
+- `G1ApprovalsAttackTests`: 1 of 1 passed, 6 m 20 s wall, 760 s user + 189 s system, load about 4.
+- `G1HttpIsolationTests` as `./erp verify` runs it (four shares in separate processes with `ERP_GATE_SHARD_DIR`, then the
+  judge): every share and the judge passed. Shares 2, 0, 1, 3 took 2,936 s, 4,164 s, 4,394 s and 5,752 s wall
+  (user + system 4,726 s, 6,295 s, 7,535 s, 6,816 s; peak 3.4 to 4.7 GB each); judge 16 s. 96 m wall in all, load 2 to 23
+  (other builders working). Release-build processor time in an alone verify is not measured here.
