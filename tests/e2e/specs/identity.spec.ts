@@ -145,6 +145,8 @@ test.describe("users, roles and permissions", () => {
     await freshStart(other, "en");
     await signIn(other, email, "Keeper-Pass-2026");
     await other.locator('nav a[href="/identity/roles"]').first().click();
+    // Found by its name: the list draws the rows in view, and both workers' roles are listed (round 27).
+    await other.locator('main input[type="search"]').fill(`Viewers ${tag}`);
     await other.locator("table tbody tr", { hasText: `Viewers ${tag}` }).click();
     await expect(other.getByRole("button", { name: "Save" })).toBeVisible();
     await expect(other.getByRole("button", { name: "Copy role" })).toBeVisible();
