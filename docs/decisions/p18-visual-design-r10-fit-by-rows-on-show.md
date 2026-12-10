@@ -1,0 +1,85 @@
+# p18 r10: list columns fit the rows on show; several values are counted, never cut
+
+Date: 2026-12-10. Piece: p18-visual-design, round 10 (serial-30).
+
+## Problem
+
+- Critic r9 (biggest gap): at 1366x900 in English the users list laid its columns out 16px wider
+  than its frame (1160 in 1144), so it scrolled sideways and the frame cut a long Roles cell
+  ("Staff, Company manager (ALN-DXB), Read-only (ALN-FZ") with no ellipsis. It fitted at 1366x768
+  and in Arabic, so the fit depended on the rows on show. Odoo's users list fits at 1366.
+- p17 r3's integration failed on design.spec.ts:321: /audit/log at 1366px scrolled sideways while
+  its Fields column kept 520px and the rows the check reads needed 362px, when long audit rows
+  written by other specs were present.
+
+## What we found
+
+Measured on a builder stack seeded as the verify stack (2,000 generated users) at 1366x900:
+
+1. The users list's values really need more than the frame: name 157, e-mail 287, language 102,
+   status 81, last sign-in 146 and roles 360px, with the 29px check box: 1,162 to 1,169px against
+   1,144px. The one wide value is a list of roles. The list scrolled 13 to 25px sideways.
+2. The column fit took the frame's inner width before the vertical scroll bar appeared (no resize
+   fires for it), so the columns were fitted to 1,159px. The critic's guess was right.
+3. A value's need was kept for every row drawn, the ten drawn below the frame included; a long row
+   out of sight held room the list then scrolled sideways for (the audit log's Fields).
+4. Cutting free text to avoid the scroll is not allowed by our own bar: design.spec.ts requires
+   every value of 40rem or less in the first 25 rows to be whole (`a column must be as wide as its
+   widest value`), and lets a list scroll only when its headers and values are wider than the frame.
+   A first try that cut the longest free text with an ellipsis broke that check on the audit log and
+   the users list, so it was dropped (rule 9: the check is not loosened).
+
+## Decisions
+
+1. **A cell of several values is counted, never cut (`kernel/lists/ValueList.tsx`).** The users
+   list's Roles cell shows the roles that fit whole, in order, then "+N"; the cell's title and the
+   count's spoken label name every role; the other roles stay in the cell for paper (print shows all,
+   wrapped) and for copying. It tells the list two needs: every value whole (`data-need`, taken while
+   the frame has room) and its first value with the count (`data-need-least`, kept when the frame is
+   short). So the users list fits its frame in both languages at 1366x900, 1366x768 and 1280x900 with
+   nothing cut. Widths are measured on a canvas in the cell's own font, in the render's task
+   (kernel/overflowTitles `textWidth`, now exported); nothing is cached (the values are tenant data).
+   Why not chips with a flex wrap: hidden chips need the same count to be visible, and a count needs
+   measuring anyway.
+2. **The frame's inner width is read again on every measure** (the scroll bar's room is taken from
+   the columns), not only on a resize.
+3. **The need kept when the frame is short is the rows on show and the next three** (one turn of the
+   mouse wheel), not every row drawn; the need of every row drawn is still what a column takes while
+   the frame has room. A value longer than 40rem is cut whatever the width, so it never asks to be
+   kept whole. **New rows ask afresh**: a new search, filter or sort clears the values' needs (the
+   headers' stay), so a column gives back room the rows it showed before needed.
+4. **The remaining browser drop-downs are the product's own** (SearchSelect): the list filter's
+   Condition, the user form's company, role and "Starts work in", the branch line's Emirate. A web
+   unit test (`kernel/forms/nativeSelects.test.ts`) now fails on any new `<select>` in a screen; the
+   import mapping's two (p14-import-export, driven by the import-5000 task) are reviewed there and
+   routed to p14. The hidden select inside SearchSelect now sits at the field's start: at its end
+   the browser's 14px minimum stuck out of a narrow field.
+5. **Ctrl K names users in the screen's language** (Arabic name on Arabic screens, as the users list),
+   so every action on a user reads in Arabic too. Arabic labels no longer join a name with a tatweel
+   ("اتصال هاتفي: {name}", "إضافة سعر صرف: {name}", and the passkey dialog titles).
+6. **Focus stays where an action put it.** A dialog (the palette) gives the focus back on closing only
+   when it was lost; a record opened from Ctrl K keeps its first field. "Add a rate for US Dollar"
+   opens the new rate with the currency chosen and the focus in the rate.
+
+## Gates made stricter
+
+- design.spec.ts: the users list fits its frame (no sideways scroll, nothing cut, counted roles titled
+  with every role) at 1366x900, 1366x768 and 1280x900, in English and Arabic, also after two pages
+  down; Ctrl K's Arabic user names; focus in the rate after Add a rate; no browser drop-down in the
+  list filter, the user form or the branch line (+9 e2e tests).
+- Web unit tests: ValueList (4), the users fit at 1366 (columnFit), Arabic names in Ctrl K (2), no
+  native select (2), and gate backlog row 23: every home figure that asks for attention names an
+  act permission of its own module that is not a read permission (catches plant P2c).
+
+## Processor time
+
+Client-side only, no endpoint, table or job: +9 e2e tests (about 60 to 90 s of browser time) and
++9 web unit tests (under 2 s). No dependency added.
+
+## Not done here
+
+- The audit log (p07) still scrolls sideways at 1366/1440 when its Fields and Changes values are
+  wide: those values are long free text of 40rem or less that our bar keeps whole. Its Fields value
+  is a list of field names: rendering it with ValueList would let it fit; routed to p07-audit, who
+  owns AuditLogPage.
+- The import mapping's two native selects (p14-import-export).

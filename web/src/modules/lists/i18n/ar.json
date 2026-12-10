@@ -137,6 +137,6 @@
   "lists.column.wider": "توسيع هذا العمود",
   "lists.column.narrower": "تضييق هذا العمود",
   "lists.column.resetWidth": "إعادة عرض هذا العمود",
-  "lists.values.more": "+{count, plural, zero {#} one {#} two {#} few {#} many {#} other {#}}",
+  "lists.values.more": "{count, plural, zero {لا أخرى} one {+# آخر} two {+# آخران} few {+# أخرى} many {+# أخرى} other {+# أخرى}}",
   "lists.values.moreLabel": "و{count, plural, zero {لا شيء آخر} one {واحد آخر} two {اثنان آخران} few {# أخرى} many {# أخرى} other {# أخرى}}: {values}"
 }

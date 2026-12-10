@@ -77,9 +77,11 @@ describe("a list cell of several values (a user's roles)", () => {
   });
 
   it("counts in Arabic with the Arabic separator and an Arabic label", async () => {
-    view = await cell(250, "ar");
+    // "+1 آخر" is wider than "+1": 290px holds the first two roles and the Arabic count.
+    view = await cell(290, "ar");
     const box = view.container.querySelector<HTMLElement>(".list-values")!;
     expect(box.querySelector(".list-values-text")!.firstChild!.textContent).toBe("Staff، Company manager (ALN-DXB)");
+    expect(box.querySelector(".list-values-more")!.textContent).toMatch(/^\+1 آخر$/);
     expect(box.querySelector(".list-values-more")!.getAttribute("aria-label")).toMatch(/^و.*: Read-only \(ALN-FZE\)$/);
     expect(box.title).toBe(roles.join("، "));
   });
