@@ -70,5 +70,14 @@
   "notification.approvals.recalled.title": "Request called back",
   "notification.approvals.recalled.body": "\"{0}\" no longer waits for you: the person who sent it called it back.",
   "notification.approvals.delegated.title": "Approval needed (stand-in)",
-  "notification.approvals.delegated.body": "\"{0}\" waits for a colleague who handed their approvals to you."
+  "notification.approvals.delegated.body": "\"{0}\" waits for a colleague who handed their approvals to you.",
+  "approvals.export.rules": "Approval rules",
+  "approvals.export.ruleSteps": "Steps of approval rules",
+  "approvals.export.ruleApprovers": "Approvers of rule steps",
+  "approvals.export.requests": "Approval requests",
+  "approvals.export.requestSteps": "Steps of approval requests",
+  "approvals.export.requestTasks": "Approvals asked of people",
+  "approvals.export.requestEvents": "History of approval requests",
+  "approvals.export.delegations": "Stand-ins",
+  "approvals.export.demoRequests": "Demo purchase requests"
 }

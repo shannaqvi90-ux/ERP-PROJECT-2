@@ -43,6 +43,11 @@ public sealed class NotificationsModule : ErpModule
         module.AuditedRecord(new AuditRecordType("notifications.notifications", "notifications.record.notification", NotificationsPermissions.InboxRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.preferences", "notifications.record.preference", NotificationsPermissions.PreferencesRead, null));
         module.AuditedRecord(new AuditRecordType("notifications.mails", "notifications.record.mail", NotificationsPermissions.MailInspect, "/notifications/mail/{id}"));
+        // The full tenant export (p14). A sent e-mail is exported without its text: an invitation's or a password reset's text
+        // carries a one-time sign-in link, which must never leave the service; who was sent which kind of message, when and how stays.
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NotificationsDbContext, Notification>("notifications.notifications", "notifications.export.notifications"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NotificationsDbContext, NotificationPreference>("notifications.preferences", "notifications.export.preferences"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<NotificationsDbContext, Mail>("notifications.mails", "notifications.export.mails", nameof(Mail.Body)));
         module.List(MailList.Create());
         module.ListRows(MailList.Key, async (services, request, http, cancellationToken) =>
             (await MailEndpoints.PageAsync(services.GetRequiredService<NotificationsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));

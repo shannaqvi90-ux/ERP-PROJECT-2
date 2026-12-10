@@ -70,5 +70,14 @@
   "notification.approvals.recalled.title": "سُحب الطلب",
   "notification.approvals.recalled.body": "«{0}» لم يعد بانتظارك: سحبه من أرسله.",
   "notification.approvals.delegated.title": "مطلوب موافقة (بدلاً عن زميل)",
-  "notification.approvals.delegated.body": "«{0}» بانتظار زميل سلّمك موافقاته."
+  "notification.approvals.delegated.body": "«{0}» بانتظار زميل سلّمك موافقاته.",
+  "approvals.export.rules": "قواعد الموافقة",
+  "approvals.export.ruleSteps": "خطوات قواعد الموافقة",
+  "approvals.export.ruleApprovers": "معتمدو خطوات القواعد",
+  "approvals.export.requests": "طلبات الموافقة",
+  "approvals.export.requestSteps": "خطوات طلبات الموافقة",
+  "approvals.export.requestTasks": "الموافقات المطلوبة من الأشخاص",
+  "approvals.export.requestEvents": "سجل طلبات الموافقة",
+  "approvals.export.delegations": "البدلاء",
+  "approvals.export.demoRequests": "طلبات شراء تجريبية"
 }

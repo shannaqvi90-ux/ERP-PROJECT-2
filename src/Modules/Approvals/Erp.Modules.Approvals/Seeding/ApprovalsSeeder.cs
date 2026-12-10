@@ -123,20 +123,29 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
     /// </summary>
     private async Task InsertGateDraftsAsync(TenantSeedContext context, UserSummary mariam, UserSummary fatima, CancellationToken cancellationToken)
     {
-        // Ids from a moment before this seeding: they sort before the hand-made records and the history below, made now.
+        // Ids from a moment before this seeding: they sort before the hand-made records and the history below, made now. Each draft was
+        // written a minute apart, before the history began, so a list newest first shows the hand-made records and the history first
+        // and every row has a time of its own (the list gates read a window of the newest rows by that time).
         var first = DateTimeOffset.UtcNow.AddHours(-1);
-        for (var i = 0; i < GateDrafts; i++)
+        var written = DateTimeOffset.UtcNow - TimeSpan.FromDays(HistoryDays + 1) - TimeSpan.FromMinutes(GateDrafts);
+        IEnumerable<object?[]> Rows() => Enumerable.Range(0, GateDrafts).Select(i =>
         {
-            db.DemoRequests.Add(new DemoRequest
+            var total = Aed(Limit + 100m + i * 10m);
+            var at = written + TimeSpan.FromMinutes(i);
+            return new object?[]
             {
-                Id = Guid.CreateVersion7(first.AddMilliseconds(i)),
-                Title = context.Mark($"{Items[i % Items.Length]} {i + 1}"),
-                Total = Aed(Limit + 100m + i * 10m),
-                Status = DemoStatuses.Draft,
-                RequestedBy = i % 2 == 0 ? mariam.Id : fatima.Id,
-            });
-        }
-        await db.SaveChangesAsync(cancellationToken);
+                Guid.CreateVersion7(first.AddMilliseconds(i)), context.Tenant.Id, context.Mark($"{Items[i % Items.Length]} {i + 1}"), null,
+                total.Amount, total.Currency, total.ExchangeRate, total.BaseAmount, total.BaseCurrency, total.IsStated,
+                DemoStatuses.Draft, i % 2 == 0 ? mariam.Id : fatima.Id, at, at,
+            };
+        });
+        await BulkInsert.InsertAsync(session, ApprovalsDbContext.SchemaName, "demo_requests",
+        [
+            new("id", NpgsqlDbType.Uuid), new("tenant_id", NpgsqlDbType.Uuid), new("title", NpgsqlDbType.Varchar), new("note", NpgsqlDbType.Varchar),
+            new("total_amount", NpgsqlDbType.Numeric), new("total_currency", NpgsqlDbType.Char), new("total_exchange_rate", NpgsqlDbType.Numeric), new("total_base_amount", NpgsqlDbType.Numeric),
+            new("total_base_currency", NpgsqlDbType.Char), new("total_stated", NpgsqlDbType.Boolean), new("status", NpgsqlDbType.Varchar), new("requested_by", NpgsqlDbType.Uuid),
+            new("created_at", NpgsqlDbType.TimestampTz), new("updated_at", NpgsqlDbType.TimestampTz),
+        ], Rows(), cancellationToken);
     }
 
     /// <summary>A few records by hand: drafts, an approved one, a rejected one and two waiting (one for each of the two administrators).</summary>

@@ -209,6 +209,33 @@ understand documented record references and actions on another person's record (
    asserted 409 for a second recall; it now asserts the stricter set: 200 with status recalled, the history's length and the approver's
    recall notifications unchanged, the record still a draft, the colleague still refused, and 409 for recalling an approved request.
 
+4. **`POST /api/approvals/requests` 400 `approvalsNoApprover`, now and then (run 3; runs 2 and 4 passed).** A rule the gate's own
+   writes create takes the documented example of each field and, for `priority`, the range's lowest value, 1, so it went before the
+   workspace's rule (10). Its step names the first role and the first person of the workspace in id order; in a gate workspace those
+   are often the Read-only role (roles are made in the same millisecond, so their order is random) and a generated inactive person,
+   so nobody can approve and every submission is refused (the product's rule: a step nobody may decide cannot start). Change:
+   `priority` documents its default, `ApiExample("100")` (the server and the form both use 100 when it is left out), so a rule made
+   from the documented example goes after the workspace's own rules, as a new rule does in the product. The schema already accepts
+   the text form (`type: [integer, string]` with its pattern). Run 5 passed; the decision on a request the Arabic administrator sent
+   is made under the workspace's rule (any other administrator).
+
+### Screens and p18's design checks (merged in this round)
+
+The full Playwright suite against this branch's stack (b-p13-approvals, port 21300) first failed 12 tests, all p18 design rules
+written before p13's screens were on the integration branch:
+
+- The bell's unread count sat 2 px outside the button (clipped-control check): it now sits inside the button's own corner.
+- Typed data on Arabic screens (record titles, rule and step names, comments, people's names) is isolated in `bdi`, the element for
+  text of unknown direction; the English-words check treats `bdi` as data.
+- The home figure "Waiting for my approval" leads to the inbox, whose table is now a `role="grid"` (it already moves by Up and Down).
+- The request and sent e-mail panels show their values in read-only fields (the e-mail's text in a read-only box that keeps its
+  lines), as the product's other read-only records do; the print check Tabs through an open record's fields.
+- Notification settings rendered a second `main` inside the shell's: it is a `section`.
+- Top bar: the bell is one more control in the module context. At 1366 px in Arabic the palette field cut its text (189 px needed,
+  160 px left), and at phone width the working company's label shrank to 6 px. styles.css: above 960 px the palette field keeps
+  room for its whole text (`min-width: max-content`), so the context gives way first (its one-click company chips wrap out of sight,
+  as tenancy.css intends); at phone width the workspace name (also on the status line) takes at most 60 px, and the bell 28 px.
+
 ### Missing in p00's machinery (described, not written here)
 
 - A reference documented on an array of ids (`roleIds`, `userIds`, `ids`) is not read: `[ApiRecordReference("identity.roles")]` on an

@@ -49,6 +49,17 @@ public sealed class ApprovalsModule : ErpModule
         module.Menu(new MenuEntry("approvals.rules", "approvals.menu.rules", "/approvals/rules", ApprovalsPermissions.RulesRead, Order: 862, Group: "settings"));
         module.Menu(new MenuEntry("approvals.delegations", "approvals.menu.delegations", "/approvals/delegations", ApprovalsPermissions.DelegationsRead, Order: 863, Group: "settings"));
         // Record history (p07): every table carrying the audit trigger is a kind of audited record.
+        // The full tenant export (p14): every table of the module, in its own columns; a demo request's amount with its currency,
+        // rate and base amount (ApprovalsExport.DemoRequests).
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, ApprovalRule>("approvals.rules", "approvals.export.rules"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, RuleStep>("approvals.rule_steps", "approvals.export.ruleSteps"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, RuleApprover>("approvals.rule_approvers", "approvals.export.ruleApprovers"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, ApprovalRequest>("approvals.requests", "approvals.export.requests"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, RequestStep>("approvals.request_steps", "approvals.export.requestSteps"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, RequestTask>("approvals.request_tasks", "approvals.export.requestTasks"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, RequestEvent>("approvals.request_events", "approvals.export.requestEvents"));
+        module.ExportRecord(Erp.Kernel.ImportExport.ExportEntities.For<ApprovalsDbContext, ApprovalDelegation>("approvals.delegations", "approvals.export.delegations"));
+        module.ExportRecord(ApprovalsExport.DemoRequests);
         module.AuditedRecord(new AuditRecordType("approvals.rules", "approvals.record.rule", ApprovalsPermissions.RulesRead, "/approvals/rules/{id}"));
         module.AuditedRecord(new AuditRecordType("approvals.rule_steps", "approvals.record.ruleStep", ApprovalsPermissions.RulesRead, null));
         module.AuditedRecord(new AuditRecordType("approvals.rule_approvers", "approvals.record.ruleApprover", ApprovalsPermissions.RulesRead, null));
@@ -554,5 +565,35 @@ internal sealed class ApprovalsDbContextDesignFactory : IDesignTimeDbContextFact
         var options = new DbContextOptionsBuilder<ApprovalsDbContext>();
         DataRegistration.ConfigureNpgsql(options, "Host=localhost;Database=design", ApprovalsDbContext.SchemaName);
         return new ApprovalsDbContext(options.Options);
+    }
+}
+
+/// <summary>The demo purchase requests' part of the full tenant export (p14): the amount as stored, with its currency, the rate used and
+/// the base-currency amount (CLAUDE.md rule 2), which the generic entity export leaves out (a money value is not a plain column).</summary>
+internal static class ApprovalsExport
+{
+    public static readonly IReadOnlyList<string> Columns =
+        ["id", "title", "note", "totalAmount", "totalCurrency", "totalExchangeRate", "totalBaseAmount", "totalBaseCurrency", "totalStated", "status", "requestedBy", "createdAt", "createdBy", "updatedAt", "updatedBy"];
+
+    public static Erp.Kernel.ImportExport.ExportRecordType DemoRequests { get; } = new("approvals.demo_requests", "approvals.export.demoRequests", Columns, RowsAsync);
+
+    private static async IAsyncEnumerable<Erp.Kernel.ImportExport.ExportRecord> RowsAsync(IServiceProvider services, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        var db = services.GetRequiredService<ApprovalsDbContext>();
+        var last = Guid.Empty;
+        while (true)
+        {
+            var page = await db.DemoRequests.AsNoTracking().Where(d => d.Id.CompareTo(last) > 0).OrderBy(d => d.Id).Take(1000).ToListAsync(cancellationToken);
+            if (page.Count == 0)
+            {
+                yield break;
+            }
+            foreach (var d in page)
+            {
+                yield return new Erp.Kernel.ImportExport.ExportRecord(d.Id,
+                    [d.Id, d.Title, d.Note, d.Total.Amount, d.Total.Currency, d.Total.ExchangeRate, d.Total.BaseAmount, d.Total.BaseCurrency, d.Total.IsStated, d.Status, d.RequestedBy, d.CreatedAt, d.CreatedBy, d.UpdatedAt, d.UpdatedBy]);
+            }
+            last = page[^1].Id;
+        }
     }
 }
