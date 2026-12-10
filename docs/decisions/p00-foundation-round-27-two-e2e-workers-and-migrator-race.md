@@ -137,6 +137,21 @@ maximum moves) are those trials; the "before" is the r26 critic's alone verify (
 switch back is `ERP_E2E_WORKERS=1 ./erp verify` (the same specs, one worker, first set of people only),
 and the failing test's cause is to be found, not retried.
 
+**The two alone trials (integrator, merge 9b9c9347, 2026-12-10).** Both `ERP_VERIFY_ALONE=1 ./erp verify`
+runs passed every test with two e2e workers (Playwright: 211 passed in 8.6 minutes each time); the only
+ratchet failure in each was verify.cpuSeconds. Other work on the machine beside the verify was about
+53 % of its processor time in both runs (peak load 32 and 34 on 32 threads), so the walls are not quiet ones.
+
+| Run | E2E workers | Verify wall | Verify processor time | dotnet | web | e2e stage | Playwright wall |
+|---|---|---|---|---|---|---|---|
+| r26 critic's verify (before) | 1 | 6,906 s | 30,678 s | | | 1,042 s | 16.1 min |
+| integrator alone run 1 | 2 | 6,557 s | 31,766 s | 27,364 s | 3,233 s | 1,063 s | 8.6 min |
+| integrator alone run 2 | 2 | 6,883 s | 34,536 s | 29,808 s | 3,559 s | 1,063 s | 8.6 min |
+
+The e2e stage's processor time stays where it was (1,063 s against 1,042 s); the rise in the total is
+the dotnet stage's, which varies by about 2,500 s between these two runs of the same tree. The
+maximum went to 31,800 s (the lower run, under #68 and #54).
+
 ## 3. The migrator's intermittent 'model must be finalized' failure
 
 p10's first integration verify: both `TenantExportFailureTests` failed in
