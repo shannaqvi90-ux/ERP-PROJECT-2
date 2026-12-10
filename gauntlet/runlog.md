@@ -217,3 +217,7 @@ live in `ledger.md`; this file only explains the run around them.
 - p00 r27 integrated (9b9c9347, two-worker e2e 8.6 min, maximum 31,300 to 31,800 after two alone runs). The lead then stopped serial-30 at the start of p03's integration (merge aborted, lock released, nothing pushed) to apply #83 (1) to the remaining merges through integNote, and resumed the same run.
 - Workflow (lead): args.pipeline (integrate each piece as soon as its build is done, one at a time, integrateAfter for order) and args.buildOnly (build a round early for the next run's builtHead). Default behaviour unchanged.
 - p00 r28 build-only run started early for serial-31: dotnet groups for 32 threads, and processor time measured from the verify's own processes and containers so other work cannot move it (preparing a merge-queue trial the owner has not approved yet). Targeted checks only; no alone slot.
+
+## 2026-12-10T19:00Z · lead · third Claude app auto-update stop; serial-30 resumed by the watchdog
+- The Claude desktop app updated itself again (now 19.9903.0.0); WSL went down at about 22:15 local, 55 minutes into p03 r16's second alone verify (after its integration fixer). The night watchdog restarted the lead at 23:00 local.
+- p03's unpushed merge 80498ce5 is kept as refs/keep/p03-identity-r16-merge-20261210; the branch was reset to origin, the lock released and the stacks removed. needs-human #84 records the owner's option (a) for p00 r28's layout. serial-30 resumes from the same run; p03's integration runs again.
