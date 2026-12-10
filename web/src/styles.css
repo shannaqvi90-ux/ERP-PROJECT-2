@@ -535,6 +535,17 @@ input[aria-invalid="true"] {
   box-shadow: var(--glow-soft);
 }
 
+/* Where the bar has room for it, the palette field shows its whole text; the one-click company chips
+   (tenancy.css) give way first, onto the line the bar hides. With six companies the field read
+   "البحث في..." in Arabic and "Search scr..." in English at 1366px (round 27: an end-to-end spec
+   that adds a company ran before the design spec's check). Below 1280px the field keeps its 200px
+   minimum and cuts its text with an ellipsis. */
+@media (min-width: 1280px) {
+  .palette-trigger {
+    min-width: min-content;
+  }
+}
+
 .palette-trigger:hover {
   background: var(--hover);
   box-shadow: var(--glow);
