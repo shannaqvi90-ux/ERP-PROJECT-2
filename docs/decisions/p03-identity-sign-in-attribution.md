@@ -106,3 +106,27 @@ right to left, with the focus in the new-password field. Covered by:
 
 The migration adds no measurable cost. The function does the same reads and at most as many
 writes as before.
+
+## Integration fix (round 16): the status cell on A4 paper
+
+The first alone verify of this round's merge (integrator, slot taken 2026-12-10T15:16:28Z;
+dotnet 27,626.5 s, web 3,230.1 s, e2e 682.4 s of processor time, about 31,539 s in all, load 2 to
+28) failed one test: `print-paper.spec.ts:297` in Arabic, `cut (67 > 64): list-cell type-boolean
+"غير نشط"`. This round makes the users list's e-mail column wide (share 2.2, not 1.4), and on
+paper the columns share the A4 width by their shares alone (kernel `lists.css` @media print), so
+the Status column dropped to 64 px. The status cell (`.id-status`, the users screen's own
+renderer) was `nowrap` so its badges stay whole at the list's edge on screen, which opted it out
+of the kernel's paper rule that a long value wraps; the Arabic "inactive" badge needs 67 px.
+
+Fix, in identity's own CSS: on paper (`@media print`) the status cell wraps, badges one under the
+other and a badge's words inside it, each word whole. The screen is unchanged, the e-mail column
+stays wide, and the kernel's print shares are not touched (other lists' printouts stay as they
+are). Rejected: narrowing a wide column on paper (kernel machinery, changes every list with a wide
+column) and a fixed paper minimum for boolean columns (labels are module-specific; the status
+cell can hold two badges).
+
+Proof on a fresh stack (b-p03-identity, 2,000 users, 2 worker sets): the Arabic users list at the
+A4 width under print media gives the inactive row's cell 64/64 with the fix (two lines, 44 px
+high) and 67/64 with the old `nowrap` rule put back by a style tag (the failure exactly).
+`print-paper.spec.ts` 11 of 11, `identity.spec.ts` + `sign-in.spec.ts` + `print-paper.spec.ts`
+36 of 36, web unit tests 883 of 883. Processor time added: none measurable (CSS only).
