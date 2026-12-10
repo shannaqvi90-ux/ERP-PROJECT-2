@@ -914,3 +914,26 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+@media screen {
+  .list-values-rest {
+    display: none;
+  }
+}
+
+/* On paper a cell of several values lists them all and wraps, as other long values do. */
+@media print {
+  .list-values {
+    display: inline;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .list-values-text {
+    overflow: visible;
+  }
+
+  .list-values-more {
+    display: none;
+  }
+}

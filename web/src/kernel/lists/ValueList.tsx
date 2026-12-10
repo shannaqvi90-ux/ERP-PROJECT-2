@@ -53,7 +53,11 @@ export function ValueList({ values, separator }: { values: readonly string[]; se
   const everything = values.join(separator);
   return (
     <span ref={box} className="list-values" dir="auto" title={hidden > 0 ? everything : undefined} data-need={fit?.need} data-need-least={fit?.least}>
-      <span className="list-values-text">{values.slice(0, shown).join(separator)}</span>
+      <span className="list-values-text">
+        {values.slice(0, shown).join(separator)}
+        {/* The others are in the cell too, shown on paper (and copied with the row), not on screen. */}
+        {hidden > 0 && <span className="list-values-rest">{separator + values.slice(shown).join(separator)}</span>}
+      </span>
       {hidden > 0 && (
         <span className="list-values-more" role="img" aria-label={t("lists.values.moreLabel", { count: hidden, values: values.slice(shown).join(separator) })}>
           {t("lists.values.more", { count: hidden })}

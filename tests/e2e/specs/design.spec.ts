@@ -652,5 +652,102 @@ test.describe("design system", () => {
       await expect(page.locator(".home-first-item")).toHaveCount(waiting);
     }
   });
+
+  // Critic p18 round 9: at 1366x900 in English the users list was laid out 16px wider than its frame (the
+  // width of the vertical scroll bar) and the frame cut a long Roles cell with no ellipsis, while it fitted at
+  // 1366x768 and in Arabic: the fit depended on the rows on show. The list fits its frame whatever rows are
+  // on show: a user's roles show the roles that fit whole and count the others, titled with every role.
+  for (const language of ["en", "ar"] as const) {
+    for (const [width, height] of [[1366, 900], [1366, 768], [1280, 900]] as const) {
+      test(`the users list fits its frame at ${width}x${height} in ${language}: no sideways scroll, nothing cut, roles whole or counted`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await freshStart(page, language);
+        await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+        await page.locator('nav a[href="/identity/users"]').first().click();
+        const rows = page.locator("table[role=grid] tbody tr.list-row");
+        await expect(rows.nth(10)).toBeVisible();
+        await page.waitForTimeout(1500);
+        const report = await measureGrid(page);
+        expect(report.cut, `cut cells in the users list at ${width}x${height}`).toEqual([]);
+        expect(report.scroll || report.outside, `the users list scrolls sideways at ${width}x${height} (its last column is ${report.lastColumn})`).toBe(false);
+        // Scrolled down a screenful the rows on show change, and the list still fits.
+        await page.locator("table[role=grid]").focus();
+        await page.keyboard.press("PageDown");
+        await page.keyboard.press("PageDown");
+        await page.waitForTimeout(800);
+        const below = await measureGrid(page);
+        expect(below.scroll || below.outside, `the users list scrolls sideways after two pages down at ${width}x${height}`).toBe(false);
+        const counted = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>(".list-values")]
+            .filter((v) => v.querySelector(".list-values-more"))
+            .map((v) => ({ shown: v.querySelector(".list-values-text")!.firstChild?.textContent ?? "", title: v.title, label: v.querySelector(".list-values-more")!.getAttribute("aria-label") ?? "" })),
+        );
+        for (const c of counted) {
+          expect(c.title.startsWith(c.shown), `a counted roles cell is titled with every role: "${c.shown}" / "${c.title}"`).toBe(true);
+          expect(c.title.length).toBeGreaterThan(c.shown.length);
+          expect(c.label.length, "the count names the roles it stands for").toBeGreaterThan(3);
+        }
+      });
+    }
+  }
+
+  // Critic p18 round 9: Ctrl K named users in English on Arabic screens, and every action on them with it.
+  test("Ctrl K names a user in Arabic on Arabic screens, as the users list does", async ({ page }) => {
+    await freshStart(page, "ar");
+    await signIn(page, users.adminArabic);
+    await expect(page.locator("nav").first()).toBeVisible();
+    const reply = await page.request.get("/api/identity/users?take=200");
+    expect(reply.ok()).toBe(true);
+    const named = ((await reply.json()) as { items: { email: string; displayName: string; displayNameAr?: string | null }[] }).items.find((u) => u.displayNameAr && u.displayNameAr !== u.displayName);
+    expect(named, "a demo user with an Arabic name").toBeTruthy();
+    await page.keyboard.press("Control+K");
+    await page.getByRole("combobox").fill(named!.email);
+    const titles = page.locator(".palette [role=option] .palette-option-title");
+    await expect(titles.filter({ hasText: named!.displayNameAr! }).first()).toBeVisible();
+    expect(await titles.filter({ hasText: named!.displayName }).count(), "the English name is not the title").toBe(0);
+  });
+
+  // Critic p18 round 9: after "Add a rate for US Dollar" from Ctrl K the focus stayed on the page.
+  test("Add a rate from Ctrl K opens the new rate with the currency chosen and the focus in the rate", async ({ page }) => {
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    await expect(page.locator("nav").first()).toBeVisible();
+    await page.keyboard.press("Control+K");
+    await page.getByRole("combobox").fill("US Dollar");
+    const option = page.locator(".palette [role=option]", { has: page.locator(".palette-option-title", { hasText: "US Dollar" }) }).first();
+    await expect(option).toBeVisible();
+    await option.hover();
+    await page.keyboard.press("Tab");
+    await page.getByRole("combobox").fill("add a rate");
+    await expect(page.locator(".palette [role=option][aria-selected=true] .palette-option-title")).toHaveText("Add a rate for US Dollar");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".record-form")).toBeVisible();
+    await expect(page.locator('.record-form [data-field="rate"] input')).toBeFocused();
+    await page.keyboard.type("3.6725");
+    await expect(page.locator('.record-form [data-field="rate"] input')).toHaveValue(/3[.,]6725/);
+  });
+
+  // Critic p18 round 9: five browser drop-downs were left (the list filter's Condition, the user form's
+  // company and role and "Starts work in", the branch line's Emirate). Every one is the product's own.
+  test("no browser drop-down is left: the list filter's condition, a user's company roles and the branch line's emirate", async ({ page }) => {
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    const native = () => page.evaluate(() => [...document.querySelectorAll<HTMLSelectElement>("main select")].filter((s) => !s.classList.contains("search-select-native") && s.getBoundingClientRect().width > 2).map((s) => s.name || s.getAttribute("aria-label") || "select"));
+    await page.locator('nav a[href="/identity/users"]').first().click();
+    await expect(page.locator("table[role=grid] tbody tr.list-row").first()).toBeVisible();
+    await page.getByRole("button", { name: "Options for the column E-mail" }).click();
+    await page.getByRole("menuitem", { name: "Filter…" }).click();
+    await expect(page.locator(".list-filter")).toBeVisible();
+    expect(await native(), "the list filter").toEqual([]);
+    await expect(page.locator(".list-filter input[role=combobox]")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.locator("table[role=grid] tbody tr.list-row").first().click();
+    await expect(page.locator('select[name="companyRoleCompany"], select[name="defaultCompany"]').first()).toBeAttached();
+    expect(await native(), "the user form").toEqual([]);
+    await page.locator('nav a[href="/tenancy/companies"]').first().click();
+    await page.locator("table[role=grid] tbody tr.list-row").first().click();
+    await expect(page.locator('select[name="branchEmirate"]')).toBeAttached();
+    expect(await native(), "the company form's branch line").toEqual([]);
+  });
 });
 

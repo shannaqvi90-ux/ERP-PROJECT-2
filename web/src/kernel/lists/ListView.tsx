@@ -465,6 +465,16 @@ export function ListView(props: ListViewProps) {
   useLayoutEffect(() => {
     const table = tableRef.current;
     if (!table || printing()) return;
+    // The frame's inner width changes without a resize when its vertical scroll bar comes or goes
+    // (rows loaded, a search): the scroll bar's room is taken from the columns, so the columns are fitted
+    // to the width the rows really have (critic p18 round 9: the users list was laid out 16px wider
+    // than its frame at 1366x900, the width of the scroll bar).
+    const inner = gridRef.current?.clientWidth ?? 0;
+    if (inner > 0 && inner !== frameWidth) {
+      setFrameWidth(inner);
+      const outer = gridRef.current?.offsetWidth ?? 0;
+      if (outer > 0) setFrameChrome(outer - inner);
+    }
     const rem = rootFontPixels();
     const found: [string, number][] = [];
     for (const th of table.querySelectorAll<HTMLElement>("tr.list-header > th[data-column]")) {
@@ -494,11 +504,15 @@ export function ListView(props: ListViewProps) {
     const frame = gridRef.current?.getBoundingClientRect();
     for (const td of table.querySelectorAll<HTMLElement>("tr.list-row > td[data-fit]")) {
       const box = td.getBoundingClientRect();
-      const listed = td.querySelector<HTMLElement>("[data-need]");
+      const listed = td.querySelector<HTMLElement>(".list-values");
       let full: number;
       let least: number;
       if (listed) {
-        const chrome = box.width - listed.getBoundingClientRect().width;
+        // Measured once it has worked out what it needs (its own layout effect, then this one again).
+        if (!listed.dataset.need || !listed.dataset.needLeast) continue;
+        // The cell's own border and padding around the values.
+        const style = getComputedStyle(td);
+        const chrome = box.width - td.clientWidth + (Number.parseFloat(style.paddingInlineStart) || 0) + (Number.parseFloat(style.paddingInlineEnd) || 0);
         full = Math.ceil(Number(listed.dataset.need) + chrome + 1);
         least = Math.ceil(Number(listed.dataset.needLeast) + chrome + 1);
         if (!(full > box.width + 0.5) && !(least > box.width + 0.5)) continue;
