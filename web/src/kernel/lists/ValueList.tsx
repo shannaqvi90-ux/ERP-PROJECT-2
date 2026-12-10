@@ -16,7 +16,7 @@ import { textWidth } from "../overflowTitles";
  */
 export function ValueList({ values, separator }: { values: readonly string[]; separator: string }) {
   const { t } = useI18n();
-  const box = useRef<HTMLSpanElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<{ shown: number; need: number; least: number } | null>(null);
   useLayoutEffect(() => {
     const el = box.current;
@@ -52,7 +52,9 @@ export function ValueList({ values, separator }: { values: readonly string[]; se
   const hidden = values.length - shown;
   const everything = values.join(separator);
   return (
-    <span ref={box} className="list-values" dir="auto" title={hidden > 0 ? everything : undefined} data-need={fit?.need} data-need-least={fit?.least}>
+    // A div, not a span: the screen's overflow titles (kernel/overflowTitles) manage the titles of
+    // spans in a cell and took this one's own title away once it had been cut while laid out.
+    <div ref={box} className="list-values" dir="auto" title={hidden > 0 ? everything : undefined} data-need={fit?.need} data-need-least={fit?.least}>
       <span className="list-values-text">
         {values.slice(0, shown).join(separator)}
         {/* The others are in the cell too, shown on paper (and copied with the row), not on screen. */}
@@ -63,6 +65,6 @@ export function ValueList({ values, separator }: { values: readonly string[]; se
           {t("lists.values.more", { count: hidden })}
         </span>
       )}
-    </span>
+    </div>
   );
 }
