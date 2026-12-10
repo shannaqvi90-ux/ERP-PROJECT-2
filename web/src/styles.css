@@ -892,10 +892,10 @@ input[aria-invalid="true"] {
     display: none;
   }
 
-  /* The workspace's name is also on the status line; the working company beside it keeps room to be read. */
+  /* The workspace's name is on the status line: on a phone the bar keeps its room for the working company,
+     which must stay readable beside the module context's controls (the notification bell). */
   .workspace-name {
-    max-width: 60px;
-    padding-inline-end: 6px;
+    display: none;
   }
 
   .topbar-context {

@@ -234,7 +234,7 @@ written before p13's screens were on the integration branch:
 - Top bar: the bell is one more control in the module context. At 1366 px in Arabic the palette field cut its text (189 px needed,
   160 px left), and at phone width the working company's label shrank to 6 px. styles.css: above 960 px the palette field keeps
   room for its whole text (`min-width: max-content`), so the context gives way first (its one-click company chips wrap out of sight,
-  as tenancy.css intends); at phone width the workspace name (also on the status line) takes at most 60 px, and the bell 28 px.
+  as tenancy.css intends); at phone width the workspace name (also on the status line) is not shown in the bar, and the bell takes 28 px.
 
 ### Missing in p00's machinery (described, not written here)
 
