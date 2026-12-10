@@ -59,35 +59,39 @@ internal sealed class TenancyAccessSeeder(TenancyDbContext db, IUserDirectory us
         var domain = context.Tenant.EmailDomain;
         var first = companies[0];
         var last = companies[^1];
-        if (await UserAsync($"admin@{domain}") is { } admin)
+        // Every set of the named people (one per end-to-end worker on the verify stack, SeedPlan.WorkerUsers).
+        foreach (var set in context.Plan.PeopleSets)
         {
-            companies.ForEach(c => Grant(admin, c));
-            Start(admin, first, BranchesOf(first).FirstOrDefault());
-        }
-        if (await UserAsync($"admin.ar@{domain}") is { } adminArabic)
-        {
-            foreach (var company in companies)
+            if (await UserAsync($"{SeedPlan.PersonLocal("admin", set)}@{domain}") is { } admin)
             {
-                Grant(adminArabic, company, context.Plan.Profile == SeedProfile.Gate && company == last ? BranchesOf(company).Take(1).ToList() : null);
+                companies.ForEach(c => Grant(admin, c));
+                Start(admin, first, BranchesOf(first).FirstOrDefault());
             }
-            var startIn = context.Plan.Profile == SeedProfile.Gate ? last : first;
-            Start(adminArabic, startIn, BranchesOf(startIn).FirstOrDefault());
-        }
-        if (await UserAsync($"viewer@{domain}") is { } viewer)
-        {
-            var some = BranchesOf(first);
-            Grant(viewer, first, some.Count > 1 ? some.Take(some.Count - 1).ToList() : null);
-            Start(viewer, first, some.FirstOrDefault());
-        }
-        // The accountant holds roles per company (identity seeds them): she works in the first two
-        // companies, every branch, and starts in the first.
-        if (await UserAsync($"accountant@{domain}") is { } accountant)
-        {
-            foreach (var company in companies.Take(2))
+            if (await UserAsync($"{SeedPlan.PersonLocal("admin.ar", set)}@{domain}") is { } adminArabic)
             {
-                Grant(accountant, company);
+                foreach (var company in companies)
+                {
+                    Grant(adminArabic, company, context.Plan.Profile == SeedProfile.Gate && company == last ? BranchesOf(company).Take(1).ToList() : null);
+                }
+                var startIn = context.Plan.Profile == SeedProfile.Gate ? last : first;
+                Start(adminArabic, startIn, BranchesOf(startIn).FirstOrDefault());
             }
-            Start(accountant, first, BranchesOf(first).FirstOrDefault());
+            if (await UserAsync($"{SeedPlan.PersonLocal("viewer", set)}@{domain}") is { } viewer)
+            {
+                var some = BranchesOf(first);
+                Grant(viewer, first, some.Count > 1 ? some.Take(some.Count - 1).ToList() : null);
+                Start(viewer, first, some.FirstOrDefault());
+            }
+            // The accountant holds roles per company (identity seeds them): she works in the first two
+            // companies, every branch, and starts in the first.
+            if (await UserAsync($"{SeedPlan.PersonLocal("accountant", set)}@{domain}") is { } accountant)
+            {
+                foreach (var company in companies.Take(2))
+                {
+                    Grant(accountant, company);
+                }
+                Start(accountant, first, BranchesOf(first).FirstOrDefault());
+            }
         }
         await db.SaveChangesAsync(cancellationToken);
     }

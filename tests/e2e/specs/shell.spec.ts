@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { checkAccessibility, expectFocusRing } from "./a11y";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, signIn, users, seeded } from "./demo";
 
 const navigation = (page: Page, name = "Main navigation") => page.getByRole("navigation", { name });
 
@@ -217,8 +217,8 @@ test.describe("app shell", () => {
     await expect(page).toHaveURL(/\/identity\/users\/[0-9a-f-]{36}\?q=viewer%40alnoor\.example$/);
     // The list's own rows: the record panel holds tables of its own (the user's passkeys, round 9).
     await expect(page.locator("table.list-grid tbody tr")).toHaveCount(1);
-    await expect(page.locator("table.list-grid tbody tr").first()).toContainText(users.viewer);
-    await expect(page.getByRole("region", { name: "Details" })).toContainText(users.viewer);
+    await expect(page.locator("table.list-grid tbody tr").first()).toContainText(seeded.viewer);
+    await expect(page.getByRole("region", { name: "Details" })).toContainText(seeded.viewer);
   });
 
   test("the palette opens a role by its Arabic name, and a company and a branch by code (keyboard only)", async ({ page }) => {

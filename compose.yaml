@@ -41,6 +41,8 @@ services:
       ConnectionStrings__Worker: "Host=db;Username=erp_worker;Password=${ERP_DB_WORKER_PASSWORD:-erp-local-worker};Database=erp"
       Erp__Seed__Profile: ${ERP_SEED_PROFILE:-demo}
       Erp__Seed__Volume: ${ERP_SEED_VOLUME:-100000}
+      # Sets of the named demo people per tenant: one per end-to-end worker on the verify stack (./erp verify sets it).
+      Erp__Seed__WorkerUsers: ${ERP_SEED_WORKER_USERS:-1}
       Erp__Seed__DemoPassword: ${ERP_DEMO_PASSWORD:-Demo-Pass-2026}
       # The comparison dataset's users (gauntlet/compare/data); ./erp sets these from ERP_SEED_USERS_CSV.
       Erp__Seed__UsersCsv: ${ERP_SEED_USERS_CSV_IN_CONTAINER:-}

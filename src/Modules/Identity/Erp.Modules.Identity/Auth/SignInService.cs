@@ -27,9 +27,10 @@ internal abstract record SignInOutcome
     public sealed record ChooseWorkspace(IReadOnlyList<WorkspaceChoice> Workspaces) : SignInOutcome;
 
     /// <summary>The password was a one-time set-up code (or an administrator asked for a change):
-    /// a new password is needed before a session starts. <c>Language</c>: the person's own
-    /// language (en or ar), told only now that their password is proven, so the step that finishes
-    /// the sign-in is in it, right to left in Arabic, whatever language the browser asked for.</summary>
+    /// a new password is needed before a session starts. <c>Language</c>: the person's own language
+    /// (en or ar), so the step that finishes the first sign-in is already in it (critic p00 r25 and
+    /// r26: an Arabic owner on an English browser got this step in English, left to right). Told only
+    /// after the e-mail and password were verified, like the step itself.</summary>
     public sealed record PasswordChangeRequired(string Language) : SignInOutcome;
 
     /// <summary>The new password was refused (a validation code and its arguments).</summary>

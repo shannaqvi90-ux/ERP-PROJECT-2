@@ -26,6 +26,8 @@
 #   ERP_VERIFY_HTTP_PORT  web port of the stack verify starts   (default ERP_HTTP_PORT + 10)
 #   ERP_VERIFY_DB_PORT    db port of the stack verify starts    (default ERP_DB_PORT + 10)
 #   ERP_VERIFY_VOLUME     users seeded for the verify stack     (default 2000)
+#   ERP_E2E_WORKERS       Playwright workers of verify's end-to-end stage (default 2; one set of
+#                         named demo people per worker is seeded on the verify stack)
 #   ERP_KNOWN_PROXIES     reverse proxy addresses the demo trusts for X-Forwarded-For (comma separated)
 #   ERP_KNOWN_NETWORKS    reverse proxy networks in CIDR form, the same way          (default: none)
 #   ERP_SEED_USERS_CSV    users.csv of the shared comparison dataset (gauntlet/compare/data/out/users.csv,
@@ -67,6 +69,9 @@ export ERP_DB_PORT="${ERP_DB_PORT:-5440}"
 ERP_VERIFY_HTTP_PORT="${ERP_VERIFY_HTTP_PORT:-$((ERP_HTTP_PORT + 10))}"
 ERP_VERIFY_DB_PORT="${ERP_VERIFY_DB_PORT:-$((ERP_DB_PORT + 10))}"
 ERP_VERIFY_VOLUME="${ERP_VERIFY_VOLUME:-2000}"
+# Playwright workers of the verify's end-to-end stage (owner decision #80: 2), each with its own named demo people.
+ERP_E2E_WORKERS="${ERP_E2E_WORKERS:-2}"
+[[ "$ERP_E2E_WORKERS" =~ ^[1-8]$ ]] || { printf 'erp: ERP_E2E_WORKERS=%s must be a whole number from 1 to 8\n' "$ERP_E2E_WORKERS" >&2; exit 1; }
 DEMO_PASSWORD="${ERP_DEMO_PASSWORD:-Demo-Pass-2026}"
 TOOLBOX_IMAGE="erp-toolbox:pw1.63.0-net10"
 
@@ -321,6 +326,8 @@ verify_stack_and_e2e() {
   bold "Clean stack: build, migrate, seed, serve (project $project, port $ERP_VERIFY_HTTP_PORT)"
   compose "$project" "$ERP_VERIFY_HTTP_PORT" "$ERP_VERIFY_DB_PORT" 0 down --volumes --remove-orphans >/dev/null 2>&1 || true
   # The verify stack always seeds generated users (the end-to-end tests expect them).
+  # One set of the named demo people per end-to-end worker (each worker signs in as its own people).
+  ERP_SEED_WORKER_USERS="$ERP_E2E_WORKERS" \
   ERP_SEED_USERS_CSV_IN_CONTAINER="" ERP_SEED_CONTACTS_CSV_IN_CONTAINER="" ERP_SEED_DATA_DIR="" ERP_SEED_RATES_CSV_IN_CONTAINER="" ERP_SEED_RATES_DIR=""     stack_up "$project" "$ERP_VERIFY_HTTP_PORT" "$ERP_VERIFY_DB_PORT" "$ERP_VERIFY_VOLUME"
   # The stack is up: the web stage's timed tests wait for this (build/verify-inside.sh, wait_for_builds).
   touch "$VERIFY_OUT/stack-ready"
@@ -328,7 +335,7 @@ verify_stack_and_e2e() {
   # suite's heaviest load) is over, so a busy machine does not decide them.
   until [[ -f "$VERIFY_OUT/dotnet.status" ]]; do sleep 2; done
   bold "End-to-end tests in Chromium"
-  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
+  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD" -e ERP_E2E_WORKERS="$ERP_E2E_WORKERS"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
 }
 
 cmd_verify() {

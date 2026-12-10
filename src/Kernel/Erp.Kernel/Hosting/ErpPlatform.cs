@@ -460,7 +460,7 @@ public static class ErpPlatform
         var volume = configuration.GetValue("Erp:Seed:Volume", SeedPlan.DemoVolume);
         return profile.ToLower(CultureInfo.InvariantCulture) switch
         {
-            "demo" => SeedPlan.Demo(volume, password),
+            "demo" => SeedPlan.Demo(volume, password) with { WorkerUsers = Math.Clamp(configuration.GetValue("Erp:Seed:WorkerUsers", 1), 1, SeedPlan.MostWorkerUsers) },
             "minimal" => SeedPlan.Minimal(password),
             _ => throw new ArgumentException($"Unknown seed profile '{profile}'. Use demo or minimal."),
         };

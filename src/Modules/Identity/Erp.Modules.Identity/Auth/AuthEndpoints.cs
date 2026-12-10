@@ -142,12 +142,14 @@ internal static class AuthEndpoints
                 var response = await payload.BuildForNewSessionAsync(success.TenantId, success.UserId, success.SessionId, success.ExpiresAt, cancellationToken);
                 return TypedResults.Ok(request.IssueToken == true ? response with { Token = success.Token } : response);
             case SignInOutcome.PasswordChangeRequired change:
-                // The person's own language (their password is proven), so the screen shows the step
-                // that finishes the sign-in in it: an Arabic-speaking owner on an English browser
-                // chooses the new password in Arabic, right to left (critic p00 round 26).
-                var required = Problems.Create(http, StatusCodes.Status409Conflict, "auth.passwordChangeRequired");
-                required.Extensions["language"] = change.Language;
-                return TypedResults.Problem(required);
+                // The step that finishes the first sign-in speaks the person's own language, not the
+                // browser's: the answer's text is in it and names it, and the screen switches to it.
+                var language = Kernel.Localization.Languages.IsSupported(change.Language) ? change.Language : Kernel.Localization.Languages.ForRequest(http);
+                var changeProblem = Problems.Create(http, StatusCodes.Status409Conflict, "auth.passwordChangeRequired");
+                changeProblem.Title = http.RequestServices.GetRequiredService<Kernel.Localization.StringCatalog>()
+                    .Get("problem.auth.passwordChangeRequired", language);
+                changeProblem.Extensions["language"] = language;
+                return TypedResults.Problem(changeProblem);
             case SignInOutcome.NewPasswordInvalid invalid:
                 return new Validator(http).Add("newPassword", invalid.Code, invalid.Args).ToResult();
             case SignInOutcome.Paused paused:
