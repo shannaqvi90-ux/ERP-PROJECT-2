@@ -535,17 +535,6 @@ input[aria-invalid="true"] {
   box-shadow: var(--glow-soft);
 }
 
-/* Where the bar has room for it, the palette field shows its whole text; the one-click company chips
-   (tenancy.css) give way first, onto the line the bar hides. With six companies the field read
-   "البحث في..." in Arabic and "Search scr..." in English at 1366px (round 27: an end-to-end spec
-   that adds a company ran before the design spec's check). Below 1280px the field keeps its 200px
-   minimum and cuts its text with an ellipsis. */
-@media (min-width: 1280px) {
-  .palette-trigger {
-    min-width: min-content;
-  }
-}
-
 .palette-trigger:hover {
   background: var(--hover);
   box-shadow: var(--glow);
@@ -556,6 +545,48 @@ input[aria-invalid="true"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Where the bar has room for it, the palette field shows its whole text (round 27: with six companies
+   it read "البحث في..." in Arabic and "Search scr..." in English at 1366px once an end-to-end spec had
+   added a company). When the bar is short of room, the field's key hint gives way first, then the
+   one-click company chips (tenancy.css), each onto a line the bar hides: shown whole or not at all.
+   The hint stays in the status line (Ctrl K Commands) and on the field (aria-keyshortcuts); the chips
+   are the switch in one click that the field must not push off the bar at 1600px (round 27 fix: with
+   six companies the chips' last one, DEMO-MFG in the comparison's switch-company task, was hidden).
+   Below 1280px the field keeps its 200px minimum and cuts its text with an ellipsis, as before. */
+.palette-trigger-keys {
+  display: contents;
+}
+
+@media (min-width: 1280px) {
+  .palette-trigger {
+    min-width: min-content;
+  }
+
+  .palette-trigger-text {
+    flex: 0 0 auto;
+  }
+
+  /* Takes no room of its own (width 0: the field's minimum is its icon and text) and fills what is
+     left; the hint wraps past the empty first item onto a line pushed outside the box. */
+  .palette-trigger-keys {
+    display: flex;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    align-self: stretch;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+    row-gap: 100vh;
+    overflow: clip;
+  }
+
+  .palette-trigger-keys::before {
+    content: "";
+  }
 }
 
 
