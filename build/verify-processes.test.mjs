@@ -7,7 +7,7 @@
 // verify slot for about 40 minutes). The run is started in a process group of its own, so every
 // process it started, directly or not, is found by that group afterwards.
 import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { chmodSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -281,4 +281,22 @@ test('the ratchet check reports the run\'s own containers, other work without th
   const none = ratchetRun({ seconds: 3500, start: 0.5, end: 1.2, samples: [0.5, 2, 1.2], machine: 100 });
   assert.equal(none.status, 0, none.text);
   assert.match(none.text, /the run's own containers: not recorded \(no cpu-own-containers\)/);
+});
+
+test('the web stage runs every web plant self-test, the harness unit tests and the instrument mutations, in tracks it waits for', () => {
+  const inside = readFileSync(join(build, 'verify-inside.sh'), 'utf8');
+  const plants = readdirSync(join(root, 'web', 'scripts')).filter(f => /plant-self-test\.mjs$/.test(f));
+  assert.ok(plants.length >= 6, plants.join(', '));
+  for (const f of plants) assert.match(inside, new RegExp(`\\n\\s+node scripts/${f.replace('.', '\\.')}\\n`), `${f} is not run by the web stage`);
+  assert.match(inside, /\n\s+node scripts\/mutations\.mjs\n/);
+  assert.match(inside, /--test-reporter-destination="\$out\/compare-junit\.xml"/);
+  assert.match(inside, /--test-reporter-destination="\$out\/build-junit\.xml"/);
+  const tracks = /\n\s+tracks=\(([^)]*)\)\n/.exec(inside);
+  assert.ok(tracks, 'no tracks list');
+  const names = tracks[1].trim().split(/\s+/);
+  assert.deepEqual([...names].sort(), ['harness', 'mutations', 'plants']);
+  for (const n of names) assert.match(inside, new RegExp(`\\n\\s+web_track_${n}\\(\\) \\{`), `track ${n} has no function`);
+  // Every track started is waited for, and a failed one fails the stage.
+  assert.match(inside, /if wait "\$\{track_pid\[\$track\]\}"; then result=passed; else result=FAILED; failed_tracks\+=\("\$track"\); fi/);
+  assert.match(inside, /if \(\(\$\{#failed_tracks\[@\]\} > 0\)\); then\n\s+echo "web tracks FAILED: \$\{failed_tracks\[\*\]\}"\n\s+exit 1/);
 });
