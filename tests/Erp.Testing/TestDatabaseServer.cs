@@ -90,7 +90,7 @@ public sealed class TestDatabaseServer
             // Inside ./erp verify: the run's own label, so the run counts this server's processor time
             // and memory as its own (round 28: the verify's own containers, beside its stage containers;
             // build/verify-processes.sh sample_own_containers). A report only; nothing else reads it.
-            .WithLabel(VerifyRunLabel, Environment.GetEnvironmentVariable(VerifyRunVariable) ?? "")
+            .WithLabel(VerifyRunLabel, System.Environment.GetEnvironmentVariable(VerifyRunVariable) ?? "")
             .WithLabel(VerifyKindLabel, "test-db")
             .Build();
         await container.StartAsync();
