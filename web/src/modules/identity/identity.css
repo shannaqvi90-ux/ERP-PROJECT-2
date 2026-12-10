@@ -432,6 +432,22 @@
   margin-inline-start: 0;
 }
 
+/* On paper a long value wraps rather than being cut (kernel lists.css, @media print), and the
+   status cell follows that rule too: the columns share the A4 width by their shares alone, so with
+   the e-mail column wide the Status column is about 64 px and the Arabic "غير نشط" badge needs 67
+   (integration p03 round 16, print-paper.spec). Badges go one under the other and a badge's words
+   wrap inside it, each word whole, instead of running past the cell's edge. */
+@media print {
+  .id-status {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .id-status .id-badge {
+    white-space: normal;
+  }
+}
+
 /* Roles in one company: a dense table and an add line that wraps on narrow panels. */
 .id-company-roles {
   border: 0;
