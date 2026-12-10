@@ -155,6 +155,7 @@ test.describe("users, roles and permissions", () => {
     expect((await other.request.delete(`/api/identity/roles/${plain.id}`, { headers })).status()).toBe(403);
 
     await other.keyboard.press("Escape");
+    await other.locator('main input[type="search"]').fill(`Password desk ${tag}`);
     await other.locator("table tbody tr", { hasText: `Password desk ${tag}` }).click();
     await expect(other.getByText("only someone who holds all of them can change, copy or delete it")).toBeVisible();
     await expect(other.getByRole("button", { name: "Save" })).toHaveCount(0);
