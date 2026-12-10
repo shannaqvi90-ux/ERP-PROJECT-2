@@ -212,3 +212,8 @@ live in `ledger.md`; this file only explains the run around them.
 ## 2026-12-10T07:25Z · lead · second Claude app auto-update stopped WSL; serial-30 resumed
 - At 07:55-07:57 local the Claude desktop app updated itself again (18.57950.1 to .2) and wslhost.exe closed; the WSL distro stopped at 07:57:03. The night watchdog runs only 23:00-07:00, so the Windows-side helper restarted the lead at about 11:25 local after the owner asked. About 3.5 hours lost. The owner was advised to turn off Microsoft Store app updates.
 - State: no lock, branch equal to origin, no uncommitted work. serial-30's builds for p00, p03, p18, p14 and p16 had finished and replay from cache; p13's builder was cut off near its end (its commits up to 9086adb3 stay on the piece branch) and runs again. serial-30 resumed from the same run (whif2lb5t).
+
+## 2026-12-10T15:00Z · lead · speed changes under #83; serial-30 resumed
+- p00 r27 integrated (9b9c9347, two-worker e2e 8.6 min, maximum 31,300 to 31,800 after two alone runs). The lead then stopped serial-30 at the start of p03's integration (merge aborted, lock released, nothing pushed) to apply #83 (1) to the remaining merges through integNote, and resumed the same run.
+- Workflow (lead): args.pipeline (integrate each piece as soon as its build is done, one at a time, integrateAfter for order) and args.buildOnly (build a round early for the next run's builtHead). Default behaviour unchanged.
+- p00 r28 build-only run started early for serial-31: dotnet groups for 32 threads, and processor time measured from the verify's own processes and containers so other work cannot move it (preparing a merge-queue trial the owner has not approved yet). Targeted checks only; no alone slot.
