@@ -841,18 +841,20 @@ input[aria-invalid="true"] {
   padding: 24px 0;
 }
 
+/* Up to 1700 px the workspace's name (whole on the status line) gives the palette field and the module context (the
+   working company, its one-click chips, the notification bell) their room: with the bell, the palette field cut its
+   Arabic text at 1366 px and the last one-click company chip wrapped out of sight at 1600 px. */
+@media (max-width: 1700px) {
+  .workspace-name {
+    max-width: 80px;
+  }
+}
+
 /* Narrow windows: the top bar keeps every control, with shorter labels. */
 @media (max-width: 1560px) {
   .topbar-end .user-name,
   .topbar-end .button.ghost:last-child span {
     display: none;
-  }
-
-  /* The workspace's name (whole on the status line) gives the palette field and the module
-     context (the working company, its one-click chips, the notification bell) their room: at 1366 px in Arabic
-     the bell had cut the palette field's text. */
-  .workspace-name {
-    max-width: 96px;
   }
 }
 
