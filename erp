@@ -52,6 +52,11 @@
 #                         and the non-interference shares) from the start, beside the heavy groups and not
 #                         counted in ERP_VERIFY_TEST_GROUPS (default 2; 0 queues them with the heavy groups;
 #                         owner decision, needs-human #70, C)
+#   ERP_VERIFY_WEB_TRACKS  1 runs the web stage's plant self-tests and build, the harness's unit tests and
+#                         the instrument mutations one after another; otherwise they are three tracks side
+#                         by side (round 28, owner decision, needs-human #83)
+#   ERP_OWN_SAMPLE_SECONDS how often verify reads its own containers' processor time and memory and the
+#                         contention probe (default 5; a report only, printed by the ratchet check)
 #   ERP_VERIFY_KEEP_DIR   where a failed verify keeps its stage logs, test reports and the comparison
 #                         harness's health-check output (results, screenshots, failure captures)
 #                         (default .verify-failed/ in the repository, one folder per failed run)
@@ -388,7 +393,7 @@ cmd_verify() {
   # budgets alone, then the ratchet.
   bold "[1/3] Side by side: .NET build and tests | web and comparison harness | clean stack, then end-to-end"
   stage dotnet run_toolbox "$out" --name "${project}-dotnet" -v "${project}-work":/work -e ERP_VERIFY_TEST_GROUPS="${ERP_VERIFY_TEST_GROUPS:-}" -e ERP_VERIFY_LIGHT_LANES="${ERP_VERIFY_LIGHT_LANES:-}" "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh dotnet
-  stage web run_toolbox "$out" --name "${project}-web" "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh web
+  stage web run_toolbox "$out" --name "${project}-web" -e ERP_VERIFY_WEB_TRACKS="${ERP_VERIFY_WEB_TRACKS:-}" "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh web
   stage e2e verify_stack_and_e2e "$project"
   await dotnet web e2e
 
