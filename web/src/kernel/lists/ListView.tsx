@@ -1752,7 +1752,8 @@ function headNeedKey(column: string, label: string): string {
 export function valueRoom(td: HTMLElement, short: number, rem: number): number {
   const style = getComputedStyle(td);
   const box = td.getBoundingClientRect().width;
-  const padding = (Number.parseFloat(style.paddingInlineStart) || 0) + (Number.parseFloat(style.paddingInlineEnd) || 0);
+  const pixels = (value: string) => Number(value.replace(/px$/, "")) || 0;
+  const padding = pixels(style.paddingInlineStart) + pixels(style.paddingInlineEnd);
   const border = Math.max(0, box - td.clientWidth);
   return Math.ceil(Math.min(40 * rem + padding + border, box + short) + 1);
 }

@@ -785,7 +785,7 @@ describe("the room a cut value asks for", () => {
     td.style.paddingInlineEnd = `${padding}px`;
     document.body.appendChild(td);
     Object.defineProperty(td, "clientWidth", { value: width - border });
-    td.getBoundingClientRect = () => ({ width, height: 20, top: 0, left: 0, right: width, bottom: 20, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    td.getBoundingClientRect = () => ({ width, height: 20, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
     return td;
   }
   afterEach(() => document.querySelectorAll("td").forEach((td) => td.remove()));
