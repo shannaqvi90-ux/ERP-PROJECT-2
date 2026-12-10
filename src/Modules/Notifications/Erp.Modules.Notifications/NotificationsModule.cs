@@ -48,7 +48,7 @@ public sealed class NotificationsModule : ErpModule
             (await MailEndpoints.PageAsync(services.GetRequiredService<NotificationsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         module.Seeder<NotificationsSeeder>();
         // The module's own kind: the welcome a new workspace's first notification list shows.
-        module.Services.AddNotificationKind(new NotificationKind("notifications.welcome", "notification.kind.notifications.welcome", "notification.kind.notifications.welcome.description", DefaultEmail: false));
+        module.NotificationKinds(new NotificationKind("notifications.welcome", "notification.kind.notifications.welcome", "notification.kind.notifications.welcome.description", DefaultEmail: false));
     }
 }
 

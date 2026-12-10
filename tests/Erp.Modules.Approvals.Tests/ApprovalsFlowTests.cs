@@ -143,8 +143,22 @@ public sealed class ApprovalsFlowTests(ApprovalsFixture fixture)
         Assert.Equal("recalled", recalled.GetProperty("status").GetString());
         Assert.Equal("draft", (await DemoAsync(fatima, demo)).GetProperty("status").GetString());
         Assert.DoesNotContain(await Rows(mariam, "/api/approvals/inbox?take=100"), r => r.GetProperty("id").GetGuid() == id);
-        Assert.Equal(HttpStatusCode.Conflict, (await fatima.PostAsJsonAsync($"/api/approvals/requests/{id}/recall", new { })).StatusCode);
         Assert.Contains(await Rows(mariam, "/api/notifications/inbox?take=50"), n => n.GetProperty("notificationKind").GetString() == "approvals.recalled");
+        var told = (await Rows(mariam, "/api/notifications/inbox?take=100")).Count(n => n.GetProperty("notificationKind").GetString() == "approvals.recalled");
+        var history = (await Ok(await fatima.GetAsync($"/api/approvals/requests/{id}"))).GetProperty("events").GetArrayLength();
+
+        // Called back again (a second tab): answered as it is, and nothing more happens: no second line in its history, no second
+        // notification, the record stays a draft. Someone else is still refused, and a decided request still answers 409.
+        var again = await Ok(await fatima.PostAsJsonAsync($"/api/approvals/requests/{id}/recall", new { comment = "Twice." }));
+        Assert.Equal("recalled", again.GetProperty("status").GetString());
+        Assert.Equal(history, (await Ok(await fatima.GetAsync($"/api/approvals/requests/{id}"))).GetProperty("events").GetArrayLength());
+        Assert.Equal(told, (await Rows(mariam, "/api/notifications/inbox?take=100")).Count(n => n.GetProperty("notificationKind").GetString() == "approvals.recalled"));
+        Assert.Equal("draft", (await DemoAsync(fatima, demo)).GetProperty("status").GetString());
+        Assert.Equal(HttpStatusCode.Forbidden, (await mariam.PostAsJsonAsync($"/api/approvals/requests/{id}/recall", new { })).StatusCode);
+
+        var decided = (await SubmitAsync(fatima, demo)).GetProperty("id").GetGuid();
+        await Ok(await mariam.PostAsJsonAsync($"/api/approvals/requests/{decided}/approve", new { }));
+        Assert.Equal(HttpStatusCode.Conflict, (await fatima.PostAsJsonAsync($"/api/approvals/requests/{decided}/recall", new { })).StatusCode);
     }
 
     [Fact]

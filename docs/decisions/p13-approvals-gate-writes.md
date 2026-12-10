@@ -168,3 +168,60 @@ as fixer 1, nothing new: 20 sort-marker oracles (`?sort=P<digits>` answered list
 small-letter control list.unknownColumn) on GET /api/approvals/{rules,requests,demo,delegations}
 and /api/notifications/mail; and 404 for both tenants' own POST /api/approvals/requests and
 /requests/{id}/approve, /reject, /recall. No product, test or gate change made.
+
+## Round 3 (serial-30, 2026-12-10): p00 r26's record references used; what p13 changed for the gate's own writes
+
+p00 round 26 is on the integration branch with both missing parts: controls keep each character's class (B), and the generators
+understand documented record references and actions on another person's record (A). Merged at 6c5dcd0d (merge 91bf484b).
+
+### Annotations (as p00's record asks)
+
+- `SubmitRequest.RecordId` carries `[ApiRecordReference(KindProperty = "recordType")]` (OpenAPI `x-erp-record-kind-field`).
+- `approve` and `reject` carry `.ActsOnAnotherPersonsRecord()`: each own write of a decision is made on a request the tenant's
+  other administrator sent just before.
+- `recall` is not marked: it is refused to anyone but the sender, so a request another administrator prepared cannot be called back.
+- Not annotated: `roleIds`, `userIds` (rule steps) and `ids` (mark notifications read). They are arrays of ids, and the gate reads a
+  reference from a leaf's own schema, while the kernel's attribute writes it on the property (the array), so the gates would not see
+  it (OpenApiDocument.RecordReferences walks into `items`). Named for p00 below.
+
+### What the first attack run with the annotations found, and the changes
+
+`G1ApprovalsAttackTests` through verify-slot.sh (load about 1.3 at start), 7 m 46 s:
+
+1. **Leak (false positive): `GET /api/notifications/preferences` held tenant B's "marker" `approvals.recalled`**, a notification kind's
+   key that every workspace's settings list. Once submissions ran to the end, tenant B had notifications of that kind. A kind's key is
+   the product's own code; the gates leave out `ModuleCatalog.ProductKeys`, which take a module's declared catalogues. Change: a module
+   now registers its kinds with `module.NotificationKinds(...)` (Notifications contracts), which registers each kind and declares
+   their keys as the catalogue `<module>.notificationKinds`; identity (a registration line only), notifications and approvals use it.
+   A kind must start with its module's name. Test: `NotificationsTests.Every_kind_of_notification_is_a_product_key_declared_by_the_module_that_sends_it`.
+2. **`POST /api/approvals/requests` 409 `approvals.notSubmittable`, and `approve`/`reject` 404.** The gate takes a tenant's records of
+   the documented kind one after the other in id order. A gate workspace held 7 hand-made demo requests (2 drafts, 2 approved, 1 rejected,
+   2 waiting) and 25 approved history records, so most turns named a record that cannot be sent; the decision's fresh request was then
+   not made, and the decision went to an id of nothing (404). Change (seed, gate profile only): `ApprovalsSeeder.InsertGateDraftsAsync`
+   puts 400 drafts of AED 5,100 and more (so the rule asks an administrator) before every other demo request in id order. Demo
+   workspaces are unchanged. In the second run tenant B made 277 successful own writes in all phases.
+3. **`recall` 409 `approvals.notPending`**: the gate's own writes reuse one route value per collection for every action on it
+   (TenantActivity.OwnPathAsync memoises it), so the first recall of the administrator's request succeeds and every later one finds it
+   called back. Change: a request already called back is answered as it is when its sender calls it back again (no second history line,
+   no second notification, the record left as it is), the convention a finished job's cancel already follows (p12: "answered as it is").
+   A request approved or rejected first still answers 409, and anyone but the sender still 403 (now checked before the state, so
+   a colleague learns nothing about the request's state from the answer). `ApprovalsFlowTests.Only_the_submitter_recalls_a_request_and_the_record_is_released`
+   asserted 409 for a second recall; it now asserts the stricter set: 200 with status recalled, the history's length and the approver's
+   recall notifications unchanged, the record still a draft, the colleague still refused, and 409 for recalling an approved request.
+
+### Missing in p00's machinery (described, not written here)
+
+- A reference documented on an array of ids (`roleIds`, `userIds`, `ids`) is not read: `[ApiRecordReference("identity.roles")]` on an
+  `IReadOnlyList<Guid>` puts `x-erp-record-kind` on the array schema, and `RecordReferences` takes the `items` leaf. Reading the
+  extension from the array's schema for its items (or the kernel writing it on `items`) would let phase 3b send tenant B's roles,
+  people and notifications in these lists.
+- A one-time action on one's own record (recall) has no fresh-record path like `ActsOnAnotherPersonsRecord` has; p13 answers a repeat
+  as it is instead, but an action whose repeat must stay a conflict could not pass the own-write check.
+- A consumable reference pool: records are taken in turn from the snapshot, so any kind whose records leave a "can be named" state when
+  used depends on the seed holding enough of them in front (p13: 400 drafts).
+
+### Processor time
+
+The 400 drafts per gate workspace are one EF insert per tenant (under a second). Registering kinds as a catalogue adds 7 product keys.
+The recall change is a comparison. The approvals attack took about the same wall time as round 2 (7 m 40 s here against 5 m in round 2,
+at a higher load of 14 to 21 from other runs); its own write phase now runs the submission, decision and recall handlers to the end.

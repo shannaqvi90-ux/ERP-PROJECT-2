@@ -72,10 +72,11 @@ public sealed class ApprovalsModule : ErpModule
             (await DemoEndpoints.PageAsync(services.GetRequiredService<ApprovalsDbContext>(), services.GetRequiredService<ModuleCatalog>(), request, http, cancellationToken)).Map(r => (object)r));
         // The demo kind of record, and the notifications approvals sends.
         module.Services.AddApprovable<DemoRequestRecords>(new ApprovableType(DemoRequest.RecordType, "approvals.type.demoRequest", ApprovalsPermissions.DemoUpdate, ApprovalsPermissions.DemoRead, "/approvals/demo/{id}"));
-        module.Services.AddNotificationKind(new NotificationKind(ApprovalKinds.Requested, "notification.kind.approvals.requested", "notification.kind.approvals.requested.description", DefaultEmail: true));
-        module.Services.AddNotificationKind(new NotificationKind(ApprovalKinds.Decided, "notification.kind.approvals.decided", "notification.kind.approvals.decided.description", DefaultEmail: true));
-        module.Services.AddNotificationKind(new NotificationKind(ApprovalKinds.Recalled, "notification.kind.approvals.recalled", "notification.kind.approvals.recalled.description"));
-        module.Services.AddNotificationKind(new NotificationKind(ApprovalKinds.Delegated, "notification.kind.approvals.delegated", "notification.kind.approvals.delegated.description"));
+        module.NotificationKinds(
+            new NotificationKind(ApprovalKinds.Requested, "notification.kind.approvals.requested", "notification.kind.approvals.requested.description", DefaultEmail: true),
+            new NotificationKind(ApprovalKinds.Decided, "notification.kind.approvals.decided", "notification.kind.approvals.decided.description", DefaultEmail: true),
+            new NotificationKind(ApprovalKinds.Recalled, "notification.kind.approvals.recalled", "notification.kind.approvals.recalled.description"),
+            new NotificationKind(ApprovalKinds.Delegated, "notification.kind.approvals.delegated", "notification.kind.approvals.delegated.description"));
         module.Seeder<ApprovalsSeeder>();
     }
 }

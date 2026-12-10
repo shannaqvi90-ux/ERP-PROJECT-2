@@ -156,7 +156,7 @@ internal static class RequestEndpoints
 
         group.MapPost("/requests/{id:guid}/recall", Recall)
             .WithName("approvals.requests.recall")
-            .WithSummary("Call back one's own request while it waits: the request ends and the record is released. 403 for anyone but the submitter.")
+            .WithSummary("Call back one's own request while it waits: the request ends and the record is released. A request already called back is answered as it is (nothing more happens); one already approved or rejected answers 409. 403 for anyone but the submitter.")
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict)

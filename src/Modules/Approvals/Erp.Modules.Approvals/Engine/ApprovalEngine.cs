@@ -309,14 +309,21 @@ public sealed class ApprovalEngine(
     public async Task<ApprovalRequest> RecallAsync(Guid requestId, string? comment, CancellationToken cancellationToken)
     {
         var request = await db.Requests.SingleOrDefaultAsync(r => r.Id == requestId, cancellationToken) ?? throw new ApprovalException("notFound", "request");
-        if (request.Status != RequestStatus.Pending)
-        {
-            throw new ApprovalException("notPending", request.Status);
-        }
         var me = user.UserId;
         if (request.SubmittedBy != me)
         {
             throw new ApprovalException("notSubmitter", "recall");
+        }
+        // Called back already (a second tab, a repeated key press): what the sender asks for holds, so the request is answered as it
+        // is, with no second history line or notification, the way a finished job's cancel is answered. A decided request was not
+        // called back: that stays a conflict, so the sender learns it was approved or rejected first.
+        if (request.Status == RequestStatus.Recalled)
+        {
+            return request;
+        }
+        if (request.Status != RequestStatus.Pending)
+        {
+            throw new ApprovalException("notPending", request.Status);
         }
         var waiting = await db.Tasks.Where(t => t.RequestId == requestId && t.Status == TaskStatuses.Open).ToListAsync(cancellationToken);
         var position = request.CurrentPosition;

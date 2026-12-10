@@ -26,6 +26,9 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
     public const int HistoryDays = 90;
     private const int MaxRecords = 500;
 
+    /// <summary>Drafts ready to be sent that a gate workspace holds before its other demo requests (see <see cref="InsertGateDraftsAsync"/>).</summary>
+    public const int GateDrafts = 400;
+
     /// <summary>The finished requests of the demo's history. Every row is also a row of the audit trail (the capture trigger records it), and the
     /// audit log's volume gate failed with 100,000 of them per workspace (the test database's shared memory ran out on deep audit searches), so the
     /// history is 25,000 until the audit log's queries need less; the main list is a quarter of the bar's 100,000 meanwhile (docs/decisions/p13-approvals-seed-volume.md).</summary>
@@ -97,6 +100,10 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
         {
             return;
         }
+        if (context.Plan.Profile == SeedProfile.Gate)
+        {
+            await InsertGateDraftsAsync(context, mariam, fatima, cancellationToken);
+        }
         await InsertDemoAsync(context, rule, administrator, mariam, fatima, cancellationToken);
         if (context.Tenant.Volume > 0)
         {
@@ -105,6 +112,32 @@ internal sealed class ApprovalsSeeder(ApprovalsDbContext db, ErpDbSession sessio
     }
 
     private Money Aed(decimal amount) => Money.InBase(amount, CurrencyCode.Aed).State();
+
+    /// <summary>
+    /// The gate workspaces' drafts ready to be sent: <see cref="GateDrafts"/> purchase requests of AED 5,000 or more (so the rule asks
+    /// an administrator), from both administrators in turn, whose ids sort before every other demo request's. The isolation gates send
+    /// a workspace's own records of the kind a body field is documented to name (the submission's <c>recordId</c>), one after the
+    /// other in id order (docs/decisions/p00-foundation-round-26-test-groups-and-record-references.md), and each submission or decision
+    /// takes its record out of the draft state; these keep every one of a gate run's submissions on a record that can be sent, ahead of
+    /// the approved and waiting records the reads need (docs/decisions/p13-approvals-gate-writes.md, round 3). Demo workspaces get none.
+    /// </summary>
+    private async Task InsertGateDraftsAsync(TenantSeedContext context, UserSummary mariam, UserSummary fatima, CancellationToken cancellationToken)
+    {
+        // Ids from a moment before this seeding: they sort before the hand-made records and the history below, made now.
+        var first = DateTimeOffset.UtcNow.AddHours(-1);
+        for (var i = 0; i < GateDrafts; i++)
+        {
+            db.DemoRequests.Add(new DemoRequest
+            {
+                Id = Guid.CreateVersion7(first.AddMilliseconds(i)),
+                Title = context.Mark($"{Items[i % Items.Length]} {i + 1}"),
+                Total = Aed(Limit + 100m + i * 10m),
+                Status = DemoStatuses.Draft,
+                RequestedBy = i % 2 == 0 ? mariam.Id : fatima.Id,
+            });
+        }
+        await db.SaveChangesAsync(cancellationToken);
+    }
 
     /// <summary>A few records by hand: drafts, an approved one, a rejected one and two waiting (one for each of the two administrators).</summary>
     private async Task InsertDemoAsync(TenantSeedContext context, ApprovalRule rule, RoleSummary administrator, UserSummary mariam, UserSummary fatima, CancellationToken cancellationToken)

@@ -44,8 +44,9 @@ public sealed class IdentityModule : ErpModule
         module.Services.AddScoped<IUserDirectory, UserDirectory>();
         // The e-mails identity sends through the shared notification service: required (the person cannot switch them off) and e-mail only
         // (an invited person has not signed in, a person whose password was reset cannot).
-        module.Services.AddNotificationKind(new NotificationKind(IdentityNotifications.Invitation, "notification.kind.identity.invitation", "notification.kind.identity.invitation.description", Required: true, InApp: false));
-        module.Services.AddNotificationKind(new NotificationKind(IdentityNotifications.PasswordReset, "notification.kind.identity.passwordReset", "notification.kind.identity.passwordReset.description", Required: true, InApp: false));
+        module.NotificationKinds(
+            new NotificationKind(IdentityNotifications.Invitation, "notification.kind.identity.invitation", "notification.kind.identity.invitation.description", Required: true, InApp: false),
+            new NotificationKind(IdentityNotifications.PasswordReset, "notification.kind.identity.passwordReset", "notification.kind.identity.passwordReset.description", Required: true, InApp: false));
         module.Endpoints("auth", AuthEndpoints.Map);
         module.Endpoints(group =>
         {

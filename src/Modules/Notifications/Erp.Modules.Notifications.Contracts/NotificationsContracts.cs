@@ -124,4 +124,27 @@ public static class NotificationsRegistration
         services.AddSingleton(new NotificationKindRegistration(kind));
         return services;
     }
+
+    /// <summary>Registers the module's kinds of notification and declares their keys as the module's
+    /// catalogue <c>&lt;module&gt;.notificationKinds</c> (<see cref="Erp.Kernel.Modules.ModuleBuilder.Catalogue"/>):
+    /// a kind's key is the product's own code, the same in every workspace (the notification settings
+    /// list every kind to every person), so it identifies no tenant. Each module calls this once, with
+    /// every kind it sends.</summary>
+    public static Erp.Kernel.Modules.ModuleBuilder NotificationKinds(this Erp.Kernel.Modules.ModuleBuilder module, params NotificationKind[] kinds)
+    {
+        ArgumentNullException.ThrowIfNull(module);
+        if (kinds.Length == 0)
+        {
+            throw new InvalidOperationException($"Module '{module.Name}' registers no kind of notification.");
+        }
+        foreach (var kind in kinds)
+        {
+            if (!kind.Key.StartsWith(module.Name + ".", StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException($"Notification kind '{kind.Key}' must start with its module's name '{module.Name}.'.");
+            }
+            module.Services.AddNotificationKind(kind);
+        }
+        return module.Catalogue(module.Name + ".notificationKinds", kinds.Select(k => k.Key));
+    }
 }

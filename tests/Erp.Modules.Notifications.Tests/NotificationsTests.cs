@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Erp.Testing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Modules.Notifications.Tests;
 
@@ -34,6 +35,26 @@ public sealed class NotificationsTests(NotificationsFixture fixture)
     }
 
     private static async Task<List<JsonElement>> Rows(HttpClient client, string path) => [.. (await Ok(await client.GetAsync(path))).GetProperty("items").EnumerateArray()];
+
+    /// <summary>A kind's key is the product's own code, listed to every person of every workspace by the notification
+    /// settings: each one is a product key (a declared catalogue), so the isolation gates never take it for one
+    /// tenant's data (p13 r3: tenant B's notification of kind approvals.recalled made the key a "marker" that every
+    /// tenant's GET /api/notifications/preferences holds).</summary>
+    [Fact]
+    public void Every_kind_of_notification_is_a_product_key_declared_by_the_module_that_sends_it()
+    {
+        var catalog = Env.Factory.Services.GetRequiredService<Erp.Kernel.Modules.ModuleCatalog>();
+        var kinds = Env.Factory.Services.GetServices<Erp.Modules.Notifications.Contracts.NotificationKindRegistration>().Select(r => r.Kind.Key).ToList();
+        Assert.Contains("approvals.recalled", kinds);
+        Assert.Contains("identity.invitation", kinds);
+        Assert.Contains("notifications.welcome", kinds);
+        Assert.All(kinds, k => Assert.Contains(k, catalog.ProductKeys));
+        foreach (var module in catalog.Modules)
+        {
+            var declared = module.Catalogues.Where(c => c.Name == module.Name + ".notificationKinds").SelectMany(c => c.Keys).ToList();
+            Assert.Equal(kinds.Where(k => k.StartsWith(module.Name + ".", StringComparison.Ordinal)).OrderBy(k => k, StringComparer.Ordinal), declared.OrderBy(k => k, StringComparer.Ordinal));
+        }
+    }
 
     [Fact]
     public async Task Each_person_has_their_own_notifications_the_count_of_unread_and_can_mark_them_read()
