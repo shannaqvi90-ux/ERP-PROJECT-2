@@ -27,7 +27,8 @@ export default defineConfig({
     ...(process.env.ERP_CHROMIUM ? { launchOptions: { executablePath: process.env.ERP_CHROMIUM } } : {}),
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: alone },
-    { name: "chromium-alone", use: { ...devices["Desktop Chrome"] }, testMatch: alone, dependencies: ["chromium"] },
+    // "teardown": the alone project starts once every other spec has finished, whether or not one failed.
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: alone, teardown: "chromium-alone" },
+    { name: "chromium-alone", use: { ...devices["Desktop Chrome"] }, testMatch: alone },
   ],
 });

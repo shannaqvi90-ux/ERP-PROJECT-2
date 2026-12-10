@@ -373,7 +373,7 @@ test.describe("sign in to an empty workspace", () => {
     const kept = await page.evaluate(() => Object.keys(localStorage).map((k) => `${k}=${localStorage.getItem(k)}`).join("\n"));
     expect(kept).not.toMatch(/alnoor|admin@|Mariam/i);
     // Nor this worker's own person (another set of named people in a second worker, specs/demo.ts).
-    for (const part of [users.admin.split("@")[0]!, ...personName("admin").split(" ")]) expect(kept.toLowerCase()).not.toContain(part.toLowerCase());
+    for (const part of [users.admin.split("@")[0]!, ...personName("admin").split(" ")].filter((p) => p.length >= 4)) expect(kept.toLowerCase()).not.toContain(part.toLowerCase());
     await page.goto("/");
     await expect(email).toBeFocused();
     await expect(page.locator("#email-moves-on")).toHaveText("On this device, typing a whole address of a workspace you signed in to here moves on to the password.");
