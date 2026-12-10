@@ -256,11 +256,11 @@ function RateForm({
         )}
         <FormSection title={t("currency.rate.general")}>
           <SelectField field={bind("currency")} label={t("currency.rate.currency")} options={choices} empty={t("currency.currency.choose")}
-            disabled={id !== null} autoFocus={id === null} />
+            disabled={id !== null} autoFocus={id === null && !presetCurrency()} />
           <SelectField field={bind("quoteCurrency")} label={t("currency.rate.quoteCurrency")} options={quotes} disabled={id !== null} />
           <DateField field={bind("rateDate")} label={t("currency.rate.date")} min="1990-01-01" max="2100-12-31" />
           <DecimalField field={bind("rate")} label={t("currency.rate.rateLabel", { currency: form.draft.currency || "…", quote: form.draft.quoteCurrency || quote })}
-            scale={8} hint={rate ? t("currency.rate.inverseHint", { inverse: rateText(rate.inverseRate), currency: rate.currency, quote: rate.quoteCurrency }) : undefined} />
+            scale={8} autoFocus={id === null && Boolean(presetCurrency())} hint={rate ? t("currency.rate.inverseHint", { inverse: rateText(rate.inverseRate), currency: rate.currency, quote: rate.quoteCurrency }) : undefined} />
           <TextField field={bind("reference")} label={t("currency.rate.reference")} maxLength={200} hint={t("currency.rate.referenceHint")} />
         </FormSection>
         {rate && (

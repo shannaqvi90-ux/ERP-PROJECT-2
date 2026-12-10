@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { api } from "../../kernel/api";
 import { BooleanField, CountryField, PhoneField, SelectField, TextAreaField, TextField } from "../../kernel/forms/fields";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 import { FormSection, RecordForm, type RecordNavigation } from "../../kernel/forms/RecordForm";
 import { useRecordForm, type RecordFormState } from "../../kernel/forms/useRecordForm";
 import { useI18n } from "../../kernel/i18n";
@@ -458,6 +459,7 @@ function CompanyBranches({ companyId, companyName, companyNameAr, defaultEmirate
     if (typed) void add(event);
   };
 
+  const lineId = useId();
   const set = (key: keyof QuickBranch) => (e: { target: { value: string } }) =>
     setDraft((d) => ({ ...d, [key]: key === "code" ? e.target.value.toUpperCase() : e.target.value }));
   const invalid = (field: string) => (errors[field]?.length ? true : undefined);
@@ -498,14 +500,17 @@ function CompanyBranches({ companyId, companyName, companyNameAr, defaultEmirate
           {!arabic && nameArInput}
           <input name="branchCode" value={draft.code} onChange={set("code")} placeholder={t("tenancy.branch.codeOptional")} aria-label={t("tenancy.branch.codeOptional")} aria-invalid={invalid("code")} dir="ltr" maxLength={20} />
           <input name="branchCity" value={draft.city} onChange={set("city")} placeholder={t("tenancy.address.city")} aria-label={t("tenancy.address.city")} maxLength={100} />
-          <select name="branchEmirate" value={draft.emirate} onChange={set("emirate")} aria-label={t("tenancy.address.emirate")}>
-            <option value="">{t("tenancy.address.emirateUnset")}</option>
-            {emirates.map((e) => (
-              <option key={e} value={e}>
-                {t(`tenancy.emirate.${e}`)}
-              </option>
-            ))}
-          </select>
+          <SearchSelect
+            id={`${lineId}-emirate`}
+            name="branchEmirate"
+            inputName="branchEmirateSearch"
+            value={draft.emirate}
+            empty={t("tenancy.address.emirateUnset")}
+            options={emirates.map((e) => ({ value: e, label: t(`tenancy.emirate.${e}`) }))}
+            label={t("tenancy.address.emirate")}
+            placeholder={t("tenancy.address.emirate")}
+            onChange={(value) => set("emirate")({ target: { value } })}
+          />
           <button type="submit" className="button">
             {t("tenancy.branch.add")}
           </button>
