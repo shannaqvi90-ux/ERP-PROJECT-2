@@ -22,7 +22,9 @@ internal static class UsersList
                     // trigram index, and searched by words written in Arabic letters (with the name, not
                     // the address): still two fields per word, so the search over 100,000 users costs the same.
                     new ListColumn("displayNameAr", "identity.users.nameAr", ListColumnType.Text, Filterable: true, Hidden: true),
-                    new ListColumn("email", "identity.users.email", ListColumnType.Text, Sortable: true, Filterable: true),
+                    // Wide: an address is read whole, also beside an open record (critic p03 round 15:
+                    // "crit.clerk.v03e9@al…" at 1440px with a user open).
+                    new ListColumn("email", "identity.users.email", ListColumnType.Text, Sortable: true, Filterable: true, Width: ListColumnWidth.Wide),
                     new ListColumn("language", "identity.users.language", ListColumnType.Choice, Filterable: true, Groupable: true,
                         Choices: [new ListChoice("en", "identity.language.en"), new ListChoice("ar", "identity.language.ar")]),
                     new ListColumn("isActive", "identity.users.status", ListColumnType.Boolean, Filterable: true, Groupable: true,

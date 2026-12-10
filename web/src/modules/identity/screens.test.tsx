@@ -998,6 +998,59 @@ describe("sign-in with a set-up code", () => {
   });
 });
 
+describe("sign-in with a set-up code in the person's own language", () => {
+  it("shows the step that finishes an Arabic-speaking owner's first sign-in in Arabic, right to left, on an English browser", async () => {
+    // Critic p00 round 26: the owner of a new workspace, created with Arabic, chose the new
+    // password on an English, left-to-right screen; home only then opened in Arabic.
+    window.history.replaceState(null, "", "/?email=owner%40emptyco.example");
+    const calls = mockFetch((_m, url, body) => {
+      if (url === "/api/auth/session") return { status: 200, body: { authenticated: false } };
+      const list = listReply(_m, url);
+      if (list) return list;
+      const b = body as Record<string, string>;
+      if (!b.newPassword) return { status: 409, body: { title: "Choose a new password to finish signing in.", code: "auth.passwordChangeRequired", language: "ar" } };
+      return { status: 200, body: session(["identity.users.read"]) };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    expect(document.documentElement.dir).toBe("ltr");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="password"]')!, "K7QM-3XRA-PZ9D");
+    await submit(view.container);
+    await settle();
+    expect(document.documentElement.lang).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    const next = view.container.querySelector<HTMLInputElement>('input[name="newPassword"]')!;
+    expect(document.activeElement).toBe(next);
+    const text = view.container.textContent ?? "";
+    expect(text).not.toContain("New password");
+    expect(text).not.toContain("Choose a new password");
+    expect(text).toMatch(/\p{Script=Arabic}/u);
+    setInput(next, "Owner-Own-Pass-1");
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="repeatPassword"]')!, "Owner-Own-Pass-1");
+    await submit(view.container);
+    await settle();
+    const last = calls.filter((c) => c.url === "/api/auth/sign-in").at(-1)!;
+    expect(last.body).toEqual({ email: "owner@emptyco.example", password: "K7QM-3XRA-PZ9D", newPassword: "Owner-Own-Pass-1" });
+  });
+
+  it("stays in the screen's language when the answer names none or the same one", async () => {
+    window.history.replaceState(null, "", "/?email=hessa.clerk%40demo-trading.example");
+    mockFetch((_m, url) => {
+      if (url === "/api/auth/session") return { status: 200, body: { authenticated: false } };
+      const list = listReply(_m, url);
+      if (list) return list;
+      return { status: 409, body: { title: "Choose a new password to finish signing in.", code: "auth.passwordChangeRequired", language: "xx" } };
+    });
+    view = await render(<App language="en" />);
+    await settle();
+    setInput(view.container.querySelector<HTMLInputElement>('input[name="password"]')!, "K7QM-3XRA-PZ9D");
+    await submit(view.container);
+    await settle();
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(view.container.textContent).toContain("Choose a new password");
+  });
+});
+
 describe("identity form keys", () => {
   it("save with Ctrl+Enter or Ctrl+S, the S matched by key position so an Arabic layout saves too, and close with Escape", () => {
     const run = (init: KeyboardEventInit) => {
