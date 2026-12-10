@@ -44,10 +44,10 @@
 #                         demo database is first seeded. Unset: generated rates ending today.
 #   ERP_TESTCONTAINERS_HOST  where verify's test containers reach the ports Testcontainers publishes
 #                         (default 127.0.0.1; host.docker.internal on Docker Desktop)
-#   ERP_VERIFY_TEST_GROUPS how many of the dotnet stage's test groups run at once, each with a
-#                         PostgreSQL server of its own (default 3, owner decision, needs-human #53; #51: all twelve
-#                         at once shortened the stage but raised its counted processor time 41 %,
-#                         because 16 threads were oversubscribed)
+#   ERP_VERIFY_TEST_GROUPS how many of the dotnet stage's heavy test groups run at once, each with a
+#                         PostgreSQL server of its own (default 6 on the 32-thread machine, owner decision,
+#                         needs-human #83; it was 3 under #53; #51: all twelve at once on 16 threads
+#                         raised the counted processor time 41 %; 3 gives round 25's layout)
 #   ERP_VERIFY_LIGHT_LANES how many lanes run the dotnet stage's processor-light test groups (G1ListVolumeTests
 #                         and the non-interference shares) from the start, beside the heavy groups and not
 #                         counted in ERP_VERIFY_TEST_GROUPS (default 2; 0 queues them with the heavy groups;
@@ -240,7 +240,10 @@ run_toolbox() {
   fi
   # ERP_TEST_DB_DIRECT: the tests reach their PostgreSQL containers at the containers' own
   # addresses (this container shares the Docker host's network), not through Docker's port proxy.
-  docker run --rm --network host "${ca[@]}"     -v /var/run/docker.sock:/var/run/docker.sock     -v "$ROOT":/src:ro     -v "$out":/out     -v erp-cache-nuget:/root/.nuget/packages     -v erp-cache-npm:/root/.npm     -e TESTCONTAINERS_HOST_OVERRIDE="$TC_HOST_RESOLVED"     -e ERP_TEST_DB_DIRECT=1     "$@"
+  # The run's own label on every stage container, and the run's name inside it (its test PostgreSQL
+  # containers carry it too): the sampler counts the processor time and memory of the run's own
+  # containers (round 28; build/verify-processes.sh sample_own_containers).
+  docker run --rm --network host "${ca[@]}"     --label erp.verify.run="${VERIFY_PROJECT:-}" --label erp.verify.kind=stage -e ERP_VERIFY_RUN="${VERIFY_PROJECT:-}"     -v /var/run/docker.sock:/var/run/docker.sock     -v "$ROOT":/src:ro     -v "$out":/out     -v erp-cache-nuget:/root/.nuget/packages     -v erp-cache-npm:/root/.npm     -e TESTCONTAINERS_HOST_OVERRIDE="$TC_HOST_RESOLVED"     -e ERP_TEST_DB_DIRECT=1     "$@"
 }
 
 verify_cleanup() {
@@ -365,6 +368,12 @@ cmd_verify() {
   sample_load "$out/verify-load-samples" "${ERP_LOAD_SAMPLE_SECONDS:-15}" &
   VERIFY_PIDS+=("$!")
   local sampler=$!
+  # The run's own containers (stages, test PostgreSQL servers, the clean stack): their processor time
+  # and memory, the machine's available memory, and a contention probe, every few seconds (round 28;
+  # reported by the ratchet check, judged by nothing).
+  sample_own_containers "$out/own-container-samples" "$project" "${ERP_OWN_SAMPLE_SECONDS:-5}" &
+  VERIFY_PIDS+=("$!")
+  local own_sampler=$!
 
   # The committed ratchet is the base: values may only move in the stricter direction.
   if command -v git >/dev/null 2>&1 && git -C "$ROOT" cat-file -e HEAD:gauntlet/ratchet.json 2>/dev/null; then
@@ -396,7 +405,8 @@ cmd_verify() {
     echo "$(cut -d' ' -f1 /proc/loadavg) $(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 0)" >"$out/verify-end-load"
   fi
   machine_cpu_end "$out"
-  stop_process_trees "$sampler"
+  stop_process_trees "$sampler" "$own_sampler"
+  own_containers_summary "$out/own-container-samples" >"$out/cpu-own-containers" 2>/dev/null || rm -f "$out/cpu-own-containers"
   stage ratchet run_toolbox "$out" --name "${project}-ratchet" "$TOOLBOX_IMAGE" node /src/build/ratchet-check.mjs /src/gauntlet/ratchet.json /out /out/base-ratchet.json
   await_quiet ratchet
   bold "verify passed in $((SECONDS - started)) s"

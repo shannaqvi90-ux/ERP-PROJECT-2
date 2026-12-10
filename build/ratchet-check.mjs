@@ -149,7 +149,38 @@ if (existsSync(secondsFile)) {
     } else {
       console.log("machine processor time over the run: not recorded (no cpu-machine)");
     }
+    // Report only (round 28): the run's own containers beside its stages (its test PostgreSQL servers
+    // and its clean stack), so "other work" is other runs' and the machine's own, the contention the
+    // run met, and memory. Written by ./erp verify (build/verify-processes.sh own_containers_summary).
+    for (const line of ownContainersReport(join(outDir, "cpu-own-containers"), cpu, machine)) console.log(line);
   }
+}
+
+/** The lines the ratchet check prints from cpu-own-containers (none when the run did not write it). */
+export function ownContainersReport(file, stagesCpu, machine) {
+  if (!existsSync(file)) return ["the run's own containers: not recorded (no cpu-own-containers)"];
+  const facts = readFileSync(file, "utf8").split("\n").map((l) => l.trim().split(/\s+/)).filter((f) => f.length > 1);
+  const containers = Object.fromEntries(facts.filter((f) => f[0] === "containers").map((f) => [f[1], { seconds: Number(f[2]), count: Number(f[3]) }]));
+  const lines = [];
+  const besides = ["test-db", "stack"].filter((k) => containers[k]);
+  const beside = besides.reduce((sum, k) => sum + containers[k].seconds, 0);
+  const named = { "test-db": "test PostgreSQL servers", stack: "clean stack" };
+  const parts = besides.map((k) => `${named[k]} ${containers[k].seconds.toFixed(0)} s (${containers[k].count} containers)`);
+  lines.push(`the run's own containers beside its stages: ${parts.length ? parts.join(", ") : "none found"}; the run's own processor time in all ${(stagesCpu + beside).toFixed(0)} s`);
+  if (Number.isFinite(machine) && machine > 0) {
+    const other = machine - stagesCpu - beside;
+    lines.push(`other runs' and the machine's own work beside the verify: ${other.toFixed(0)} s (${((other / machine) * 100).toFixed(1)} % of the machine's)`);
+  }
+  const memory = facts.find((f) => f[0] === "memory");
+  if (memory) lines.push(`memory: the run's own containers together at most ${Number(memory[1]).toFixed(1)} GB; the machine's available memory at its lowest ${Number(memory[2]) < 0 ? "not recorded" : `${Number(memory[2]).toFixed(1)} GB`}`);
+  const probe = facts.find((f) => f[0] === "probe");
+  const quietest = facts.find((f) => f[0] === "quietest");
+  if (probe && quietest) {
+    const [fastest, mean, slowest, readings] = probe.slice(1).map(Number);
+    lines.push(`contention probe (fixed arithmetic, ${readings} readings): fastest ${fastest} ms, mean ${mean} ms, slowest ${slowest} ms; ` +
+      `the stage containers' sampled ${Number(quietest[2]).toFixed(0)} processor seconds would be about ${Number(quietest[1]).toFixed(0)} s at the run's quietest contention (report only)`);
+  }
+  return lines;
 }
 
 console.log("\nTest counts this run:");

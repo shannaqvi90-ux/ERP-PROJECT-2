@@ -59,6 +59,12 @@ public sealed class TestDatabaseServer
     /// <summary>A gate template: its database and the plan it was seeded with.</summary>
     public sealed record GateTemplate(string Database, SeedPlan Plan);
 
+    /// <summary>The ./erp verify run this process belongs to (set by ./erp in its stage containers), and the
+    /// labels its containers carry so the run finds them (build/verify-processes.sh).</summary>
+    public const string VerifyRunVariable = "ERP_VERIFY_RUN";
+    public const string VerifyRunLabel = "erp.verify.run";
+    public const string VerifyKindLabel = "erp.verify.kind";
+
     /// <summary>This process's server, started on first use.</summary>
     public static Task<TestDatabaseServer> GetAsync() => Shared.Value;
 
@@ -81,6 +87,11 @@ public sealed class TestDatabaseServer
             // ("could not resize shared memory segment ... No space left on device", G1ListVolumeTests).
             // It is only a ceiling on a memory-backed mount, not memory taken up front.
             .WithCreateParameterModifier(parameters => parameters.HostConfig!.ShmSize = 1024L * 1024 * 1024)
+            // Inside ./erp verify: the run's own label, so the run counts this server's processor time
+            // and memory as its own (round 28: the verify's own containers, beside its stage containers;
+            // build/verify-processes.sh sample_own_containers). A report only; nothing else reads it.
+            .WithLabel(VerifyRunLabel, Environment.GetEnvironmentVariable(VerifyRunVariable) ?? "")
+            .WithLabel(VerifyKindLabel, "test-db")
             .Build();
         await container.StartAsync();
         return new TestDatabaseServer(container, adminPassword);

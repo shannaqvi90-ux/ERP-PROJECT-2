@@ -49,7 +49,7 @@ public sealed class HttpAttackShardTests
         // missed the heavy families. The measured table alone, dealt as For deals, stays balanced, and no
         // single family may weigh more than a fair share, or no dealing could balance the shares.
         var table = AttackShard.MeasuredFamilySeconds;
-        Assert.True(table.Count >= 40, $"{table.Count} measured families");
+        Assert.True(table.Count >= 60, $"{table.Count} measured families");
         Assert.All(table.Keys, k => Assert.StartsWith("/api/", k));
         var endpoints = table.Keys.Select(k => new ApiEndpoint("GET", k, null, ["m.read"], null, SurfaceKind.Data, true)).ToList();
         var shares = Enumerable.Range(0, AttackShard.GateCount).Select(i => AttackShard.For(i, AttackShard.GateCount, endpoints)).ToList();

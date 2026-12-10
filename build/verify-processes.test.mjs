@@ -115,7 +115,7 @@ test('stop_process_trees ends a process, its children and grandchildren, and not
 
 // ---- The ratchet's quiet judgement (verify.quietSeconds) ----
 
-function ratchetRun({ machine, seconds, start, end, samples, max = 3600 }) {
+function ratchetRun({ machine, seconds, start, end, samples, max = 3600, own }) {
   const dir = mkdtempSync(join(tmpdir(), 'erp-ratchet-'));
   try {
     const ratchet = { minimums: { 'suite.dotnetTests': 0, 'suite.webUnitTests': 0, 'suite.e2eTests': 0, 'suite.compareTests': 0, 'suite.buildTests': 0 }, maximums: { 'verify.quietSeconds': max, 'verify.cpuSeconds': 100000 } };
@@ -128,6 +128,7 @@ function ratchetRun({ machine, seconds, start, end, samples, max = 3600 }) {
     if (samples) writeFileSync(join(out, 'verify-load-samples'), samples.map((l, i) => `${1700000000 + 15 * i} ${l} 16`).join('\n') + '\n');
     for (const s of ['dotnet', 'web', 'e2e', 'timing']) writeFileSync(join(out, `cpu-${s}`), '10\n');
     if (machine !== undefined) writeFileSync(join(out, 'cpu-machine'), `${machine}\n`);
+    if (own !== undefined) writeFileSync(join(out, 'cpu-own-containers'), own);
     const r = spawnSync(process.execPath, [join(build, 'ratchet-check.mjs'), join(dir, 'ratchet.json'), out], { encoding: 'utf8' });
     return { status: r.status, text: r.stdout + r.stderr };
   } finally {
@@ -220,4 +221,64 @@ test('a run without cpu-machine says it was not recorded and still passes', () =
   const r = ratchetRun({ seconds: 3500, start: 0.5, end: 1.2, samples: [0.5, 2, 1.2] });
   assert.equal(r.status, 0, r.text);
   assert.match(r.text, /machine processor time over the run: not recorded/);
+});
+
+// Round 28: the run's own containers (stages, test PostgreSQL servers, the clean stack), memory and contention.
+test('own_containers_summary takes each container at its last reading, sums by kind, and weighs stage time by the probe', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'erp-own-'));
+  try {
+    const file = join(dir, 'samples');
+    writeFileSync(file, [
+      '100 probe 40', '100 memavail 50000000',
+      '100 c s1 stage 10000000 1073741824', '100 c d1 test-db 2000000 2147483648',
+      // Twice as slow a probe: the next 20 s of stage time counts 10 s at the quietest contention.
+      '105 probe 80', '105 memavail 40000000',
+      '105 c s1 stage 30000000 1073741824', '105 c d1 test-db 5000000 3221225472', '105 c k1 stack 1500000 536870912',
+      // d1 is gone (removed): it keeps its last reading. A probe of 0 (no reading) changes nothing.
+      '110 probe 0', '110 memavail 45000000',
+      '110 c s1 stage 31000000 1073741824', '110 c k1 stack 2500000 536870912',
+    ].join('\n') + '\n');
+    const r = spawnSync('bash', ['-c', 'source "$1"; own_containers_summary "$2"', 'bash', join(build, 'verify-processes.sh'), file], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const lines = r.stdout.trim().split('\n').sort();
+    assert.deepEqual(lines, [
+      'containers stack 2.5 1',
+      'containers stage 31.0 1',
+      'containers test-db 5.0 1',
+      // Peak: tick 105 holds 1 + 3 + 0.5 GB; lowest available 40,000,000 kB.
+      'memory 4.5 38.1',
+      'probe 40 60.0 80 2',
+      // 10 s at probe 40 (as is), 20 s at probe 80 (10 s), 1 s at the last valid probe, 80 (0.5 s).
+      'quietest 20.5 31.0',
+    ].sort());
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the probe reads a positive number of processor milliseconds for its fixed work', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'erp-probe-'));
+  try {
+    const r = spawnSync('bash', ['-c', 'source "$1"; ERP_PROBE_ITERATIONS=200000 contention_probe "$2/p"', 'bash', join(build, 'verify-processes.sh'), dir], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout.trim(), /^[0-9]+$/);
+    assert.ok(Number(r.stdout) > 0, r.stdout);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the ratchet check reports the run\'s own containers, other work without them, memory and contention, and judges nothing by them', () => {
+  const own = 'containers stage 40.0 4\ncontainers test-db 25.0 14\ncontainers stack 5.0 3\nmemory 41.2 30.5\nprobe 40 55.5 90 1200\nquietest 30.0 40.0\n';
+  const r = ratchetRun({ seconds: 3500, start: 0.5, end: 1.2, samples: [0.5, 2, 1.2], machine: 100, own });
+  assert.equal(r.status, 0, r.text);
+  assert.match(r.text, /the run's own containers beside its stages: test PostgreSQL servers 25 s \(14 containers\), clean stack 5 s \(3 containers\); the run's own processor time in all 70 s/);
+  assert.match(r.text, /other runs' and the machine's own work beside the verify: 30 s \(30\.0 % of the machine's\)/);
+  assert.match(r.text, /memory: the run's own containers together at most 41\.2 GB; the machine's available memory at its lowest 30\.5 GB/);
+  assert.match(r.text, /contention probe \(fixed arithmetic, 1200 readings\): fastest 40 ms, mean 55\.5 ms, slowest 90 ms; the stage containers' sampled 40 processor seconds would be about 30 s/);
+  // The judged line is unchanged: the stages alone.
+  assert.match(r.text, /verify processor time: 40 s \(dotnet 10, web 10, e2e 10, timing 10; maximum 100000 s\)/);
+  const none = ratchetRun({ seconds: 3500, start: 0.5, end: 1.2, samples: [0.5, 2, 1.2], machine: 100 });
+  assert.equal(none.status, 0, none.text);
+  assert.match(none.text, /the run's own containers: not recorded \(no cpu-own-containers\)/);
 });
