@@ -43,11 +43,23 @@ Measured on a builder stack seeded as the verify stack (2,000 generated users) a
    measuring anyway.
 2. **The frame's inner width is read again on every measure** (the scroll bar's room is taken from
    the columns), not only on a resize.
-3. **The need kept when the frame is short is the rows on show and the next three** (one turn of the
-   mouse wheel), not every row drawn; the need of every row drawn is still what a column takes while
-   the frame has room. A value longer than 40rem is cut whatever the width, so it never asks to be
-   kept whole. **New rows ask afresh**: a new search, filter or sort clears the values' needs (the
-   headers' stay), so a column gives back room the rows it showed before needed.
+3. **Room is given in three steps** (`fitColumns(minimums, onShow, available, drawn)`): the values of
+   the rows on show and the next three (one turn of the mouse wheel) are kept whole always; then the
+   values of every row drawn (the ten drawn below the frame too) before any guess or the counted
+   values of a list cell; then the guesses and every value of a list cell, while the frame has room.
+   When even the rows on show do not fit, their needs are kept and the list scrolls, as the bar
+   allows; a row drawn out of sight never holds room the list scrolls sideways for. (A first version
+   with two steps cut e-mails of rows 20 to 24 at 1366x768 to give one user every role.) A value
+   longer than 40rem is cut whatever the width, so it never asks to be kept whole. **New rows ask
+   afresh**: a new search, filter or sort clears the values' needs (the headers' stay), so a column
+   gives back room the rows it showed before needed.
+7. **Robust to the data other specs add** (e2e runs on 2 workers from this run, so any spec may run
+   before design.spec): after tenancy.spec and identity.spec had run, the Arabic branches list needed
+   1.5px more than its frame and the top bar's search field was cut to 91 of 189px by the company
+   chips of the added companies. The list frame's line is now drawn inside its edge (an outline, not
+   a 2px border), and from 1280px the search field keeps its whole text while the company chips give
+   way (they wrap out of sight; every company stays in the switcher). design.spec, print-paper,
+   identity, tenancy, lists and currency specs were run on a stack that other specs had written to.
 4. **The remaining browser drop-downs are the product's own** (SearchSelect): the list filter's
    Condition, the user form's company, role and "Starts work in", the branch line's Emirate. A web
    unit test (`kernel/forms/nativeSelects.test.ts`) now fails on any new `<select>` in a screen; the
