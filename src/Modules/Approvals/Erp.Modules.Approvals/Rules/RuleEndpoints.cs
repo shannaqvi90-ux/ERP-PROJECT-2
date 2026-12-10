@@ -76,7 +76,7 @@ public sealed record SaveRuleRequest(
     [property: ApiExample("Purchase requests over 5,000"), StringLength(ApprovalsDbContext.NameLength), RegularExpression(@"^\S(.*\S)?$"), Description("Unique in the workspace; no blank at either end.")] string? RuleName,
     [property: ApiExample("approvals.demo_requests"), StringLength(ApprovalsDbContext.TypeLength)] string? RecordType,
     bool? IsEnabled,
-    [property: Range(1, 9999), Description("Rules are tried in this order, lowest first; the first whose condition a record meets applies.")] int? Priority,
+    [property: Range(1, 9999), ApiExample("100"), Description("Rules are tried in this order, lowest first; the first whose condition a record meets applies. Left out, 100.")] int? Priority,
     [property: AllowedTextValues(ConditionKinds.Always, ConditionKinds.AmountAtLeast, ConditionKinds.AmountAbove)] string? ConditionKind,
     [property: ApiExample("5000"), Description("In the workspace's base currency; required unless the condition is always. A rule whose condition is always keeps the amount it was given (unused), so switching the condition back finds it again.")] decimal? ThresholdValue,
     [property: StringLength(ApprovalsDbContext.NoteLength)] string? Note,
