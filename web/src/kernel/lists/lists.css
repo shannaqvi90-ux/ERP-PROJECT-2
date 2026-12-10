@@ -887,3 +887,30 @@
     padding-inline: var(--sp-3);
   }
 }
+
+/* A cell of several values (ValueList: a user's roles): the values that fit whole, then the count of
+   the others; nothing is cut in the middle of a value. */
+.list-values {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.list-values-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-values-more {
+  flex: none;
+  padding-inline: 3px;
+  border-radius: 3px;
+  background: var(--hover);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
