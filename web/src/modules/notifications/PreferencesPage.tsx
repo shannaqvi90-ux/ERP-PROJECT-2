@@ -31,7 +31,7 @@ export function PreferencesPage() {
     }
   };
   return (
-    <main className="page" aria-labelledby="nt-prefs-title">
+    <section className="page" aria-labelledby="nt-prefs-title">
       <h1 id="nt-prefs-title">{t("notifications.prefs.title")}</h1>
       <p className="muted">{t("notifications.prefs.intro")}</p>
       {problem && (
@@ -77,6 +77,6 @@ export function PreferencesPage() {
           </tbody>
         </table>
       )}
-    </main>
+    </section>
   );
 }

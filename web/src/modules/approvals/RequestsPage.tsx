@@ -195,7 +195,7 @@ export function RequestPanel({ id, inbox, nav, onChanged, onClose }: { id: strin
                     <ul>
                       {s.tasks.map((task) => (
                         <li key={task.id}>
-                          {localized(task.nameEn, task.nameAr)} <StatusBadge status={task.status} />
+                          <bdi>{localized(task.nameEn, task.nameAr)}</bdi> <StatusBadge status={task.status} />
                           {task.decidedByNameEn && task.decidedByNameEn !== task.nameEn && (
                             <span className="muted"> {t("approvals.task.decidedBy", { name: localized(task.decidedByNameEn, task.decidedByNameAr) })}</span>
                           )}

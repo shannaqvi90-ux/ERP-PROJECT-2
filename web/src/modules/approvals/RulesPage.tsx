@@ -116,7 +116,7 @@ function ApproverPicker({ onPick, exclude }: { onPick: (a: Approver) => void; ex
                   setOpen(false);
                 }}
               >
-                {t(`approvals.approver.${c.kind}`)}: {localized(c.nameEn, c.nameAr)} {c.email && <span className="muted" dir="ltr">{c.email}</span>}
+                {t(`approvals.approver.${c.kind}`)}: <bdi>{localized(c.nameEn, c.nameAr)}</bdi> {c.email && <span className="muted" dir="ltr">{c.email}</span>}
               </button>
             </li>
           ))}
@@ -214,7 +214,7 @@ function RuleForm({ id, nav, types, onSaved, onClose }: { id: string | null; nav
             <div className="ap-editor-approvers" aria-label={t("approvals.rule.approvers")}>
               {s.approvers.map((a) => (
                 <span className="ap-chip" key={`${a.kind}:${a.id}`}>
-                  {t(`approvals.approver.${a.kind}`)}: {localized(a.nameEn, a.nameAr)}
+                  {t(`approvals.approver.${a.kind}`)}: <bdi>{localized(a.nameEn, a.nameAr)}</bdi>
                   {!readOnly && (
                     <button type="button" aria-label={t("approvals.rule.removeApprover", { name: localized(a.nameEn, a.nameAr) })} onClick={() => setStep(i, { approvers: s.approvers.filter((x) => !(x.kind === a.kind && x.id === a.id)) })}>
                       ×

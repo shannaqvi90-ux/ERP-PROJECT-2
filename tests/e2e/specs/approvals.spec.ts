@@ -34,7 +34,8 @@ test.describe("approvals", () => {
     const panel = page.locator(".list-record");
     await expect(panel.getByTestId("decide")).toBeVisible();
     await expect(panel).toContainText(title);
-    await expect(panel).toContainText("7,500");
+    // The request's values are in its read-only fields.
+    await expect(panel.locator("[name=amount]")).toHaveValue(/7,500/);
     await panel.getByTestId("approve").click();
     await expect(panel.getByTestId("request-status")).toHaveText("Approved");
     await expect(panel.getByTestId("decide")).toHaveCount(0);
@@ -58,10 +59,10 @@ test.describe("approvals", () => {
     await expect(panel.getByTestId("decide")).toBeVisible();
     await page.keyboard.press("Alt+x");
     await expect(panel).toContainText("Say why you reject it");
-    await panel.locator("textarea").fill("The quote is out of date.");
+    await panel.getByTestId("decide").locator("textarea").fill("The quote is out of date.");
     await page.keyboard.press("Alt+x");
     await expect(panel.getByTestId("request-status")).toHaveText("Rejected");
-    await expect(panel).toContainText("The quote is out of date.");
+    await expect(panel.locator("[name=decisionComment]")).toHaveValue("The quote is out of date.");
     const record = await sender.get(`/api/approvals/demo/${sent.demo}`);
     expect(((await record.json()) as { status: string }).status).toBe("rejected");
     await sender.dispose();
