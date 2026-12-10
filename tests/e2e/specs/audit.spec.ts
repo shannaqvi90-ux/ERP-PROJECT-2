@@ -5,7 +5,24 @@ import { freshStart, signIn, users } from "./demo";
 /** The rows of the shared list grid (not the tables inside the open record's form). */
 const listRows = (page: Page) => page.locator("table[role=grid] tbody tr");
 
-/** Open the seeded role named `name` (or a name an earlier run left it with) and return its name now. */
+/**
+ * A role of this test's own: the tests rename it and give it a long Arabic name, which the seeded
+ * Staff role (opened by name in navigation.spec beside this one, two workers, owner decision #80)
+ * must never show; no name used here contains "Staff", so a search for it finds only the seeded role.
+ * Returns its English name.
+ */
+async function ownRole(page: Page): Promise<string> {
+  const tag = `${Date.now() % 100000}${Math.random().toString(36).slice(2, 5)}`;
+  const nameEn = `Audit e2e ${tag}`;
+  const answer = await page.request.post("/api/identity/roles", {
+    headers: { "X-Erp-Request": "1" },
+    data: { nameEn, nameAr: `دور سجل التدقيق ${tag}`, permissions: ["identity.profile.update"] },
+  });
+  expect(answer.status(), await answer.text()).toBe(201);
+  return nameEn;
+}
+
+/** Open the role named `name` and return its name now. */
 async function openRole(page: Page, name: string): Promise<string> {
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Roles" }).click();
   await expect(listRows(page).first()).toBeVisible();
@@ -26,8 +43,10 @@ test.describe("the audit trail", () => {
   test("a record's form shows its latest change under its heading and its whole history with Alt+Y", async ({ page }) => {
     await freshStart(page, "en");
     await signIn(page, users.admin);
-    const old = await openRole(page, "Staff");
-    const renamed = `Staff ${Date.now() % 100000}`;
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    const mine = await ownRole(page);
+    const old = await openRole(page, mine);
+    const renamed = `${mine} renamed`;
     await renameRole(page, renamed);
 
     // Under the heading, at once: who, when, and the field's old and new value.
@@ -47,14 +66,15 @@ test.describe("the audit trail", () => {
     await expect(history).toBeHidden();
 
     // Put the name back: the latest change is now that one.
-    await renameRole(page, "Staff");
-    await expect(latest).toContainText(`Name in English: from ${renamed} to Staff`);
+    await renameRole(page, mine);
+    await expect(latest).toContainText(`Name in English: from ${renamed} to ${mine}`);
   });
 
   test("a long change under the heading never widens the form or narrows the list beside it", async ({ page }) => {
     await freshStart(page, "en");
     await signIn(page, users.admin);
-    await openRole(page, "Staff");
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    await openRole(page, await ownRole(page));
     const field = page.locator('[data-field="nameAr"] input');
     const before = await field.inputValue();
     const form = page.locator("form").filter({ has: page.locator(".record-header") }).first();
@@ -83,15 +103,17 @@ test.describe("the audit trail", () => {
   test("the audit log lists changes, filters by field and opens a change with its record", async ({ page }) => {
     await freshStart(page, "en");
     await signIn(page, users.admin);
-    const old = await openRole(page, "Staff");
-    const renamed = `Staff log ${Date.now() % 100000}`;
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    const mine = await ownRole(page);
+    const old = await openRole(page, mine);
+    const renamed = `Log e2e ${Date.now() % 100000}`;
     await renameRole(page, renamed);
 
     await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Audit log" }).click();
     await expect(page).toHaveURL(/\/audit\/log/);
     await expect(listRows(page).first()).toBeVisible();
     // The record's name finds its changes.
-    await page.keyboard.type("staff log");
+    await page.keyboard.type("log e2e");
     const row = listRows(page).filter({ hasText: `Name in English: from ${old} to ${renamed}` }).first();
     await expect(row).toBeVisible();
     await expect(row).toContainText("Mariam Al Mansoori");
@@ -104,7 +126,7 @@ test.describe("the audit trail", () => {
     // The link opens the role itself.
     await change.getByRole("link", { name: "Open the record" }).click();
     await expect(page).toHaveURL(/\/identity\/roles\//);
-    await renameRole(page, "Staff");
+    await renameRole(page, mine);
   });
 
   test("in Arabic: the log, the field names and the change read in Arabic", async ({ page }) => {
