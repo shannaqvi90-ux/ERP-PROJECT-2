@@ -122,7 +122,8 @@ public sealed record ContactRow(
 /// </summary>
 public sealed record SaveContactRequest(
     [property: ApiExample("organisation"), RegularExpression("^(organisation|person)$")] string? Kind,
-    [property: ApiExample("C123456"), StringLength(30), RegularExpression(ContactsValidation.CodePattern)] string? Code,
+    [property: ApiExample("C123456"), StringLength(30), RegularExpression(ContactsValidation.CodePattern),
+     Description("The contact's reference, unique in the workspace. Left empty on a new contact, it gets the next number of the workspace's contact sequence in document numbering (document type 'contacts.contact', one sequence for every company, its format set on the Document numbering screen); a typed reference never moves that sequence.")] string? Code,
     [property: ApiExample("Al Noor Trading LLC"), StringLength(ContactsValidation.NameMaxLength)] string? NameEn,
     [property: ApiExample("شركة النور للتجارة ذ.م.م"), StringLength(ContactsValidation.NameMaxLength)] string? NameAr,
     Guid? OrganisationId,
@@ -232,7 +233,7 @@ internal static class ContactEndpoints
 
         group.MapPost("/contacts", Create)
             .WithName("contacts.contacts.create")
-            .WithSummary("Create a contact (an organisation or a person). Possible duplicates are not refused: ask /api/contacts/contacts/duplicates first to warn the user.")
+            .WithSummary("Create a contact (an organisation or a person). Possible duplicates are not refused: ask /api/contacts/contacts/duplicates first to warn the user. Without a reference it takes the next number of the workspace's contact sequence (409 numbering.busy when another save holds it too long).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict)
             .RequirePermission(ContactsPermissions.ContactsCreate);
