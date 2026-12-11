@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { ApiError, api } from "../../../kernel/api";
 import { Dialog } from "../../../kernel/dialog";
+import { SearchSelect } from "../../../kernel/forms/SearchSelect";
 import { useI18n } from "../../../kernel/i18n";
 import { SkeletonRows } from "../../../kernel/ui";
 import { byteSize } from "../bytes";
@@ -515,13 +516,14 @@ function WorkspacePanel({ code, canManage, defaultRetention, onClose, onChanged 
               >
                 <label className="field">
                   <span className="field-label">{t("platform.operator.changePlan")}</span>
-                  <select value={planKey} onChange={(e) => setPlanKey(e.target.value)} disabled={w.source === "licence"}>
-                    {plans.map((p) => (
-                      <option key={p.key} value={p.key}>
-                        {name(p)}
-                      </option>
-                    ))}
-                  </select>
+                  <SearchSelect
+                    id="operator-change-plan"
+                    name="plan"
+                    value={planKey}
+                    options={plans.map((p) => ({ value: p.key, label: name(p) }))}
+                    disabled={w.source === "licence"}
+                    onChange={setPlanKey}
+                  />
                 </label>
                 <button type="submit" className="button" disabled={busy || w.source === "licence" || planKey === w.planKey}>
                   {t("platform.operator.apply")}
@@ -712,20 +714,26 @@ function NewWorkspaceDialog({ onClose, onCreated }: { onClose: () => void; onCre
           {field("adminName", t("platform.operator.adminName"))}
           <label className="field">
             <span className="field-label">{t("platform.operator.language")}</span>
-            <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })}>
-              <option value="en">{t("platform.operator.languageEn")}</option>
-              <option value="ar">{t("platform.operator.languageAr")}</option>
-            </select>
+            <SearchSelect
+              id="operator-new-language"
+              name="language"
+              value={form.language}
+              options={[
+                { value: "en", label: t("platform.operator.languageEn") },
+                { value: "ar", label: t("platform.operator.languageAr") },
+              ]}
+              onChange={(language) => setForm({ ...form, language })}
+            />
           </label>
           <label className="field">
             <span className="field-label">{t("platform.plan.name")}</span>
-            <select value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value })}>
-              {plans.map((p) => (
-                <option key={p.key} value={p.key}>
-                  {language === "ar" ? p.nameAr : p.nameEn}
-                </option>
-              ))}
-            </select>
+            <SearchSelect
+              id="operator-new-plan"
+              name="plan"
+              value={form.plan}
+              options={plans.map((p) => ({ value: p.key, label: language === "ar" ? p.nameAr : p.nameEn }))}
+              onChange={(plan) => setForm({ ...form, plan })}
+            />
           </label>
           {error && (
             <p className="field-error" role="alert">
