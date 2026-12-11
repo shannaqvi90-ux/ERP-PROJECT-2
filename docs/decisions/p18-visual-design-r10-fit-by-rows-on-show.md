@@ -113,4 +113,11 @@ Client-side only, no endpoint, table or job: +9 e2e tests (about 60 to 90 s of b
 - The users list still fits at 1366x900, 1366x768 and 1280x900: its design.spec tests already judge
   every drawn row with the same check, so its drawn rows fitted before this change.
 - Processor time: no new test; unchanged.
+- Fixer's targeted run (2026-12-11, own stack b-p18-visual-design seeded as the verify stack, 2,000
+  users, 2 worker sets): web tsc passed; vitest 894 of 894; Erp.Gates.Tests filtered to
+  G1TenantSourceTests, MoneyGateTests, G1ClientStateTests, G2ClientAddressCodeTests,
+  LicenceGateTests and AuditGateTests 30 of 30; the whole Playwright suite with 2 workers 221 of 221
+  (8.8 min wall); then, on the same stack after every other spec had written its data (long audit
+  rows included), design.spec's every-list sweep (1366/1440/1920, en and ar) and the users-list fit
+  tests again: 18 of 18. The full ./erp verify was not run (the integrator's alone run does that).
 
