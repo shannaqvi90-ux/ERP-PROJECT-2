@@ -30,6 +30,11 @@ public sealed class AttachmentsModule : ErpModule
         module.Services.TryAddSingleton<IAttachmentStore, LocalAttachmentStore>();
         // A full tenant export's zip (p14) goes to a store of its own root, never into an attachment folder.
         module.Services.TryAddSingleton<IExportFileStore, LocalExportFileStore>();
+        // The deletion of a closed workspace's files (p17) goes to the same store, when it is the local one, and to the local export
+        // store's folder of the workspace (p14's zips), so no file of a deleted workspace stays behind.
+        module.Services.TryAddSingleton<IAttachmentPurge>(sp => sp.GetRequiredService<IAttachmentStore>() is IAttachmentPurge attachments
+            ? new WorkspaceFilesPurge(attachments, sp.GetService<IExportFileStore>() as LocalExportFileStore)
+            : throw new InvalidOperationException("The attachment store in use cannot delete a workspace's files: register an IAttachmentPurge for it."));
         // A full tenant export (p14) reads the workspace's files through this contract.
         module.Services.AddScoped<IAttachmentExport, AttachmentExport>();
         module.Services.AddScoped<Erp.Modules.Platform.Contracts.IPlanUsage, StorageUsage>();

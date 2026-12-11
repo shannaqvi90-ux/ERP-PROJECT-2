@@ -65,6 +65,10 @@ public sealed class PlanService(PlatformDbContext db, ModuleCatalog catalog, Pla
             throw new PlatformException("planFromLicence");
         }
         var current = row.Modules.ToHashSet(StringComparer.Ordinal);
+        if (current.Contains(module) == on)
+        {
+            throw new PlatformException(on ? "moduleAlreadyOn" : "moduleAlreadyOff", module);
+        }
         if (on)
         {
             var missing = catalog.FindModule(module)!.Module.Requires.Where(r => !current.Contains(r)).ToList();

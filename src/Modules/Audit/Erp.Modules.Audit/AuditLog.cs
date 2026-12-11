@@ -77,7 +77,7 @@ internal static class AuditLog
     public const string Key = AuditLists.Log;
 
     /// <summary>Who may make a change: a person, the demo seed, a background job, the system.</summary>
-    public static readonly System.Collections.Immutable.ImmutableArray<string> ActorKinds = ["user", "seed", "job", "system", "unknown"];
+    public static readonly System.Collections.Immutable.ImmutableArray<string> ActorKinds = ["user", "seed", "job", "system", "operator", "unknown"];
 
     public static ListBinding<AuditEntry> Create(IEnumerable<AuditRecordType> types, AuditTexts texts) =>
         ListBinding<AuditEntry>.For(new ListDefinition(

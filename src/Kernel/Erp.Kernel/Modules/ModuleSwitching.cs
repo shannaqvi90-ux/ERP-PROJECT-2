@@ -18,7 +18,8 @@ public interface ITenantPlanSource
 /// <param name="ModulesOn">Names of the switchable modules that are on.</param>
 /// <param name="WritesStopped">True when new writes are refused (an expired licence past its grace period).</param>
 /// <param name="Active">False once the tenant is suspended or closed through the platform: no sign-in and no job runs.</param>
-public sealed record TenantPlanState(IReadOnlySet<string> ModulesOn, bool WritesStopped, bool Active = true);
+/// <param name="Closing">True while the tenant is closed and its data is kept for the retention period.</param>
+public sealed record TenantPlanState(IReadOnlySet<string> ModulesOn, bool WritesStopped, bool Active = true, bool Closing = false);
 
 /// <summary>Marks every endpoint of a module's route group with the module that owns it.</summary>
 public sealed record ModuleOwnerMetadata(string Module);
@@ -94,9 +95,9 @@ public sealed class ModuleSwitchState(ModuleCatalog catalog, IServiceProvider se
         Applies && await StateAsync(cancellationToken) is { WritesStopped: true };
 }
 
-/// <summary>Runs after authentication and before authorisation: refuses a request to an endpoint of
-/// a module the tenant has off with the answer an unknown route gets, and refuses writes of a
-/// tenant whose licence is past its grace period (signing out stays possible).</summary>
+/// <summary>Runs after authentication and before authorisation: refuses every request of a workspace the platform suspended
+/// or is closing, refuses a request to an endpoint of a module the tenant has off with the answer an unknown route gets, and
+/// refuses writes of a tenant whose licence is past its grace period, except exports (signing out stays possible).</summary>
 internal sealed class ModuleSwitchMiddleware(RequestDelegate next)
 {
     public async Task InvokeAsync(HttpContext context)
@@ -106,6 +107,14 @@ internal sealed class ModuleSwitchMiddleware(RequestDelegate next)
             var state = context.RequestServices.GetRequiredService<ModuleSwitchState>();
             if (state.Applies)
             {
+                // A workspace the platform suspended or is closing answers like a session that has ended, whatever its sign-in
+                // status says (a second layer: the session resolver already refuses a suspended workspace). Signing out stays possible.
+                if (context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/api/auth/sign-out") &&
+                    !await state.ActiveAsync(context.RequestAborted))
+                {
+                    await Problems.Write(context, StatusCodes.Status401Unauthorized, "auth.required");
+                    return;
+                }
                 if (endpoint.Metadata.GetMetadata<ModuleOwnerMetadata>() is { } owner &&
                     !await state.IsOnAsync(owner.Module, context.RequestAborted))
                 {
@@ -114,6 +123,8 @@ internal sealed class ModuleSwitchMiddleware(RequestDelegate next)
                 }
                 if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method) && !HttpMethods.IsOptions(context.Request.Method) &&
                     context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/api/auth") &&
+                    // An export (the full workspace export, a list's export) only reads: the data stays exportable after the licence ends.
+                    endpoint.Metadata.GetMetadata<Security.SurfaceKindAttribute>() is not { Kind: Security.SurfaceKind.Export } &&
                     await state.WritesStoppedAsync(context.RequestAborted))
                 {
                     await Problems.Write(context, StatusCodes.Status403Forbidden, "plan.writesStopped");

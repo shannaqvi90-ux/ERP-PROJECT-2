@@ -12,6 +12,8 @@
 #   ./erp tenant create --code <code> --name-en <name> --name-ar <name> --admin-email <e-mail> --admin-name <name> [--language en|ar]
 #   ./erp tenant suspend|activate --code <code> | ./erp tenant list
 #   ./erp platform list | show --code <code> | set-plan --code <code> --plan <plan> | module-on|module-off --code <code> --module <module> | suspend|reactivate|close --code <code> | licence-apply --code <code> --file <file>   (modules, plans, licences, lifecycle)
+#   ./erp platform purge-due [--code <code>]   delete closed workspaces whose retention period has ended (rows, files; a deletion record without their data)
+#   ./erp platform operator-add --email <e-mail> --name <name> [--manage] | operator-disable|operator-password --email <e-mail> | operator-list   (operator console accounts)
 #                               platform operator commands against the running demo's database
 #                               (initial password from ERP_TENANT_ADMIN_PASSWORD, else generated;
 #                               it is temporary: the first sign-in asks for a password of their own)
@@ -22,6 +24,8 @@
 #   ERP_PROJECT           compose project name                 (default erp)
 #   ERP_HTTP_PORT         demo web port                         (default 8080)
 #   ERP_DB_PORT           demo PostgreSQL port                  (default 5440)
+#   ERP_OPERATOR_PORT     demo operator console port, on 127.0.0.1 only (default ERP_HTTP_PORT + 2; the verify stack's: its web port + 2)
+#   ERP_RETENTION_DAYS    days a closed workspace's data is kept before it may be deleted (the owner's decision, needs-human #45; no default)
 #   ERP_SEED_VOLUME       users seeded in the demo tenant       (default 100000)
 #   ERP_VERIFY_HTTP_PORT  web port of the stack verify starts   (default ERP_HTTP_PORT + 10)
 #   ERP_VERIFY_DB_PORT    db port of the stack verify starts    (default ERP_DB_PORT + 10)
@@ -61,6 +65,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The folder ./erp was started in: ./erp platform's licence files and keys are read and written there.
+CALLER_DIR="$PWD"
 cd "$ROOT"
 
 export ERP_PROJECT="${ERP_PROJECT:-erp}"
@@ -135,8 +141,32 @@ require_docker() {
 compose() {
   local project="$1" http="$2" db="$3" volume="$4"
   shift 4
-  ERP_PROJECT="$project" ERP_HTTP_PORT="$http" ERP_DB_PORT="$db" ERP_SEED_VOLUME="$volume" \
+  # The operator console's port (p17): ERP_OPERATOR_PORT for the demo, else the web port + 2 (the verify stack: its own web port + 2).
+  local operator_port=$((http + 2))
+  if [[ "$http" == "$ERP_HTTP_PORT" && -n "${ERP_OPERATOR_PORT:-}" ]]; then operator_port="$ERP_OPERATOR_PORT"; fi
+  ERP_PROJECT="$project" ERP_HTTP_PORT="$http" ERP_DB_PORT="$db" ERP_SEED_VOLUME="$volume" ERP_OPERATOR_PORT="$operator_port" \
+    ERP_LICENCE_PUBLIC_KEY="${ERP_LICENCE_PUBLIC_KEY:-$(demo_licence_key)}" \
     ERP_IMAGE_TAG="$project" docker compose -p "$project" -f "$ROOT/compose.yaml" "$@"
+}
+
+# The demo's licence key (p17): a throwaway test key pair made once in .data/licence-test/ (git ignores .data/), so a licence file
+# signed with it (./erp platform licence-sign --key .data/licence-test/licence-test-private.pem ...) can be applied to a demo workspace.
+# Never the publisher's key (needs-human #46). Prints the public half, or nothing before the image exists.
+demo_licence_key() {
+  local folder="$ROOT/.data/licence-test"
+  if [[ -s "$folder/licence-test-public.txt" ]]; then
+    cat "$folder/licence-test-public.txt"
+  fi
+}
+
+make_demo_licence_key() {
+  local project="$1" http="$2" db="$3" volume="$4"
+  local folder="$ROOT/.data/licence-test"
+  [[ -s "$folder/licence-test-public.txt" ]] && return 0
+  mkdir -p "$folder"
+  compose "$project" "$http" "$db" "$volume" run --rm --no-deps -T --user "$(id -u):$(id -g)" -v "$folder":/keys \
+    setup platform licence-test-key --out /keys >/dev/null \
+    || echo "(no demo licence key: licence files cannot be applied to this demo)" >&2
 }
 
 # http <port> <method> <path> [json body]  -> prints status line and body (bash /dev/tcp, no curl needed)
@@ -164,11 +194,16 @@ stack_up() {
   local project="$1" http="$2" db="$3" volume="$4"
   bold "Building the application image"
   compose "$project" "$http" "$db" "$volume" build setup
+  make_demo_licence_key "$project" "$http" "$db" "$volume"
   bold "Starting PostgreSQL, setting up the database (roles, migrations, seed: $volume users) and serving"
   compose "$project" "$http" "$db" "$volume" up -d --wait db
   compose "$project" "$http" "$db" "$volume" up --no-build --exit-code-from setup setup \
     || { compose "$project" "$http" "$db" "$volume" logs setup | tail -50; fail "database setup failed"; }
-  compose "$project" "$http" "$db" "$volume" up -d --no-build app worker
+  # The demo's platform operator account (p17): the demo password, may look and change. Kept if it is there already.
+  compose "$project" "$http" "$db" "$volume" run --rm --no-deps -T -e ERP_OPERATOR_PASSWORD="$DEMO_PASSWORD" setup \
+    platform operator-add --email operator@platform.example --name "Platform operator" --manage --if-missing --operator erp-up >/dev/null \
+    || fail "the demo's operator account could not be made"
+  compose "$project" "$http" "$db" "$volume" up -d --no-build app worker operator
   if ! wait_healthy "$http" 300; then
     compose "$project" "$http" "$db" "$volume" logs app | tail -50
     fail "the app did not become healthy on port $http"
@@ -193,6 +228,9 @@ $(bold "The demo is running ($((SECONDS - started)) s): http://localhost:$ERP_HT
   Team sign-in addresses (the e-mail domain is filled in: type the part before "@", Enter, password, Enter)
     http://localhost:$ERP_HTTP_PORT/?domain=alnoor.example
     http://localhost:$ERP_HTTP_PORT/?domain=gulfsteel.example
+
+  Operator console (platform operators only, this machine): http://localhost:${ERP_OPERATOR_PORT:-$((ERP_HTTP_PORT + 2))}
+    operator@platform.example  Platform operator (password: $DEMO_PASSWORD)
 
   API description: http://localhost:$ERP_HTTP_PORT/api/openapi/v1.json
   Database:        localhost:$ERP_DB_PORT (./erp psql)
@@ -335,7 +373,7 @@ verify_stack_and_e2e() {
   # suite's heaviest load) is over, so a busy machine does not decide them.
   until [[ -f "$VERIFY_OUT/dotnet.status" ]]; do sleep 2; done
   bold "End-to-end tests in Chromium"
-  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD" -e ERP_E2E_WORKERS="$ERP_E2E_WORKERS"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
+  run_toolbox "$VERIFY_OUT" --name "${project}-e2e" -e ERP_BASE_URL="http://localhost:$ERP_VERIFY_HTTP_PORT" -e ERP_OPERATOR_URL="http://localhost:$((ERP_VERIFY_HTTP_PORT + 2))" -e ERP_DEMO_PASSWORD="$DEMO_PASSWORD" -e ERP_E2E_WORKERS="$ERP_E2E_WORKERS"     "$TOOLBOX_IMAGE" bash /src/build/verify-inside.sh e2e
 }
 
 cmd_verify() {
@@ -421,8 +459,26 @@ cmd_tenant() {
 
 cmd_platform() {
   require_docker
-  compose "$ERP_PROJECT" "$ERP_HTTP_PORT" "$ERP_DB_PORT" 0 run --rm --no-deps -T \
-    -e ERP_OPERATOR="${ERP_OPERATOR:-$(id -un)@$(hostname -s 2>/dev/null || hostname)}" setup platform "$@"
+  # Licence files and keys (--file, --key, --out) are read from and written to the folder ./erp is started in, mounted at /work and
+  # used as this user, so they take ordinary paths under that folder.
+  local files=() args=() next=""
+  case "${1:-}" in
+    licence-apply|licence-sign|licence-test-key) files=(-v "$CALLER_DIR":/work --user "$(id -u):$(id -g)") ;;
+  esac
+  for arg in "$@"; do
+    if ((${#files[@]})) && [[ "$next" == path ]]; then
+      case "$arg" in
+        "$CALLER_DIR"/*) arg="/work/${arg#"$CALLER_DIR"/}" ;;
+        /*) ;;
+        *) arg="/work/$arg" ;;
+      esac
+    fi
+    next=""
+    [[ "$arg" == --file || "$arg" == --key || "$arg" == --out ]] && next=path
+    args+=("$arg")
+  done
+  compose "$ERP_PROJECT" "$ERP_HTTP_PORT" "$ERP_DB_PORT" 0 run --rm --no-deps -T "${files[@]}" \
+    -e ERP_OPERATOR="${ERP_OPERATOR:-$(id -un)@$(hostname -s 2>/dev/null || hostname)}" setup platform "${args[@]}"
 }
 
 cmd_psql() {

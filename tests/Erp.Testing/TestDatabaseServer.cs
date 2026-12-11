@@ -25,6 +25,7 @@ public sealed class TestDatabaseServer
     private readonly string _ownerPassword;
     private readonly string _appPassword;
     private readonly string _workerPassword;
+    private readonly string _operatorPassword;
 
     private TestDatabaseServer(PostgreSqlContainer container, string adminPassword)
     {
@@ -33,6 +34,7 @@ public sealed class TestDatabaseServer
         _ownerPassword = Secret();
         _appPassword = Secret();
         _workerPassword = Secret();
+        _operatorPassword = Secret();
         // ./erp verify runs the tests on the Docker host's network, where the server's own address
         // is reachable: connecting there skips Docker's port-forwarding proxy, which costs a
         // process hop on every round trip. Elsewhere (a developer's machine) the published port.
@@ -139,6 +141,7 @@ public sealed class TestDatabaseServer
             ["ConnectionStrings:Owner"] = ConnectionString(DatabaseRoles.Owner, _ownerPassword, database),
             ["ConnectionStrings:App"] = ConnectionString(DatabaseRoles.App, _appPassword, database),
             ["ConnectionStrings:Worker"] = ConnectionString(DatabaseRoles.Worker, _workerPassword, database),
+            ["ConnectionStrings:Operator"] = ConnectionString(DatabaseRoles.Operator, _operatorPassword, database),
             ["Erp:RateLimits:SignInPerMinute"] = "100000",
             ["Logging:LogLevel:Default"] = "Warning",
             ["Logging:LogLevel:Erp"] = "Warning",

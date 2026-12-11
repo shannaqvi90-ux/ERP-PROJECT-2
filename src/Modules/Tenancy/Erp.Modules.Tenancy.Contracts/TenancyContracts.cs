@@ -31,6 +31,36 @@ public interface IOperatorTenantDirectory
 
     /// <summary>Every workspace's id, code and name, by code.</summary>
     Task<IReadOnlyList<(Guid Id, string Code, string NameEn)>> ListAsync(CancellationToken cancellationToken);
+
+    /// <summary>Every workspace's id, code, names and sign-in status (<c>active</c> or <c>suspended</c>), by code.</summary>
+    Task<IReadOnlyList<OperatorWorkspace>> ListWorkspacesAsync(CancellationToken cancellationToken);
+}
+
+/// <summary>One workspace as the platform operator's directory sees it.</summary>
+public sealed record OperatorWorkspace(Guid Id, string Code, string NameEn, string NameAr, string Status);
+
+/// <summary>A new workspace for the platform operator (the console and <c>tenant create</c>): the tenant, its first company and head
+/// office, the Administrator role and the first administrator, written as the application role bound to the new tenant.</summary>
+/// <param name="Code">2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit.</param>
+public sealed record NewWorkspace(string Code, string NameEn, string NameAr, string AdminEmail, string AdminName, string Language);
+
+/// <summary>The created workspace and its first administrator's temporary password (shown once).</summary>
+public sealed record CreatedWorkspace(Guid Id, string Code, string AdminEmail, string InitialPassword);
+
+/// <summary>Why a new workspace was refused: a stable code (<c>tenancy.provision.&lt;code&gt;</c>) and its arguments.</summary>
+public sealed class WorkspaceRefusedException(string code, params object[] args) : Exception(code)
+{
+    public string Code { get; } = code;
+    public object[] Args { get; } = args;
+}
+
+/// <summary>Creates workspaces for platform operators (the operator console, p17). Needs the operator's directory
+/// (<see cref="IOperatorTenantDirectory"/>) to refuse a code that is taken.</summary>
+public interface IWorkspaceProvisioning
+{
+    /// <summary>Creates the workspace; the audit trail's correlation is <paramref name="correlation"/>. Throws
+    /// <see cref="WorkspaceRefusedException"/> for invalid input or a code already taken.</summary>
+    Task<CreatedWorkspace> CreateAsync(NewWorkspace workspace, string correlation, CancellationToken cancellationToken);
 }
 
 /// <summary>Public facts about a company other modules may use (for example the base currency

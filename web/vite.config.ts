@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 // No React plugin: esbuild compiles TSX with the automatic runtime. That keeps Babel and its
@@ -13,6 +14,14 @@ export default defineConfig({
     sourcemap: false,
     target: "es2022",
     chunkSizeWarningLimit: 400,
+    // Two pages: the workspaces' application (index.html) and the platform operator console (operator.html, p17). The image
+    // serves each from its own process only (Dockerfile: the console's page is removed from the application's web root).
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        operator: fileURLToPath(new URL("./operator.html", import.meta.url)),
+      },
+    },
   },
   test: {
     environment: "happy-dom",

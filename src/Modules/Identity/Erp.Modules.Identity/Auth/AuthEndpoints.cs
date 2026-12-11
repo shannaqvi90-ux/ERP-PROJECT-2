@@ -55,7 +55,8 @@ public sealed record SessionResponse(
     DateTimeOffset? ExpiresAt,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Token = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PasskeySignIn? Passkey = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? WorkspacePermissions = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? WorkspacePermissions = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? ModulesOff = null)
 {
     public static readonly SessionResponse Anonymous = new(false, null, null, [], [], null);
 }
@@ -281,6 +282,9 @@ internal sealed class SessionPayload(IdentityDbContext db, ITenantDirectory tena
             permissions.Order(StringComparer.Ordinal).ToList(),
             menu.For(permissions).Select(m => new SessionMenuItem(m.Key, m.LabelKey, m.Path, m.Group)).ToList(),
             expiresAt,
-            WorkspacePermissions: everywhere);
+            WorkspacePermissions: everywhere,
+            // The switchable modules the workspace has off (p17): the shell answers their screens' addresses as an unknown page.
+            // Absent when none is off.
+            ModulesOff: await services.GetRequiredService<ModuleSwitchState>().OffModulesAsync(cancellationToken) is { Count: > 0 } off ? off : null);
     }
 }
