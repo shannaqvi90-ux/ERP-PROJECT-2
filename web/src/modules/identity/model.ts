@@ -252,6 +252,11 @@ export function rolesSummary(
   elsewhere: string,
   separator: string,
 ): string {
+  return rolesParts(user, roleNames, companyCodes, elsewhere).join(separator);
+}
+
+/** A user's roles as the list shows them, one name each (in one company: the name and the company's code). */
+export function rolesParts(user: Record<string, unknown>, roleNames: ReadonlyMap<string, string>, companyCodes: ReadonlyMap<string, string>, elsewhere: string): string[] {
   const everywhere = (Array.isArray(user.roleIds) ? (user.roleIds as string[]) : []).map((id) => roleNames.get(id)).filter((n): n is string => !!n);
   const inOne = (Array.isArray(user.companyRoles) ? (user.companyRoles as CompanyRole[]) : [])
     .map((c) => {
@@ -263,7 +268,7 @@ export function rolesSummary(
     .filter((n): n is string => !!n);
   const parts = [...everywhere, ...inOne];
   if (user.rolesElsewhere === true) parts.push(elsewhere);
-  return parts.join(separator);
+  return parts;
 }
 
 /** True when the key event should not be taken as a screen shortcut (the user is typing). */

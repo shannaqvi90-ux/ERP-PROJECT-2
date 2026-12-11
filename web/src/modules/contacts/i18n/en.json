@@ -17,7 +17,7 @@
   "contacts.contact.organisation": "Organisation",
   "contacts.contact.jobTitle": "Job title",
   "contacts.contact.code": "Reference",
-  "contacts.contact.codeHint": "Optional; unique in the workspace. Left empty, a new contact gets the workspace's next contact number (for example CT-000123), whichever company you work in.",
+  "contacts.contact.codeHint": "Optional; unique in the workspace. Left empty, a new contact gets the next number of the workspace's Contact sequence, whichever company you work in (for example CT-000123; the format is set under Document numbering).",
   "contacts.contact.email": "E-mail",
   "contacts.contact.mobile": "Mobile",
   "contacts.contact.phone": "Phone",

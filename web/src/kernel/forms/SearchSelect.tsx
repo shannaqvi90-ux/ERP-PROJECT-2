@@ -25,6 +25,7 @@ export function SearchSelect({
   describedBy,
   label,
   placeholder,
+  inputName,
   onChange,
 }: {
   id: string;
@@ -41,6 +42,9 @@ export function SearchSelect({
   label?: string;
   /** What the field says while nothing is chosen (by default: type to search). */
   placeholder?: string;
+  /** A name for the text box itself (the hidden select carries `name` and the value): for a line of
+   * fields addressed by their names, as a quick-add line's are. */
+  inputName?: string;
   onChange: (value: string) => void;
 }) {
   useOverflowTitles();
@@ -110,6 +114,7 @@ export function SearchSelect({
       <input
         ref={input}
         id={id}
+        name={inputName}
         type="text"
         role="combobox"
         aria-autocomplete="list"

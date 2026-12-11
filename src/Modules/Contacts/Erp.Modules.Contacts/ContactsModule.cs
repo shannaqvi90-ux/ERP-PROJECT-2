@@ -6,6 +6,7 @@ using Erp.Kernel.Modules;
 using Erp.Kernel.Shell;
 using Erp.Modules.Contacts.Contracts;
 using Erp.Modules.Contacts.Seeding;
+using Erp.Modules.Numbering.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,6 +33,9 @@ public sealed class ContactsModule : ErpModule
         module.Permissions([.. ContactsPermissions.All]);
         module.DbContext<ContactsDbContext>();
         module.Services.AddScoped<IContactDirectory, ContactDirectory>();
+        // New contacts take their references from the workspace's contact sequence in document numbering
+        // (p10's public contract): this registration replaces the platform's stand-in of the same key.
+        module.Services.AddNumberedDocumentType(ContactEndpoints.ReferenceType);
         module.Endpoints(ContactEndpoints.Map);
         module.Menu(new MenuEntry("contacts.contacts", "contacts.menu.contacts", "/contacts/contacts", ContactsPermissions.ContactsRead, Order: 100));
         module.List(ContactsList.Create());

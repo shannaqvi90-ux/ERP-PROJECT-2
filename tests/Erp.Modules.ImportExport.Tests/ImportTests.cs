@@ -141,7 +141,8 @@ public sealed class ImportTests(ImportExportFixture fixture) : IClassFixture<Imp
         Assert.Equal(0, rejected.GetProperty("rowsImported").GetInt32());
         Assert.Equal(0, (await ListContactsAsync(admin, tag)).GetProperty("items").GetArrayLength());
         var issues = rejected.GetProperty("issues").EnumerateArray().ToList();
-        Assert.Contains(issues, i => i.GetProperty("row").GetInt32() == 3 && i.GetProperty("field").GetString() is "nameEn" or "nameAr");
+        // The missing name is the problem of the file's Name column (the field the file maps), not of a field the file does not have.
+        Assert.Contains(issues, i => i.GetProperty("row").GetInt32() == 3 && i.GetProperty("field").GetString() == "name");
         Assert.Contains(issues, i => i.GetProperty("row").GetInt32() == 4 && i.GetProperty("field").GetString() == "email");
         Assert.Contains(issues, i => i.GetProperty("row").GetInt32() == 5 && i.GetProperty("field").GetString() == "taxRegistrationNumber");
         Assert.True(rejected.GetProperty("hasErrorFile").GetBoolean());
@@ -161,6 +162,26 @@ public sealed class ImportTests(ImportExportFixture fixture) : IClassFixture<Imp
         Assert.Equal(1, skipped.GetProperty("rowsImported").GetInt32());
         Assert.Equal(3, skipped.GetProperty("rowsFailed").GetInt32());
         Assert.Equal(1, (await ListContactsAsync(admin, tag)).GetProperty("items").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task A_missing_name_is_reported_under_the_files_own_name_column_in_the_report_and_the_error_file()
+    {
+        using var admin = await AdminAsync();
+        var tag = Api.Unique("Header");
+        var id = (await Api.UploadCsvAsync(admin, $"Company Name,Email\r\n{tag} LLC,ok@example.ae\r\n,nobody@example.ae\r\n")).GetProperty("id").GetGuid();
+        var checkedRun = await Api.RunAsync(fixture, admin, id, dryRun: true);
+        var issues = checkedRun.GetProperty("issues").EnumerateArray().ToList();
+        Assert.NotEmpty(issues);
+        Assert.All(issues, i => Assert.Equal((3, "name"), (i.GetProperty("row").GetInt32(), i.GetProperty("field").GetString())));
+        Assert.All(issues, i => Assert.DoesNotContain("(English)", i.GetProperty("fieldLabel").GetString()));
+        using var errors = await admin.GetAsync($"{Api.Contacts}/imports/{id}/errors", Cancel);
+        Assert.Equal(HttpStatusCode.OK, errors.StatusCode);
+        var lines = Encoding.UTF8.GetString(await errors.Content.ReadAsByteArrayAsync(Cancel)).Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal(2, lines.Length);
+        // English: the file's own header names the column; Arabic: the field's Arabic name. Never the field the file does not have.
+        Assert.Contains(",Company Name: ", lines[1]);
+        Assert.DoesNotContain("(English)", lines[1]);
     }
 
     [Fact]

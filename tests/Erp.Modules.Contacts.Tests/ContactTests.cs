@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Erp.Modules.Numbering.Contracts;
 using Erp.Testing;
 using Npgsql;
 
@@ -451,12 +452,47 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
         }
     }
 
-    private static long ReferenceNumber(string? code)
+    /// <summary>The workspace's contact sequence as the Document numbering screen lists it (one for every
+    /// company): its pattern, the number the next contact gets, and its version.</summary>
+    private sealed record Series(Guid Id, string Prefix, string Suffix, int Padding, string Reset, bool Gapless, string NextNumber, long NextValue, uint Version)
     {
-        Assert.NotNull(code);
-        Assert.Matches("^CT-([0-9]{6}|[1-9][0-9]{6,17})$", code);
-        return long.Parse(code.AsSpan(3), System.Globalization.CultureInfo.InvariantCulture);
+        /// <summary>The counter value inside a reference this pattern printed today.</summary>
+        public long ValueOf(string? code)
+        {
+            Assert.NotNull(code);
+            var (prefix, suffix) = NumberPattern.Affixes(Prefix, Suffix, Today(), null);
+            var value = NumberPattern.ValueIn(code, prefix, suffix, Padding);
+            Assert.True(value is not null, $"'{code}' is not a number of the contact sequence {Prefix} (padding {Padding}) {Suffix}");
+            return value!.Value;
+        }
+
+        /// <summary>The reference this pattern prints today for <paramref name="value"/>.</summary>
+        public string Number(long value) => NumberPattern.Format(Prefix, Suffix, Padding, Today(), null, value);
     }
+
+    /// <summary>Today in the gate workspaces' time zone (they name none, so Asia/Dubai).</summary>
+    private static DateOnly Today() =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Asia/Dubai")).DateTime);
+
+    private static async Task<Series> SeriesAsync(HttpClient client)
+    {
+        var page = await client.GetFromJsonAsync<JsonElement>("/api/numbering/sequences?take=200", Cancel);
+        var row = page.GetProperty("items").EnumerateArray().Single(r => r.GetProperty("documentType").GetString() == "contacts.contact");
+        Assert.Equal("workspace", row.GetProperty("scope").GetString());
+        Assert.Equal(JsonValueKind.Null, row.GetProperty("companyId").ValueKind);
+        return new Series(row.GetProperty("id").GetGuid(), row.GetProperty("prefix").GetString()!, row.GetProperty("suffix").GetString()!, row.GetProperty("padding").GetInt32(),
+            row.GetProperty("reset").GetString()!, row.GetProperty("gapless").GetBoolean(), row.GetProperty("nextNumber").GetString()!, row.GetProperty("nextValue").GetInt64(),
+            row.GetProperty("version").GetUInt32());
+    }
+
+    /// <summary>Changes the contact sequence's pattern on the Document numbering API, as an administrator
+    /// does on its screen; returns the answer.</summary>
+    private static async Task<HttpResponseMessage> PatternAsync(HttpClient admin, Series series, string prefix, string suffix, int padding) =>
+        await admin.PutAsJsonAsync($"/api/numbering/sequences/{series.Id}", new Dictionary<string, object?>
+        {
+            ["prefix"] = prefix, ["suffix"] = suffix, ["padding"] = padding, ["reset"] = series.Reset, ["gapless"] = series.Gapless,
+            ["perBranch"] = false, ["nextValue"] = null, ["version"] = series.Version,
+        }, Cancel);
 
     private static async Task<Guid> WorkingCompanyAsync(HttpClient client) =>
         (await client.GetFromJsonAsync<JsonElement>("/api/tenancy/workplace", Cancel)).GetProperty("companyId").GetGuid();
@@ -487,7 +523,8 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
         var second = await CreateAsync(admin, Organisation(Unique("Numbered two")));
         var a = first.GetProperty("code").GetString();
         var b = second.GetProperty("code").GetString();
-        Assert.Equal(ReferenceNumber(a) + 1, ReferenceNumber(b));
+        var series = await SeriesAsync(admin);
+        Assert.Equal(series.ValueOf(a) + 1, series.ValueOf(b));
         var typed = await CreateAsync(admin, With(Organisation(Unique("Typed reference")), ("code", Unique("TYPED").Replace(' ', '-'))));
         Assert.StartsWith("TYPED-", typed.GetProperty("code").GetString(), StringComparison.Ordinal);
         // A saved change leaves the reference as it is.
@@ -498,43 +535,53 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
         Assert.Equal(a, (await Json(put)).GetProperty("code").GetString());
     }
 
-    /// <summary>The r3 fault: each company had its own CT- sequence while a reference is unique in the whole
-    /// workspace, so in every company but the first a new contact was saved silently without a reference and
-    /// five numbers were logged against it. Contacts belong to the workspace, so they have one sequence.</summary>
+    /// <summary>The r3 fault (each company had its own CT- sequence while a reference is unique in the whole
+    /// workspace) and the r4 one (an in-module counter made from the references contacts hold, so a cleared
+    /// reference was given again): references come from the one sequence document numbering keeps for the
+    /// whole workspace, whichever company the user works in, and each number is recorded with its contact.</summary>
     [Fact]
-    public async Task Every_company_of_the_workspace_numbers_new_contacts_from_one_sequence_and_nothing_is_logged_outside_the_contact()
+    public async Task Every_company_of_the_workspace_numbers_new_contacts_from_the_workspace_sequence_and_each_number_is_recorded_with_its_contact()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
         var home = await WorkingCompanyAsync(admin);
         var companies = (await admin.GetFromJsonAsync<JsonElement>("/api/tenancy/workplace", Cancel)).GetProperty("companies").EnumerateArray()
             .Select(c => c.GetProperty("id").GetGuid()).ToList();
         Assert.True(companies.Count >= 2, $"the gate workspace has {companies.Count} companies");
-        var issuedBefore = await ScalarAsync("SELECT count(*) FROM numbering.issued_numbers WHERE document_type LIKE 'contacts%'");
-        var codes = new List<string>();
+        var companyIssuedBefore = await ScalarAsync("SELECT count(*) FROM numbering.issued_numbers WHERE document_type LIKE 'contacts%'");
+        var created = new List<(Guid Id, string Code)>();
         try
         {
             foreach (var company in companies.Append(home))
             {
                 await WorkInAsync(admin, company);
-                var created = await CreateAsync(admin, Organisation(Unique("Numbered in a company")));
-                var code = created.GetProperty("code").GetString();
+                var contact = await CreateAsync(admin, Organisation(Unique("Numbered in a company")));
+                var code = contact.GetProperty("code").GetString();
                 Assert.False(string.IsNullOrEmpty(code), $"a contact created in company {company} was saved without a reference");
-                codes.Add(code!);
+                created.Add((contact.GetProperty("id").GetGuid(), code!));
             }
         }
         finally
         {
             await WorkInAsync(admin, home);
         }
-        for (var i = 1; i < codes.Count; i++)
+        var series = await SeriesAsync(admin);
+        for (var i = 1; i < created.Count; i++)
         {
-            Assert.Equal(ReferenceNumber(codes[i - 1]) + 1, ReferenceNumber(codes[i]));
+            Assert.Equal(series.ValueOf(created[i - 1].Code) + 1, series.ValueOf(created[i].Code));
         }
-        // Nothing is used up or recorded elsewhere: the number lives with the contact alone.
-        Assert.Equal(issuedBefore, await ScalarAsync("SELECT count(*) FROM numbering.issued_numbers WHERE document_type LIKE 'contacts%'"));
+        // The Document numbering screen's next number is the one after the last reference given.
+        Assert.Equal(series.Number(series.ValueOf(created[^1].Code) + 1), series.NextNumber);
+        // Each number is recorded once in the workspace's sequence, with the contact it went to; no company
+        // sequence numbers contacts.
+        foreach (var (id, code) in created)
+        {
+            Assert.Equal(1, await ScalarAsync(
+                "SELECT count(*) FROM numbering.workspace_issued_numbers WHERE tenant_id = @t AND document_type = 'contacts.contact' AND number = @n AND source_id = @id",
+                ("t", Env.TenantA.Id), ("n", code), ("id", id)));
+        }
+        Assert.Equal(companyIssuedBefore, await ScalarAsync("SELECT count(*) FROM numbering.issued_numbers WHERE document_type LIKE 'contacts%'"));
         Assert.Equal(0, await ScalarAsync("SELECT count(*) FROM numbering.sequences WHERE document_type LIKE 'contacts%'"));
-        // No contact of the workspace is left without a reference by the automatic numbering.
-        Assert.Equal(codes.Count, await ScalarAsync("SELECT count(*) FROM contacts.contacts WHERE code = ANY(@codes)", ("codes", codes.ToArray())));
+        Assert.Equal(created.Count, await ScalarAsync("SELECT count(*) FROM contacts.contacts WHERE code = ANY(@codes)", ("codes", created.Select(c => c.Code).ToArray())));
     }
 
     [Fact]
@@ -542,51 +589,132 @@ public sealed class ContactTests(ContactsFixture fixture) : IClassFixture<Contac
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
         var tasks = Enumerable.Range(0, 8).Select(i => CreateAsync(admin, Organisation(Unique($"Concurrent {i}")))).ToList();
-        var numbers = (await Task.WhenAll(tasks)).Select(c => ReferenceNumber(c.GetProperty("code").GetString())).Order().ToList();
+        var codes = (await Task.WhenAll(tasks)).Select(c => c.GetProperty("code").GetString()).ToList();
+        var series = await SeriesAsync(admin);
+        var numbers = codes.Select(series.ValueOf).Order().ToList();
         Assert.Equal(numbers.Count, numbers.Distinct().Count());
         Assert.Equal(numbers[0] + numbers.Count - 1, numbers[^1]);
     }
 
+    /// <summary>The r4 critic's repro: a contact's reference changed (or cleared) after it was given, and the
+    /// next new contact got the same number, so two contacts carried it in the audit trail.</summary>
     [Fact]
-    public async Task A_typed_reference_in_the_automatic_form_moves_the_counter_past_it_and_other_forms_do_not()
+    public async Task A_reference_changed_or_cleared_after_it_was_given_is_never_given_to_another_contact()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
-        var last = ReferenceNumber((await CreateAsync(admin, Organisation(Unique("Before typed")))).GetProperty("code").GetString());
-        var typed = $"CT-{last + 500:D6}";
-        await CreateAsync(admin, With(Organisation(Unique("Typed automatic form")), ("code", typed)));
-        // Leading zeros beyond six digits are not the automatic form: they never move the counter.
-        await CreateAsync(admin, With(Organisation(Unique("Typed padded")), ("code", $"CT-{last + 900:D12}")));
-        var next = await CreateAsync(admin, Organisation(Unique("After typed")));
-        Assert.Equal(last + 501, ReferenceNumber(next.GetProperty("code").GetString()));
+        var given = new List<string>();
+        foreach (var replacement in new[] { Unique("VIP-REUSE").Replace(' ', '-'), null })
+        {
+            var first = await CreateAsync(admin, Organisation(Unique("Reuse probe first")));
+            var code = first.GetProperty("code").GetString()!;
+            given.Add(code);
+            var edit = Editable(first);
+            edit["code"] = replacement;
+            using var put = await admin.PutAsJsonAsync($"/api/contacts/contacts/{first.GetProperty("id").GetGuid()}", edit, Cancel);
+            Assert.Equal(HttpStatusCode.OK, put.StatusCode);
+            Assert.NotEqual(code, (await Json(put)).GetProperty("code").GetString());
+            var second = await CreateAsync(admin, Organisation(Unique("Reuse probe second")));
+            var next = second.GetProperty("code").GetString()!;
+            given.Add(next);
+            var series = await SeriesAsync(admin);
+            Assert.NotEqual(code, next);
+            Assert.Equal(series.ValueOf(code) + 1, series.ValueOf(next));
+        }
+        // No reference was ever inserted for two different contacts.
+        Assert.Equal(0, await ScalarAsync(
+            "SELECT count(*) FROM (SELECT record_code FROM audit.entries WHERE table_schema = 'contacts' AND table_name = 'contacts' AND action = 'insert' AND record_code = ANY(@codes) GROUP BY record_code HAVING count(DISTINCT record_id) > 1) twice",
+            ("codes", given.ToArray())));
     }
 
+    /// <summary>A typed reference never moves the sequence (r4: one typed in the automatic form did, and a
+    /// typed CT-999999999999999999 stopped automatic references for the whole workspace). When the sequence
+    /// reaches a number a contact already holds, that number is recorded as that contact's and passed over.</summary>
     [Fact]
-    public async Task When_no_automatic_reference_is_left_the_save_is_refused_on_the_reference_in_both_languages_and_nothing_is_saved()
+    public async Task A_typed_reference_never_moves_the_sequence_and_a_number_a_contact_already_holds_is_passed_over()
     {
         using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
-        var highest = await CreateAsync(admin, With(Organisation(Unique("Highest reference")), ("code", "CT-999999999999999999")));
+        var series = await SeriesAsync(admin);
+        var next = series.NextValue;
+        var ahead = await CreateAsync(admin, With(Organisation(Unique("Typed ahead")), ("code", series.Number(next + 1))));
+        var highest = await CreateAsync(admin, With(Organisation(Unique("Typed highest")), ("code", series.Number(NumberPattern.MaxValue))));
+        Assert.Equal(series.NextNumber, (await SeriesAsync(admin)).NextNumber);
+        var first = await CreateAsync(admin, Organisation(Unique("After typed one")));
+        Assert.Equal(series.Number(next), first.GetProperty("code").GetString());
+        var second = await CreateAsync(admin, Organisation(Unique("After typed two")));
+        Assert.Equal(series.Number(next + 2), second.GetProperty("code").GetString());
+        Assert.Equal(series.Number(next + 3), (await SeriesAsync(admin)).NextNumber);
+        // The passed-over number is recorded as the typed contact's, never as the contact being saved.
+        Assert.Equal(1, await ScalarAsync(
+            "SELECT count(*) FROM numbering.workspace_issued_numbers WHERE tenant_id = @t AND document_type = 'contacts.contact' AND number = @n AND source_id = @id",
+            ("t", Env.TenantA.Id), ("n", series.Number(next + 1)), ("id", ahead.GetProperty("id").GetGuid())));
+        Assert.Equal(1, await ScalarAsync("SELECT count(*) FROM contacts.contacts WHERE code = @n", ("n", series.Number(next + 1))));
+        Assert.Equal(series.Number(NumberPattern.MaxValue), highest.GetProperty("code").GetString());
+    }
+
+    /// <summary>The preview on the Document numbering screen is the reference the next contact gets, and a
+    /// format the workspace chooses there (CUS- and the year, five digits) is the one new contacts get.</summary>
+    [Fact]
+    public async Task The_document_numbering_preview_is_the_next_contacts_reference_and_a_format_chosen_there_is_used()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var before = await SeriesAsync(admin);
+        Assert.Equal(before.NextNumber, (await CreateAsync(admin, Organisation(Unique("Preview agrees")))).GetProperty("code").GetString());
+        var series = await SeriesAsync(admin);
+        using (var changed = await PatternAsync(admin, series, "CUS-{YYYY}-", series.Suffix, 5))
+        {
+            Assert.True(changed.StatusCode == HttpStatusCode.OK, await changed.Content.ReadAsStringAsync(Cancel));
+        }
         try
         {
-            var name = Unique("No number left");
+            var custom = await SeriesAsync(admin);
+            Assert.StartsWith($"CUS-{Today().Year}-", custom.NextNumber, StringComparison.Ordinal);
+            Assert.Equal(series.NextValue, custom.NextValue);
+            var contact = await CreateAsync(admin, Organisation(Unique("Customer format")));
+            Assert.Equal(custom.NextNumber, contact.GetProperty("code").GetString());
+            Assert.Equal(custom.Number(custom.NextValue + 1), (await SeriesAsync(admin)).NextNumber);
+        }
+        finally
+        {
+            using var back = await PatternAsync(admin, await SeriesAsync(admin), before.Prefix, before.Suffix, before.Padding);
+            Assert.True(back.StatusCode == HttpStatusCode.OK, await back.Content.ReadAsStringAsync(Cancel));
+        }
+    }
+
+    /// <summary>Document numbering lets a prefix hold '#', which a contact's reference may not: the save is
+    /// refused on the reference with the number named, in English and Arabic, nothing is saved and no number
+    /// is used up; a typed reference is still accepted.</summary>
+    [Fact]
+    public async Task A_sequence_format_a_reference_cannot_hold_is_refused_on_the_reference_in_both_languages_and_nothing_is_saved()
+    {
+        using var admin = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        var before = await SeriesAsync(admin);
+        using (var changed = await PatternAsync(admin, before, "#CT-", before.Suffix, before.Padding))
+        {
+            Assert.True(changed.StatusCode == HttpStatusCode.OK, await changed.Content.ReadAsStringAsync(Cancel));
+        }
+        try
+        {
+            var unfit = await SeriesAsync(admin);
+            var name = Unique("Unfit sequence");
             using var arabic = await Env.SignInAsync(Env.Email(Env.TenantA, "admin.ar"));
-            foreach (var (client, text) in new[] { (admin, "No automatic reference is left"), (arabic, "لم يبقَ مرجع تلقائي") })
+            foreach (var (client, text) in new[] { (admin, "cannot hold"), (arabic, "لا يصلح مرجعًا") })
             {
                 using var refused = await client.PostAsJsonAsync("/api/contacts/contacts", Organisation(name), Cancel);
                 Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
                 var error = (await Json(refused)).GetProperty("errors").GetProperty("code")[0];
-                Assert.Equal("contactsCodeExhausted", error.GetProperty("code").GetString());
+                Assert.Equal("contactsCodeSequenceUnfit", error.GetProperty("code").GetString());
                 Assert.Contains(text, error.GetProperty("message").GetString(), StringComparison.Ordinal);
+                Assert.Contains(unfit.NextNumber, error.GetProperty("message").GetString(), StringComparison.Ordinal);
             }
             Assert.Equal(0, await ScalarAsync("SELECT count(*) FROM contacts.contacts WHERE name_en = @n", ("n", name)));
-            // A typed reference is still accepted.
-            await CreateAsync(admin, With(Organisation(Unique("Typed when none left")), ("code", Unique("HAND").Replace(' ', '-'))));
+            Assert.Equal(unfit.NextNumber, (await SeriesAsync(admin)).NextNumber);
+            await CreateAsync(admin, With(Organisation(Unique("Typed when unfit")), ("code", Unique("HAND").Replace(' ', '-'))));
         }
         finally
         {
-            var edit = Editable(highest);
-            edit["code"] = Unique("RETIRED").Replace(' ', '-');
-            using var put = await admin.PutAsJsonAsync($"/api/contacts/contacts/{highest.GetProperty("id").GetGuid()}", edit, Cancel);
-            Assert.Equal(HttpStatusCode.OK, put.StatusCode);
+            using var back = await PatternAsync(admin, await SeriesAsync(admin), before.Prefix, before.Suffix, before.Padding);
+            Assert.True(back.StatusCode == HttpStatusCode.OK, await back.Content.ReadAsStringAsync(Cancel));
         }
+        Assert.Equal(before.NextNumber, (await CreateAsync(admin, Organisation(Unique("After unfit")))).GetProperty("code").GetString());
     }
 }

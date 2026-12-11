@@ -49,7 +49,12 @@ export function Dialog({
     document.addEventListener("focusin", keepFocus);
     return () => {
       document.removeEventListener("focusin", keepFocus);
-      if (previous && previous.isConnected) previous.focus();
+      // Focus goes back where it was, unless what the dialog did put it somewhere on purpose: a
+      // record opened from the command palette focuses its first field, and keeps it (critic p18
+      // round 9: after "Add a rate for US Dollar" the focus was left on the page, not on the rate).
+      const now = document.activeElement;
+      const lost = !now || now === document.body || !now.isConnected || Boolean(now.closest("[role=dialog]"));
+      if (lost && previous && previous.isConnected) previous.focus();
     };
     // Runs once per opening; the dialog is mounted only while open.
   }, []);

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { api, ApiError, sessionEndedEvent, type FieldError } from "./api";
 import { forgetIdentity, startOver } from "./deviceState";
 import { markSignedOut, type PasskeyAssertion, type PasskeySignIn } from "./passkeys";
+import { isLanguage, type Language } from "./i18n";
 
 export type SessionUser = { id: string; email: string; displayName: string; language: "en" | "ar"; numerals?: "latn" | "arab"; displayNameAr?: string | null; theme?: string | null; density?: string | null };
 
@@ -21,6 +22,8 @@ export type Session = {
   workspacePermissions?: string[];
   menu: MenuItem[];
   expiresAt: string | null;
+  /** The switchable modules the workspace has off (p17): their screens' addresses answer as unknown pages. */
+  modulesOff?: string[];
 };
 
 type SessionResponse = Session | { authenticated: false; passkey?: PasskeySignIn };
@@ -35,7 +38,9 @@ export type SignInResult =
   | { kind: "failed"; message: string; code?: string; pausedFor?: number; deviceCode?: string }
   | { kind: "invalid"; message: string; fieldErrors: Record<string, FieldError[]> }
   | { kind: "chooseWorkspace"; message: string; workspaces: Workspace[] }
-  | { kind: "changePassword"; message: string; language?: "en" | "ar" };
+  /** `language`: the person's own language, given once their password is proven, so the step
+   * that finishes the sign-in is in it (right to left in Arabic). */
+  | { kind: "changePassword"; message: string; language?: Language };
 
 type SessionState =
   | { status: "loading" }
@@ -101,10 +106,8 @@ async function send(body: Record<string, unknown>): Promise<SignInResult> {
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     if (error.status === 409 && error.code === "auth.passwordChangeRequired") {
-      // The person's own language (told only after the e-mail and password were verified): the
-      // step that finishes the first sign-in is shown in it, whatever the browser's language.
       const language = error.body.language;
-      return language === "en" || language === "ar" ? { kind: "changePassword", message: error.message, language } : { kind: "changePassword", message: error.message };
+      return { kind: "changePassword", message: error.message, ...(isLanguage(language) ? { language } : {}) };
     }
     if (error.status === 409 && error.code === "auth.chooseWorkspace") {
       return { kind: "chooseWorkspace", message: error.message, workspaces: (error.body.workspaces as Workspace[]) ?? [] };

@@ -87,6 +87,8 @@ internal sealed class TenantExportJobHandler : IJobHandler
             export.RecordCounts = JsonSerializer.Serialize(summary.Counts, JsonSerializerOptions.Web);
             export.FinishedAt = DateTimeOffset.UtcNow;
             export.ExpiresAt = export.FinishedAt + TenantExports.Lifetime;
+            // The zip leaves the store when it expires, whether or not anyone starts another export.
+            await ForgetExportsJobHandler.QueueAsync(services, export.ExpiresAt.Value, context.Cancellation);
             await db.SaveChangesAsync(context.Cancellation);
         }
         catch
@@ -204,7 +206,8 @@ internal sealed class TenantExportJobHandler : IJobHandler
             foreach (var type in types)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                await report(step * 50 / Math.Max(1, steps), new JobText($"Writing {type.Table} ({step + 1} of {steps}).", $"كتابة {type.Table} ({step + 1} من {steps})."));
+                // The line names the kind of record in the reader's language (the manifest's labels), never its table code.
+                await report(step * 50 / Math.Max(1, steps), new JobText($"Writing {strings.Get(type.LabelKey, "en")} ({step + 1} of {steps}).", $"كتابة {strings.Get(type.LabelKey, "ar")} ({step + 1} من {steps})."));
                 var custom = type.CustomFieldRecord is null || customFields is null ? [] : await customFields.FieldsAsync(type.CustomFieldRecord, cancellationToken);
                 var columns = type.Columns.Concat(custom.Select(c => ImportCustomValues.Prefix + c.Key)).ToList();
                 var path = $"data/{type.Table}.{format}";

@@ -23,6 +23,13 @@ public static class DatabaseRoles
     /// SELECT-only policies the jobs migration gives it. Created by the bootstrap step; it can log in only when
     /// the worker's connection string gives it a password.</summary>
     public const string Worker = "erp_worker";
+
+    /// <summary>The login role of the platform operator console (p17): not superuser, no BYPASSRLS, owns nothing, member of
+    /// nothing. It reads the workspace directory (a few columns of tenancy.tenants, SELECT only) and the operator's own
+    /// tables (accounts, sessions, the operator log); every change to a workspace is made as the application role bound to
+    /// that workspace. Created by the bootstrap step; it can log in only when the console's connection string gives it a
+    /// password.</summary>
+    public const string Operator = "erp_operator";
 }
 
 /// <summary>Migration helpers every module uses for its tables.</summary>

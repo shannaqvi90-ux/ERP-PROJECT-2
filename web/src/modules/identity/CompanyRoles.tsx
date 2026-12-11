@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 import { useI18n } from "../../kernel/i18n";
 import { companyName, roleName, type Company, type CompanyRole, type Role } from "./model";
 
@@ -106,26 +107,19 @@ export function CompanyRolesEditor({
         >
           <label className="field">
             <span className="field-label">{t("identity.companyRoles.company")}</span>
-            <select name="companyRoleCompany" value={companyId} onChange={(e) => setCompanyId(e.target.value)}>
-              {companies.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {companyName(c, language)}
-                </option>
-              ))}
-            </select>
+            <SearchSelect id={`${id}-company`} name="companyRoleCompany" value={companyId} options={companies.map((c) => ({ value: c.id, label: companyName(c, language) }))} onChange={setCompanyId} />
           </label>
           <label className="field">
             <span className="field-label">{t("identity.companyRoles.role")}</span>
-            <select name="companyRoleRole" value={chosenRole} onChange={(e) => setRoleId(e.target.value)}>
-              <option value="" disabled>
-                {t("identity.companyRoles.chooseRole")}
-              </option>
-              {grantable.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {roleName(r, language)}
-                </option>
-              ))}
-            </select>
+            <SearchSelect
+              id={`${id}-role`}
+              name="companyRoleRole"
+              value={chosenRole}
+              options={grantable.map((r) => ({ value: r.id, label: roleName(r, language) }))}
+              empty={t("identity.companyRoles.chooseRole")}
+              placeholder={t("identity.companyRoles.chooseRole")}
+              onChange={setRoleId}
+            />
           </label>
           <button type="button" className="button" disabled={duplicate || !chosenRole} onClick={add}>
             {t("identity.companyRoles.add")}
@@ -153,14 +147,16 @@ export function DefaultCompanyField({
   return (
     <label className="field">
       <span className="field-label">{t("identity.defaultCompany.label")}</span>
-      <select name="defaultCompany" value={value ?? ""} disabled={disabled} aria-describedby={`${id}-hint`} onChange={(e) => onChange(e.target.value || null)}>
-        <option value="">{t("identity.defaultCompany.first")}</option>
-        {companies.map((c) => (
-          <option key={c.id} value={c.id}>
-            {companyName(c, language)}
-          </option>
-        ))}
-      </select>
+      <SearchSelect
+        id={`${id}-company`}
+        name="defaultCompany"
+        value={value ?? ""}
+        disabled={disabled}
+        describedBy={`${id}-hint`}
+        empty={t("identity.defaultCompany.first")}
+        options={companies.map((c) => ({ value: c.id, label: companyName(c, language) }))}
+        onChange={(chosen) => onChange(chosen || null)}
+      />
       <span id={`${id}-hint`} className="id-hint">
         {companies.length === 0 ? t("identity.defaultCompany.noCompanies") : t("identity.defaultCompany.hint")}
       </span>

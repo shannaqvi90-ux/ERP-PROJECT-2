@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../kernel/api";
 import { useI18n } from "../../kernel/i18n";
 import { SkeletonRows } from "../../kernel/ui";
+import { byteSize } from "./bytes";
 
 type ModuleRow = { name: string; nameEn: string; nameAr: string; core: boolean; on: boolean; requires: string[] };
 type LimitRow = { limit: string; max: number | null; used: number };
@@ -18,11 +19,6 @@ type Plan = {
   retentionUntil: string | null;
 };
 
-/** Bytes as gigabytes with two decimals, as a decimal string (whole-number arithmetic: no floating point). */
-function gigabytes(bytes: number): string {
-  const hundredths = (BigInt(Math.round(bytes)) * 100n) / 1073741824n;
-  return `${hundredths / 100n}.${String(hundredths % 100n).padStart(2, "0")}`;
-}
 
 /** The workspace's modules, its plan and its use against the plan's limits (read only: an operator changes them). */
 export function PlanPage() {
@@ -50,7 +46,11 @@ export function PlanPage() {
   if (failed) return <p role="alert">{t("platform.plan.failed")}</p>;
   if (!modules || !plan) return <SkeletonRows label={t("platform.plan.loading")} />;
   const name = (m: { nameEn: string; nameAr: string }) => (language === "ar" ? m.nameAr : m.nameEn);
-  const amount = (limit: string, value: number) => (limit === "storage" ? t("platform.limit.storageValue", { size: format.decimal(gigabytes(value), 2) }) : format.number(value));
+  const amount = (limit: string, value: number) => {
+    if (limit !== "storage") return format.number(value);
+    const size = byteSize(value);
+    return t(`platform.bytes.${size.unit}`, { size: format.decimal(size.value, size.value.includes(".") ? 1 : 0) });
+  };
   const switchable = modules.filter((m) => !m.core);
   const core = modules.filter((m) => m.core);
 

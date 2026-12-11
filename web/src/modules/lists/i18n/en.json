@@ -136,5 +136,7 @@
   "lists.column.resize": "Resize column {column} (drag, or arrow keys)",
   "lists.column.wider": "Make this column wider",
   "lists.column.narrower": "Make this column narrower",
-  "lists.column.resetWidth": "Reset this column's width"
+  "lists.column.resetWidth": "Reset this column's width",
+  "lists.values.more": "+{count, plural, one {#} other {#}}",
+  "lists.values.moreLabel": "and {count, plural, one {# more} other {# more}}: {values}"
 }

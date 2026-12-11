@@ -1,6 +1,6 @@
 # Local run of the product: PostgreSQL, a one-shot setup (roles, migrations, demo seed) and the app.
 # Everything is overridable from the environment so several copies run side by side:
-#   ERP_PROJECT (compose project name), ERP_HTTP_PORT, ERP_DB_PORT, ERP_SEED_VOLUME, ERP_SEED_PROFILE.
+#   ERP_PROJECT (compose project name), ERP_HTTP_PORT, ERP_DB_PORT, ERP_OPERATOR_PORT, ERP_SEED_VOLUME, ERP_SEED_PROFILE.
 # The passwords below are local development defaults, not real credentials.
 name: ${ERP_PROJECT:-erp}
 
@@ -39,6 +39,13 @@ services:
       ConnectionStrings__Owner: "Host=db;Username=erp_owner;Password=${ERP_DB_OWNER_PASSWORD:-erp-local-owner};Database=erp"
       ConnectionStrings__App: "Host=db;Username=erp_app;Password=${ERP_DB_APP_PASSWORD:-erp-local-app};Database=erp"
       ConnectionStrings__Worker: "Host=db;Username=erp_worker;Password=${ERP_DB_WORKER_PASSWORD:-erp-local-worker};Database=erp"
+      # The operator console's directory role (p17): bootstrap gives it its password; the operator commands read the directory with it.
+      ConnectionStrings__Operator: "Host=db;Username=erp_operator;Password=${ERP_DB_OPERATOR_PASSWORD:-erp-local-operator};Database=erp"
+      # The licence key the product checks licence files with (p17). ./erp up makes a throwaway test key pair for the demo
+      # (never the publisher's key, needs-human #46); empty: no licence file can be applied.
+      Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
+      # The retention period of a closed workspace's data, in days: the owner's decision (needs-human #45), no default.
+      Erp__Platform__RetentionDays: ${ERP_RETENTION_DAYS:-}
       Erp__Seed__Profile: ${ERP_SEED_PROFILE:-demo}
       Erp__Seed__Volume: ${ERP_SEED_VOLUME:-100000}
       # Sets of the named demo people per tenant: one per end-to-end worker on the verify stack (./erp verify sets it).
@@ -78,6 +85,7 @@ services:
       Erp__Http__KnownNetworks: ${ERP_KNOWN_NETWORKS:-}
       Erp__Attachments__Root: /data/attachments
       Erp__Exports__Root: /data/exports
+      Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
     volumes:
       - attachments-data:/data/attachments
       - exports-data:/data/exports
@@ -101,6 +109,7 @@ services:
       ConnectionStrings__Worker: "Host=db;Username=erp_worker;Password=${ERP_DB_WORKER_PASSWORD:-erp-local-worker};Database=erp;Maximum Pool Size=2"
       Erp__Jobs__Concurrency: ${ERP_JOBS_CONCURRENCY:-4}
       Erp__Jobs__PollSeconds: ${ERP_JOBS_POLL_SECONDS:-1}
+      Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
       # The full workspace export (p14) reads the attachments' bytes in the worker: the same volume as the app's.
       Erp__Attachments__Root: /data/attachments
       # It writes the export's zip to its own volume, which the app serves the download from.
@@ -108,6 +117,32 @@ services:
     volumes:
       - attachments-data:/data/attachments
       - exports-data:/data/exports
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # The platform operator console (p17, docs/decisions/p17-module-switching-operator-console.md): the same image, the command
+  # `platform console`, on its own port, published on this machine's loopback address only (operators reach it from the host or
+  # through their own tunnel, never from the workspaces' network address). It holds the application role (each change is made
+  # bound to the one workspace it changes) and the directory role erp_operator (the workspace list and the operator's own tables);
+  # never an owner or administrator connection. The workspaces' web application maps none of its routes.
+  operator:
+    <<: *app-image
+    pull_policy: never
+    command: ["platform", "console"]
+    environment:
+      ConnectionStrings__App: "Host=db;Username=erp_app;Password=${ERP_DB_APP_PASSWORD:-erp-local-app};Database=erp;Maximum Pool Size=10"
+      ConnectionStrings__Operator: "Host=db;Username=erp_operator;Password=${ERP_DB_OPERATOR_PASSWORD:-erp-local-operator};Database=erp;Maximum Pool Size=4"
+      Erp__Operator__Urls: "http://+:8080"
+      Erp__Attachments__Root: /data/attachments
+      Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
+      Erp__Platform__RetentionDays: ${ERP_RETENTION_DAYS:-}
+    volumes:
+      # A closing workspace's full export holds its attached files.
+      - attachments-data:/data/attachments:ro
+    ports:
+      - "127.0.0.1:${ERP_OPERATOR_PORT:-8082}:8080"
     depends_on:
       setup:
         condition: service_completed_successfully

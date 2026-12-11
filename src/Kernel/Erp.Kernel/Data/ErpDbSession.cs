@@ -105,7 +105,7 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
 
     public Guid? ActorId { get; private set; }
 
-    /// <summary>Kind of actor recorded in the audit trail: user, seed, job, system.</summary>
+    /// <summary>Kind of actor recorded in the audit trail: user, seed, job, system, operator (a platform operator, p17).</summary>
     public string ActorKind { get; private set; } = "none";
 
     /// <summary>Correlation id recorded on audit rows (the request's trace identifier).</summary>

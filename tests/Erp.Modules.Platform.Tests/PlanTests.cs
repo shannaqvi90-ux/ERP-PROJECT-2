@@ -186,9 +186,16 @@ public sealed class PlanTests(PlatformFixture fixture)
             Assert.Equal(0, await fixture.ScalarAsync<long>("SELECT count(*) FROM demo.notes WHERE tenant_id = @t AND title = 'After grace'", ("t", fixture.B.Id)));
             var (_, plan) = await SendAsync(admin, HttpMethod.Get, "/api/platform/plan");
             Assert.True(plan.GetProperty("licence").GetProperty("writesStopped").GetBoolean());
+            // The data stays exportable (critic p17 round 2: the full export answered plan.writesStopped): the export starts.
+            var (export, started) = await SendAsync(admin, HttpMethod.Post, "/api/importexport/tenant-exports", new { format = "csv" });
+            Assert.True(export is HttpStatusCode.Created or HttpStatusCode.Accepted or HttpStatusCode.OK, $"full export after the grace period: {export} {started}");
+            // Other writes of the same kind of request stay refused.
+            Assert.Equal(HttpStatusCode.Forbidden, (await SendAsync(admin, HttpMethod.Post, "/api/jobs/jobs", new { type = "jobs.selfCheck" })).Status);
         }
         finally
         {
+            await fixture.SqlAsync("DELETE FROM importexport.tenant_exports WHERE tenant_id = @t", ("t", fixture.B.Id));
+            await fixture.SqlAsync("DELETE FROM jobs.jobs WHERE tenant_id = @t AND type = 'importexport.tenantExport'", ("t", fixture.B.Id));
             await fixture.SqlAsync("DELETE FROM demo.notes WHERE tenant_id = @t AND title = 'In grace'", ("t", fixture.B.Id));
             await ResetAsync();
         }

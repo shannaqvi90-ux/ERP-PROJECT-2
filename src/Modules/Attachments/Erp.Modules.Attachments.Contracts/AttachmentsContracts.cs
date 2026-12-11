@@ -65,6 +65,16 @@ public interface IExportFileStore
     Task DeleteAsync(Guid tenantId, string key, CancellationToken cancellationToken);
 }
 
+/// <summary>
+/// Removes every stored file of one workspace (p17: the deletion of a closed workspace after its retention period, run by the
+/// platform operator's command line). A store that keeps files elsewhere (object storage) registers its own.
+/// </summary>
+public interface IAttachmentPurge
+{
+    /// <summary>Deletes every file of <paramref name="tenantId"/>; returns how many files and bytes were removed.</summary>
+    Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken);
+}
+
 /// <summary>One attached file as a full tenant export (p14) lists it.</summary>
 public sealed record ExportedFile(Guid Id, string RecordType, Guid RecordId, string Name, string ContentType, long SizeBytes, string Sha256, DateTimeOffset CreatedAt);
 

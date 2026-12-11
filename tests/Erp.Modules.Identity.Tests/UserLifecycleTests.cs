@@ -56,7 +56,9 @@ public sealed class UserLifecycleTests(IdentityFixture fixture) : IClassFixture<
             Assert.Matches("[؀-ۿ]", fromEnglishBody.GetProperty("title").GetString()!);
         }
         // A wrong code never tells the language: the answer is the plain failure.
-        var wrong = await Json(await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = "WRONG-CODE-0000" }));
+        var wrongAnswer = await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = "WRONG-CODE-0000" });
+        Assert.Equal(HttpStatusCode.Unauthorized, wrongAnswer.StatusCode);
+        var wrong = await Json(wrongAnswer);
         Assert.Equal("auth.signInFailed", wrong.GetProperty("code").GetString());
         Assert.False(wrong.TryGetProperty("language", out _));
         Assert.False((await client.GetFromJsonAsync<JsonElement>("/api/auth/session")).GetProperty("authenticated").GetBoolean());

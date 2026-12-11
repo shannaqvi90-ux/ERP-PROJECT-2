@@ -110,9 +110,11 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
             }
         }
 
-        // A creator: the new contact alone, its automatic reference included (p16 round 4: contacts are numbered
-        // once for the whole workspace, so nothing is written to document numbering or anywhere else). The
-        // caller works in a company, as the generic gate's callers do not, so this is reviewed here.
+        // A creator: the new contact, and its automatic reference from the workspace's contact sequence in
+        // document numbering (p16 round 5): that one sequence's counter moves on (next_value, last_issued and
+        // last_issued_at alone) and the number is recorded once, with the created contact as its source.
+        // Nothing else is written: no company's sequence, no other workspace sequence, no other record.
+        // The caller works in a company, as the generic gate's callers do not, so this is reviewed here.
         {
             using var creator = await UserHoldingAsync(admin, "cws.creator", ["contacts.contacts.create"]);
             var before = await LastAuditIdAsync();
@@ -121,12 +123,57 @@ public sealed class ContactsWriteSetTests(ContactsWriteSetFixture fixture) : ICl
             {
                 problems.Add($"POST as contacts.contacts.create answered {(int)post.StatusCode}: {await post.Content.ReadAsStringAsync(Cancel)}");
             }
-            else if (string.IsNullOrEmpty((await post.Content.ReadFromJsonAsync<JsonElement>(Cancel)).GetProperty("code").GetString()))
+            else
             {
-                problems.Add("POST as contacts.contacts.create saved a contact without its automatic reference");
+                var created = await post.Content.ReadFromJsonAsync<JsonElement>(Cancel);
+                var id = created.GetProperty("id").GetGuid();
+                var code = created.GetProperty("code").GetString();
+                if (string.IsNullOrEmpty(code))
+                {
+                    problems.Add("POST as contacts.contacts.create saved a contact without its automatic reference");
+                }
+                await using var owner = await Env.OpenAdminAsync();
+                var sequence = await DbCatalog.ScalarAsync<Guid>(owner,
+                    "SELECT id FROM numbering.workspace_sequences WHERE tenant_id = @t AND document_type = 'contacts.contact'", ("t", Env.TenantA.Id));
+                var counters = (await DbCatalog.ReadAsync(owner, "SELECT id FROM numbering.workspace_counters WHERE sequence_id = @s", r => r.GetGuid(0), ("s", sequence))).ToHashSet();
+                var records = await DbCatalog.ReadAsync(owner,
+                    "SELECT number, source_id FROM numbering.workspace_issued_numbers WHERE sequence_id = @s AND number = @n",
+                    r => (Number: r.GetString(0), Source: r.IsDBNull(1) ? (Guid?)null : r.GetGuid(1)), ("s", sequence), ("n", code ?? ""));
+                if (records.Count != 1 || records[0].Source != id)
+                {
+                    problems.Add($"the reference {code} is not recorded once in the contact sequence with the created contact {id} as its source ({records.Count} records)");
+                }
+                var writes = await DbCatalog.ReadAsync(owner,
+                    "SELECT table_schema || '.' || table_name, action, record_id, ARRAY(SELECT jsonb_object_keys(changes) ORDER BY 1) FROM audit.entries WHERE id > @after AND table_schema = 'numbering' ORDER BY id",
+                    r => (Table: r.GetString(0), Action: r.GetString(1), Record: r.IsDBNull(2) ? (Guid?)null : r.GetGuid(2), Columns: r.GetFieldValue<string[]>(3)), ("after", before));
+                foreach (var write in writes)
+                {
+                    var allowed = (write.Table, write.Action) switch
+                    {
+                        ("numbering.workspace_counters", "insert") => write.Record is { } made && counters.Contains(made),
+                        ("numbering.workspace_counters", "update") => write.Record is { } moved && counters.Contains(moved) && write.Columns.All(c => c is "next_value" or "last_issued" or "last_issued_at"),
+                        ("numbering.workspace_issued_numbers", "insert") => true,
+                        _ => false,
+                    };
+                    if (!allowed)
+                    {
+                        problems.Add($"POST as contacts.contacts.create wrote {write.Action} {write.Table} ({string.Join(", ", write.Columns)}) on {write.Record}, not the contact sequence's own counter or issued numbers");
+                    }
+                }
+                if (writes.Count(w => w.Table == "numbering.workspace_issued_numbers") != 1)
+                {
+                    problems.Add($"POST as contacts.contacts.create recorded {writes.Count(w => w.Table == "numbering.workspace_issued_numbers")} issued numbers, not exactly its own reference");
+                }
             }
+            // Every other write against the reviewed write set. The numbering rows are judged above, record by
+            // record, as NumberingWriteSetTests judges the sequences' own (the generic gate sends a reference
+            // with every create, so it never takes a number and cannot hold a line of the reviewed file to them).
             foreach (var write in await WritesSinceAsync(before))
             {
+                if (post.StatusCode == HttpStatusCode.Created && write.Table is "numbering.workspace_counters" or "numbering.workspace_issued_numbers")
+                {
+                    continue;
+                }
                 if (!reviewed.Any(l => l.Covers("contacts.contacts.create", write) || l.Covers("*", write)))
                 {
                     problems.Add($"POST as contacts.contacts.create wrote {write}, outside its reviewed write set");
