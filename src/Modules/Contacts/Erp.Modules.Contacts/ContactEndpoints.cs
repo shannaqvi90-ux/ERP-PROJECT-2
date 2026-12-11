@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
 using Erp.Kernel.CustomFields;
 using Erp.Kernel.Hosting;
+using Erp.Modules.Integrations.Contracts;
 using Erp.Kernel.Http;
 using Erp.Kernel.Lists;
 using Erp.Kernel.Modules;
@@ -443,6 +444,7 @@ internal static class ContactEndpoints
         {
             return custom;
         }
+        await http.RequestServices.PublishWebhookAsync("contacts.contact.created", contact.Id, cancellationToken);
         return TypedResults.Created($"/api/contacts/contacts/{contact.Id}", await ToDtoAsync(db, contact, http, cancellationToken));
     }
 
@@ -552,6 +554,7 @@ internal static class ContactEndpoints
         {
             return custom;
         }
+        await http.RequestServices.PublishWebhookAsync("contacts.contact.updated", contact.Id, cancellationToken);
         return TypedResults.Ok(await ToDtoAsync(db, contact, http, cancellationToken));
     }
 
@@ -572,6 +575,7 @@ internal static class ContactEndpoints
         {
             contact.IsActive = active;
             await db.SaveChangesAsync(cancellationToken);
+            await http.RequestServices.PublishWebhookAsync(active ? "contacts.contact.restored" : "contacts.contact.archived", contact.Id, cancellationToken);
         }
         return TypedResults.Ok(await ToDtoAsync(db, contact, http, cancellationToken));
     }

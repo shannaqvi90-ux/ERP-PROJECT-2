@@ -165,7 +165,7 @@ internal sealed class SessionGrants(ErpDbSession session, ModuleCatalog catalog,
         return (_user, _grants!);
     }
 
-    NpgsqlBatchCommand ISessionPrefetch.Command(Guid tenantId, Guid userId)
+    NpgsqlBatchCommand? ISessionPrefetch.Command(Guid tenantId, Guid userId)
     {
         _prefetchUser = userId;
         var command = new NpgsqlBatchCommand(Statement);

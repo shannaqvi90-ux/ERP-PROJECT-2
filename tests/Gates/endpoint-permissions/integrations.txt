@@ -1,0 +1,25 @@
+# Reviewed endpoint-to-permission map of the integrations module (G2). Every endpoint whose route
+# starts with a "prefix" below must be listed here with exactly the permission it declares, and
+# every line must match an endpoint. A new endpoint, or a changed permission, fails the gate until
+# this file is reviewed and changed with it: the reason after # says why that permission, and no
+# broader one, guards the endpoint.
+prefix /api/integrations/
+
+GET /api/integrations/tokens integrations.tokens.read # the workspace's API tokens list: names, hints, state; never a secret
+GET /api/integrations/tokens/permissions integrations.tokens.create # the caller's own permissions with their names, offered when making a token: only whoever may make tokens needs them
+GET /api/integrations/tokens/{id:guid} integrations.tokens.read # one token with the permissions it holds and who made it; never the secret
+POST /api/integrations/tokens integrations.tokens.create # makes a secret that acts as the caller; only with permissions the caller holds, never by an API token itself
+POST /api/integrations/tokens/{id:guid}/revoke integrations.tokens.revoke # ends a token's secret at once: its own permission so a viewer or a maker of tokens cannot end other people's integrations
+
+GET /api/integrations/webhooks integrations.webhooks.read # the webhook subscriptions list: names and addresses, never a secret
+GET /api/integrations/webhooks/events integrations.webhooks.read # the kinds of event a subscription can ask for: names and the permission each needs, no data
+GET /api/integrations/webhooks/{id:guid} integrations.webhooks.read # one subscription; never the signing secret
+POST /api/integrations/webhooks integrations.webhooks.create # registers an address that receives the workspace's events (also needs the read permission of every event chosen); shows the signing secret once
+PUT /api/integrations/webhooks/{id:guid} integrations.webhooks.update # changes where and which events are sent (also needs the read permission of every event chosen)
+DELETE /api/integrations/webhooks/{id:guid} integrations.webhooks.delete # removes a subscription and its delivery log: its own permission, as the log is evidence
+POST /api/integrations/webhooks/{id:guid}/rotate-secret integrations.webhooks.update # replaces the signing secret, ending the old one: changes how receivers verify, shows the new secret once
+POST /api/integrations/webhooks/{id:guid}/ping integrations.webhooks.update # sends a test event to the address: an outgoing request made for the workspace, so a reader cannot trigger it
+
+GET /api/integrations/deliveries integrations.deliveries.read # the delivery log: events, states, answer codes
+GET /api/integrations/deliveries/{id:guid} integrations.deliveries.read # one delivery with the JSON sent and every try's answer
+POST /api/integrations/deliveries/{id:guid}/replay integrations.deliveries.replay # sends a finished delivery again to the address: its own permission, as it repeats an outgoing request
