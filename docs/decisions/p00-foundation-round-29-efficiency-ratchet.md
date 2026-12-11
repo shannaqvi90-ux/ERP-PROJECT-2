@@ -140,12 +140,45 @@ raise them by 30 to 60 %. The lines are for alone runs, as verify.cpuSeconds is 
 
 ## 5. Processor time this round adds
 
-Six tests in gates-rest (one sign-in and three requests on the gate fixture, the rest in memory: under
+The personal address check (three tests in gates-rest: 22 users, 85 GET requests, about 10 s on this
+machine). Six tests in gates-rest (one sign-in and three requests on the gate fixture, the rest in memory: under
 2 s), one interlocked increment per request served (about 10 million in a verify: well under a second), a
 small file written per disposed environment, thirteen build tests (about 2 s with their bash spawns),
 nothing in the timed stages. No test, gate or attack was removed or narrowed; no endpoint is attacked less.
 
-## 6. Gate backlog
+## 6. Gate backlog row 31: a field-level read check (G2PersonalAddressTests)
 
-No open p00 row needed new gate work for the round's main task. Rows 3, 13, 15, 17, 28, 29 and 33 are
-covered by gates already on the branch (round 28's record, section 8) and wait for the lead.
+Row 31 (critic p07 round 10, plant P11): `/api/audit/actors` with `var mayReadEmails = true;` gave every
+person's sign-in address to a caller holding `audit.log.read` without `identity.users.read`, and all 116
+quick gate tests passed. An endpoint's one permission decides whether it answers; nothing judged what the
+answer holds.
+
+New: `tests/Erp.Gates.Tests/G2/G2PersonalAddressTests.cs`. For every permission of the catalogue that opens
+a GET endpoint a caller can name without a record id (lists, pickers, summaries, the session: 85 endpoints
+under 22 permissions at this commit), a user of tenant A holding exactly that permission reads each of
+them; an answer (JSON or a file, any letter case, the at sign also as `\u0040` or `%40`) that holds the
+address of any account but the caller's own fails, unless the permission is reviewed in
+`tests/Gates/personal-address-readers.txt`. A reviewed permission that no longer shows an address fails
+too (a stale line). Ratchet minimums: `g2.personalAddressPermissions` 22, `g2.personalAddressEndpoints` 85,
+`g2.personalAddressesKnown` 60.
+
+- P11 planted again on this branch (AuditEndpoints.cs line 141): the gate fails with "GET
+  /api/audit/actors answers 10 other people's addresses (for example abdullah.aldhaheri.19@alpha.example)
+  to a caller holding only audit.log.read"; unplanted it passes.
+- Self-test: `PersonalAddressPlantModule` (a planted endpoint under `identity.roles.read` answering
+  people with their addresses while switched on) is reported; reviewed it passes and the review is seen as
+  used; in upper case it is still reported; off (names only) it passes.
+- Found on the real product: `GET /api/tenancy/access` and its printable list
+  (`/api/reports/lists/tenancy.access`) answer 30 people's addresses to a holder of `tenancy.access.read`
+  alone. Company access lists each grant with its person, so the line is reviewed with that reason, and
+  routed to p02-tenancy to decide whether the address should need `identity.users.read`, as the audit
+  module's people picker does.
+
+Not covered yet (a later round): endpoints with a route value (a record's own screen), documented query
+values, and data guarded by other permissions than people's addresses (the report-data machinery of
+`G2ReportDataTests` judges that for reports and printable lists only).
+
+## 7. Gate backlog, other rows
+
+Rows 3, 13, 15, 17, 28, 29 and 33 are covered by gates already on the branch (round 28's record,
+section 8) and wait for the lead. Row 31 is closed by section 6.
