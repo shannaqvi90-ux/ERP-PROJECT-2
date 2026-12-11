@@ -12,6 +12,7 @@ using Erp.Kernel.Money;
 using Erp.Kernel.Security;
 using Erp.Modules.Contacts.Contracts;
 using Erp.Modules.Currency.Contracts;
+using Erp.Modules.Numbering.Contracts;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -121,7 +122,8 @@ public sealed record ContactRow(
 /// </summary>
 public sealed record SaveContactRequest(
     [property: ApiExample("organisation"), RegularExpression("^(organisation|person)$")] string? Kind,
-    [property: ApiExample("C123456"), StringLength(30), RegularExpression(ContactsValidation.CodePattern)] string? Code,
+    [property: ApiExample("C123456"), StringLength(30), RegularExpression(ContactsValidation.CodePattern),
+     Description("The contact's reference, unique in the workspace. Left empty on a new contact, it gets the next number of the workspace's contact sequence in document numbering (document type 'contacts.contact', one sequence for every company, its format set on the Document numbering screen); a typed reference never moves that sequence.")] string? Code,
     [property: ApiExample("Al Noor Trading LLC"), StringLength(ContactsValidation.NameMaxLength)] string? NameEn,
     [property: ApiExample("شركة النور للتجارة ذ.م.م"), StringLength(ContactsValidation.NameMaxLength)] string? NameAr,
     Guid? OrganisationId,
@@ -231,7 +233,7 @@ internal static class ContactEndpoints
 
         group.MapPost("/contacts", Create)
             .WithName("contacts.contacts.create")
-            .WithSummary("Create a contact (an organisation or a person). Possible duplicates are not refused: ask /api/contacts/contacts/duplicates first to warn the user.")
+            .WithSummary("Create a contact (an organisation or a person). Possible duplicates are not refused: ask /api/contacts/contacts/duplicates first to warn the user. Without a reference it takes the next number of the workspace's contact sequence (409 numbering.busy when another save holds it too long).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict)
             .RequirePermission(ContactsPermissions.ContactsCreate);
@@ -429,10 +431,9 @@ internal static class ContactEndpoints
         {
             return checks;
         }
-        await NumberAsync(db, contact, validator, cancellationToken);
-        if (!validator.IsValid)
+        if (await NumberAsync(db, contact, validator, http, cancellationToken) is { } unnumbered)
         {
-            return validator.ToResult();
+            return unnumbered;
         }
         db.Contacts.Add(contact);
         await db.SaveChangesAsync(cancellationToken);
@@ -445,55 +446,86 @@ internal static class ContactEndpoints
         return TypedResults.Created($"/api/contacts/contacts/{contact.Id}", await ToDtoAsync(db, contact, http, cancellationToken));
     }
 
-    /// <summary>What an automatic reference starts with: CT- and at least six digits (CT-000001).</summary>
-    internal const string ReferencePrefix = "CT-";
+    /// <summary>The kind of record document numbering numbers for contacts: one sequence for the whole
+    /// workspace (every company shares it), shown on the Document numbering screen as "Contact · All
+    /// companies", where the workspace chooses its format (CUS-, a year, padding). Its defaults are the
+    /// platform's (CT-000001, never starting again, no gaps); the name is numbering's string
+    /// <c>numbering.documentType.contacts.contact</c>, defined once in that module's resources.</summary>
+    internal static readonly NumberedDocumentType ReferenceType =
+        new("contacts.contact", "numbering.documentType.contacts.contact", "CT-", 6, NumberReset.Never, Gapless: true, Scope: NumberScope.Workspace);
 
-    /// <summary>Digits an automatic reference is padded to.</summary>
-    internal const int ReferencePadding = 6;
+    /// <summary>The most numbers of the sequence a create passes over because a contact already holds
+    /// them as a typed reference, before it refuses with the reason (the workspace then moves the
+    /// sequence on under Document numbering, or the user types a reference).</summary>
+    internal const int MaxTakenSkips = 2000;
 
-    /// <summary>The highest automatic reference number (CT- and 18 digits still fits the 30-character reference).</summary>
-    internal const long MaxReferenceNumber = 999_999_999_999_999_999;
-
-    /// <summary>A reference written the way automatic references are: CT-, then six digits, or more digits
-    /// without a leading zero. Only these count when the next number is chosen, so a reference typed in
-    /// another form (CT-0000099, CT-A1) never moves the counter and is never given again either.</summary>
-    internal const string AutomaticReferencePattern = "^CT-([0-9]{6}|[1-9][0-9]{6,17})$";
-
-    /// <summary>The statement that makes the workspace's new contacts take their numbers one at a time
-    /// (until the transaction ends): a lock on the workspace's contact references, keyed in the database by
-    /// the transaction's own tenant, so it never names or waits on another workspace's key by design.</summary>
-    private const string ReferenceLock = "SELECT pg_advisory_xact_lock(hashtextextended('contacts.reference:' || erp.current_tenant_id()::text, 0))";
-
-    /// <summary>A new contact saved without a reference gets the workspace's next contact number: one more
-    /// than the highest automatic reference any contact of the workspace holds (archived ones included,
-    /// contacts are never deleted, so a number is never given twice). Contacts belong to the whole
-    /// workspace, not to one company, so they have one sequence for the workspace, whichever company the
-    /// user works in (docs/decisions/p16-contacts-workspace-references.md). Nothing is recorded or used up
-    /// outside the contact itself: a refused save gives its number to the next contact. When no number is
-    /// left the save is refused with the reason on the reference field, never saved without one.</summary>
-    internal static async Task NumberAsync(ContactsDbContext db, Contact contact, Validator validator, CancellationToken cancellationToken)
+    /// <summary>
+    /// A new contact saved without a reference gets the next number of the workspace's contact sequence in
+    /// document numbering (p10), whichever company the user works in: one counter for the whole workspace,
+    /// so no two contacts of any company share a number, and a number once given is never given again
+    /// (numbering records each with the contact it went to). Taken inside the save's transaction (the
+    /// sequence is gapless by default): a refused save gives the number back, and two saves at once take
+    /// theirs one after the other. A typed reference never moves the sequence; when the sequence reaches a
+    /// number a contact already holds as a typed reference, that number is recorded as that contact's and
+    /// the next one is taken, so the automatic number never repeats a reference in use
+    /// (docs/decisions/p16-contacts-numbering-sequence.md). Returns the refusal when no number can be given.
+    /// </summary>
+    internal static async Task<ProblemHttpResult?> NumberAsync(ContactsDbContext db, Contact contact, Validator validator, HttpContext http, CancellationToken cancellationToken)
     {
         if (contact.Code is not null)
         {
-            return;
+            return null;
         }
-        await db.Database.ExecuteSqlRawAsync(ReferenceLock, cancellationToken);
-        var highest = await db.Contacts.AsNoTracking()
-            .Where(c => c.Code != null && Regex.IsMatch(c.Code, AutomaticReferencePattern))
-            .OrderByDescending(c => c.Code!.Length).ThenByDescending(c => c.Code)
-            .Select(c => c.Code).FirstOrDefaultAsync(cancellationToken);
-        var last = highest is null ? 0 : long.Parse(highest.AsSpan(ReferencePrefix.Length), System.Globalization.CultureInfo.InvariantCulture);
-        if (last >= MaxReferenceNumber)
+        var numbers = http.RequestServices.GetRequiredService<IDocumentNumbers>();
+        var today = await TodayAsync(http.RequestServices, cancellationToken);
+        try
         {
-            validator.Add("code", "contactsCodeExhausted");
-            return;
+            for (var skipped = 0; skipped <= MaxTakenSkips; skipped++)
+            {
+                // Looked at first, so a number a contact already holds is recorded as that contact's, never as
+                // the one being saved; the take then gives exactly this number (the gapless sequence is held
+                // by this transaction from its first take) or, in a race with another save, the next.
+                var next = await numbers.PreviewAsync(NumberRequest.ForWorkspace(ReferenceType.Key, today), cancellationToken);
+                if (!ContactsValidation.IsReference(next.Number))
+                {
+                    validator.Add("code", "contactsCodeSequenceUnfit", next.Number);
+                    return validator.ToResult();
+                }
+                var holder = await HolderAsync(db, next.Number, cancellationToken);
+                var issued = await numbers.TakeAsync(NumberRequest.ForWorkspace(ReferenceType.Key, today, holder ?? contact.Id), cancellationToken);
+                if (issued.Number != next.Number)
+                {
+                    holder = await HolderAsync(db, issued.Number, cancellationToken);
+                }
+                if (holder is null && ContactsValidation.IsReference(issued.Number))
+                {
+                    contact.Code = issued.Number;
+                    return null;
+                }
+            }
+            validator.Add("code", "contactsCodeSeriesTaken", MaxTakenSkips);
+            return validator.ToResult();
         }
-        contact.Code = FormatReference(last + 1);
+        catch (NumberingException e)
+        {
+            return Problems.Result(http, StatusCodes.Status409Conflict, e.Code, null, [.. e.Arguments]);
+        }
     }
 
-    /// <summary>An automatic reference: CT-000123.</summary>
-    internal static string FormatReference(long number) =>
-        ReferencePrefix + number.ToString(System.Globalization.CultureInfo.InvariantCulture).PadLeft(ReferencePadding, '0');
+    /// <summary>The contact that holds <paramref name="reference"/> (archived ones too), if any.</summary>
+    private static async Task<Guid?> HolderAsync(ContactsDbContext db, string reference, CancellationToken cancellationToken) =>
+        await db.Contacts.AsNoTracking().Where(c => c.Code == reference).Select(c => (Guid?)c.Id).FirstOrDefaultAsync(cancellationToken);
+
+    /// <summary>Today in the workspace's time zone (Asia/Dubai when it names none it can use): the date a
+    /// reference is numbered on and rates are looked up for.</summary>
+    internal static async Task<DateOnly> TodayAsync(IServiceProvider? services, CancellationToken cancellationToken)
+    {
+        var tenant = services?.GetService<ITenantDirectory>() is { } tenants ? await tenants.GetCurrentAsync(cancellationToken) : null;
+        var zone = TimeZoneInfo.TryFindSystemTimeZoneById(tenant?.TimeZone ?? "Asia/Dubai", out var found)
+            ? found
+            : TimeZoneInfo.TryFindSystemTimeZoneById("Asia/Dubai", out var dubai) ? dubai : TimeZoneInfo.Utc;
+        return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, zone).DateTime);
+    }
 
     private static async Task<Results<Ok<ContactDto>, ProblemHttpResult>> Update(
         Guid id, SaveContactRequest request, ContactsDbContext db, ICompanyDirectory companies, HttpContext http, CancellationToken cancellationToken)
@@ -710,11 +742,7 @@ internal static class ContactEndpoints
         {
             return null;
         }
-        var tenant = services.GetService<ITenantDirectory>() is { } tenants ? await tenants.GetCurrentAsync(cancellationToken) : null;
-        var zone = TimeZoneInfo.TryFindSystemTimeZoneById(tenant?.TimeZone ?? "Asia/Dubai", out var found)
-            ? found
-            : TimeZoneInfo.TryFindSystemTimeZoneById("Asia/Dubai", out var dubai) ? dubai : TimeZoneInfo.Utc;
-        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, zone).DateTime);
+        var today = await TodayAsync(services, cancellationToken);
         try
         {
             return (await rates.FindAsync(currency, baseCurrency, today, RateLookupRule.LatestWithinLimit, cancellationToken)).Found?.Rate;

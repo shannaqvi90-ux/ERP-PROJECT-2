@@ -529,9 +529,13 @@ public sealed class SequenceApiTests(NumberingFixture fixture) : IClassFixture<N
     {
         var strings = Env.Factory.Services.GetRequiredService<Erp.Kernel.Localization.StringCatalog>();
         var types = Env.Factory.Services.GetServices<Erp.Modules.Numbering.Contracts.NumberedDocumentType>().ToList();
-        // Eleven each company numbers, and the one every company shares (contacts).
-        Assert.Equal(12, types.Count);
-        Assert.Single(types, t => t.WorkspaceWide);
+        // Eleven kinds each company numbers, and the one every company shares (contacts). The contacts module
+        // registers that one itself (p16 round 5), beside the platform's stand-in it replaces, with the same
+        // definition; every registration is held to its names below.
+        var kinds = types.DistinctBy(t => t.Key).ToList();
+        Assert.Equal(12, kinds.Count);
+        Assert.Single(kinds, t => t.WorkspaceWide);
+        Assert.All(types.Where(t => t.Key == "contacts.contact"), t => Assert.Equal(kinds.Single(k => k.Key == "contacts.contact"), t));
         foreach (var type in types)
         {
             Assert.True(strings.Contains(type.LabelKey), type.LabelKey);

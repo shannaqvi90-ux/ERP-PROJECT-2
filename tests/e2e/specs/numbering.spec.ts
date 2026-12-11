@@ -90,7 +90,9 @@ test.describe("document numbering", () => {
     await page.goto("/numbering/sequences");
     const row = listRows(page).filter({ hasText: "All companies" }).first();
     await expect(row).toContainText("Contact");
-    await expect(row).toContainText("CT-000001");
+    // Its next number in the default pattern (CT- and six digits). Contacts take their references from it
+    // (p16 round 5), so the value depends on how many contacts other specs of the run created before this one.
+    await expect(row).toContainText(/CT-\d{6}/);
     await row.click();
     const prefix = page.locator('.list-record input[name="prefix"]');
     await expect(prefix).toBeFocused();

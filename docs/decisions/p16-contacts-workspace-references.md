@@ -5,6 +5,10 @@ Date: 2026-12-05. Re-integration after round 3 (LOSS, 2026-12-05). Supersedes de
 
 ## 1. Contacts are numbered once for the whole workspace
 
+**Superseded in round 5** by `p16-contacts-numbering-sequence.md`: references come from document
+numbering's workspace sequence again. The counter below could give a number twice (a changed or cleared
+reference was given again), so its statement that a number is never given twice was wrong.
+
 **Fault found by the r3 critic.** Round 3 took a new contact's reference from document numbering
 (p10), which keeps one sequence per company. A reference is unique across the workspace, because a
 contact belongs to the workspace (`p16-contacts-workspace-directory.md`). Every company's sequence
