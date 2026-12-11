@@ -133,9 +133,13 @@ public sealed class G1DatabaseIsolationTests(GateFixture fixture)
                 // row of the change that fired it, for the tenant of the changed row.
                 var triggerWriter = table.Qualified == "audit.entries" && other is { Name: "audit_trigger_insert", Command: "a", Permissive: true, Using: null, Check: "true" }
                                     && other.Roles is [DatabaseRoles.AuthResolver];
-                if (!triggerWriter && (other.Command != "r" || other.Roles is not ([DatabaseRoles.AuthResolver] or [DatabaseRoles.Worker])))
+                // The operator console's directory (p17 round 3): its role may hold a SELECT policy on the workspace table only
+                // (what it may read there is pinned column by column in Operator_role_reads_only_the_reviewed_columns_and_owns_nothing).
+                var operatorDirectory = table.Qualified == "tenancy.tenants" && other is { Command: "r", Permissive: true, Using: "true", Check: null }
+                                        && other.Roles is [DatabaseRoles.Operator];
+                if (!triggerWriter && !operatorDirectory && (other.Command != "r" || other.Roles is not ([DatabaseRoles.AuthResolver] or [DatabaseRoles.Worker])))
                 {
-                    problems.Add($"{table}: extra policy {other.Name} may only grant SELECT to {DatabaseRoles.AuthResolver} or {DatabaseRoles.Worker}");
+                    problems.Add($"{table}: extra policy {other.Name} may only grant SELECT to {DatabaseRoles.AuthResolver} or {DatabaseRoles.Worker} (or, on tenancy.tenants only, to {DatabaseRoles.Operator})");
                 }
             }
         }
@@ -144,6 +148,76 @@ public sealed class G1DatabaseIsolationTests(GateFixture fixture)
 
     /// <summary>The audit trail's company layer (see <see cref="RowLevelSecurityProblemsAsync"/>).</summary>
     public const string AuditCompanyScopePolicy = "audit_company_scope";
+
+    /// <summary>
+    /// The platform operator console's login role (p17 round 3) reads across workspaces, so what it may touch is pinned exactly:
+    /// not superuser, no BYPASSRLS, cannot create roles or databases, member of no role, owns nothing, cannot become another role;
+    /// on tables with a tenant_id it may SELECT exactly five columns of tenancy.tenants and nothing else (no other column, no other
+    /// table, no write); outside them it holds exactly the reviewed rights on the operator's own tables. The application role has
+    /// no right at all on those operator tables.
+    /// </summary>
+    [Fact]
+    public async Task Operator_role_reads_only_the_reviewed_columns_and_owns_nothing()
+    {
+        await using var admin = await Env.OpenAdminAsync();
+        var role = await DbCatalog.ReadAsync(admin,
+            "SELECT rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolreplication FROM pg_roles WHERE rolname = @r",
+            r => (Super: r.GetBoolean(0), Bypass: r.GetBoolean(1), CreateRole: r.GetBoolean(2), CreateDb: r.GetBoolean(3), Replication: r.GetBoolean(4)),
+            ("r", DatabaseRoles.Operator));
+        Assert.Equal((false, false, false, false, false), Assert.Single(role));
+        Assert.Equal(0L, await DbCatalog.ScalarAsync<long>(admin,
+            "SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = @r", ("r", DatabaseRoles.Operator)));
+        Assert.Equal(0L, await DbCatalog.ScalarAsync<long>(admin, """
+            SELECT (SELECT count(*) FROM pg_class WHERE relowner = r.oid) + (SELECT count(*) FROM pg_namespace WHERE nspowner = r.oid)
+                 + (SELECT count(*) FROM pg_proc WHERE proowner = r.oid) + (SELECT count(*) FROM pg_type WHERE typowner = r.oid)
+              FROM pg_roles r WHERE r.rolname = @r
+            """, ("r", DatabaseRoles.Operator)));
+
+        // Column by column, every privilege the role holds on a user table, and every table-wide one.
+        var granted = await DbCatalog.ReadAsync(admin, $"""
+            SELECT n.nspname || '.' || c.relname || ' ' || p.priv
+              FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+             CROSS JOIN (VALUES ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'), ('REFERENCES'), ('TRIGGER')) p(priv)
+             WHERE c.relkind IN ('r', 'p', 'v', 'm') AND {DbCatalog.UserSchemaFilter} AND has_table_privilege(@r, c.oid, p.priv)
+            UNION ALL
+            SELECT n.nspname || '.' || c.relname || ' ' || p.priv || ' ' || a.attname
+              FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+             CROSS JOIN (VALUES ('SELECT'), ('INSERT'), ('UPDATE'), ('REFERENCES')) p(priv)
+              JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+             WHERE c.relkind IN ('r', 'p', 'v', 'm') AND {DbCatalog.UserSchemaFilter}
+               AND has_column_privilege(@r, c.oid, a.attnum, p.priv) AND NOT has_table_privilege(@r, c.oid, p.priv)
+             ORDER BY 1
+            """, r => r.GetString(0), ("r", DatabaseRoles.Operator));
+        string[] reviewed =
+        [
+            "platform.operator_events INSERT", "platform.operator_events SELECT",
+            "platform.operator_sessions INSERT", "platform.operator_sessions SELECT", "platform.operator_sessions UPDATE revoked_at",
+            "platform.operators SELECT display_name", "platform.operators SELECT email", "platform.operators SELECT email_normalized",
+            "platform.operators SELECT failed_count", "platform.operators SELECT id", "platform.operators SELECT is_active", "platform.operators SELECT language",
+            "platform.operators SELECT last_sign_in_at", "platform.operators SELECT locked_until", "platform.operators SELECT password_hash",
+            "platform.operators SELECT permissions",
+            "platform.operators UPDATE failed_count", "platform.operators UPDATE last_sign_in_at", "platform.operators UPDATE locked_until", "platform.operators UPDATE password_hash",
+            "platform.tenant_deletions SELECT",
+            "tenancy.tenants SELECT code", "tenancy.tenants SELECT id", "tenancy.tenants SELECT name_ar", "tenancy.tenants SELECT name_en", "tenancy.tenants SELECT status",
+        ];
+        Assert.Equal([.. reviewed.Order(StringComparer.Ordinal)], [.. granted.Order(StringComparer.Ordinal)]);
+
+        // The application role (every workspace's requests) holds nothing on the operator's tables.
+        var appOnOperator = await DbCatalog.ReadAsync(admin, """
+            SELECT c.relname || ' ' || p.priv FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+             CROSS JOIN (VALUES ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'), ('REFERENCES'), ('TRIGGER')) p(priv)
+             WHERE n.nspname = 'platform' AND c.relname IN ('operators', 'operator_sessions', 'operator_events', 'tenant_deletions')
+               AND (has_table_privilege(@r, c.oid, p.priv) OR (p.priv IN ('SELECT', 'INSERT', 'UPDATE', 'REFERENCES') AND has_any_column_privilege(@r, c.oid, p.priv)))
+            """, r => r.GetString(0), ("r", DatabaseRoles.App));
+        Assert.True(appOnOperator.Count == 0, "erp_app holds rights on the operator's tables: " + string.Join(", ", appOnOperator));
+        Assert.Equal(4L, await DbCatalog.ScalarAsync<long>(admin,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'platform' AND c.relname IN ('operators', 'operator_sessions', 'operator_events', 'tenant_deletions')"));
+
+        // The app's own connection cannot become the operator role either.
+        await using var connection = await Env.OpenAppAsync();
+        var error = await Assert.ThrowsAsync<PostgresException>(() => DbCatalog.ExecuteAsync(connection, $"SET ROLE {DatabaseRoles.Operator}"));
+        Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, error.SqlState);
+    }
 
     [Fact]
     public async Task Application_role_cannot_bypass_row_level_security_or_become_a_role_that_can()

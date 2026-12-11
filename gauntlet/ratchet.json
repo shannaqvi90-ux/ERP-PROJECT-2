@@ -21,9 +21,9 @@
     "rules.menuEntriesChecked": 20,
     "rules.listsChecked": 14,
     "rules.npmLockfilesChecked": 3,
-    "suite.dotnetTests": 1328,
+    "suite.dotnetTests": 1331,
     "suite.webUnitTests": 913,
-    "suite.e2eTests": 216,
+    "suite.e2eTests": 220,
     "g1.victimValues": 190,
     "g1.parameterAttacks": 65000,
     "g1.bodyValueAttacks": 20000,
@@ -277,6 +277,6 @@
     "rules.auditExemptTables": 2,
     "g1.leakproofChanges": 1,
     "verify.quietSeconds": 3600,
-    "verify.cpuSeconds": 31300
+    "verify.cpuSeconds": 33400
   }
 }

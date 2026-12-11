@@ -39,6 +39,7 @@ public sealed class PlatformModule : ErpModule
         module.Services.AddScoped<IPlanUsageReader, PlanUsageReader>();
         module.Services.AddScoped<PlanService>();
         module.Services.AddSingleton<LicenceVerifier>();
+        module.Services.AddSingleton<Operators.WorkspacePurge>();
         module.Endpoints(PlatformEndpoints.Map);
         module.Menu(new MenuEntry("platform.plan", "platform.menu.plan", "/platform/plan", PlatformPermissions.PlanRead, Order: 910, Group: "settings"));
         module.AuditedRecord(new AuditRecordType("platform.tenant_plans", "platform.record.plan", PlatformPermissions.PlanRead, null));

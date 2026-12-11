@@ -56,7 +56,7 @@ internal sealed class TenantPlanSource(ErpDbSession session, ModuleCatalog catal
             LicenceValidUntil = reader.IsDBNull(3) ? null : reader.GetFieldValue<DateTimeOffset>(3),
             LicenceGraceDays = reader.IsDBNull(4) ? null : reader.GetInt32(4),
         };
-        return new TenantPlanState(modules.Where(catalog.IsSwitchable).ToHashSet(StringComparer.Ordinal), WritesStopped(plan, clock.GetUtcNow()), plan.State == PlanState.Active);
+        return new TenantPlanState(modules.Where(catalog.IsSwitchable).ToHashSet(StringComparer.Ordinal), WritesStopped(plan, clock.GetUtcNow()), plan.State == PlanState.Active, plan.State == PlanState.Closing);
     }
 
     /// <summary>A licence past its end date and its grace period leaves the data readable and exportable but takes no new writes.</summary>

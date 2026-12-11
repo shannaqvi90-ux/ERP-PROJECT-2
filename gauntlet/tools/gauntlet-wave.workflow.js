@@ -367,9 +367,7 @@ const states = args.pieces.map(p => ({ p, last: p.lastVerdict || null, results: 
 for (let i = 0; i < ROUNDS; i++) {
   const active = states.filter(s => !s.done)
   if (active.length === 0) break
-  const steps = await parallel(active.map(s => () => buildStep(s, i)))
-  const ready = active.map((s, k) => ({ s, step: steps[k] })).filter(x => x.step)
-  for (const x of ready) {
+  const integrateStep = async x => {
     if (!x.step.integ) {
       x.step.integ = await integrate(x.s.p, x.step.round, x.step.build)
       // Owner decision 2026-11-09 (needs-human #41): with targeted builds the integrator's run is the first
@@ -386,6 +384,35 @@ for (let i = 0; i < ROUNDS; i++) {
         x.step.integ = await integrate(p, round, x.step.build)
       }
     }
+  }
+  let ready
+  if (args.buildOnly) {
+    // buildOnly (lead, 2026-12-10): build (and fix) a round ahead of the next run, which integrates it as builtHead.
+    const steps = await parallel(active.map(s => () => buildStep(s, i)))
+    return { wave: WAVE, buildOnly: true, builds: active.map((s, k) => ({ piece: s.p.id, round: steps[k] ? steps[k].round : null, build: steps[k] ? steps[k].build : null })) }
+  }
+  if (args.pipeline) {
+    // pipeline (lead, 2026-12-10, owner's speed mandate): a piece integrates as soon as its build is done instead
+    // of waiting for the slowest builder. Integrations still run one at a time, in the order builds finish, and a
+    // piece with integrateAfter waits until that piece's integration has ended (merged or not).
+    const ended = {}
+    for (const s of active) { let res; const pr = new Promise(r => { res = r }); ended[s.p.id] = { pr, res } }
+    let ilock = Promise.resolve()
+    const oneAtATime = fn => { const pr = ilock.then(fn, fn); ilock = pr.then(() => {}, () => {}); return pr }
+    const steps = await parallel(active.map(s => async () => {
+      let step = null
+      try {
+        step = await buildStep(s, i)
+        if (step && s.p.integrateAfter && ended[s.p.integrateAfter]) await ended[s.p.integrateAfter].pr
+        if (step) await oneAtATime(() => integrateStep({ s, step }))
+      } finally { ended[s.p.id].res() }
+      return step
+    }))
+    ready = active.map((s, k) => ({ s, step: steps[k] })).filter(x => x.step)
+  } else {
+    const steps = await parallel(active.map(s => () => buildStep(s, i)))
+    ready = active.map((s, k) => ({ s, step: steps[k] })).filter(x => x.step)
+    for (const x of ready) await integrateStep(x)
   }
   // serialJudges (lead, 2026-11-14): on a machine short of memory, critics run one at a time, so no two
   // critics' demo stacks, browsers and private Odoo rigs are up at once (the WSL VM died of memory

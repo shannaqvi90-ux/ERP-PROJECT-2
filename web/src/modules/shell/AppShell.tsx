@@ -87,7 +87,9 @@ export function AppShell({ session }: { session: Session }) {
   // Every navigation opens the screen again on its address, the same screen included (a second
   // record from the first one's, a screen's own list from one of its records).
   const navigationKey = useNavigationKey();
-  const route = matchRoute(path);
+  // A screen of a module the workspace has off is gone: its address answers like any unknown page (p17).
+  const matched = matchRoute(path);
+  const route = matched?.module && session.modulesOff?.includes(matched.module) ? undefined : matched;
   const mainRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [navOpen, setNavOpen] = useState(readNavOpen);
@@ -327,7 +329,9 @@ export function AppShell({ session }: { session: Session }) {
         >
           <Icon name="search" />
           <span className="palette-trigger-text">{t("shell.palette.open")}</span>
-          <Keys chord={shellChords.palette} />
+          <span className="palette-trigger-keys">
+            <Keys chord={shellChords.palette} />
+          </span>
         </button>
         <div className="topbar-end">
           <LookControls only="theme" />

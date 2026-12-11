@@ -13,7 +13,7 @@ namespace Erp.Modules.Attachments;
 /// stored key as exactly 32 hex digits), so no client name, extension or path reaches the file system.
 /// A key made for one tenant opens nothing for another (docs/decisions/p11-attachments-storage.md).
 /// </summary>
-internal sealed partial class LocalAttachmentStore : IAttachmentStore
+internal sealed partial class LocalAttachmentStore : IAttachmentStore, IAttachmentPurge
 {
     private const int Buffer = 81920;
     private readonly string _root;
@@ -108,6 +108,27 @@ internal sealed partial class LocalAttachmentStore : IAttachmentStore
         return Task.CompletedTask;
     }
 
+    public Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken)
+    {
+        // The folder is built from the workspace's id alone (32 hex digits), never from a name.
+        var folder = FolderOf(tenantId);
+        if (!Directory.Exists(folder))
+        {
+            return Task.FromResult((0, 0L));
+        }
+        var files = 0;
+        long bytes = 0;
+        foreach (var file in Directory.EnumerateFiles(folder))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            bytes += new FileInfo(file).Length;
+            File.Delete(file);
+            files++;
+        }
+        Directory.Delete(folder, recursive: false);
+        return Task.FromResult((files, bytes));
+    }
+
     private string FolderOf(Guid tenantId) => Path.Combine(_root, tenantId.ToString("N"));
 
     /// <summary>The file of a key made for this tenant, or null for any other key.</summary>
@@ -136,4 +157,24 @@ internal sealed class LocalExportFileStore(IConfiguration configuration) : IExpo
     public Task<Stream?> OpenAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.OpenAsync(tenantId, key, cancellationToken);
 
     public Task DeleteAsync(Guid tenantId, string key, CancellationToken cancellationToken) => _files.DeleteAsync(tenantId, key, cancellationToken);
+
+    /// <summary>Removes the workspace's export folder and the zips in it (p17: deleting a closed workspace after its retention period).</summary>
+    internal Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken) => _files.DeleteWorkspaceAsync(tenantId, cancellationToken);
+}
+
+/// <summary>Deletes every stored file of one workspace (p17): its attachments and, when the export store is the local one, its export
+/// zips (p14).</summary>
+internal sealed class WorkspaceFilesPurge(IAttachmentPurge attachments, LocalExportFileStore? exports) : IAttachmentPurge
+{
+    public async Task<(int Files, long Bytes)> DeleteWorkspaceAsync(Guid tenantId, CancellationToken cancellationToken)
+    {
+        var (files, bytes) = await attachments.DeleteWorkspaceAsync(tenantId, cancellationToken);
+        if (exports is not null)
+        {
+            var (exportFiles, exportBytes) = await exports.DeleteWorkspaceAsync(tenantId, cancellationToken);
+            files += exportFiles;
+            bytes += exportBytes;
+        }
+        return (files, bytes);
+    }
 }

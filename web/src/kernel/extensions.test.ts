@@ -62,6 +62,30 @@ describe("shell extension points", () => {
     expect(checked).toBeGreaterThanOrEqual(3);
   });
 
+  // Gate backlog row 23 (plant P2c removed actPermission from "Users who never signed in" and the
+  // tests passed, so a read-only user was told those users were work waiting for them): every figure
+  // a home card marks as needing attention names the permission that acts on it, a permission of its
+  // own module that is not the card's read permission. One that only reads is told nothing is waiting.
+  it("names, on every figure that asks for attention, the permission that acts on it (not the one that reads it)", () => {
+    const sources = import.meta.glob("../modules/*/home.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    let checked = 0;
+    for (const [path, text] of Object.entries(sources)) {
+      const module = /modules\/([^/]+)\//.exec(path)![1]!;
+      const card = extensions.home.find((c) => c.key.startsWith(`${module}.`));
+      for (const [figure] of text.matchAll(/\{[^{}]*\battention:\s*true[^{}]*\}/g)) {
+        const key = /key:\s*"([^"]+)"/.exec(figure)?.[1] ?? figure.slice(0, 60);
+        const act = /actPermission:\s*"([^"]+)"/.exec(figure)?.[1];
+        expect(act, `${module}: the figure ${key} asks for attention and names no actPermission`).toBeTruthy();
+        expect(act!.startsWith(`${module}.`), `${module}: ${key} acts under ${act}, a permission of another module`).toBe(true);
+        expect(act, `${module}: ${key} acts under the permission that only reads it`).not.toBe(card?.permission);
+        expect(act!.endsWith(".read"), `${module}: ${key} acts under a read permission (${act})`).toBe(false);
+        checked++;
+      }
+    }
+    // The identity card's "Users who never signed in" and the jobs card's "Failed jobs" at least.
+    expect(checked).toBeGreaterThanOrEqual(2);
+  });
+
   it("refuses a record action with no permission, with both or neither of a command and a run, or for a kind no palette source finds", () => {
     const source = { key: "tenancy.a", labelKey: "x", permission: "tenancy.a.read", minLength: 1, search: async () => [], type: "tenancy.a" };
     const action = { key: "tenancy.act", type: "tenancy.a", labelKey: "x", permission: "tenancy.a.update", command: "tenancy.do" };

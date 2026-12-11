@@ -1,4 +1,5 @@
 import { DateInput } from "../forms/dateInput";
+import { SearchSelect } from "../forms/SearchSelect";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useI18n } from "../i18n";
 import { flagLabel, localDayStart, nextDay } from "./format";
@@ -270,15 +271,13 @@ export function FilterEditor({
         <>
           <label className="field">
             <span className="field-label">{t("lists.filter.operator")}</span>
-            <select value={op} onChange={(e) => setOp(e.target.value as Operator)}>
-              {textOperators
-                .filter((o) => column.operators.includes(o))
-                .map((o) => (
-                  <option key={o} value={o}>
-                    {t(`lists.op.${o}`)}
-                  </option>
-                ))}
-            </select>
+            <SearchSelect
+              id={`${id}-op`}
+              name="listFilterOperator"
+              value={op}
+              options={textOperators.filter((o) => column.operators.includes(o)).map((o) => ({ value: o, label: t(`lists.op.${o}`) }))}
+              onChange={(value) => setOp(value as Operator)}
+            />
           </label>
           {op !== "isNull" && op !== "isNotNull" && (
             <label className="field">

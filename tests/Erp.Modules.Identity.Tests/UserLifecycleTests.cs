@@ -39,7 +39,28 @@ public sealed class UserLifecycleTests(IdentityFixture fixture) : IClassFixture<
         using var client = Env.CreateClient();
         var first = await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = code });
         Assert.Equal(HttpStatusCode.Conflict, first.StatusCode);
-        Assert.Equal("auth.passwordChangeRequired", (await Json(first)).GetProperty("code").GetString());
+        var firstBody = await Json(first);
+        Assert.Equal("auth.passwordChangeRequired", firstBody.GetProperty("code").GetString());
+        // The step that finishes the first sign-in speaks the person's own language (Arabic here),
+        // not the browser's (this request names none, so the default is English): the answer names
+        // it for the screen to switch to, and its text is already Arabic (critic p00 r25, r26).
+        Assert.Equal("ar", firstBody.GetProperty("language").GetString());
+        Assert.Matches("[؀-ۿ]", firstBody.GetProperty("title").GetString()!);
+        using (var english = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password = code }) })
+        {
+            english.Headers.AcceptLanguage.ParseAdd("en-US");
+            var fromEnglish = await client.SendAsync(english);
+            Assert.Equal(HttpStatusCode.Conflict, fromEnglish.StatusCode);
+            var fromEnglishBody = await Json(fromEnglish);
+            Assert.Equal("ar", fromEnglishBody.GetProperty("language").GetString());
+            Assert.Matches("[؀-ۿ]", fromEnglishBody.GetProperty("title").GetString()!);
+        }
+        // A wrong code never tells the language: the answer is the plain failure.
+        var wrongAnswer = await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = "WRONG-CODE-0000" });
+        Assert.Equal(HttpStatusCode.Unauthorized, wrongAnswer.StatusCode);
+        var wrong = await Json(wrongAnswer);
+        Assert.Equal("auth.signInFailed", wrong.GetProperty("code").GetString());
+        Assert.False(wrong.TryGetProperty("language", out _));
         Assert.False((await client.GetFromJsonAsync<JsonElement>("/api/auth/session")).GetProperty("authenticated").GetBoolean());
 
         // A weak new password is refused field by field, in Arabic for an Arabic request.

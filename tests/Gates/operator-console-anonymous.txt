@@ -1,0 +1,6 @@
+# Platform operator console routes reachable without an operator session (p17 round 3). Each needs a reason. Format: <methods> <route>  # reason
+# (methods joined by |, * for every method). Checked exactly by G2OperatorConsoleTests.
+POST /api/operator/session  # Operator sign-in: checks an operator account's e-mail address and password (same refusal for an unknown address, a pause after five wrong passwords in a row); answers only the signed-in operator's own name, language and permissions.
+POST /api/operator/session/sign-out  # Ends the caller's own operator session, if it carries one; reads and returns nothing.
+* /api/{**rest}  # Unknown console API paths answer 404 instead of the page.
+GET|HEAD {*path:nonfile}  # The console's page shell (operator.html: static HTML and code, no data), for any GET that is not an API route or a file.
