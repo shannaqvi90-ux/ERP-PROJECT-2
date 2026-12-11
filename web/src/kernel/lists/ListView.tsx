@@ -375,6 +375,8 @@ export function ListView(props: ListViewProps) {
   const [frameChrome, setFrameChrome] = useState(2);
   // Pixels a header needs where its label was cut at the estimated width, per column and label.
   const [headNeeds, setHeadNeeds] = useState<Record<string, number>>({});
+  // The rows (their query) the values' needs were measured on (undefined before the first measure).
+  const measuredData = useRef<string | null | undefined>(undefined);
   const formOpen = Boolean(props.renderRecord && openId);
   const chooseShare = useCallback(
     (share: number) => {
@@ -463,6 +465,16 @@ export function ListView(props: ListViewProps) {
   useLayoutEffect(() => {
     const table = tableRef.current;
     if (!table || printing()) return;
+    // The frame's inner width changes without a resize when its vertical scroll bar comes or goes
+    // (rows loaded, a search): the scroll bar's room is taken from the columns, so the columns are fitted
+    // to the width the rows really have (critic p18 round 9: the users list was laid out 16px wider
+    // than its frame at 1366x900, the width of the scroll bar).
+    const inner = gridRef.current?.clientWidth ?? 0;
+    if (inner > 0 && inner !== frameWidth) {
+      setFrameWidth(inner);
+      const outer = gridRef.current?.offsetWidth ?? 0;
+      if (outer > 0) setFrameChrome(outer - inner);
+    }
     const rem = rootFontPixels();
     const found: [string, number][] = [];
     for (const th of table.querySelectorAll<HTMLElement>("tr.list-header > th[data-column]")) {
@@ -477,21 +489,65 @@ export function ListView(props: ListViewProps) {
     // Free text (names, e-mails, organisations, a user's roles) takes the same room up to 40rem, as seen so far on this
     // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
     // its own end with an ellipsis and a title.
+    //
+    // Three needs are kept per column: what the rows in view and the few just below them ask
+    // (nearRows); what every row drawn so far asks (the ten drawn past the frame's edge too, which
+    // includes the first); and the most a value could use (every value of a list cell, up to 40rem of
+    // text). fitColumns keeps every drawn row's values whole always, and gives the guesses and the
+    // counted values of a list cell what room is left: no row the list has drawn is cut, and where the
+    // drawn rows need more than the frame, the list scrolls sideways (integration of p18 round 10: a row
+    // drawn below the frame that gave way when the frame was short was cut, the Arabic audit log at
+    // 1440px). A value longer than 40rem is cut whatever its column's width, so it never asks to be
+    // kept whole.
+    //
+    // A list of values (ValueList: a user's roles) is never cut: it shows the values that fit whole
+    // and counts the others, and says what it needs to show them all (data-need) and at the least,
+    // its first value and the count (data-need-least).
+    const frame = gridRef.current?.getBoundingClientRect();
     for (const td of table.querySelectorAll<HTMLElement>("tr.list-row > td[data-fit]")) {
-      // The cut may be the cell's own text or the text box inside it (a span, a link).
-      let short = td.scrollWidth - td.clientWidth;
-      for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
-      if (short <= 0) continue;
-      found.push([valueNeedKey(td.dataset.fit ?? "", i18n.language), valueRoom(td, short, rem)]);
+      const box = td.getBoundingClientRect();
+      const listed = td.querySelector<HTMLElement>(".list-values");
+      // The cell's own border and padding around its value: the 40rem cap is on the value, with
+      // this on top (round 27: the cap is on the text, not the cell).
+      const style = getComputedStyle(td);
+      const pixels = (value: string) => Number(value.replace(/px$/, "")) || 0;
+      const chrome = Math.max(0, box.width - td.clientWidth) + pixels(style.paddingInlineStart) + pixels(style.paddingInlineEnd);
+      const cap = Math.ceil(40 * rem + chrome + 1);
+      let full: number;
+      let least: number;
+      if (listed) {
+        // Measured once it has worked out what it needs (its own layout effect, then this one again).
+        if (!listed.dataset.need || !listed.dataset.needLeast) continue;
+        full = Math.ceil(Number(listed.dataset.need) + chrome + 1);
+        least = Math.ceil(Number(listed.dataset.needLeast) + chrome + 1);
+        if (!(full > box.width + 0.5) && !(least > box.width + 0.5)) continue;
+      } else {
+        // The cut may be the cell's own text or the text box inside it (a span, a link).
+        let short = td.scrollWidth - td.clientWidth;
+        for (const inner of td.querySelectorAll<HTMLElement>("span, a")) short = Math.max(short, inner.scrollWidth - inner.clientWidth);
+        if (short <= 0) continue;
+        full = least = Math.ceil(box.width + short + 1);
+      }
+      const column = td.dataset.fit ?? "";
+      found.push([valueNeedKey(column, i18n.language), Math.min(cap, full)]);
+      if (least <= cap) found.push([drawnNeedKey(column, i18n.language), least]);
+      const near = !frame || frame.height === 0 || (box.bottom > frame.top + 1 && box.top < frame.bottom + nearRows * rowHeight - 1);
+      if (near && least <= cap) found.push([viewNeedKey(column, i18n.language), least]);
     }
-    if (found.length === 0) return;
+    // Other rows (a new search, filter or sort) ask afresh: a column gives back the room the rows it
+    // showed before needed and the rows now on show do not (the header's needs stay).
+    const dataKey = rows.loadedKey;
+    const fresh = dataKey !== measuredData.current && measuredData.current !== undefined;
+    measuredData.current = dataKey;
+    if (found.length === 0 && !fresh) return;
     setHeadNeeds((needs) => {
+      const base = fresh ? Object.fromEntries(Object.entries(needs).filter(([key]) => !isValueNeedKey(key))) : needs;
       // Every cut row asks: the widest ask of a column is the one kept (not the last row's).
       const widest: Record<string, number> = {};
-      for (const [key, need] of found) if (need > (needs[key] ?? 0) && need > (widest[key] ?? 0)) widest[key] = need;
-      return Object.keys(widest).length ? { ...needs, ...widest } : needs;
+      for (const [key, need] of found) if (need > (base[key] ?? 0) && need > (widest[key] ?? 0)) widest[key] = need;
+      return Object.keys(widest).length ? { ...base, ...widest } : fresh ? base : needs;
     });
-  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey, headNeeds]);
+  }, [definition, state?.columns, state?.sort, state?.search, state?.conditions, i18n.language, i18n.numerals, frameWidth, openId, openRow, fontsLoaded, rows.version, rows.loadedKey, headNeeds, range.start, range.end]);
 
   // Escape closes the open record wherever the focus is on the screen: a record opened from its
   // address or from the command palette leaves the focus on the page, not in the list or the
@@ -595,7 +651,7 @@ export function ListView(props: ListViewProps) {
   // (the effect above) and its column asks for exactly the room it lacks, so nothing stays cut.
   const fittedMinimums = recordOpen
     ? minimums
-    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0);
+    : fitColumns(minimums, visible.map(tightMinimum), frameWidth > 0 ? frameWidth / rem - selectColumnRem : 0, visible.map(drawnMinimum));
   const fittedMinimum = (c: ListColumn) => {
     const i = visible.indexOf(c);
     return i >= 0 ? fittedMinimums[i]! : columnMinimum(c);
@@ -605,7 +661,11 @@ export function ListView(props: ListViewProps) {
    * cut at that width is measured and asks for what it lacks (the effect above); never less than 3rem. */
   function tightMinimum(c: ListColumn): number {
     const label = t(c.labelKey);
-    return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[valueNeedKey(c.key, i18n.language)] ?? 0) / rem);
+    return Math.max(3, [...label].length * 0.45 + 2, (headNeeds[headNeedKey(c.key, label)] ?? 0) / rem, (headNeeds[viewNeedKey(c.key, i18n.language)] ?? 0) / rem);
+  }
+  /** What every row drawn needs whole (those just past the frame's edge too): kept before any guess. */
+  function drawnMinimum(c: ListColumn): number {
+    return Math.max(tightMinimum(c), (headNeeds[drawnNeedKey(c.key, i18n.language)] ?? 0) / rem);
   }
   // What the list needs to show every visible column whole: the selection column, the columns and
   // the frame's border and vertical scroll bar.
@@ -1761,6 +1821,25 @@ export function valueRoom(td: HTMLElement, short: number, rem: number): number {
 function valueNeedKey(column: string, language: string): string {
   return `${column}\u0001${language}`;
 }
+
+/** The key the measured need of a column's values in view is kept under (whole values of 40rem or less). */
+function viewNeedKey(column: string, language: string): string {
+  return `${column}\u0002${language}`;
+}
+
+/** The key the measured need of a column's values in every row drawn is kept under (whole values of 40rem or less). */
+function drawnNeedKey(column: string, language: string): string {
+  return `${column}\u0003${language}`;
+}
+
+/** Whether a kept need is a values' need (measured on rows), not a header's. */
+function isValueNeedKey(key: string): boolean {
+  return key.includes("\u0001") || key.includes("\u0002") || key.includes("\u0003");
+}
+
+/** Rows past the frame's lower edge whose values are kept whole as those in view are: the rows one
+ * turn of the mouse wheel brings in, so the columns do not change on the first scroll. */
+const nearRows = 3;
 
 /** Values with a fixed shape, which a column always shows whole (free text is cut at its end). */
 function freeText(type: ListColumn["type"]): boolean {
