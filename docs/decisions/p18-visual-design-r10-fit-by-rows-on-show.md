@@ -95,3 +95,22 @@ Client-side only, no endpoint, table or job: +9 e2e tests (about 60 to 90 s of b
   is a list of field names: rendering it with ValueList would let it fit; routed to p07-audit, who
   owns AuditLogPage.
 - The import mapping's two native selects (p14-import-export).
+
+## Integration fix (serial-30, after the integrator's alone verify of merge 4772fca8)
+
+- The integrator's alone verify failed one e2e test: design.spec.ts:324 'every list in the navigation
+  shows no cut text at 1440px in ar'. /audit/log cut the record ("Weekly clean-up ..." 230px in
+  128px), the actor (115 in 106) and the changes (488 in 292) of rows drawn below the frame.
+- Cause: p00 r27 (838ed233) made design.spec judge every row the list has drawn (32 at 900px), not
+  only the first 25, because the list sized its columns for every drawn row. Step 3 of decision 3
+  above let the drawn rows out of sight give way when the frame was short, so they were cut.
+- Fix (`columnFit.ts fitColumns`): every drawn row's values are kept whole always. When they do not
+  fit the frame, their needs are kept and the list scrolls sideways (the audit log at 1366/1440, as
+  the bar allows); the guesses and the counted values of a list cell still come after them. The
+  three needs stay (the rows on show are part of the drawn rows). The design check was not changed.
+- The columnFit unit test that asserted the old step 3 (at 22rem and 20rem the drawn e-mail gave way
+  to the rows on show) now asserts every drawn row whole at those widths, which is stricter.
+- The users list still fits at 1366x900, 1366x768 and 1280x900: its design.spec tests already judge
+  every drawn row with the same check, so its drawn rows fitted before this change.
+- Processor time: no new test; unchanged.
+

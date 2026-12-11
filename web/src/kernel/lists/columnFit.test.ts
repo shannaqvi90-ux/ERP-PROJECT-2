@@ -68,22 +68,25 @@ describe("columns fitted to the frame without a record open", () => {
     expect(fitted[5]).toBeLessThan(minimums[5]!);
   });
 
-  // Integration of p17 round 3 and the 1366x768 users list: the rows on show, those drawn just past
-  // the frame's edge, and the guesses (and the counted roles) are given room in that order.
-  it("gives every drawn row's values their room before any guess, and the rows on show before the drawn rows", () => {
+  // Integration of p17 round 3 and the 1366x768 users list: every drawn row's values (the rows on show and
+  // those drawn just past the frame's edge) are given room before the guesses (and the counted roles).
+  // Integration of p18 round 10: design.spec judges every row the list has drawn, so a drawn row is never
+  // cut, not even when the frame is short (the Arabic audit log at 1440px cut rows drawn below the frame).
+  it("gives every drawn row's values their room before any guess, and never cuts a drawn row when the frame is short", () => {
     // Columns: an e-mail (on show 15rem, drawn 17rem, guessed 17rem) and roles (one role and the count 6rem, every role 22rem).
     const minimums = [17, 22];
     const onShow = [15, 6];
     const drawn = [17, 6];
     // 30rem: the drawn e-mails whole (17), the roles the rest (13): no e-mail cut for the roles' sake.
     expect(fitColumns(minimums, onShow, 30, drawn)).toEqual([17, 13]);
-    // 22rem: the drawn rows do not fit (23); the rows on show do (21): the e-mail keeps its rows on show and shares the rest.
+    // 22rem: the drawn rows do not fit (23), though the rows on show would (21): every drawn row stays whole
+    // and the list scrolls sideways by what they need, no more.
     const narrow = fitColumns(minimums, onShow, 22, drawn);
-    expect(narrow[0]).toBeGreaterThanOrEqual(15);
+    narrow.forEach((m, i) => expect(m).toBeGreaterThanOrEqual(drawn[i]!));
     expect(narrow[1]).toBe(6);
-    expect(narrow[0]! + narrow[1]!).toBeLessThanOrEqual(22);
-    // 20rem: not even the rows on show fit: their needs are kept (the list scrolls).
-    expect(fitColumns(minimums, onShow, 20, drawn)).toEqual([15, 6]);
+    expect(narrow).toEqual([17, 6]);
+    // 20rem: not even the rows on show fit: the drawn rows' needs are kept (the list scrolls).
+    expect(fitColumns(minimums, onShow, 20, drawn)).toEqual([17, 6]);
     // A frame with room for everything keeps every minimum.
     expect(fitColumns(minimums, onShow, 40, drawn)).toEqual([17, 22]);
   });

@@ -41,12 +41,14 @@ export function shownColumns(minimums: readonly number[], available: number, fix
  * scrolls. An unknown width (0: no layout yet) keeps the minimums.
  *
  * With `rendered` (what every row drawn needs, those drawn past the frame's edge too), `tight` is
- * what the rows on show need, and the room is given in three steps: first every drawn row's values
- * whole, then the guesses; and when even the drawn rows do not fit, the rows on show whole and the
- * rest shared. So a row drawn just out of sight never makes the list scroll sideways, and no row
- * drawn loses its room to a guess or to the counted values of a list cell (critic p18 round 9 and
- * the integration of p17 round 3: the users list cut e-mails further down to make room for every
- * role of one user, and the audit log scrolled sideways for a Fields value out of sight).
+ * what the rows on show need, and the room is given in two steps: first every drawn row's values
+ * whole, then the guesses and the counted values of a list cell. No row the list has drawn loses its
+ * room to a guess or to the counted values of a list cell (critic p18 round 9: the users list cut
+ * e-mails further down to make room for every role of one user). When even the drawn rows do not fit,
+ * their needs are kept and the list scrolls: a row drawn just out of sight is never cut either
+ * (integration of p18 round 10: design.spec judges every row the list has drawn, and the Arabic audit
+ * log at 1440px cut the record, actor and changes of rows drawn below the frame when only the rows on
+ * show were kept whole).
  */
 export function fitColumns(minimums: readonly number[], tight: readonly number[], available: number, rendered?: readonly number[]): number[] {
   if (!(available > 0)) return [...minimums];
@@ -55,8 +57,7 @@ export function fitColumns(minimums: readonly number[], tight: readonly number[]
   const floor = minimums.map((m, i) => Math.min(m, tight[i] ?? m));
   if (rendered) {
     const drawn = minimums.map((m, i) => Math.min(m, Math.max(floor[i]!, rendered[i] ?? floor[i]!)));
-    if (sum(drawn) <= available) return spread(drawn, minimums, available);
-    return sum(floor) >= available ? floor : spread(floor, drawn, available);
+    return sum(drawn) <= available ? spread(drawn, minimums, available) : drawn;
   }
   const floorTotal = sum(floor);
   if (floorTotal >= available || total === floorTotal) return floor;

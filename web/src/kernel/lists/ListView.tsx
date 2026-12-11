@@ -490,14 +490,15 @@ export function ListView(props: ListViewProps) {
     // list (critic p18 round 6: cut e-mails and Arabic organisation names); beyond that it is cut at
     // its own end with an ellipsis and a title.
     //
-    // Three needs are kept per column (fitColumns gives room in their order): what the rows in view
-    // and the few just below them ask (nearRows), kept whole always; what every row drawn so far asks
-    // (the ten drawn past the frame's edge too), kept whole before any guess; and the most a value
-    // could use (every value of a list cell, up to 40rem of text), taken while the frame has room. So
-    // what the person sees is whole and a row drawn out of sight never holds room the list then
-    // scrolls sideways for (integration of p17 round 3: the audit log kept 520px for
-    // a Fields value further down while the rows on show needed 362px, and scrolled sideways). A value
-    // longer than 40rem is cut whatever its column's width, so it never asks to be kept whole.
+    // Three needs are kept per column: what the rows in view and the few just below them ask
+    // (nearRows); what every row drawn so far asks (the ten drawn past the frame's edge too, which
+    // includes the first); and the most a value could use (every value of a list cell, up to 40rem of
+    // text). fitColumns keeps every drawn row's values whole always, and gives the guesses and the
+    // counted values of a list cell what room is left: no row the list has drawn is cut, and where the
+    // drawn rows need more than the frame, the list scrolls sideways (integration of p18 round 10: a row
+    // drawn below the frame that gave way when the frame was short was cut, the Arabic audit log at
+    // 1440px). A value longer than 40rem is cut whatever its column's width, so it never asks to be
+    // kept whole.
     //
     // A list of values (ValueList: a user's roles) is never cut: it shows the values that fit whole
     // and counts the others, and says what it needs to show them all (data-need) and at the least,
