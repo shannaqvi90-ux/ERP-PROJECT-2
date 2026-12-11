@@ -1,0 +1,13 @@
+diff --git a/web/src/modules/contacts/extensions.ts b/web/src/modules/contacts/extensions.ts
+index 77ee5c1b..4a42c723 100644
+--- a/web/src/modules/contacts/extensions.ts
++++ b/web/src/modules/contacts/extensions.ts
+@@ -94,7 +94,7 @@ export const extensions: ModuleExtensions = {
+       key: "contacts.record.archive",
+       type: "contacts.contacts",
+       labelKey: "contacts.record.archive",
+-      permission: "contacts.contacts.archive",
++      permission: "contacts.contacts.read",
+       when: (r) => r.data?.active === true,
+       command: "contacts.contact.archive",
+     },

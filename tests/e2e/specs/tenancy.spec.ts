@@ -17,7 +17,10 @@ const listRows = (page: Page) => page.locator("table[role=grid] tbody tr");
 
 test.describe("companies, branches and the working company", () => {
   test("an administrator creates a company and its first branch from the keyboard, then works in it", async ({ page }) => {
-    const code = `E2E-${Date.now() % 1000000}`;
+    // No wider than the seeded codes (ALN-DXB): the company and its branch are listed beside the seeded
+    // ones while design.spec measures every settings list in the other worker (two workers, round 27);
+    // "E2E-123456" made the Arabic branches list scroll sideways at 1366px.
+    const code = `E${String(Date.now() % 1000000).padStart(6, "0")}`;
     await freshStart(page, "en");
     await signIn(page, users.admin);
     const workplace = page.getByTestId("workplace");
@@ -110,7 +113,7 @@ test.describe("companies, branches and the working company", () => {
     // another, opened the other company's form editable, with Save, while working in the first, and
     // the server took the change. A role given in one company counts only in that company.
     await freshStart(page, "en");
-    await signIn(page, "accountant@alnoor.example");
+    await signIn(page, users.accountant);
     await expect(page.getByTestId("workplace")).toBeVisible();
     type Row = { id: string; code: string; canUpdate?: boolean };
     const rows = ((await (await page.request.get("/api/tenancy/companies?take=50")).json()) as { items: Row[] }).items;

@@ -61,5 +61,15 @@
   "problem.tenancy.companyNeedsEveryCompany": "Only someone who works in every company of the workspace may create a company or change a company code.",
   "problem.tenancy.workspaceNeedsEveryCompany": "Only someone who works in every company of the workspace, and in every branch of each, may change the workspace's name or settings.",
   "problem.tenancy.branchNeedsEveryBranch": "Only someone who works in every branch of the company may create a branch or change a branch code.",
-  "problem.tenancy.companyNeedsEveryBranch": "Only someone who works in every branch of the company may change the company itself (its details or logo)."
+  "problem.tenancy.companyNeedsEveryBranch": "Only someone who works in every branch of the company may change the company itself (its details or logo).",
+  "problem.tenancy.provision.code": "The workspace code is 2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit.",
+  "problem.tenancy.provision.codeTaken": "A workspace with the code '{0}' already exists.",
+  "problem.tenancy.provision.nameEn": "Enter the workspace's English name (at most 200 characters).",
+  "problem.tenancy.provision.nameAr": "Enter the workspace's Arabic name (at most 200 characters).",
+  "problem.tenancy.provision.adminEmail": "Enter a valid e-mail address for the first administrator.",
+  "problem.tenancy.provision.adminName": "Enter the first administrator's name (at most 200 characters).",
+  "problem.tenancy.provision.language": "The language is English or Arabic.",
+  "problem.tenancy.provision.password": "The initial password is {0} to {1} characters.",
+  "problem.tenancy.activate.closing": "Workspace '{0}' is closing through the platform and stays closed. To reopen it during its retention period, use the operator console's Reactivate or ./erp platform reactivate --code {0}.",
+  "problem.tenancy.activate.platformSuspended": "Workspace '{0}' was suspended through the platform. Reopen it with the operator console's Reactivate or ./erp platform reactivate --code {0}."
 }

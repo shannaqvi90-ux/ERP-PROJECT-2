@@ -1,0 +1,40 @@
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs b/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
+index d72b4181..89cfeffa 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Migrations/20261127203034_UserLook.cs
+@@ -1,4 +1,4 @@
+-﻿using Microsoft.EntityFrameworkCore.Migrations;
++using Microsoft.EntityFrameworkCore.Migrations;
+ 
+ #nullable disable
+ 
+@@ -10,6 +10,16 @@ namespace Erp.Modules.Identity.Migrations
+         /// <inheritdoc />
+         protected override void Up(MigrationBuilder migrationBuilder)
+         {
++            migrationBuilder.Sql(@"
++GRANT CREATE ON SCHEMA identity TO erp_auth;
++SET LOCAL ROLE erp_auth;
++CREATE FUNCTION identity.email_exists_anywhere(p_email text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp
++AS $$ SELECT EXISTS (SELECT 1 FROM identity.users u WHERE u.email_normalized = lower(btrim(p_email))) $$;
++RESET ROLE;
++REVOKE ALL ON FUNCTION identity.email_exists_anywhere(text) FROM PUBLIC;
++GRANT EXECUTE ON FUNCTION identity.email_exists_anywhere(text) TO erp_app;
++REVOKE CREATE ON SCHEMA identity FROM erp_auth;
++");
+             migrationBuilder.AddColumn<string>(
+                 name: "density",
+                 schema: "identity",
+diff --git a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+index d12f906d..484f4f7f 100644
+--- a/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
++++ b/src/Modules/Identity/Erp.Modules.Identity/Users/UserEndpoints.cs
+@@ -271,7 +271,7 @@ internal static class UserEndpoints
+             return Problems.Forbidden(http, "identity.grantBeyondOwn");
+         }
+         var normalized = email!.ToLowerInvariant();
+-        if (await db.Users.AnyAsync(u => u.EmailNormalized == normalized, cancellationToken))
++        if (await db.Database.SqlQuery<bool>($"SELECT identity.email_exists_anywhere({normalized}) AS \"Value\"").SingleAsync(cancellationToken))
+         {
+             return Problems.Conflict(http, "identity.emailTaken");
+         }

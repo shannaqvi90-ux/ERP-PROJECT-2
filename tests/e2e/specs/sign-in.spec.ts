@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { freshStart, paceSignIn, password, signIn, users } from "./demo";
+import { freshStart, paceSignIn, password, signIn, users, personName } from "./demo";
 
 test.describe("sign in to an empty workspace", () => {
   test("keyboard only, in English, lands in the workspace with its menu", async ({ page }) => {
@@ -7,7 +7,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     const started = Date.now();
     await signIn(page, users.admin);
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
     console.log(`sign-in to workspace: ${Date.now() - started} ms`);
     const nav = page.getByRole("navigation", { name: "Main navigation" });
     await expect(nav.getByRole("link")).toHaveText(["Contacts", "Team notes", "Reports", "Users", "Roles", "Company access", "Companies", "Branches", "Currencies", "Exchange rates", "Document numbering", "Custom fields", "Background jobs", "Job schedules", "Workspace", "Full export", "Plan and modules", "Audit log", "API tokens", "Webhooks", "Webhook deliveries", "API reference", "My account"]);
@@ -22,7 +22,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.getByRole("button", { name: "تسجيل الدخول" })).toBeVisible();
     await expect(page.getByText("البريد الإلكتروني", { exact: true })).toBeVisible();
     await signIn(page, users.adminArabic);
-    await expect(page.getByRole("heading", { name: "مرحبًا، فاطمة الزعابي" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `مرحبًا، ${personName("adminArabic", "ar")}` })).toBeVisible();
     await expect(page.locator(".workspace-name")).toHaveText("شركة النور للتجارة ذ.م.م");
     await expect(page.getByRole("navigation").getByRole("link")).toHaveText(["جهات الاتصال", "ملاحظات الفريق", "التقارير", "المستخدمون", "الأدوار", "الوصول إلى الشركات", "الشركات", "الفروع", "العملات", "أسعار الصرف", "ترقيم المستندات", "الحقول المخصصة", "المهام الخلفية", "جداول المهام", "مساحة العمل", "التصدير الكامل", "الخطة والوحدات", "سجل التدقيق", "رموز الواجهة البرمجية", "خطافات الويب", "عمليات تسليم خطافات الويب", "مرجع الواجهة البرمجية", "حسابي"]);
     const topbar = await page.locator(".topbar").boundingBox();
@@ -302,13 +302,14 @@ test.describe("sign in to an empty workspace", () => {
     await expect(email).toBeFocused();
     await expect(page.locator("#email-domain")).toContainText("@alnoor.example");
     await paceSignIn(page);
-    await page.keyboard.type("admin");
+    // The part before "@" of this worker's administrator (specs/demo.ts, person).
+    await page.keyboard.type(users.admin.split("@")[0]!);
     await page.keyboard.press("Enter");
     await expect(page.locator('input[name="password"]')).toBeFocused();
     await expect(page.locator(".field-error")).toHaveCount(0);
     await page.keyboard.type(password);
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("erp.lastEmail"))).toBe(users.admin);
     // My account shows the same address to copy and share.
     await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "My account" }).click();
@@ -328,7 +329,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(email).toHaveValue(users.admin);
     await page.keyboard.type(password);
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("erp.lastEmail"))).toBe(users.admin);
   });
 
@@ -339,7 +340,8 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.locator('input[name="email"]')).toBeFocused();
     await expect(page.locator("#email-domain")).toContainText("@alnoor.example");
     await paceSignIn(page);
-    await page.keyboard.type("admin");
+    // The part before "@" of this worker's administrator (specs/demo.ts, person).
+    await page.keyboard.type(users.admin.split("@")[0]!);
     await page.keyboard.press("Enter");
     await expect(page.locator('input[name="password"]')).toBeFocused();
     await page.keyboard.type(password);
@@ -354,7 +356,7 @@ test.describe("sign in to an empty workspace", () => {
     await paceSignIn(page);
     await page.keyboard.type(password);
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
   });
 
   // Critic p00 round 8: from the plain address a whole e-mail did not move on (4 steps, as the
@@ -362,7 +364,7 @@ test.describe("sign in to an empty workspace", () => {
   test("a shared PC, after Sign out, on the plain address: the next person's whole e-mail moves on, the password, Enter", async ({ page, browser }) => {
     await freshStart(page, "en");
     await signIn(page, users.admin);
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
     await page.getByRole("button", { name: "Sign out" }).click();
     const email = page.locator('input[name="email"]');
     await expect(email).toBeFocused();
@@ -370,6 +372,8 @@ test.describe("sign in to an empty workspace", () => {
     // Nothing readable of the last person or the workspace is kept on the device.
     const kept = await page.evaluate(() => Object.keys(localStorage).map((k) => `${k}=${localStorage.getItem(k)}`).join("\n"));
     expect(kept).not.toMatch(/alnoor|admin@|Mariam/i);
+    // Nor this worker's own person (another set of named people in a second worker, specs/demo.ts).
+    for (const part of [users.admin.split("@")[0]!, ...personName("admin").split(" ")].filter((p) => p.length >= 4)) expect(kept.toLowerCase()).not.toContain(part.toLowerCase());
     await page.goto("/");
     await expect(email).toBeFocused();
     await expect(page.locator("#email-moves-on")).toHaveText("On this device, typing a whole address of a workspace you signed in to here moves on to the password.");
@@ -391,7 +395,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.locator('input[name="password"]')).toBeFocused();
     await page.keyboard.type(password);
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
 
     // A new device knows nothing: there the whole e-mail stays in its field.
     const other = await browser.newContext();
@@ -425,7 +429,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(field).toHaveAttribute("type", "password");
     await paceSignIn(page);
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Welcome, Mariam Al Mansoori" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
   });
 
   test("on the team's sign-in address in Arabic the domain stays left to right after the field", async ({ page }) => {

@@ -16,6 +16,11 @@ public sealed class PlanCatalog(ModuleCatalog modules)
     public const string Standard = "standard";
     public const string Full = "full";
 
+    /// <summary>The platform core alone (no business module) with no limit: the second demo workspace, which holds thousands of
+    /// users and files for the volume runs, is on it (critic p17 round 2: it showed "Starter" with no limit, against the starter
+    /// plan's 50 users).</summary>
+    public const string Core = "core";
+
     /// <summary>The plan of a tenant whose plan is a signed licence file.</summary>
     public const string Licence = "licence";
 
@@ -26,6 +31,7 @@ public sealed class PlanCatalog(ModuleCatalog modules)
         new(Starter, "Starter", "الأساسية", [], 50, 50 * Gigabyte),
         new(Standard, "Standard", "القياسية", [.. modules.SwitchableModules.Select(m => m.Name)], 50, 50 * Gigabyte),
         new(Full, "Full", "الكاملة", [.. modules.SwitchableModules.Select(m => m.Name)], null, null),
+        new(Core, "Core, no limits", "النواة دون حدود", [], null, null),
     ];
 
     public PlanDefinition? Find(string key) => All.FirstOrDefault(p => p.Key == key);

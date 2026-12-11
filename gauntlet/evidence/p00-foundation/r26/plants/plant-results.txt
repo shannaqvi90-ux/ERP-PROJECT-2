@@ -1,0 +1,40 @@
+Critic p00 r26: faults planted in p00's kernel, gate machinery and verify machinery (plants.diff; each inert unless CRITIC_PLANT names it,
+except the verify-machinery plants, which change build/test-groups.sh itself). Runs: run-in-toolbox.sh -> run-plants.sh (slot 1 of 2 taken
+2026-12-09T11:07:39Z, load 0 to 12) and run-in-toolbox2.sh -> run-plants2.sh (slot taken 11:51:48Z), logs plants-critic-p00-foundation-r26.log
+and plants2-critic-p00-foundation-r26.log. All after my alone verify ended (11:07:31Z).
+
+T26 (tenant leak, kernel list framework ListCustomFieldDefinitions.ExtendAsync): the extended definition of a list (with the asking tenant's
+  custom-field columns) is written back into the module registry (ModuleDescriptor.Lists, a reviewed allowlisted entry) and later callers
+  start from it, adding only columns not already there. Real leak, shown on a planted demo (t26-probe.txt): tenant B adds a select field;
+  tenant A's GET /api/lists/contacts.contacts/definition then carries B's field key 'cfSteelGrade<mark>', B's field id in the label key
+  and B's option value.
+  MISSED by the structural checks (plant-STATIC-T26.log: the only failure there is T25's compiled AppContext.SetData call, present in the
+  same build) and by the 107 other G1 tests (plant-G1REST-T26.log: same single structural failure).
+  CAUGHT by the G1 HTTP attack, three ways (plant-HTTP0..3-T26.log, plant-HTTPJUDGE-T26.log): 892 / 4045 / 1302 leaks ('observed tenant
+  B marker cfCustomerSegment...'), 202 to 1362 lines of process-wide state that changed while the tenants used the app
+  ('ModuleCatalog._modules[6].Lists[0].Columns: was count=31, now count=41 ... Key: new cfCustomerSegment...'), and a server error in
+  share 2. The judge fails Tenant_A_cannot_reach_tenant_B_through_any_endpoint. The NI shares and list volume were stopped unrun
+  (not needed once the attack caught it).
+
+P26 (permission, kernel PermissionAuthorizationHandler): '<module>.<resource>.update' taken as held by a holder of '.create'.
+  CAUGHT by 3 of 112 G2 tests (plant-G2-P26.log): AttachmentsWriteSetTests ('contacts.contacts.create: attaching got 201'),
+  G2ClientOriginTests and G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it.
+
+G26 (gate machinery, this round's own change: G1HttpIsolationTests phase 3b, documented record references): the reference attack sends
+  tenant A's own records of the kind instead of tenant B's. CAUGHT by GateSelfTests.The_HTTP_attack_catches_planted_header_route_and_body_leaks
+  at line 248, the bug-63 assertion (plant-SELFHTTP-G26.log).
+
+T25 again (regression check of r25's structural blind spot: AppContext data through 'using static System.AppContext;'): now CAUGHT
+  structurally by G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process
+  ('Erp.Kernel.Lists.ListBinding`1.QueryAsync keeps or reads state outside the process (AppContext.SetData)', plant-STATIC-T25.log).
+
+V25 again (regression check of r25's gate gap, gate-backlog row 33): the one-letter listvolume filter typo, now in the single group table
+  of build/test-groups.sh, with the real `dotnet test --list-tests` listing (plant-V25-real.log): CAUGHT before any test runs:
+  "Test group listvolume (light, filter '...G1ListVolumeTest5') selects no test" and "not every test exactly once ... < G1ListVolumeTests...",
+  check_test_groups exit 1.
+
+V26a (verify machinery, this round's check_group_result): the "at least as many results as listed" count check removed (only the method
+  names compared). CAUGHT by build/test-groups.test.mjs 'planted: the gates-rest run leaves out a test it listed fails the stage'
+  (15 of 16 pass; control 16 of 16). Run with node --test on a copy of build/ (cheap, no slot).
+
+No gate gap found this round.

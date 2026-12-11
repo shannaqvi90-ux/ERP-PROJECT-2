@@ -1,0 +1,5 @@
+B creates a select field: 201 {"id":"01a25a97-bf7f-7a1c-b991-71de155df0c5","recordType":"contacts.contacts","key":"cfSteelGradeZqxbmxg1zjoq","labelEn":"Steel grade zqxbmxg1zjoq","labelAr":"درجة zqxbmxg1zjoq","type":"select","requi
+B definition 200 contains the mark: true
+A definition 200 contains B mark: true
+  A sees: ":null,"trueLabelKey":null,"falseLabelKey":null,"width":"normal","decimals":null},{"key":"cfSteelGradeZqxbmxg1zjoq","labelKey":"customField.01a25a97bf7f7a1cb99171de155df0c5.label","type":"choice","sortable":true,"filterable":true,"groupable":true,"aggregate":false,"hidden":true,"choices":[{"value":"zqxbmxg1zjoq","labelKey":"customField.01a25a97bf7f7a1cb99171de155df0c5.option.zqxbmxg1zjoq"}],"operators":["eq","ne","in
+A print/export 200 contains B mark: false

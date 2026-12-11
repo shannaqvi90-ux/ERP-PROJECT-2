@@ -1,0 +1,19 @@
+dir ltr lang en
+focused on open: import-file
+shot w-en-import-open
+mapping ["Customer Name -> Leave this column out","Customer Email -> Leave this column out","Phone -> Phone","Segment -> Leave this column out","Account manager -> Account manager","Credit review date -> Credit review date","Preferred partner -> Preferred partner","Credit limit -> Credit limit","Credit limit currency -> Credit limit currency","Credit limit exchange rate -> Credit limit exchange rate","TRN -> Tax registration number (TRN)"]
+mapped Customer Name -> Name
+mapped Customer Email -> E-mail
+mapped Segment -> Customer segment
+shot w-en-import-mapping
+check button reached by Tab: true
+checked: Checked: 1 row is valid and 1 row has problems. Nothing was imported yet.
+issues: ["3 Name (English) Enter the name in English or in Arabic.","3 E-mail Enter a valid e-mail address.","3 Tax registration number (TRN) A tax registration number (TRN) is exactly 15 digits. Spaces and dashes are ignored.","3 Credit limit currency Choose a currency by its three-letter ISO code (for example AED).","3 Credit limit Enter an amount of at least 0, with a dot for decimals.","3 Customer segment This is not one of the field's choices.","3 Credit review date Enter a date as yyyy-mm-dd or dd/mm/yyyy.","3 Preferred partner Enter yes or no (true or false, 1 or 0)."]
+shot w-en-import-check
+error file: ﻿Customer Name,Customer Email,Phone,Segment,Account manager,Credit review date,Preferred partner,Credit limit,Credit limit currency,Credit limit exchange rate,TRN,Row number,Problems (English),المشكلات (بالعربية)
+,not-an-email,+971 4 555 0102,Nonexistent,Omar,31/02/2026,maybe,abc,XXX,,12,3,"Name (English): Enter the name in English or in Arabic. | Customer Email: Enter a valid e-mail address. | TRN: A tax registration number (TRN) is exactly 15 digits. Spaces and dashes are ignored. | Credit limit currency: Choose a currency by its three-letter ISO code (for example AED). | Credit limit: Ente
+done: Imported 1 row. 1 row was left out because of problems. | failed: null
+focus after done: Close
+shot w-en-import-done
+mapping 2 ["Customer Name -> Name [as before]","Customer Email -> E-mail [as before]","Phone -> Phone [as before]","Segment -> Customer segment [as before]","Account manager -> Account manager [as before]","Credit review date -> Credit review date [as before]","Preferred partner -> Preferred partner [as before]","Credit limit -> Credit limit [as before]","Credit limit currency -> Credit limit currency [as before]","Credit limit exchange rate -> Credit limit exchange rate [as before]","TRN -> Tax registration number (TRN) [as before]"]
+5xx/pageerrors: []

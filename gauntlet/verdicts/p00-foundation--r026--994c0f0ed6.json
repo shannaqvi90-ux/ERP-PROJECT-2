@@ -1,0 +1,116 @@
+{
+  "piece": "p00-foundation",
+  "round": 26,
+  "commit": "994c0f0ed689e8d499e22aab6216e4545c09de89",
+  "judged_at": "2026-12-09T12:44:49Z",
+  "verdict": "WIN",
+  "critic": "fresh critic, p00-foundation round 26",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: ./erp verify (build, migrate, seed, every test)",
+      "status": "pass",
+      "evidence": "I ran one alone verify on a fresh clone of 994c0f0e. It went through verify-slot.sh with ERP_VERIFY_ALONE=1, project c-p00-foundation-r26 and ports 20050/20051/20060/20061, all set through the environment.\n\n- Slot taken 2026-12-09T09:12:19Z. Kept folder 20261209T110731Z, so 6,912 s in all. Wall time before the ratchet was 6,906 s; the dotnet stage took 5,252 s.\n- Every test passed: 2,922 in all (1,323 .NET, 846 web, 202 end-to-end, 513 comparison harness, 38 build); 0 failed, 0 skipped.\n- All 15 .NET groups were 'passed'. The new partition check printed '1311 tests in 15 groups: each test in exactly one group, the group meant for it, and no group empty'.\n- Exit 1 came only from the ratchet line verify.cpuSeconds: 30,678 s against the 30,100 s maximum at this commit. Load peaked at 31.17 on 32 CPUs, and other work was 54.5 %. Critics report this line; they do not judge it.\n\nFiles: verify-summary.txt, verify-critic-p00-foundation-r26-run1.log, verify-kept/."
+    },
+    {
+      "gate": "G3 clean clone: ./erp up (running seeded demo)",
+      "status": "pass",
+      "evidence": "ERP_PROJECT=c-p00-foundation-r26 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ./erp up exited 0. It printed 'The demo is running (389 s): http://localhost:20050', with the demo sign-ins, team addresses, API description and database port (erp-up.log).\n\nThe demo held:\n- 101,012 contacts\n- 101,010 users\n- 769,334 audit entries\n- 2 tenants\n\n./erp down --volumes ended it (erp-down.log)."
+    },
+    {
+      "gate": "G1 tenant isolation: gate suites on the real product",
+      "status": "pass",
+      "evidence": "Every G1 group passed in the alone verify:\n- http-0 to http-3 and http-judge\n- ni-0 to ni-2 and ni-judge\n- listvolume\n- the G1 classes in gates-rest\n- self-http, self-company and self-noninterference\n\nSource: the '[dotnet] == <group>: passed' lines in verify-summary.txt."
+    },
+    {
+      "gate": "G1 tenant isolation: my own live attack as tenant A (alnoor) on tenant B (gulfsteel) through the API, exports, jobs and files",
+      "status": "pass",
+      "evidence": "attack/attack.mjs is r25's script with the container name updated. It collected 868 ids that belong only to B. As A it then sent:\n- all 296 operations with B's ids\n- 1,728 documented query-parameter requests (cookie and bearer)\n- 1,290 tenant-switch requests (8 headers, 6 query names, cookies)\n- 190 export requests in 5 formats and 2 languages\n- 77 filter requests and 376 path-variant, audit-record and attachment requests\n\nResult: 'B rows unchanged by A attack: true', from md5 checksums of B's rows in all 36 tenant tables.\n\nThe script flagged 142 answers. My controls (attack/probe.txt, probe2.txt) show every one is benign:\n- Audit-record answers with B ids are byte-identical to answers for a random id (54 of 54).\n- Each switched answer equals the same request sent plainly.\n- 'Gulf Steel' and 'الخليج' are A's own contact C006960, 'Gulf Steel Industries FZE'.\n- B's tenant id in A's audit-log CSV is A's own job input {\"tenantId\": B}, which the attacker wrote.\n- After A's DELETE by id, B still has its rate (200) and its file (69 bytes), and A gets 404 on both.\n\nThe later changes to B's checksum (b-recheck.txt) are B's own sign-in during my probe: a session and a sign-in row by admin@gulfsteel."
+    },
+    {
+      "gate": "G1 tenant isolation: the database role the app uses",
+      "status": "pass",
+      "evidence": "From db-roles.txt:\n- erp_app, erp_auth, erp_owner and erp_worker are not superuser and have no BYPASSRLS.\n- All 36 tables with tenant_id are owned by erp_owner and have tenant_id NOT NULL, with row-level security enabled and forced. 0 fail any rule.\n- erp_app can select no table that lacks tenant_id.\n\nConnected directly as erp_app (db-app-role-attack.txt):\n- No tenant set: 0 contacts, 0 users, 0 audit rows.\n- A session-level (not transaction-local) tenant B setting: 0 rows.\n- With A bound the way the app binds it: 100,006 of A's rows and 0 of B's in contacts, users, audit, files, tenant exports and plans.\n- UPDATE of B's rows: 0 rows.\n- Moving an A row into B: 'new row violates row-level security policy'.\n- row_security=off: refused.\n- ALTER TABLE: 'must be owner'.\n- SET ROLE to erp_owner, erp_auth or postgres: permission denied."
+    },
+    {
+      "gate": "G2 permissions on the real product",
+      "status": "pass",
+      "evidence": "All 112 G2 tests passed in the alone verify.\n\nLive (attack/g2-live.txt): a user with no roles called all 295 documented operations in 5 request forms (plain, trailing slash, upper case, encoded, double slash). Every plain, slash, upper and encoded request answered 403, and every double-slash one 404. '2xx answers: 0'.\n\nattack/revoke-live.txt: the admin removed identity.roles.read from Read-only. The signed-in viewer got 403 on the very next request, and 200 after it was restored.\n\nIn the browser (browser/walk.log):\n- The no-roles user gets 403 from the API and sees 'Your roles do not allow this screen' at /identity/users.\n- The viewer sees no New button on Roles and gets 403 on POST."
+    },
+    {
+      "gate": "Gates tested with faults planted on p00's surface (kernel, gate machinery, verify machinery)",
+      "status": "pass",
+      "evidence": "Details in plants/plant-results.txt and plants/plants.diff. Plant runs went through verify-slot.sh after my verify.\n\nCaught:\n- T26, a real tenant leak in the kernel's ListCustomFieldDefinitions.ExtendAsync: the extended list definition is written back into the module registry. On a planted demo, tenant A's contacts definition carried B's field key, field id and option value (t26-probe.txt). The structural checks and 107 other G1 tests missed it. The G1 HTTP attack caught it three ways: 892 to 4,045 leaks per share, 202 to 1,362 lines of process-wide state that changed ('ModuleCatalog._modules[6].Lists[0].Columns: was count=31, now count=41'), and a server error. The judge failed.\n- P26, in the kernel PermissionAuthorizationHandler: update is taken as held with create. Caught by 3 of 112 G2 tests.\n- G26, this round's reference attack sending tenant A's own records: caught by GateSelfTests at line 248, the bug-63 assertion.\n- T25 again (r25's structural blind spot): now caught by G1OutsideProcessStateTests ('ListBinding`1.QueryAsync ... AppContext.SetData').\n- V25 again (gate-backlog row 33), run against the real listing: stopped before any test ran with 'Test group listvolume ... selects no test'.\n- V26a, the count check removed from check_group_result: caught by build/test-groups.test.mjs (15 of 16; the control passes 16 of 16)."
+    },
+    {
+      "gate": "Rule gates (licences, no float money, EN/AR parity, audit coverage, OpenAPI) and ratchet minimums",
+      "status": "pass",
+      "evidence": "These pass in the alone verify (gates-rest, web and build stages). Every count minimum holds; for example suite.dotnetTests is 1,323 against a minimum of 1,311. The only failing line is verify.cpuSeconds, which I report and do not judge.\n\nIn the database:\n- No real or double precision column.\n- Money is held as amount numeric(28,10), exchange rate numeric(19,8), base amount numeric(19,4), and currency and base currency columns (contacts.credit_limit_*).\n- Audit rows hold actor, tenant, time, transaction, and field-level old and new values. One example is the attacker's role insert in db-audit-sample.txt."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p00-foundation-r26 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ERP_VERIFY_HTTP_PORT=20060 ERP_VERIFY_DB_PORT=20061 ERP_VERIFY_LOG=<staging>/verify-critic-p00-foundation-r26-run1.log /home/shan/ERP-PROJECT-2/gauntlet/tools/verify-slot.sh ./erp verify",
+    "total": 2922,
+    "passed": 2922,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 6912
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 6912,
+    "evidence": "I ran one alone verify on a fresh clone of 994c0f0e, on its first try.\n\n- Slot taken 09:12:19Z. All 2,922 tests passed; 0 failed, 0 skipped.\n- Exit 1 came only from the ratchet line verify.cpuSeconds: 30,678 s against the 30,100 s maximum at this commit. Load peaked at 31.17 on 32 CPUs, and other work beside the verify was 54.5 %. Critics report this line; they do not judge it.\n- Wall time was 6,906 s, against 10,430 s in r25 on the old processor.\n- ./erp up brought the seeded demo up in 389 s on the overridden project and ports."
+  },
+  "odoo": [
+    {
+      "task": "sign-in (sign in to an empty workspace)",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.088,
+        "klm_seconds": 2.03
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 1.004,
+        "klm_seconds": 4.68
+      },
+      "notes": "I used the shared rig on :8069. run.mjs accepted it: 'at least 100,000 rows in each of 7 main lists (checked live)'.\n\nCommand: COMPARE_OURS_URL=http://localhost:20050 node run.mjs --task sign-in --product both --repeat 3 --out <staging>/compare. It exited 0 and all 6 runs were verified. Verdict: 'win (ours judged on its whole path passkey)'.\n\nFigures are medians of 3:\n- Steps: 1 against 2.\n- Machine time: 0.088 s against 1.004 s.\n- KLM: 2.03 s against 4.68 s.\n- Human+wait: 2.109 s against 5.575 s.\n\nKeystrokes were exactly 0 in both and are left out under needs-human #11. Every other metric is strictly better for ours.\n\nBy keyboard, the empty workspace's Arabic owner reached home in 2.5 s with 85 keys, including choosing a new password (browser/empty.log).\n\nThe blind shots were pruned to the median run of each product (compare/PRUNED.txt)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p00-foundation/r26/01-sign-in-en.jpg",
+    "gauntlet/evidence/p00-foundation/r26/02-sign-in-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r26/03-shell-en.jpg",
+    "gauntlet/evidence/p00-foundation/r26/04-shell-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r26/05-roles-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r26/06-no-roles-user.jpg",
+    "gauntlet/evidence/p00-foundation/r26/07-no-roles-direct-url.jpg",
+    "gauntlet/evidence/p00-foundation/r26/08-empty-workspace-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r26/compare/blind/shots/2be45c8e8fa622dd.jpg",
+    "gauntlet/evidence/p00-foundation/r26/compare/blind/shots/a79493220041badf.jpg",
+    "gauntlet/evidence/p00-foundation/r26/compare/blind/shots/51e38d57ddacd98d.jpg",
+    "gauntlet/evidence/p00-foundation/r26/compare/blind/shots/ef3f17429604465b.jpg"
+  ],
+  "biggest_gap": {
+    "title": "An Arabic-speaking owner's first sign-in to a new workspace shows the choose-a-new-password step in English, left to right",
+    "detail": "The workspace owner is created with --language ar, yet the step that finishes their first sign-in is in English, left to right. It reads 'New password', 'Repeat the new password' and 'Choose a new password to finish signing in.', with dir ltr.\n\nThe cause: the sign-in screen follows the browser's language. The API's 409 auth.passwordChangeRequired answer comes only after the e-mail and initial password are verified, but it does not switch the screen to the person's own language. Only after the step does home open in Arabic, right to left.\n\nThis is the first screen of the piece's compared task ('sign in to an empty workspace'), and CLAUDE.md rule 5 asks for Arabic right to left from the first screen. For a UAE trading company whose owner works in Arabic on an English-language office PC, the first thing the product asks of them is in the wrong language.\n\nIt is unchanged since r25, where it was an other finding. Nothing else on p00's own surface came close: every hard gate, every test and every fault I planted held.",
+    "evidence": "browser/empty.log and tenant-create.log. To reproduce:\n1. ERP_PROJECT=<p> ./erp tenant create --code emptyco --name-en 'Empty Co' --name-ar 'شركة فارغة' --admin-email owner@emptyco.example --admin-name 'Empty Owner' --language ar\n2. Open http://localhost:<port>/ in a browser with locale en-US.\n3. Type owner@emptyco.example, Enter, the initial password, Enter.\n\nThe page then shows dir 'ltr' and the text 'New password / Repeat the new password / Choose a new password to finish signing in.', with focus in newPassword.\n\nAfter the new password is entered twice, home has lang ar and dir rtl (08-empty-workspace-ar.jpg).\n\nThe string is shell.signIn.problem.passwordChangeRequired in web/src/modules/shell/i18n/en.json, shown by web/src/modules/shell/SignInPage.tsx. The 409 comes from src/Modules/Identity/Erp.Modules.Identity/Auth/AuthEndpoints.cs:145."
+  },
+  "evidence_staging": "/home/shan/evidence-staging/p00-foundation/r26",
+  "evidence_dir": "gauntlet/evidence/p00-foundation/r26",
+  "other_findings": [
+    "Processor time, reported and not judged. My alone verify used 30,678 s against the 30,100 s maximum at this commit (dotnet 26,507, web 3,021, e2e 1,042, timing 108). Load was 0.13 at the start and peaked at 31.17 on 32 CPUs. Other work beside the verify was 36,791 s (54.5 %): mostly the uncounted PostgreSQL test containers, plus my own demo, browser walk and live attack during the first 20 minutes. The integration branch has since raised the maximum to 31,300 at efb9caf2. Wall time was 6,906 s against r25's 10,430 s, and the dotnet stage 5,252 s, on the new 32-thread processor. The heaviest groups by processor time were gates-rest 5,316, the four http shares 3,355 to 4,230 each, and self-http 3,007 (verify-kept/cpu-group-*).",
+    "The r25 gate gaps are closed:\n- V25 (gate-backlog row 33): one table now holds every group's filter. A group that selects nothing, a test in no group or the wrong group, and a group that ran less than it listed each fail. I checked this with the real listing (plants/plant-V25-real.log) and with the stand-in tests (16 of 16; my V26a plant is caught).\n- T25's structural blind spot: AppContext.SetData through 'using static' is now judged by the compiled-code scan in G1OutsideProcessStateTests (plants/plant-STATIC-T25.log).",
+    "This round's record-reference work (x-erp-record-kind, x-erp-record-kind-field, x-erp-another-persons-record) is used by no product endpoint at this commit, only by the gate's planted LeakyModule. Phase 3b of the HTTP attack and the second-person own writes will first meet real product surface when p13 (approvals) merges. Their self-tests catch my G26 plant.",
+    "T26 (a list definition written back into the allowlisted ModuleDescriptor.Lists) is caught only behaviourally, by the G1 HTTP attack's markers and its reachable-state fingerprint, not by the 107 other G1 tests or the structural checks. It needs no fix. Note, though, that an allowlisted 'filled during registration' collection can be changed by a request, and only the live fingerprint inside the HTTP shares notices.",
+    "[route: p02-tenancy] './erp tenant create --help' still ends with 'Unhandled exception ... CommandException: --help needs a value.', a stack trace and exit 139 (tenant-create-wrong-usage.log). It is unchanged since r20.",
+    "[route: p04-shell] The Arabic shell at 1366 px still cuts the command-search placeholder to 'البحث في الشاشات والسجلات ...' (04-shell-ar.jpg). It is unchanged since r15.",
+    "Authentication (attack/lockout.txt): 4 wrong passwords answer 401. From the 5th on, the sign-in is paused with 429 auth.signInPaused, even with the right password. Hashes are pbkdf2-sha512 with 210,000 rounds.",
+    "English and Arabic by keyboard (browser/walk.log):\n- The sign-in screen switches to lang ar and dir rtl; its only Latin text is 'English'.\n- Keyboard sign-in takes 0.51 s.\n- 40 Tab presses in the shell never land on the body (39 distinct stops).\n- Ctrl+K with 'Roles' and with الأدوار opens Roles, the second in RTL.\n- In Arabic the navigation sits on the right (left 1158, right 1366).\n- After sign-out the API answers 401.\n- Dates show as dd/mm/yyyy ('10/12/2026, 1:20 AM').\nI saw no design-system break on p00's screens apart from the clipped placeholder above.",
+    "The live attack script's 142 flags were all benign, as in r25 (see the G1 live-attack gate and attack/probe.txt, probe2.txt). The verify's ratchet check printed every count minimum as held, including suite.buildTests 38 against 38 and suite.dotnetTests 1,323 against 1,311."
+  ],
+  "gate_gaps": [],
+  "human_gates": []
+}

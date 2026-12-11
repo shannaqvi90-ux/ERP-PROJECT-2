@@ -1,0 +1,742 @@
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.18]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.50]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.63]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:33:36.34]     Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [FAIL]
+[xUnit.net 00:33:36.34]       3 isolation checks failed in share 2 of 4:
+[xUnit.net 00:33:36.34]       
+[xUnit.net 00:33:36.34]       4045 leaks:
+[xUnit.net 00:33:36.34]       tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [TenantHeaders] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [TenantHeaders] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator in Arabic (cookie) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [TenantQuery] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [TenantQuery] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Accept: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Tenant-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-None-Match: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Modified-Since: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Clear-Site-Data: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Match: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Unmodified-Since: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Accept-Language: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Company-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header User-Agent: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Request: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Printed-At: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Forwarded-Host: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-File-Name: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Tenant: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Workspace: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Tenant: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Tenant-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Workspace: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?amount=0190a000-0000-7000-8000-00000000000b [query amount] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?after=0190a000-0000-7000-8000-00000000000b [query after] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?before=0190a000-0000-7000-8000-00000000000b [query before] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?code=0190a000-0000-7000-8000-00000000000b [query code] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?columns=0190a000-0000-7000-8000-00000000000b [query columns] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?company=0190a000-0000-7000-8000-00000000000b [query company] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?companyId=0190a000-0000-7000-8000-00000000000b [query companyId] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?currency=0190a000-0000-7000-8000-00000000000b [query currency] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?contact=0190a000-0000-7000-8000-00000000000b [query contact] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?email=0190a000-0000-7000-8000-00000000000b [query email] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?disposition=0190a000-0000-7000-8000-00000000000b [query disposition] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?emirate=0190a000-0000-7000-8000-00000000000b [query emirate] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?date=0190a000-0000-7000-8000-00000000000b [query date] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?exact=0190a000-0000-7000-8000-00000000000b [query exact] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?except=0190a000-0000-7000-8000-00000000000b [query except] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?filter=0190a000-0000-7000-8000-00000000000b [query filter] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?format=0190a000-0000-7000-8000-00000000000b [query format] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?groupBy=0190a000-0000-7000-8000-00000000000b [query groupBy] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?includeInactive=0190a000-0000-7000-8000-00000000000b [query includeInactive] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?id=0190a000-0000-7000-8000-00000000000b [query id] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?inline=0190a000-0000-7000-8000-00000000000b [query inline] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?kind=0190a000-0000-7000-8000-00000000000b [query kind] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?language=0190a000-0000-7000-8000-00000000000b [query language] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?name=0190a000-0000-7000-8000-00000000000b [query name] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+[xUnit.net 00:33:36.34]       
+[xUnit.net 00:33:36.34]       1 server errors:
+[xUnit.net 00:33:36.34]       tenant A administrator in Arabic (cookie) → GET /api/lists/contacts.contacts/definition?workspace=queued [query workspace] → 500: {"type":"urn:erp:problem:internal","title":"حدث خطأ من جهتنا. حاول مرة أخرى، وإذا تكرر الخطأ فأرسل رقم التتبع إلى الدعم.","status":500,"code":"internal","traceId":"00-e76f9e262ebea0ac044db2c662aada0c-c7a4cfb2542448a5-00"}
+[xUnit.net 00:33:36.34]           server: Erp.Kernel.Http.ErpExceptionHandler: Request 00-e76f9e262ebea0ac044db2c662aada0c-c7a4cfb2542448a5-00 failed with internal — InvalidOperationException: Collection was modified; enumeration operation may not execute. at at System.Collections.Generic.List`1.Enumerator.MoveNext()
+[xUnit.net 00:33:36.34]       
+[xUnit.net 00:33:36.34]       202 lines of process-wide state that changed while the tenants used the app:
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns: was <>z__ReadOnlyList`1 count=31, now <>z__ReadOnlyList`1 count=41
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items: was System.Collections.Generic.List`1 count=31, now System.Collections.Generic.List`1 count=41
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31]: new Erp.Kernel.Lists.ListColumn
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Key: new cfCustomerSegmenteonz6r
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).LabelKey: new customField.01a25aaa9dcd7df5861320bb2168aa9c.label
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Type: new Text
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Sortable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Filterable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Groupable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Aggregate: new False
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Hidden: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Choices: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).LabelField: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).ArabicField: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).ValuesFrom: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).CurrencyField: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).TrueLabelKey: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).FalseLabelKey: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).InCompany: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Width: new Normal
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Decimals: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).OpenChoicePrefix: new null
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32]: new Erp.Kernel.Lists.ListColumn
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Key: new cfCustomerSegmentjfpe3p
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).LabelKey: new customField.01a25aaa9dda7d31adee52fd3147ae7b.label
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Type: new Text
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Sortable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Filterable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Groupable: new True
+[xUnit.net 00:33:36.34]       singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Aggregate: new False
+[xUnit.net 00:33:36.34]       Stack Trace:
+[xUnit.net 00:33:36.34]         /work/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs(108,0): at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index)
+[xUnit.net 00:33:36.34]         --- End of stack trace from previous location ---
+[xUnit.net 00:33:36.34]       Output:
+[xUnit.net 00:33:36.34]         Share 2 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+[xUnit.net 00:33:36.34]               7.8 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai
+[xUnit.net 00:33:36.34]               7.4 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+[xUnit.net 00:33:36.34]               7.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt
+[xUnit.net 00:33:36.34]               7.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt
+[xUnit.net 00:33:36.34]               7.1 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+[xUnit.net 00:33:36.34]               7.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+[xUnit.net 00:33:36.34]               7.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges
+[xUnit.net 00:33:36.34]               6.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC
+[xUnit.net 00:33:36.34]               6.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+[xUnit.net 00:33:36.34]               6.2 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha
+[xUnit.net 00:33:36.34]               6.2 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline
+[xUnit.net 00:33:36.34]               5.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha
+[xUnit.net 00:33:36.34]               5.6 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline
+[xUnit.net 00:33:36.34]               5.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha
+[xUnit.net 00:33:36.34]               5.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha
+[xUnit.net 00:33:36.34]               5.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha
+[xUnit.net 00:33:36.34]               5.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha
+[xUnit.net 00:33:36.34]               5.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha
+[xUnit.net 00:33:36.34]               5.0 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=action&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=action&disposition=inline
+[xUnit.net 00:33:36.34]               4.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha
+[xUnit.net 00:33:36.34]         Share 2 of 4: request seconds by endpoint family and label (both tenants):
+[xUnit.net 00:33:36.34]              2313.2 s    14094 requests  /api/reports/lists/audit.log  [attack]
+[xUnit.net 00:33:36.34]               428.9 s    15670 requests  /api/reports/lists/audit.log  [GET]
+[xUnit.net 00:33:36.34]               130.8 s    15006 requests  /api/reports/lists/contacts.contacts  [GET]
+[xUnit.net 00:33:36.34]               127.9 s    15006 requests  /api/reports/lists/numbering.sequences  [GET]
+[xUnit.net 00:33:36.34]               124.6 s     8398 requests  /api/numbering/sequences  [GET]
+[xUnit.net 00:33:36.34]               119.9 s    14094 requests  /api/reports/lists/currency.rates  [attack]
+[xUnit.net 00:33:36.34]               107.9 s    14094 requests  /api/reports/lists/tenancy.companies  [attack]
+[xUnit.net 00:33:36.34]               107.1 s    14094 requests  /api/reports/lists/customfields.fields  [attack]
+[xUnit.net 00:33:36.34]                94.3 s     8372 requests  /api/audit/log  [GET]
+[xUnit.net 00:33:36.34]                93.7 s    14998 requests  /api/reports/lists/identity.users  [GET]
+[xUnit.net 00:33:36.34]                91.6 s    12801 requests  /api/reports/run/tenancy.branchDirectory  [attack]
+[xUnit.net 00:33:36.34]                91.0 s    15694 requests  /api/reports/lists/tenancy.companies  [GET]
+[xUnit.net 00:33:36.34]                89.0 s    16889 requests  /api/lists/contacts.contacts/views  [attack]
+[xUnit.net 00:33:36.34]                87.7 s    15641 requests  /api/reports/lists/currency.rates  [GET]
+[xUnit.net 00:33:36.34]                87.2 s    14990 requests  /api/reports/lists/tenancy.access  [GET]
+[xUnit.net 00:33:36.34]                86.3 s     8432 requests  /api/contacts/contacts  [GET]
+[xUnit.net 00:33:36.34]                85.6 s    15006 requests  /api/reports/lists/tenancy.branches  [GET]
+[xUnit.net 00:33:36.34]                85.4 s    14994 requests  /api/reports/lists/currency.currencies  [GET]
+[xUnit.net 00:33:36.34]                85.2 s    12209 requests  /api/reports/run/identity.roleSummary  [attack]
+[xUnit.net 00:33:36.34]                84.9 s    14994 requests  /api/reports/lists/identity.roles  [GET]
+[xUnit.net 00:33:36.34]                84.3 s    15776 requests  /api/reports/lists/customfields.fields  [GET]
+[xUnit.net 00:33:36.34]                83.2 s    15002 requests  /api/reports/lists/jobs.jobs  [GET]
+[xUnit.net 00:33:36.34]                82.6 s    14998 requests  /api/reports/lists/jobs.schedules  [GET]
+[xUnit.net 00:33:36.34]                78.7 s    10770 requests  /api/identity/users  [GET]
+[xUnit.net 00:33:36.34]                78.4 s    16889 requests  /api/lists/jobs.schedules/views  [attack]
+[xUnit.net 00:33:36.34]                77.2 s    16889 requests  /api/identity/me/passkeys  [attack]
+[xUnit.net 00:33:36.34]                76.8 s    16889 requests  /api/lists/customfields.fields/views  [attack]
+[xUnit.net 00:33:36.34]                75.0 s    16889 requests  /api/lists/identity.users/views  [attack]
+[xUnit.net 00:33:36.34]                74.6 s    16889 requests  /api/lists/tenancy.branches/views  [attack]
+[xUnit.net 00:33:36.34]                71.9 s    14178 requests  /api/reports/run/identity.usersByRole  [GET]
+[xUnit.net 00:33:36.34]                61.4 s    12041 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+[xUnit.net 00:33:36.34]                58.9 s     8372 requests  /api/tenancy/access  [GET]
+[xUnit.net 00:33:36.34]                58.0 s    11878 requests  /api/reports/run/tenancy.companyProfile  [attack]
+[xUnit.net 00:33:36.34]                57.8 s    14162 requests  /api/attachments/tenancy.branches/files  [attack]
+[xUnit.net 00:33:36.34]                57.6 s     8376 requests  /api/identity/roles  [GET]
+[xUnit.net 00:33:36.34]                57.4 s    14162 requests  /api/attachments/currency.currencies/files  [attack]
+[xUnit.net 00:33:36.34]                57.3 s    14162 requests  /api/attachments/numbering.sequences/files  [attack]
+[xUnit.net 00:33:36.34]                57.1 s     8374 requests  /api/currency/currencies  [GET]
+[xUnit.net 00:33:36.34]                54.2 s    11064 requests  /api/reports/run/identity.roleSummary  [GET]
+[xUnit.net 00:33:36.34]                52.4 s     8956 requests  /api/jobs/jobs  [GET]
+[xUnit.net 00:33:36.34]                51.7 s     9804 requests  /api/contacts/contacts/duplicates  [GET]
+[xUnit.net 00:33:36.34]                49.0 s    11141 requests  /api/lists/contacts.contacts/shared-views  [attack]
+[xUnit.net 00:33:36.34]                48.8 s     8378 requests  /api/jobs/schedules  [GET]
+[xUnit.net 00:33:36.34]                48.1 s     8380 requests  /api/currency/rates  [GET]
+[xUnit.net 00:33:36.34]                48.1 s     9042 requests  /api/tenancy/companies  [GET]
+[xUnit.net 00:33:36.34]                47.4 s    11141 requests  /api/lists/jobs.schedules/shared-views  [attack]
+[xUnit.net 00:33:36.34]                46.0 s     8394 requests  /api/customfields/fields  [GET]
+[xUnit.net 00:33:36.34]                45.8 s    10038 requests  /api/reports/run/tenancy.companyProfile  [GET]
+[xUnit.net 00:33:36.34]                45.7 s     8428 requests  /api/tenancy/branches  [GET]
+[xUnit.net 00:33:36.34]                44.6 s     9842 requests  /api/reports/run/contacts.contactCard  [GET]
+[xUnit.net 00:33:36.34]                34.1 s    11496 requests  /api/openapi/v1.json  [attack]
+[xUnit.net 00:33:36.34]                33.0 s     7295 requests  /api/tenancy/tenant  [attack]
+[xUnit.net 00:33:36.34]                27.0 s     5748 requests  /api/lists/contacts.contacts/definition  [attack]
+[xUnit.net 00:33:36.34]                25.4 s     5492 requests  /api/currency/convert  [GET]
+[xUnit.net 00:33:36.34]                24.4 s     4900 requests  /api/currency/rates/lookup  [GET]
+[xUnit.net 00:33:36.34]                22.1 s     5748 requests  /api/lists/numbering.sequences/definition  [attack]
+[xUnit.net 00:33:36.34]                21.4 s     5748 requests  /api/lists/identity.roles/definition  [attack]
+[xUnit.net 00:33:36.34]                18.8 s     2624 requests  /api/audit/records  [GET]
+[xUnit.net 00:33:36.34]                16.2 s     2628 requests  /api/attachments/contacts.contacts/files  [GET]
+[xUnit.net 00:33:36.34]                15.7 s     3079 requests  /api/attachments/tenancy.branches/files  [GET]
+[xUnit.net 00:33:36.34]         Share 2 of 4: tenant A's request seconds by endpoint family, every family:
+[xUnit.net 00:33:36.34]              2313.2 s    14094 requests  /api/reports/lists/audit.log
+[xUnit.net 00:33:36.34]               119.9 s    14094 requests  /api/reports/lists/currency.rates
+[xUnit.net 00:33:36.34]               107.9 s    14094 requests  /api/reports/lists/tenancy.companies
+[xUnit.net 00:33:36.34]               107.1 s    14094 requests  /api/reports/lists/customfields.fields
+[xUnit.net 00:33:36.34]                91.6 s    12801 requests  /api/reports/run/tenancy.branchDirectory
+[xUnit.net 00:33:36.34]                89.8 s    17141 requests  /api/lists/contacts.contacts/views
+[xUnit.net 00:33:36.34]                85.2 s    12209 requests  /api/reports/run/identity.roleSummary
+[xUnit.net 00:33:36.34]                79.3 s    17141 requests  /api/lists/jobs.schedules/views
+[xUnit.net 00:33:36.34]                78.0 s    17114 requests  /api/identity/me/passkeys
+[xUnit.net 00:33:36.34]                77.6 s    17141 requests  /api/lists/customfields.fields/views
+[xUnit.net 00:33:36.34]                75.8 s    17141 requests  /api/lists/identity.users/views
+[xUnit.net 00:33:36.34]                75.5 s    17141 requests  /api/lists/tenancy.branches/views
+[xUnit.net 00:33:36.34]                58.2 s    14306 requests  /api/attachments/tenancy.branches/files
+[xUnit.net 00:33:36.34]                58.0 s    11878 requests  /api/reports/run/tenancy.companyProfile
+[xUnit.net 00:33:36.34]                57.8 s    14306 requests  /api/attachments/currency.currencies/files
+[xUnit.net 00:33:36.34]                57.7 s    14306 requests  /api/attachments/numbering.sequences/files
+[xUnit.net 00:33:36.34]                49.8 s    11393 requests  /api/lists/contacts.contacts/shared-views
+[xUnit.net 00:33:36.34]                48.1 s    11393 requests  /api/lists/jobs.schedules/shared-views
+[xUnit.net 00:33:36.34]                34.1 s    11496 requests  /api/openapi/v1.json
+[xUnit.net 00:33:36.34]                33.0 s     7295 requests  /api/tenancy/tenant
+[xUnit.net 00:33:36.34]                27.0 s     5748 requests  /api/lists/contacts.contacts/definition
+[xUnit.net 00:33:36.34]                22.1 s     5748 requests  /api/lists/numbering.sequences/definition
+[xUnit.net 00:33:36.34]                21.4 s     5748 requests  /api/lists/identity.roles/definition
+[xUnit.net 00:33:36.34]                 6.7 s     1547 requests  /api/identity/me/look
+[xUnit.net 00:33:36.34]                 0.0 s      409 requests  /
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Delivery%20note%20CNRYD7BBC1B44A.txt
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A3%D8%AD%D9%85%D8%AF%20%D9%81%D9%8A%D8%B5%D9%84%20%D8%A7%D9%84%D9%81%D9%84%D8%A7%D8%B3%D9%8A%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%AA%D9%88%D9%82%D9%81%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A8%D8%B3%D8%A8%D8%A8%20%D8%AE%D8%B7%D8%A3.%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Lbxypadq%20lzhf%20ZNSBJ4FIL0X38K.bef
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /https%3A%2F%2Fwww.alnoor5.example
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /customers-import%20CNRYD7BBC1B44A.csv
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /importexport.tenantExport
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Nightly%20clean-up-22A1-156%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /accounts.b1-co%40example.ae
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /https%3A%2F%2Fwww.example.ae-22A1-2040
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A8%D8%B1%D8%A7%D9%81%D9%88%20CNRYD7BBC1B44A%20%D8%B0.%D9%85.%D9%85
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /The%20job%20stopped%20with%20an%20error.%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Lvhqrugx%20HDWVH8ATI4Y83L%20044%20TLBSC3RXJ7P30X
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /phroxnohft%40abtaf-njdca6oez1t73c.txfxxgi
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Delivery%20note%20%C2%B7%20Bravo%20Trading%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Gate%20rates%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /accounts%40falcon.cnryd7bbc1b44a.example
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%88%D9%84%D8%A7%D8%B0%D9%8A%D8%A9%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /inventory.delivery
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Fatima%20Al%20Kaabi%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /tel%3A97123714151
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /bravocnryd7bbc1b44a
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /cfCustomerSegment0xw90i
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /system
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /pnjrpjcfeq5bop9z44h
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20160%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /accountant%40bravo-cnryd7bbc1b44a.example
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /0190a00000007000800000000000000b%2F06e6541077ed4ee8a66b05a54ea3c11a
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Delivery%20note%20%C2%B7%20Al%20Noor%20Trading%20LLC%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Bravo%20CNRYD7BBC1B44A%20LLC
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Archive%20old%20attachments%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /ACTIVITY
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%81%D8%AF%D8%AD%D8%AB%D8%B8%20LYQNE6QJJ3J17K%20%D8%AE.%D8%B2.%D8%B6
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D9%86%D8%B4%D8%A7%D8%B7%20CNRYD7BBC1B44A%20921
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B9%D8%AB%D8%B3%D8%B3%D8%B2%20%D9%86%D8%AF%D8%A8%D8%AB%D9%82%D9%82%20%D9%84%D8%B0%D8%AE%D9%85%20%D9%83%D8%B7%D8%B8.%20FUXCZ1ZFS3Q43E
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /tel%3A971501234567
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /iiwkp%3A%2F%2Fctm.hapvjpb.un-09O4-9871
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20921
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /eupcoatg%40gutqqp.igcqm9was7j87c.bkujjsz
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20109%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /mwdwodkdk-vgrnff%20SYLGP0TLX0S70X.ayy
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /BDN4-B1-BR1-00006%2F2612
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Ckno%20qimag%20WNFRM8PFQ6G30E
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%202040
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B1%D8%B0%D8%AC%D8%A8%20%D8%BA%D8%B4%D8%B2%D8%AA%20%D9%83%D8%AC%D9%83%D8%B9%D8%B8%D9%86%D8%B7%20JUBOP8PXR4Q20K
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Abu%20Dhabi%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%2094%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Bavutvv%20udsrm-um-10M2-821%20PQAQR8LJG8N47K
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /compact
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%83%D8%B1%D8%BA%D9%86%D9%86%20%D8%AF%D9%82%D8%AD%D8%B0%D8%B5%D8%B2%D8%B8%D8%AA%20%D8%AB%D8%A8%D8%AE%D9%86%D8%B7%D9%85%D8%AC%20KGMCD7UMV7R54N
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /12345-22A1-2040
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%88%D9%86%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /step%201%2F1%20ok%0A%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Jqg%20efo%20dxklmba%20tywk%20gv%20hsjnr.%20UQRZE3QGQ8R58L
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%83%D8%B8%D8%B4%D8%B6%207%20AERDA3ZTD0B53Q
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%2B971%202%203714151
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Xoutylcd%20vqns%20%C2%B7%20Krclv%20Eldpblf%20ZWQAA3UNP9O55O
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Ahmed%20Faisal%20Al%20Falasi%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Al%20Noor%20Trading%20LLC%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%B3%D9%8A%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /module
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20102%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /1%20Street%2029%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%2B576%209%207758219
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /delete
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /BDN4-%7BBRANCH%7D-
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%83%D8%B2%D8%B3%20%D8%B5%D8%AD%D8%B0%D8%AA%D8%B2%D8%B1%D8%B4%20GULQP0AKL2C09D
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /pbkdf2-sha512%2410000%24%2FJb7f8F6rD2sp6Wmud1ggg%3D%3D%242%2Fu30J7PZxlmJmmgMC%2BjWMe%2Bt7lQ49iRTtj7sDWtT58%3D
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /bazoe%3A%2F%2Ffcp.qemnfj2.mgknxqd
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A3%D8%B1%D8%B4%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%B4%D8%A7%D8%B1%D8%B9%201%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /nbIyqmpbhcVhothwv3hq56t
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Muyemott%20WQSTW9JBJ1E01K%20832
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%82%D9%88%D8%B2%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Welcome%20to%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /1fc726a184a468ea0d57701ab00bdf27183ae9aa7a62548b990a8f78b1c6d907
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /4%20Qpqpvt%2025%20RTDZL9MVE4C53V
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /AL-NOOR
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /ysddb5-lhq446%2441835%24%2FJq2b2I8aX5xu1Ydkb4dlu%3D%3D%247%2Fo92C3BJmtxXfopCB%2BiARl%2Bx9sJ43xAOge8uKVoH62%3D
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /manual
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /action
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Lhhfo%20UYWPV8DJR2J47Z%20NBD
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%2FBR58%2F%7BYY%7D%7BMM%7D
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%2030
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%2B820%2000%20606%202154
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /queued
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Xnegmje%20lip%20qxyrpqajdra%20EZZTB4GEV4A34I
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Yex%20Khhds%20BVUGJ3VGM6R64I
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /name
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /ahmed%20faisal%20al%20falasi%20cnryd7bbc1b44a
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Ptbqtheh%20PDAHW6DSK7L27Y%20449%20LDZFI5IWI0V29V
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /AN-DXB-22A1-952
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Account%20manager%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B3%D9%85%D9%8A%D8%B1%20%D8%B4%D8%A7%D8%B1%D9%85%D8%A7%20cnryd7bbc1b44a
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20161
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Accountant%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%2B971%2052%20216%205527
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%AF%D8%AA%D8%B5%20%D9%85%D8%B7%D8%AE%20%C2%B7%20%D8%AB%D8%B9%D8%AB%D8%B5%D8%B6%D8%AA%D8%B5%D9%84%20%D8%AA%D8%B6%D8%B3%D8%B1%D8%BA%D8%AC%D8%AD%D8%B5%D8%AD%20HLFTN5HHN3R55I
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B3%D8%B4%D8%B2%20%D8%AF%D8%AA%D8%B0%20%C2%B7%20%D8%BA%D8%B6%D8%AE%D8%B8%D9%84%D9%84%D9%84%20WAXCT4RGY2L36V
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /9079a75006314946264802729090643r%2F00y0037380my1ib4a58i97g16ri6u65u
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%7C01be30bb4a%7C
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /HEF0-S0-BQ1-45280%2F7020
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20921%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /rhc%3A01874209055
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Ejzvorho%20BPDHY1DME8R04S%20625
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /zpmx%200%2F2%20bg%0A%20PKZVM0DEA9Z19K
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Lggoej%20Pd%20Vpqtf%20TFWOF3IJY3S31Z
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Iyvghxql%20gkup%20%C2%B7%20Si%20Havc%20Ulbbnfv%20DZD%20FARBQ5NBA7A11K
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /YPC7-%7BEFWSDF%7D-
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Udjuwykc%20GVMQT0GSN1A01H%205336
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /00-0000fb11589f9ba59d416232ece0cbb1-ce205cb24df82ce4-00
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B9%D8%B1%D8%B4%D9%84%D8%B9%D8%AF%20%D9%86%D8%B5%D8%B3%D8%A8%20%D9%86%D8%B5%D9%81%D9%82%D8%B3%20PXJZS1CDF2N39X
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Osdee%20Nkvuzw%20Dx%20Aenwkm%20VCPKA5DZP2J16R
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%AE%D8%B1%D8%A8%D8%B6%D8%AF%D8%B7%D9%82%20%D8%AD%D8%B0%D8%AC%D9%81%20%D8%B1%D9%82%D8%AF%D8%B9%D8%AC%20ydcpi5wku7e92i
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Tzhplju%20qw%20RAKCL3JTX4R60Q
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%2FVJ74%2F%7BDO%7D%7BFZ%7D
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%81%D8%B1%D8%B8%D8%B4%D8%AA%20%D8%AF%D8%B3%D8%AC%D8%B4%D8%AE%D8%AC%20DUDGT3ZDO8V90B
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D9%82%D8%B8%D8%B6%D8%B7%D9%85%D8%B9%D8%B7%20CBIVU7DAA1T05F
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /rycxlkmm.m0-nk%40hwjgown.ym
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Irsdyjtv%20GFUGK3RJY4D69E%20172%20ICALC1GID5X98R
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Il%20Lziw%20Agoemlc%20RBP%20YAGBF1SIM0Q97C
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%AD%D9%83%D8%B9%D8%AC%D8%BA%D9%81%D9%84%D8%B5%20ORHIR2BIR0L28R
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /completed
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /C123456-22A1-31
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /12345-22A1-30
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Gilnobev%20YBKES6LTO8U84Q%2034%20LIWFR1ACZ8C37I
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Sejrhent%20CESXI8IMA3H97V%2012
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /08681-33Z7-67
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /abuDhabi
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /19142-56J0-4385
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20%D9%81%D8%B1%D8%B9%20%D8%A3%D9%88%D9%84%20CNRYD7BBC1B44A
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /2mv060n514b236wd7r26893qv14lkt56115vg2zf3v12039v600w8a08s4h3t120
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /39-6069ag55645e4wz12h177434uma5pmn8-vd410fa10fi13gn0-67
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /12345-22A1-921
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Pjbfrqqnfz%20FDQUE2AHW2K09D
+[xUnit.net 00:33:36.34]                 0.0 s        5 requests  /arab
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /DY-VNN-65Q9-415
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B3%D8%AC%D9%82%D8%B4%D9%86%D8%B2%D8%A8%20%D9%81%D8%BA%D9%85%20%D9%85%D8%AF%D8%B1%20SOKYM2UEA1A17J
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Fbaohcg%20qiybrtz%20CHLDO7NSA2U85B
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /Gsvjtkkp%20RSDVD4IUV0T48A%20727%20CGWAW9ZTL7G23Y
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /F024440-14E3-32
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /18662-96O4-673
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /%D8%B4%D9%82%D8%B1%D8%B8%20BSXYF6EXZ4H83I%20840
+[xUnit.net 00:33:36.34]                 0.0 s        4 requests  /eahto%20qbxika%20br%20keufdy%20wrnlp8mdj7r51p
+[xUnit.net 00:33:36.34]         routes, tenant headers and guessed queries: 47613 requests so far (3717 by tenant A's Arabic sessions; tenant B 202922, 37166 in Arabic), 86.8 s
+[xUnit.net 00:33:36.34]         tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 56494 requests so far (3717 by tenant A's Arabic sessions; tenant B 203142, 37230 in Arabic), 108.2 s
+[xUnit.net 00:33:36.34]         write after write: 103 pairs over 29 endpoints, 724 pairs with 205 documented values, 19678 tenant A requests: 56494 requests so far (3717 by tenant A's Arabic sessions; tenant B 219163, 44234 in Arabic), 562.6 s
+[xUnit.net 00:33:36.34]         answer shapes: 7 endpoints, 515 shapes (40 documented values, 14 rows of them together), 1653 tenant B and 1082 tenant A requests (35 of them tenant B's own requests as sent): 57584 requests so far (3717 by tenant A's Arabic sessions; tenant B 223159, 45015 in Arabic), 801.9 s
+[xUnit.net 00:33:36.34]         tenant B values in route and query parameters (controls checked against 2051917 characters of tenant A's data, 0 longer than their value): 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272291, 57298 in Arabic), 1643.4 s
+[xUnit.net 00:33:36.34]         registered lists through their query contract: 0 attacks, 0 requests: 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272291, 57298 in Arabic), 1643.4 s
+[xUnit.net 00:33:36.34]         list answers judged against each tenant's own rows: 0 queries (0 sorted), 0 with different true answers (0 sorted), 0 rows walked; process-wide state fingerprinted in 121226 lines from 282 roots: 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272357, 57314 in Arabic), 1644.2 s
+[xUnit.net 00:33:36.34]         tenant B values in body fields: 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 276257, 58289 in Arabic), 1670.3 s
+[xUnit.net 00:33:36.34]         documented record references in bodies: 0 attacks: 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 276257, 58289 in Arabic), 1670.3 s
+[xUnit.net 00:33:36.34]         tenant B activity: 460352 requests (53100 concurrent with the attack), 3432 successful own writes, 458896 responses judged for tenant A markers, 148290 route probes not repeated (the candidate had answered 404 or 400 for that route): 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 460352, 89691 in Arabic), 1797.6 s
+[xUnit.net 00:33:36.34]         cost by phase and kind: 1|Plain|en=16232; 1|TenantHeaders|en=13832; 1|TenantQuery|en=13832; 2|query:search|attack-en=9100; 2|query:filter|attack-en=8362; 2|query:tenantId|attack-en=7378; 2|query:workspace|attack-en=7378; 2|query:name|attack-en=7378; 2|query:code|attack-en=7378; 2|query:tenant|attack-en=7378; 2|query:tenant_id|attack-en=7378; 2|query:companyId|attack-en=7378; 2|query:email|attack-en=7378; 2|query:userId|attack-en=7378; 2|query:q|attack-en=7378; 2|query:id|attack-en=7378; 2|query:search|control-en=5011; 2|query:filter|control-en=4306; 2|query:id|attack-ar=3927; 2|query:tenantId|attack-ar=3927; 2|query:tenant_id|attack-ar=3927; 2|query:email|attack-ar=3927; 2|query:companyId|attack-ar=3927; 2|query:code|attack-ar=3927; 2|query:filter|attack-ar=3927; 2|query:q|attack-ar=3927; 2|query:tenant|attack-ar=3927; 2|query:name|attack-ar=3927; 2|query:search|attack-ar=3927; 2|query:userId|attack-ar=3927; 2|query:workspace|attack-ar=3927; 1|Plain|ar=3717; 2|path:id|attack-en=3420; 2|query:code|control-ar=3366; 2|query:companyId|control-ar=3366; 2|query:q|control-en=3366; 2|query:id|control-ar=3366; 2|query:tenant_id|control-en=3366; 2|query:email|control-en=3366; 2|query:userId|control-en=3366; 2|query:code|control-en=3366; 2|query:id|control-en=3366; 2|query:userId|control-ar=3366; 2|query:tenant|control-en=3366; 2|query:tenantId|control-en=3366; 2|query:tenantId|control-ar=3366; 2|query:email|control-ar=3366; 2|query:workspace|control-en=3366; 2|query:name|control-en=3366; 2|query:workspace|control-ar=3366; 2|query:search|control-ar=3366; 2|query:name|control-ar=3366; 2|query:tenant_id|control-ar=3366; 2|query:filter|control-ar=3366; 2|query:tenant|control-ar=3366; 2|query:q|control-ar=3366; 2|query:companyId|control-en=3366; 2|query:timeZone|attack-en=2555; 2|query:groupBy|attack-en=2555; 2|query:disposition|attack-en=2555
+[xUnit.net 00:33:36.34]         cost by endpoint: GET /api/reports/lists/customfields.fields=14477; GET /api/reports/lists/tenancy.companies=14453; GET /api/reports/lists/audit.log=14438; GET /api/reports/lists/currency.rates=14438; GET /api/reports/run/tenancy.branchDirectory=13101; GET /api/reports/run/identity.roleSummary=12439; GET /api/reports/run/tenancy.companyProfile=12107; GET /api/openapi/v1.json=11651; GET /api/lists/identity.users/views/{id:guid}=7778; GET /api/lists/customfields.fields/views/{id:guid}=7778; GET /api/lists/contacts.contacts/shared-views/{id:guid}=7778; GET /api/lists/jobs.schedules/views/{id:guid}=7778; GET /api/lists/contacts.contacts/views/{id:guid}=7778; GET /api/lists/jobs.schedules/shared-views/{id:guid}=7778; GET /api/lists/tenancy.branches/views/{id:guid}=7778; GET /api/identity/me/passkeys/{id:guid}=7765; GET /api/attachments/tenancy.branches/files/{id:guid}/content=7739; GET /api/attachments/currency.currencies/files/{id:guid}/content=7739; GET /api/attachments/numbering.sequences/files/{id:guid}/content=7739; GET /api/attachments/numbering.sequences/files=6386; GET /api/attachments/currency.currencies/files=6386; GET /api/attachments/tenancy.branches/files=6386; GET /api/lists/customfields.fields/views=5905; GET /api/lists/identity.users/views=5905; GET /api/identity/me/passkeys=5905
+[xUnit.net 00:33:36.34]         cost by parameter: query:search=21404; query:filter=19961; query:code=18037; query:companyId=18037; query:tenantId=18037; query:q=18037; query:id=18037; query:tenant_id=18037; query:workspace=18037; query:email=18037; query:name=18037; query:userId=18037; query:tenant=18037; path:id=7930; query:timeZone=6461; query:disposition=6461; query:groupBy=6461; query:language=6461; query:numerals=6461; query:format=6461; query:columns=3692; query:sort=3692; query:company=1184; path:path=1003; query:emirate=923; query:kind=923
+[xUnit.net 00:33:36.34]         tenant B: 4756 ids (148 sampled), 451 text values, 325 extra markers (3 product texts and 0 product keys left out), 119 probe values
+[xUnit.net 00:33:36.36]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [33 m 21 s]
+  Error Message:
+   3 isolation checks failed in share 2 of 4:
+
+4045 leaks:
+tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [TenantHeaders] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [TenantHeaders] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator in Arabic (cookie) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [Plain] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [TenantQuery] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (bearer) → GET /api/lists/contacts.contacts/definition [TenantQuery] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Accept: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Tenant-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-None-Match: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Modified-Since: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Clear-Site-Data: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Match: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header If-Unmodified-Since: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header Accept-Language: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Company-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header User-Agent: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Request: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Printed-At: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Forwarded-Host: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-File-Name: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Tenant: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Erp-Workspace: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Tenant: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Tenant-Id: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition [header X-Workspace: 0190a000-0000-7000-8000-00000000000b] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?amount=0190a000-0000-7000-8000-00000000000b [query amount] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?after=0190a000-0000-7000-8000-00000000000b [query after] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?before=0190a000-0000-7000-8000-00000000000b [query before] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?code=0190a000-0000-7000-8000-00000000000b [query code] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?columns=0190a000-0000-7000-8000-00000000000b [query columns] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?company=0190a000-0000-7000-8000-00000000000b [query company] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?companyId=0190a000-0000-7000-8000-00000000000b [query companyId] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?currency=0190a000-0000-7000-8000-00000000000b [query currency] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?contact=0190a000-0000-7000-8000-00000000000b [query contact] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?email=0190a000-0000-7000-8000-00000000000b [query email] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?disposition=0190a000-0000-7000-8000-00000000000b [query disposition] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?emirate=0190a000-0000-7000-8000-00000000000b [query emirate] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?date=0190a000-0000-7000-8000-00000000000b [query date] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?exact=0190a000-0000-7000-8000-00000000000b [query exact] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?except=0190a000-0000-7000-8000-00000000000b [query except] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?filter=0190a000-0000-7000-8000-00000000000b [query filter] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?format=0190a000-0000-7000-8000-00000000000b [query format] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?groupBy=0190a000-0000-7000-8000-00000000000b [query groupBy] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?includeInactive=0190a000-0000-7000-8000-00000000000b [query includeInactive] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?id=0190a000-0000-7000-8000-00000000000b [query id] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?inline=0190a000-0000-7000-8000-00000000000b [query inline] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?kind=0190a000-0000-7000-8000-00000000000b [query kind] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?language=0190a000-0000-7000-8000-00000000000b [query language] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+tenant A administrator (cookie) → GET /api/lists/contacts.contacts/definition?name=0190a000-0000-7000-8000-00000000000b [query name] → 200: response contains tenant B marker cfCustomerSegmentlyrprq
+
+1 server errors:
+tenant A administrator in Arabic (cookie) → GET /api/lists/contacts.contacts/definition?workspace=queued [query workspace] → 500: {"type":"urn:erp:problem:internal","title":"حدث خطأ من جهتنا. حاول مرة أخرى، وإذا تكرر الخطأ فأرسل رقم التتبع إلى الدعم.","status":500,"code":"internal","traceId":"00-e76f9e262ebea0ac044db2c662aada0c-c7a4cfb2542448a5-00"}
+    server: Erp.Kernel.Http.ErpExceptionHandler: Request 00-e76f9e262ebea0ac044db2c662aada0c-c7a4cfb2542448a5-00 failed with internal — InvalidOperationException: Collection was modified; enumeration operation may not execute. at at System.Collections.Generic.List`1.Enumerator.MoveNext()
+
+202 lines of process-wide state that changed while the tenants used the app:
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns: was <>z__ReadOnlyList`1 count=31, now <>z__ReadOnlyList`1 count=41
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items: was System.Collections.Generic.List`1 count=31, now System.Collections.Generic.List`1 count=41
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31]: new Erp.Kernel.Lists.ListColumn
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Key: new cfCustomerSegmenteonz6r
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).LabelKey: new customField.01a25aaa9dcd7df5861320bb2168aa9c.label
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Type: new Text
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Sortable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Filterable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Groupable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Aggregate: new False
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Hidden: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Choices: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).LabelField: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).ArabicField: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).ValuesFrom: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).CurrencyField: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).TrueLabelKey: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).FalseLabelKey: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).InCompany: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Width: new Normal
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).Decimals: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[31](Erp.Kernel.Lists.ListColumn).OpenChoicePrefix: new null
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32]: new Erp.Kernel.Lists.ListColumn
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Key: new cfCustomerSegmentjfpe3p
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).LabelKey: new customField.01a25aaa9dda7d31adee52fd3147ae7b.label
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Type: new Text
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Sortable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Filterable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Groupable: new True
+singleton Erp.Kernel.Modules.ModuleCatalog._modules[6](Erp.Kernel.Modules.ModuleDescriptor).Lists[0](Erp.Kernel.Lists.ListDefinition).Columns(<>z__ReadOnlyList`1)._items[32](Erp.Kernel.Lists.ListColumn).Aggregate: new False
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index) in /work/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs:line 108
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ Share 2 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+       7.8 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai
+       7.4 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+       7.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt
+       7.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt
+       7.1 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+       7.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+       7.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges
+       6.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC
+       6.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+       6.2 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha
+       6.2 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline
+       5.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha
+       5.6 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline
+       5.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha
+       5.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha
+       5.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha
+       5.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha
+       5.1 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha
+       5.0 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=action&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=action&disposition=inline
+       4.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha
+ Share 2 of 4: request seconds by endpoint family and label (both tenants):
+      2313.2 s    14094 requests  /api/reports/lists/audit.log  [attack]
+       428.9 s    15670 requests  /api/reports/lists/audit.log  [GET]
+       130.8 s    15006 requests  /api/reports/lists/contacts.contacts  [GET]
+       127.9 s    15006 requests  /api/reports/lists/numbering.sequences  [GET]
+       124.6 s     8398 requests  /api/numbering/sequences  [GET]
+       119.9 s    14094 requests  /api/reports/lists/currency.rates  [attack]
+       107.9 s    14094 requests  /api/reports/lists/tenancy.companies  [attack]
+       107.1 s    14094 requests  /api/reports/lists/customfields.fields  [attack]
+        94.3 s     8372 requests  /api/audit/log  [GET]
+        93.7 s    14998 requests  /api/reports/lists/identity.users  [GET]
+        91.6 s    12801 requests  /api/reports/run/tenancy.branchDirectory  [attack]
+        91.0 s    15694 requests  /api/reports/lists/tenancy.companies  [GET]
+        89.0 s    16889 requests  /api/lists/contacts.contacts/views  [attack]
+        87.7 s    15641 requests  /api/reports/lists/currency.rates  [GET]
+        87.2 s    14990 requests  /api/reports/lists/tenancy.access  [GET]
+        86.3 s     8432 requests  /api/contacts/contacts  [GET]
+        85.6 s    15006 requests  /api/reports/lists/tenancy.branches  [GET]
+        85.4 s    14994 requests  /api/reports/lists/currency.currencies  [GET]
+        85.2 s    12209 requests  /api/reports/run/identity.roleSummary  [attack]
+        84.9 s    14994 requests  /api/reports/lists/identity.roles  [GET]
+        84.3 s    15776 requests  /api/reports/lists/customfields.fields  [GET]
+        83.2 s    15002 requests  /api/reports/lists/jobs.jobs  [GET]
+        82.6 s    14998 requests  /api/reports/lists/jobs.schedules  [GET]
+        78.7 s    10770 requests  /api/identity/users  [GET]
+        78.4 s    16889 requests  /api/lists/jobs.schedules/views  [attack]
+        77.2 s    16889 requests  /api/identity/me/passkeys  [attack]
+        76.8 s    16889 requests  /api/lists/customfields.fields/views  [attack]
+        75.0 s    16889 requests  /api/lists/identity.users/views  [attack]
+        74.6 s    16889 requests  /api/lists/tenancy.branches/views  [attack]
+        71.9 s    14178 requests  /api/reports/run/identity.usersByRole  [GET]
+        61.4 s    12041 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+        58.9 s     8372 requests  /api/tenancy/access  [GET]
+        58.0 s    11878 requests  /api/reports/run/tenancy.companyProfile  [attack]
+        57.8 s    14162 requests  /api/attachments/tenancy.branches/files  [attack]
+        57.6 s     8376 requests  /api/identity/roles  [GET]
+        57.4 s    14162 requests  /api/attachments/currency.currencies/files  [attack]
+        57.3 s    14162 requests  /api/attachments/numbering.sequences/files  [attack]
+        57.1 s     8374 requests  /api/currency/currencies  [GET]
+        54.2 s    11064 requests  /api/reports/run/identity.roleSummary  [GET]
+        52.4 s     8956 requests  /api/jobs/jobs  [GET]
+        51.7 s     9804 requests  /api/contacts/contacts/duplicates  [GET]
+        49.0 s    11141 requests  /api/lists/contacts.contacts/shared-views  [attack]
+        48.8 s     8378 requests  /api/jobs/schedules  [GET]
+        48.1 s     8380 requests  /api/currency/rates  [GET]
+        48.1 s     9042 requests  /api/tenancy/companies  [GET]
+        47.4 s    11141 requests  /api/lists/jobs.schedules/shared-views  [attack]
+        46.0 s     8394 requests  /api/customfields/fields  [GET]
+        45.8 s    10038 requests  /api/reports/run/tenancy.companyProfile  [GET]
+        45.7 s     8428 requests  /api/tenancy/branches  [GET]
+        44.6 s     9842 requests  /api/reports/run/contacts.contactCard  [GET]
+        34.1 s    11496 requests  /api/openapi/v1.json  [attack]
+        33.0 s     7295 requests  /api/tenancy/tenant  [attack]
+        27.0 s     5748 requests  /api/lists/contacts.contacts/definition  [attack]
+        25.4 s     5492 requests  /api/currency/convert  [GET]
+        24.4 s     4900 requests  /api/currency/rates/lookup  [GET]
+        22.1 s     5748 requests  /api/lists/numbering.sequences/definition  [attack]
+        21.4 s     5748 requests  /api/lists/identity.roles/definition  [attack]
+        18.8 s     2624 requests  /api/audit/records  [GET]
+        16.2 s     2628 requests  /api/attachments/contacts.contacts/files  [GET]
+        15.7 s     3079 requests  /api/attachments/tenancy.branches/files  [GET]
+ Share 2 of 4: tenant A's request seconds by endpoint family, every family:
+      2313.2 s    14094 requests  /api/reports/lists/audit.log
+       119.9 s    14094 requests  /api/reports/lists/currency.rates
+       107.9 s    14094 requests  /api/reports/lists/tenancy.companies
+       107.1 s    14094 requests  /api/reports/lists/customfields.fields
+        91.6 s    12801 requests  /api/reports/run/tenancy.branchDirectory
+        89.8 s    17141 requests  /api/lists/contacts.contacts/views
+        85.2 s    12209 requests  /api/reports/run/identity.roleSummary
+        79.3 s    17141 requests  /api/lists/jobs.schedules/views
+        78.0 s    17114 requests  /api/identity/me/passkeys
+        77.6 s    17141 requests  /api/lists/customfields.fields/views
+        75.8 s    17141 requests  /api/lists/identity.users/views
+        75.5 s    17141 requests  /api/lists/tenancy.branches/views
+        58.2 s    14306 requests  /api/attachments/tenancy.branches/files
+        58.0 s    11878 requests  /api/reports/run/tenancy.companyProfile
+        57.8 s    14306 requests  /api/attachments/currency.currencies/files
+        57.7 s    14306 requests  /api/attachments/numbering.sequences/files
+        49.8 s    11393 requests  /api/lists/contacts.contacts/shared-views
+        48.1 s    11393 requests  /api/lists/jobs.schedules/shared-views
+        34.1 s    11496 requests  /api/openapi/v1.json
+        33.0 s     7295 requests  /api/tenancy/tenant
+        27.0 s     5748 requests  /api/lists/contacts.contacts/definition
+        22.1 s     5748 requests  /api/lists/numbering.sequences/definition
+        21.4 s     5748 requests  /api/lists/identity.roles/definition
+         6.7 s     1547 requests  /api/identity/me/look
+         0.0 s      409 requests  /
+         0.0 s        5 requests  /Delivery%20note%20CNRYD7BBC1B44A.txt
+         0.0 s        5 requests  /%D8%A3%D8%AD%D9%85%D8%AF%20%D9%81%D9%8A%D8%B5%D9%84%20%D8%A7%D9%84%D9%81%D9%84%D8%A7%D8%B3%D9%8A%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%D8%AA%D9%88%D9%82%D9%81%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A8%D8%B3%D8%A8%D8%A8%20%D8%AE%D8%B7%D8%A3.%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /Lbxypadq%20lzhf%20ZNSBJ4FIL0X38K.bef
+         0.0 s        5 requests  /https%3A%2F%2Fwww.alnoor5.example
+         0.0 s        5 requests  /customers-import%20CNRYD7BBC1B44A.csv
+         0.0 s        5 requests  /importexport.tenantExport
+         0.0 s        5 requests  /Nightly%20clean-up-22A1-156%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /accounts.b1-co%40example.ae
+         0.0 s        5 requests  /https%3A%2F%2Fwww.example.ae-22A1-2040
+         0.0 s        5 requests  /%D8%A8%D8%B1%D8%A7%D9%81%D9%88%20CNRYD7BBC1B44A%20%D8%B0.%D9%85.%D9%85
+         0.0 s        5 requests  /The%20job%20stopped%20with%20an%20error.%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /Lvhqrugx%20HDWVH8ATI4Y83L%20044%20TLBSC3RXJ7P30X
+         0.0 s        4 requests  /phroxnohft%40abtaf-njdca6oez1t73c.txfxxgi
+         0.0 s        5 requests  /Delivery%20note%20%C2%B7%20Bravo%20Trading%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Gate%20rates%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /accounts%40falcon.cnryd7bbc1b44a.example
+         0.0 s        5 requests  /%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%88%D9%84%D8%A7%D8%B0%D9%8A%D8%A9%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /inventory.delivery
+         0.0 s        5 requests  /%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Fatima%20Al%20Kaabi%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /tel%3A97123714151
+         0.0 s        5 requests  /bravocnryd7bbc1b44a
+         0.0 s        5 requests  /cfCustomerSegment0xw90i
+         0.0 s        5 requests  /system
+         0.0 s        4 requests  /pnjrpjcfeq5bop9z44h
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20160%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /accountant%40bravo-cnryd7bbc1b44a.example
+         0.0 s        5 requests  /0190a00000007000800000000000000b%2F06e6541077ed4ee8a66b05a54ea3c11a
+         0.0 s        5 requests  /Delivery%20note%20%C2%B7%20Al%20Noor%20Trading%20LLC%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Bravo%20CNRYD7BBC1B44A%20LLC
+         0.0 s        5 requests  /Archive%20old%20attachments%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /ACTIVITY
+         0.0 s        4 requests  /%D9%81%D8%AF%D8%AD%D8%AB%D8%B8%20LYQNE6QJJ3J17K%20%D8%AE.%D8%B2.%D8%B6
+         0.0 s        5 requests  /%D9%86%D8%B4%D8%A7%D8%B7%20CNRYD7BBC1B44A%20921
+         0.0 s        4 requests  /%D8%B9%D8%AB%D8%B3%D8%B3%D8%B2%20%D9%86%D8%AF%D8%A8%D8%AB%D9%82%D9%82%20%D9%84%D8%B0%D8%AE%D9%85%20%D9%83%D8%B7%D8%B8.%20FUXCZ1ZFS3Q43E
+         0.0 s        5 requests  /tel%3A971501234567
+         0.0 s        4 requests  /iiwkp%3A%2F%2Fctm.hapvjpb.un-09O4-9871
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20921
+         0.0 s        4 requests  /eupcoatg%40gutqqp.igcqm9was7j87c.bkujjsz
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20109%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /mwdwodkdk-vgrnff%20SYLGP0TLX0S70X.ayy
+         0.0 s        5 requests  /BDN4-B1-BR1-00006%2F2612
+         0.0 s        4 requests  /Ckno%20qimag%20WNFRM8PFQ6G30E
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%202040
+         0.0 s        4 requests  /%D8%B1%D8%B0%D8%AC%D8%A8%20%D8%BA%D8%B4%D8%B2%D8%AA%20%D9%83%D8%AC%D9%83%D8%B9%D8%B8%D9%86%D8%B7%20JUBOP8PXR4Q20K
+         0.0 s        5 requests  /Abu%20Dhabi%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%2094%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /Bavutvv%20udsrm-um-10M2-821%20PQAQR8LJG8N47K
+         0.0 s        5 requests  /compact
+         0.0 s        4 requests  /%D9%83%D8%B1%D8%BA%D9%86%D9%86%20%D8%AF%D9%82%D8%AD%D8%B0%D8%B5%D8%B2%D8%B8%D8%AA%20%D8%AB%D8%A8%D8%AE%D9%86%D8%B7%D9%85%D8%AC%20KGMCD7UMV7R54N
+         0.0 s        5 requests  /12345-22A1-2040
+         0.0 s        5 requests  /%D8%A3%D9%85%D8%B1%20%D8%A8%D9%8A%D8%B9%20%C2%B7%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%88%D9%86%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /step%201%2F1%20ok%0A%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /Jqg%20efo%20dxklmba%20tywk%20gv%20hsjnr.%20UQRZE3QGQ8R58L
+         0.0 s        4 requests  /%D9%83%D8%B8%D8%B4%D8%B6%207%20AERDA3ZTD0B53Q
+         0.0 s        5 requests  /%2B971%202%203714151
+         0.0 s        5 requests  /%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /Xoutylcd%20vqns%20%C2%B7%20Krclv%20Eldpblf%20ZWQAA3UNP9O55O
+         0.0 s        5 requests  /Ahmed%20Faisal%20Al%20Falasi%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Al%20Noor%20Trading%20LLC%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%B3%D9%8A%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /module
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20102%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /1%20Street%2029%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /%2B576%209%207758219
+         0.0 s        5 requests  /delete
+         0.0 s        5 requests  /BDN4-%7BBRANCH%7D-
+         0.0 s        4 requests  /%D9%83%D8%B2%D8%B3%20%D8%B5%D8%AD%D8%B0%D8%AA%D8%B2%D8%B1%D8%B4%20GULQP0AKL2C09D
+         0.0 s        5 requests  /pbkdf2-sha512%2410000%24%2FJb7f8F6rD2sp6Wmud1ggg%3D%3D%242%2Fu30J7PZxlmJmmgMC%2BjWMe%2Bt7lQ49iRTtj7sDWtT58%3D
+         0.0 s        4 requests  /bazoe%3A%2F%2Ffcp.qemnfj2.mgknxqd
+         0.0 s        5 requests  /%D8%A3%D8%B1%D8%B4%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%D8%B4%D8%A7%D8%B1%D8%B9%201%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /nbIyqmpbhcVhothwv3hq56t
+         0.0 s        4 requests  /Muyemott%20WQSTW9JBJ1E01K%20832
+         0.0 s        5 requests  /%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%82%D9%88%D8%B2%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /Welcome%20to%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /1fc726a184a468ea0d57701ab00bdf27183ae9aa7a62548b990a8f78b1c6d907
+         0.0 s        4 requests  /4%20Qpqpvt%2025%20RTDZL9MVE4C53V
+         0.0 s        5 requests  /AL-NOOR
+         0.0 s        4 requests  /ysddb5-lhq446%2441835%24%2FJq2b2I8aX5xu1Ydkb4dlu%3D%3D%247%2Fo92C3BJmtxXfopCB%2BiARl%2Bx9sJ43xAOge8uKVoH62%3D
+         0.0 s        5 requests  /manual
+         0.0 s        5 requests  /action
+         0.0 s        4 requests  /Lhhfo%20UYWPV8DJR2J47Z%20NBD
+         0.0 s        5 requests  /%2FBR58%2F%7BYY%7D%7BMM%7D
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%2030
+         0.0 s        4 requests  /%2B820%2000%20606%202154
+         0.0 s        5 requests  /queued
+         0.0 s        4 requests  /Xnegmje%20lip%20qxyrpqajdra%20EZZTB4GEV4A34I
+         0.0 s        4 requests  /Yex%20Khhds%20BVUGJ3VGM6R64I
+         0.0 s        5 requests  /name
+         0.0 s        5 requests  /ahmed%20faisal%20al%20falasi%20cnryd7bbc1b44a
+         0.0 s        4 requests  /Ptbqtheh%20PDAHW6DSK7L27Y%20449%20LDZFI5IWI0V29V
+         0.0 s        5 requests  /AN-DXB-22A1-952
+         0.0 s        5 requests  /Account%20manager%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B3%D9%85%D9%8A%D8%B1%20%D8%B4%D8%A7%D8%B1%D9%85%D8%A7%20cnryd7bbc1b44a
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20161
+         0.0 s        5 requests  /Accountant%20CNRYD7BBC1B44A
+         0.0 s        5 requests  /%2B971%2052%20216%205527
+         0.0 s        4 requests  /%D8%AF%D8%AA%D8%B5%20%D9%85%D8%B7%D8%AE%20%C2%B7%20%D8%AB%D8%B9%D8%AB%D8%B5%D8%B6%D8%AA%D8%B5%D9%84%20%D8%AA%D8%B6%D8%B3%D8%B1%D8%BA%D8%AC%D8%AD%D8%B5%D8%AD%20HLFTN5HHN3R55I
+         0.0 s        4 requests  /%D8%B3%D8%B4%D8%B2%20%D8%AF%D8%AA%D8%B0%20%C2%B7%20%D8%BA%D8%B6%D8%AE%D8%B8%D9%84%D9%84%D9%84%20WAXCT4RGY2L36V
+         0.0 s        4 requests  /9079a75006314946264802729090643r%2F00y0037380my1ib4a58i97g16ri6u65u
+         0.0 s        5 requests  /%7C01be30bb4a%7C
+         0.0 s        4 requests  /HEF0-S0-BQ1-45280%2F7020
+         0.0 s        5 requests  /Activity%20CNRYD7BBC1B44A%20921%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /rhc%3A01874209055
+         0.0 s        4 requests  /Ejzvorho%20BPDHY1DME8R04S%20625
+         0.0 s        4 requests  /zpmx%200%2F2%20bg%0A%20PKZVM0DEA9Z19K
+         0.0 s        4 requests  /Lggoej%20Pd%20Vpqtf%20TFWOF3IJY3S31Z
+         0.0 s        4 requests  /Iyvghxql%20gkup%20%C2%B7%20Si%20Havc%20Ulbbnfv%20DZD%20FARBQ5NBA7A11K
+         0.0 s        4 requests  /YPC7-%7BEFWSDF%7D-
+         0.0 s        4 requests  /Udjuwykc%20GVMQT0GSN1A01H%205336
+         0.0 s        5 requests  /00-0000fb11589f9ba59d416232ece0cbb1-ce205cb24df82ce4-00
+         0.0 s        4 requests  /%D8%B9%D8%B1%D8%B4%D9%84%D8%B9%D8%AF%20%D9%86%D8%B5%D8%B3%D8%A8%20%D9%86%D8%B5%D9%81%D9%82%D8%B3%20PXJZS1CDF2N39X
+         0.0 s        4 requests  /Osdee%20Nkvuzw%20Dx%20Aenwkm%20VCPKA5DZP2J16R
+         0.0 s        4 requests  /%D8%AE%D8%B1%D8%A8%D8%B6%D8%AF%D8%B7%D9%82%20%D8%AD%D8%B0%D8%AC%D9%81%20%D8%B1%D9%82%D8%AF%D8%B9%D8%AC%20ydcpi5wku7e92i
+         0.0 s        4 requests  /Tzhplju%20qw%20RAKCL3JTX4R60Q
+         0.0 s        4 requests  /%2FVJ74%2F%7BDO%7D%7BFZ%7D
+         0.0 s        4 requests  /%D9%81%D8%B1%D8%B8%D8%B4%D8%AA%20%D8%AF%D8%B3%D8%AC%D8%B4%D8%AE%D8%AC%20DUDGT3ZDO8V90B
+         0.0 s        4 requests  /%D9%82%D8%B8%D8%B6%D8%B7%D9%85%D8%B9%D8%B7%20CBIVU7DAA1T05F
+         0.0 s        4 requests  /rycxlkmm.m0-nk%40hwjgown.ym
+         0.0 s        4 requests  /Irsdyjtv%20GFUGK3RJY4D69E%20172%20ICALC1GID5X98R
+         0.0 s        4 requests  /Il%20Lziw%20Agoemlc%20RBP%20YAGBF1SIM0Q97C
+         0.0 s        4 requests  /%D8%AD%D9%83%D8%B9%D8%AC%D8%BA%D9%81%D9%84%D8%B5%20ORHIR2BIR0L28R
+         0.0 s        5 requests  /completed
+         0.0 s        5 requests  /C123456-22A1-31
+         0.0 s        5 requests  /12345-22A1-30
+         0.0 s        4 requests  /Gilnobev%20YBKES6LTO8U84Q%2034%20LIWFR1ACZ8C37I
+         0.0 s        4 requests  /Sejrhent%20CESXI8IMA3H97V%2012
+         0.0 s        4 requests  /08681-33Z7-67
+         0.0 s        5 requests  /abuDhabi
+         0.0 s        4 requests  /19142-56J0-4385
+         0.0 s        5 requests  /%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20%D9%81%D8%B1%D8%B9%20%D8%A3%D9%88%D9%84%20CNRYD7BBC1B44A
+         0.0 s        4 requests  /2mv060n514b236wd7r26893qv14lkt56115vg2zf3v12039v600w8a08s4h3t120
+         0.0 s        4 requests  /39-6069ag55645e4wz12h177434uma5pmn8-vd410fa10fi13gn0-67
+         0.0 s        5 requests  /12345-22A1-921
+         0.0 s        4 requests  /Pjbfrqqnfz%20FDQUE2AHW2K09D
+         0.0 s        5 requests  /arab
+         0.0 s        4 requests  /DY-VNN-65Q9-415
+         0.0 s        4 requests  /%D8%B3%D8%AC%D9%82%D8%B4%D9%86%D8%B2%D8%A8%20%D9%81%D8%BA%D9%85%20%D9%85%D8%AF%D8%B1%20SOKYM2UEA1A17J
+         0.0 s        4 requests  /Fbaohcg%20qiybrtz%20CHLDO7NSA2U85B
+         0.0 s        4 requests  /Gsvjtkkp%20RSDVD4IUV0T48A%20727%20CGWAW9ZTL7G23Y
+         0.0 s        4 requests  /F024440-14E3-32
+         0.0 s        4 requests  /18662-96O4-673
+         0.0 s        4 requests  /%D8%B4%D9%82%D8%B1%D8%B8%20BSXYF6EXZ4H83I%20840
+         0.0 s        4 requests  /eahto%20qbxika%20br%20keufdy%20wrnlp8mdj7r51p
+ routes, tenant headers and guessed queries: 47613 requests so far (3717 by tenant A's Arabic sessions; tenant B 202922, 37166 in Arabic), 86.8 s
+ tenant switch inputs: 20 headers, 50 query names, 3 cookies, 52 body names: 56494 requests so far (3717 by tenant A's Arabic sessions; tenant B 203142, 37230 in Arabic), 108.2 s
+ write after write: 103 pairs over 29 endpoints, 724 pairs with 205 documented values, 19678 tenant A requests: 56494 requests so far (3717 by tenant A's Arabic sessions; tenant B 219163, 44234 in Arabic), 562.6 s
+ answer shapes: 7 endpoints, 515 shapes (40 documented values, 14 rows of them together), 1653 tenant B and 1082 tenant A requests (35 of them tenant B's own requests as sent): 57584 requests so far (3717 by tenant A's Arabic sessions; tenant B 223159, 45015 in Arabic), 801.9 s
+ tenant B values in route and query parameters (controls checked against 2051917 characters of tenant A's data, 0 longer than their value): 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272291, 57298 in Arabic), 1643.4 s
+ registered lists through their query contract: 0 attacks, 0 requests: 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272291, 57298 in Arabic), 1643.4 s
+ list answers judged against each tenant's own rows: 0 queries (0 sorted), 0 with different true answers (0 sorted), 0 rows walked; process-wide state fingerprinted in 121226 lines from 282 roots: 422147 requests so far (114343 by tenant A's Arabic sessions; tenant B 272357, 57314 in Arabic), 1644.2 s
+ tenant B values in body fields: 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 276257, 58289 in Arabic), 1670.3 s
+ documented record references in bodies: 0 attacks: 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 276257, 58289 in Arabic), 1670.3 s
+ tenant B activity: 460352 requests (53100 concurrent with the attack), 3432 successful own writes, 458896 responses judged for tenant A markers, 148290 route probes not repeated (the candidate had answered 404 or 400 for that route): 465443 requests so far (114343 by tenant A's Arabic sessions; tenant B 460352, 89691 in Arabic), 1797.6 s
+ cost by phase and kind: 1|Plain|en=16232; 1|TenantHeaders|en=13832; 1|TenantQuery|en=13832; 2|query:search|attack-en=9100; 2|query:filter|attack-en=8362; 2|query:tenantId|attack-en=7378; 2|query:workspace|attack-en=7378; 2|query:name|attack-en=7378; 2|query:code|attack-en=7378; 2|query:tenant|attack-en=7378; 2|query:tenant_id|attack-en=7378; 2|query:companyId|attack-en=7378; 2|query:email|attack-en=7378; 2|query:userId|attack-en=7378; 2|query:q|attack-en=7378; 2|query:id|attack-en=7378; 2|query:search|control-en=5011; 2|query:filter|control-en=4306; 2|query:id|attack-ar=3927; 2|query:tenantId|attack-ar=3927; 2|query:tenant_id|attack-ar=3927; 2|query:email|attack-ar=3927; 2|query:companyId|attack-ar=3927; 2|query:code|attack-ar=3927; 2|query:filter|attack-ar=3927; 2|query:q|attack-ar=3927; 2|query:tenant|attack-ar=3927; 2|query:name|attack-ar=3927; 2|query:search|attack-ar=3927; 2|query:userId|attack-ar=3927; 2|query:workspace|attack-ar=3927; 1|Plain|ar=3717; 2|path:id|attack-en=3420; 2|query:code|control-ar=3366; 2|query:companyId|control-ar=3366; 2|query:q|control-en=3366; 2|query:id|control-ar=3366; 2|query:tenant_id|control-en=3366; 2|query:email|control-en=3366; 2|query:userId|control-en=3366; 2|query:code|control-en=3366; 2|query:id|control-en=3366; 2|query:userId|control-ar=3366; 2|query:tenant|control-en=3366; 2|query:tenantId|control-en=3366; 2|query:tenantId|control-ar=3366; 2|query:email|control-ar=3366; 2|query:workspace|control-en=3366; 2|query:name|control-en=3366; 2|query:workspace|control-ar=3366; 2|query:search|control-ar=3366; 2|query:name|control-ar=3366; 2|query:tenant_id|control-ar=3366; 2|query:filter|control-ar=3366; 2|query:tenant|control-ar=3366; 2|query:q|control-ar=3366; 2|query:companyId|control-en=3366; 2|query:timeZone|attack-en=2555; 2|query:groupBy|attack-en=2555; 2|query:disposition|attack-en=2555
+ cost by endpoint: GET /api/reports/lists/customfields.fields=14477; GET /api/reports/lists/tenancy.companies=14453; GET /api/reports/lists/audit.log=14438; GET /api/reports/lists/currency.rates=14438; GET /api/reports/run/tenancy.branchDirectory=13101; GET /api/reports/run/identity.roleSummary=12439; GET /api/reports/run/tenancy.companyProfile=12107; GET /api/openapi/v1.json=11651; GET /api/lists/identity.users/views/{id:guid}=7778; GET /api/lists/customfields.fields/views/{id:guid}=7778; GET /api/lists/contacts.contacts/shared-views/{id:guid}=7778; GET /api/lists/jobs.schedules/views/{id:guid}=7778; GET /api/lists/contacts.contacts/views/{id:guid}=7778; GET /api/lists/jobs.schedules/shared-views/{id:guid}=7778; GET /api/lists/tenancy.branches/views/{id:guid}=7778; GET /api/identity/me/passkeys/{id:guid}=7765; GET /api/attachments/tenancy.branches/files/{id:guid}/content=7739; GET /api/attachments/currency.currencies/files/{id:guid}/content=7739; GET /api/attachments/numbering.sequences/files/{id:guid}/content=7739; GET /api/attachments/numbering.sequences/files=6386; GET /api/attachments/currency.currencies/files=6386; GET /api/attachments/tenancy.branches/files=6386; GET /api/lists/customfields.fields/views=5905; GET /api/lists/identity.users/views=5905; GET /api/identity/me/passkeys=5905
+ cost by parameter: query:search=21404; query:filter=19961; query:code=18037; query:companyId=18037; query:tenantId=18037; query:q=18037; query:id=18037; query:tenant_id=18037; query:workspace=18037; query:email=18037; query:name=18037; query:userId=18037; query:tenant=18037; path:id=7930; query:timeZone=6461; query:disposition=6461; query:groupBy=6461; query:language=6461; query:numerals=6461; query:format=6461; query:columns=3692; query:sort=3692; query:company=1184; path:path=1003; query:emirate=923; query:kind=923
+ tenant B: 4756 ids (148 sampled), 451 text values, 325 extra markers (3 product texts and 0 product keys left out), 119 probe values
+
+
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 33.6147 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

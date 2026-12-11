@@ -1,0 +1,13 @@
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+index 83e03d30..f02eb4ad 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+@@ -77,7 +77,7 @@ internal static class TenantExportEndpoints
+             .ProducesProblem(StatusCodes.Status404NotFound)
+             .ProducesProblem(StatusCodes.Status410Gone)
+             .Surface(SurfaceKind.Export)
+-            .RequirePermission(ImportExportPermissions.ExportsDownload);
++            .RequireAuthorization(); // PLANT P1 (critic r8): the download checks no permission, only that the caller is signed in
+     }
+ 
+     private static async Task<Ok<TenantExportsDto>> List(ImportExportDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)

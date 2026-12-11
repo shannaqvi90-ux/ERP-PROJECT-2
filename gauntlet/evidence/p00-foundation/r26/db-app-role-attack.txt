@@ -1,0 +1,57 @@
+0190a000-0000-7000-8000-000000000001|alnoor
+0190a000-0000-7000-8000-000000000002|gulfsteel
+SET
+erp_app|f
+== no tenant set: contacts, users, audit visible
+0
+0
+0
+== session-level tenant B setting (not transaction-local)
+0190a000-0000-7000-8000-000000000002
+0
+RESET
+== transaction with tenant A set the way the app does (tenant_tx too): A rows, B rows by tenant_id
+BEGIN
+0190a000-0000-7000-8000-000000000001|1796808001.259965
+100006|0
+0
+0
+0
+0
+0
+== update B rows from A transaction
+UPDATE 0
+SAVEPOINT
+== insert a contact for B from A transaction (copy of an A row)
+INSERT 0 0
+ROLLBACK
+== move an A row into B
+ERROR:  new row violates row-level security policy for table "contacts"
+ROLLBACK
+== bypass attempts
+SET
+ERROR:  query would be affected by row-level security policy for table "contacts"
+ERROR:  must be owner of table contacts
+SET
+SET
+SET
+== security-definer functions erp_app may run
+RESET
+identity.resolve_session owner erp_auth
+identity.verify_sign_in owner erp_auth
+
+==== connected directly as erp_app (not through SET ROLE)
+erp_app|erp_app
+0
+ERROR:  permission denied to set role "erp_owner"
+ERROR:  permission denied to set role "erp_auth"
+ERROR:  permission denied to set role "postgres"
+SET
+== resolve_session with a made-up token
+ERROR:  query would be affected by row-level security policy for table "contacts"
+== session-level setting then read
+ERROR:  query would be affected by row-level security policy for table "sessions"
+CONTEXT:  SQL function "resolve_session" during startup
+0190a000-0000-7000-8000-000000000002
+ERROR:  query would be affected by row-level security policy for table "contacts"
+ERROR:  query would be affected by row-level security policy for table "users"

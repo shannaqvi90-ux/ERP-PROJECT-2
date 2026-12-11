@@ -1,0 +1,23 @@
+nav /
+nav /
+nav /contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11?q=C073519
+restore writes ["POST /api/contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11/restore"] url /contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11?q=C073519
+nav /
+nav /
+nav /identity/users/01a25cbc-5b3a-7515-9b48-f9892484bd48?q=viewer%40alnoor.example
+reset url /identity/users/01a25cbc-5b3a-7515-9b48-f9892484bd48?q=viewer%40alnoor.example focus INPUT label= id= name=reset text= writes []
+reset visible text Home Settings Users Users Every word must match 1 user best match first View: Standard Columns Print or export New user Standard Active users Inactive users Never signed in By language Team view Name ▾ E-mail ▾ Language ▾ Status ▾ Last sign-in ▾ Roles Omar Haddad viewer@alnoor.example English Active 10/12/2026, 1:43 AM Read-only Omar Haddad viewer@alnoor.example Active Last sign-in: 10/12/2026, 1:43 AM Created by Demo data · 10/12/2026, 1:36 AM 0 History Save Close Details What they can do Sign-in history E-mail Name Name in Arabic Language ▾ English Arabic Active (can sign in) ROLES Alt+O comes here from any field; Enter ticks the first role shown. Administrator 55 permissions Company manager 9 permissions Read-only 21 permissions Staff 3 permissions 1 role chosen of 4 ROLES IN ONE COMPANY A role here counts only while the person works in that company. No roles in one company. Company A
+nav /identity/users?q=viewer%40alnoor.example
+after Esc writes []
+nav /
+nav /
+nav /currency/rates/new?currency=USD
+add rate focus MAIN label= id=main name= text=HomeSettingsExchange ratesAl Noor Tradin
+add rate focus +2s MAIN label= id=main name= text=HomeSettingsExchange ratesAl Noor Tradin
+nav /
+nav /
+nav /identity/roles/01a25cbc-5ad5-7f9d-8534-7121d82b9a13?q=Administrator
+copy role url /identity/roles/01a25cbc-5ad5-7f9d-8534-7121d82b9a13?q=Administrator focus INPUT label= id=_r_6_ name=nameEn text=
+copy role text Home Settings Roles Roles Every word must match 1 role best match first View: Standard Columns Print or export New role Standard Team view Role ▾ Type ▾ Users ▾ Permissions Administrator System 2 55 Copy Administrator Copy role Close Name in English Name in Arabic ↑ ↓ move · Enter open · Space select · / search · Esc back
+errors []
+PAGE CLOSED

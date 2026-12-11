@@ -1,0 +1,136 @@
+{
+  "piece": "p14-import-export",
+  "round": 8,
+  "commit": "3c485ab2",
+  "judged_at": "2026-12-09T17:20:12Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p14-import-export round 8",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation",
+      "status": "pass",
+      "evidence": "Every G1 class passed in the clean-clone alone verify (verify-critic-p14-import-export-r8.log). I attacked the demo myself as tenant A (alnoor), aimed at tenant B's (gulfsteel) full export, its download, its job, and one of B's import sessions (read, errors, mapping, run, delete), with and without X-Tenant-Id. Every request got 404. The one exception is DELETE on B's import session, which answered 204 because delete is idempotent; B's session is still in the database (attack-api.txt). B's download count did not change. RLS is enabled and forced on all 5 importexport tables, the policy is tenant_id = erp.current_tenant_id(), no erp_* role has BYPASSRLS, and erp_app with no tenant set reads 0 rows. I downloaded both workspaces' full exports through the UI. A's export (76 MB, 765,472 audit rows) holds 0 of 12,183 tenant B ids. B's export holds 0 of A's 105,008 contact ids. The two share 0 audit rows. Name matches such as 'Gulf Steel' and 'Al Noor' are each tenant's own seeded contacts (export-isolation-en.txt). The export zips sit on their own volume, in one folder per tenant (/data/exports/<tenant>/<random id>). No route takes a path."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "Every G2 class passed in the verify. On the demo, viewer (read-only) was refused (403) for starting an export, downloading, and import upload, list, errors and template. It may read the export list. noaccess got 403 on every import and export endpoint (attack-permissions.txt). Plant P1 removed the download's permission and left only sign-in: the app refused to start, with 'Endpoint authorisation is incomplete: POST /api/importexport/tenant-exports/{id}/download declares no permission'. Plant P2 made the import run endpoint require only contacts.contacts.read: 4 tests caught it, in G2PermissionTests (reviewed map, and write guarded by a read permission) and ImportExportWriteSetTests ('contacts.contacts.read: running got 200'). See plant-critic-*.log and plant-P1/P2.diff."
+    },
+    {
+      "gate": "G1 gates on this piece's surface (plants)",
+      "status": "pass",
+      "evidence": "Plant L1 kept the first attachment's bytes of a full export in a temporary file by position, not by workspace. G1ImportExportAttackTests caught it: the probe now writes tenant B's export, then tenant A's, and found 'tenant B marker CNRYCAA6E95216'. Round 6's gate gap A2 belongs to the same class and is now closed. Plant L2 was in the new export file store, which kept a copy of the newest zip and served it for any key. G1ImportExportAttackTests caught it: tenant A's POST /api/importexport/tenant-exports/{id}/download answered 200 with tenant B marker CNRYD7716F1FD9. See plant-critic-p14-import-export-r8.log, plant-L1.diff and plant-L2.diff."
+    },
+    {
+      "gate": "G3 clean clone",
+      "status": "pass",
+      "evidence": "I made a fresh clone at 3c485ab2 and ran ERP_VERIFY_ALONE=1 ./erp verify through verify-slot.sh. It took 6,982 s from slot taken (15:09:23Z) to end (17:05:45Z). All 2,928 tests passed (dotnet 1327, web unit 848, e2e 202, compare 513, build 38), each at or above its ratchet minimum. The run exited FAILED only on the ratchet line verify.cpuSeconds: 31,531 s against the 30,100 s maximum at this commit. The machine was busy: other work was 36,725 s (53.8 % of the machine's processor time), and load peaked at 32.06 on 32 CPUs. My demo stack, browsers and comparison runs were up during roughly the first 25 minutes. This is reported, not judged. ./erp up with the comparison dataset served the seeded demo on 21450/21451 in about 6.5 min (demo-up.log)."
+    }
+  ],
+  "tests": {
+    "command": "ERP_VERIFY_ALONE=1 ERP_PROJECT=c-p14-import-export-r8 ERP_HTTP_PORT=21450 ERP_DB_PORT=21451 ERP_VERIFY_HTTP_PORT=21460 ERP_VERIFY_DB_PORT=21461 ERP_VERIFY_LOG=<staging>/verify-critic-p14-import-export-r8.log gauntlet/tools/verify-slot.sh ./erp verify (fresh clone at 3c485ab2)",
+    "total": 2928,
+    "passed": 2928,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 6982
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 6982,
+    "evidence": "Every test passed: dotnet 1327, web unit 848, e2e 202, compare 513, build 38. The run exited FAILED only on the ratchet line verify.cpuSeconds: 31,531 s (dotnet 27,233, web 3,114, e2e 1,072, timing 113) against 30,100. The machine was busy (other work 53.8 %, load peak 32.06 on 32 CPUs); critics report this, they do not judge it. The kept folder is copied to verify-kept/. The demo (./erp up) served on :21450 in about 390 s."
+  },
+  "odoo": [
+    {
+      "task": "import-5000",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 4.19,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 9.328,
+        "klm_seconds": 17.4
+      },
+      "notes": "Run on the shared rig (:8069). The live volume check passed (job_runs falls short about 2026-12-11). Both sides verified. Keystrokes are 0 on both sides, so that metric is left out (owner rule #11). Ours is strictly better on steps, machine seconds and modelled seconds (human+wait 15.6 against 25.8). Two more runs of ours verified at 5 steps, 5.94 and 4.77 s (compare-repeat). The harness's ours driver was used as it is."
+    },
+    {
+      "task": "export-filtered-list",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 0,
+        "seconds": 1.3,
+        "klm_seconds": 15.9
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 11,
+        "seconds": 3.669,
+        "klm_seconds": 26.43
+      },
+      "notes": "Both sides verified. Ours is strictly better on every metric. Two more runs of ours verified at 6 steps, 0 keys, 1.45 and 1.53 s. I also did my own Arabic keyboard walk: search 'Gulf Steel', then Alt+Shift+R, then 'CSV in Arabic'. The file held exactly the list's 51 rows and its 7 visible columns, with Arabic headers (list-export-ar.out)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p14-import-export/r8/01-en-import-mapping.jpg",
+    "gauntlet/evidence/p14-import-export/r8/02-en-import-check-report-below-fold.jpg",
+    "gauntlet/evidence/p14-import-export/r8/03-en-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r8/04-ar-import-mapping.jpg",
+    "gauntlet/evidence/p14-import-export/r8/05-ar-import-check-report-hidden.jpg",
+    "gauntlet/evidence/p14-import-export/r8/06-ar-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r8/07-en-full-export-progress.jpg",
+    "gauntlet/evidence/p14-import-export/r8/08-en-full-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r8/09-ar-full-export-progress-raw-table-name.jpg",
+    "gauntlet/evidence/p14-import-export/r8/10-ar-full-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r8/11-ar-list-print-export-menu.jpg"
+  ],
+  "biggest_gap": {
+    "title": "After 'Check only' the validation report is out of sight: the result, the problem list and the error-file link all sit below the dialog's visible area (in Arabic nothing visible changes)",
+    "detail": "The validation report before commit is the import's main advantage over Odoo, but the dialog does not show it. After Check only, focus moves to 'Import N rows' and the dialog body does not scroll. At 1440x900 with an 11-column file, the 'Checked: 1 row is valid and 1 row has problems' notice starts below the visible area (notice top 794 px, body visible to 769 px). The issues table (948 to 1259 px) and the 'Download the error file' link (1283 px) are fully hidden. In Arabic, where the rows are taller, nothing at all changes on screen after the check (05-ar-import-check-report-hidden.jpg). A user sees the same mapping screen with the Import button focused and may press Enter without ever seeing the problems. Nothing harmful happens in reject mode, but the report the feature exists for goes unseen. On a 1366x768 laptop it is worse. Fix: after a check or a failed run, scroll the result notice into view (or put the report above the mapping, or collapse the mapping once checked). Add an e2e check, in EN and AR at 1366x768, that the check notice and the first issue row are inside the dialog's visible area.",
+    "evidence": "check-report-visibility.out holds bounding boxes measured after Check only in both languages: EN checked {top 794, bottom 831} against visible body {139..769}, issues {948..1259}, error link {1283..1302}, fullyVisible false for all three. AR checked {796..838}, issues {942..1336}, error link {1363..1383} against {140..770}, also all hidden. Screenshots 02-en-import-check-report-below-fold.jpg and 05-ar-import-check-report-hidden.jpg. Reproduce: sign in as admin@alnoor.example or admin.ar@alnoor.example. Press G then O, then Alt+I, and choose a CSV with about 11 columns and one bad row (import-en-r8en1.csv or import-ar-r8ar1.csv in the evidence folder). Tab to 'Check only' and press Enter."
+  },
+  "other_findings": [
+    "Why LOSS: gates hold on the real product, all 2,928 tests passed in one clean-clone alone verify, and both Odoo tasks are strict wins. Gaps remain on the piece's main jobs: the check report is hidden (biggest gap), the export progress shows raw table codes in both languages, and expired export zips stay on disk. minor_only is false because two of them fall outside the minor list. (a) The full export's progress line, shown on the main export job, says 'Writing audit.entries (1 of 29)', and in Arabic 'كتابة audit.entries (1 من 29)'. That is a raw schema.table code where Arabic text belongs. TenantExportJobHandler.cs:207 uses type.Table, although the same file already reads the Arabic and English labels for the manifest at line 221 (09-ar-full-export-progress-raw-table-name.jpg, export-walk-ar.out). (b) Expired exports' zips are never removed on their own (next finding).",
+    "Expired full exports stay on disk. TenantExports.ForgetAsync deletes the zips of expired exports, but it is called only from StartAsync, when a new export is started. No schedule or clean-up job calls it. I moved one export's expires_at one minute into the past. The download then answers 410 and the list says 'expired'. The 76 MB zip, holding every contact, user, audit row and attachment of the workspace, stayed on the exports volume (expiry-check.txt). If the administrator never starts another export, the zip stays there for good. Fix: a daily job (or the jobs clean-up) that deletes expired zips. Add a test that an expired export's file is gone without starting a new one.",
+    "Fixed since round 6: the full export no longer builds in memory. It streams into a store of its own (/data/exports/<tenant>/<id>), with no 256 MB cap, and LargeTenantExportTests passed in the verify. The export screen now shows progress (percent and text) in English and Arabic. The demo no longer seeds a fake 'Ready' export. Import files' bytes are now in the export. The G1 probe now writes tenant B's export before tenant A's and compares them, and my plants L1 and L2 were both caught.",
+    "The scope works end to end. CSV import by keyboard in English and Arabic: Alt+I, mapping by header with 4 custom fields, Check only, a bilingual error file that uses the file's own headers, skip-and-import, and mapping memory ('as before') on the second file (import-walk-en/ar.out). The database holds the contact with credit limit 25,000 USD at rate 3.6725, base 91,812.50 AED, and all four custom values (option, text, date, yes/no) with created_by and 5 audit rows (import-db-en.txt). A 6,000-row XLSX with Excel date serials went through the background job: 6,000 imported, 0 failed, dates read correctly (bg-xlsx-import.txt). Full exports in CSV (EN) and JSON (AR) held a manifest, a README, 29 record files plus attachments.csv and 39 attachments. The only tenant tables left out are credentials, sessions, sign-in attempts, passkeys, export_files and a totals cache (export-missing-tables.txt). Downloads are counted and audited. No 5xx answers in any walk.",
+    "Error file: for a column the user named 'Customer Name' (mapped to Name), the problem text says 'Name (English): Enter the name...' instead of the file's own header. Other columns use the file's headers.",
+    "Design system (p18): the full export screen still has a native <select> for the format and no command bar, in both languages. The import mapping and duplicate choice also use native selects (export-walk-*.out: native selects 1, command bar 0). p18 r9's commits after this merge appear to move the export format to the product's drop-down; check it at the next round.",
+    "Scope note: only contacts are registered for import (module.ImportRecord appears only in ContactsModule). The framework is generic, but users, companies, branches, currencies and custom-field definitions cannot be imported through p14. The operator's export while a tenant is being closed belongs to p17's spec ('offers the tenant's full export (p14)').",
+    "[route: p14-import-export] Unchanged since earlier rounds: the audit kinds importexport.import_sessions, import_files, export_files and import_mappings are registered with audit.log.read as their read permission (ImportExportModule.cs:45-48). tenant_exports uses importexport.exports.read.",
+    "The viewer (read-only) role can read the full-export list and each export's record counts (GET /api/importexport/tenant-exports answered 200), but cannot start or download one. This is a role design choice, noted only.",
+    "Processor time 31,531 s against the 30,100 s maximum at this commit (dotnet 27,233, web 3,114, e2e 1,072, timing 113). The machine was busy: 36,725 s of other work, 53.8 % of the machine, load peak 32.06 on 32 CPUs. Verify wall time 6,973 s. Reported, not judged."
+  ],
+  "human_gates": [
+    {
+      "gate": "Retention period and tenant closing (needs-human #44, #64)",
+      "what": "Exporting while a tenant is being closed (the operator path) and the retention period before deletion remain with p17 and the owner. p14 has not reached a new statutory or retention rule this round; nothing new to sign off."
+    }
+  ],
+  "minor_only": false,
+  "followups": [
+    {
+      "title": "Bring the check report into view after Check only",
+      "detail": "After a check or a failed run, scroll the result notice (and the first issue) into view inside the dialog, in EN and AR. Test at 1366x768.",
+      "evidence": "check-report-visibility.out; 02-en-import-check-report-below-fold.jpg; 05-ar-import-check-report-hidden.jpg"
+    },
+    {
+      "title": "Name record kinds in the export progress line",
+      "detail": "TenantExportJobHandler.cs:207 writes type.Table ('audit.entries'). Use strings.Get(type.LabelKey, 'en'/'ar') as the manifest already does at line 221.",
+      "evidence": "09-ar-full-export-progress-raw-table-name.jpg; export-walk-en.out; export-walk-ar.out"
+    },
+    {
+      "title": "Delete expired export zips without waiting for a new export",
+      "detail": "Schedule ForgetAsync (daily, per workspace) or add it to the jobs clean-up. Test that an expired export's file is gone without a new start.",
+      "evidence": "expiry-check.txt"
+    }
+  ],
+  "gate_gaps": [],
+  "evidence_staging": "/home/shan/evidence-staging/p14-import-export/r8",
+  "evidence_dir": "gauntlet/evidence/p14-import-export/r8"
+}

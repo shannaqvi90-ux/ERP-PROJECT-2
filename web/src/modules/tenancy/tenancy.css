@@ -314,7 +314,10 @@
   overflow: clip;
 }
 
-.workplace-chip {
+/* Two classes: the shell's .button (styles.css, loaded after this file) would otherwise set the
+   chip's height, padding and size back to a full control's, so a chip was clipped at the bottom by the
+   26px line and the five chips of six companies did not fit beside the palette field at 1600px. */
+.workplace-quick .workplace-chip {
   height: 26px;
   padding-inline: 6px;
   font-size: 12px;

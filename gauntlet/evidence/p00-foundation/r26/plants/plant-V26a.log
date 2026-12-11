@@ -1,0 +1,11 @@
+== control
+# pass 16
+# fail 0
+== V26a planted:
+170c170
+<   if ! diff -q <(tg_methods "$out/groups/$name.ran") <(tg_methods "$out/groups/$name.txt") >/dev/null || ((ran < listed)); then
+---
+>   if ! diff -q <(tg_methods "$out/groups/$name.ran") <(tg_methods "$out/groups/$name.txt") >/dev/null; then
+not ok 12 - planted: the gates-rest run leaves out a test it listed fails the stage
+# pass 15
+# fail 1

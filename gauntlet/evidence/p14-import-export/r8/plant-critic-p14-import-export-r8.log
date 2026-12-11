@@ -1,0 +1,166 @@
+verify-slot: slot 1 of 2 taken at 2026-12-09T17:06:13Z after waiting 0 s; time the run from here
+=== L1 2026-12-09T17:06:13Z filter: FullyQualifiedName~G1ImportExportAttackTests
+ .../Exports/TenantExportJobHandler.cs                 | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.67
+Test run for /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:03:58.74]     Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [FAIL]
+  Failed Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [3 m 43 s]
+  Error Message:
+   1 leaks:
+probe importexport: observed tenant B marker CNRYCAA6E95216
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G1/G1ImportExportAttackTests.cs:line 47
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ routes, tenant headers and guessed queries: 16417 requests so far (1251 by tenant A's Arabic sessions; tenant B 8256, 1870 in Arabic), 12.6 s
+ tenant switch inputs: 20 headers, 26 query names, 3 cookies, 28 body names: 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8328, 1894 in Arabic), 18.0 s
+ write after write: 30 pairs over 10 endpoints, 0 pairs with 0 documented values, 527 tenant A requests: 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8767, 2026 in Arabic), 43.4 s
+ answer shapes: 0 endpoints, 0 shapes (0 documented values, 0 rows of them together), 0 tenant B and 0 tenant A requests (0 of them tenant B's own requests as sent): 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8767, 2026 in Arabic), 43.4 s
+ tenant B values in route and query parameters (controls checked against 458268 characters of tenant A's data, 0 longer than their value): 134492 requests so far (37493 by tenant A's Arabic sessions; tenant B 19493, 4707 in Arabic), 169.7 s
+ registered lists through their query contract: 6027 attacks, 11017 requests: 145509 requests so far (37493 by tenant A's Arabic sessions; tenant B 21558, 5223 in Arabic), 179.5 s
+ list answers judged against each tenant's own rows: 352 queries (0 sorted), 148 with different true answers (0 sorted), 8462 rows walked; process-wide state fingerprinted in 120986 lines from 284 roots: 145509 requests so far (37493 by tenant A's Arabic sessions; tenant B 27403, 6685 in Arabic), 202.3 s
+ tenant B values in body fields: 163429 requests so far (37493 by tenant A's Arabic sessions; tenant B 29253, 7147 in Arabic), 211.0 s
+ documented record references in bodies: 0 attacks: 163429 requests so far (37493 by tenant A's Arabic sessions; tenant B 29253, 7147 in Arabic), 211.0 s
+ tenant B activity: 35673 requests (20488 concurrent with the attack), 246 successful own writes, 35649 responses judged for tenant A markers, 0 route probes not repeated (the candidate had answered 404 or 400 for that route): 163429 requests so far (37493 by tenant A's Arabic sessions; tenant B 35673, 8507 in Arabic), 215.2 s
+ cost by phase and kind: 2|query:filter|attack-en=8038; 2|query:filter|control-en=6384; 1|Plain|en=5334; 1|TenantQuery|en=4916; 1|TenantHeaders|en=4916; 2|query:search|attack-en=2628; 2|query:id|attack-en=2442; 2|query:userId|attack-en=2442; 2|query:tenant_id|attack-en=2442; 2|query:tenantId|attack-en=2442; 2|query:workspace|attack-en=2442; 2|query:companyId|attack-en=2442; 2|query:q|attack-en=2442; 2|query:email|attack-en=2442; 2|query:name|attack-en=2442; 2|query:code|attack-en=2442; 2|query:tenant|attack-en=2442; 2|query:search|control-en=1394; 2|query:companyId|attack-ar=1332; 2|query:workspace|attack-ar=1332; 2|query:tenant|attack-ar=1332; 2|query:userId|attack-ar=1332; 2|query:q|attack-ar=1332; 2|query:name|attack-ar=1332; 2|query:search|attack-ar=1332; 2|query:email|attack-ar=1332; 2|query:tenant_id|attack-ar=1332; 2|query:tenantId|attack-ar=1332; 2|query:filter|attack-ar=1332; 2|query:code|attack-ar=1332; 2|query:id|attack-ar=1332; 1|Plain|ar=1251; 2|query:id|control-ar=1212; 2|query:id|control-en=1212; 2|query:name|control-en=1212; 2|query:userId|control-ar=1212; 2|query:name|control-ar=1212; 2|query:email|control-en=1212; 2|query:companyId|control-en=1212; 2|query:q|control-en=1212; 2|query:workspace|control-en=1212; 2|query:tenantId|control-ar=1212; 2|query:tenant|control-en=1212; 2|query:filter|control-ar=1212; 2|query:q|control-ar=1212; 2|query:tenantId|control-en=1212; 2|query:email|control-ar=1212; 2|query:code|control-en=1212; 2|query:companyId|control-ar=1212; 2|query:workspace|control-ar=1212; 2|query:search|control-ar=1212; 2|query:code|control-ar=1212; 2|query:tenant_id|control-en=1212; 2|query:tenant_id|control-ar=1212; 2|query:tenant|control-ar=1212; 2|query:userId|control-en=1212; 2|path:id|attack-en=1012; 1|other|en=617; 2|path:id|control-ar=500; 2|path:id|attack-ar=500
+ cost by endpoint: GET /api/contacts/contacts=19752; GET /api/contacts/contacts/duplicates=10893; GET /api/importexport/contacts.contacts/imports/{id:guid}=7278; GET /api/importexport/contacts.contacts/imports/{id:guid}/errors=7278; GET /api/importexport/tenant-exports/{id:guid}=7278; GET /api/contacts/contacts/{id:guid}=7265; GET /api/importexport/contacts.contacts/fields=5623; GET /api/importexport/tenant-exports=5623; GET /api/contacts/contacts/tags=5623; GET /api/importexport/contacts.contacts/template=5623; GET /api/contacts/contacts/defaults=5623; GET /api/importexport/contacts.contacts/imports=5623; POST /api/importexport/tenant-exports/{id:guid}/download=3324; POST /api/importexport/contacts.contacts/imports/{id:guid}/run=3324; PUT /api/importexport/contacts.contacts/imports/{id:guid}/mapping=3324; POST /api/contacts/contacts/{id:guid}/restore=3311; POST /api/contacts/contacts/{id:guid}/archive=3311; PUT /api/contacts/contacts/{id:guid}=3311; DELETE /api/importexport/contacts.contacts/imports/{id:guid}=2867; POST /api/importexport/contacts.contacts/imports=1556; POST /api/contacts/contacts=1556; POST /api/importexport/tenant-exports=1556
+ cost by parameter: query:filter=16966; query:search=6566; query:id=6198; query:companyId=6198; query:userId=6198; query:tenant_id=6198; query:tenantId=6198; query:workspace=6198; query:name=6198; query:tenant=6198; query:q=6198; query:email=6198; query:code=6198; path:id=2380; query:sameEmail=810; query:sameTaxNumber=792; query:sameMobile=792; query:sameNameAr=792; query:after=792; query:sort=792; query:sameName=792; query:samePhone=792; query:groupBy=792; query:except=500
+ tenant B: 807 ids (125 sampled), 320 text values, 232 extra markers (3 product texts and 0 product keys left out), 111 probe values
+Results File: /home/shan/evidence-staging/p14-import-export/r8/plant-results/L1.trx
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 3 m 43 s - Erp.Gates.Tests.dll (net10.0)
+=== L1 exit 1 2026-12-09T17:10:27Z
+=== L2 2026-12-09T17:10:27Z filter: FullyQualifiedName~G1ImportExportAttackTests
+ .../Erp.Modules.Attachments/LocalAttachmentStore.cs    | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.99
+Test run for /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:03:48.72]     Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [FAIL]
+  Failed Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [3 m 34 s]
+  Error Message:
+   1 leaks:
+tenant A administrator (cookie) → POST /api/importexport/tenant-exports/01a25bc9-3259-7781-8017-1d744bdfd3e5/download [Plain] → 200: response contains tenant B marker CNRYD7716F1FD9
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G1/G1ImportExportAttackTests.cs:line 47
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ routes, tenant headers and guessed queries: 16417 requests so far (1251 by tenant A's Arabic sessions; tenant B 8256, 1870 in Arabic), 11.7 s
+ tenant switch inputs: 20 headers, 26 query names, 3 cookies, 28 body names: 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8328, 1894 in Arabic), 16.6 s
+ write after write: 30 pairs over 10 endpoints, 0 pairs with 0 documented values, 527 tenant A requests: 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8767, 2026 in Arabic), 39.9 s
+ answer shapes: 0 endpoints, 0 shapes (0 documented values, 0 rows of them together), 0 tenant B and 0 tenant A requests (0 of them tenant B's own requests as sent): 18569 requests so far (1251 by tenant A's Arabic sessions; tenant B 8767, 2026 in Arabic), 39.9 s
+ tenant B values in route and query parameters (controls checked against 452611 characters of tenant A's data, 0 longer than their value): 134694 requests so far (37658 by tenant A's Arabic sessions; tenant B 19521, 4714 in Arabic), 161.8 s
+ registered lists through their query contract: 5967 attacks, 10927 requests: 145621 requests so far (37658 by tenant A's Arabic sessions; tenant B 21555, 5223 in Arabic), 171.4 s
+ list answers judged against each tenant's own rows: 352 queries (0 sorted), 134 with different true answers (0 sorted), 8364 rows walked; process-wide state fingerprinted in 120987 lines from 284 roots: 145621 requests so far (37658 by tenant A's Arabic sessions; tenant B 27495, 6708 in Arabic), 194.2 s
+ tenant B values in body fields: 163541 requests so far (37658 by tenant A's Arabic sessions; tenant B 29328, 7166 in Arabic), 202.8 s
+ documented record references in bodies: 0 attacks: 163541 requests so far (37658 by tenant A's Arabic sessions; tenant B 29328, 7166 in Arabic), 202.8 s
+ tenant B activity: 35749 requests (20564 concurrent with the attack), 246 successful own writes, 35725 responses judged for tenant A markers, 0 route probes not repeated (the candidate had answered 404 or 400 for that route): 163541 requests so far (37658 by tenant A's Arabic sessions; tenant B 35749, 8526 in Arabic), 207.0 s
+ cost by phase and kind: 2|query:filter|attack-en=7976; 2|query:filter|control-en=6364; 1|Plain|en=5334; 1|TenantHeaders|en=4916; 1|TenantQuery|en=4916; 2|query:search|attack-en=2626; 2|query:tenantId|attack-en=2442; 2|query:id|attack-en=2442; 2|query:companyId|attack-en=2442; 2|query:workspace|attack-en=2442; 2|query:email|attack-en=2442; 2|query:q|attack-en=2442; 2|query:tenant_id|attack-en=2442; 2|query:tenant|attack-en=2442; 2|query:name|attack-en=2442; 2|query:code|attack-en=2442; 2|query:userId|attack-en=2442; 2|query:search|control-en=1404; 2|query:email|attack-ar=1332; 2|query:id|attack-ar=1332; 2|query:name|attack-ar=1332; 2|query:tenantId|attack-ar=1332; 2|query:filter|attack-ar=1332; 2|query:tenant_id|attack-ar=1332; 2|query:code|attack-ar=1332; 2|query:companyId|attack-ar=1332; 2|query:q|attack-ar=1332; 2|query:tenant|attack-ar=1332; 2|query:userId|attack-ar=1332; 2|query:workspace|attack-ar=1332; 2|query:search|attack-ar=1332; 1|Plain|ar=1251; 2|query:tenantId|control-en=1224; 2|query:search|control-ar=1224; 2|query:code|control-ar=1224; 2|query:tenant_id|control-en=1224; 2|query:q|control-ar=1224; 2|query:workspace|control-ar=1224; 2|query:name|control-en=1224; 2|query:tenantId|control-ar=1224; 2|query:tenant_id|control-ar=1224; 2|query:filter|control-ar=1224; 2|query:id|control-ar=1224; 2|query:workspace|control-en=1224; 2|query:tenant|control-en=1224; 2|query:companyId|control-ar=1224; 2|query:tenant|control-ar=1224; 2|query:companyId|control-en=1224; 2|query:email|control-en=1224; 2|query:userId|control-en=1224; 2|query:q|control-en=1224; 2|query:email|control-ar=1224; 2|query:id|control-en=1224; 2|query:name|control-ar=1224; 2|query:code|control-en=1224; 2|query:userId|control-ar=1224; 2|path:id|attack-en=1012; 1|other|en=617; 2|path:id|attack-ar=500; 2|path:id|control-ar=500
+ cost by endpoint: GET /api/contacts/contacts=19674; GET /api/contacts/contacts/duplicates=10907; GET /api/importexport/tenant-exports/{id:guid}=7304; GET /api/importexport/contacts.contacts/imports/{id:guid}=7304; GET /api/importexport/contacts.contacts/imports/{id:guid}/errors=7304; GET /api/contacts/contacts/{id:guid}=7291; GET /api/importexport/contacts.contacts/fields=5649; GET /api/contacts/contacts/defaults=5649; GET /api/importexport/contacts.contacts/template=5649; GET /api/importexport/contacts.contacts/imports=5649; GET /api/importexport/tenant-exports=5649; GET /api/contacts/contacts/tags=5649; POST /api/importexport/tenant-exports/{id:guid}/download=3324; POST /api/importexport/contacts.contacts/imports/{id:guid}/run=3324; PUT /api/importexport/contacts.contacts/imports/{id:guid}/mapping=3324; PUT /api/contacts/contacts/{id:guid}=3311; POST /api/contacts/contacts/{id:guid}/restore=3311; POST /api/contacts/contacts/{id:guid}/archive=3311; DELETE /api/importexport/contacts.contacts/imports/{id:guid}=2867; POST /api/importexport/tenant-exports=1556; POST /api/contacts/contacts=1556; POST /api/importexport/contacts.contacts/imports=1556
+ cost by parameter: query:filter=16896; query:search=6586; query:tenantId=6222; query:code=6222; query:email=6222; query:id=6222; query:companyId=6222; query:tenant_id=6222; query:workspace=6222; query:q=6222; query:name=6222; query:tenant=6222; query:userId=6222; path:id=2380; query:sameEmail=808; query:samePhone=790; query:after=790; query:sameMobile=790; query:sort=790; query:sameName=790; query:sameTaxNumber=790; query:groupBy=790; query:sameNameAr=790; query:except=500
+ tenant B: 801 ids (125 sampled), 320 text values, 232 extra markers (3 product texts and 0 product keys left out), 111 probe values
+Results File: /home/shan/evidence-staging/p14-import-export/r8/plant-results/L2.trx
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 3 m 34 s - Erp.Gates.Tests.dll (net10.0)
+=== L2 exit 1 2026-12-09T17:14:22Z
+=== P1 2026-12-09T17:14:22Z filter: FullyQualifiedName~G2PermissionTests|FullyQualifiedName~ImportExportWriteSetTests
+ .../Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.60
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+  Failed Erp.Gates.Tests.G2.ImportExportWriteSetTests.An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/importexport/tenant-exports/{id:guid}/download => Download: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p14-import-export-r8-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p14-import-export-r8-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p14-import-export-r8-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+[xUnit.net 00:00:04.42]     Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [FAIL]
+[xUnit.net 00:00:04.42]     [Test Assembly Cleanup Failure (/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll)] Xunit.Sdk.TestPipelineException
+  Failed Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [1 ms]
+  Error Message:
+   Assembly fixture type 'Erp.Gates.Tests.Infrastructure.GateFixture' threw in InitializeAsync
+---- System.InvalidOperationException : Endpoint authorisation is incomplete:
+HTTP: POST /api/importexport/tenant-exports/{id:guid}/download => Download: declares no permission
+  Stack Trace:
+----- Inner Stack Trace -----
+   at Erp.Kernel.Hosting.ErpPlatform.ValidateEndpoints(WebApplication app) in /home/shan/critic/p14-import-export-r8-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 299
+   at Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform(WebApplication app) in /home/shan/critic/p14-import-export-r8-plant/src/Kernel/Erp.Kernel/Hosting/ErpPlatform.cs:line 252
+   at Program.<Main>$(String[] args) in /home/shan/critic/p14-import-export-r8-plant/src/Host/Erp.Host/Program.cs:line 8
+   at Program.<Main>(String[] args)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.get_Services()
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 148
+   at Erp.Testing.ErpTestEnvironment.SeedAsync(TestDatabaseServer server, String database, SeedPlan plan, IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 158
+   at Erp.Testing.ErpTestEnvironment.<>c__DisplayClass34_0.<<StartGateAsync>b__0>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 91
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.<>c__DisplayClass26_0.<<GateTemplateAsync>b__3>d.MoveNext() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 171
+--- End of stack trace from previous location ---
+   at Erp.Testing.TestDatabaseServer.GateTemplateAsync(IDictionary`2 settings, Func`2 seed) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/TestDatabaseServer.cs:line 176
+   at Erp.Testing.ErpTestEnvironment.StartGateAsync(IDictionary`2 settings) in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Testing/ErpTestEnvironment.cs:line 88
+   at Erp.Gates.Tests.Infrastructure.GateFixture.InitializeAsync() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/Infrastructure/GateFixture.cs:line 17
+Results File: /home/shan/evidence-staging/p14-import-export/r8/plant-results/P1.trx
+Failed!  - Failed:    37, Passed:     0, Skipped:     0, Total:    37, Duration: 40 ms - Erp.Gates.Tests.dll (net10.0)
+=== P1 exit 1 2026-12-09T17:14:32Z

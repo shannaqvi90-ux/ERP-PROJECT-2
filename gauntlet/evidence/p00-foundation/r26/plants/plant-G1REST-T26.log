@@ -1,0 +1,173 @@
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.41]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.53]   Starting:    Erp.Gates.Tests
+  Passed Erp.Gates.Tests.G1.RouteValueClassesTests.Every_table_keeps_its_first_middle_and_last_id_and_the_tenant_and_its_code_stay [16 ms]
+  Passed Erp.Gates.Tests.G1.RouteValueClassesTests.Ids_that_are_not_in_any_table_are_one_class_and_text_is_another [< 1 ms]
+  Passed Erp.Gates.Tests.G1.RouteValueClassesTests.A_class_of_three_or_fewer_is_kept_whole_and_order_is_unchanged [4 ms]
+  Passed Erp.Gates.Tests.G1.ControlCorpusTests.A_control_is_drawn_again_for_every_text_of_the_data_not_only_the_first_draw [3 ms]
+  Passed Erp.Gates.Tests.G1.ControlCorpusTests.A_control_keeps_the_shape_of_the_value_where_the_data_allows_it [< 1 ms]
+  Passed Erp.Gates.Tests.G1.ControlCorpusTests.A_control_is_never_a_text_the_attacker_holds_in_any_letter_case [< 1 ms]
+  Passed Erp.Gates.Tests.G1.ControlCorpusTests.A_control_keeps_every_character_class_of_the_value [18 ms]
+  Passed Erp.Gates.Tests.G1.ControlCorpusTests.A_control_is_never_the_value_itself_nor_a_text_of_the_attackers_own_answer [43 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"items\":[{\"id\":\"0190a000-0000-7000-8000-0000"···) [2 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "\"bravo trading\"") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "not json at all: bravo trading, admin@bravo.exampl"···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "null") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"type\":\"https://tools.ietf.org/html/rfc9110#se"···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "42") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "  {\"spaced\" : [ 1 , 2 ] , \"s\" : \"admin@bravo."···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"bravo trading\":\"key is never scrubbed\",\"x\""···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "[{\"a\":1.50,\"b\":1e3,\"c\":-0,\"d\":true,\"e\":f"···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"nested\":{\"traceId\":\"t\",\"deeper\":[{\"trac"···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"broken\": bravo}") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"name\":\"شركة برافو\",\"note\":\"مرحبا bravo\","···) [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.DifferentialNormalizationTests.One_pass_gives_what_two_passes_gave(body: "{\"a\":1} {\"b\":2}") [< 1 ms]
+  Passed Erp.Gates.Tests.G1.G1CompanyIsolationTests.An_administrator_of_company_X_leaves_alone_the_users_who_also_work_in_company_Y [6 s]
+  Passed Erp.Gates.Tests.G1.G1SignInThrottleTests.Failed_sign_ins_from_one_client_never_lock_the_account_out_for_anyone_else [1 s]
+  Passed Erp.Gates.Tests.G1.G1SignInThrottleTests.A_set_up_code_still_signs_in_from_a_shared_address_another_client_paused_and_nothing_else_does [501 ms]
+  Passed Erp.Gates.Tests.G1.G1SignInThrottleTests.Failures_and_pauses_answer_alike_whether_or_not_and_wherever_an_account_has_the_address [2 s]
+  Passed Erp.Gates.Tests.G1.G1SignInThrottleTests.A_device_let_in_signs_in_with_its_password_from_a_paused_shared_address_and_nothing_else_does [563 ms]
+  Passed Erp.Gates.Tests.G1.G1SignInThrottleTests.A_browser_that_signed_in_before_is_not_paused_by_failures_from_its_network_address [275 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_device_key_inventory_finds_a_planted_kept_key [10 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.Every_use_of_a_carrier_that_outlives_the_document_is_reviewed [36 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.Every_piece_of_module_level_state_in_the_web_sources_is_reviewed [37 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_carrier_inventory_finds_the_planted_cookie_and_window_name [1 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_device_keys_kept_across_sign_out_are_exactly_the_reviewed_ones_and_hold_only_their_setting [1 ms]
+  Passed Erp.Gates.Tests.G1.G1ClientStateTests.The_inventory_finds_planted_module_state [1 ms]
+  Passed Erp.Gates.Tests.G1.G1CompanyScopeTests.Every_company_table_carries_the_standard_company_scope_policy [27 ms]
+  Passed Erp.Gates.Tests.G1.G1CompanyScopeTests.The_application_role_sees_and_changes_only_the_bound_companies_in_every_company_table [185 ms]
+  Passed Erp.Gates.Tests.G1.G1ConfigurationTests.The_running_apps_configuration_refuses_writes [1 ms]
+  Passed Erp.Gates.Tests.G1.G1CredentialTests.The_function_owner_writes_only_where_reviewed [75 ms]
+  Passed Erp.Gates.Tests.G1.G1CredentialTests.The_sign_in_lookup_reveals_no_hash_and_no_account_before_the_password_is_proven [54 ms]
+  Passed Erp.Gates.Tests.G1.G1CredentialTests.The_application_role_can_read_no_stored_credential [26 ms]
+  Passed Erp.Gates.Tests.G1.G1CredentialTests.No_reviewed_function_returns_a_credential_column_or_a_whole_row [11 ms]
+  Passed Erp.Gates.Tests.G1.G1BranchScopeAttackTests.A_user_limited_to_one_branch_cannot_reach_another_branch_of_the_company_through_any_endpoint [1 m 31 s]
+  Passed Erp.Gates.Tests.G1.G1NumberingContractTests.Tenant_A_never_takes_or_previews_a_number_of_tenant_B_or_of_a_company_outside_its_scope [359 ms]
+  Passed Erp.Gates.Tests.G1.G1PasskeyTests.Tenant_A_cannot_sign_in_to_or_reach_tenant_Bs_passkeys_and_learns_nothing_of_them [136 ms]
+  Passed Erp.Gates.Tests.G1.G1PrintFileTests.A_print_leaves_no_file_behind_that_another_request_could_reach [2 s]
+  Passed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [354 ms]
+  Passed Erp.Gates.Tests.G1.G1ReviewedLookupTests.Only_reviewed_source_files_name_a_reviewed_function [14 ms]
+  Passed Erp.Gates.Tests.G1.G1ReviewedLookupTests.Every_reviewed_function_has_reviewed_callers_and_sources [2 ms]
+  Passed Erp.Gates.Tests.G1.G1ReviewedLookupTests.Trigger_only_definer_functions_cannot_be_called [11 ms]
+  Passed Erp.Gates.Tests.G1.G1ReviewedLookupTests.Reviewed_lookups_answer_nothing_inside_a_tenant_bound_transaction [15 ms]
+  Passed Erp.Gates.Tests.G1.G1RowVersionTests.A_record_version_is_never_a_database_transaction_id [643 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSettingCodeTests.Only_reviewed_methods_name_the_tenant_setting [51 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSettingCodeTests.The_scan_finds_a_helper_that_names_the_tenant_setting [44 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.Query_filters_switched_off_by_any_unproved_name_are_caught [74 ms]
+[xUnit.net 00:01:59.11]     Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [FAIL]
+[xUnit.net 00:01:59.11]       Erp.Kernel.Lists.ListBinding`1.QueryAsync keeps or reads state outside the process (AppContext.SetData): only reviewed methods may; review it in tests/Gates/outside-process-methods.txt or keep the state in the tenant's own rows
+[xUnit.net 00:01:59.11]       Stack Trace:
+[xUnit.net 00:01:59.11]         /work/tests/Erp.Gates.Tests/G1/G1OutsideProcessStateTests.cs(42,0): at Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process()
+[xUnit.net 00:01:59.11]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:01:59.11]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:01:59.11]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:01:59.11]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:01:59.11]       Output:
+[xUnit.net 00:01:59.11]         20523 methods scanned, 129555 calls resolved; 15 reach outside the process:
+[xUnit.net 00:01:59.11]           Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform: StaticFilesEndpointRouteBuilderExtensions.MapFallbackToFile(filePath)
+[xUnit.net 00:01:59.11]           Erp.Kernel.Lists.ListBinding`1.QueryAsync: AppContext.SetData
+[xUnit.net 00:01:59.11]           Erp.Modules.Attachments.LocalAttachmentStore..ctor: Directory.CreateDirectory
+[xUnit.net 00:01:59.11]           Erp.Modules.Attachments.LocalAttachmentStore.DeleteAsync: File.Delete
+[xUnit.net 00:01:59.11]           Erp.Modules.Attachments.LocalAttachmentStore.OpenAsync: File.Exists, FileStream..ctor
+[xUnit.net 00:01:59.11]           Erp.Modules.Attachments.LocalAttachmentStore.SaveAsync: Directory.CreateDirectory, File.Delete, File.Move, FileStream..ctor
+[xUnit.net 00:01:59.11]           Erp.Modules.Contacts.Seeding.SharedDatasetContacts.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+[xUnit.net 00:01:59.11]           Erp.Modules.Currency.Seeding.SharedDatasetRates.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+[xUnit.net 00:01:59.11]           Erp.Modules.Identity.Auth.ClientAddresses.Read: File.Exists, File.ReadAllText
+[xUnit.net 00:01:59.11]           Erp.Modules.Identity.Seeding.SharedDatasetUsers.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+[xUnit.net 00:01:59.11]           Erp.Modules.Platform.PlatformCommand.ApplyLicenceFileAsync: File.ReadAllTextAsync
+[xUnit.net 00:01:59.11]           Erp.Modules.Platform.PlatformCommand.SignAsync: File.ReadAllTextAsync, File.WriteAllTextAsync
+[xUnit.net 00:01:59.11]           Erp.Modules.Platform.PlatformCommand.TestKeyAsync: Directory.CreateDirectory, File.WriteAllTextAsync
+[xUnit.net 00:01:59.11]           Erp.Modules.Reports.Pdf.PdfFontFace..ctor: Marshal.AllocHGlobal
+[xUnit.net 00:01:59.11]           Erp.Modules.Reports.ReportEndpoints.PdfFile: File.Delete, FileStream..ctor, Path.GetTempPath
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.Only_reviewed_files_choose_a_tenant_or_step_around_the_unit_of_work [154 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantSourceTests.The_scanner_catches_every_planted_bypass [2 ms]
+  Passed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.The_scan_finds_files_memory_maps_named_objects_pipes_sockets_processes_unmanaged_memory_and_native_calls [10 ms]
+  Failed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [440 ms]
+  Error Message:
+   Erp.Kernel.Lists.ListBinding`1.QueryAsync keeps or reads state outside the process (AppContext.SetData): only reviewed methods may; review it in tests/Gates/outside-process-methods.txt or keep the state in the tenant's own rows
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process() in /work/tests/Erp.Gates.Tests/G1/G1OutsideProcessStateTests.cs:line 42
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 20523 methods scanned, 129555 calls resolved; 15 reach outside the process:
+   Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform: StaticFilesEndpointRouteBuilderExtensions.MapFallbackToFile(filePath)
+   Erp.Kernel.Lists.ListBinding`1.QueryAsync: AppContext.SetData
+   Erp.Modules.Attachments.LocalAttachmentStore..ctor: Directory.CreateDirectory
+   Erp.Modules.Attachments.LocalAttachmentStore.DeleteAsync: File.Delete
+   Erp.Modules.Attachments.LocalAttachmentStore.OpenAsync: File.Exists, FileStream..ctor
+   Erp.Modules.Attachments.LocalAttachmentStore.SaveAsync: Directory.CreateDirectory, File.Delete, File.Move, FileStream..ctor
+   Erp.Modules.Contacts.Seeding.SharedDatasetContacts.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.Currency.Seeding.SharedDatasetRates.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.Identity.Auth.ClientAddresses.Read: File.Exists, File.ReadAllText
+   Erp.Modules.Identity.Seeding.SharedDatasetUsers.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.Platform.PlatformCommand.ApplyLicenceFileAsync: File.ReadAllTextAsync
+   Erp.Modules.Platform.PlatformCommand.SignAsync: File.ReadAllTextAsync, File.WriteAllTextAsync
+   Erp.Modules.Platform.PlatformCommand.TestKeyAsync: Directory.CreateDirectory, File.WriteAllTextAsync
+   Erp.Modules.Reports.Pdf.PdfFontFace..ctor: Marshal.AllocHGlobal
+   Erp.Modules.Reports.ReportEndpoints.PdfFile: File.Delete, FileStream..ctor, Path.GetTempPath
+
+
+  Passed Erp.Gates.Tests.G1.G1TenantValueRuleTests.Every_shape_of_setting_change_is_read_with_its_value [9 ms]
+  Passed Erp.Gates.Tests.G1.G1TenantValueRuleTests.A_request_may_run_its_SQL_only_under_the_tenant_it_may_bind [2 ms]
+  Passed Erp.Gates.Tests.G1.G1UniqueIndexTests.Unique_indexes_on_tenant_tables_include_the_tenant [73 ms]
+  Passed Erp.Gates.Tests.G1.G1WriteOracleTests.Writes_answer_the_same_for_another_tenants_values_as_for_values_that_exist_nowhere [5 s]
+  Passed Erp.Gates.Tests.G1.G1WriteOracleTests.Writes_answer_the_same_for_another_tenants_record_ids_as_for_ids_that_exist_nowhere [1 s]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "Oracles") [49 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "UncoveredSurfaces") [57 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "VictimBlindSpots") [18 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "ChangedTables") [48 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "ListAnswersWrong") [50 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "StateChanges") [48 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "WholeTableReads") [102 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "Leaks") [133 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_finding_in_any_one_share(list: "ServerErrors") [125 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.Endpoints_of_one_family_are_in_one_share [3 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_measured_families_are_dealt_so_that_no_share_is_far_above_the_average_and_no_family_is_a_share_of_its_own_size [2 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_an_endpoint_attacked_twice_or_by_no_share_or_different_inventories [162 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_shares_are_disjoint_together_every_endpoint_and_the_same_in_every_process [5 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_passes_shares_that_are_the_whole_attack_and_found_nothing [50 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_numbers_below_their_minimum_added_up_or_in_one_share [174 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.Every_counter_of_the_report_is_added_up_or_named_as_holding_in_every_share [< 1 ms]
+  Passed Erp.Gates.Tests.G1.HttpAttackShardTests.The_judge_catches_a_share_that_is_missing_or_a_count_that_differs [184 ms]
+  Passed Erp.Gates.Tests.G1.RequestLogTests.A_timed_out_request_fails_naming_its_label_method_and_path_and_lists_the_slowest_before_it [59 ms]
+  Passed Erp.Gates.Tests.G1.ReachableStateFingerprintTests.State_behind_an_expression_trees_constants_is_seen_and_the_frameworks_first_use_caches_are_not [3 ms]
+  Passed Erp.Gates.Tests.G1.RecordReferenceTests.Own_writes_take_the_tenant_s_records_of_the_kind_in_turn_and_none_of_another_kind [1 ms]
+  Passed Erp.Gates.Tests.G1.RecordReferenceTests.The_kind_is_read_beside_the_reference_and_every_reference_gets_a_record_of_its_kind [2 ms]
+  Passed Erp.Gates.Tests.G1.RecordReferenceTests.Every_documented_reference_is_found_with_its_kind_or_the_field_that_names_it [< 1 ms]
+  Passed Erp.Gates.Tests.G1.RecordReferenceTests.A_reference_whose_kind_the_tenant_has_no_record_of_is_reported_unfilled [1 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_cannot_read_statistics_that_count_every_tenant [52 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Every_table_is_tenant_owned_or_a_reviewed_platform_table [4 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.A_tenant_set_for_the_whole_connection_or_left_by_an_earlier_transaction_is_ignored [6 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_sees_and_changes_only_its_own_tenant_in_every_tenant_table [501 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Foreign_keys_between_tenant_tables_include_the_tenant [4 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_have_an_id_primary_key [24 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Tenant_tables_enforce_row_level_security_with_the_standard_policy [47 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Security_definer_functions_are_exactly_the_reviewed_ones [6 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Product_code_never_reads_statistics_that_count_every_tenant [57 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Leakproof_functions_are_postgres_defaults_or_reviewed [15 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Audit_trail_is_append_only_for_the_application [16 ms]
+  Passed Erp.Gates.Tests.G1.G1DatabaseIsolationTests.Application_role_cannot_bypass_row_level_security_or_become_a_role_that_can [13 ms]
+  Passed Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [6 m 57 s]
+  Passed Erp.Gates.Tests.G1.G1CompanyIsolationTests.A_user_of_company_X_cannot_reach_company_Y_through_any_endpoint [7 m 15 s]
+  Passed Erp.Gates.Tests.G1.G1CompanyIsolationTests.The_default_company_contract_refuses_a_user_who_works_beyond_the_callers_companies [370 ms]
+  Passed Erp.Gates.Tests.G1.G1AttachmentsAttackTests.Tenant_A_cannot_reach_tenant_B_s_files_through_the_attachments_endpoints [7 m 58 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.Every_body_the_shell_sends_to_its_own_write_is_judged [897 ms]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.What_the_shell_is_answered_never_depends_on_the_other_tenant_cookie_values_and_times_included [8 m 32 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.The_shell_answers_check_catches_counts_in_cookies_and_other_tenants_times_in_headers [1 m 7 s]
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.The_shell_answers_check_catches_a_field_left_out_filled_from_another_tenant [1 m 39 s]
+[xUnit.net 00:19:38.30]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Passed Erp.Gates.Tests.G1.G1ShellAnswersTests.Every_endpoint_the_shell_calls_is_judged [9 ms]
+
+Test Run Failed.
+Total tests: 107
+     Passed: 106
+     Failed: 1
+ Total time: 19.6473 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

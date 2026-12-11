@@ -1,0 +1,58 @@
+// W2 (Arabic, keyboard): roles: new role, matrix search, select all shown, save, copy and delete.
+import { browser, fresh, signIn, logger, shot } from "./lib.mjs";
+const log = logger("w2-roles-ar");
+const b = await browser();
+const tag = Math.random().toString(36).slice(2, 6);
+try {
+  const { page } = await fresh(b, "ar");
+  await signIn(page, "admin.ar@alnoor.example");
+  log("dir:", await page.evaluate(() => document.documentElement.dir), "lang:", await page.evaluate(() => document.documentElement.lang));
+  await page.locator("main h1").click();
+  await page.keyboard.press("g"); await page.keyboard.press("r");
+  await page.locator("table tbody tr").first().waitFor();
+  log("G R:", page.url(), "h1:", await page.locator("main h1").innerText());
+  await page.keyboard.press("Alt+n");
+  await page.locator('input[name="nameEn"]').waitFor();
+  log("focus:", await page.evaluate(() => document.activeElement?.getAttribute("name")));
+  await page.locator('input[name="nameEn"]').focus();
+  await page.keyboard.type(`Crit role ${tag}`);
+  await page.keyboard.press("Tab");
+  await page.keyboard.type(`دور الناقد ${tag}`);
+  const search = page.getByRole("searchbox", { name: "ابحث في الصلاحيات" });
+  await search.focus();
+  await page.keyboard.type("عرض");
+  await page.waitForTimeout(400);
+  const shown = await page.locator('input[type="checkbox"]:visible').count();
+  log("checkboxes shown after search 'عرض':", shown);
+  await page.getByRole("button", { name: "تحديد كل الظاهر" }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  await shot(page, "06-role-matrix-ar");
+  await page.keyboard.press("Control+Enter");
+  await page.waitForTimeout(1500);
+  const toast = await page.locator("body").innerText();
+  log("saved toast found:", /تم حفظ|حُفظ|حفظ الدور/.test(toast));
+  const r = await page.request.get(`/api/identity/roles?search=${encodeURIComponent("Crit role " + tag)}&take=5`, { headers: { "X-Erp-Request": "1" } });
+  const js = await r.json();
+  const role = (js.items ?? []).find((x) => x.nameEn === `Crit role ${tag}`);
+  log("role via API:", !!role, "permissions:", role ? (role.permissions?.length ?? role.permissionCount) : "-");
+  // copy and delete through the command palette
+  await page.getByRole("button", { name: "نسخ الدور" }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(500);
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1500);
+  const body = await page.locator("body").innerText();
+  log("copy toast found:", /نسخ/.test(body), "copy suffix (نسخة):", body.includes("(نسخة)") || body.includes("نسخة"));
+  await shot(page, "07-role-copied-ar");
+  await page.getByRole("button", { name: "حذف الدور" }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  await page.locator(".id-confirm").getByRole("button", { name: "حذف", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1500);
+  log("delete toast:", (await page.locator("[role=status], .toast").allInnerTexts()).join(" / ").slice(0, 200));
+  const r2 = await (await page.request.get(`/api/identity/roles?take=200`, { headers: { "X-Erp-Request": "1" } })).json();
+  log("roles named like it now:", r2.items.filter((x) => x.nameEn.includes(`Crit role ${tag}`)).map((x) => x.nameEn + " / " + x.nameAr).join("; "));
+  log("RESULT ok");
+} catch (e) { log("FAIL", e.message.split("\n")[0]); } finally { await b.close(); }

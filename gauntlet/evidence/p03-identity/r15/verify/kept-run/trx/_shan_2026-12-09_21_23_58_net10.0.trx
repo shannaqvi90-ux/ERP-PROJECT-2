@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e36f1aaf-71e7-4c1c-ad7b-324d275d8ecb" name="@shan 2026-12-09 21:23:58" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T21:23:58.1321320+00:00" queuing="2026-12-09T21:23:58.1321320+00:00" start="2026-12-09T21:23:45.9394557+00:00" finish="2026-12-09T21:23:58.1357871+00:00" />
+  <TestSettings name="default" id="9b8b8eb2-4baf-4035-bee1-41e510418986">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_21_23_58" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="bd7de2cf-a4ed-4beb-b642-b132166feec9" testId="351b35c9-362b-6961-5a3b-91ab96a6f171" testName="Erp.Kernel.Tests.KernelDataTests.Bulk_insert_loads_100000_rows_through_row_level_security_quickly" computerName="shan" duration="00:00:00.4783070" startTime="2026-12-09T21:23:57.4310149+00:00" endTime="2026-12-09T21:23:57.9149222+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd7de2cf-a4ed-4beb-b642-b132166feec9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Kernel.Tests.KernelDataTests.Bulk_insert_loads_100000_rows_through_row_level_security_quickly" storage="/work/tests/erp.kernel.tests/bin/release/net10.0/erp.kernel.tests.dll" id="351b35c9-362b-6961-5a3b-91ab96a6f171">
+      <Execution id="bd7de2cf-a4ed-4beb-b642-b132166feec9" />
+      <TestMethod codeBase="/work/tests/Erp.Kernel.Tests/bin/Release/net10.0/Erp.Kernel.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Kernel.Tests.KernelDataTests" name="Bulk_insert_loads_100000_rows_through_row_level_security_quickly" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="351b35c9-362b-6961-5a3b-91ab96a6f171" executionId="bd7de2cf-a4ed-4beb-b642-b132166feec9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.12]   Discovering: Erp.Kernel.Tests
+[xUnit.net 00:00:00.40]   Discovered:  Erp.Kernel.Tests
+[xUnit.net 00:00:00.51]   Starting:    Erp.Kernel.Tests
+[xUnit.net 00:00:11.85]   Finished:    Erp.Kernel.Tests (ID = '1ac195ec15f33ab4788e3de64df3053333a57179a8cf50eb11a1918a6450c228')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

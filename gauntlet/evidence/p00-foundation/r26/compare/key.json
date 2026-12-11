@@ -1,0 +1,88 @@
+{
+  "shots": {
+    "ef3f17429604465b.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092142-874a"
+    },
+    "51e38d57ddacd98d.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092142-874a"
+    },
+    "6df2acd7f0b7c65a.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092227-d339"
+    },
+    "3181b8430a959ee2.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092227-d339"
+    },
+    "1ab03a79049d4294.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092309-a981"
+    },
+    "8f6fd693ab04136f.jpg": {
+      "product": "odoo",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092309-a981"
+    },
+    "b7d014a2f0d472d2.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092351-6e59"
+    },
+    "4f42613f7f89b00c.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092351-6e59"
+    },
+    "a79493220041badf.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092413-c975"
+    },
+    "2be45c8e8fa622dd.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092413-c975"
+    },
+    "132d5494d56454fc.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "start",
+      "run_id": "sign-in-20261209T092435-4cb6"
+    },
+    "3a69b7a3cba898db.jpg": {
+      "product": "ours",
+      "task": "sign-in",
+      "moment": "done",
+      "run_id": "sign-in-20261209T092435-4cb6"
+    }
+  },
+  "run_order": {
+    "sign-in": [
+      "odoo",
+      "ours"
+    ]
+  },
+  "letters": {
+    "sign-in": {
+      "odoo": "A",
+      "ours": "B"
+    }
+  }
+}

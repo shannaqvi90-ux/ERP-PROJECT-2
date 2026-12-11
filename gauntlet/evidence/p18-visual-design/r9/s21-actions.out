@@ -1,0 +1,32 @@
+en copyTrn {"url":"/","dialog":"","toast":" | 2 things need you today","focus":"MAIN Al Noor Trading LLCHomeWelcome, Mariam Al Mansoori2 things n"} clipboard= 100913774969754
+en api contact {"items":[{"id":"018949c4-45b8-7863-8a4c-d0b4f606faed","kind":"person","code":"C096225","nameEn":"Abdullah Abdullah Al Ameri","nameAr":"عبدالله عبدالله العامري","organisationId":"0189483e-26a0-79cd-ab3c-90cf4e85dc04","organisationName":"Horizon Paper Products FZE","organisationNameAr":"الأفق للمنتجات الورقية م.م.ح","jobTitle":null,"email":"abdullah.al.ameri.96225@mail.example","mobile":"+971 50 75
+en email url before / after {"url":"/","dialog":"","toast":" | 2 things need you today","focus":"MAIN Al Noor Trading LLCHomeWelcome, Mariam Al Mansoori2 things n"}
+en archive {"url":"/contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11?q=C073519","dialog":"","toast":" | This contact is archived: documents still name it, but it is not offered for new work. Restore it to use it again.","focus":"MAIN HomeContactsAl Noor Trading LLCContactsContactsEvery word mu"} writes ["POST /api/contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11/archive"]
+en archive after Escape {"url":"/contacts/contacts?q=C073519","dialog":"","toast":"","focus":"TABLE Contacts: 1 row"} writes ["POST /api/contacts/contacts/018917b1-0728-7985-ac20-934ba1c64d11/archive"]
+en NO ACTION viewer /^Delete|^حذف/ ["Open Omar Haddad","Copy the name","Reset the password of Omar Haddad…","Sign Omar Haddad out everywhere","Show the sign-in history of Omar Haddad","Write an e-mail to Omar Haddad","Copy the e-mail address","Show the files","Show the history of changes"]
+en delete user {"url":"/","dialog":"Go to a screen, record or action OMAR HADDAD Open Omar Haddad Copy the name Reset the password of Omar Haddad… Sign Omar Haddad out everywhere Show the sign-in history of Omar Haddad Write an e-mail t","toast":" | 2 things need you today","focus":"INPUT Go to a screen, record or action"} writes []
+en delete after Escape {"url":"/","dialog":"Go to a screen, record or action USERS Omar Haddad viewer@alnoor.example ↑ ↓ move Enter open Tab actions > commands · # documents Esc close 1 result 1 result","toast":" | 2 things need you today","focus":"INPUT Go to a screen, record or action"} writes []
+en add rate {"url":"/currency/rates/new?currency=USD","dialog":"","toast":"","focus":"MAIN HomeSettingsExchange ratesAl Noor Trading LLCExchange ratesE"}
+en add rate fields ["Search by currency or reference=","Select all loaded rows=on","Select this row=on","Select this row=on","Select this row=on","Select this row=on","Select this row=on","Select this row=on"]
+en node:internal/modules/run_main:123
+en     triggerUncaughtException(
+en     ^
+en 
+en page.evaluate: Target page, context or browser has been closed
+en     at state (/home/shan/evidence-staging/p18-visual-design/r9/scripts/s21-actions.mjs:24:333)
+en     at async file:///home/shan/evidence-staging/p18-visual-design/r9/scripts/s21-actions.mjs:63:37
+en 
+en Node.js v22.23.3
+ar copyTrn {"url":"/","dialog":"","toast":" | هناك أمران ينتظرانك اليوم","focus":"MAIN شركة النور للتجارة ذ.م.مالرئيسيةمرحبًا، فاطمة الزعابيهناك أم"} clipboard= 100913774969754
+ar api contact {"items":[{"id":"018949c4-45b8-7863-8a4c-d0b4f606faed","kind":"person","code":"C096225","nameEn":"Abdullah Abdullah Al Ameri","nameAr":"عبدالله عبدالله العامري","organisationId":"0189483e-26a0-79cd-ab3c-90cf4e85dc04","organisationName":"Horizon Paper Products FZE","organisationNameAr":"الأفق للمنتجات الورقية م.م.ح","jobTitle":null,"email":"abdullah.al.ameri.96225@mail.example","mobile":"+971 50 75
+ar email url before / after {"url":"/","dialog":"","toast":" | هناك أمران ينتظرانك اليوم","focus":"MAIN شركة النور للتجارة ذ.م.مالرئيسيةمرحبًا، فاطمة الزعابيهناك أم"}
+ar NO ACTION C073519 /^Archive|^أرشفة/ ["فتح شمة وليد الرميثي","نسخ الاسم","مراسلة شمة وليد الرميثي بالبريد الإلكتروني","الاتصال بـشمة وليد الرميثي","نسخ عنوان البريد الإلكتروني","استعادة شمة وليد الرميثي","عرض الملفات","عرض سجل التغييرات"]
+ar archive {"url":"/","dialog":"الانتقال إلى شاشة أو سجل أو إجراء شمة وليد الرميثي فتح شمة وليد الرميثي نسخ الاسم مراسلة شمة وليد الرميثي بالبريد الإلكتروني الاتصال بـشمة وليد الرميثي نسخ عنوان البريد الإلكتروني استعادة شمة وليد الر","toast":" | هناك أمران ينتظرانك اليوم","focus":"INPUT الانتقال إلى شاشة أو سجل أو إجراء"} writes []
+ar archive after Escape {"url":"/","dialog":"الانتقال إلى شاشة أو سجل أو إجراء جهات الاتصال شمة وليد الرميثي C073519 · مؤسسة الذروة للتجارة العامة · shamma.al.romaithi.73519@mail.example ↑ ↓ للتنقل Enter للفتح Tab إجراءات > أوامر · # مستندات Esc","toast":" | هناك أمران ينتظرانك اليوم","focus":"INPUT الانتقال إلى شاشة أو سجل أو إجراء"} writes []
+ar NO ACTION viewer /^Delete|^حذف/ ["فتح Omar Haddad","نسخ الاسم","إعادة تعيين كلمة مرور Omar Haddad…","تسجيل خروج Omar Haddad من كل مكان","عرض سجل دخول Omar Haddad","مراسلة Omar Haddad بالبريد الإلكتروني","نسخ عنوان البريد الإلكتروني","عرض الملفات","عرض سجل التغييرات"]
+ar delete user {"url":"/","dialog":"الانتقال إلى شاشة أو سجل أو إجراء OMAR HADDAD فتح Omar Haddad نسخ الاسم إعادة تعيين كلمة مرور Omar Haddad… تسجيل خروج Omar Haddad من كل مكان عرض سجل دخول Omar Haddad مراسلة Omar Haddad بالبريد الإلكتر","toast":" | هناك أمران ينتظرانك اليوم","focus":"INPUT الانتقال إلى شاشة أو سجل أو إجراء"} writes []
+ar delete after Escape {"url":"/","dialog":"الانتقال إلى شاشة أو سجل أو إجراء المستخدمون Omar Haddad viewer@alnoor.example ↑ ↓ للتنقل Enter للفتح Tab إجراءات > أوامر · # مستندات Esc للإغلاق نتيجة واحدة نتيجة واحدة","toast":" | هناك أمران ينتظرانك اليوم","focus":"INPUT الانتقال إلى شاشة أو سجل أو إجراء"} writes []
+ar add rate {"url":"/currency/rates/new?currency=USD","dialog":"","toast":"","focus":"MAIN الرئيسيةالإعداداتأسعار الصرفشركة النور للتجارة ذ.م.مأسعار ال"}
+ar add rate fields ["ابحث بالعملة أو المرجع=","تحديد جميع الصفوف المحمّلة=on","تحديد هذا الصف=on","تحديد هذا الصف=on","تحديد هذا الصف=on","تحديد هذا الصف=on","تحديد هذا الصف=on","تحديد هذا الصف=on"]
+ar reset {"url":"/identity/users/01a25cbc-5b3a-7515-9b48-f9892484bd48?q=viewer%40alnoor.example","dialog":"","toast":"","focus":"INPUT "} writes []
+ar errors []

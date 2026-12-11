@@ -36,6 +36,75 @@ public sealed class G2PermissionTests(G2Fixture fixture) : IClassFixture<G2Fixtu
 
     private IReadOnlyList<ApiEndpoint> Permissioned => Endpoints.Where(e => !e.IsAnonymous).ToList();
 
+    /// <summary>
+    /// What every module asks of a request when an endpoint's one permission is not the whole rule
+    /// (a field shown only to a holder of another permission, an output only a runner may read): the
+    /// kernel's current user holds exactly the permissions its session carries and no other. Gate
+    /// backlog rows 28 and 29 (plants P24c and P24b in HttpCurrentUser.Has: a resource's '.read' taken
+    /// as held with any other permission on it, and jobs.jobs.output taken as held with jobs.jobs.read)
+    /// passed every G2 test, because an endpoint's own permission check does not go through Has. Each
+    /// permission of the catalogue held alone, none, and all of them: Has answers yes for exactly the
+    /// held ones, for every permission of the catalogue and for near misses (another case, a prefix, a
+    /// longer name), and Permissions lists exactly them.
+    /// </summary>
+    [Fact]
+    public void The_current_user_holds_exactly_the_permissions_its_session_carries_and_no_other()
+    {
+        var catalog = Env.Factory.Services.GetRequiredService<ModuleCatalog>().PermissionKeys.Order(StringComparer.Ordinal).ToList();
+        Assert.True(catalog.Count > 20, "the catalogue lists the modules' permissions");
+        var nearMisses = catalog.SelectMany(p => new[]
+        {
+            p.ToUpperInvariant(),
+            p[..p.LastIndexOf('.')],
+            p + "s",
+            p + ".",
+            " " + p,
+            p[..(p.LastIndexOf('.') + 1)] + "*",
+        }).Where(m => !catalog.Contains(m, StringComparer.Ordinal)).Distinct(StringComparer.Ordinal).ToList();
+        var asked = catalog.Concat(nearMisses).ToList();
+        var holdings = catalog.Select(p => (IReadOnlyList<string>)[p]).Prepend([]).Append(catalog).ToList();
+        using var scope = Env.Factory.Services.CreateScope();
+        var accessor = scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
+        var wrong = new List<string>();
+        foreach (var held in holdings)
+        {
+            var claims = new List<System.Security.Claims.Claim>
+            {
+                new(ErpClaims.TenantId, Guid.NewGuid().ToString()),
+                new(ErpClaims.UserId, Guid.NewGuid().ToString()),
+                new(ErpClaims.SessionId, Guid.NewGuid().ToString()),
+                new(ErpClaims.Language, "en"),
+                new(ErpClaims.Email, "someone@alnoor.example"),
+            };
+            claims.AddRange(held.Select(p => new System.Security.Claims.Claim(ErpClaims.Permission, p)));
+            var principal = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(claims, SessionAuthenticationDefaults.Scheme, ErpClaims.Email, System.Security.Claims.ClaimTypes.Role));
+            accessor.HttpContext = new DefaultHttpContext { User = principal, RequestServices = scope.ServiceProvider };
+            // Resolved anew for each holding, as each request resolves its own.
+            using var request = scope.ServiceProvider.CreateScope();
+            var user = request.ServiceProvider.GetRequiredService<ICurrentUser>();
+            var name = held.Count switch { 0 => "nothing", 1 => held[0], _ => "every permission" };
+            Assert.True(user.IsAuthenticated, $"holding {name}: the current user is signed in");
+            foreach (var permission in asked)
+            {
+                var holds = held.Contains(permission, StringComparer.Ordinal);
+                if (user.Has(permission) != holds)
+                {
+                    wrong.Add($"holding {name}: Has(\"{permission}\") answered {!holds}");
+                }
+                if (principal.HasPermission(permission) != holds)
+                {
+                    wrong.Add($"holding {name}: the principal's HasPermission(\"{permission}\") answered {!holds}");
+                }
+            }
+            if (!user.Permissions.SequenceEqual(held.Order(StringComparer.Ordinal), StringComparer.Ordinal))
+            {
+                wrong.Add($"holding {name}: Permissions listed [{string.Join(", ", user.Permissions)}]");
+            }
+        }
+        accessor.HttpContext = null;
+        Assert.True(wrong.Count == 0, $"{wrong.Count} answers of the current user differ from what its session holds:\n{string.Join("\n", wrong.Take(40))}");
+    }
+
     [Fact]
     public void Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous()
     {

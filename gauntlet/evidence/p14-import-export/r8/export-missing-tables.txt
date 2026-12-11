@@ -1,0 +1,2 @@
+tenant-owned tables: 36
+not exported: ['identity.passkeys', 'identity.sessions', 'identity.sign_in_attempts', 'identity.user_credentials', 'importexport.export_files', 'tenancy.user_company_totals']

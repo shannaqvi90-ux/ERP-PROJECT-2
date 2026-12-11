@@ -160,6 +160,86 @@ describe("ImportDialog", () => {
     expect(document.querySelector<HTMLAnchorElement>('[data-testid="import-errors"]')?.getAttribute("href")).toBe("/api/importexport/contacts.contacts/imports/s1/errors");
   });
 
+  it.each([
+    ["en", "1 row has problems", "Correct these rows"],
+    ["ar", "صف واحد به مشكلات", "صحّح هذه الصفوف"],
+  ] as const)("puts the result of a check first, folds the mapping under it, announces it and gives it the focus when rows have problems (%s)", async (language, failedText, nextText) => {
+    localStorage.setItem("erp.language", language);
+    serve({
+      run: () => ({
+        status: 200,
+        body: session({ status: "checked", dryRun: true, rowsChecked: 2, rowsValid: 1, rowsFailed: 1, hasErrorFile: true, issues: [{ row: 3, field: "email", fieldLabel: "E-mail", code: "email", message: "Enter a valid e-mail." }] }),
+      }),
+    });
+    await open();
+    await choose();
+    expect((document.querySelector('[data-testid="import-mapping"]')!.closest("details") as HTMLDetailsElement).open).toBe(true);
+    await act(async () => {
+      (document.querySelector('[data-testid="import-check"]') as HTMLButtonElement).click();
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    // The focus moves once the result is on the screen.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    const report = document.querySelector<HTMLElement>('[data-testid="import-report"]')!;
+    const mapping = document.querySelector('[data-testid="import-mapping"]')!;
+    // The result comes before the mapping, and the mapping is folded so the result, its problems and the error file are in view.
+    expect(report.compareDocumentPosition(mapping) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect((mapping.closest("details") as HTMLDetailsElement).open).toBe(false);
+    for (const id of ["import-checked", "import-errors", "import-issues"]) expect(report.querySelector(`[data-testid="${id}"]`)).not.toBeNull();
+    expect(document.activeElement).toBe(report);
+    expect(report.getAttribute("aria-labelledby")).toBeTruthy();
+    const announce = document.querySelector('[data-testid="import-announce"]')!;
+    expect(announce.getAttribute("aria-live")).toBe("polite");
+    expect(announce.textContent).toContain(failedText);
+    expect(announce.textContent).toContain(nextText);
+    // Enter on the result imports nothing; the error file is the next stop of the keyboard.
+    const focusables = [...report.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']")];
+    expect(focusables[0]?.getAttribute("data-testid")).toBe("import-errors");
+    localStorage.removeItem("erp.language");
+  });
+
+  it("a check that finds nothing wrong says so at the top and leaves the focus on Import", async () => {
+    serve({ run: () => ({ status: 200, body: session({ status: "checked", dryRun: true, rowsChecked: 2, rowsValid: 2, rowsFailed: 0 }) }) });
+    await open();
+    await choose();
+    await act(async () => {
+      (document.querySelector('[data-testid="import-check"]') as HTMLButtonElement).click();
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    // The focus moves once the result is on the screen.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    expect(document.querySelector('[data-testid="import-checked"]')?.textContent).toContain("Every row can be imported.");
+    expect(document.activeElement).toBe(document.querySelector('[data-testid="import-run"]'));
+    expect(document.querySelector('[data-testid="import-announce"]')?.textContent).toContain("2 rows are valid");
+  });
+
+  it("an import refused for its rows shows the reason and the problems first and gives them the focus", async () => {
+    serve({
+      run: () => ({
+        status: 200,
+        body: session({ status: "failed", rowsChecked: 2, rowsValid: 1, rowsFailed: 1, hasErrorFile: true, failure: "Nothing was imported: 1 row has problems.", failureCode: "importRowsRejected", issues: [{ row: 3, field: "email", fieldLabel: "E-mail", code: "email", message: "Enter a valid e-mail." }] }),
+      }),
+    });
+    await open();
+    await choose();
+    await act(async () => {
+      button(/Import 2 rows/).click();
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    // The focus moves once the result is on the screen.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    const report = document.querySelector<HTMLElement>('[data-testid="import-report"]')!;
+    expect(report.querySelector('[data-testid="import-failed"]')?.textContent).toContain("Nothing was imported");
+    expect(document.activeElement).toBe(report);
+    expect((document.querySelector('[data-testid="import-mapping"]')!.closest("details") as HTMLDetailsElement).open).toBe(false);
+  });
+
   it("cannot run a file until the required fields are mapped", async () => {
     serve({ upload: () => ({ status: 201, body: session({ missingFields: ["Name"], columns: [{ index: 0, header: "Mail", field: null, source: null, sample: [] }] }) }) });
     await open();

@@ -83,6 +83,9 @@ internal static partial class ContactsValidation
         return validator;
     }
 
+    /// <summary>Whether <paramref name="value"/> is written the way a reference may be (<see cref="CodePattern"/>).</summary>
+    public static bool IsReference(string value) => CodeRegex().IsMatch(value);
+
     public static Validator Code(this Validator validator, string? code)
     {
         if (Clean(code) is { } value)

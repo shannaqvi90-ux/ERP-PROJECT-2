@@ -1,0 +1,40 @@
+verify-slot: slot 1 of 2 taken at 2026-12-09T11:07:39Z after waiting 0 s; time the run from here
+build start 11:07:43 load 1.65
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:17.64
+build end 11:08:04
+=== V25-real start 11:08:04
+listvolume|light|tests/Erp.Gates.Tests/Erp.Gates.Tests.csproj|Load!=Timing&FullyQualifiedName~G1ListVolumeTest5
+Test group listvolume (light, filter 'Load!=Timing&FullyQualifiedName~G1ListVolumeTest5') selects no test: a group that selects nothing would be written 'passed' without running anything.
+The test groups are not every test exactly once ('<' in no group, '>' in a group but not listed, or in more than one):
+57,58d56
+< Erp.Gates.Tests.G1.G1ListVolumeTests.Every_list_answers_each_tenant_from_its_own_rows_at_demo_volume
+< Erp.Gates.Tests.G1.G1ListVolumeTests.The_volume_check_catches_totals_taken_from_whole_table_figures_or_kept_for_big_lists
+check_test_groups exit 1
+=== STATIC-T25 (CRITIC_PLANT=T25) filter FullyQualifiedName~G1ProcessStateTests|FullyQualifiedName~G1OutsideProcessStateTests|FullyQualifiedName~G1TenantSourceTests|FullyQualifiedName~ReachableStateFingerprintTests start 11:08:49 load 3.88
+=== STATIC-T25 exit 1 end 11:09:01
+  Failed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [396 ms]
+Total tests: 7
+=== STATIC-T26 (CRITIC_PLANT=T26) filter FullyQualifiedName~G1ProcessStateTests|FullyQualifiedName~G1OutsideProcessStateTests|FullyQualifiedName~G1TenantSourceTests|FullyQualifiedName~ReachableStateFingerprintTests start 11:09:01 load 3.17
+=== STATIC-T26 exit 1 end 11:09:14
+  Failed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [408 ms]
+Total tests: 7
+=== G2-P26 (CRITIC_PLANT=P26) filter FullyQualifiedName~Erp.Gates.Tests.G2 start 11:09:14 load 2.91
+=== G2-P26 exit 1 end 11:15:09
+  Failed Erp.Gates.Tests.G2.AttachmentsWriteSetTests.Only_the_permission_that_changes_the_record_attaches_or_deletes_and_only_the_one_that_reads_it_lists_or_downloads [360 ms]
+  Failed Erp.Gates.Tests.G2.G2ClientOriginTests.Granting_exactly_one_permission_opens_exactly_its_endpoints_from_every_client_address [1 m 12 s]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it [1 m 12 s]
+Total tests: 112
+=== G1REST-T26 (CRITIC_PLANT=T26) filter FullyQualifiedName~Erp.Gates.Tests.G1&FullyQualifiedName!~G1HttpIsolation&FullyQualifiedName!~G1NonInterference&FullyQualifiedName!~G1ListVolume&Load!=Timing start 11:15:09 load 1.19
+=== G1REST-T26 exit 1 end 11:34:49
+  Failed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [440 ms]
+Total tests: 107
+=== SELFHTTP-G26 (CRITIC_PLANT=G26) filter Process=self-http start 11:34:49 load 0.01
+=== SELFHTTP-G26 exit 1 end 11:51:38
+  Failed Erp.Gates.Tests.SelfTests.GateSelfTests.The_HTTP_attack_catches_planted_header_route_and_body_leaks [16 m 28 s]
+Total tests: 1
+all done 11:51:38

@@ -1,11 +1,13 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type ComponentType, type MouseEvent } from "react";
 import { requestLeave } from "./forms/leave";
 
-/** A screen a module contributes. `permission` hides it from users who lack it. */
+/** A screen a module contributes. `permission` hides it from users who lack it; `module` names the switchable module it belongs
+ * to, so the screen's address answers as an unknown page in a workspace that has the module off (p17). */
 export type RouteDef = {
   path: string;
   titleKey: string;
   permission?: string;
+  module?: string;
   component: ComponentType;
 };
 

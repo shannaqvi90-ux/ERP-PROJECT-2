@@ -1,0 +1,14 @@
+15:24:57 url http://localhost:21450/importexport/exports native selects 1 command bar 0
+15:24:57 rows before []
+shot x-en-exports-screen
+15:24:58 row: 09/12/2026, 7:24 PM Waiting 
+15:25:00 row: 09/12/2026, 7:24 PM Being written 0% written · Writing audit.entries (1 of 29). 
+shot x-en-export-progress
+15:25:17 row: 09/12/2026, 7:24 PM Being written 1% written · Writing contacts.contacts (2 of 29). 
+15:25:21 row: 09/12/2026, 7:24 PM Being written 3% written · Writing currency.currencies (3 of 29). 
+15:25:23 row: 09/12/2026, 7:24 PM Being written 6% written · Writing customfields.definitions (5 of 29). 
+15:25:25 row: 09/12/2026, 7:24 PM Being written 27% written · Writing jobs.jobs (17 of 29). 
+15:25:27 row: 09/12/2026, 7:24 PM Ready 71 files, 73 MB, CSV 16/12/2026, 7:25 PM Download
+shot x-en-export-ready
+15:25:28 downloaded workspace-export-20261209-1524.zip 76307294 bytes -> /home/shan/critic/p14-r8-tools/export-en-csv.zip
+15:25:28 5xx/pageerrors: []

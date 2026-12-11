@@ -1,0 +1,10 @@
+# g1-sign-in-trace-a-sees-b 2026-12-09T19:55:15.432Z
+A admin signs in: 200
+A already holds a user with that e-mail: 01a25c5d-fddf-73e6-aca3-e6a978a3dc64
+B admin signed in to workspace: gulfsteel user agent: VictimBrowser/9.9 (gulfsteel-ceo-laptop-1796846115432)
+B's own history, newest: {"id":"01a25c5f-dd82-745d-b7f5-cf6a7aac3211","occurredAt":"2026-12-09T19:55:16.225049+00:00","outcome":"succeeded","ipAddress":"172.21.0.1","userAgent":"VictimBrowser/9.9 (gulfsteel-ceo-laptop-1796846115432)","sessionActive":true,"method":"password","addressKind":"gateway","device":"pwbKo2"}
+A's history rows before: 1 after: 2
+A's history row carrying B's browser: {"id":"74f61373-60e6-49c1-a585-fa5aa6338513","occurredAt":"2026-12-09T19:55:16.216493+00:00","outcome":"failed","ipAddress":"172.21.0.1","userAgent":"VictimBrowser/9.9 (gulfsteel-ceo-laptop-1796846115432)","sessionActive":false,"method":"password","addressKind":"gateway","device":null}
+LEAK: true
+UA not shown as text on screen
+screen shows B's browser: 0

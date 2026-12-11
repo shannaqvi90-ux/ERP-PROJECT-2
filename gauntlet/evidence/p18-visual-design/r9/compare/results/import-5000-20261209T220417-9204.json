@@ -1,0 +1,474 @@
+{
+  "schema": 1,
+  "run_id": "import-5000-20261209T220417-9204",
+  "instrument": 12,
+  "task": "import-5000",
+  "task_title": "Import 5,000 rows",
+  "product": "odoo",
+  "status": "verified",
+  "goal": "Import the 5,000 contacts in contacts-import-5000.csv (columns Name, Email, Phone, Street, City, Country) into the contact list.",
+  "done_when": "The product reports the import finished; the back end holds the 5,000 new contacts.",
+  "started_at": "2026-12-09T22:04:17.284Z",
+  "finished_at": "2026-12-09T22:05:42.778Z",
+  "environment": {
+    "base_url": "http://localhost:8069",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": 100000,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 7,
+    "keystrokes": 0,
+    "clicks": 6,
+    "scrolls": 0,
+    "field_entries": 0,
+    "key_chords": 0,
+    "file_picks": 1,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 10.169,
+    "system_wait_seconds": 9.18,
+    "human_seconds": 17.4,
+    "human_plus_wait_seconds": 26.58,
+    "klm_operator_counts": {
+      "K": 0,
+      "P": 7,
+      "B": 16,
+      "H": 0,
+      "M": 6
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "apps menu",
+      "keystrokes": 0,
+      "at": 0.022,
+      "took": 0.037,
+      "began": 0.001,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Contacts app",
+      "keystrokes": 0,
+      "at": 0.104,
+      "took": 0.035,
+      "began": 0.06,
+      "screen": "/odoo/discuss",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "click",
+      "label": "actions menu",
+      "keystrokes": 0,
+      "at": 0.585,
+      "took": 0.097,
+      "began": 0.537,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "Import",
+      "keystrokes": 0,
+      "at": 0.737,
+      "took": 0.103,
+      "began": 0.683,
+      "screen": "/odoo/contacts",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "open file dialog: contacts-import-5000.csv",
+      "keystrokes": 0,
+      "at": 0.953,
+      "took": 0.036,
+      "began": 0.912,
+      "screen": "/odoo/contacts/import",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "file-pick",
+      "label": "contacts-import-5000.csv",
+      "keystrokes": 0,
+      "at": 0.988,
+      "took": 0.012,
+      "file": "contacts-import-5000.csv",
+      "screen": "/odoo/contacts/import",
+      "chain": true
+    },
+    {
+      "n": 7,
+      "kind": "click",
+      "label": "Import",
+      "keystrokes": 0,
+      "at": 1.47,
+      "took": 0.09,
+      "began": 1.429,
+      "screen": "/odoo/contacts/import",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "Contacts loaded",
+      "at": 0.14,
+      "seconds": 0.39
+    },
+    {
+      "label": "contact list",
+      "at": 0.531,
+      "seconds": 0.005
+    },
+    {
+      "label": "import screen",
+      "at": 0.841,
+      "seconds": 0.07
+    },
+    {
+      "label": "column mapping preview",
+      "at": 1.001,
+      "seconds": 0.111
+    },
+    {
+      "label": "import finished, imported records listed",
+      "at": 1.562,
+      "seconds": 8.604
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "3b756962355636de.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p18-visual-design/r9/compare/blind/shots/3b756962355636de.jpg"
+    },
+    {
+      "moment": "columns matched",
+      "file": "ace9ad8474ed9655.jpg",
+      "at": 1.113,
+      "path": "../../evidence-staging/p18-visual-design/r9/compare/blind/shots/ace9ad8474ed9655.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "21dc5b7d7e4aac94.jpg",
+      "at": 10.169,
+      "path": "../../evidence-staging/p18-visual-design/r9/compare/blind/shots/21dc5b7d7e4aac94.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "imported": 5000,
+      "added": 5000,
+      "first_and_last_found": 2
+    }
+  },
+  "path_notes": "Apps menu > Contacts > actions menu (⋮) > Import > Upload (choose the file) > Import. Odoo maps the plain column headers (Name, Email, Phone, Street, City, Country) to contact fields by itself.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/odoo/import-5000.mjs",
+    "sha256": "90c0c2ae2f525cb832579136dd917b4cf46fb723ce22ef546095e62756d33079"
+  },
+  "task_notes": "The file is generated by data/generate.mjs: plain headers, as a user would bring from another system. Clean-up deletes the imported rows.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/odoo/discuss",
+    "query": "",
+    "fragment": "",
+    "fields": 1,
+    "filled": [],
+    "focused": null,
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 4,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.085,
+      "verified": true
+    },
+    {
+      "requests": 4,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.073,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 2,
+  "requests_in_flight_at_clock": {
+    "count": 49,
+    "first": [
+      "GET /web/image/res.partner/544179/avatar_128 (image)",
+      "GET /web/image/res.partner/545250/avatar_128 (image)",
+      "GET /web/image/res.partner/542039/avatar_128 (image)",
+      "GET /web/image/res.partner/542752/avatar_128 (image)",
+      "GET /web/image/res.partner/544808/avatar_128 (image)",
+      "GET /web/image/res.partner/541611/avatar_128 (image)",
+      "GET /web/image/res.partner/541719/avatar_128 (image)",
+      "GET /web/image/res.partner/545449/avatar_128 (image)",
+      "GET /web/image/res.partner/545275/avatar_128 (image)",
+      "GET /web/image/res.partner/543106/avatar_128 (image)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "be64fcba0e17387f",
+    "elements": 2191
+  },
+  "screen_after_verify": {
+    "sha256": "be64fcba0e17387f",
+    "elements": 2191,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 3,
+    "requests": 4,
+    "longest_pause_seconds": 0.002,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.079
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 3,
+    "reads_after": 3,
+    "read_both_times": 3,
+    "read_before": [
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count"
+    ],
+    "read_after": [
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count"
+    ],
+    "changed": [
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count",
+      "POST /web/dataset/call_kw/res.partner/search_count"
+    ],
+    "changed_parts": {
+      "POST /web/dataset/call_kw/res.partner/search_count": [
+        "result"
+      ]
+    },
+    "end_state": [
+      "POST /web/dataset/call_kw/res.partner/search_count [result]"
+    ],
+    "end_state_changed": {
+      "POST /web/dataset/call_kw/res.partner/search_count": [
+        "result"
+      ]
+    },
+    "writes_sent": [
+      "POST /web/dataset/call_kw/res.partner/get_import_templates",
+      "POST /web/dataset/call_kw/base_import.import/create",
+      "POST /web/dataset/call_kw/res.lang/get_installed",
+      "POST /base_import/set_file",
+      "POST /web/dataset/call_kw/base_import.import/parse_preview",
+      "POST /web/dataset/call_kw/base_import.import/execute_import",
+      "POST /web/dataset/call_kw/base_import.import/execute_import",
+      "POST /web/dataset/call_kw/base_import.import/execute_import"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /web/dataset/call_kw/res.partner/get_import_templates",
+        "at": 0.8160957270000363,
+        "by_step": 4,
+        "browser_record": {
+          "caused": true,
+          "by_step": 4,
+          "chain_seconds": 0.013,
+          "chain": [
+            "input of step 4"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/base_import.import/create",
+        "at": 0.8162282630000264,
+        "by_step": 4,
+        "browser_record": {
+          "caused": true,
+          "by_step": 4,
+          "chain_seconds": 0.013,
+          "chain": [
+            "input of step 4"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/res.lang/get_installed",
+        "at": 0.8162434830000856,
+        "by_step": 4,
+        "browser_record": {
+          "caused": true,
+          "by_step": 4,
+          "chain_seconds": 0.014,
+          "chain": [
+            "input of step 4"
+          ]
+        }
+      },
+      {
+        "write": "POST /base_import/set_file",
+        "at": 1.0000296810000437,
+        "by_step": 6,
+        "browser_record": {
+          "caused": true,
+          "by_step": 6,
+          "chain_seconds": 0.003,
+          "chain": [
+            "a DevTools command of step 6"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/base_import.import/parse_preview",
+        "at": 1.0455201499999967,
+        "by_step": 6,
+        "browser_record": {
+          "caused": true,
+          "by_step": 6,
+          "chain_seconds": 0.036,
+          "chain": [
+            "a DevTools command of step 6",
+            "the answer to POST /base_import/set_file after 0.032 s",
+            "a task the page's own task posted"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/base_import.import/execute_import",
+        "at": 1.5522947980000172,
+        "by_step": 7,
+        "browser_record": {
+          "caused": true,
+          "by_step": 7,
+          "chain_seconds": 0.002,
+          "chain": [
+            "input of step 7"
+          ]
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/base_import.import/execute_import",
+        "at": 5.422849739999976,
+        "continues": "POST /web/dataset/call_kw/base_import.import/execute_import",
+        "not_caused": "the browser's record shows it waited 3.863 s for the answer to POST /web/dataset/call_kw/base_import.import/execute_import: a delay longer than 2 s links nothing (the page held the write back)",
+        "browser_record": {
+          "caused": false,
+          "why": "it waited 3.863 s for the answer to POST /web/dataset/call_kw/base_import.import/execute_import: a delay longer than 2 s links nothing (the page held the write back)",
+          "chain": []
+        }
+      },
+      {
+        "write": "POST /web/dataset/call_kw/base_import.import/execute_import",
+        "at": 8.394945785999997,
+        "continues": "POST /web/dataset/call_kw/base_import.import/execute_import",
+        "not_caused": "6.835 s after step 7 ended",
+        "browser_record": {
+          "caused": false,
+          "why": "it waited 2.984 s for the answer to POST /web/dataset/call_kw/base_import.import/execute_import: a delay longer than 2 s links nothing (the page held the write back)",
+          "chain": []
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 145,
+    "not_caused": 80,
+    "enforced": false,
+    "not_caused_first": [
+      {
+        "at": 0.151,
+        "event": "ParseHTML",
+        "why": "the document /odoo/discuss, whose navigation started before the record began (or was not the page's)",
+        "chain": []
+      },
+      {
+        "at": 0.555,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/171959/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.558,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/149073/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.56,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/113478/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.562,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/134985/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.564,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/96687/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.566,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/101218/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      },
+      {
+        "at": 0.576,
+        "event": "StyleRecalcInvalidationTracking",
+        "why": "it followed the answer to GET /web/image/res.partner/101687/avatar_128, which no step caused: a task of no traceable origin while another thread of the page's script ran (SharedWorker thread; a worker, another frame or window): it could have sent it",
+        "chain": []
+      }
+    ],
+    "last_caused": {
+      "at": 10.163,
+      "by_step": 7,
+      "chain": [
+        "an animation frame",
+        "an animation frame",
+        "an animation frame",
+        "an animation frame"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

@@ -13,15 +13,15 @@
     "rules.nugetPackagesChecked": 64,
     "rules.npmPackagesChecked": 111,
     "rules.serverStrings": 235,
-    "rules.webStrings": 1955,
+    "rules.webStrings": 1958,
     "rules.auditedTables": 28,
     "rules.openApiOperations": 144,
     "rules.menuEntriesChecked": 16,
     "rules.listsChecked": 12,
     "rules.npmLockfilesChecked": 3,
     "suite.dotnetTests": 1336,
-    "suite.webUnitTests": 864,
-    "suite.e2eTests": 208,
+    "suite.webUnitTests": 887,
+    "suite.e2eTests": 220,
     "g1.victimValues": 190,
     "g1.parameterAttacks": 65000,
     "g1.bodyValueAttacks": 20000,
@@ -277,6 +277,6 @@
     "rules.auditExemptTables": 2,
     "g1.leakproofChanges": 1,
     "verify.quietSeconds": 3600,
-    "verify.cpuSeconds": 31300
+    "verify.cpuSeconds": 33400
   }
 }

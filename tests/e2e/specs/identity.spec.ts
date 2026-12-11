@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { freshStart, signIn, users } from "./demo";
+import { freshStart, paceSignIn, signIn, users } from "./demo";
 
 const unique = () => Math.random().toString(36).slice(2, 8);
 
@@ -145,6 +145,8 @@ test.describe("users, roles and permissions", () => {
     await freshStart(other, "en");
     await signIn(other, email, "Keeper-Pass-2026");
     await other.locator('nav a[href="/identity/roles"]').first().click();
+    // Found by its name: the list draws the rows in view, and both workers' roles are listed (round 27).
+    await other.locator('main input[type="search"]').fill(`Viewers ${tag}`);
     await other.locator("table tbody tr", { hasText: `Viewers ${tag}` }).click();
     await expect(other.getByRole("button", { name: "Save" })).toBeVisible();
     await expect(other.getByRole("button", { name: "Copy role" })).toBeVisible();
@@ -153,6 +155,7 @@ test.describe("users, roles and permissions", () => {
     expect((await other.request.delete(`/api/identity/roles/${plain.id}`, { headers })).status()).toBe(403);
 
     await other.keyboard.press("Escape");
+    await other.locator('main input[type="search"]').fill(`Password desk ${tag}`);
     await other.locator("table tbody tr", { hasText: `Password desk ${tag}` }).click();
     await expect(other.getByText("only someone who holds all of them can change, copy or delete it")).toBeVisible();
     await expect(other.getByRole("button", { name: "Save" })).toHaveCount(0);
@@ -329,5 +332,42 @@ test.describe("users, roles and permissions", () => {
     await expect(page.getByRole("button", { name: "حفظ" })).toHaveCount(0);
     await expect(page.getByRole("checkbox", { name: "عرض المستخدمين" })).toBeChecked();
     await expect(page.getByRole("checkbox", { name: "عرض المستخدمين" })).toBeDisabled();
+  });
+  test("an Arabic-speaking person's first sign-in on an English browser chooses the new password in Arabic, right to left", async ({ page, browser }) => {
+    // Critic p00 round 26: the owner of a new workspace, made with Arabic, met the step that
+    // finishes the first sign-in in English, left to right.
+    const tag = unique();
+    const email = `e2e.ar.${tag}@alnoor.example`;
+    await freshStart(page, "en");
+    await signIn(page, users.admin);
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    const response = await page.request.post("/api/identity/users", {
+      headers: { "X-Erp-Request": "1" },
+      data: { email, displayName: `Arabic ${tag}`, displayNameAr: `مالك ${tag}`, language: "ar", roleIds: [] },
+    });
+    expect(response.status()).toBe(201);
+    const { setupCode } = (await response.json()) as { setupCode: string };
+
+    const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, locale: "en-US" });
+    const owner = await context.newPage();
+    await owner.goto(`/?email=${encodeURIComponent(email)}`);
+    await expect(owner.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(owner.locator('input[name="password"]')).toBeFocused();
+    await paceSignIn(owner);
+    await owner.keyboard.type(setupCode);
+    await owner.keyboard.press("Enter");
+    await expect(owner.locator('input[name="newPassword"]')).toBeFocused();
+    await expect(owner.locator("html")).toHaveAttribute("lang", "ar");
+    await expect(owner.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(owner.getByText("اختر كلمة مرور جديدة لإكمال تسجيل الدخول.")).toBeVisible();
+    await expect(owner.getByLabel("كلمة المرور الجديدة", { exact: true })).toBeVisible();
+    await expect(owner.getByText("Choose a new password", { exact: false })).toHaveCount(0);
+    await owner.keyboard.type("Owner-Own-Pass-2026");
+    await owner.keyboard.press("Tab");
+    await owner.keyboard.type("Owner-Own-Pass-2026");
+    await owner.keyboard.press("Enter");
+    await expect(owner.getByRole("button", { name: "تسجيل الخروج" })).toBeVisible();
+    await expect(owner.locator("html")).toHaveAttribute("dir", "rtl");
+    await context.close();
   });
 });

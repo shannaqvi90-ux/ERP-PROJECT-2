@@ -22,10 +22,11 @@ internal sealed class IdentityCompanyRoleSeeder(IdentityDbContext db, ModuleCata
         {
             return;
         }
-        var accountant = await db.Users.Where(u => u.EmailNormalized == $"accountant@{context.Tenant.EmailDomain}".ToLowerInvariant())
-            .Select(u => (Guid?)u.Id).SingleOrDefaultAsync(cancellationToken);
+        // Every set of the named people's accountant (one set per end-to-end worker on the verify stack, SeedPlan.WorkerUsers).
+        var emails = context.Plan.PeopleSets.Select(set => $"{SeedPlan.PersonLocal("accountant", set)}@{context.Tenant.EmailDomain}".ToLowerInvariant()).ToList();
+        var accountants = await db.Users.Where(u => emails.Contains(u.EmailNormalized)).OrderBy(u => u.EmailNormalized).Select(u => u.Id).ToListAsync(cancellationToken);
         var inOrder = (await companies.ListAsync(cancellationToken)).OrderBy(c => c.Id).Take(2).ToList();
-        if (accountant is not { } user || inOrder.Count == 0)
+        if (accountants.Count == 0 || inOrder.Count == 0)
         {
             return;
         }
@@ -40,11 +41,14 @@ internal sealed class IdentityCompanyRoleSeeder(IdentityDbContext db, ModuleCata
                 .Where(p => p != "tenancy.companies.create").Order(StringComparer.Ordinal).ToList(),
         };
         db.Roles.Add(manager);
-        db.UserCompanyRoles.Add(new UserCompanyRole { UserId = user, RoleId = manager.Id, CompanyId = inOrder[0].Id });
         var readOnly = await db.Roles.Where(r => r.NameEn == context.Mark("Read-only")).Select(r => (Guid?)r.Id).SingleOrDefaultAsync(cancellationToken);
-        if (readOnly is { } reader && inOrder.Count > 1)
+        foreach (var user in accountants)
         {
-            db.UserCompanyRoles.Add(new UserCompanyRole { UserId = user, RoleId = reader, CompanyId = inOrder[1].Id });
+            db.UserCompanyRoles.Add(new UserCompanyRole { UserId = user, RoleId = manager.Id, CompanyId = inOrder[0].Id });
+            if (readOnly is { } reader && inOrder.Count > 1)
+            {
+                db.UserCompanyRoles.Add(new UserCompanyRole { UserId = user, RoleId = reader, CompanyId = inOrder[1].Id });
+            }
         }
         await db.SaveChangesAsync(cancellationToken);
     }

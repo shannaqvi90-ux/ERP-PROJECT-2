@@ -26,7 +26,9 @@ internal static partial class PlatformCommand
         "platform list | platform show --code <code> | platform set-plan --code <code> --plan <plan> | platform module-on|module-off --code <code> --module <module> | " +
         "platform suspend|reactivate --code <code> | platform close --code <code> [--retention-days <days>] | platform licence-apply --code <code> --file <file> | " +
         "platform licence-sign --key <private.pem> --holder <code> --id <id> --modules <a,b> --valid-until <yyyy-mm-dd> --grace-days <n> [--max-users <n>] [--max-storage-bytes <n>] [--out <file>] | " +
-        "platform licence-test-key --out <folder>   (each change takes [--operator <name>])",
+        "platform licence-test-key --out <folder> | platform purge-due [--code <code>] | platform console | " +
+        "platform operator-add --email <e-mail> --name <name> [--language en|ar] [--manage] [--if-missing] | platform operator-disable|operator-password --email <e-mail> | platform operator-list   " +
+        "(each change takes [--operator <name>])",
         RunAsync);
 
     private static async Task<int> RunAsync(IServiceProvider services, IReadOnlyList<string> args, CancellationToken cancellationToken)
@@ -51,6 +53,12 @@ internal static partial class PlatformCommand
                     return "licence applied.";
                 }, cancellationToken),
                 "licence-sign" => await SignAsync(options, cancellationToken),
+                "purge-due" => await PurgeDueAsync(services, options, cancellationToken),
+                "console" => await ConsoleAsync(services, cancellationToken),
+                "operator-add" => await Operators.OperatorAccounts.AddAsync(services, options, Operator(options), cancellationToken),
+                "operator-disable" => await Operators.OperatorAccounts.DisableAsync(services, Required(options, "email"), Operator(options), cancellationToken),
+                "operator-password" => await Operators.OperatorAccounts.NewPasswordAsync(services, Required(options, "email"), Operator(options), cancellationToken),
+                "operator-list" => await Operators.OperatorAccounts.ListAsync(services, cancellationToken),
                 "licence-test-key" => await TestKeyAsync(options, cancellationToken),
                 _ => Usage(),
             };
@@ -60,6 +68,64 @@ internal static partial class PlatformCommand
             await Console.Error.WriteLineAsync($"platform {verb}: {error.Message}");
             return 2;
         }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            // A file the operator named that this process cannot read or write (./erp runs the command in a container that sees
+            // only the folder ./erp was started in): a plain message, never a stack trace.
+            await Console.Error.WriteLineAsync($"platform {verb}: {error.Message} (./erp platform reads and writes files only inside the folder it is started in; give a path there.)");
+            return 2;
+        }
+    }
+
+    /// <summary>Runs the operator console (the compose service <c>operator</c>) until the process is stopped.</summary>
+    private static async Task<int> ConsoleAsync(IServiceProvider services, CancellationToken cancellationToken)
+    {
+        await using var app = Operators.OperatorConsoleHost.Build(services);
+        await app.StartAsync(cancellationToken);
+        Console.WriteLine("Operator console started.");
+        await Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.WaitForShutdownAsync(app, cancellationToken);
+        return 0;
+    }
+
+    /// <summary>Deletes every closed workspace whose retention period has ended (or the one named), with a deletion record each.</summary>
+    private static async Task<int> PurgeDueAsync(IServiceProvider services, IReadOnlyDictionary<string, string> options, CancellationToken cancellationToken)
+    {
+        var operatorName = Operator(options);
+        var purge = services.GetRequiredService<Operators.WorkspacePurge>();
+        var strings = services.GetRequiredService<StringCatalog>();
+        var modules = services.GetRequiredService<ModuleCatalog>();
+        IReadOnlyList<(Guid Id, string Code)> targets;
+        if (options.TryGetValue("code", out var given))
+        {
+            var code = given.Trim().ToLowerInvariant();
+            var id = await FindAsync(services, code, cancellationToken) ?? throw new CommandException($"no workspace with code '{code}'.");
+            targets = [(id, code)];
+        }
+        else
+        {
+            targets = [.. (await purge.DueAsync(cancellationToken)).Select(d => (d.Id, d.Code))];
+            if (targets.Count == 0)
+            {
+                Console.WriteLine("No closed workspace has reached the end of its retention period.");
+                return 0;
+            }
+        }
+        var failed = 0;
+        foreach (var (id, code) in targets)
+        {
+            try
+            {
+                var result = await purge.PurgeAsync(id, operatorName, cancellationToken);
+                Console.WriteLine($"Workspace '{code}' deleted: {result.Rows} rows in {result.Tables} tables, {result.Files} files ({PlatformMessages.Bytes(result.FileBytes)}). Deletion record {result.DeletionId} (it holds no workspace data).");
+            }
+            catch (PlatformException refusal)
+            {
+                failed++;
+                await Console.Error.WriteLineAsync($"platform purge-due '{code}': {PlatformMessages.Format(strings, modules, refusal.Code, refusal.Args, Languages.English)}");
+                await Console.Error.WriteLineAsync($"platform purge-due '{code}': {PlatformMessages.Format(strings, modules, refusal.Code, refusal.Args, Languages.Arabic)}");
+            }
+        }
+        return failed == 0 ? 0 : 1;
     }
 
     private static int Usage()
@@ -94,39 +160,17 @@ internal static partial class PlatformCommand
         catch (PlatformException refusal)
         {
             var strings = services.GetRequiredService<StringCatalog>();
-            await Console.Error.WriteLineAsync($"platform {action}: {strings.Get("problem.platform." + refusal.Code, Languages.English, refusal.Args)}");
-            await Console.Error.WriteLineAsync($"platform {action}: {strings.Get("problem.platform." + refusal.Code, Languages.Arabic, refusal.Args)}");
+            var modules = services.GetRequiredService<ModuleCatalog>();
+            await Console.Error.WriteLineAsync($"platform {action}: {PlatformMessages.Format(strings, modules, refusal.Code, refusal.Args, Languages.English)}");
+            await Console.Error.WriteLineAsync($"platform {action}: {PlatformMessages.Format(strings, modules, refusal.Code, refusal.Args, Languages.Arabic)}");
             return 1;
         }
     }
 
     /// <summary>Runs <paramref name="work"/> as system work bound to one workspace (row-level security and the audit trail apply);
     /// committed when <paramref name="commit"/>, else only read.</summary>
-    private static async Task<T> InTenantAsync<T>(IServiceProvider services, Guid tenantId, string correlation, bool commit, Func<IServiceProvider, Task<T>> work, CancellationToken cancellationToken)
-    {
-        await using var scope = services.CreateAsyncScope();
-        var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
-        session.CorrelationId = correlation;
-        await session.BeginAsync(tenantId, null, "system", cancellationToken);
-        try
-        {
-            var result = await work(scope.ServiceProvider);
-            if (commit)
-            {
-                await session.CommitAsync(cancellationToken);
-            }
-            else
-            {
-                await session.RollbackAsync(CancellationToken.None);
-            }
-            return result;
-        }
-        catch
-        {
-            await session.RollbackAsync(CancellationToken.None);
-            throw;
-        }
-    }
+    private static Task<T> InTenantAsync<T>(IServiceProvider services, Guid tenantId, string correlation, bool commit, Func<IServiceProvider, Task<T>> work, CancellationToken cancellationToken) =>
+        Operators.OperatorWork.InWorkspaceAsync(services, tenantId, correlation, commit, work, cancellationToken);
 
     private static async Task<string> ShowAsync(PlanService plans, CancellationToken cancellationToken)
     {

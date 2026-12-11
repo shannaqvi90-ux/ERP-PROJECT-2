@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="af653556-4cab-4a8e-bb2c-0e3bf098c090" name="@shan 2026-12-09 21:15:22" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T21:15:22.9333151+04:00" queuing="2026-12-09T21:15:22.9333152+04:00" start="2026-12-09T21:15:08.3378334+04:00" finish="2026-12-09T21:18:55.4572225+04:00" />
+  <TestSettings name="default" id="70ad4493-fdff-48cf-8f73-ff6573a8414e">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_21_15_22" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a7165ee8-bc3a-48f5-9076-230c420c9baf" testId="8e2c513a-9e6f-dbdd-26a0-cf8d5152022c" testName="Erp.Gates.Tests.G2.G2PermissionTests.Users_cannot_escalate_their_own_privileges" computerName="shan" duration="00:00:00.3659199" startTime="2026-12-09T21:15:22.5941052+04:00" endTime="2026-12-09T21:15:22.9600764+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7165ee8-bc3a-48f5-9076-230c420c9baf" />
+    <UnitTestResult executionId="c39db002-71cf-427f-967f-a42b24a8d0a2" testId="a9976643-e927-4671-7958-91d6425f6e09" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers" computerName="shan" duration="00:00:00.0074799" startTime="2026-12-09T21:16:59.8398378+04:00" endTime="2026-12-09T21:16:59.8473775+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c39db002-71cf-427f-967f-a42b24a8d0a2" />
+    <UnitTestResult executionId="a1749a55-6d98-4b22-ae6b-455441e2cbe7" testId="4ef63d84-d69d-4313-c524-29d9eb867d12" testName="Erp.Gates.Tests.G2.G2PermissionTests.Anonymous_callers_get_401_from_every_permissioned_endpoint" computerName="shan" duration="00:00:00.5957525" startTime="2026-12-09T21:15:21.4536230+04:00" endTime="2026-12-09T21:15:22.0499948+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a1749a55-6d98-4b22-ae6b-455441e2cbe7" />
+    <UnitTestResult executionId="70c2aa2b-2c55-4c64-8d7f-997849588b9a" testId="82ad0f87-6780-2c2e-84d0-e07aa7334d3f" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission" computerName="shan" duration="00:00:00.0096846" startTime="2026-12-09T21:16:51.1910921+04:00" endTime="2026-12-09T21:16:51.2008474+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70c2aa2b-2c55-4c64-8d7f-997849588b9a" />
+    <UnitTestResult executionId="946355cc-f5ef-4c00-9ce6-4c1709ef3070" testId="26eac1f9-228b-e480-7145-ecc825694739" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;user&quot;)" computerName="shan" duration="00:00:13.7376888" startTime="2026-12-09T21:15:46.0297716+04:00" endTime="2026-12-09T21:15:59.7665420+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="946355cc-f5ef-4c00-9ce6-4c1709ef3070" />
+    <UnitTestResult executionId="8fb414ef-2231-45a8-9834-d008000fd811" testId="531d7f56-67c8-35ba-b278-4fa9dcfac296" testName="Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file" computerName="shan" duration="00:00:00.1406443" startTime="2026-12-09T21:15:25.2983058+04:00" endTime="2026-12-09T21:15:25.4393005+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fb414ef-2231-45a8-9834-d008000fd811">
+      <Output>
+        <ErrorInfo>
+          <Message>contacts.contacts.read: running got 200</Message>
+          <StackTrace>   at Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs:line 145
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="78df9133-694c-43e9-98b0-da7c778856bd" testId="9f225512-76bc-1f0d-b946-6cdf75bfdbf0" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used" computerName="shan" duration="00:00:00.0032924" startTime="2026-12-09T21:15:21.4499836+04:00" endTime="2026-12-09T21:15:21.4533701+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78df9133-694c-43e9-98b0-da7c778856bd" />
+    <UnitTestResult executionId="d916c16f-88d3-4b7b-a528-b8493fcb620a" testId="4025d452-3eba-4ba5-4e75-44008615daad" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous" computerName="shan" duration="00:00:00.0021320" startTime="2026-12-09T21:15:33.4906726+04:00" endTime="2026-12-09T21:15:33.4928324+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d916c16f-88d3-4b7b-a528-b8493fcb620a" />
+    <UnitTestResult executionId="47e14ffe-bd8c-43b3-9677-ace6a519c909" testId="e4817d3f-979e-4725-a5a3-8654efc60243" testName="Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission" computerName="shan" duration="00:00:00.0031020" startTime="2026-12-09T21:15:33.4871566+04:00" endTime="2026-12-09T21:15:33.4903990+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47e14ffe-bd8c-43b3-9677-ace6a519c909">
+      <Output>
+        <ErrorInfo>
+          <Message>POST /api/importexport/contacts.contacts/imports/{id:guid}/run changes data but declares the read permission contacts.contacts.read: declare the permission for the change (for example .update), mark it .ReadOnlyOperation() if it only reads, or review it in tests/Gates/read-permission-writes.txt</Message>
+          <StackTrace>   at Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs:line 267
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0f97b7a0-db95-4c83-a941-c70f8d3ccb05" testId="b895fd98-3a42-866c-4a8e-eb39620ad620" testName="Erp.Gates.Tests.G2.G2PermissionTests.Creating_a_user_cannot_grant_more_than_the_caller_holds" computerName="shan" duration="00:00:00.2377713" startTime="2026-12-09T21:18:54.8864098+04:00" endTime="2026-12-09T21:18:55.1242298+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f97b7a0-db95-4c83-a941-c70f8d3ccb05" />
+    <UnitTestResult executionId="fe99c299-b6b7-49c5-bac1-b2f88b345705" testId="6bd2773f-f7da-cd6f-dd1b-515c4a2a861b" testName="Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_download_changes_only_the_count_the_moment_and_the_person_on_the_export_and_only_its_permission_downloads" computerName="shan" duration="00:00:00.9173642" startTime="2026-12-09T21:15:24.3803487+04:00" endTime="2026-12-09T21:15:25.2977866+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe99c299-b6b7-49c5-bac1-b2f88b345705" />
+    <UnitTestResult executionId="b4da31aa-bd1b-4010-bcdf-7083f3cad5f6" testId="35861536-1a2f-a224-f840-be72ad6bf7c5" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;session&quot;)" computerName="shan" duration="00:00:12.5357609" startTime="2026-12-09T21:15:33.4935179+04:00" endTime="2026-12-09T21:15:46.0293401+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4da31aa-bd1b-4010-bcdf-7083f3cad5f6" />
+    <UnitTestResult executionId="055cdee8-5a7b-4eb3-9efd-e095daf11314" testId="ea8d0c7a-466a-50da-623f-efbafcf03b53" testName="Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made" computerName="shan" duration="00:00:28.3297811" startTime="2026-12-09T21:16:22.8612125+04:00" endTime="2026-12-09T21:16:51.1900522+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="055cdee8-5a7b-4eb3-9efd-e095daf11314">
+      <Output>
+        <StdOut>10696 requests named the caller's own ids (33 ids) at 295 endpoints</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="764f0914-62ed-48de-af9d-1d297134105d" testId="6cbccec4-8c36-8765-bbc7-fbefea26432b" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_permissioned_endpoint_is_enforced_by_a_policy_requiring_its_permission" computerName="shan" duration="00:00:00.0012216" startTime="2026-12-09T21:15:22.5925940+04:00" endTime="2026-12-09T21:15:22.5938656+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="764f0914-62ed-48de-af9d-1d297134105d" />
+    <UnitTestResult executionId="fafa2b1a-2e70-4ea3-8345-3ea985f891d3" testId="e2870268-b273-ddbf-339c-7d17c455016e" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line" computerName="shan" duration="00:00:00.0100305" startTime="2026-12-09T21:16:59.8544406+04:00" endTime="2026-12-09T21:16:59.8645173+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fafa2b1a-2e70-4ea3-8345-3ea985f891d3" />
+    <UnitTestResult executionId="2a0174f4-1346-49df-ab98-cf1e0549f9c1" testId="04a150d2-d80a-39bb-7084-e0dfe7950b3e" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_whose_permission_is_not_in_the_catalogue" computerName="shan" duration="00:00:00.0062205" startTime="2026-12-09T21:16:59.8647612+04:00" endTime="2026-12-09T21:16:59.8710337+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a0174f4-1346-49df-ab98-cf1e0549f9c1" />
+    <UnitTestResult executionId="94553326-a34f-4875-a0ad-bf16ec4c6275" testId="0d68a64f-6b77-8d22-bc2c-449bf981a71d" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permission_declared_as_metadata_that_no_policy_enforces" computerName="shan" duration="00:00:00.0141774" startTime="2026-12-09T21:15:22.5780980+04:00" endTime="2026-12-09T21:15:22.5923166+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94553326-a34f-4875-a0ad-bf16ec4c6275" />
+    <UnitTestResult executionId="eb6ba017-000f-48ca-87e5-3ad9d221a11a" testId="97b67399-fb56-19b3-c7e6-8bf997d46a6f" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_carrier_matrices_catch_a_permission_bypass_for_bearer_callers" computerName="shan" duration="00:00:05.6599484" startTime="2026-12-09T21:16:54.1785344+04:00" endTime="2026-12-09T21:16:59.8385423+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb6ba017-000f-48ca-87e5-3ad9d221a11a" />
+    <UnitTestResult executionId="3a26de70-dca5-4c31-8095-f3f811e30cc7" testId="998239fa-9e7c-ab50-24f3-dfcc01e260ef" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;holder&quot;)" computerName="shan" duration="00:00:15.4089840" startTime="2026-12-09T21:15:59.7669974+04:00" endTime="2026-12-09T21:16:15.1760590+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a26de70-dca5-4c31-8095-f3f811e30cc7" />
+    <UnitTestResult executionId="df1c0654-d8c1-4d76-abf8-87cdd220de9f" testId="f4f8a1c8-b52e-9af5-b748-b570bd1b329e" testName="Erp.Gates.Tests.G2.G2PermissionTests.Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client" computerName="shan" duration="00:00:00.0258317" startTime="2026-12-09T21:18:54.8602761+04:00" endTime="2026-12-09T21:18:54.8861546+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df1c0654-d8c1-4d76-abf8-87cdd220de9f" />
+    <UnitTestResult executionId="efaa34cc-4b55-4aaf-8091-30eb3cf5994e" testId="cd9793aa-e983-98ff-10d1-23856446d50a" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list" computerName="shan" duration="00:00:00.0037108" startTime="2026-12-09T21:16:54.1744372+04:00" endTime="2026-12-09T21:16:54.1782062+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efaa34cc-4b55-4aaf-8091-30eb3cf5994e">
+      <Output>
+        <StdOut>295 module endpoints reviewed by a map or derived from their list</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="769069b9-cbb7-4dd4-b48a-3b1c6d7d0b88" testId="816164f4-c28e-5f13-8748-0b873fb1974a" testName="Erp.Gates.Tests.G2.G2PermissionTests.Requests_that_only_read_cannot_write" computerName="shan" duration="00:00:00.0064469" startTime="2026-12-09T21:16:59.8476737+04:00" endTime="2026-12-09T21:16:59.8541661+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="769069b9-cbb7-4dd4-b48a-3b1c6d7d0b88" />
+    <UnitTestResult executionId="4b1e0645-795e-48b1-91fc-d0389eea7155" testId="c3040da9-0638-3f80-b930-abe8b4a9e6f7" testName="Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it" computerName="shan" duration="00:01:41.0612666" startTime="2026-12-09T21:17:12.9499831+04:00" endTime="2026-12-09T21:18:54.0067230+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b1e0645-795e-48b1-91fc-d0389eea7155">
+      <Output>
+        <StdOut>13863 requests named the caller's own ids at endpoints of the held permission's module</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1a7a96db-8635-45b4-9fbc-39cea737f465" testId="83a90642-9122-7402-92fc-0463dcda8953" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_that_declares_no_permission" computerName="shan" duration="00:00:00.0197850" startTime="2026-12-09T21:15:21.4194948+04:00" endTime="2026-12-09T21:15:21.4449527+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a7a96db-8635-45b4-9fbc-39cea737f465" />
+    <UnitTestResult executionId="1d94d5ad-11c3-4daa-bbd7-1b97e9eb1f6c" testId="3236438c-9c8d-f1c6-8799-1f3980fb0928" testName="Erp.Gates.Tests.G2.G2PermissionTests.Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission" computerName="shan" duration="00:00:00.0980003" startTime="2026-12-09T21:17:12.8515349+04:00" endTime="2026-12-09T21:17:12.9496080+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d94d5ad-11c3-4daa-bbd7-1b97e9eb1f6c" />
+    <UnitTestResult executionId="fa0da87e-ba4c-487c-885e-c75d3756c7b8" testId="5edccb4f-5a61-29a2-0d7d-17a2da2de178" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission" computerName="shan" duration="00:00:00.0043235" startTime="2026-12-09T21:15:22.9616735+04:00" endTime="2026-12-09T21:15:22.9734735+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa0da87e-ba4c-487c-885e-c75d3756c7b8">
+      <Output>
+        <StdOut>150 endpoints compared with 13 reviewed map(s)</StdOut>
+        <ErrorInfo>
+          <Message>POST /api/importexport/contacts.contacts/imports/{id:guid}/run declares contacts.contacts.read; the reviewed map importexport.txt says contacts.contacts.create</Message>
+          <StackTrace>   at Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs:line 95
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d8391fea-392c-49f1-aaa7-5579bc7c2987" testId="635d74e6-3716-a596-884d-c29407b2e5bf" testName="Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier" computerName="shan" duration="00:00:00.5247320" startTime="2026-12-09T21:15:22.0527886+04:00" endTime="2026-12-09T21:15:22.5776128+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8391fea-392c-49f1-aaa7-5579bc7c2987" />
+    <UnitTestResult executionId="0936bf05-d3ae-4007-961f-3271710f5499" testId="41007725-4c0d-eb3a-1aa9-70c086d1c552" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_list_whose_endpoint_declares_another_permission" computerName="shan" duration="00:00:00.0103384" startTime="2026-12-09T21:15:33.4764618+04:00" endTime="2026-12-09T21:15:33.4868650+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0936bf05-d3ae-4007-961f-3271710f5499" />
+    <UnitTestResult executionId="fc042e99-7e4b-4fd7-bf17-ad14d5c81297" testId="ac475e6a-c0ee-eedf-1a88-374f95961184" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view" computerName="shan" duration="00:00:03.2535469" startTime="2026-12-09T21:15:22.9740106+04:00" endTime="2026-12-09T21:15:26.2276011+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc042e99-7e4b-4fd7-bf17-ad14d5c81297" />
+    <UnitTestResult executionId="2e024d7a-2dd3-47ac-b0d1-ff093e3c4c49" testId="13d5b164-2ae6-6dcd-8a3d-37f3ae4b5332" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing" computerName="shan" duration="00:00:07.6839605" startTime="2026-12-09T21:16:15.1774257+04:00" endTime="2026-12-09T21:16:22.8602497+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e024d7a-2dd3-47ac-b0d1-ff093e3c4c49">
+      <Output>
+        <StdOut>13 lists, 403 refusals checked on list endpoints, 234 own-view writes (756 with one more field of the view schemas), 39 view listings judged</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fd199172-1046-4e49-82fa-df5457c3ebe9" testId="1de172da-1606-21c1-90b4-298b11124573" testName="Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file" computerName="shan" duration="00:00:00.8730230" startTime="2026-12-09T21:15:22.9246887+04:00" endTime="2026-12-09T21:15:23.7986574+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd199172-1046-4e49-82fa-df5457c3ebe9">
+      <Output>
+        <ErrorInfo>
+          <Message>{"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-eba5574eb5239b74091b4f47b76e81c0-1a2fdf0c4b1e86b8-00"}</Message>
+          <StackTrace>   at Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file() in /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs:line 47
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fb569e14-ef8a-4117-a772-fd006dc9f4c7" testId="3ca48bfd-34ea-6c95-565f-026d7ababe1b" testName="Erp.Gates.Tests.G2.ImportExportWriteSetTests.An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing" computerName="shan" duration="00:00:00.5803709" startTime="2026-12-09T21:15:23.7994266+04:00" endTime="2026-12-09T21:15:24.3798725+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb569e14-ef8a-4117-a772-fd006dc9f4c7" />
+    <UnitTestResult executionId="d7507eea-a30b-4073-8537-589551de1f02" testId="d7cdda6e-423b-9b12-6823-9b976aef3541" testName="Erp.Gates.Tests.G2.G2PermissionTests.Undeclared_endpoints_fall_back_to_deny" computerName="shan" duration="00:00:00.0009528" startTime="2026-12-09T21:15:22.9603831+04:00" endTime="2026-12-09T21:15:22.9613848+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7507eea-a30b-4073-8537-589551de1f02" />
+    <UnitTestResult executionId="85996945-5599-4b52-9be0-f68e2abfd9c5" testId="e68805e3-cef4-82cb-79ac-5af6fd04442c" testName="Erp.Gates.Tests.G2.G2PermissionTests.Every_registered_list_is_readable_with_its_permission_alone" computerName="shan" duration="00:00:00.8522719" startTime="2026-12-09T21:18:54.0076437+04:00" endTime="2026-12-09T21:18:54.8599705+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85996945-5599-4b52-9be0-f68e2abfd9c5" />
+    <UnitTestResult executionId="2f89c882-86aa-4828-ad59-b6c7ec7d62a6" testId="9f18122e-bcd3-ee54-97df-42c7fd010242" testName="Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_a_personal_route_that_shares_a_view" computerName="shan" duration="00:00:02.9721189" startTime="2026-12-09T21:16:51.2012320+04:00" endTime="2026-12-09T21:16:54.1734063+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f89c882-86aa-4828-ad59-b6c7ec7d62a6" />
+    <UnitTestResult executionId="90cbdd67-ded4-41a7-a92b-0d1e67024bce" testId="82b7f910-a6a9-a6d0-75de-8bd7c3c422b5" testName="Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds" computerName="shan" duration="00:00:07.2468890" startTime="2026-12-09T21:15:26.2286023+04:00" endTime="2026-12-09T21:15:33.4755578+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90cbdd67-ded4-41a7-a92b-0d1e67024bce" />
+    <UnitTestResult executionId="52bb0897-0c0d-4a0a-ac1e-a969acd5f3f0" testId="4d3d7f76-f801-399b-ea25-ca61de3a802c" testName="Erp.Gates.Tests.G2.G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu" computerName="shan" duration="00:00:12.9789267" startTime="2026-12-09T21:16:59.8712491+04:00" endTime="2026-12-09T21:17:12.8502363+04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="52bb0897-0c0d-4a0a-ac1e-a969acd5f3f0">
+      <Output>
+        <StdOut>5806 requests named the caller's own ids (18 ids) at 295 endpoints</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Requests_that_only_read_cannot_write" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="816164f4-c28e-5f13-8748-0b873fb1974a">
+      <Execution id="769069b9-cbb7-4dd4-b48a-3b1c6d7d0b88" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Requests_that_only_read_cannot_write" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="4025d452-3eba-4ba5-4e75-44008615daad">
+      <Execution id="d916c16f-88d3-4b7b-a528-b8493fcb620a" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_carrier_matrices_catch_a_permission_bypass_for_bearer_callers" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="97b67399-fb56-19b3-c7e6-8bf997d46a6f">
+      <Execution id="eb6ba017-000f-48ca-87e5-3ad9d221a11a" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_carrier_matrices_catch_a_permission_bypass_for_bearer_callers" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_grants_more_than_the_caller_holds" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="82b7f910-a6a9-a6d0-75de-8bd7c3c422b5">
+      <Execution id="90cbdd67-ded4-41a7-a92b-0d1e67024bce" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="No_endpoint_grants_more_than_the_caller_holds" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="f4f8a1c8-b52e-9af5-b748-b570bd1b329e">
+      <Execution id="df1c0654-d8c1-4d76-abf8-87cdd220de9f" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Sessions_are_read_only_through_the_listed_carriers_and_each_has_a_working_test_client" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="c3040da9-0638-3f80-b930-abe8b4a9e6f7">
+      <Execution id="4b1e0645-795e-48b1-91fc-d0389eea7155" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Anonymous_callers_get_401_from_every_permissioned_endpoint" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="4ef63d84-d69d-4313-c524-29d9eb867d12">
+      <Execution id="a1749a55-6d98-4b22-ae6b-455441e2cbe7" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Anonymous_callers_get_401_from_every_permissioned_endpoint" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="e2870268-b273-ddbf-339c-7d17c455016e">
+      <Execution id="fafa2b1a-2e70-4ea3-8345-3ea985f891d3" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_reviewed_permission_map_catches_a_weaker_permission_an_unreviewed_endpoint_and_a_stale_line" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="4d3d7f76-f801-399b-ea25-ca61de3a802c">
+      <Execution id="52bb0897-0c0d-4a0a-ac1e-a969acd5f3f0" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Undeclared_endpoints_fall_back_to_deny" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="d7cdda6e-423b-9b12-6823-9b976aef3541">
+      <Execution id="d7507eea-a30b-4073-8537-589551de1f02" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Undeclared_endpoints_fall_back_to_deny" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="635d74e6-3716-a596-884d-c29407b2e5bf">
+      <Execution id="d8391fea-392c-49f1-aaa7-5579bc7c2987" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="An_unknown_token_gets_401_from_every_permissioned_endpoint_through_every_carrier" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="5edccb4f-5a61-29a2-0d7d-17a2da2de178">
+      <Execution id="fa0da87e-ba4c-487c-885e-c75d3756c7b8" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="e4817d3f-979e-4725-a5a3-8654efc60243">
+      <Execution id="47e14ffe-bd8c-43b3-9677-ace6a519c909" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="No_endpoint_that_changes_data_is_guarded_by_a_read_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_a_personal_route_that_shares_a_view" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="9f18122e-bcd3-ee54-97df-42c7fd010242">
+      <Execution id="2f89c882-86aa-4828-ad59-b6c7ec7d62a6" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_list_view_check_catches_a_personal_route_that_shares_a_view" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Creating_a_user_cannot_grant_more_than_the_caller_holds" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="b895fd98-3a42-866c-4a8e-eb39620ad620">
+      <Execution id="0f97b7a0-db95-4c83-a941-c70f8d3ccb05" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Creating_a_user_cannot_grant_more_than_the_caller_holds" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;holder&quot;)" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="998239fa-9e7c-ab50-24f3-dfcc01e260ef">
+      <Execution id="3a26de70-dca5-4c31-8095-f3f811e30cc7" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="cd9793aa-e983-98ff-10d1-23856446d50a">
+      <Execution id="efaa34cc-4b55-4aaf-8091-30eb3cf5994e" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_module_route_is_under_a_reviewed_map_or_derives_its_permission_from_its_list" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_download_changes_only_the_count_the_moment_and_the_person_on_the_export_and_only_its_permission_downloads" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="6bd2773f-f7da-cd6f-dd1b-515c4a2a861b">
+      <Execution id="fe99c299-b6b7-49c5-bac1-b2f88b345705" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.ImportExportWriteSetTests" name="A_download_changes_only_the_count_the_moment_and_the_person_on_the_export_and_only_its_permission_downloads" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="a9976643-e927-4671-7958-91d6425f6e09">
+      <Execution id="c39db002-71cf-427f-967f-a42b24a8d0a2" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_host_refuses_a_permissioned_endpoint_that_also_allows_anonymous_callers" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="ea8d0c7a-466a-50da-623f-efbafcf03b53">
+      <Execution id="055cdee8-5a7b-4eb3-9efd-e095daf11314" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_list_whose_endpoint_declares_another_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="41007725-4c0d-eb3a-1aa9-70c086d1c552">
+      <Execution id="0936bf05-d3ae-4007-961f-3271710f5499" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_host_refuses_a_list_whose_endpoint_declares_another_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="3236438c-9c8d-f1c6-8799-1f3980fb0928">
+      <Execution id="1d94d5ad-11c3-4daa-bbd7-1b97e9eb1f6c" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Sharing_a_view_needs_the_share_permission_and_the_lists_own_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;session&quot;)" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="35861536-1a2f-a224-f840-be72ad6bf7c5">
+      <Execution id="b4da31aa-bd1b-4010-bcdf-7083f3cad5f6" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_permissioned_endpoint_is_enforced_by_a_policy_requiring_its_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="6cbccec4-8c36-8765-bbc7-fbefea26432b">
+      <Execution id="764f0914-62ed-48de-af9d-1d297134105d" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_permissioned_endpoint_is_enforced_by_a_policy_requiring_its_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: &quot;user&quot;)" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="26eac1f9-228b-e480-7145-ecc825694739">
+      <Execution id="946355cc-f5ef-4c00-9ce6-4c1709ef3070" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Users_cannot_escalate_their_own_privileges" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="8e2c513a-9e6f-dbdd-26a0-cf8d5152022c">
+      <Execution id="a7165ee8-bc3a-48f5-9076-230c420c9baf" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Users_cannot_escalate_their_own_privileges" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="13d5b164-2ae6-6dcd-8a3d-37f3ae4b5332">
+      <Execution id="2e024d7a-2dd3-47ac-b0d1-ff093e3c4c49" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_list_endpoint_needs_the_lists_own_permission_and_shared_view_writes_need_sharing" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="ac475e6a-c0ee-eedf-1a88-374f95961184">
+      <Execution id="fc042e99-7e4b-4fd7-bf17-ad14d5c81297" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_list_view_check_catches_any_route_that_lets_a_reader_share_its_own_view" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_that_declares_no_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="83a90642-9122-7402-92fc-0463dcda8953">
+      <Execution id="1a7a96db-8635-45b4-9fbc-39cea737f465" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_host_refuses_to_start_with_an_endpoint_that_declares_no_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_a_permission_declared_as_metadata_that_no_policy_enforces" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="0d68a64f-6b77-8d22-bc2c-449bf981a71d">
+      <Execution id="94553326-a34f-4875-a0ad-bf16ec4c6275" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_host_refuses_a_permission_declared_as_metadata_that_no_policy_enforces" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="82ad0f87-6780-2c2e-84d0-e07aa7334d3f">
+      <Execution id="70c2aa2b-2c55-4c64-8d7f-997849588b9a" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_declaration_check_catches_AllowAnonymous_stacked_on_a_permission" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="9f225512-76bc-1f0d-b946-6cdf75bfdbf0">
+      <Execution id="78df9133-694c-43e9-98b0-da7c778856bd" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_declared_permission_is_in_the_catalogue_and_every_catalogue_permission_is_used" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="531d7f56-67c8-35ba-b278-4fa9dcfac296">
+      <Execution id="8fb414ef-2231-45a8-9834-d008000fd811" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.ImportExportWriteSetTests" name="Only_the_permission_that_creates_contacts_checks_or_imports_a_file" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.The_host_refuses_to_start_with_an_endpoint_whose_permission_is_not_in_the_catalogue" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="04a150d2-d80a-39bb-7084-e0dfe7950b3e">
+      <Execution id="2a0174f4-1346-49df-ab98-cf1e0549f9c1" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="The_host_refuses_to_start_with_an_endpoint_whose_permission_is_not_in_the_catalogue" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="1de172da-1606-21c1-90b4-298b11124573">
+      <Execution id="fd199172-1046-4e49-82fa-df5457c3ebe9" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.ImportExportWriteSetTests" name="A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.G2PermissionTests.Every_registered_list_is_readable_with_its_permission_alone" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="e68805e3-cef4-82cb-79ac-5af6fd04442c">
+      <Execution id="85996945-5599-4b52-9be0-f68e2abfd9c5" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.G2PermissionTests" name="Every_registered_list_is_readable_with_its_permission_alone" />
+    </UnitTest>
+    <UnitTest name="Erp.Gates.Tests.G2.ImportExportWriteSetTests.An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing" storage="/home/shan/critic/p14-import-export-r8-plant/tests/erp.gates.tests/bin/release/net10.0/erp.gates.tests.dll" id="3ca48bfd-34ea-6c95-565f-026d7ababe1b">
+      <Execution id="fb569e14-ef8a-4117-a772-fd006dc9f4c7" />
+      <TestMethod codeBase="/home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Erp.Gates.Tests.G2.ImportExportWriteSetTests" name="An_import_that_updates_records_already_there_needs_the_update_permission_too_and_a_create_only_user_changes_nothing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8e2c513a-9e6f-dbdd-26a0-cf8d5152022c" executionId="a7165ee8-bc3a-48f5-9076-230c420c9baf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9976643-e927-4671-7958-91d6425f6e09" executionId="c39db002-71cf-427f-967f-a42b24a8d0a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4ef63d84-d69d-4313-c524-29d9eb867d12" executionId="a1749a55-6d98-4b22-ae6b-455441e2cbe7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82ad0f87-6780-2c2e-84d0-e07aa7334d3f" executionId="70c2aa2b-2c55-4c64-8d7f-997849588b9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26eac1f9-228b-e480-7145-ecc825694739" executionId="946355cc-f5ef-4c00-9ce6-4c1709ef3070" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="531d7f56-67c8-35ba-b278-4fa9dcfac296" executionId="8fb414ef-2231-45a8-9834-d008000fd811" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f225512-76bc-1f0d-b946-6cdf75bfdbf0" executionId="78df9133-694c-43e9-98b0-da7c778856bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4025d452-3eba-4ba5-4e75-44008615daad" executionId="d916c16f-88d3-4b7b-a528-b8493fcb620a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4817d3f-979e-4725-a5a3-8654efc60243" executionId="47e14ffe-bd8c-43b3-9677-ace6a519c909" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b895fd98-3a42-866c-4a8e-eb39620ad620" executionId="0f97b7a0-db95-4c83-a941-c70f8d3ccb05" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bd2773f-f7da-cd6f-dd1b-515c4a2a861b" executionId="fe99c299-b6b7-49c5-bac1-b2f88b345705" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35861536-1a2f-a224-f840-be72ad6bf7c5" executionId="b4da31aa-bd1b-4010-bcdf-7083f3cad5f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea8d0c7a-466a-50da-623f-efbafcf03b53" executionId="055cdee8-5a7b-4eb3-9efd-e095daf11314" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6cbccec4-8c36-8765-bbc7-fbefea26432b" executionId="764f0914-62ed-48de-af9d-1d297134105d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2870268-b273-ddbf-339c-7d17c455016e" executionId="fafa2b1a-2e70-4ea3-8345-3ea985f891d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="04a150d2-d80a-39bb-7084-e0dfe7950b3e" executionId="2a0174f4-1346-49df-ab98-cf1e0549f9c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d68a64f-6b77-8d22-bc2c-449bf981a71d" executionId="94553326-a34f-4875-a0ad-bf16ec4c6275" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="97b67399-fb56-19b3-c7e6-8bf997d46a6f" executionId="eb6ba017-000f-48ca-87e5-3ad9d221a11a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="998239fa-9e7c-ab50-24f3-dfcc01e260ef" executionId="3a26de70-dca5-4c31-8095-f3f811e30cc7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4f8a1c8-b52e-9af5-b748-b570bd1b329e" executionId="df1c0654-d8c1-4d76-abf8-87cdd220de9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd9793aa-e983-98ff-10d1-23856446d50a" executionId="efaa34cc-4b55-4aaf-8091-30eb3cf5994e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="816164f4-c28e-5f13-8748-0b873fb1974a" executionId="769069b9-cbb7-4dd4-b48a-3b1c6d7d0b88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3040da9-0638-3f80-b930-abe8b4a9e6f7" executionId="4b1e0645-795e-48b1-91fc-d0389eea7155" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83a90642-9122-7402-92fc-0463dcda8953" executionId="1a7a96db-8635-45b4-9fbc-39cea737f465" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3236438c-9c8d-f1c6-8799-1f3980fb0928" executionId="1d94d5ad-11c3-4daa-bbd7-1b97e9eb1f6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5edccb4f-5a61-29a2-0d7d-17a2da2de178" executionId="fa0da87e-ba4c-487c-885e-c75d3756c7b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="635d74e6-3716-a596-884d-c29407b2e5bf" executionId="d8391fea-392c-49f1-aaa7-5579bc7c2987" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41007725-4c0d-eb3a-1aa9-70c086d1c552" executionId="0936bf05-d3ae-4007-961f-3271710f5499" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac475e6a-c0ee-eedf-1a88-374f95961184" executionId="fc042e99-7e4b-4fd7-bf17-ad14d5c81297" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13d5b164-2ae6-6dcd-8a3d-37f3ae4b5332" executionId="2e024d7a-2dd3-47ac-b0d1-ff093e3c4c49" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1de172da-1606-21c1-90b4-298b11124573" executionId="fd199172-1046-4e49-82fa-df5457c3ebe9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ca48bfd-34ea-6c95-565f-026d7ababe1b" executionId="fb569e14-ef8a-4117-a772-fd006dc9f4c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7cdda6e-423b-9b12-6823-9b976aef3541" executionId="d7507eea-a30b-4073-8537-589551de1f02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e68805e3-cef4-82cb-79ac-5af6fd04442c" executionId="85996945-5599-4b52-9be0-f68e2abfd9c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f18122e-bcd3-ee54-97df-42c7fd010242" executionId="2f89c882-86aa-4828-ad59-b6c7ec7d62a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82b7f910-a6a9-a6d0-75de-8bd7c3c422b5" executionId="90cbdd67-ded4-41a7-a92b-0d1e67024bce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d3d7f76-f801-399b-ea25-ca61de3a802c" executionId="52bb0897-0c0d-4a0a-ac1e-a969acd5f3f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="37" executed="37" passed="33" failed="4" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.16]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.42]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.54]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:14.43]       POST /api/importexport/contacts.contacts/imports/{id:guid}/run declares contacts.contacts.read; the reviewed map importexport.txt says contacts.contacts.create
+[xUnit.net 00:00:14.43]       Stack Trace:
+[xUnit.net 00:00:14.43]         /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs(95,0): at Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission()
+[xUnit.net 00:00:14.43]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:14.43]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:14.43]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:14.43]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:14.43]       Output:
+[xUnit.net 00:00:14.43]         150 endpoints compared with 13 reviewed map(s)
+[xUnit.net 00:00:15.25]       {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-eba5574eb5239b74091b4f47b76e81c0-1a2fdf0c4b1e86b8-00"}
+[xUnit.net 00:00:15.25]       Stack Trace:
+[xUnit.net 00:00:15.25]         /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs(47,0): at Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file()
+[xUnit.net 00:00:15.25]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:16.89]       contacts.contacts.read: running got 200
+[xUnit.net 00:00:16.89]       Stack Trace:
+[xUnit.net 00:00:16.89]         /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/ImportExportWriteSetTests.cs(145,0): at Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file()
+[xUnit.net 00:00:16.89]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:24.94]       POST /api/importexport/contacts.contacts/imports/{id:guid}/run changes data but declares the read permission contacts.contacts.read: declare the permission for the change (for example .update), mark it .ReadOnlyOperation() if it only reads, or review it in tests/Gates/read-permission-writes.txt
+[xUnit.net 00:00:24.94]       Stack Trace:
+[xUnit.net 00:00:24.94]         /home/shan/critic/p14-import-export-r8-plant/tests/Erp.Gates.Tests/G2/G2PermissionTests.cs(267,0): at Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission()
+[xUnit.net 00:00:24.94]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:24.94]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:24.94]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:24.94]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:03:46.81]   Finished:    Erp.Gates.Tests (ID = 'd934b1dc10976dbf68422fb1a233300c4db250e34fed08b74b3a5e54de8658f9')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="shan" outcome="Error" timestamp="2026-12-09T21:15:22.9771027+04:00">
+        <Text>[xUnit.net 00:00:14.43]     Erp.Gates.Tests.G2.G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="shan" outcome="Error" timestamp="2026-12-09T21:15:23.8002977+04:00">
+        <Text>[xUnit.net 00:00:15.25]     Erp.Gates.Tests.G2.ImportExportWriteSetTests.A_check_writes_only_the_files_own_record_and_an_import_writes_only_the_contacts_of_the_file [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="shan" outcome="Error" timestamp="2026-12-09T21:15:25.4401288+04:00">
+        <Text>[xUnit.net 00:00:16.89]     Erp.Gates.Tests.G2.ImportExportWriteSetTests.Only_the_permission_that_creates_contacts_checks_or_imports_a_file [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="shan" outcome="Error" timestamp="2026-12-09T21:15:33.4910970+04:00">
+        <Text>[xUnit.net 00:00:24.94]     Erp.Gates.Tests.G2.G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

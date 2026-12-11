@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="baf53835-728f-4fae-9fdd-de093c1170a1" name="@shan 2026-12-09 21:23:46" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T21:23:46.5842976+00:00" queuing="2026-12-09T21:23:46.5842976+00:00" start="2026-12-09T21:23:46.0094515+00:00" finish="2026-12-09T21:23:46.5844664+00:00" />
+  <TestSettings name="default" id="70638d14-a20f-4daa-8a29-9a2b7eafe9de">
+    <Deployment runDeploymentRoot="_shan_2026-12-09_21_23_46" />
+  </TestSettings>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="0" executed="0" passed="0" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.12]   Discovering: Erp.Modules.Currency.Tests
+[xUnit.net 00:00:00.26]   Discovered:  Erp.Modules.Currency.Tests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="shan" outcome="Warning" timestamp="2026-12-09T21:23:46.5357093+00:00">
+        <Text>No test matches the given testcase filter `Load=Timing` in /work/tests/Erp.Modules.Currency.Tests/bin/Release/net10.0/Erp.Modules.Currency.Tests.dll</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

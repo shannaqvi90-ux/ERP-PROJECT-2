@@ -1,0 +1,13 @@
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+index b4d5df31..a5387cd9 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+@@ -179,7 +179,7 @@ internal static class ImportEndpoints
+                 .ProducesProblem(StatusCodes.Status404NotFound)
+                 .ProducesProblem(StatusCodes.Status409Conflict)
+                 .Surface(SurfaceKind.Import)
+-                .RequirePermission(type.Permission);
++                .RequirePermission(type.Permission.Replace(".create", ".read")); // PLANT P2 (critic r8): running an import (which creates records) needs only the read permission
+ 
+             group.MapGet(root + "/imports/{id:guid}/errors", (Guid id, ImportExportDbContext db, HttpContext http, CancellationToken ct) => ErrorsAsync(type, id, db, http, ct))
+                 .WithName(name + ".errors")

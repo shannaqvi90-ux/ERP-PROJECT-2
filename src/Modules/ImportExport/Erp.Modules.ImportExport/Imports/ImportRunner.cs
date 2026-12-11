@@ -57,6 +57,8 @@ internal static class ImportRunner
         var rows = ImportEngine.Rows(table, mapping).ToList();
         var state = new Dictionary<string, object?>(StringComparer.Ordinal);
         var issuesByRow = new SortedDictionary<int, List<ImportIssue>>();
+        var columnOf = ImportEngine.ColumnFieldOf(type, mapping);
+        void AddIssue(SortedDictionary<int, List<ImportIssue>> byRow, ImportIssue issue) => ImportRunner.AddIssue(byRow, issue with { Field = columnOf(issue.Field) });
         var total = Math.Max(1, rows.Count);
 
         // Check every row first: this is the whole of a dry run and the first half of an import.
