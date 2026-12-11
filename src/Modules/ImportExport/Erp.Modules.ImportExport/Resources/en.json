@@ -41,5 +41,9 @@
   "resource.importexport.exports": "Full exports",
   "job.title.importexport.tenantExport": "Full export of the workspace",
   "job.type.key.importexport.tenantExport": "importexport.tenantExport",
-  "job.type.key.importexport.import": "importexport.import"
+  "job.type.key.importexport.import": "importexport.import",
+  "job.type.importexport.forgetExports": "Remove expired full exports",
+  "job.type.importexport.forgetExports.description": "Deletes the files of full exports past their download period.",
+  "job.title.importexport.forgetExports": "Remove expired full exports",
+  "job.type.key.importexport.forgetExports": "importexport.forgetExports"
 }
