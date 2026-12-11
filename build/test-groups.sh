@@ -199,8 +199,8 @@ run_test_groups() {
   #                     own: their planted state is static, so in one process they would have to
   #                     take turns (they do, in a plain dotnet test); separate processes keep it apart
   export ERP_GATE_SHARD_DIR="$out/g1-http-shards"
-  rm -rf "$ERP_GATE_SHARD_DIR"
-  mkdir -p "$ERP_GATE_SHARD_DIR"
+  rm -rf "$ERP_GATE_SHARD_DIR" "$out/verify-work"
+  mkdir -p "$ERP_GATE_SHARD_DIR" "$out/verify-work"
   local table="$out/test-groups.txt"
   test_groups "$gates" "$solution" "$http_shards" "$ni_shards" >"$table"
 
@@ -230,6 +230,10 @@ run_test_groups() {
     shift
     group_cpu
     before="$cpu_now"
+    # The group's name and the folder its test processes write their work to (Erp.Testing.VerifyWork:
+    # requests served and named units, round 29), for build/efficiency.mjs; the name also labels the
+    # group's test PostgreSQL server, so the run's own report gives each group its database time.
+    ERP_VERIFY_GROUP="$name" ERP_VERIFY_WORK_DIR="$out/verify-work" \
     dotnet test "$@" -c Release --no-build --verbosity quiet \
         --logger "trx;LogFilePrefix=$name" --logger "console;verbosity=normal" --results-directory "$out/trx" \
         >"$out/dotnet-$name.log" 2>&1 || status=$?

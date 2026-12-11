@@ -154,10 +154,12 @@ contention_probe() {
 #   "<unix time> probe <ms>"                       the contention probe
 #   "<unix time> memavail <kB>"                     the machine's available memory
 #   "<unix time> c <id> <kind> <usage µs> <bytes>"  each own container's processor time and memory so far
+#   "<unix time> g <id> <group>"                    the test group a container serves (its erp.verify.group
+#                                                   label, round 29: each test group's PostgreSQL server)
 # The probe runs in this function's own shell (a subshell would start its clock afresh, which is fine too,
 # but this keeps one scratch file).
 sample_own_containers() {
-  local file="$1" run="$2" every="$3" now id kind dir usage memory scratch
+  local file="$1" run="$2" every="$3" now id kind group dir usage memory scratch
   scratch="$file.times.$BASHPID"
   while :; do
     now="$(date +%s)"
@@ -166,15 +168,16 @@ sample_own_containers() {
       echo "$now memavail $(awk '$1 == "MemAvailable:" { print $2 }' /proc/meminfo)" >>"$file"
     fi
     {
-      docker ps --no-trunc --filter "label=erp.verify.run=$run" --format '{{.ID}} {{.Label "erp.verify.kind"}}' 2>/dev/null
+      docker ps --no-trunc --filter "label=erp.verify.run=$run" --format '{{.ID}} {{.Label "erp.verify.kind"}} {{.Label "erp.verify.group"}}' 2>/dev/null
       docker ps --no-trunc --filter "label=com.docker.compose.project=$run" --format '{{.ID}} stack' 2>/dev/null
-    } | while read -r id kind; do
+    } | while read -r id kind group; do
       [[ -n "$id" ]] || continue
       dir="$(container_cgroup_dir "$id")" || continue
       usage="$(awk '$1 == "usage_usec" { print $2 }' "$dir/cpu.stat" 2>/dev/null)"
       memory="$(cat "$dir/memory.current" 2>/dev/null || echo 0)"
       [[ "$usage" =~ ^[0-9]+$ ]] || continue
       echo "$now c $id ${kind:-other} $usage ${memory:-0}" >>"$file"
+      [[ -z "$group" ]] || echo "$now g $id $group" >>"$file"
     done
     sleep "$every"
   done
@@ -186,6 +189,7 @@ sample_own_containers() {
 #   "memory <peak GB of the own containers together> <lowest GB available on the machine>"
 #   "probe <fastest ms> <mean ms> <slowest ms> <readings>"
 #   "quietest <stage seconds at the fastest probe's contention> <stage seconds sampled>"
+#   "group-db <group> <processor seconds> <how many>"    each test group's PostgreSQL servers (round 29)
 # The last line weighs each interval's stage processor time by the fastest probe over that interval's
 # probe: what the stages would have counted had the whole run been as uncontended as its quietest moment
 # (a rough figure: the probe is plain arithmetic, the tests' work leans on caches more).
@@ -193,6 +197,7 @@ own_containers_summary() {
   awk '
     $2 == "probe" && $3 > 0 { probe = $3; n++; sum += $3; if (min == "" || $3 < min) min = $3; if ($3 > max) max = $3; next }
     $2 == "memavail" { if (avail == "" || $3 < avail) avail = $3; next }
+    $2 == "g" { group[$3] = $4; next }
     $2 == "c" {
       id = $3; kind[id] = $4; delta = $5 - last[id]; last[id] = $5
       if ($1 != tick) { if (tickmem > peak) peak = tickmem; tick = $1; tickmem = 0 }
@@ -201,7 +206,11 @@ own_containers_summary() {
     }
     END {
       if (tickmem > peak) peak = tickmem
-      for (id in last) { seconds[kind[id]] += last[id] / 1e6; count[kind[id]]++ }
+      for (id in last) {
+        seconds[kind[id]] += last[id] / 1e6; count[kind[id]]++
+        if (kind[id] == "test-db" && (id in group)) { gseconds[group[id]] += last[id] / 1e6; gcount[group[id]]++ }
+      }
+      for (g in gseconds) printf "group-db %s %.1f %d\n", g, gseconds[g], gcount[g]
       for (k in seconds) printf "containers %s %.1f %d\n", k, seconds[k], count[k]
       printf "memory %.1f %.1f\n", peak / 1073741824, (avail == "" ? -1 : avail / 1048576)
       if (n > 0) {

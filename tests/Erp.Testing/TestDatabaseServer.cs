@@ -66,6 +66,7 @@ public sealed class TestDatabaseServer
     public const string VerifyRunVariable = "ERP_VERIFY_RUN";
     public const string VerifyRunLabel = "erp.verify.run";
     public const string VerifyKindLabel = "erp.verify.kind";
+    public const string VerifyGroupLabel = "erp.verify.group";
 
     /// <summary>This process's server, started on first use.</summary>
     public static Task<TestDatabaseServer> GetAsync() => Shared.Value;
@@ -94,6 +95,9 @@ public sealed class TestDatabaseServer
             // build/verify-processes.sh sample_own_containers). A report only; nothing else reads it.
             .WithLabel(VerifyRunLabel, System.Environment.GetEnvironmentVariable(VerifyRunVariable) ?? "")
             .WithLabel(VerifyKindLabel, "test-db")
+            // And the test group it serves (round 29), so the report gives each group its database time
+            // beside the group's own processor time (build/efficiency.mjs).
+            .WithLabel(VerifyGroupLabel, System.Environment.GetEnvironmentVariable(VerifyWork.GroupVariable) ?? "")
             .Build();
         await container.StartAsync();
         return new TestDatabaseServer(container, adminPassword);
