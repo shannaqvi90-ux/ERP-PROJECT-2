@@ -262,3 +262,71 @@ at a higher load of 14 to 21 from other runs); its own write phase now runs the 
   judge): every share and the judge passed. Shares 2, 0, 1, 3 took 2,936 s, 4,164 s, 4,394 s and 5,752 s wall
   (user + system 4,726 s, 6,295 s, 7,535 s, 6,816 s; peak 3.4 to 4.7 GB each); judge 16 s. 96 m wall in all, load 2 to 23
   (other builders working). Release-build processor time in an alone verify is not measured here.
+
+## Round 3, integration fix 1 (serial-30, 2026-12-11): the processor time p13 adds to the gates
+
+The integrator's alone verify of p13 r3 merged with the integration branch at 8a44103e (merge 94c1f006, slot taken
+2026-12-11T09:27:57Z, kept folder `.verify-failed/20261211T115948Z-2051588`) passed every test (dotnet 1,385, web unit 943,
+e2e 231, compare 513, build 38) and failed only `verify.cpuSeconds`: 45,781 s against 33,400 s, over the +3,500 s allowed to a
+new piece's first integration by 8,881 s. This fixer's merge (160da33a) has the same tree as 94c1f006.
+
+### Where the time went (dotnet test groups, processor seconds)
+
+Compared with the alone run of the integration branch just before (p14 r9's, `.verify-failed/20261211T071348Z-1408316`,
+same gate code, no p13): dotnet 27,656 s to 41,148 s (+13,492).
+
+| Group | without p13 | with p13 | added |
+|---|---|---|---|
+| G1 HTTP shares 0 to 3 | 16,096 | 25,173 | +9,077 |
+| gates-rest | 5,439 | 8,310 | +2,871 |
+| self-http | 3,278 | 4,329 | +1,052 |
+| non-interference shares, list volume, self-company, the rest | 2,016 | 2,366 | +350 |
+
+G1 HTTP attack counters summed over the four shares: endpoints attacked 307 to 395 (+88), tenant A requests 2,396,127 to
+3,891,480 (+62 %), SQL statements observed 48.0 M to 77.9 M (+62 %); processor time rose in step with the requests (+56 %).
+Tenant B's attack values: sampled ids 152 to 209, probe values 125 to 162, text values 457 to 565, all ids 4,759 to 7,055.
+
+### Why: the gate cost is endpoints times values
+
+p00's attack sends each probe value through each of 12 undocumented query names, with a control, in English and Arabic, on every
+endpoint (`2|query:<name>` kinds: 1,008,121 requests without p13, 1,656,418 with it, 60 % of the phase-2 requests), and sends
+five ids of every tenant table wherever an id goes (`VictimValues.IdSample`). The probe has one id per tenant table and one value
+per text column that holds tenant-B-only text (`VictimValues.ReadAsync`). So p13 raises the cost twice:
+
+1. Its 88 new endpoints (32 of its own routes; the rest are the kernel's per-registration routes: ten list-view routes and a
+   printed list for each of its five registered lists, the attachments routes of its records, and the like) are each attacked
+   with the whole probe: a typical `GET .../{id}` costs 10,583 requests now. That is about 0.8 M requests, roughly 4,800 s.
+2. Its 12 tenant tables and their text columns add 37 probe values and 57 sampled ids, and every one of the 307 earlier
+   endpoints is attacked with them too: a typical `GET .../{id}` of another module went from 8,184 to 10,583 requests
+   (+29 %). That is about 0.7 M requests, roughly 4,300 s.
+
+gates-rest and self-http grow the same way: G1ApprovalsAttackTests (new, about 900 s) and the import/export, attachments,
+G2 report and permission gates that walk every endpoint, list and tenant table.
+
+### What p13 cannot cut without weakening something
+
+The 8,881 s would have to come from fewer endpoints, fewer tenant tables or text columns, or less of the attack, and every
+one of those is either a product cut or a weaker gate:
+
+- The endpoints are the piece's spec (rules, steps by role or person, delegations, submit/approve/reject/recall, inbox,
+  notifications, preferences, the demo record) and the kernel's routes that come with any registered list or record.
+  Dropping a registered list removes its saved views, print and export from the screen.
+- The tables are the approval engine's records (rules, steps, step approvers, requests, request steps, tasks, history,
+  delegations, the demo record, notifications, preferences, sent e-mails). Folding them into JSON columns would hide their text
+  from the gate's value reader (it reads text columns only): that only moves values out of the gate's sight (rule 9).
+- Making the gate seed's text the same in both tenants would remove tenant-B-only values from the attack: weaker data.
+- G1ApprovalsAttackTests and its ratchet line `g1.approvalsEndpointsAttacked` stay.
+- The 400 gate drafts (`ApprovalsSeeder.GateDrafts`) touch neither the probe nor the sampled ids (five ids per table whatever
+  its size); they add to all ids (markers) and to the rows the list judge walks. Cutting them saves a few hundred seconds at
+  most and brings back the `approvals.notSubmittable` refusals that round 3 fixed. Left as it is.
+
+No code was changed in this fix, so no gate or test was re-run (the tree equals the one the integrator's alone verify passed).
+
+### What it needs (outside p13)
+
+- An owner decision on the processor-time maximum for p13's first integration (about 45,800 s against the 36,900 s the
+  current rule allows), or
+- a p00 gate-cost round: the cost grows with endpoints times tables, so every later module (p15, p16 and the business
+  modules) meets the same wall. For example: the 12 undocumented query names times every probe value on every endpoint
+  (60 % of the phase-2 requests) could follow p00 round 15's classes (a name the endpoint never reads answers the same
+  whatever its value), as route values and text values already do.
