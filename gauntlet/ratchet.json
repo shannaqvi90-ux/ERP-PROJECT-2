@@ -280,6 +280,18 @@
     "rules.auditExemptTables": 2,
     "g1.leakproofChanges": 1,
     "verify.quietSeconds": 3600,
-    "verify.cpuSeconds": 36400
+    "verify.cpuSeconds": 41900,
+    "verify.efficiency.g1HttpMsPerRequest": 4.44,
+    "verify.efficiency.g1NonInterferenceMsPerRequest": 9.05,
+    "verify.efficiency.gatesRestMsPerRequest": 5.65,
+    "verify.efficiency.selfHttpMsPerRequest": 4.63,
+    "verify.efficiency.gateOtherGroupsSeconds": 1930,
+    "verify.efficiency.dotnetBuildAndModuleTestsSecondsPerTest": 1.26,
+    "verify.efficiency.webSecondsPerTest": 3.43,
+    "verify.efficiency.e2eSecondsPerTest": 6.67,
+    "verify.efficiency.timingSeconds": 147
+  },
+  "reportOnly": {
+    "verify.cpuSeconds": "owner decision #86: processor time is judged per unit of work (verify.efficiency.*); this total only reports"
   }
 }
