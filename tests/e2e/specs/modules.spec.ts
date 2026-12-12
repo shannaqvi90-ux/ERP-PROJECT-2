@@ -28,6 +28,11 @@ test.describe("modules and plan", () => {
     const unknown = await page.request.get("/api/nothing/here");
     expect(await answer.json()).toMatchObject({ type: (await unknown.json()).type, status: 404 });
 
+    // The screen's address answers like an unknown page, naming neither the module nor roles.
+    await page.goto("/demo/notes");
+    await expect(page.locator("main h1")).toHaveText("Page not found");
+    await expect(page.locator("main")).not.toContainText("Team notes");
+
     await page.goto("/platform/plan");
     await expect(page.locator("main h1")).toHaveText("Plan and modules");
     await expect(page.locator("main")).toContainText("Team notes");

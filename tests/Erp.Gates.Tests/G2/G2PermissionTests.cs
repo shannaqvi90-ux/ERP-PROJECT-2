@@ -415,6 +415,9 @@ public sealed class G2PermissionTests(G2Fixture fixture) : IClassFixture<G2Fixtu
     public async Task A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu()
     {
         var result = await CarrierMatrix.DeniedEverythingAsync(Env, Env.Email(Env.TenantA, "noaccess"), Permissioned);
+        // The deny matrix's cells (no permission x every permissioned endpoint), for the verify's
+        // efficiency report (round 29, owner decision #86).
+        VerifyWork.Add("g2.denyMatrixCells", Permissioned.Count);
         Assert.True(result.Problems.Count == 0, string.Join("\n", result.Problems));
         AssertEveryCarrier(result.Carriers);
         Assert.Equal(Permissioned.Count * result.Carriers.Count, result.Requests);
@@ -533,6 +536,9 @@ public sealed class G2PermissionTests(G2Fixture fixture) : IClassFixture<G2Fixtu
             }
             checkedPermissions++;
         }
+        // The grant matrix's permission-endpoint cells, for the verify's efficiency report (round 29,
+        // owner decision #86: G2's cost judged per cell, not by its size).
+        VerifyWork.Add("g2.grantMatrixCells", (long)checkedPermissions * Permissioned.Count);
         TestContext.Current.TestOutputHelper?.WriteLine($"{selfRequests} requests named the caller's own ids at endpoints of the held permission's module");
         Assert.True(problems.Count == 0, string.Join("\n", problems));
         Assert.True(checkedPermissions >= Ratchet.Min("g2.permissions"));

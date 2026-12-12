@@ -177,7 +177,10 @@
   min-height: 240px;
   overflow: auto;
   background: var(--surface);
-  border: 1px solid var(--border);
+  /* The frame's line is drawn over its edge, not beside it, so the columns have the frame's whole
+     width (a border took 2px from every list; the Arabic branches list needed 1.5px of them). */
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
 }
 
 /* A table for its semantics (role grid), laid out as blocks and CSS grid rows so the body can be
@@ -716,6 +719,7 @@
     min-height: 0;
     overflow: visible;
     border: 0;
+    outline: 0;
     border-radius: 0;
   }
 
@@ -885,5 +889,55 @@
 @media (max-width: 1440px) {
   .workspace:has(.list-screen) {
     padding-inline: var(--sp-3);
+  }
+}
+
+/* A cell of several values (ValueList: a user's roles): the values that fit whole, then the count of
+   the others; nothing is cut in the middle of a value. */
+.list-values {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.list-values-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-values-more {
+  flex: none;
+  padding-inline: 3px;
+  border-radius: 3px;
+  background: var(--hover);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen {
+  .list-values-rest {
+    display: none;
+  }
+}
+
+/* On paper a cell of several values lists them all and wraps, as other long values do. */
+@media print {
+  .list-values {
+    display: inline;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .list-values-text {
+    overflow: visible;
+  }
+
+  .list-values-more {
+    display: none;
   }
 }

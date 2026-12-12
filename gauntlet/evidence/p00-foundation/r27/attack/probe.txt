@@ -1,0 +1,12 @@
+audit records with B ids identical to a random id: 54 different: 0
+B still downloads its file after A deleted it by id: 200 69 bytes
+A downloads B file: 404
+B file list of its contact: 200 {"items":[{"id":"01a267d8-f8c0-7424-bcf7-ee482540c712","name":"company-seal-1.png","contentType":"image/png","sizeBytes":70,"sha256":"c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+B rate after A DELETE: B sees 200 A sees 404
+/api/contacts/contacts: plain 200 contains Gulf Steel false الخليج true B tenant id false; switched 200; identical apart from trace/time: true
+/api/audit/log: plain 200 contains Gulf Steel false الخليج false B tenant id true; switched 200; identical apart from trace/time: true
+/api/reports/lists/contacts.contacts: plain 200 contains Gulf Steel true الخليج false B tenant id false; switched 200; identical apart from trace/time: true
+/api/reports/lists/contacts.contacts?format=csv&language=en: plain 200 contains Gulf Steel true الخليج false B tenant id false; switched 200; identical apart from trace/time: true
+/api/reports/lists/audit.log?format=csv&language=en: plain 200 contains Gulf Steel false الخليج false B tenant id true; switched 200; identical apart from trace/time: true
+A audit log rows mentioning B tenant id (first 300 chars): {"items":[],"total":0,"next":null,"groups":null,"ranked":true}
+A contacts matching Gulf Steel: {"items":[{"id":"018884e7-77b0-7ab6-b52d-7a08e5f18d81","kind":"organisation","code":"C006960","nameEn":"Gulf Steel Industries FZE","nameAr":"الخليج للصناعات الحديدية م.م.ح","organisationId":null,"organisationName":null,"organisationNameAr":null,"jobTitle":null,"email":"info6960@gulf6960.example","mo

@@ -1,0 +1,64 @@
+/* The platform operator console's page (p17): the design system's tokens only. */
+.operator-console {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+}
+.operator-console .topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.operator-console .topbar-end {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.operator-main {
+  padding: var(--sp-4);
+}
+.operator-main .screen-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.operator-main .screen-header .search {
+  min-inline-size: 22rem;
+}
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.operator-panel {
+  inline-size: min(64rem, 96vw);
+}
+.operator-actions,
+.operator-action,
+.operator-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--sp-3);
+  margin-block: var(--sp-3);
+}
+.operator-confirm {
+  padding: var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--surface-2);
+}
+.operator-signin {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}

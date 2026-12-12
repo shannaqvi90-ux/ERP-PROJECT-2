@@ -8,6 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Kernel\Erp.Kernel\Erp.Kernel.csproj" />
     <ProjectReference Include="..\Erp.Modules.Currency.Contracts\Erp.Modules.Currency.Contracts.csproj" />
+    <ProjectReference Include="..\..\Integrations\Erp.Modules.Integrations.Contracts\Erp.Modules.Integrations.Contracts.csproj" />
     <ProjectReference Include="..\..\Tenancy\Erp.Modules.Tenancy.Contracts\Erp.Modules.Tenancy.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>

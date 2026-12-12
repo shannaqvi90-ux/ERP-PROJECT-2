@@ -25,8 +25,9 @@ public interface ITenantContext
 /// </summary>
 public interface ISessionPrefetch
 {
-    /// <summary>The statement, with its parameters, for this tenant and user.</summary>
-    NpgsqlBatchCommand Command(Guid tenantId, Guid userId);
+    /// <summary>The statement, with its parameters, for this tenant and user; null when this request needs nothing read (the
+    /// implementation then holds the answer already, and <see cref="ReadAsync"/> is not called).</summary>
+    NpgsqlBatchCommand? Command(Guid tenantId, Guid userId);
 
     /// <summary>Read the statement's rows (the reader is positioned on its result).</summary>
     Task ReadAsync(NpgsqlDataReader reader, CancellationToken cancellationToken);
@@ -105,7 +106,7 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
 
     public Guid? ActorId { get; private set; }
 
-    /// <summary>Kind of actor recorded in the audit trail: user, seed, job, system.</summary>
+    /// <summary>Kind of actor recorded in the audit trail: user, seed, job, system, operator (a platform operator, p17).</summary>
     public string ActorKind { get; private set; } = "none";
 
     /// <summary>Correlation id recorded on audit rows (the request's trace identifier).</summary>
@@ -178,10 +179,16 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
             }
             else
             {
+                var sent = new List<ISessionPrefetch>(prefetch.Count);
                 foreach (var read in prefetch)
                 {
-                    batch.BatchCommands.Add(read.Command(tenantId, actorId!.Value));
+                    if (read.Command(tenantId, actorId!.Value) is { } command)
+                    {
+                        batch.BatchCommands.Add(command);
+                        sent.Add(read);
+                    }
                 }
+                prefetch = sent;
                 await using var reader = await batch.ExecuteReaderAsync(cancellationToken);
                 // The reader opens on the first statement that returns rows (the read-only mode
                 // statement returns none), which is the settings statement; the reads follow it.

@@ -22,6 +22,8 @@ export type Session = {
   workspacePermissions?: string[];
   menu: MenuItem[];
   expiresAt: string | null;
+  /** The switchable modules the workspace has off (p17): their screens' addresses answer as unknown pages. */
+  modulesOff?: string[];
 };
 
 type SessionResponse = Session | { authenticated: false; passkey?: PasskeySignIn };

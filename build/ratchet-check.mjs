@@ -8,10 +8,14 @@
 //    over, and a sample of the load every 15 s in between; a run is judged when every reading was
 //    quiet, and a run that was busy at any reading is reported but not judged, since other work
 //    decides its time);
-//  - on every run, the processor time of the verify stages stays under the maximum verify.cpuSeconds.
+//  - on every run, the processor time of the verify stages stays under the maximum verify.cpuSeconds,
+//    unless "reportOnly" names it with the owner decision that made it report only;
+//  - the efficiency lines (build/efficiency.mjs, round 29, owner decision #86): processor time per unit
+//    of work, each judged when the file has a maximum "verify.efficiency.<line>", else report only.
 // Usage: node ratchet-check.mjs <ratchet.json> <out-dir> [base-ratchet.json]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { judgeEfficiency } from "./efficiency.mjs";
 
 const [ratchetPath, outDir, basePath] = process.argv.slice(2);
 // A machine counts as quiet when its one-minute load average is at most this much per CPU at every
@@ -19,6 +23,15 @@ const [ratchetPath, outDir, basePath] = process.argv.slice(2);
 const QUIET_LOAD_PER_CPU = 0.5;
 const ratchet = JSON.parse(readFileSync(ratchetPath, "utf8"));
 const problems = [];
+// Maximums the owner made report only ("reportOnly": { key: reason }): printed every run, judged never.
+// A reason must name the owner decision (for example "owner decision #86"), and the key must still be a
+// maximum (it is kept, and may still only fall).
+const reportOnly = ratchet.reportOnly ?? {};
+for (const [key, reason] of Object.entries(reportOnly)) {
+  if (ratchet.maximums?.[key] === undefined) problems.push(`reportOnly names ${key}, which is no maximum`);
+  if (typeof reason !== "string" || !/#\d+/.test(reason)) problems.push(`reportOnly ${key}: the reason must name the owner decision that made it report only (for example "owner decision #86"), got ${JSON.stringify(reason)}`);
+}
+const judgedMaximum = (key) => !(key in reportOnly);
 
 if (basePath && existsSync(basePath)) {
   const base = JSON.parse(readFileSync(basePath, "utf8"));
@@ -134,8 +147,10 @@ if (existsSync(secondsFile)) {
     problems.push(`verify.cpuSeconds: no processor time from stage(s) ${[...missing, ...unreadable].join(", ")} (the check would be blind)`);
   } else {
     const cpu = perStage.reduce((sum, [, v]) => sum + v, 0);
-    console.log(`verify processor time: ${cpu.toFixed(0)} s (${perStage.map(([s, v]) => `${s} ${v.toFixed(0)}`).join(", ")}; maximum ${maxCpu} s)`);
-    if (maxCpu !== undefined && cpu > maxCpu) {
+    const cpuJudged = judgedMaximum("verify.cpuSeconds");
+    console.log(`verify processor time: ${cpu.toFixed(0)} s (${perStage.map(([s, v]) => `${s} ${v.toFixed(0)}`).join(", ")}; maximum ${maxCpu} s` +
+      `${cpuJudged ? "" : `; report only: ${reportOnly["verify.cpuSeconds"]}`})`);
+    if (cpuJudged && maxCpu !== undefined && cpu > maxCpu) {
       problems.push(`verify.cpuSeconds: the verify stages used ${cpu.toFixed(0)} processor seconds, maximum ${maxCpu}`);
     }
     // Report only (needs-human #35): the whole machine's busy processor time over the run, which
@@ -149,7 +164,45 @@ if (existsSync(secondsFile)) {
     } else {
       console.log("machine processor time over the run: not recorded (no cpu-machine)");
     }
+    // Report only (round 28): the run's own containers beside its stages (its test PostgreSQL servers
+    // and its clean stack), so "other work" is other runs' and the machine's own, the contention the
+    // run met, and memory. Written by ./erp verify (build/verify-processes.sh own_containers_summary).
+    for (const line of ownContainersReport(join(outDir, "cpu-own-containers"), cpu, machine)) console.log(line);
   }
+}
+
+/** The lines the ratchet check prints from cpu-own-containers (none when the run did not write it). */
+export function ownContainersReport(file, stagesCpu, machine) {
+  if (!existsSync(file)) return ["the run's own containers: not recorded (no cpu-own-containers)"];
+  const facts = readFileSync(file, "utf8").split("\n").map((l) => l.trim().split(/\s+/)).filter((f) => f.length > 1);
+  const containers = Object.fromEntries(facts.filter((f) => f[0] === "containers").map((f) => [f[1], { seconds: Number(f[2]), count: Number(f[3]) }]));
+  const lines = [];
+  const besides = ["test-db", "stack"].filter((k) => containers[k]);
+  const beside = besides.reduce((sum, k) => sum + containers[k].seconds, 0);
+  const named = { "test-db": "test PostgreSQL servers", stack: "clean stack" };
+  const parts = besides.map((k) => `${named[k]} ${containers[k].seconds.toFixed(0)} s (${containers[k].count} containers)`);
+  lines.push(`the run's own containers beside its stages: ${parts.length ? parts.join(", ") : "none found"}; the run's own processor time in all ${(stagesCpu + beside).toFixed(0)} s`);
+  if (Number.isFinite(machine) && machine > 0) {
+    const other = machine - stagesCpu - beside;
+    lines.push(`other runs' and the machine's own work beside the verify: ${other.toFixed(0)} s (${((other / machine) * 100).toFixed(1)} % of the machine's)`);
+  }
+  const memory = facts.find((f) => f[0] === "memory");
+  if (memory) lines.push(`memory: the run's own containers together at most ${Number(memory[1]).toFixed(1)} GB; the machine's available memory at its lowest ${Number(memory[2]) < 0 ? "not recorded" : `${Number(memory[2]).toFixed(1)} GB`}`);
+  const probe = facts.find((f) => f[0] === "probe");
+  const quietest = facts.find((f) => f[0] === "quietest");
+  if (probe && quietest) {
+    const [fastest, mean, slowest, readings] = probe.slice(1).map(Number);
+    lines.push(`contention probe (fixed arithmetic, ${readings} readings): fastest ${fastest} ms, mean ${mean} ms, slowest ${slowest} ms; ` +
+      `the stage containers' sampled ${Number(quietest[2]).toFixed(0)} processor seconds would be about ${Number(quietest[1]).toFixed(0)} s at the run's quietest contention (report only)`);
+  }
+  return lines;
+}
+
+// Efficiency (round 29, owner decision #86): judged per line once its maximum is set; printed always.
+if (existsSync(secondsFile)) {
+  const efficiency = judgeEfficiency(ratchet, outDir, counts);
+  for (const line of efficiency.printed) console.log(line);
+  problems.push(...efficiency.problems);
 }
 
 console.log("\nTest counts this run:");

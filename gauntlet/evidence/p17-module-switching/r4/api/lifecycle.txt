@@ -1,0 +1,21 @@
+create:
+{"code":"critic-close","adminEmail":"boss@criticclose.example","initialPassword":"vD_V15lH2PHygDhAJuo7"} [201]
+close 0 days:
+{"type":"urn:erp:problem:platform.retentionRange","title":"The retention period is 1 to 3650 days.","status":409,"code":"platform.retentionRange","traceId":"0HNQNUJ3KB3F0:00000001"} [409]
+close -5 days:
+{"type":"urn:erp:problem:platform.retentionRange","title":"The retention period is 1 to 3650 days.","status":409,"code":"platform.retentionRange","traceId":"0HNQNUJ3KB3F1:00000001"} [409]
+close 1 day:
+{"code":"critic-close","nameEn":"Critic Close LLC","nameAr":"شركة الناقد","state":"closing","planKey":"starter","planNameEn":"Starter","planNameAr":"الأساسية","source":"operator","modules":[],"limits":[{"limit":"users","max":50,"used":1},{"limit":"storage","max":53687091200,"used":0}],"closedAt":"2026-12-12T02:13:58.626014+00:00","retentionUntil":"2026-12-13T02:13:58.626014+00:00","deletionDue":false,"licenceValidUntil":null} [200]
+boss sign-in after close:
+{"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"auth.signInFailed","traceId":"00-3ce64a083c0aad3cf03d7d802a1cef16-20d9caaabc999f08-00"} [401]
+export csv:
+[200] 42978 bytes
+       76  2026-12-12 02:13   data/attachments.csv
+    28433  2026-12-12 02:13   manifest.json
+     2486  2026-12-12 02:13   README.txt
+---------                     -------
+   176645                     39 files
+﻿id,email,emailNormalized,displayName,displayNameAr,language,numerals,theme,density,isActive,lastSignInAt,signInUnblockedAt,deviceApprovalUntil,companyRoleCount,createdAt,createdBy,updatedAt,updatedBy
+01a26807-2e6f-7996-b5d0-0d9b459aab20,boss@criticclose.example,boss@criticclose.example,Boss,,en,latn,,,true,,,,0,2026-12-12T02:13:50.917646Z,,2026-12-12T02:13:50.917646Z,
+contains alnoor/gulfsteel?
+0

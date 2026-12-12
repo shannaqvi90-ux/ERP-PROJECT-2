@@ -1,0 +1,11 @@
+B signed in (module on at start): palette ["Team notes"]
+operator off: 200
+B on the open notes page after off, without reload: main=Home Team notes Team notes TitleNoteAdd note Title Note Written Month-end Delivery notes are checked on the last working
+B try to write a note after off: main=Home Team notes Team notes TitleNoteAdd note The record was not found. Title Note Written Month-end Delivery notes are checked on the last working day. 12/12/2026, 6:06 AM Welcome to Gulf Steel Fabrication LLC Team notes are shared by everyone in the
+B palette after off, no reload: ["Team notes"]
+B palette after off, after reload: []
+operator on: 200
+B palette after on, no reload: []
+B palette after on, after reload: ["Team notes"]
+operator off (restore demo state): 200
+ERRORS []

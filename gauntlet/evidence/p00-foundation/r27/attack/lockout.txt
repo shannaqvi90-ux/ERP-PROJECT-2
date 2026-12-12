@@ -1,0 +1,8 @@
+wrong 1 401 {"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"aut
+wrong 2 401 {"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"aut
+wrong 3 401 {"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"aut
+wrong 4 401 {"type":"urn:erp:problem:auth.signInFailed","title":"Sign-in failed. Check your e-mail and password and try again.","status":401,"code":"aut
+wrong 5 429 {"type":"urn:erp:problem:auth.signInPaused","title":"Too many failed sign-ins with this e-mail address from this network address, which many
+wrong 6 429 {"type":"urn:erp:problem:auth.signInPaused","title":"Too many failed sign-ins with this e-mail address from this network address, which many
+wrong 7 429 {"type":"urn:erp:problem:auth.signInPaused","title":"Too many failed sign-ins with this e-mail address from this network address, which many
+right password after the wrong ones: 429 {"type":"urn:erp:problem:auth.signInPaused","title":"Too many failed sign-ins with this e-mail address from this network address, which many

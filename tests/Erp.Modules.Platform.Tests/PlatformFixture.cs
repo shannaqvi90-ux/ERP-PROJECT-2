@@ -30,12 +30,14 @@ public sealed class PlatformFixture : IAsyncLifetime
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();
 
     /// <summary>Runs <paramref name="work"/> as an operator would: bound to the workspace as system work, committed on success.</summary>
-    public async Task OperateAsync(SeedTenant tenant, Func<IServiceProvider, Task> work)
+    public Task OperateAsync(SeedTenant tenant, Func<IServiceProvider, Task> work) => OperateAsync(tenant.Id, work);
+
+    public async Task OperateAsync(Guid tenantId, Func<IServiceProvider, Task> work)
     {
         await using var scope = Env.Factory.Services.CreateAsyncScope();
         var session = scope.ServiceProvider.GetRequiredService<ErpDbSession>();
         session.CorrelationId = "operator:tests:platform";
-        await session.BeginAsync(tenant.Id, null, "system");
+        await session.BeginAsync(tenantId, null, "system");
         try
         {
             await work(scope.ServiceProvider);
@@ -57,6 +59,18 @@ public sealed class PlatformFixture : IAsyncLifetime
             command.Parameters.AddWithValue(name, value);
         }
         return (T)(await command.ExecuteScalarAsync())!;
+    }
+
+    public async Task<object?> ScalarOrNullAsync(string sql, params (string Name, object Value)[] parameters)
+    {
+        await using var connection = await Env.OpenAdminAsync();
+        await using var command = new NpgsqlCommand(sql, connection);
+        foreach (var (name, value) in parameters)
+        {
+            command.Parameters.AddWithValue(name, value);
+        }
+        var found = await command.ExecuteScalarAsync();
+        return found is DBNull ? null : found;
     }
 
     public async Task SqlAsync(string sql, params (string Name, object Value)[] parameters)

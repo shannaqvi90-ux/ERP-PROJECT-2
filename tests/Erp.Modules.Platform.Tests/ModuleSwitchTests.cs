@@ -190,4 +190,15 @@ public sealed class ModuleSwitchTests(PlatformFixture fixture)
             await fixture.SqlAsync("UPDATE platform.tenant_plans SET modules = '{}' WHERE tenant_id = @t", ("t", fixture.B.Id));
         }
     }
+
+    [Fact]
+    public async Task The_session_names_the_modules_the_workspace_has_off_so_their_screens_answer_as_unknown_pages()
+    {
+        using var on = await fixture.Env.SignInAsync(fixture.Email(fixture.A));
+        var (_, a) = await SendAsync(on, HttpMethod.Get, "/api/auth/session");
+        Assert.False(a.TryGetProperty("modulesOff", out _), "a workspace with every module on carries no list");
+        using var off = await fixture.Env.SignInAsync(fixture.Email(fixture.B));
+        var (_, b) = await SendAsync(off, HttpMethod.Get, "/api/auth/session");
+        Assert.Equal(["demo"], b.GetProperty("modulesOff").EnumerateArray().Select(m => m.GetString()));
+    }
 }

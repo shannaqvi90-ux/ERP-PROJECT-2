@@ -1,0 +1,44 @@
+refused  400 http://example.com/h {"url":[{"code":"integrationsUrlNotHttps","message":"The address must start with https://."}]}
+refused  400 https://127.0.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://localhost/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[::1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://0x7f000001/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://2130706433/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://017700000001/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://127.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[::ffff:127.0.0.1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[::ffff:7f00:1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://169.254.169.254/latest/meta-data {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://10.0.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://172.17.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://192.168.1.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://metadata.google.internal/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://127.0.0.1.nip.io/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://localtest.me/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://user:pass@example.com/h {"url":[{"code":"integrationsUrlInvalid","message":"Enter a full web address, for example https://hooks.example.com/erp."}]}
+ACCEPTED 201 https://example.com:22/h 
+refused  400 https://0.0.0.0/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[fd00::1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://100.64.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://192.0.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://198.18.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[64:ff9b::7f00:1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[2002:7f00:1::]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://224.0.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://255.255.255.255/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[fe80::1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://db/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://app:8080/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://host.docker.internal/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[::]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://0/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+ACCEPTED 201 https://example.com./h 
+ACCEPTED 201 https://EXAMPLE.com/h 
+ACCEPTED 201 https://example.com/h 
+ACCEPTED 201 https://xn--mgbh0fb.example/h 
+refused  400 https://[::ffff:a9fe:a9fe]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://192.88.99.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://240.0.0.1/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[100::1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://[2001:db8::1]/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}
+refused  400 https://203.0.113.5/h {"url":[{"code":"integrationsUrlPrivate","message":"The address reaches a private, local or internal network. Use an address on the public internet."}]}

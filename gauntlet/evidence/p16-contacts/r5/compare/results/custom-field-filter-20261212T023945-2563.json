@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "run_id": "custom-field-filter-20261212T023945-2563",
+  "instrument": 12,
+  "task": "custom-field-filter",
+  "task_title": "Add a custom field and filter by it",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Add a text field \"Licence ref\" to contacts, record \"LR-7731\" in it on the contact Shamma Waleed Al Romaithi, then filter the contact list to the contacts whose Licence ref is LR-7731.",
+  "done_when": "The contact list shows exactly one contact, Shamma Waleed Al Romaithi, filtered by the new field.",
+  "started_at": "2026-12-12T02:39:45.775Z",
+  "finished_at": "2026-12-12T02:40:02.914Z",
+  "environment": {
+    "base_url": "http://localhost:21670",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 11,
+    "keystrokes": 39,
+    "clicks": 4,
+    "scrolls": 0,
+    "field_entries": 3,
+    "key_chords": 4,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 1.728,
+    "system_wait_seconds": 0.611,
+    "human_seconds": 28.92,
+    "human_plus_wait_seconds": 29.531,
+    "klm_operator_counts": {
+      "K": 39,
+      "P": 4,
+      "B": 8,
+      "H": 5,
+      "M": 8
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "Custom fields (navigation)",
+      "keystrokes": 0,
+      "at": 0.026,
+      "took": 0.099,
+      "began": 0.001,
+      "screen": "/",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "New custom field",
+      "keystrokes": 0,
+      "at": 0.208,
+      "took": 0.074,
+      "began": 0.126,
+      "screen": "/customfields/fields",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "type",
+      "label": "field label",
+      "keystrokes": 12,
+      "at": 0.303,
+      "took": 0.066,
+      "text": "Licence ref",
+      "same_field": false,
+      "screen": "/customfields/fields/new",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "key",
+      "label": "save (Enter)",
+      "keystrokes": 1,
+      "at": 0.37,
+      "took": 0.008,
+      "chord": "Enter",
+      "screen": "/customfields/fields/new",
+      "chain": true
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "Contacts (navigation)",
+      "keystrokes": 0,
+      "at": 0.473,
+      "took": 0.079,
+      "began": 0.426,
+      "screen": "/customfields/fields/01a2681f-098e-7e4b-9db7-6cc7c9ffb1ba",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "type",
+      "label": "the shortest word prefixes of the name",
+      "keystrokes": 11,
+      "at": 0.584,
+      "took": 0.059,
+      "text": "sha wal rom",
+      "same_field": false,
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 7,
+      "kind": "key",
+      "label": "open the best match",
+      "keystrokes": 1,
+      "at": 1.038,
+      "took": 0.019,
+      "chord": "Enter",
+      "screen": "/contacts/contacts",
+      "chain": true
+    },
+    {
+      "n": 8,
+      "kind": "click",
+      "label": "the new field",
+      "keystrokes": 0,
+      "at": 1.175,
+      "took": 0.036,
+      "began": 1.119,
+      "screen": "/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5",
+      "chain": false
+    },
+    {
+      "n": 9,
+      "kind": "type",
+      "label": "value",
+      "keystrokes": 9,
+      "at": 1.221,
+      "took": 0.088,
+      "text": "LR-7731",
+      "same_field": true,
+      "screen": "/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5",
+      "chain": true
+    },
+    {
+      "n": 10,
+      "kind": "key",
+      "label": "save (Ctrl+S)",
+      "keystrokes": 2,
+      "at": 1.547,
+      "took": 0.02,
+      "chord": "Control+s",
+      "screen": "/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5",
+      "chain": false
+    },
+    {
+      "n": 11,
+      "kind": "key",
+      "label": "list the records that hold this value (Alt+Shift+F)",
+      "keystrokes": 3,
+      "at": 1.652,
+      "took": 0.072,
+      "chord": "Alt+Shift+F",
+      "screen": "/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "new field form, label focused",
+      "at": 0.283,
+      "seconds": 0.009
+    },
+    {
+      "label": "saved",
+      "at": 0.379,
+      "seconds": 0.046
+    },
+    {
+      "label": "contact list ready, search focused",
+      "at": 0.553,
+      "seconds": 0.019
+    },
+    {
+      "label": "the contact in the list",
+      "at": 0.644,
+      "seconds": 0.393
+    },
+    {
+      "label": "the new field on the contact form",
+      "at": 1.059,
+      "seconds": 0.059
+    },
+    {
+      "label": "saved",
+      "at": 1.568,
+      "seconds": 0.083
+    },
+    {
+      "label": "filtered to one contact",
+      "at": 1.725,
+      "seconds": 0.002
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "bd375c6ced8b9bdb.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p16-contacts/r5/compare/blind/shots/bd375c6ced8b9bdb.jpg"
+    },
+    {
+      "moment": "field added and filled in",
+      "file": "9666a2cbf375c787.jpg",
+      "at": 1.311,
+      "path": "../../evidence-staging/p16-contacts/r5/compare/blind/shots/9666a2cbf375c787.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "ef8a4db275eefb73.jpg",
+      "at": 1.728,
+      "path": "../../evidence-staging/p16-contacts/r5/compare/blind/shots/ef8a4db275eefb73.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "field": {
+        "id": "01a2681f-098e-7e4b-9db7-6cc7c9ffb1ba",
+        "recordType": "contacts.contacts",
+        "key": "cfLicenceRef",
+        "labelEn": "Licence ref",
+        "labelAr": "Licence ref",
+        "fieldType": "text",
+        "required": false,
+        "searchable": true,
+        "sortOrder": 50,
+        "isActive": true,
+        "updatedAt": "2026-12-12T02:39:54.262575+00:00",
+        "version": 1290369079
+      },
+      "stored": "LR-7731",
+      "rows": [
+        "Shamma Waleed Al Romaithi Zenith General Trading Est. shamma.al.romaithi.73519@mail.example Sharjah Active"
+      ]
+    }
+  },
+  "path_notes": "Custom fields (navigation) > New custom field > type the label > Enter (saved) > Contacts (navigation) > type the shortest word prefixes of the contact's name > Enter opens it > click the new field > type the value > Ctrl+S > Alt+Shift+F: the form closes and the list is filtered by the field's value (a condition on that field only): exactly that contact.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/custom-field-filter.mjs",
+    "sha256": "215acec10fabb36f4e235ff52a7567d8a2537f7b961c8c984ced7f4caa2e7334"
+  },
+  "task_notes": "Set-up removes any earlier copy of the field.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/",
+    "query": "",
+    "fragment": "",
+    "fields": 0,
+    "filled": [],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 4,
+      "longest_pause_seconds": 0.002,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.028,
+      "verified": true
+    },
+    {
+      "requests": 4,
+      "longest_pause_seconds": 0.004,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.027,
+      "verified": true,
+      "gap_seconds": 1.101
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 2,
+    "first": [
+      "GET /api/contacts/contacts (fetch)",
+      "GET /api/contacts/contacts (fetch)"
+    ]
+  },
+  "screen_at_clock": {
+    "sha256": "bbf649a01d5c4446",
+    "elements": 323
+  },
+  "screen_after_verify": {
+    "sha256": "bbf649a01d5c4446",
+    "elements": 323,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 2,
+    "requests": 4,
+    "longest_pause_seconds": 0.002,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.056
+  },
+  "set_up_writes_waited": 0,
+  "saved_state": {
+    "reads_before": 2,
+    "reads_after": 2,
+    "read_both_times": 2,
+    "read_before": [
+      "GET /api/customfields/fields",
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5"
+    ],
+    "read_after": [
+      "GET /api/customfields/fields",
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5"
+    ],
+    "changed": [
+      "GET /api/customfields/fields",
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5"
+    ],
+    "changed_parts": {
+      "GET /api/customfields/fields": [
+        "items.0.id",
+        "items.0.recordType",
+        "items.0.key",
+        "items.0.labelEn",
+        "items.0.labelAr",
+        "items.0.fieldType",
+        "items.0.required",
+        "items.0.searchable"
+      ],
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5": [
+        "updatedAt",
+        "version",
+        "customFields.cfLicenceRef",
+        "customFieldDefinitions.4.key",
+        "customFieldDefinitions.4.type",
+        "customFieldDefinitions.4.labelEn",
+        "customFieldDefinitions.4.labelAr",
+        "customFieldDefinitions.4.required"
+      ]
+    },
+    "gained_entered_value": [
+      "GET /api/customfields/fields",
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5"
+    ],
+    "end_state": [
+      "GET /api/customfields/fields [items.labelEn, items.fieldType]",
+      "GET /api/contacts/contacts/* [customFieldDefinitions.value]"
+    ],
+    "end_state_changed": {
+      "GET /api/customfields/fields": [
+        "items.0.labelEn",
+        "items.0.fieldType"
+      ],
+      "GET /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5": [
+        "customFieldDefinitions.4.value"
+      ]
+    },
+    "end_state_gained": [
+      "Licence ref",
+      "LR-7731"
+    ],
+    "writes_sent": [
+      "POST /api/customfields/fields",
+      "PUT /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5"
+    ],
+    "writes_caused": [
+      {
+        "write": "POST /api/customfields/fields",
+        "at": 0.3777369130000006,
+        "by_step": 4,
+        "browser_record": {
+          "caused": true,
+          "by_step": 4,
+          "chain_seconds": 0.001,
+          "chain": [
+            "input of step 4"
+          ]
+        }
+      },
+      {
+        "write": "PUT /api/contacts/contacts/018917b1-0728-7316-91b2-57c4437e25a5",
+        "at": 1.5640910600000062,
+        "by_step": 10,
+        "browser_record": {
+          "caused": true,
+          "by_step": 10,
+          "chain_seconds": 0.001,
+          "chain": [
+            "input of step 10"
+          ]
+        }
+      }
+    ]
+  },
+  "screen_changes": {
+    "judged": 70,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 1.657,
+      "by_step": 11,
+      "chain": [
+        "input of step 11"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

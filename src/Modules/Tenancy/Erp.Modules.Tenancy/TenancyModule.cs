@@ -38,6 +38,8 @@ public sealed class TenancyModule : ErpModule
         module.Services.AddScoped<ITenantDirectory>(sp => sp.GetRequiredService<TenantDirectory>());
         module.Services.AddScoped<ITenantLifecycle, TenantLifecycle>();
         module.Services.AddSingleton<IOperatorTenantDirectory, Provisioning.OperatorTenantDirectory>();
+        module.Services.AddScoped<Provisioning.WorkspaceProvisioning>();
+        module.Services.AddScoped<IWorkspaceProvisioning>(sp => sp.GetRequiredService<Provisioning.WorkspaceProvisioning>());
         module.Services.AddScoped<ISessionPrefetch>(sp => sp.GetRequiredService<TenantDirectory>());
         module.Services.AddScoped<ICompanyDirectory, CompanyDirectory>();
         module.Services.AddScoped<IBranchDirectory, BranchDirectory>();
@@ -560,7 +562,7 @@ internal sealed class TenantDirectory(ErpDbSession session) : ITenantDirectory, 
     private bool _prefetched;
     private TenantInfo? _prefetchedTenant;
 
-    NpgsqlBatchCommand ISessionPrefetch.Command(Guid tenantId, Guid userId)
+    NpgsqlBatchCommand? ISessionPrefetch.Command(Guid tenantId, Guid userId)
     {
         var command = new NpgsqlBatchCommand(Statement);
         command.Parameters.AddWithValue("tenant", tenantId);

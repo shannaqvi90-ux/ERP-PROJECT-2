@@ -1,0 +1,15 @@
+sequence back to CT- padding 6: 200 CT-000002
+1 first created 201 CT-000002 20 ms
+1 first's reference changed to VIP-R5: 200 VIP-R5
+1 second created 201 CT-000003 not reused
+1 second's reference cleared: 200 None
+1 third created 201 CT-000004 not reused
+2 typed CT-000005 201 CT-000005
+2 typed CT-000006 201 CT-000006
+2 next automatic 201 CT-000007 (expected CT-000007) 26 ms
+2 typed huge 201 CT-999999999999999999
+2 next automatic after huge 201 CT-000008 17 ms
+3 typed the preview CT-000009 201 CT-000009
+3 next automatic 201 CT-000010
+4 parallel 12: ['CT-000011', 'CT-000012', 'CT-000013', 'CT-000014', 'CT-000015', 'CT-000016', 'CT-000017', 'CT-000018', 'CT-000019', 'CT-000020', 'CT-000021', 'CT-000022'] unique statuses [201]
+5 create latency ms [15, 15, 20, 20, 18, 20, 19, 19, 19, 19]

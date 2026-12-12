@@ -25,6 +25,7 @@ public sealed class TestDatabaseServer
     private readonly string _ownerPassword;
     private readonly string _appPassword;
     private readonly string _workerPassword;
+    private readonly string _operatorPassword;
 
     private TestDatabaseServer(PostgreSqlContainer container, string adminPassword)
     {
@@ -33,6 +34,7 @@ public sealed class TestDatabaseServer
         _ownerPassword = Secret();
         _appPassword = Secret();
         _workerPassword = Secret();
+        _operatorPassword = Secret();
         // ./erp verify runs the tests on the Docker host's network, where the server's own address
         // is reachable: connecting there skips Docker's port-forwarding proxy, which costs a
         // process hop on every round trip. Elsewhere (a developer's machine) the published port.
@@ -59,6 +61,13 @@ public sealed class TestDatabaseServer
     /// <summary>A gate template: its database and the plan it was seeded with.</summary>
     public sealed record GateTemplate(string Database, SeedPlan Plan);
 
+    /// <summary>The ./erp verify run this process belongs to (set by ./erp in its stage containers), and the
+    /// labels its containers carry so the run finds them (build/verify-processes.sh).</summary>
+    public const string VerifyRunVariable = "ERP_VERIFY_RUN";
+    public const string VerifyRunLabel = "erp.verify.run";
+    public const string VerifyKindLabel = "erp.verify.kind";
+    public const string VerifyGroupLabel = "erp.verify.group";
+
     /// <summary>This process's server, started on first use.</summary>
     public static Task<TestDatabaseServer> GetAsync() => Shared.Value;
 
@@ -81,6 +90,14 @@ public sealed class TestDatabaseServer
             // ("could not resize shared memory segment ... No space left on device", G1ListVolumeTests).
             // It is only a ceiling on a memory-backed mount, not memory taken up front.
             .WithCreateParameterModifier(parameters => parameters.HostConfig!.ShmSize = 1024L * 1024 * 1024)
+            // Inside ./erp verify: the run's own label, so the run counts this server's processor time
+            // and memory as its own (round 28: the verify's own containers, beside its stage containers;
+            // build/verify-processes.sh sample_own_containers). A report only; nothing else reads it.
+            .WithLabel(VerifyRunLabel, System.Environment.GetEnvironmentVariable(VerifyRunVariable) ?? "")
+            .WithLabel(VerifyKindLabel, "test-db")
+            // And the test group it serves (round 29), so the report gives each group its database time
+            // beside the group's own processor time (build/efficiency.mjs).
+            .WithLabel(VerifyGroupLabel, System.Environment.GetEnvironmentVariable(VerifyWork.GroupVariable) ?? "")
             .Build();
         await container.StartAsync();
         return new TestDatabaseServer(container, adminPassword);
@@ -139,7 +156,10 @@ public sealed class TestDatabaseServer
             ["ConnectionStrings:Owner"] = ConnectionString(DatabaseRoles.Owner, _ownerPassword, database),
             ["ConnectionStrings:App"] = ConnectionString(DatabaseRoles.App, _appPassword, database),
             ["ConnectionStrings:Worker"] = ConnectionString(DatabaseRoles.Worker, _workerPassword, database),
+            ["ConnectionStrings:Operator"] = ConnectionString(DatabaseRoles.Operator, _operatorPassword, database),
             ["Erp:RateLimits:SignInPerMinute"] = "100000",
+            // Webhook secrets are made from the deployment's key: tests have one (a test key, nothing real).
+            ["Erp:Integrations:SigningKey"] = "test-only-webhook-signing-key",
             ["Logging:LogLevel:Default"] = "Warning",
             ["Logging:LogLevel:Erp"] = "Warning",
         };

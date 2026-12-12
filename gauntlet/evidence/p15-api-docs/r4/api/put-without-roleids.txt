@@ -1,0 +1,4 @@
+create 201 roles ["01a2684d-771a-7470-a0a0-078fc26875c1"]
+PUT without roleIds (documented as required) -> 200 roles after: []
+PUT roleIds null -> 200 []
+cleanup delete 204

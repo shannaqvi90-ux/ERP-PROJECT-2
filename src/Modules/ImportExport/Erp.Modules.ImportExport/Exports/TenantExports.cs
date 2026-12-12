@@ -54,6 +54,21 @@ internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Er
         return new TenantExportTicket(export.Id, export.Status);
     }
 
+    /// <summary>The largest full export <see cref="WriteAsync"/> writes at once (the operator console holds it in memory to hand it over).</summary>
+    public const long MaxDirectWriteBytes = 256L * 1024 * 1024;
+
+    public async Task<TenantExportSummary> WriteAsync(string format, Stream output, CancellationToken cancellationToken)
+    {
+        if (format is not ("csv" or "json"))
+        {
+            throw new ArgumentException("The format is csv or json.", nameof(format));
+        }
+        // The same streaming writer as the job (p14 round 8), straight into the caller's stream, counted and capped.
+        await using var limited = new CappedStream(output, MaxDirectWriteBytes);
+        var summary = await TenantExportJobHandler.WriteZipAsync(services, format, limited, (_, _) => Task.CompletedTask, cancellationToken);
+        return new TenantExportSummary(summary.Counts, summary.FileCount, limited.Written);
+    }
+
     /// <summary>Removes the files of exports past their lifetime (the record stays, as expired) and the oldest records beyond those kept,
     /// with their zips in the file store.</summary>
     internal static async Task ForgetAsync(ImportExportDbContext db, IServiceProvider services, Guid tenantId, CancellationToken cancellationToken)
@@ -86,5 +101,46 @@ internal sealed class TenantExports(ImportExportDbContext db, IJobQueue jobs, Er
         }
         db.ExportFiles.RemoveRange(files);
         db.TenantExports.RemoveRange(old);
+    }
+}
+
+/// <summary>Passes bytes through to a stream it does not own, and refuses (<see cref="InvalidOperationException"/>) past a limit.</summary>
+internal sealed class CappedStream(Stream inner, long limit) : Stream
+{
+    public long Written { get; private set; }
+
+    public override bool CanRead => false;
+    public override bool CanSeek => false;
+    public override bool CanWrite => true;
+    public override long Length => throw new NotSupportedException();
+    public override long Position { get => Written; set => throw new NotSupportedException(); }
+    public override void Flush() => inner.Flush();
+    public override Task FlushAsync(CancellationToken cancellationToken) => inner.FlushAsync(cancellationToken);
+    public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+    public override void SetLength(long value) => throw new NotSupportedException();
+
+    public override void Write(byte[] buffer, int offset, int count)
+    {
+        Count(count);
+        inner.Write(buffer, offset, count);
+    }
+
+    public override async ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+    {
+        Count(buffer.Length);
+        await inner.WriteAsync(buffer, cancellationToken);
+    }
+
+    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+        WriteAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+    private void Count(int count)
+    {
+        Written += count;
+        if (Written > limit)
+        {
+            throw new InvalidOperationException($"The full export is larger than {limit / (1024 * 1024)} MB.");
+        }
     }
 }

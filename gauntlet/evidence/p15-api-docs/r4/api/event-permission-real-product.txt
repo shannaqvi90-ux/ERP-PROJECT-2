@@ -1,0 +1,6 @@
+role 201 {"id":"01a2687f-854e-7322-bdf8-1cb602c3e53a","nameEn":"Critic hooks only mxjwvtx1","nameAr":"ناقد mxjwvtx1","permissions":["integrations.webhooks.create","integrations.webhooks.read"],"isSystem":false
+user 201
+hooks-only user subscribes to contact events -> 403 integrations.eventNotAllowed
+hooks-only user subscribes to ping only -> 201
+cleanup 204
+cleanup user 409 role 204

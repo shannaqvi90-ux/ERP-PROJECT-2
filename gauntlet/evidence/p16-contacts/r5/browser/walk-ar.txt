@@ -1,0 +1,11 @@
+[ar] dir rtl lang ar
+[ar] url http://localhost:21670/contacts/contacts h1 جهات الاتصال
+[ar] focused after Alt+N: nameAr
+[ar] code field text: المرجع اختياري؛ لا يتكرر داخل مساحة العمل. إن تُرك فارغًا نال الجديد الرقم التالي من تسلسل جهات الاتصال في مساحة العمل، أيًّا كانت الشركة التي تعمل فيها (مثل CT-000123؛ ويُضبط شكله من شاشة ترقيم المستندات).
+[ar] duplicate warning shown: true
+[ar] saved; reference field value: CT-000016 url http://localhost:21670/contacts/contacts/01a26830-d40c-700c-8675-f662a8a96a6b
+[ar] palette shows: الانتقال إلى شاشة أو سجل أو إجراء في هذه الشاشة أرشفة المهام الخلفية أرشفة المرفقات القديمة succeeded أرشفة المرفقات القديمة succeeded أرشفة المرفقات القديمة succeeded أرشفة المرفقات القديمة succeeded أرشفة المرفقات القديمة succeeded عرض النتائج الـ5,570 المطابقة لـ «أرشفة» ↑ ↓ للتنقل Enter للفتح Ta
+[ar] after archive command, archived marker present: true
+[ar] numbering screen lines: ["جهة اتصال","CT-000017","CT-"]
+[ar] Latin-only labels on the list (ar should have few): ["Team view","Export"]
+[ar] 5xx / page errors: []

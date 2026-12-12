@@ -1,0 +1,55 @@
+SET
+              set_config              
+--------------------------------------
+ 0190a000-0000-7000-8000-000000000001
+(1 row)
+
+        k        | count 
+-----------------+-------
+ users B visible |     0
+(1 row)
+
+    ?column?     | count 
+-----------------+-------
+ roles B visible |     0
+(1 row)
+
+      ?column?      | count 
+--------------------+-------
+ attempts B visible |     0
+(1 row)
+
+   ?column?    | count 
+---------------+-------
+ creds visible |     0
+(1 row)
+
+    ?column?     | count 
+-----------------+-------
+ users A visible |     0
+(1 row)
+
+UPDATE 0
+DELETE 0
+ERROR:  new row violates row-level security policy for table "roles"
+SET
+ERROR:  permission denied for table sign_in_failures
+                k                 | count 
+----------------------------------+-------
+ verify_sign_in with tenant bound |     0
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+ERROR:  query would be affected by row-level security policy for table "users"
+CONTEXT:  SQL statement "SELECT split_part(c.password_hash, '$', 1) || '$' || split_part(c.password_hash, '$', 2) || '$' || split_part(c.password_hash, '$', 3) AS ch
+              FROM identity.users u
+              JOIN identity.user_credentials c ON c.tenant_id = u.tenant_id AND c.id = u.id
+             WHERE u.email_normalized = v_email
+             ORDER BY 1
+             LIMIT 10"
+PL/pgSQL function identity.verify_sign_in(text,text[],text,text,text,integer,integer,boolean,text,bytea) line 42 at FOR over SELECT rows
+ERROR:  query would be affected by row-level security policy for table "users"

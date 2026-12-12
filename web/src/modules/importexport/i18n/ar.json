@@ -70,5 +70,8 @@
   "importexport.import.duplicate.create": "أضِفها سجلات جديدة على أي حال",
   "importexport.import.duplicate.skip": "اتركها",
   "importexport.import.duplicate.update": "حدّث السجل الموجود بقيم الملف",
-  "importexport.import.updated": "{count, plural, zero {لم يُحدَّث أي سجل موجود.} one {تم تحديث سجل موجود واحد.} two {تم تحديث سجلين موجودين.} few {تم تحديث # سجلات موجودة.} many {تم تحديث # سجلًا موجودًا.} other {تم تحديث # سجل موجود.}}"
+  "importexport.import.updated": "{count, plural, zero {لم يُحدَّث أي سجل موجود.} one {تم تحديث سجل موجود واحد.} two {تم تحديث سجلين موجودين.} few {تم تحديث # سجلات موجودة.} many {تم تحديث # سجلًا موجودًا.} other {تم تحديث # سجل موجود.}}",
+  "importexport.map.summary": "أعمدة الملف والحقول التي تملؤها ({count, plural, zero {لا أعمدة} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}})",
+  "importexport.report.next": "صحّح هذه الصفوف في ملف الأخطاء واختره مرة أخرى، أو اختر «تجاهل الصفوف التي بها مشكلات واستيراد الباقي».",
+  "importexport.report.allValid": "يمكن استيراد كل الصفوف."
 }

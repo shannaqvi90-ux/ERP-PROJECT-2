@@ -1,0 +1,8 @@
+== float/real/double columns anywhere in app schemas (should be none)
+== tenant tables with no audit trigger
+unterminated quoted string
+audit.entries
+identity.sign_in_attempts
+== audit of
+2026-12-12 01:31:38.415761+00|user|01a267d8-ed14-7803-b128-59c635b09d2d|integrations.webhook_subscriptions|insert|{"id": {"new": "01a267e0-8a2d-7304-be0d-b063633f1a39"}, "url": {"new": "https://hooks.example.com/crit"}, "name": {"new": "crit-wh-mxjqoil9"}, "events": {"new": ["integrations.webhook.ping"]}, "is_active": {"new": true}, "secret_version": {"new": "[redacted]"}}
+2026-12-12 01:24:11.735969+00|user|01a267d8-ed14-7803-b128-59c635b09d2d|integrations.webhook_subscriptions|insert|{"id": {"new": "01a267d9-b94a-7269-ab9d-25624e7c8ab0"}, "url": {"new": "https://hooks.example.com/crit"}, "name": {"new": "crit-wh-mxjqexwz"}, "events": {"new": ["integrations.webhook.ping"]}, "is_active": {"new": true}, "secret_version": {"new": "[redacted]"}}

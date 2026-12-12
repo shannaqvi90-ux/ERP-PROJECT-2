@@ -147,6 +147,7 @@ internal static class JobEndpoints
             .WithName("jobs.jobs.output")
             .WithSummary("Download the file a job produced (404 when it produced none).")
             .Surface(SurfaceKind.Job)
+            .Produces(StatusCodes.Status200OK, typeof(void), "text/plain", "text/csv", "application/json")
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequirePermission(JobsPermissions.JobsOutput);
 

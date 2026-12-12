@@ -26,7 +26,26 @@ Decision date: 2026-12-01. Piece p17 (needs-human #44).
 - The same checks apply whether the plan was chosen by an operator or comes from a licence file: the licence sets the
   same row.
 
-## Not built this round (recorded so the next round starts from here)
+## Round 3 (2026-12-07)
+
+- The operator console, the deletion after retention and the full export of a closing workspace are built: see
+  `p17-module-switching-operator-console.md` and `p17-module-switching-workspace-deletion.md`.
+- A limit check now locks the workspace's plan row (`SELECT ... FOR UPDATE`, row-level security limits it to the workspace)
+  until the unit of work ends, so two requests that would each add one more user or file are checked one after the other,
+  each counting what the other wrote (critic r2: twelve concurrent creations at 49 of 50 users all passed). It serialises
+  only limit-checked writes of one workspace (creating or reactivating users, uploading files); other workspaces never wait.
+- A fourth plan, `core` ("Core, no limits"): the platform core alone with no limit. The second demo workspace (Gulf Steel,
+  thousands of users and files for the volume runs) is seeded on it, so every workspace's limits are exactly its plan's
+  (critic r2: it showed "Starter" with no limit, against the starter plan's 50 users).
+- An expired licence past its grace period still lets the data be exported: the middleware lets through requests to
+  endpoints marked as an export surface (`SurfaceKind.Export`: the full export's start and download); every other write
+  stays refused with `plan.writesStopped`.
+- Refusals name modules and limits as people read them, in the operator's language (`Notes digest needs Team notes`,
+  `ملاحظات الفريق`; `active users`, `file storage`; sizes in KB/MB/GB), not by internal id; `module-on` for a module already on
+  says so (`moduleAlreadyOn`). The dependency rules are exercised with a test-only module that needs the demo module.
+- The plan screen and the console show storage in the unit that reads (11 KB, 4.2 MB, 50 GB), whole-number arithmetic.
+
+## Not built in round 2 (built in round 3, kept for the record)
 
 - The operator console as a web screen and API. It needs an operator identity separate from every tenant (its own
   sign-in, permission and audit), which is a design decision of its own; the command line does the same work meanwhile.

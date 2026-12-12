@@ -1,0 +1,7 @@
+token made true
+bearer token /api/contacts/contacts?take=1 200
+bearer token /api/identity/users?take=1 403
+bearer token /api/identity/roles?take=1 403
+bearer token /api/audit/log?take=1 403
+bearer token /api/integrations/tokens 403
+bearer token POST contact 403

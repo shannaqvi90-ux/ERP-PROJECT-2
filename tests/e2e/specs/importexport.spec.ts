@@ -63,6 +63,60 @@ test.describe("import and export", () => {
     }
   });
 
+  // r8 critic: after "Check only" the result, its problems and the error file sat below the dialog's visible area (in Arabic nothing
+  // visible changed). On a 1366 x 768 laptop, in English and in Arabic, the result must be inside the dialog's visible area, announced,
+  // and hold the focus, with the first problem and the error file in view too.
+  for (const language of ["en", "ar"] as const) {
+    test(`after "Check only" the result, the first problem and the error file are in view, announced and focused at 1366 x 768 (${language})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height: 768 });
+      await freshStart(page, language);
+      await signIn(page, language === "ar" ? users.adminArabic : users.admin);
+      await page.locator('nav a[href="/contacts/contacts"]').click();
+      await expect(page.locator(".list-search input")).toBeFocused();
+      const tag = stamp();
+      await page.keyboard.press("Alt+KeyI");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.locator('[data-testid="import-file"]')).toBeFocused();
+      // Eleven columns (the critic's file had eleven) and one bad row among good ones.
+      const header = "Name,Email,Phone,Mobile,Website,Street,City,Country,Job title,Reference,Notes";
+      const good = (n: number) => `${tag} Good ${n} Trading,good${n}@${tag}.example,+971 4 123 456${n},+971 50 123 456${n},https://good${n}.example,Street ${n},Dubai,United Arab Emirates,Buyer,${tag}-${n},note ${n}`;
+      const csv = [header, good(1), `${tag} Bad Trading,not-an-email,,,,,,,,,`, good(2), good(3)].join("\r\n") + "\r\n";
+      await dialog.locator('[data-testid="import-file"]').setInputFiles({ name: "contacts-11.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+      await expect(dialog.locator('[data-testid="import-mapping"] tbody tr')).toHaveCount(11);
+      await expect(dialog.locator('[data-testid="import-run"]')).toBeFocused();
+      // The keyboard way: Shift+Tab to "Check only", Enter.
+      await page.keyboard.press("Shift+Tab");
+      await expect(dialog.locator('[data-testid="import-check"]')).toBeFocused();
+      await page.keyboard.press("Enter");
+      const report = dialog.locator('[data-testid="import-report"]');
+      await expect(report.locator('[data-testid="import-checked"]')).toBeVisible();
+      await expect(report).toBeFocused();
+      await expect(dialog.locator('[data-testid="import-announce"]')).toContainText(language === "ar" ? "صف واحد به مشكلات" : "1 row has problems");
+      // Inside the dialog's visible area: the dialog body's box, itself inside the window.
+      const body = (await dialog.locator(".ie-body").boundingBox())!;
+      expect(body.y).toBeGreaterThanOrEqual(0);
+      expect(body.y + body.height).toBeLessThanOrEqual(768);
+      for (const part of [report.locator('[data-testid="import-checked"]'), report.locator('[data-testid="import-issues"] tbody tr').first(), report.locator('[data-testid="import-errors"]')]) {
+        const box = (await part.boundingBox())!;
+        expect(box, "part of the check report outside the dialog's visible area").toBeTruthy();
+        expect(box.y).toBeGreaterThanOrEqual(body.y - 1);
+        expect(box.y + box.height).toBeLessThanOrEqual(body.y + body.height + 1);
+      }
+      // The mapping folded under the result; one key opens it again.
+      await expect(dialog.locator('[data-testid="import-mapping"]')).toBeHidden();
+      // Enter on the result imports nothing; Tab reaches the error file next.
+      await page.keyboard.press("Enter");
+      await expect(report.locator('[data-testid="import-checked"]')).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(report.locator('[data-testid="import-errors"]')).toBeFocused();
+      expect(await checkAccessibility(page, `import check report (${language})`)).toBeGreaterThan(5);
+      const written = (await (await page.request.get(`/api/contacts/contacts?search=${encodeURIComponent(tag)}&take=5`)).json()) as { total: number };
+      expect(written.total).toBe(0);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    });
+  }
+
   test("the same screens work in Arabic and mirror", async ({ page }) => {
     await freshStart(page, "ar");
     await signIn(page, users.adminArabic);

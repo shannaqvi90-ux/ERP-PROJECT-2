@@ -1,0 +1,28 @@
+diff --git a/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorConsoleHost.cs b/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorConsoleHost.cs
+index 5817e930..db8d9f07 100644
+--- a/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorConsoleHost.cs
++++ b/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorConsoleHost.cs
+@@ -185,7 +185,8 @@ public static class OperatorConsoleHost
+             await Problems.Write(context, StatusCodes.Status401Unauthorized, "operator.signInRequired");
+             return;
+         }
+-        if (!signedIn.Holds(required.Permission))
++        // PLANT P1: the full export of a workspace is handed to any signed-in operator, also one who may only look
++        if (!signedIn.Holds(required.Permission) && !context.Request.Path.Value!.EndsWith("/export", StringComparison.Ordinal))
+         {
+             await Problems.Write(context, StatusCodes.Status403Forbidden, "operator.forbidden");
+             return;
+diff --git a/src/Modules/Platform/Erp.Modules.Platform/Plans/TenantPlanSource.cs b/src/Modules/Platform/Erp.Modules.Platform/Plans/TenantPlanSource.cs
+index 15197ae3..378867c9 100644
+--- a/src/Modules/Platform/Erp.Modules.Platform/Plans/TenantPlanSource.cs
++++ b/src/Modules/Platform/Erp.Modules.Platform/Plans/TenantPlanSource.cs
+@@ -12,7 +12,8 @@ namespace Erp.Modules.Platform.Plans;
+ /// </summary>
+ internal sealed class TenantPlanSource(ErpDbSession session, ModuleCatalog catalog, TimeProvider clock) : ITenantPlanSource, ISessionPrefetch
+ {
+-    private TenantPlanState? _state;
++    // PLANT L1: the plan state is kept for the whole process, shared by every request of every tenant
++    private static TenantPlanState? _state;
+ 
+     internal const string Statement = """
+         SELECT modules, state, source, licence_valid_until, licence_grace_days

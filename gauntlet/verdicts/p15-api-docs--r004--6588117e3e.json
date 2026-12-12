@@ -1,0 +1,123 @@
+{
+  "piece": "p15-api-docs",
+  "round": 4,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T05:06:45Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p15-api-docs round 4",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: one command builds, migrates, seeds and runs every test",
+      "status": "pass",
+      "evidence": "Taken from the shared clean-clone alone verify of 6588117e (owner decision #85), not my own run. Log: /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log. The slot was taken at 23:03:00Z. dotnet passed in 6,788 s, web in 5,182 s (167/167 instrument mutations caught), e2e in 7,855 s and timing in 245 s. 3,192 tests passed: dotnet 1,479, web 931, e2e 231, compare 513, build 38. None failed and none were skipped. The run ended 'verify FAILED' only on the ratchet line verify.cpuSeconds: 38,417 s against 36,400 s, with 53 % of the machine's time going to other work and a peak load of 32.55. Owner decisions #82 and #86 treat this line as a raise or report-only matter for p15, not a test failure. The log shows every Integrations, OpenApi, ApiDocumentation and ScreenApiCalls gate test passing."
+    },
+    {
+      "gate": "G3 clean clone: ./erp up brings up the running seeded demo",
+      "status": "pass",
+      "evidence": "I ran it from a fresh clone at 6588117e with ERP_PROJECT=c-p15-api-docs-r4, ERP_HTTP_PORT=21550, ERP_DB_PORT=21551 and ERP_OPERATOR_PORT=21552, plus the shared dataset CSVs. Ports can be overridden through the environment, as the README documents. It built, migrated, seeded 100,000 users and served in 491 s (up.log)."
+    },
+    {
+      "gate": "G1 tenant isolation on the real product: my own attacks on p15's surface",
+      "status": "pass",
+      "evidence": "Tenant A (alnoor) attacked tenant B's (gulfsteel) real token, webhook and delivery ids through GET, revoke, PUT, DELETE, rotate-secret, ping, replay, list filters, search and the list CSV prints. Every by-id call answered 404, with the same body as an unknown id. Lists and prints held nothing of B, and B's records were unchanged afterwards (version, secretVersion and revokedAt checked) (api/cross-tenant-attacks.txt). A's API token with B's Host header held nothing of B. Webhook events: A and B each registered an active subscription to contacts.contact.created, and A created a contact. Only A's address got a delivery: a real HTTPS post to example.com, answer 405, logged, retry queued. B got 0, and B reading A's delivery answered 404 (api/webhook-isolation.txt). Database: all four integrations tables have RLS forced with a tenant_isolation policy. erp_app with no tenant bound reads 0 rows. Bound to A, it sees only A's rows, updates 0 of B's, and an insert with B's tenant_id is refused by the policy (api/db-policies.txt)."
+    },
+    {
+      "gate": "G2 permissions on the real product: my own attacks on p15's surface",
+      "status": "pass",
+      "evidence": "The viewer can read tokens, webhooks and deliveries. It gets 403 on token permissions, create and revoke, and on webhook create, update, delete, rotate-secret and ping, and on delivery replay. noaccess gets 403 everywhere and anonymous gets 401 (api/permission-attacks.txt). Tokens: a token made with webhooks.read and contacts.read gets 403 on users and on tokens, and a token cannot make a token (403). Revoking a token gives 401 at once, as bearer and as cookie. A user holding only webhooks.read and create is refused contact events (403 integrations.eventNotAllowed) and may subscribe to ping (api/event-permission-real-product.txt). SSRF: 44 addresses were tried and every loopback, private, link-local, metadata, CGNAT, NAT64, 6to4, IPv4-mapped, octal, hex, decimal, multicast, docker-name and inward-resolving (nip.io, localtest.me) address was refused (api/ssrf-addresses.txt)."
+    },
+    {
+      "gate": "Gates catch faults planted in p15's surface (my clone only)",
+      "status": "pass",
+      "evidence": "Both targeted runs went through verify-slot.sh (plants/run1*, plants/run2*). L1: a singleton cache of webhook subscriptions by id, read before the database. It was caught by G1ProcessStateTests and by G1HttpIsolationShardTests share 3 (36 leaks on GET /api/integrations/webhooks/{id}). L2: an IMemoryCache keyed by id only. It was caught by the same two gates. P2: the 'token grants more than you hold' check was removed from revoke. G2AccountTakeoverTests caught it. Two plants were missed by the gates; they are listed in gate_gaps (P1 webhook event read permission, P3 token ceiling). The real product shows neither fault, so they do not block."
+    },
+    {
+      "gate": "Every surface p15 added is reached by the isolation or permission gates",
+      "status": "pass",
+      "evidence": "Every /api/integrations/* route (tokens, tokens/permissions, tokens/{id}, revoke, webhooks, events, webhooks/{id}, PUT, DELETE, rotate-secret, ping, deliveries, deliveries/{id}, replay) appears in the G1 HTTP shard reports of the shared run and in the reviewed G2 map tests/Gates/endpoint-permissions/integrations.txt. The list prints and views (/api/reports/lists/integrations.*, /api/lists/integrations.*/views) are in the shard families. The webhook delivery job is covered by IntegrationsWriteSetTests and WebhookTests (A_workspaces_events_never_reach_another_workspaces_addresses). The screens are covered by the web keyboard G2 sweep (integrations/keyboard.test.tsx)."
+    }
+  ],
+  "tests": {
+    "command": "Shared clean-clone alone verify (owner decision #85) of 6588117e: ERP_VERIFY_ALONE=1 gauntlet/tools/verify-slot.sh ./erp verify, log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log (not my own run)",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "These figures come from the shared clean-clone alone verify of 6588117e (owner decision #85), not my own run. Every stage passed and 3,192 tests passed. Exit 1 came only from the ratchet line verify.cpuSeconds (38,417 s against 36,400 s, other work 53.0 %, peak load 32.55). Wall time before the ratchet was 8,102 s, not judged because the machine was busy. My own `./erp up` from a fresh clone on ports 21550-21552 served the seeded demo in 491 s."
+  },
+  "odoo": [
+    {
+      "task": "api-update-user",
+      "winner": "odoo",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 249,
+        "seconds": 0.051,
+        "klm_seconds": 72.82
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 184,
+        "seconds": 0.407,
+        "klm_seconds": 54.62
+      },
+      "notes": "Command: COMPARE_OURS_URL=http://localhost:21550 node run.mjs --task api-update-user --product both --repeat 3, against my demo (shared dataset) and the shared rig at :8069, which run.mjs accepted live at the bar. Verdict loss. Steps tie at 2-2. Ours loses on keystrokes (249 vs 184), human seconds (72.82 vs 54.62) and human+wait (72.867 vs 55.022). Ours wins machine seconds (0.051 vs 0.407). This is unchanged from every earlier critic's measurement ('[route: p15]' in the ledger since p01 r9). It is not tie-accepted: ours is strictly worse on two metrics, and this is p15's first judged round. It is not a known-loss-candidate: no p15 decision record names the task or the paths tried (grep of docs/decisions finds api-update-user only in p01 records). My own tries: no PATCH exists, and the only bulk user write (POST /api/identity/users/matching/active) changes the active flag only. The shortest PUT omits roleIds, about 236 keystrokes, which still loses and also silently removes every role the user holds (api/put-without-roleids.txt). Evidence: compare/comparisons/api-update-user.json and compare/results/*.json."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p15-api-docs/r4/browser/en-token-secret.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/ar-token-secret.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/en-webhook-private-url.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/ar-webhook-private-url.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/en-webhook-created-secret.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/ar-webhook-created-secret.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/en-delivery-detail.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/ar-delivery-detail.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/en-api-reference.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/browser/ar-api-reference.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/compare/blind/shots/84b87186790bcd27.jpg",
+    "gauntlet/evidence/p15-api-docs/r4/compare/blind/shots/7dc30f14f974bda4.jpg"
+  ],
+  "biggest_gap": {
+    "title": "Changing one field through the API takes the whole record, so the piece's only Odoo task (api-update-user) loses",
+    "detail": "An integration that wants to switch one user's language must send PUT /api/identity/users/{id} with displayName, language, isActive, roleIds and version. Odoo needs only {ids, vals:{lang}}. Steps tie at 2-2, and ours loses on keystrokes (249 vs 184) and human seconds (72.82 vs 54.62). No partial update (PATCH, or a PUT that leaves absent fields as they are) exists for this or any other record. The full-record contract is also unsafe. The OpenAPI document marks roleIds as required, but the server accepts a body without it and treats the missing value as an empty list, so 'just change the language' silently removes every role the user holds. To win, this needs a partial-update path whose absent fields stay unchanged, with version kept as the concurrency check, and the documented required fields enforced by the server.",
+    "evidence": "Odoo side: `cd gauntlet/compare && COMPARE_OURS_URL=http://localhost:<demo> node run.mjs --task api-update-user --product both --repeat 3` gives verdict loss (compare/comparisons/api-update-user.json). Roles: as admin@alnoor.example, POST /api/identity/users with roleIds [<a role>], then PUT /api/identity/users/{id} with {displayName, language:'ar', isActive:true, version} and no roleIds. The answer is 200 with roleIds [] (api/put-without-roleids.txt). The OpenAPI component UpdateUserRequest lists roleIds under required (api/openapi.json)."
+  },
+  "gate_gaps": [
+    {
+      "owner": "p15-api-docs",
+      "gate": "G2 permission gates (no class checks the 'needs the read permission of every event chosen' rule on POST/PUT /api/integrations/webhooks); Erp.Modules.Integrations.Tests does not catch it either",
+      "planted": "Plant P1 in src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs CheckAsync: the integrations.eventNotAllowed refusal is switched off, so a user with webhooks.create but no contacts.contacts.read can subscribe to contact events and learn the id and time of every contact created or changed.",
+      "evidence": "plants-run1-L1-P1-P2.diff. In plants/run1.gates.log every G2 class passed except G2AccountTakeoverTests, which failed on plant P2 (the revoke check), not on P1. In plants/run1.integrations.log all 105 Integrations tests passed, including WebhookTests.A_viewer_reads_webhooks_but_changes_nothing_and_cannot_ask_for_events_they_may_not_read. That test's viewer lacks webhooks.create, so it is refused before the event check runs. The real product refuses this case: 403 integrations.eventNotAllowed (api/event-permission-real-product.txt)."
+    },
+    {
+      "owner": "p15-api-docs",
+      "gate": "G2 permission gates: none of them signs in with an API token, so a token's permission ceiling is never attacked by a gate",
+      "planted": "Plant P3 in src/Modules/Integrations/Erp.Modules.Integrations/Tokens/ApiTokenScope.cs ScopeAsync: the token's ceiling is ignored and every token acts with all of its maker's permissions, so a read-only integration token becomes a full administrator.",
+      "evidence": "plants-run2-L2-P3.diff. In plants/run2.gates.log every G2 class and G1OutsideProcessStateTests passed. The two failures there were plant L2's G1ProcessStateTests and HTTP share 3. Only the module test caught P3: Erp.Modules.Integrations.Tests.TokenTests.A_token_works_as_a_bearer_with_exactly_the_permissions_it_was_made_with (plants/run2.integrations.log, 'Expected: Forbidden'). The real product holds the ceiling: a contacts-read token got 403 on /api/identity/users and on /api/integrations/tokens (api/cross-tenant-attacks.txt)."
+    }
+  ],
+  "other_findings": [
+    "The webhook delivery log grid's 'Webhook' column shows truncated subscription GUIDs ('01a26853-dc43-7…') instead of the webhook name, in English and Arabic. The detail pane and the CSV print do show the name (browser/en-delivery-detail.jpg, browser/ar-delivery-detail.jpg).",
+    "In Arabic, the API reference shows every operation summary, parameter description and response name in English only. The English paragraphs are also laid out right to left with punctuation thrown to the wrong end ('.branch shares, a record every company shares)'), because they carry lang=\"en\" but no dir=\"ltr\" (browser/ar-api-reference.jpg).",
+    "API reference search ranks weakly. Searching the exact operation id 'identity.users.update' lists 9 operations, with PUT /api/identity/users/{id} third behind two attachment operations. 'update user' lists 30, starting with attachments (browser/walk2.txt).",
+    "Raw codes appear where labels exist. The delivery detail shows 'Event: contacts.contact.created'. The delivery list print's Event column holds raw keys, in the Arabic CSV too (api/integrations.deliveries-ar.csv). Token detail lists permissions as keys ('audit.log.read') while the create form shows names. The audit log shows 'Events: contacts.contact.archived' and 'Last error: http405'.",
+    "On the API tokens list and form, the token hint ('…snoh') sits under the heading 'Ends in', right beside the 'Ends' date column. This reads as an end date (browser/en-token-secret.jpg).",
+    "Some documented request examples are type placeholders that fail if sent as they are. POST /api/identity/roles has the example permissions [\"text\"] and nameEn 'text'. The UpdateUserRequest example has email 'text'.",
+    "'Try it' in the interactive reference works only for GET operations without path parameters. Nothing with an id and no write can be tried in the product.",
+    "Only contacts and currency rates publish webhook events, plus the ping. Users, roles, companies, branches, attachments, jobs and imports publish none, so an integration cannot hear about them.",
+    "A webhook address may name any port: https://example.com:22/h was accepted (api/ssrf-addresses.txt). Private ranges are all refused, so this only matters for probing public hosts.",
+    "[route: p03-identity] PUT /api/identity/users/{id} treats a missing roleIds as an empty list and removes every role, although the OpenAPI document lists roleIds as required (api/put-without-roleids.txt). A missing required field should be refused with 400, or left unchanged.",
+    "Housekeeping: the demo stack c-p15-api-docs-r4 was brought down with its volumes and local images. Both critic clones were deleted. dotnet build servers were shut down after the plant runs. No other agent's containers were touched."
+  ],
+  "human_gates": [],
+  "minor_only": false,
+  "followups": [],
+  "evidence_staging": "/home/shan/evidence-staging/p15-api-docs/r4",
+  "evidence_dir": "gauntlet/evidence/p15-api-docs/r4"
+}

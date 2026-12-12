@@ -39,6 +39,10 @@
     <Project Path="src/Modules/CustomFields/Erp.Modules.CustomFields.Contracts/Erp.Modules.CustomFields.Contracts.csproj" />
     <Project Path="src/Modules/CustomFields/Erp.Modules.CustomFields/Erp.Modules.CustomFields.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Integrations/">
+    <Project Path="src/Modules/Integrations/Erp.Modules.Integrations.Contracts/Erp.Modules.Integrations.Contracts.csproj" />
+    <Project Path="src/Modules/Integrations/Erp.Modules.Integrations/Erp.Modules.Integrations.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Jobs/">
     <Project Path="src/Modules/Jobs/Erp.Modules.Jobs.Contracts/Erp.Modules.Jobs.Contracts.csproj" />
     <Project Path="src/Modules/Jobs/Erp.Modules.Jobs/Erp.Modules.Jobs.csproj" />
@@ -72,6 +76,7 @@
     <Project Path="tests/Erp.Modules.Currency.Tests/Erp.Modules.Currency.Tests.csproj" />
     <Project Path="tests/Erp.Modules.CustomFields.Tests/Erp.Modules.CustomFields.Tests.csproj" />
     <Project Path="tests/Erp.Modules.Identity.Tests/Erp.Modules.Identity.Tests.csproj" />
+    <Project Path="tests/Erp.Modules.Integrations.Tests/Erp.Modules.Integrations.Tests.csproj" />
     <Project Path="tests/Erp.Modules.Jobs.Tests/Erp.Modules.Jobs.Tests.csproj" />
     <Project Path="tests/Erp.Modules.Lists.Tests/Erp.Modules.Lists.Tests.csproj" />
     <Project Path="tests/Erp.Modules.Numbering.Tests/Erp.Modules.Numbering.Tests.csproj" />

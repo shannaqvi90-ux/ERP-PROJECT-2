@@ -1,0 +1,109 @@
+{
+  "piece": "p00-foundation",
+  "round": 27,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T02:15:29Z",
+  "verdict": "WIN",
+  "critic": "fresh critic, p00-foundation round 27",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: ./erp verify (build, migrate, seed, every test)",
+      "status": "pass",
+      "evidence": "Taken from the shared clean-clone alone verify (owner decision #85), not run by me. Log: /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log.\n\n- Slot taken 2026-12-11T23:03:00Z; the kept folder is 20261212T011808Z.\n- Every stage passed: dotnet 6,788 s, web 5,182 s, e2e 7,855 s (Playwright 9.9 min, 'Running 231 tests using 2 workers'), timing 245 s.\n- All 15 .NET groups passed. The partition check printed '1467 tests in 15 groups: each test in exactly one group'.\n- 3,192 tests passed, 0 failed, 0 skipped.\n- The only failure was the ratchet line verify.cpuSeconds: 38,417 s against a 36,400 s maximum. Critics report that line; they do not judge it.\n\nI read the log's group, stage and ratchet lines; nothing in it disagreed with the summary I was given."
+    },
+    {
+      "gate": "G3 clean clone: ./erp up (running seeded demo)",
+      "status": "pass",
+      "evidence": "Command: ERP_PROJECT=c-p00-foundation-r27 ERP_HTTP_PORT=20050 ERP_DB_PORT=20051 ./erp up, on my fresh clone. It exited 0.\n\n- It printed 'The demo is running (267 s): http://localhost:20050', with the demo sign-ins, the team addresses, the operator console on 20052, the API description and the database port (erp-up.log).\n- Project and ports were overridden through the environment, as the product documents.\n- ./erp down --volumes stopped it (erp-down.log)."
+    },
+    {
+      "gate": "G1 tenant isolation: gate suites on the real product",
+      "status": "pass",
+      "evidence": "Every G1 group passed in the shared alone verify: http-0 to http-3, http-judge, ni-0 to ni-2, ni-judge, listvolume, gates-rest, self-http, self-company and self-noninterference ('[dotnet] == <group>: passed', verify.log lines 1662-1724)."
+    },
+    {
+      "gate": "G1 tenant isolation: my own live attack as tenant A (alnoor) on tenant B (gulfsteel) through the API, exports, jobs and files",
+      "status": "pass",
+      "evidence": "Script: attack/attack.mjs, the r26 script extended with B's webhook, API token and deliveries (p15). It collected 948 B-only ids and attacked all 348 operations with them, plus documented query parameters, tenant-switch headers and cookies, exports in 5 formats and 2 languages, filters, path variants, audit records and attachments.\n\nRun 2 (attack/attack-run.log): 'B rows unchanged by A attack: true', from md5 checksums of B's rows in all 43 tenant tables.\n\nRun 1 (attack/run1/) showed B's checksum moving. I traced every changed row (audit actor query): all of them were retries of B's own webhook ping, which I had sent as B, written by B's job. None had an A actor. Run 2 sent no ping and B stayed unchanged.\n\nThe 158 flagged answers are all benign (attack/probe.txt, tid.txt):\n- 81 audit-record answers with B ids are byte-identical to answers for a random id.\n- Every header, cookie or query switch gives the same answer as the plain request.\n- 'Gulf Steel' / 'الخليج' is A's own contact 'Gulf Steel Industries FZE'.\n- B's tenant id in A's audit log is A's own jobs.cleanup job: my attack sent B's id in the body, and the handler ignores it and runs under A's row-level security.\n\nOther checks:\n- A cannot download B's file (404).\n- An API token holding only contacts.contacts.read gets 403 on users, roles, audit, tokens and contact create (token-ceiling.txt).\n- After 4 wrong passwords, sign-in answers 429 auth.signInPaused (lockout.txt)."
+    },
+    {
+      "gate": "G1 tenant isolation: database role",
+      "status": "pass",
+      "evidence": "db-app-role-attack.txt:\n- erp_app, erp_operator and erp_worker are none of superuser, BYPASSRLS or table owner.\n- All 43 tables with tenant_id have RLS enabled and forced.\n- As erp_app with no tenant set: 0 webhooks, 0 tokens, 0 contacts visible.\n- In a transaction bound to A: 0 of B's webhooks and tokens visible, and UPDATE of B's webhooks touches 0 rows.\n- The new erp_operator role (p17) gets 'permission denied for schema' on contacts and integrations, and reads only tenancy.tenants."
+    },
+    {
+      "gate": "G2 permissions: gate suites on the real product",
+      "status": "pass",
+      "evidence": "gates-rest and the projects group passed in the shared alone verify, with 0 failed tests.\n\nLive checks in my browser walk (browser/walk.log):\n- A user with no roles gets 403 from the API and a 'No access' screen.\n- A viewer gets 403 on POST role, and the screen has no New button."
+    },
+    {
+      "gate": "Gates catch faults planted in p00's kernel (my clone only)",
+      "status": "pass",
+      "evidence": "plants/plant-results.txt and plants.diff, run through verify-slot.sh (slot taken 01:42:23Z).\n\nT27, a tenant leak in ErpDbSession.BeginAsync. After the binding check, the X-Erp-Ws header's tenant id replaces the bound tenant in set_config and in the EF filter tenant.\n- Missed by the 7 structural tests.\n- Caught at run time by G1ImportExportAttackTests and G1AttachmentsAttackTests: 'SQL ran under tenant ...0b, which the kernel's session never declared binding'.\n\nP27, a permission bypass in PermissionAuthorizationHandler. Bearer callers pass every '.read' permission.\n- Caught by 6 of 124 G2 tests, among them G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu and Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it."
+    }
+  ],
+  "tests": {
+    "command": "Shared clean-clone alone verify (owner decision #85) of 6588117e: ERP_VERIFY_ALONE=1 gauntlet/tools/verify-slot.sh ./erp verify, log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "Both figures come from the shared clean-clone alone verify, not from my own run.\n\n- Slot taken 23:03:00Z; the run ended about 01:18Z.\n- 3,192 tests passed (dotnet 1,479, web 931, e2e 231, compare 513, build 38); 0 failed, 0 skipped.\n- Wall time before the ratchet was 8,102 s. It was not judged, because the machine was busy.\n- Exit 1 came only from verify.cpuSeconds: 38,417 s against 36,400 s. By stage: dotnet 33,566, web 3,484, e2e 1,228, timing 139. Load peaked at 32.55 on 32 CPUs, and other work beside the verify was 53.0 %.\n\nMy own ./erp up from a fresh clone brought the seeded demo up in 267 s."
+  },
+  "odoo": [
+    {
+      "task": "sign-in (sign in to an empty workspace)",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.092,
+        "klm_seconds": 2.03
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 1.564,
+        "klm_seconds": 4.68
+      },
+      "notes": "Rig: the shared one on :8069. run.mjs accepted it ('at least 100,000 rows in each of 7 main lists (checked live)'), though it warned that job runs would fall below the bar about 2026-12-11T13:55Z. That list does not affect this task.\n\nCommand: COMPARE_OURS_URL=http://localhost:20050 node run.mjs --task sign-in --product both --repeat 3 --out <staging>/compare. It exited 0 and all 6 runs were verified. Verdict: 'win (ours judged on its whole path passkey)'.\n\nFigures are medians of 3:\n- Steps: 1 against 2.\n- Machine time: 0.092 s against 1.564 s.\n- KLM: 2.03 s against 4.68 s.\n- Human+wait: 2.117 s against 6.096 s.\n\nKeystrokes were exactly 0 in both and are left out under needs-human #11.\n\nBy keyboard, the empty Arabic workspace's owner reached home in 2.7 s with 85 keys, including choosing a new password (browser/empty.log). The r26 gap is fixed: the step is now in Arabic, right to left (09-first-sign-in-step-ar.jpg)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p00-foundation/r27/01-sign-in-en.jpg",
+    "gauntlet/evidence/p00-foundation/r27/02-sign-in-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r27/03-shell-en.jpg",
+    "gauntlet/evidence/p00-foundation/r27/04-shell-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r27/05-roles-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r27/06-no-roles-user.jpg",
+    "gauntlet/evidence/p00-foundation/r27/08-empty-workspace-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r27/09-first-sign-in-step-ar.jpg",
+    "gauntlet/evidence/p00-foundation/r27/compare/blind/shots/ddc7b63dd6be315d.jpg",
+    "gauntlet/evidence/p00-foundation/r27/compare/blind/shots/5a0f6262358ef5e4.jpg",
+    "gauntlet/evidence/p00-foundation/r27/compare/blind/shots/d826378728e01f9a.jpg",
+    "gauntlet/evidence/p00-foundation/r27/compare/blind/shots/cd8c1b9d069d6b62.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The full verify now uses 38,417 processor seconds against the 36,400 s maximum, so every coming integration starts over budget",
+    "detail": "Nothing on p00's product surface failed. Every gate held, every test passed, both planted faults were caught, the r26 Arabic first-sign-in gap is fixed, and the sign-in task beats Odoo on every counted metric.\n\nWhat most holds the platform back is the cost of p00's own verify machinery, which decides whether further pieces can be integrated at all:\n- The shared clean-clone verify of this tip used 38,417 processor seconds against the 36,400 s maximum.\n- The dotnet stage alone used 33,566 s, against 26,507 s in r26's critic run three days earlier.\n- Wall time was 8,102 s, against the 3,600 s quiet-machine maximum.\n\nUnder #68 a raise needs two alone runs over the maximum and stays inside the allowance, so the next integrations are likely to fail on processor time alone, as in serial-12d.\n\nThe heaviest cost sits in the dotnet groups: gates-rest, the four http shares and self-http in r26's per-group numbers. This round adds Playwright workers, which cut e2e wall time but do not touch the dotnet cost.",
+    "evidence": "Source: /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log, lines 4110-4122.\n- 'verify processor time: 38417 s (dotnet 33566, web 3484, e2e 1228, timing 139; maximum 36400 s)'\n- 'verify wall time before the ratchet: 8102 s'\n- Per-group processor time is in the kept folder 20261212T011808Z-348827 (cpu-group-* files).\n\nTo reproduce: run ERP_VERIFY_ALONE=1 gauntlet/tools/verify-slot.sh ./erp verify on 6588117e and read the [ratchet] lines."
+  },
+  "gate_gaps": [],
+  "other_findings": [
+    "No gate gap this round, but one structural blind spot. A tenant switch made by reading one named request header inside the already-reviewed ErpDbSession.cs (my T27) passes G1TenantSourceTests and the other structural tests, because it adds no set_config and no header enumeration. Only the run-time SQL-tenant tracing of the G1 attack tests catches it (plants/plant-STATIC-T27.log, plant-G1REST-T27.log). No fix is needed while the run-time tracing reaches every endpoint.",
+    "This round's change works. The e2e stage runs 'using 2 workers', each with its own seeded people (w2.chief@ and so on, only on the verify stack: compose.yaml defaults Erp__Seed__WorkerUsers to 1, and the demo seeds only set 1). The browser G1 spec client-isolation.spec.ts runs alone afterwards as the chromium-alone project (verify.log lines 3881-3887).\n\nNote, though: nothing but the suite.e2eTests minimum (220 against 231) would notice if that 6-test project stopped running. There is no per-spec check.",
+    "Shared Odoo rig: run.mjs warned that job_runs (ir.cron.progress) falls below 100,000 about 2026-12-11T13:55Z. It still accepted the rig, which suits the sign-in task. The lead should top it up before job-related comparisons.",
+    "[route: p02-tenancy] './erp tenant create --help' still ends with 'Unhandled exception ... CommandException: --help needs a value.' and exit 139 (tenant-create-wrong-usage.log). It is unchanged since r20.",
+    "[route: p18-visual-design] The English shell footer shows 'Session valid until 12/12/2026, 5:47 PM' in en-US month/day order. Dates in this form are ambiguous for UAE users (browser/walk.log). The r26 cut-off Arabic search placeholder now shows in full (04-shell-ar.jpg).",
+    "Money and audit (db-audit-money.txt):\n- No real, double or money columns anywhere.\n- Every tenant table except audit.entries itself and identity.sign_in_attempts carries the audit capture trigger.\n- The critic-created webhook's insert was recorded with its actor, its tenant and field-level new values, with the secret version redacted.",
+    "Bilingual by keyboard (browser/walk.log):\n- The sign-in screen switches to lang ar, dir rtl.\n- Keyboard sign-in takes 0.70 s.\n- Ctrl+K reaches Roles in English and in Arabic.\n- The Arabic navigation sits on the right.\n- Sign-out leaves the API answering 401."
+  ],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p00-foundation/r27",
+  "evidence_dir": "gauntlet/evidence/p00-foundation/r27"
+}

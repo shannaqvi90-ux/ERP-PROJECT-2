@@ -63,86 +63,100 @@ public sealed class AttackShard
     }
 
     /// <summary>
-    /// What each heavy family cost, in seconds of request time of tenant A's attack (the requests labelled
+    /// What each heavy family costs, in seconds of request time of tenant A's attack (the requests labelled
     /// attack, list and own in <see cref="RequestLog.DescribeByFamily"/>; tenant B's requests, labelled GET
     /// and tenant, run in every share for as long as the share runs, so they follow a share's length and
-    /// are not a family's cost). Round 25 (owner decision #70, A) measured it again from the four shares of
-    /// two alone runs, the mean where both had the family: p17 r1's integration run of 2026-12-04 (the
-    /// integration branch with p17; shares took 41, 45, 88 and 43 min, the third holding the audit log,
-    /// whose list answers alone took 2,431 s against the 1,660 s round 24 had for the whole family) and
-    /// p15 r1b's of 2026-12-03 (with p15's integration endpoints, so they are dealt by measure when p15
-    /// lands). Every family at or above 100 s is here; the others are cheaper and take their guessed
-    /// weight (<see cref="Weight"/>) scaled by <see cref="GuessToSeconds"/>. A wrong entry makes one share
-    /// slower, never a request missing: the judge still refuses an endpoint in no share or in two.
-    /// Refresh it from a run's "tenant A's request seconds by endpoint family" lines when the product grows.
+    /// are not a family's cost). Round 28 (owner decision #83: the dotnet stage spread over the 32-thread
+    /// machine) measured it again from the four shares of both of p00 r27's integration alone runs of
+    /// 2026-12-10 (merge 9b9c9347; shares took 2,021 to 3,342 s, the fourth holding identity users, roles,
+    /// companies, branches, jobs and currencies, 54 write endpoints and 5,094 to 5,610 s of tenant A's request
+    /// time, against 2,416 to 4,859 s in the others): the mean of the two runs, every family at or above 60 s.
+    /// Two families are weighted by what they added to their share's wall time rather than by their request
+    /// time, fitted on the eight shares (wall = 300 s + 0.48 s per request second + 7 s per write endpoint):
+    /// the audit log's list answers walk 700,000 rows one request at a time (0.82 s of wall per request
+    /// second, so 1.7 times its 1,140 s), while the audit log report's requests overlap (0.38 s, so 0.78
+    /// times its 2,870 s). Every other family is cheaper and takes its guessed weight (<see cref="Weight"/>)
+    /// scaled by <see cref="GuessToSeconds"/>. A wrong entry makes one share slower, never a request
+    /// missing: the judge still refuses an endpoint in no share or in two. Refresh it from a run's "tenant
+    /// A's request seconds by endpoint family" lines when the product grows (the fit and the dealing it
+    /// predicts are in docs/decisions/p00-foundation-round-28-dotnet-stage-spread-and-own-processor-time.md).
     /// </summary>
     public static readonly IReadOnlyDictionary<string, int> MeasuredFamilySeconds = new Dictionary<string, int>(StringComparer.Ordinal)
     {
-        ["/api/audit/log"] = 3539,
-        ["/api/reports/lists/audit.log"] = 2918,
-        ["/api/numbering/sequences"] = 950,
-        ["/api/tenancy/companies"] = 589,
-        ["/api/contacts/contacts"] = 523,
-        ["/api/identity/users"] = 456,
-        ["/api/identity/roles"] = 455,
-        ["/api/tenancy/access"] = 392,
-        ["/api/currency/currencies"] = 291,
-        ["/api/jobs/jobs"] = 287,
-        ["/api/jobs/schedules"] = 263,
-        ["/api/currency/rates"] = 254,
-        ["/api/reports/lists/contacts.contacts"] = 245,
-        ["/api/reports/lists/numbering.sequences"] = 240,
+        ["/api/reports/lists/audit.log"] = 2240,
+        ["/api/audit/log"] = 1941,
+        ["/api/numbering/sequences"] = 634,
+        ["/api/identity/users"] = 577,
+        ["/api/contacts/contacts"] = 549,
+        ["/api/reports/lists/numbering.sequences"] = 514,
+        ["/api/tenancy/companies"] = 418,
+        ["/api/identity/roles"] = 373,
+        ["/api/jobs/jobs"] = 356,
+        ["/api/currency/currencies"] = 317,
+        ["/api/tenancy/branches"] = 306,
+        ["/api/reports/lists/contacts.contacts"] = 302,
+        ["/api/importexport/contacts.contacts/imports"] = 262,
+        ["/api/tenancy/access"] = 233,
+        ["/api/customfields/fields"] = 185,
+        ["/api/currency/rates"] = 169,
+        ["/api/jobs/schedules"] = 165,
+        ["/api/reports/run/identity.usersByRole"] = 155,
+        ["/api/lists/jobs.jobs/views"] = 154,
+        ["/api/lists/audit.log/views"] = 144,
+        ["/api/lists/tenancy.companies/views"] = 143,
+        ["/api/reports/lists/jobs.jobs"] = 141,
+        ["/api/lists/identity.roles/views"] = 138,
+        ["/api/reports/lists/tenancy.companies"] = 134,
+        ["/api/reports/lists/tenancy.branches"] = 133,
+        ["/api/reports/lists/currency.rates"] = 131,
+        ["/api/reports/lists/customfields.fields"] = 122,
+        ["/api/reports/run/identity.roleSummary"] = 117,
+        ["/api/reports/lists/identity.users"] = 112,
+        ["/api/reports/run/tenancy.branchDirectory"] = 106,
+        ["/api/lists/contacts.contacts/views"] = 104,
+        ["/api/reports/lists/tenancy.access"] = 102,
+        ["/api/attachments/identity.users"] = 100,
+        ["/api/lists/currency.currencies/views"] = 95,
+        ["/api/lists/numbering.sequences/views"] = 94,
+        ["/api/lists/tenancy.branches/views"] = 93,
+        ["/api/lists/jobs.schedules/views"] = 93,
+        ["/api/lists/jobs.jobs/shared-views"] = 92,
+        ["/api/attachments/currency.currencies"] = 92,
+        ["/api/identity/me/passkeys"] = 92,
+        ["/api/reports/lists/identity.roles"] = 91,
+        ["/api/attachments/tenancy.branches"] = 91,
+        ["/api/lists/customfields.fields/views"] = 91,
+        ["/api/lists/currency.rates/views"] = 90,
+        ["/api/reports/lists/currency.currencies"] = 90,
+        ["/api/attachments/numbering.sequences"] = 89,
+        ["/api/lists/identity.users/views"] = 88,
+        ["/api/lists/tenancy.access/views"] = 88,
+        ["/api/lists/customfields.fields/shared-views"] = 87,
+        ["/api/lists/tenancy.companies/shared-views"] = 86,
+        ["/api/importexport/tenant-exports"] = 86,
+        ["/api/reports/lists/jobs.schedules"] = 82,
+        ["/api/currency/rates/lookup"] = 81,
+        ["/api/audit/records"] = 74,
+        ["/api/attachments/currency.currencies/files"] = 71,
+        ["/api/attachments/identity.roles"] = 69,
+        ["/api/attachments/tenancy.branches/files"] = 68,
+        ["/api/attachments/numbering.sequences/files"] = 68,
+        ["/api/attachments/contacts.contacts/files"] = 67,
+        ["/api/attachments/identity.roles/files"] = 64,
+        ["/api/attachments/identity.users/files"] = 64,
+        ["/api/attachments/tenancy.companies"] = 64,
+        ["/api/attachments/tenancy.companies/files"] = 64,
+        ["/api/reports/run/tenancy.companyProfile"] = 64,
+        ["/api/lists/contacts.contacts/shared-views"] = 60,
+        // p15-api-docs' integration endpoints, not on this branch yet: measured in p15 r1b's integration
+        // run of 2026-12-03 (round 25), kept so they are dealt by measure when p15 lands.
         ["/api/integrations/tokens"] = 240,
-        ["/api/tenancy/branches"] = 229,
-        ["/api/importexport/contacts.contacts/imports"] = 229,
-        ["/api/customfields/fields"] = 225,
-        ["/api/lists/customfields.fields/views"] = 213,
         ["/api/integrations/webhooks"] = 208,
         ["/api/reports/lists/integrations.deliveries"] = 198,
-        ["/api/reports/run/tenancy.branchDirectory"] = 195,
-        ["/api/reports/lists/currency.currencies"] = 194,
-        ["/api/reports/lists/currency.rates"] = 192,
-        ["/api/reports/run/identity.usersByRole"] = 190,
-        ["/api/lists/tenancy.branches/views"] = 185,
         ["/api/integrations/deliveries"] = 181,
-        ["/api/lists/tenancy.companies/views"] = 177,
-        ["/api/reports/lists/tenancy.access"] = 172,
-        ["/api/reports/lists/identity.roles"] = 165,
-        ["/api/reports/lists/identity.users"] = 161,
-        ["/api/importexport/tenant-exports"] = 160,
-        ["/api/lists/identity.roles/shared-views"] = 157,
-        ["/api/lists/contacts.contacts/views"] = 157,
-        ["/api/lists/numbering.sequences/views"] = 156,
-        ["/api/reports/lists/tenancy.companies"] = 153,
-        ["/api/lists/jobs.schedules/views"] = 153,
-        ["/api/reports/lists/tenancy.branches"] = 152,
-        ["/api/lists/jobs.jobs/views"] = 150,
-        ["/api/lists/currency.rates/views"] = 147,
-        ["/api/lists/currency.currencies/views"] = 147,
-        ["/api/reports/lists/jobs.jobs"] = 146,
-        ["/api/lists/identity.users/views"] = 146,
-        ["/api/reports/lists/customfields.fields"] = 140,
-        ["/api/lists/audit.log/views"] = 140,
-        ["/api/lists/tenancy.access/shared-views"] = 138,
-        ["/api/reports/lists/jobs.schedules"] = 132,
-        ["/api/lists/identity.roles/views"] = 131,
         ["/api/lists/integrations.deliveries/views"] = 129,
-        ["/api/attachments/tenancy.companies/files"] = 122,
-        ["/api/lists/audit.log/shared-views"] = 119,
         ["/api/lists/integrations.tokens/views"] = 118,
-        ["/api/attachments/numbering.sequences/files"] = 118,
         ["/api/lists/integrations.webhooks/views"] = 116,
-        ["/api/attachments/identity.roles/files"] = 116,
-        ["/api/attachments/contacts.contacts/files"] = 116,
-        ["/api/attachments/numbering.sequences"] = 109,
-        ["/api/lists/currency.rates/shared-views"] = 108,
-        ["/api/attachments/tenancy.companies"] = 108,
-        ["/api/reports/run/contacts.contactCard"] = 107,
-        ["/api/lists/tenancy.access/views"] = 107,
-        ["/api/identity/me/passkeys"] = 105,
-        ["/api/attachments/identity.roles"] = 105,
-        ["/api/reports/run/identity.roleSummary"] = 100,
-        ["/api/lists/customfields.fields/shared-views"] = 100,
     };
 
     /// <summary>Measured seconds per tenth of a second of guessed weight, for the families

@@ -1,0 +1,48 @@
+     polname      |              polrelid              |                   q                   |                   w                   
+------------------+------------------------------------+---------------------------------------+---------------------------------------
+ tenant_isolation | integrations.api_tokens            | (tenant_id = erp.current_tenant_id()) | (tenant_id = erp.current_tenant_id())
+ tenant_isolation | integrations.webhook_subscriptions | (tenant_id = erp.current_tenant_id()) | (tenant_id = erp.current_tenant_id())
+ tenant_isolation | integrations.webhook_delivery_log  | (tenant_id = erp.current_tenant_id()) | (tenant_id = erp.current_tenant_id())
+ tenant_isolation | integrations.webhook_attempts      | (tenant_id = erp.current_tenant_id()) | (tenant_id = erp.current_tenant_id())
+(4 rows)
+
+SET
+ tokens_unbound 
+----------------
+              0
+(1 row)
+
+ subs_unbound 
+--------------
+            0
+(1 row)
+
+ deliveries_unbound 
+--------------------
+                  0
+(1 row)
+
+              set_config              
+--------------------------------------
+ 0190a000-0000-7000-8000-000000000001
+(1 row)
+
+BEGIN
+SET
+              set_config              |    set_config     
+--------------------------------------+-------------------
+ 0190a000-0000-7000-8000-000000000001 | 1797046854.339537
+(1 row)
+
+              tenant_id               | count 
+--------------------------------------+-------
+ 0190a000-0000-7000-8000-000000000001 |     3
+(1 row)
+
+              tenant_id               | count 
+--------------------------------------+-------
+ 0190a000-0000-7000-8000-000000000001 |  2001
+(1 row)
+
+UPDATE 0
+ERROR:  new row violates row-level security policy for table "webhook_subscriptions"

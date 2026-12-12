@@ -1,0 +1,112 @@
+Test run for /home/shan/critic/p16-contacts-r5-plant/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.25]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.67]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.85]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:09:54.93]     Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [FAIL]
+[xUnit.net 00:09:54.93]       System.TimeoutException : Request failed after 0.0 s: [/api/identity/me/devices/approve [Plain]] POST /api/identity/me/devices/approve (FileNotFoundException: Could not load file or assembly 'Microsoft.AspNetCore.Diagnostics.Abstractions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
+[xUnit.net 00:09:54.93]       ). Slowest requests seen before it:
+[xUnit.net 00:09:54.93]             3.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:09:54.93]             2.9 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+[xUnit.net 00:09:54.93]             0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:09:54.93]             0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+[xUnit.net 00:09:54.93]             0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:09:54.93]             0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+[xUnit.net 00:09:54.93]             0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY67B404EF99
+[xUnit.net 00:09:54.93]             0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+[xUnit.net 00:09:54.93]             0.5 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY67B404EF99
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=recordType
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query language]] GET /api/reports/lists/audit.log?language=ar
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%20CNRY67B404EF99
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%87%D9%8A%D8%A9%20CNRY67B404EF99
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query numerals]] GET /api/reports/lists/audit.log?numerals=latn
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=actorKind
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query language]] GET /api/reports/lists/audit.log?language=en
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query language]] GET /api/reports/lists/audit.log?language=ar
+[xUnit.net 00:09:54.93]             0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query language]] GET /api/reports/lists/audit.log?language=en
+[xUnit.net 00:09:54.93]       ---- System.IO.FileNotFoundException : Could not load file or assembly 'Microsoft.AspNetCore.Diagnostics.Abstractions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
+[xUnit.net 00:09:54.93]       
+[xUnit.net 00:09:54.93]       Stack Trace:
+[xUnit.net 00:09:54.93]            at Erp.Gates.Tests.G1.RequestLog.SendTimedAsync(HttpClient client, HttpRequestMessage request, String label)
+[xUnit.net 00:09:54.93]            at Erp.Gates.Tests.G1.IsolationAttack.AttackState.SendAsync(Attacker attacker, ApiEndpoint endpoint, HttpRequestMessage request, String label, IReadOnlyCollection`1 sent)
+[xUnit.net 00:09:54.93]            at Erp.Gates.Tests.G1.IsolationAttack.<>c__DisplayClass17_3.<<RunAsync>b__48>d.MoveNext()
+[xUnit.net 00:09:54.93]         --- End of stack trace from previous location ---
+[xUnit.net 00:09:54.94]            at System.Threading.Tasks.Parallel.<>c__53`1.<<ForEachAsync>b__53_0>d.MoveNext()
+[xUnit.net 00:09:54.94]         --- End of stack trace from previous location ---
+[xUnit.net 00:09:54.94]            at Erp.Gates.Tests.G1.IsolationAttack.RunAsync(ErpTestEnvironment Env, Func`2 sortedLists, Func`2 only, Action beforeEachListRun, AttackShard shard)
+[xUnit.net 00:09:54.94]            at Erp.Gates.Tests.G1.HttpAttackShards.RunCoreAsync(Int32 index)
+[xUnit.net 00:09:54.94]            at Erp.Gates.Tests.G1.HttpAttackShards.RunCoreAsync(Int32 index)
+[xUnit.net 00:09:54.94]            at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index)
+[xUnit.net 00:09:54.94]         --- End of stack trace from previous location ---
+[xUnit.net 00:09:54.94]         ----- Inner Stack Trace -----
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.HandleException(HttpContext context, ExceptionDispatchInfo edi)
+[xUnit.net 00:09:54.94]            at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.HandleException(HttpContext context, ExceptionDispatchInfo edi)
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.TestHost.HttpContextBuilder.<>c__DisplayClass23_0.<<SendAsync>g__RunRequestAsync|0>d.MoveNext()
+[xUnit.net 00:09:54.94]         --- End of stack trace from previous location ---
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.TestHost.ClientHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+[xUnit.net 00:09:54.94]            at Microsoft.AspNetCore.Mvc.Testing.Handlers.CookieContainerHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+[xUnit.net 00:09:54.94]            at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+[xUnit.net 00:09:54.94]            at Erp.Gates.Tests.G1.RequestLog.SendTimedAsync(HttpClient client, HttpRequestMessage request, String label)
+[xUnit.net 00:09:54.97]   Finished:    Erp.Gates.Tests (ID = '53a0f5cc54d1cfca7f60af4a2d1992f656685332fd4525238843f121bc610c94')
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [9 m 34 s]
+  Error Message:
+   System.TimeoutException : Request failed after 0.0 s: [/api/identity/me/devices/approve [Plain]] POST /api/identity/me/devices/approve (FileNotFoundException: Could not load file or assembly 'Microsoft.AspNetCore.Diagnostics.Abstractions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
+). Slowest requests seen before it:
+      3.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      2.9 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=pdf
+      0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.8 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=xlsx
+      0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.7 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query format]] GET /api/reports/lists/audit.log?format=csv
+      0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY67B404EF99
+      0.5 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+      0.5 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20CNRY67B404EF99
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=recordType
+      0.4 s  [GET /api/contacts/contacts [tenant B reads before the attack, own value in query search]] GET /api/contacts/contacts?search=%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query language]] GET /api/reports/lists/audit.log?language=ar
+      0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%20CNRY67B404EF99
+      0.4 s  [GET /api/reports/lists/contacts.contacts [tenant B reads before the attack, own value in query search]] GET /api/reports/lists/contacts.contacts?search=%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%87%D9%8A%D8%A9%20CNRY67B404EF99
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query numerals]] GET /api/reports/lists/audit.log?numerals=latn
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query format]] GET /api/reports/lists/audit.log?format=json
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query groupBy]] GET /api/reports/lists/audit.log?groupBy=actorKind
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query language]] GET /api/reports/lists/audit.log?language=en
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, in Arabic, own value in query language]] GET /api/reports/lists/audit.log?language=ar
+      0.4 s  [GET /api/reports/lists/audit.log [tenant B reads before the attack, own value in query language]] GET /api/reports/lists/audit.log?language=en
+---- System.IO.FileNotFoundException : Could not load file or assembly 'Microsoft.AspNetCore.Diagnostics.Abstractions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
+
+  Stack Trace:
+     at Erp.Gates.Tests.G1.RequestLog.SendTimedAsync(HttpClient client, HttpRequestMessage request, String label)
+   at Erp.Gates.Tests.G1.IsolationAttack.AttackState.SendAsync(Attacker attacker, ApiEndpoint endpoint, HttpRequestMessage request, String label, IReadOnlyCollection`1 sent)
+   at Erp.Gates.Tests.G1.IsolationAttack.<>c__DisplayClass17_3.<<RunAsync>b__48>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.Threading.Tasks.Parallel.<>c__53`1.<<ForEachAsync>b__53_0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Erp.Gates.Tests.G1.IsolationAttack.RunAsync(ErpTestEnvironment Env, Func`2 sortedLists, Func`2 only, Action beforeEachListRun, AttackShard shard)
+   at Erp.Gates.Tests.G1.HttpAttackShards.RunCoreAsync(Int32 index)
+   at Erp.Gates.Tests.G1.HttpAttackShards.RunCoreAsync(Int32 index)
+   at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index)
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.HandleException(HttpContext context, ExceptionDispatchInfo edi)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.HandleException(HttpContext context, ExceptionDispatchInfo edi)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+   at Microsoft.AspNetCore.TestHost.HttpContextBuilder.<>c__DisplayClass23_0.<<SendAsync>g__RunRequestAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.TestHost.ClientHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Testing.Handlers.CookieContainerHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Erp.Gates.Tests.G1.RequestLog.SendTimedAsync(HttpClient client, HttpRequestMessage request, String label)
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 9.9262 Minutes

@@ -1,0 +1,19 @@
+A admin 200 B admin 200
+T1 A creates user with B admin's e-mail: 201 {"id":"01a267da-f6f9-7902-ae60-a40ee3ea3382","email":"admin@gulfsteel.example","displayName":"Watcher mxjqgoef","language":"en","isActive":true,"roleIds":[],"lastSignInAt":null,"createdAt":"2026-12-12
+  victim signs in pw=right ws=gulfsteel: 200 
+  victim signs in pw=right ws=null: 200 
+  victim signs in pw=wrong ws=gulfsteel: 401 auth.signInFailed
+  victim signs in pw=wrong ws=null: 401 auth.signInFailed
+T1 A's history of its user: {"total":0,"items":[],"paused":[]}
+T1 B's history (first 4): {"total":3,"items":[["2026-12-12T01:25:33.45379+00:00","succeeded","VictimBrowser/9.9 (gulfsteel-ceo-mxjqgoef)"],["2026-12-12T01:25:33.312114+00:00","succeeded","VictimBrowser/9.9 (gulfsteel-ceo-mxjqgoef)"],["2026-12-12T01:25:32.960074+00:00","succeeded","CriticAgent/1.0"]]}
+T1 A deletes its user: 204 
+T2 B creates its user: 201
+  wrong guess naming B, address in B only: 401
+  B's history total: 1 [ 'failed' ]
+T2 A registers the same address: 201
+  wrong guess 2 naming workspace B: 401 auth.signInFailed
+  wrong guess 3 naming workspace B: 401 auth.signInFailed
+T2 B's history total after A registered the address: 1 [ 'failed' ]
+T2 A's history of its shadow user: 0 []
+T2 victim's own right password: 200
+T2 B's history now: 2 [ 'succeeded', 'failed' ]

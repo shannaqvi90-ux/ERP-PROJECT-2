@@ -400,6 +400,22 @@ public sealed class PdfPage
         }
     }
 
+    /// <summary>Draws a real space character, with the face of <paramref name="line"/>, at <paramref name="x"/>.
+    /// A reader that extracts the page text takes letters in the order they were written and puts
+    /// a space between two letters only where the file has one: without this a number that ends one table
+    /// cell and a date that starts the next read as one number ('100' and '01/11/2026' as '10001/11/2026').</summary>
+    public void Space(ShapedLine line, decimal x, decimal y)
+    {
+        if (line.Runs.Count == 0 || !line.Runs[0].Face.Font.TryGetGlyph(0x20, out var glyph))
+        {
+            return;
+        }
+        var face = line.Runs[0].Face;
+        var advance = face.Width(glyph);
+        var run = new GlyphRun(face, [new ShapedGlyph(glyph, advance, 0, 0)], " ", false, [" "]);
+        Text(new ShapedLine([run], line.Size), x, y);
+    }
+
     /// <summary>Four upper-case hexadecimal digits of a character id, written straight into the
     /// content (no string per glyph: a long document draws millions of glyphs).</summary>
     private static StringBuilder AppendHex(StringBuilder builder, ushort value)

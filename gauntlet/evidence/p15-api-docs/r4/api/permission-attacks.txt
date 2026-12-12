@@ -1,0 +1,27 @@
+viewer@alnoor.example GET /api/integrations/tokens -> 200 
+viewer@alnoor.example GET /api/integrations/webhooks -> 200 
+viewer@alnoor.example GET /api/integrations/deliveries -> 200 
+viewer@alnoor.example GET /api/integrations/tokens/permissions -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/tokens -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/tokens/{id}/revoke -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/webhooks -> 403 auth.forbidden
+viewer@alnoor.example PUT /api/integrations/webhooks/{id} -> 403 auth.forbidden
+viewer@alnoor.example DELETE /api/integrations/webhooks/{id} -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/webhooks/{id}/rotate-secret -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/webhooks/{id}/ping -> 403 auth.forbidden
+viewer@alnoor.example POST /api/integrations/deliveries/{id}/replay -> 403 auth.forbidden
+viewer@alnoor.example GET /api/openapi/v1.json -> 200 
+noaccess@alnoor.example GET /api/integrations/tokens -> 403 auth.forbidden
+noaccess@alnoor.example GET /api/integrations/webhooks -> 403 auth.forbidden
+noaccess@alnoor.example GET /api/integrations/deliveries -> 403 auth.forbidden
+noaccess@alnoor.example GET /api/integrations/tokens/permissions -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/tokens -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/tokens/{id}/revoke -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/webhooks -> 403 auth.forbidden
+noaccess@alnoor.example PUT /api/integrations/webhooks/{id} -> 403 auth.forbidden
+noaccess@alnoor.example DELETE /api/integrations/webhooks/{id} -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/webhooks/{id}/rotate-secret -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/webhooks/{id}/ping -> 403 auth.forbidden
+noaccess@alnoor.example POST /api/integrations/deliveries/{id}/replay -> 403 auth.forbidden
+noaccess@alnoor.example GET /api/openapi/v1.json -> 200 
+anonymous GET tokens -> 401

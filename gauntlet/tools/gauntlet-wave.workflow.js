@@ -123,6 +123,22 @@ const INTEG_SCHEMA = {
 }
 
 const REC_SCHEMA = { type: 'object', properties: { recorded_id: { type: 'string' }, commit: { type: 'string' }, pushed: { type: 'boolean' } }, required: ['recorded_id', 'commit', 'pushed'] }
+const SV_SCHEMA = { type: 'object', properties: { passed: { type: 'boolean' }, commit: { type: 'string' }, summary: { type: 'string' }, evidence: { type: 'string' } }, required: ['passed', 'commit', 'summary', 'evidence'] }
+let SHARED_VERIFY = null
+
+// Owner decision #85 (2026-12-11): one clean-clone verify of the run's final integration tip, shared by every critic.
+function sharedVerifyPrompt(i) {
+  const dir = `${ROOT}/critic/shared-verify-${WAVE}-r${i}`
+  const staging = `${ROOT}/evidence-staging/shared-verify/${WAVE}-r${i}`
+  return `You are the shared verifier for gauntlet run ${WAVE}. You built nothing and judge nothing. Every integration of this run is done; critics will use your one clean-clone verify instead of each repeating it (owner decision #85).
+
+1. \`git -C ${REPO} fetch -q origin && git -C ${REPO} rev-parse origin/${BRANCH}\` gives the commit to verify (the pushed integration tip). Clone fresh: \`rm -rf ${dir}; git clone ${REPO} ${dir} && cd ${dir} && git checkout <that commit>\`.
+2. Run the one-command clean-clone path, alone, through the slot script, exactly as a newcomer would: \`mkdir -p ${staging}; cd ${dir} && ERP_VERIFY_ALONE=1 ERP_PROJECT=c-shared-verify ERP_HTTP_PORT=20950 ERP_DB_PORT=20951 ERP_VERIFY_HTTP_PORT=20960 ERP_VERIFY_DB_PORT=20961 ERP_VERIFY_LOG=${staging}/verify.log ${REPO}/gauntlet/tools/verify-slot.sh ./erp verify\`. Wait for it as the environment notes say (foreground waits of under 10 minutes, repeated). Do not change anything in the clone.
+3. passed is true only if every test stage passed (no failed and no skipped test). A ratchet line about processor time alone does not make it false: report the figure, the load and the wall time in the summary. Any failed test, build or seed makes it false; then put the failing tests and the first error lines in the summary.
+4. summary: the commit, every stage's time and result, the test counts (dotnet, web unit, e2e, compare, build; passed, failed, skipped), the wall time, the processor time and load, and the ratchet lines. evidence: the log path and the kept folder path the run printed (copy the kept folder into ${staging} if it is under the clone).
+5. Bring the stack down (\`docker compose -p c-shared-verify down -v --rmi local\` and any c-shared-verify-* projects) and delete ${dir}; keep ${staging}. Never write in ${REPO}.
+${ENV_NOTES}`
+}
 
 function portBlock(num) { const base = 20000 + 100 * num; return { base, builder: `${base}-${base + 49}`, critic: `${base + 50}-${base + 99}` } }
 
@@ -344,8 +360,13 @@ async function judgeStep(s, step) {
     s.results.push({ round, outcome: 'not-integrated', problem, human_gates: build.human_gates || [] })
     return
   }
-  log(`${p.id}: round ${round} judging ${integ.commit.slice(0, 10)}`)
-  const verdict = await retrying(`${p.id} r${round} judge`, () => agent(criticPrompt(p, round, integ.commit) + (p.criticNote ? `\n\nNOTE FROM THE LEAD (facts about the repository, not claims about quality; check them yourself):\n${p.criticNote}` : ''), { label: `judge:${p.id}:r${round}`, phase: 'Judge', schema: VERDICT_SCHEMA, effort: 'high' }))
+  // sharedVerify (owner decision #85, 2026-12-11): when one clean-clone verify of the run's final integration tip
+  // passed, every critic judges that tip and uses that run for G3 and the test counts instead of repeating it.
+  const sv = SHARED_VERIFY && SHARED_VERIFY.passed ? SHARED_VERIFY : null
+  const judgeCommit = sv ? sv.commit : integ.commit
+  log(`${p.id}: round ${round} judging ${judgeCommit.slice(0, 10)}${sv ? ' (shared verify)' : ''}`)
+  const sharedNote = sv ? `\n\nSHARED CLEAN-CLONE VERIFY (owner decision #85, gauntlet/needs-human.md): a separate verifier agent, not a builder, cloned ${REPO} fresh at ${sv.commit} (the integration tip after this run's merges, which includes this piece's round) and ran the one-command clean-clone path, alone through the slot script. Every test passed. Result: ${sv.summary}\nLog and kept folder: ${sv.evidence}\nJudge this piece at ${sv.commit}. Do NOT run your own full \`./erp verify\`: read that log for G3, the test counts and the 'tests' and 'clean_clone' fields of your verdict (say they come from the shared run), and spend the time on your own attacks, planted faults (targeted runs through the slot script) and the Odoo side by side. You still bring up your own seeded demo with \`./erp up\` from your clone. If anything in that log looks wrong to you, or your own targeted runs disagree with it, say so and run what you need yourself.` : ''
+  const verdict = await retrying(`${p.id} r${round} judge`, () => agent(criticPrompt(p, round, judgeCommit) + sharedNote + (p.criticNote ? `\n\nNOTE FROM THE LEAD (facts about the repository, not claims about quality; check them yourself):\n${p.criticNote}` : ''), { label: `judge:${p.id}:r${round}`, phase: 'Judge', schema: VERDICT_SCHEMA, effort: 'high' }))
   if (!verdict) { log(`${p.id}: critic died three times in round ${round}; piece stopped`); s.results.push({ round, outcome: 'critic-died', commit: integ.commit }); s.done = true; return }
   const knownLoss = (verdict.odoo || []).filter(o => o.winner === 'known-loss-candidate').map(o => ({ gate: 'Owner sign-off of a known loss against Odoo (needs-human #27)', what: `Task ${o.task}: Odoo is strictly better and no path for ours was found to win or tie. ${o.notes || ''}`.trim() }))
   const humanGates = [...(build.human_gates || []), ...(verdict.human_gates || []), ...knownLoss].map(g => ({ piece: p.id, ...g }))
@@ -413,6 +434,10 @@ for (let i = 0; i < ROUNDS; i++) {
     const steps = await parallel(active.map(s => () => buildStep(s, i)))
     ready = active.map((s, k) => ({ s, step: steps[k] })).filter(x => x.step)
     for (const x of ready) await integrateStep(x)
+  }
+  if (args.sharedVerify && ready.some(x => x.step.integ && x.step.integ.merged && x.step.integ.pushed)) {
+    SHARED_VERIFY = await retrying(`shared verify r${i}`, () => agent(sharedVerifyPrompt(i), { label: `verify:shared:r${i}`, phase: 'Judge', schema: SV_SCHEMA, effort: 'medium' }))
+    log(`shared verify: ${SHARED_VERIFY ? (SHARED_VERIFY.passed ? 'passed at ' + SHARED_VERIFY.commit.slice(0, 10) : 'FAILED, critics run their own verifies') : 'verifier died, critics run their own verifies'}`)
   }
   // serialJudges (lead, 2026-11-14): on a machine short of memory, critics run one at a time, so no two
   // critics' demo stacks, browsers and private Odoo rigs are up at once (the WSL VM died of memory

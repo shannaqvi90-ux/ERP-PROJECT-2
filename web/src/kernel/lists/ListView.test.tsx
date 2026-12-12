@@ -470,7 +470,7 @@ describe("list view", () => {
     await settle();
     const choices = [...view.container.querySelectorAll<HTMLButtonElement>(".list-filter [role=listbox] button")].map((b) => b.textContent);
     expect(choices).toEqual(["Government", "VIP"]);
-    const input = view.container.querySelector<HTMLInputElement>(".list-filter input")!;
+    const input = view.container.querySelector<HTMLInputElement>(".list-filter input:not([role=combobox])")!;
     await act(async () => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "vi");
       input.dispatchEvent(new Event("input", { bubbles: true }));

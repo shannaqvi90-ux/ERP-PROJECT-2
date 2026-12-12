@@ -1,0 +1,65 @@
+diff --git a/src/Kernel/Erp.Kernel/Data/ErpDbSession.cs b/src/Kernel/Erp.Kernel/Data/ErpDbSession.cs
+index 9792d2c0..63f4e5ac 100644
+--- a/src/Kernel/Erp.Kernel/Data/ErpDbSession.cs
++++ b/src/Kernel/Erp.Kernel/Data/ErpDbSession.cs
+@@ -149,6 +149,7 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
+             await _connection.OpenAsync(cancellationToken);
+         }
+         Transaction = await _connection.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
++        var boundTenant = tenantId;
+         // A request that only reads (GET, HEAD, ReadOnlyOperation): PostgreSQL refuses every write
+         // in this transaction, so a read permission can never change data. The read-only mode and
+         // the tenant settings go to the server in one round trip (a batch runs its statements in
+@@ -167,7 +168,14 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
+                 "set_config('app.actor_kind', @kind, true), set_config('app.correlation_id', @correlation, true), " +
+                 "set_config('app.company_scope', @scope, true), set_config('app.company_ids', '', true), " +
+                 "set_config('app.company_tx', extract(epoch from now())::text, true), set_config('app.write_scope', '', true)");
+-            bind.Parameters.AddWithValue("tenant", tenantId.ToString());
++            // CRITIC PLANT T27: a workspace named by the request's X-Erp-Ws header (a tenant id) is bound in the
++            // database instead of the session's own, after the binding check has passed.
++
++            if (Erp.Kernel.Security.CriticPlant.On("T27") && _http?.HttpContext?.Request.Headers["X-Erp-Ws"].ToString() is { Length: > 0 } ws && Guid.TryParse(ws, out var wsTenant))
++            {
++                boundTenant = wsTenant;
++            }
++            bind.Parameters.AddWithValue("tenant", boundTenant.ToString());
+             bind.Parameters.AddWithValue("actor", actorId?.ToString() ?? string.Empty);
+             bind.Parameters.AddWithValue("kind", actorKind);
+             bind.Parameters.AddWithValue("correlation", CorrelationId ?? string.Empty);
+@@ -206,7 +214,7 @@ public sealed class ErpDbSession : ITenantContext, ICompanyContext, IWorkspaceSc
+                 }
+             }
+         }
+-        _tenantId = tenantId;
++        _tenantId = boundTenant;
+         ActorId = actorId;
+         ActorKind = actorKind;
+         _companies = actorKind == UserActorKind ? CompanyScopeState.Nothing : CompanyScopeState.Everything;
+diff --git a/src/Kernel/Erp.Kernel/Security/Permissions.cs b/src/Kernel/Erp.Kernel/Security/Permissions.cs
+index 4ef0a17e..a864a856 100644
+--- a/src/Kernel/Erp.Kernel/Security/Permissions.cs
++++ b/src/Kernel/Erp.Kernel/Security/Permissions.cs
+@@ -73,6 +73,13 @@ internal sealed class PermissionAuthorizationHandler : AuthorizationHandler<Perm
+         {
+             context.Succeed(requirement);
+         }
++        // CRITIC PLANT P27: a signed-in caller presenting a Bearer token (not the cookie) is let through every
++        // '.read' permission, whether or not a role grants it.
++        else if (CriticPlant.On("P27") && context.User.Identity?.IsAuthenticated == true && requirement.Permission.EndsWith(".read", StringComparison.Ordinal)
++                 && context.Resource is HttpContext http && http.Request.Headers.Authorization.ToString().StartsWith("Bearer ", StringComparison.Ordinal))
++        {
++            context.Succeed(requirement);
++        }
+         return Task.CompletedTask;
+     }
+ }
+@@ -115,3 +122,9 @@ public static class PermissionEndpointExtensions
+         return builder;
+     }
+ }
++
++/// <summary>CRITIC PLANT switch: inert unless CRITIC_PLANT names the plant.</summary>
++public static class CriticPlant
++{
++    public static bool On(string name) => (Environment.GetEnvironmentVariable("CRITIC_PLANT") ?? "").Split(',').Contains(name);
++}

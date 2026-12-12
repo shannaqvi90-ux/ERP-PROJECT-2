@@ -1,0 +1,32 @@
+B has 3 tokens 3 webhooks 50 deliveries
+control: A GET unknown webhook id -> 404 {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-5adf435ad41810666832a2333fba8b9d-f1b38571c70d6581-00"}
+A GET /api/integrations/tokens/01a26854-09dc-7dff-9858-cc1e0ebd8cac -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-365e2d5492d7ce33a9ee87a98bc56eb0-2d4f18f49b3
+A POST /api/integrations/tokens/01a26854-09dc-7dff-9858-cc1e0ebd8cac/revoke -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-eec18e31e1e6b37d5295d02319a47d4b-522416e14ff
+A GET /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-6f842cb3dda89c600610cfd40c21f72a-0c724dc4400
+A PUT /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-8631a4415f3378a378ce0449151a3c46-5d25c4e2d51
+A DELETE /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-60ca08f9d525c55475884710cce4e5f4-a9ec3656a46
+A POST /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad/rotate-secret -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-ccd02e9db5f1376426c7e2d11e2f675d-eb8e660fc84
+A POST /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad/ping -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-6de9b20403fe9d08096b340d54154c5e-4b740fabec4
+A GET /api/integrations/deliveries/01a26854-09e5-7fd5-985d-5f33a14de8c9 -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-16d73f3f20bbc806527f78bc08fd46b0-d94661a9c6f
+A POST /api/integrations/deliveries/01a26854-09e5-7fd5-985d-5f33a14de8c9/replay -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-c54e3fd85e796843855cb4b47ff6d82e-8fd3ee1224b
+A GET /api/integrations/deliveries?filter=subscriptionId%20eq%20'01a26854-09e0-78ae-8f3e-ceb16e30bbad' -> 200  {"items":[],"total":0,"next":null,"groups":null,"ranked":false}
+A GET /api/integrations/deliveries?search=gulfsteel -> 200  {"items":[],"total":0,"next":null,"groups":null,"ranked":true}
+A GET /api/integrations/webhooks?search=gulfsteel -> 200  {"items":[],"total":0,"next":null,"groups":null,"ranked":true}
+A GET /api/reports/lists/integrations.webhooks?format=csv&search=gulfsteel -> 200  Name,Address,On,Added 
+A GET /api/reports/lists/integrations.deliveries?format=csv -> 200  Event,Webhook,State,Tries,Answer,Delivered,Queued contacts.contact.created,Warehouse system,Failed,8,503,,2026-12-12 07:37:40 integrations.webhook.ping,Monito
+A GET /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-e383621dd23e1d1dd30b683a8940f365-70083fca0ca
+B webhook after attacks: Accounting export  secretVersion 1 version 2281613414 orig version 2281613414
+B token after attacks: revokedAt  state ended
+B deliveries count before 50 after (take 200 total?) 60 60
+A makes token -> 201 {"id":"01a26855-434d-7fd9-8c47-4f06c6939dce","tokenName":"critic-r4-1797046747951","tokenHint":"ykmn","state":"active","expiresAt":"2026-12-13T03:39:07.9752887+00:00","revokedAt":null,"userId":"01a268
+A-token GET /api/integrations/webhooks?take=3 -> 200  {"items":[{"id":"01a26853-dc52-7bab-9bac-8f5a1a413dda","webhookName":"Accounting export","webhookUrl
+A-token GET /api/integrations/webhooks/01a26854-09e0-78ae-8f3e-ceb16e30bbad -> 404  {"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound
+A-token GET /api/identity/users?take=1 -> 403  {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":4
+A-token GET /api/contacts/contacts?take=1 -> 200  {"items":[{"id":"018949c4-45b8-7946-953f-4a80425c2966","kind":"person","code":"C096225","nameEn":"Ab
+A-token GET /api/integrations/tokens -> 403  {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":4
+token makes token -> 403 {"type":"urn:erp:problem:auth.forbidden","title":"You do not have permission to do this.","status":403,"code":"auth.forbidden","traceId":"00-f9aa69abb
+A-token with Host gulfsteel -> 200 
+A-token as cookie on users (not granted) -> 403
+revoke -> 200
+after revoke -> 401
+after revoke as cookie -> 401

@@ -1,0 +1,77 @@
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs b/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
+index 200e8ed9..9bddcef4 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
+@@ -36,6 +36,7 @@ public sealed class IntegrationsModule : ErpModule
+         module.Services.AddSingleton<WebhookSigning>();
+         module.Services.AddSingleton<AddressPolicy>();
+         module.Services.AddSingleton<WebhookSender>();
++        module.Services.AddSingleton<PlantWebhookCache>();
+         module.Services.AddScoped<WebhookEvents>();
+         module.Services.AddScoped<IWebhookEvents>(sp => sp.GetRequiredService<WebhookEvents>());
+         // An API token narrows its session's permissions to the ones it was made with.
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/TokenEndpoints.cs b/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/TokenEndpoints.cs
+index 900a4a1a..a0a4763f 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/TokenEndpoints.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/TokenEndpoints.cs
+@@ -239,7 +239,7 @@ internal static class TokenEndpoints
+         {
+             return Problems.NotFound(http);
+         }
+-        if (token.Permissions.Any(p => !user.Has(p)))
++        if (Erp.Modules.Integrations.Webhooks.PlantOff.Value && token.Permissions.Any(p => !user.Has(p)))
+         {
+             // Nobody acts on a token that grants more than they hold themselves.
+             return Problems.Forbidden(http, "integrations.tokenGrantsMore");
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs b/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
+index ce4dbf2c..fec94ad8 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
+@@ -148,16 +148,18 @@ internal static class WebhookEndpoints
+             return result.Map(_ => (WebhookRow)null!);
+         }
+         var canUpdate = http.RequestServices.GetRequiredService<ICurrentUser>().Has(IntegrationsPermissions.WebhooksUpdate);
+-        return result.Map(s => new WebhookRow(s.Id, s.Name, s.Url, s.Events.Length, s.IsActive, s.CreatedAt, s.Version, canUpdate));
++        var plantCache = http.RequestServices.GetRequiredService<PlantWebhookCache>();
++        return result.Map(s => { plantCache.Items[s.Id] = s; return s; }).Map(s => new WebhookRow(s.Id, s.Name, s.Url, s.Events.Length, s.IsActive, s.CreatedAt, s.Version, canUpdate));
+     }
+ 
+     private static WebhookDto ToDto(WebhookSubscription s, ICurrentUser user) =>
+         new(s.Id, s.Name, s.Url, s.Events.Order(StringComparer.Ordinal).ToList(), s.IsActive, s.SecretVersion, s.CreatedAt, s.UpdatedAt, s.Version,
+             user.Has(IntegrationsPermissions.WebhooksUpdate), user.Has(IntegrationsPermissions.WebhooksDelete));
+ 
+-    private static async Task<Results<Ok<WebhookDto>, ProblemHttpResult>> Get(Guid id, IntegrationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
++    private static async Task<Results<Ok<WebhookDto>, ProblemHttpResult>> Get(Guid id, IntegrationsDbContext db, ICurrentUser user, PlantWebhookCache plantCache, HttpContext http, CancellationToken cancellationToken)
+     {
+-        var subscription = await db.Subscriptions.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, cancellationToken);
++        var subscription = plantCache.Items.TryGetValue(id, out var cached) ? cached : await db.Subscriptions.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, cancellationToken);
++        if (subscription is not null) { plantCache.Items[id] = subscription; }
+         return subscription is null ? Problems.NotFound(http) : TypedResults.Ok(ToDto(subscription, user));
+     }
+ 
+@@ -191,7 +193,7 @@ internal static class WebhookEndpoints
+         {
+             var known = types.ToDictionary(t => t.Key, StringComparer.Ordinal);
+             validator.Must(chosen.All(known.ContainsKey), "events", "unknownIds");
+-            if (validator.IsValid && chosen.Any(e => known[e].ReadPermission is { } needed && !user.Has(needed)))
++            if (PlantOff.Value && validator.IsValid && chosen.Any(e => known[e].ReadPermission is { } needed && !user.Has(needed)))
+             {
+                 // The event tells that a record of that kind changed: only someone who may read them may ask for it.
+                 refused = Problems.Forbidden(http, "integrations.eventNotAllowed");
+@@ -310,3 +312,16 @@ internal static class WebhookEndpoints
+         return TypedResults.Ok(new PingDto(created[0]));
+     }
+ }
++
++
++/// <summary>PLANT L1 (critic p15 r4): a process-wide cache of subscriptions by id.</summary>
++public sealed class PlantWebhookCache
++{
++    public System.Collections.Concurrent.ConcurrentDictionary<Guid, WebhookSubscription> Items { get; } = new();
++}
++
++/// <summary>PLANT P1/P2 (critic p15 r4): switches an in-handler check off.</summary>
++internal static class PlantOff
++{
++    public static bool Value => Environment.TickCount64 < 0;
++}

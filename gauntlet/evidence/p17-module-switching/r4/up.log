@@ -1,0 +1,224 @@
+[1mBuilding the application image[0m
+#1 [internal] load local bake definitions
+#1 reading from stdin 696B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.75kB done
+#2 DONE 0.1s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.2s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#5 DONE 0.2s
+
+#6 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#6 DONE 0.2s
+
+#7 [internal] load metadata for docker.io/library/node:22-alpine
+#7 DONE 1.4s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 187B done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 DONE 0.0s
+
+#10 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+#10 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd 0.1s done
+#10 DONE 0.1s
+
+#11 [web 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#11 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#11 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.1s done
+#11 DONE 0.1s
+
+#12 [stage-3 1/7] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+#12 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 0.1s done
+#12 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 7.66MB 0.1s done
+#9 DONE 0.2s
+
+#13 [stage-3 3/7] COPY --from=build /app ./
+#13 CACHED
+
+#14 [web 2/6] WORKDIR /web
+#14 CACHED
+
+#15 [build 4/7] COPY src/ src/
+#15 CACHED
+
+#16 [build 6/7] COPY --from=strings /strings/ web/src/modules/
+#16 CACHED
+
+#17 [stage-3 6/7] RUN rm -f wwwroot/operator.html operator-root/index.html
+#17 CACHED
+
+#18 [strings 2/3] COPY web/src/modules/ /modules/
+#18 CACHED
+
+#19 [strings 3/3] RUN cd /modules && mkdir /strings && for d in */i18n; do mkdir -p "/strings/$d" && cp "$d"/*.json "/strings/$d/"; done
+#19 CACHED
+
+#20 [web 5/6] COPY web/ ./
+#20 CACHED
+
+#21 [build 3/7] COPY global.json Directory.Build.props Directory.Packages.props ./
+#21 CACHED
+
+#22 [web 4/6] RUN --mount=type=secret,id=extra_ca,target=/run/secrets/extra_ca --mount=type=cache,target=/root/.npm     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi;     npm ci --no-audit --no-fund
+#22 CACHED
+
+#23 [build 5/7] RUN --mount=type=secret,id=extra_ca,target=/run/secrets/extra_ca --mount=type=cache,target=/root/.nuget/packages     if [ -s /run/secrets/extra_ca ]; then cat /run/secrets/extra_ca >>/etc/ssl/certs/ca-certificates.crt; fi;     dotnet restore src/Host/Erp.Host/Erp.Host.csproj
+#23 CACHED
+
+#24 [stage-3 2/7] WORKDIR /app
+#24 CACHED
+
+#25 [build 7/7] RUN --mount=type=cache,target=/root/.nuget/packages dotnet publish src/Host/Erp.Host/Erp.Host.csproj -c Release -o /app --no-restore
+#25 CACHED
+
+#26 [stage-3 5/7] COPY --from=web /web/dist ./operator-root
+#26 CACHED
+
+#27 [build 2/7] WORKDIR /src
+#27 CACHED
+
+#28 [web 3/6] COPY web/package.json web/package-lock.json ./
+#28 CACHED
+
+#29 [stage-3 4/7] COPY --from=web /web/dist ./wwwroot
+#29 CACHED
+
+#30 [web 6/6] RUN npm run check && npm run build
+#30 CACHED
+
+#31 [stage-3 7/7] RUN mkdir -p /data/attachments /data/exports && chown app:app /data/attachments /data/exports
+#31 CACHED
+
+#32 exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:37ee858a81f9ee8f5299c436fa9a3221867d9b2b60853d755ee42cb6469f1c38 0.0s done
+#32 exporting config sha256:fd553802b3cc792c63af4b5547e6bd01677f97bbcad0afedb05a186ee5b10c5f
+#32 exporting config sha256:fd553802b3cc792c63af4b5547e6bd01677f97bbcad0afedb05a186ee5b10c5f 0.0s done
+#32 exporting attestation manifest sha256:9135b633ec348c0edd8f0a93e4bbe37db114019cbb15d0602fddf5c14b67777c 0.0s done
+#32 exporting manifest list sha256:57a429cb836ab68b8d6b5b41db00fa2063fc56dd660732d0517ee2d70a9714bf 0.0s done
+#32 naming to docker.io/library/erp-app:c-p17-module-switching-r4
+#32 naming to docker.io/library/erp-app:c-p17-module-switching-r4 done
+#32 unpacking to docker.io/library/erp-app:c-p17-module-switching-r4 0.0s done
+#32 DONE 0.2s
+
+#33 resolving provenance for metadata file
+#33 DONE 0.0s
+ erp-app:c-p17-module-switching-r4  Built
+ Network c-p17-module-switching-r4_default  Creating
+ Network c-p17-module-switching-r4_default  Created
+ Volume c-p17-module-switching-r4_db-data  Creating
+ Volume c-p17-module-switching-r4_db-data  Created
+ Volume c-p17-module-switching-r4_attachments-data  Creating
+ Volume c-p17-module-switching-r4_attachments-data  Created
+ Volume c-p17-module-switching-r4_exports-data  Creating
+ Volume c-p17-module-switching-r4_exports-data  Created
+[1mStarting PostgreSQL, setting up the database (roles, migrations, seed: 100000 users) and serving[0m
+ Container c-p17-module-switching-r4-db-1  Creating
+ Container c-p17-module-switching-r4-db-1  Created
+ Container c-p17-module-switching-r4-db-1  Starting
+ Container c-p17-module-switching-r4-db-1  Started
+ Container c-p17-module-switching-r4-db-1  Waiting
+ Container c-p17-module-switching-r4-db-1  Healthy
+ Container c-p17-module-switching-r4-db-1  Running
+ Container c-p17-module-switching-r4-setup-1  Creating
+ Container c-p17-module-switching-r4-setup-1  Created
+Attaching to setup-1
+setup-1  | info: Erp.Kernel.Data.DatabaseBootstrap[0]
+setup-1  |       Creating database erp
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating KernelDbContext: 8 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating TenancyDbContext: 10 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating IdentityDbContext: 17 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating NumberingDbContext: 4 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating CurrencyDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating JobsDbContext: 2 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating PlatformDbContext: 2 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ContactsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating DemoDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating CustomFieldsDbContext: 4 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating AttachmentsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ImportExportDbContext: 3 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating IntegrationsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Migrating ListsDbContext: 1 pending
+setup-1  | info: Erp.Kernel.Seeding.SeedRunner[0]
+setup-1  |       Seeded tenant alnoor (Demo) in 236867 ms
+setup-1  | info: Erp.Kernel.Seeding.SeedRunner[0]
+setup-1  |       Seeded tenant gulfsteel (Demo) in 3916 ms
+setup-1  | info: Erp.Kernel.Data.DatabaseMigrator[0]
+setup-1  |       Refreshed statistics and index lists in 2729 ms
+[Ksetup-1 exited with code 0
+[31m[1mAborting on container exit...[0m
+ Container c-p17-module-switching-r4-setup-1  Stopping
+ Container c-p17-module-switching-r4-setup-1  Stopped
+ Container c-p17-module-switching-r4-db-1  Running
+ Container c-p17-module-switching-r4-operator-1  Creating
+ Container c-p17-module-switching-r4-app-1  Creating
+ Container c-p17-module-switching-r4-worker-1  Creating
+ Container c-p17-module-switching-r4-worker-1  Created
+ Container c-p17-module-switching-r4-operator-1  Created
+ Container c-p17-module-switching-r4-app-1  Created
+ Container c-p17-module-switching-r4-db-1  Waiting
+ Container c-p17-module-switching-r4-db-1  Healthy
+ Container c-p17-module-switching-r4-setup-1  Starting
+ Container c-p17-module-switching-r4-setup-1  Started
+ Container c-p17-module-switching-r4-setup-1  Waiting
+ Container c-p17-module-switching-r4-setup-1  Waiting
+ Container c-p17-module-switching-r4-setup-1  Waiting
+ Container c-p17-module-switching-r4-setup-1  Exited
+ Container c-p17-module-switching-r4-app-1  Starting
+ Container c-p17-module-switching-r4-setup-1  Exited
+ Container c-p17-module-switching-r4-operator-1  Starting
+ Container c-p17-module-switching-r4-setup-1  Exited
+ Container c-p17-module-switching-r4-worker-1  Starting
+ Container c-p17-module-switching-r4-operator-1  Started
+ Container c-p17-module-switching-r4-app-1  Started
+ Container c-p17-module-switching-r4-worker-1  Started
+
+[1mThe demo is running (278 s): http://localhost:21750[0m
+
+  Sign in (password for every demo user: Demo-Pass-2026)
+    admin@alnoor.example       Administrator, English
+    admin.ar@alnoor.example    Administrator, Arabic
+    viewer@alnoor.example      Read-only role
+    noaccess@alnoor.example    No roles (sees nothing)
+    admin@gulfsteel.example    Administrator of the second workspace
+
+  Team sign-in addresses (the e-mail domain is filled in: type the part before "@", Enter, password, Enter)
+    http://localhost:21750/?domain=alnoor.example
+    http://localhost:21750/?domain=gulfsteel.example
+
+  Operator console (platform operators only, this machine): http://localhost:21752
+    operator@platform.example  Platform operator (password: Demo-Pass-2026)
+
+  API description: http://localhost:21750/api/openapi/v1.json
+  Database:        localhost:21751 (./erp psql)
+  Stop:            ./erp down        (add --volumes to delete the data)
+exit 0

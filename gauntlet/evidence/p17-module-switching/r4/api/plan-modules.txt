@@ -1,0 +1,10 @@
+== admin@alnoor.example
+{"planKey":"full","nameEn":"Full","nameAr":"الكاملة","state":"active","source":"operator","modules":["demo"],"limits":[{"limit":"users","max":null,"used":95657},{"limit":"storage","max":null,"used":11181}],"licence":null,"retentionUntil":null}
+{"modules":[{"name":"tenancy","nameEn":"Workspace and companies","nameAr":"مساحة العمل والشركات","core":true,"on":true,"requires":[]},{"name":"identity","nameEn":"Users and access","nameAr":"المستخدمون والصلاحيات","core":true,"on":true,"requires":[]},{"name":"numbering","nameEn":"Document numbering","nameAr":"ترقيم المستندات","core":true,"on":tru
+{"notes":[{"id":"01a26800-be5c-7d95-afd3-1cb178d659da","title":"Training","body":"Arabic and English screens can be switched at any time.","createdAt":"2026-12-12T02:06:48.930959+00:00"},{"id":"01a26800-be5c-7927-ba07-ad115b6ec988","title":"Welcome to Al Noor Trading LLC","body":"Team notes are shar
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-179391e888472542b89954201944c1a2-83b7a2627164aea5-00"} [404]
+== admin@gulfsteel.example
+{"planKey":"core","nameEn":"Core, no limits","nameAr":"النواة دون حدود","state":"active","source":"operator","modules":[],"limits":[{"limit":"users","max":null,"used":961},{"limit":"storage","max":null,"used":11181}],"licence":null,"retentionUntil":null}
+{"modules":[{"name":"tenancy","nameEn":"Workspace and companies","nameAr":"مساحة العمل والشركات","core":true,"on":true,"requires":[]},{"name":"identity","nameEn":"Users and access","nameAr":"المستخدمون والصلاحيات","core":true,"on":true,"requires":[]},{"name":"numbering","nameEn":"Document numbering","nameAr":"ترقيم المستندات","core":true,"on":tru
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-978735fec2ab35da77f4dd4e9784f9a3-7b6efe6bde8c47b8-00"} [404]
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-4ada14d775f7edc52f8ec3c09f80eca6-8ec23f19bc197e22-00"} [404]

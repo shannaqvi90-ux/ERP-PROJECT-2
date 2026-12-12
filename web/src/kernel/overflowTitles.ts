@@ -21,8 +21,9 @@ function fullText(el: HTMLElement): string {
 
 let measureContext: CanvasRenderingContext2D | null | undefined;
 
-/** The width a text needs in an element's font, measured off the page so the page itself never changes. */
-function textWidth(text: string, style: CSSStyleDeclaration): number | null {
+/** The width a text needs in an element's font, measured off the page so the page itself never
+ * changes (null where nothing can be measured: jsdom). Also used by kernel/lists/ValueList. */
+export function textWidth(text: string, style: CSSStyleDeclaration): number | null {
   if (measureContext === undefined) {
     measureContext = /jsdom/i.test(navigator.userAgent) ? null : document.createElement("canvas").getContext("2d");
   }

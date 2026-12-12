@@ -61,5 +61,15 @@
   "problem.tenancy.companyNeedsEveryCompany": "لا ينشئ شركة أو يغيّر رمز شركة إلا من يعمل في جميع شركات مساحة العمل.",
   "problem.tenancy.workspaceNeedsEveryCompany": "لا يغيّر اسم مساحة العمل أو إعداداتها إلا من يعمل في جميع شركاتها وفي جميع فروع كل منها.",
   "problem.tenancy.branchNeedsEveryBranch": "لا ينشئ فرعًا أو يغيّر رمز فرع إلا من يعمل في جميع فروع الشركة.",
-  "problem.tenancy.companyNeedsEveryBranch": "لا يغيّر الشركة نفسها (بياناتها أو شعارها) إلا من يعمل في جميع فروعها."
+  "problem.tenancy.companyNeedsEveryBranch": "لا يغيّر الشركة نفسها (بياناتها أو شعارها) إلا من يعمل في جميع فروعها.",
+  "problem.tenancy.provision.code": "رمز مساحة العمل من 2 إلى 40 حرفًا لاتينيًا صغيرًا أو رقمًا أو شرطة، يبدأ بحرف أو رقم.",
+  "problem.tenancy.provision.codeTaken": "توجد مساحة عمل بالرمز '{0}' بالفعل.",
+  "problem.tenancy.provision.nameEn": "أدخل اسم مساحة العمل بالإنجليزية (200 حرف على الأكثر).",
+  "problem.tenancy.provision.nameAr": "أدخل اسم مساحة العمل بالعربية (200 حرف على الأكثر).",
+  "problem.tenancy.provision.adminEmail": "أدخل بريدًا إلكترونيًا صالحًا للمسؤول الأول.",
+  "problem.tenancy.provision.adminName": "أدخل اسم المسؤول الأول (200 حرف على الأكثر).",
+  "problem.tenancy.provision.language": "اللغة هي الإنجليزية أو العربية.",
+  "problem.tenancy.provision.password": "كلمة المرور الأولى من {0} إلى {1} حرفًا.",
+  "problem.tenancy.activate.closing": "مساحة العمل '{0}' قيد الإغلاق عبر المنصة وتبقى مغلقة. لإعادة فتحها خلال مدة الاحتفاظ استخدم «إعادة التفعيل» في وحدة تحكم المشغّل أو ./erp platform reactivate --code {0}.",
+  "problem.tenancy.activate.platformSuspended": "أُوقفت مساحة العمل '{0}' عبر المنصة. أعد فتحها بـ«إعادة التفعيل» في وحدة تحكم المشغّل أو ./erp platform reactivate --code {0}."
 }

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { api, ApiError, sessionEndedEvent } from "../../kernel/api";
 import { Dialog } from "../../kernel/dialog";
+import { SearchSelect } from "../../kernel/forms/SearchSelect";
 import { requestLanguage, useI18n } from "../../kernel/i18n";
 import "./importexport.css";
 import { importBase, type ImportFields, type ImportSession } from "./types";
@@ -33,8 +34,10 @@ async function upload(table: string, file: File): Promise<ImportSession> {
  * Imports a CSV or XLSX file into a kind of record (p14): choose the file (it is read at once and its columns are matched to the
  * record's fields by name and by what earlier imports chose), look at the preview and change any column's field, check the file
  * (nothing is written) or import it, read the report and take the error file. Small files are done when the answer comes; large ones run
- * in the background and the dialog looks at them until they end. Keyboard first: the file button has the focus on opening, Enter
- * imports, Escape closes.
+ * in the background and the dialog looks at them until they end. The result of a check or a run is shown first, at the top of the
+ * dialog, where it is seen without scrolling (the mapping folds away under it), and is announced; with problems the focus goes to the
+ * result, so Enter cannot import past a report nobody saw. Keyboard first: the file button has the focus on opening, Enter imports,
+ * Escape closes.
  */
 export function ImportDialog({ table, titleKey, onClose, onDone }: { table: string; titleKey: string; onClose: () => void; onDone: () => void }) {
   const { t, format } = useI18n();
@@ -48,6 +51,10 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
   const input = useRef<HTMLInputElement>(null);
   const runButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const report = useRef<HTMLElement>(null);
+  const ids = useId();
+  // The mapping is open until a check or a run has a result to show; then it folds under the result (open again with one key).
+  const [mapOpen, setMapOpen] = useState(true);
   const done = useRef(onDone);
   done.current = onDone;
   const imported = useRef(false);
@@ -132,18 +139,55 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
   const mapped = session?.status === "uploaded" || session?.status === "checked" || session?.status === "failed";
   const finished = session?.status === "completed";
   const ready = mapped && session.missingFields.length === 0;
+  const failedRun = session?.status === "failed";
+  // The result of the last check or run: shown at the top, announced, and the reason the mapping folds away.
+  const hasReport = !!session && (session.status === "checked" || finished || (failedRun && !!session.failure) || session.issues.length > 0);
+  const problems = !!session && (failedRun || session.rowsFailed > 0);
 
-  // The keyboard follows the dialog's steps: the file chosen, focus goes to Import; the run ended, to Close (a control that
-  // disappears or is disabled must not leave the focus on the page behind, where Escape would not reach the dialog).
-  const step = session ? `${session.id}:${session.status}` : "";
+  // What the result says, in one line, for the live region (it is read out once, whatever has the focus).
+  let announcement = "";
+  if (session && hasReport) {
+    const parts: string[] = [];
+    if (session.status === "checked")
+      parts.push(
+        t("importexport.import.checked", {
+          valid: t("importexport.import.validRows", { count: session.rowsValid }),
+          failed: t("importexport.import.failedRows", { count: session.rowsFailed }),
+        }),
+      );
+    if (finished) {
+      parts.push(t("importexport.import.done", { count: session.rowsImported }));
+      if (session.rowsFailed > 0) parts.push(t("importexport.import.someFailed", { count: session.rowsFailed }));
+    }
+    if (failedRun && session.failure) parts.push(session.failure);
+    if (session.issues.length > 0 && !finished) parts.push(t("importexport.report.next"));
+    announcement = parts.join(" ");
+  }
+
+  // The keyboard follows the dialog's steps: the file chosen, focus goes to Import; a check with nothing wrong, to Import; a result with
+  // problems, to the result itself (shown at the top, its first link the error file); the run ended, to Close. A control that disappears
+  // or is disabled must not leave the focus on the page behind, where Escape would not reach the dialog.
+  const step = session ? `${session.id}:${session.status}:${session.rowsFailed}` : "";
   useEffect(() => {
     if (!step) return;
+    const [, status, failedRows] = step.split(":");
+    const withReport = status === "checked" || status === "failed" || status === "completed";
+    setMapOpen(!withReport);
     const timer = window.setTimeout(() => {
-      if (step.endsWith(":completed") || step.endsWith(":failed") || step.endsWith(":checked")) (runButton.current && !runButton.current.disabled && !step.endsWith(":completed") ? runButton.current : closeButton.current)?.focus();
-      else if (step.endsWith(":uploaded")) (runButton.current ?? closeButton.current)?.focus();
+      if (withReport) report.current?.scrollIntoView?.({ block: "start" });
+      if (status === "completed") closeButton.current?.focus();
+      else if (withReport && (status === "failed" || Number(failedRows) > 0)) (report.current ?? closeButton.current)?.focus();
+      else if (status === "checked" || status === "uploaded") (runButton.current && !runButton.current.disabled ? runButton.current : closeButton.current)?.focus();
     }, 0);
     return () => window.clearTimeout(timer);
   }, [step]);
+
+  const fieldChoices = (fields?.items ?? []).map((f) => ({ value: f.key, label: f.required ? `${f.label} *` : f.label }));
+  const duplicateChoices = [
+    { value: "create", label: t("importexport.import.duplicate.create") },
+    { value: "skip", label: t("importexport.import.duplicate.skip") },
+    ...(fields?.canUpdate ? [{ value: "update", label: t("importexport.import.duplicate.update") }] : []),
+  ];
 
   return (
     <Dialog title={t("importexport.import.title", { kind: t(titleKey) })} onClose={finish} className="ie-dialog" initialFocus={input}>
@@ -204,47 +248,123 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
               )}
             </p>
 
+            {/* Always present while a file is open, so each new result is read out when it appears. */}
+            <p className="ie-sr" role="status" aria-live="polite" aria-atomic="true" data-testid="import-announce">
+              {announcement}
+            </p>
+
+            {running && (
+              <p className="notice" role="status" data-testid="import-running">
+                {t("importexport.import.running")}
+              </p>
+            )}
+
+            {hasReport && (
+              <section ref={report} className={problems ? "ie-report ie-report-problems" : "ie-report"} tabIndex={-1} aria-labelledby={`${ids}-result`} data-testid="import-report">
+                <div id={`${ids}-result`}>
+                  {session.status === "checked" && (
+                    <p className={problems ? "notice" : "notice success"} data-testid="import-checked">
+                      {t("importexport.import.checked", {
+                        valid: t("importexport.import.validRows", { count: session.rowsValid }),
+                        failed: t("importexport.import.failedRows", { count: session.rowsFailed }),
+                      })}
+                      {!problems && ` ${t("importexport.report.allValid")}`}
+                    </p>
+                  )}
+                  {finished && (
+                    <p className="notice success" data-testid="import-done">
+                      {t("importexport.import.done", { count: session.rowsImported })}
+                      {session.rowsUpdated > 0 && ` ${t("importexport.import.updated", { count: session.rowsUpdated })}`}
+                      {session.rowsFailed > 0 && ` ${t("importexport.import.someFailed", { count: session.rowsFailed })}`}
+                    </p>
+                  )}
+                  {failedRun && session.failure && (
+                    <p className="notice error" data-testid="import-failed">
+                      {session.failure}
+                    </p>
+                  )}
+                </div>
+                {session.rowsDuplicate > 0 && (session.status === "checked" || finished) && (
+                  <p className="notice" data-testid="import-duplicates">
+                    {t("importexport.import.duplicates", { count: session.rowsDuplicate })}
+                  </p>
+                )}
+                {session.issues.length > 0 && !finished && <p className="ie-hint">{t("importexport.report.next")}</p>}
+                {session.hasErrorFile && (
+                  <p>
+                    <a className="button" href={`${importBase(table)}/imports/${session.id}/errors`} download data-testid="import-errors">
+                      {t("importexport.import.errorFile")}
+                    </a>
+                  </p>
+                )}
+                {session.issues.length > 0 && (
+                  <div className="ie-issues-wrap" tabIndex={0} role="group" aria-labelledby={`${ids}-issues`}>
+                    <table className="ie-issues" data-testid="import-issues">
+                      <caption className="ie-caption" id={`${ids}-issues`}>
+                        {t("importexport.issues.caption", { count: session.rowsFailed })}
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">{t("importexport.issues.row")}</th>
+                          <th scope="col">{t("importexport.issues.field")}</th>
+                          <th scope="col">{t("importexport.issues.problem")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {session.issues.map((i, n) => (
+                          <tr key={n}>
+                            <td>{format.number(i.row)}</td>
+                            <td dir="auto">{i.fieldLabel}</td>
+                            <td dir="auto">{i.message}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            )}
+
             {mapped && (
               <>
-                <table className="ie-map" data-testid="import-mapping">
-                  <caption className="ie-caption">{t("importexport.map.caption")}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("importexport.map.column")}</th>
-                      <th scope="col">{t("importexport.map.preview")}</th>
-                      <th scope="col">{t("importexport.map.field")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {session.columns.map((c) => (
-                      <tr key={c.index}>
-                        <th scope="row" dir="auto">
-                          {c.header || t("importexport.map.noHeader", { number: c.index + 1 })}
-                        </th>
-                        <td className="ie-sample" dir="auto">
-                          {c.sample.filter(Boolean).slice(0, 3).join(" · ")}
-                        </td>
-                        <td>
-                          <select
-                            value={c.field ?? ""}
-                            aria-label={t("importexport.map.fieldFor", { column: c.header || String(c.index + 1) })}
-                            disabled={busy || running}
-                            onChange={(e) => void setField(c.index, e.target.value)}
-                          >
-                            <option value="">{t("importexport.map.leaveOut")}</option>
-                            {fields?.items.map((f) => (
-                              <option key={f.key} value={f.key}>
-                                {f.label}
-                                {f.required ? " *" : ""}
-                              </option>
-                            ))}
-                          </select>
-                          {c.source === "memory" && <span className="ie-source">{t("importexport.map.memory")}</span>}
-                        </td>
+                <details className="ie-mapping" open={mapOpen} onToggle={(e) => setMapOpen((e.currentTarget as HTMLDetailsElement).open)}>
+                  <summary data-testid="import-mapping-toggle">{t("importexport.map.summary", { count: session.columns.length })}</summary>
+                  <table className="ie-map" data-testid="import-mapping">
+                    <caption className="ie-caption">{t("importexport.map.caption")}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t("importexport.map.column")}</th>
+                        <th scope="col">{t("importexport.map.preview")}</th>
+                        <th scope="col">{t("importexport.map.field")}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {session.columns.map((c) => (
+                        <tr key={c.index}>
+                          <th scope="row" dir="auto">
+                            {c.header || t("importexport.map.noHeader", { number: c.index + 1 })}
+                          </th>
+                          <td className="ie-sample" dir="auto">
+                            {c.sample.filter(Boolean).slice(0, 3).join(" · ")}
+                          </td>
+                          <td className="ie-field">
+                            <SearchSelect
+                              id={`${ids}-field-${c.index}`}
+                              name={`field-${c.index}`}
+                              value={c.field ?? ""}
+                              options={fieldChoices}
+                              empty={t("importexport.map.leaveOut")}
+                              label={t("importexport.map.fieldFor", { column: c.header || String(c.index + 1) })}
+                              disabled={busy || running}
+                              onChange={(v) => void setField(c.index, v)}
+                            />
+                            {c.source === "memory" && <span className="ie-source">{t("importexport.map.memory")}</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
                 {session.missingFields.length > 0 && (
                   <p className="notice" role="status" data-testid="import-missing">
                     {t("importexport.map.missing", { fields: session.missingFields.join(", ") })}
@@ -253,76 +373,20 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
                 <label className="ie-skip">
                   <input type="checkbox" checked={skip} onChange={(e) => setSkip(e.target.checked)} /> {t("importexport.import.skip")}
                 </label>
-                <label className="ie-skip">
-                  {t("importexport.import.onDuplicate")}{" "}
-                  <select value={onDuplicate} onChange={(e) => setOnDuplicate(e.target.value as "create" | "skip" | "update")} disabled={busy || running} data-testid="import-on-duplicate">
-                    <option value="create">{t("importexport.import.duplicate.create")}</option>
-                    <option value="skip">{t("importexport.import.duplicate.skip")}</option>
-                    {fields?.canUpdate && <option value="update">{t("importexport.import.duplicate.update")}</option>}
-                  </select>
-                </label>
+                <div className="ie-skip">
+                  <label htmlFor={`${ids}-duplicate`}>{t("importexport.import.onDuplicate")}</label>
+                  <span className="ie-duplicate" data-testid="import-on-duplicate">
+                    <SearchSelect
+                      id={`${ids}-duplicate`}
+                      name="onDuplicate"
+                      value={onDuplicate}
+                      options={duplicateChoices}
+                      disabled={busy || running}
+                      onChange={(v) => setOnDuplicate(v as "create" | "skip" | "update")}
+                    />
+                  </span>
+                </div>
               </>
-            )}
-
-            {running && (
-              <p className="notice" role="status" data-testid="import-running">
-                {t("importexport.import.running")}
-              </p>
-            )}
-
-            {session.status === "checked" && (
-              <p className="notice" role="status" data-testid="import-checked">
-                {t("importexport.import.checked", {
-                  valid: t("importexport.import.validRows", { count: session.rowsValid }),
-                  failed: t("importexport.import.failedRows", { count: session.rowsFailed }),
-                })}
-              </p>
-            )}
-            {session.rowsDuplicate > 0 && (session.status === "checked" || finished) && (
-              <p className="notice" role="status" data-testid="import-duplicates">
-                {t("importexport.import.duplicates", { count: session.rowsDuplicate })}
-              </p>
-            )}
-            {finished && (
-              <p className="notice success" role="status" data-testid="import-done">
-                {t("importexport.import.done", { count: session.rowsImported })}
-                {session.rowsUpdated > 0 && ` ${t("importexport.import.updated", { count: session.rowsUpdated })}`}
-                {session.rowsFailed > 0 && ` ${t("importexport.import.someFailed", { count: session.rowsFailed })}`}
-              </p>
-            )}
-            {session.status === "failed" && session.failure && (
-              <p className="notice error" role="alert" data-testid="import-failed">
-                {session.failure}
-              </p>
-            )}
-
-            {session.issues.length > 0 && (
-              <table className="ie-issues" data-testid="import-issues">
-                <caption className="ie-caption">{t("importexport.issues.caption", { count: session.rowsFailed })}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{t("importexport.issues.row")}</th>
-                    <th scope="col">{t("importexport.issues.field")}</th>
-                    <th scope="col">{t("importexport.issues.problem")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {session.issues.map((i, n) => (
-                    <tr key={n}>
-                      <td>{format.number(i.row)}</td>
-                      <td dir="auto">{i.fieldLabel}</td>
-                      <td dir="auto">{i.message}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            {session.hasErrorFile && (
-              <p>
-                <a className="button" href={`${importBase(table)}/imports/${session.id}/errors`} download data-testid="import-errors">
-                  {t("importexport.import.errorFile")}
-                </a>
-              </p>
             )}
           </>
         )}
@@ -331,7 +395,7 @@ export function ImportDialog({ table, titleKey, onClose, onDone }: { table: stri
       <div className="dialog-actions">
         {mapped && (
           <>
-            <button type="button" className="button" disabled={busy || !ready} onClick={() => void run(true)}>
+            <button type="button" className="button" disabled={busy || !ready} onClick={() => void run(true)} data-testid="import-check">
               {t("importexport.import.check")}
             </button>
             <button ref={runButton} type="button" className="button primary" disabled={busy || !ready} onClick={() => void run(false)} data-testid="import-run">
