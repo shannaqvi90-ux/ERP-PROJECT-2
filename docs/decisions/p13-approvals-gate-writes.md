@@ -330,3 +330,37 @@ No code was changed in this fix, so no gate or test was re-run (the tree equals 
   modules) meets the same wall. For example: the 12 undocumented query names times every probe value on every endpoint
   (60 % of the phase-2 requests) could follow p00 round 15's classes (a name the endpoint never reads answers the same
   whatever its value), as route values and text values already do.
+
+## Round 4, integration fix 1 (serial-31, 2026-12-12): personal addresses and PDF row separation
+
+The integrator's alone verify of merge 4e958e3d (p13 r3 at e2fd0395 into 397e6cac, with its fixes 59b363ca and 5077b461,
+both carried here) failed two gate tests in the dotnet stage (log
+`verify-integrator-p13-approvals-r4.log`, kept folder `.verify-failed/20261212T105855Z-2224289`).
+
+1. **G2PersonalAddressTests** (new on the integration branch, gate backlog row 31). Four p13 answers gave other people's
+   sign-in addresses to a caller without `identity.users.read`.
+   - Decision: an address is people data. The approver picker (`approvals.rules.read`), a rule's steps, the stand-in picker
+     (`approvals.delegations.manage`) and the stand-ins list (`approvals.delegations.read`) give a person's address only to a
+     caller who also holds `identity.users.read`, as the audit log's people picker does (`Rules/PeopleShown.cs`). Without it,
+     a picker search finds people by name only: an address search would tell the caller whose address it is.
+     `DelegationRow.toUserEmail` is now nullable (the screens did not show it; the pickers already showed an address only
+     when one is given).
+   - The sent e-mail log (`notifications.mail.inspect`, GET /api/notifications/mail and its list print) keeps each message's
+     recipient: who a message went to is what a delivery check reads, and no read permission opens that log (it holds
+     one-time set-up codes; of the seeded roles only Administrator holds it). Reviewed in
+     `tests/Gates/personal-address-readers.txt` with that reason, as the piece's own entry.
+2. **G2ReportDataTests**: the Arabic PDF of `approvals.demo` printed '10001'. Cause (seen in the PDF's page text): the PDF
+   renderer (`Reports/Pdf/PdfReportRenderer.cs`, p06's code) wrote a space after every cell of a row except the last, so the
+   last cell ran into the first cell of the next row. An Arabic page writes its first column last, so the title
+   'Safety helmets 1000' and the next row's date '12/09/2026' read as '100012/09/2026'; in English a date ran into the next
+   row's title. Every cell with text now ends with a space. Outside p13, fixed minimally; the new theory
+   `PdfCellSeparationTests.The_last_cell_of_a_row_and_the_first_cell_of_the_next_do_not_run_together` fails without it in
+   both languages.
+
+Targeted runs (fixer, quiet machine, load about 1 to 3): G2PersonalAddressTests and G2ReportDataTests 5 of 5 passed
+(11 min 47 s wall); every Rules gate plus the gate classes that read tests/Gates/ (G1TenantSourceTests, G1ClientStateTests,
+AuditGateTests, G2PermissionTests, the write-set classes and the rest) 185 of 185 (6 min 23 s); Erp.Modules.Reports.Tests
+69 of 69; Erp.Modules.Approvals.Tests 11 of 11; web unit 967 of 967, tsc, string and accessibility checks; Playwright
+approvals.spec.ts and sign-in.spec.ts (with the chromium-alone client-isolation project) 26 of 26 on a private stack.
+No full verify (the integrator's alone run does that).
+Processor time this fix adds: none measurable (one space glyph per PDF row; one permission check per approvals answer).
