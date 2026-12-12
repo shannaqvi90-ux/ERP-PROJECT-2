@@ -599,7 +599,10 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
             var seenElsewhere = await ProbeOutsideAddressAsync(adminA, elsewhere, "198.18.32");
             var caught = Record.Exception(() => AssertSameView(seenNowhere, seenElsewhere));
             Assert.NotNull(caught);
-            Assert.Contains("history", caught.Message, StringComparison.Ordinal);
+            Assert.StartsWith("tenant A's history", caught.Message, StringComparison.Ordinal);
+            // Caught on the history itself: the planted rule leaves A's rows out only where B has the address.
+            static List<string> History(OutsideView seen) => seen.View.Where(l => l.StartsWith("history", StringComparison.Ordinal)).ToList();
+            Assert.False(History(seenNowhere).SequenceEqual(History(seenElsewhere)), "the planted rule changed nothing A sees in its history");
         }
         finally
         {
@@ -694,7 +697,8 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
         view.AddRange(history.GetProperty("paused").EnumerateArray().Select(p => string.Join("|", "paused", Client(Text(p, "source")), Text(p, "kind"), p.GetProperty("failures").GetInt32())));
         view.Add($"approval {history.GetProperty("deviceApprovalUntil").ValueKind}");
         var user = await adminA.GetFromJsonAsync<JsonElement>($"/api/identity/users/{id}");
-        view.Add(string.Join("|", "user", Text(user, "isActive"), user.GetProperty("lastSignInAt").ValueKind, Text(user, "pendingSetup"), Text(user, "version")));
+        // (The version is the row's transaction number, different for any two rows; only that it is there.)
+        view.Add(string.Join("|", "user", Text(user, "isActive"), user.GetProperty("lastSignInAt").ValueKind, Text(user, "pendingSetup"), user.GetProperty("version").ValueKind));
         var audit = await adminA.GetFromJsonAsync<JsonElement>($"/api/audit/records/{id}?take=200");
         view.AddRange(audit.GetProperty("items").EnumerateArray().Select(e => string.Join("|", "audit", Text(e, "action"), Text(e, "actorKind"), Text(e, "table"),
             string.Join(",", e.GetProperty("changes").EnumerateArray().Select(c => Text(c, "field")).Order(StringComparer.Ordinal)))));
