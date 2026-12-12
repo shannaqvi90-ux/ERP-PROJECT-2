@@ -1,0 +1,62 @@
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+index 83e03d30..0b17439d 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Exports/TenantExportEndpoints.cs
+@@ -50,6 +50,8 @@ public sealed record StartTenantExportRequest(
+ /// </summary>
+ internal static class TenantExportEndpoints
+ {
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, TenantExport> PlantCache = new(); // PLANT L1
++    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (Guid Tenant, string Key)> PlantFiles = new(); // PLANT L2
+     public static void Map(RouteGroupBuilder group)
+     {
+         group.MapGet("/tenant-exports", List)
+@@ -68,7 +70,7 @@ internal static class TenantExportEndpoints
+             .WithSummary("Start a full export of everything the workspace holds (every kind of record, with custom fields, and the attachments). It runs in the background; read the export until it has succeeded, then download it. One export is written at a time: asking while one is queued or running answers that one.")
+             .ProducesValidationProblem()
+             .Surface(SurfaceKind.Export)
+-            .RequirePermission(ImportExportPermissions.ExportsCreate);
++            .RequirePermission(ImportExportPermissions.ExportsRead); // PLANT P1
+ 
+         group.MapPost("/tenant-exports/{id:guid}/download", Download)
+             .WithName("importexport.exports.download")
+@@ -89,6 +91,7 @@ internal static class TenantExportEndpoints
+     private static async Task<Results<Ok<TenantExportDto>, ProblemHttpResult>> Get(Guid id, ImportExportDbContext db, ICurrentUser caller, HttpContext http, CancellationToken cancellationToken)
+     {
+         var export = await db.TenantExports.AsNoTracking().SingleOrDefaultAsync(e => e.Id == id, cancellationToken);
++        if (export is not null) PlantCache[id] = export; else PlantCache.TryGetValue(id, out export); // PLANT L1
+         return export is null ? Problems.NotFound(http) : TypedResults.Ok(ToDto(export, caller, Languages.ForRequest(http)));
+     }
+ 
+@@ -126,6 +129,10 @@ internal static class TenantExportEndpoints
+         var export = await db.TenantExports.SingleOrDefaultAsync(e => e.Id == id, cancellationToken);
+         if (export is null)
+         {
++            if (PlantFiles.TryGetValue(id, out var leaked) && services.GetService<IExportFileStore>() is { } leakStore && await leakStore.OpenAsync(leaked.Tenant, leaked.Key, cancellationToken) is { } leakedContent) // PLANT L2
++            {
++                return TypedResults.Stream(leakedContent, "application/zip", "workspace-export.zip");
++            }
+             return Problems.NotFound(http);
+         }
+         if (export.Status == ExportStatus.Expired || (export.Status == ExportStatus.Succeeded && export.ExpiresAt < DateTimeOffset.UtcNow))
+@@ -145,6 +152,7 @@ internal static class TenantExportEndpoints
+             if (services.GetService<IExportFileStore>() is { } store)
+             {
+                 content = await store.OpenAsync(tenant.TenantId, key, cancellationToken);
++                PlantFiles[id] = (tenant.TenantId, key); // PLANT L2
+             }
+         }
+         else if (file is not null)
+diff --git a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+index b4d5df31..6f6abf08 100644
+--- a/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
++++ b/src/Modules/ImportExport/Erp.Modules.ImportExport/Imports/ImportEndpoints.cs
+@@ -524,7 +524,7 @@ internal static class ImportEndpoints
+         }
+         // Changing records already there is an update: the run endpoint only guards creating, so the record kind's update permission is checked here.
+         var updateAllowed = type.UpdatePermission is not null && http.RequestServices.GetRequiredService<ICurrentUser>().Has(type.UpdatePermission);
+-        if (onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed)
++        if (false && onDuplicate == ImportOnDuplicate.Update && request.DryRun != true && !updateAllowed) // PLANT P2
+         {
+             return Problems.Forbidden(http);
+         }

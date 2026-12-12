@@ -1,0 +1,123 @@
+{
+  "piece": "p14-import-export",
+  "round": 9,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T03:26:56Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p14-import-export round 9",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (shared clean-clone verify)",
+      "status": "pass",
+      "evidence": "From the shared alone verify of 6588117e: all http, ni and judge groups passed, plus listvolume, gates-rest and the self- groups (/home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log)."
+    },
+    {
+      "gate": "G1 by hand on the running demo (API, DB role, exports, jobs, file paths)",
+      "status": "pass",
+      "evidence": "Signed in as alnoor admin, tenant B's full export id answered 404 on GET and on download, and B's import id answered 404 on GET, errors, mapping and run. DELETE answered 204 but changed nothing (B still read its import, 200), and A's import list held none of B's. A's 71 MB full export held 100,006 contacts, all tenant A by database check, and 39 attachments, all tenant A. It held no tenant B id. The app's role is erp_app (no superuser, no BYPASSRLS). All importexport tables have FORCE RLS. As erp_app with A's tenant set, B's rows were invisible, an UPDATE of B touched 0 rows, and an INSERT for B was refused. Zips sit at /data/exports/<tenant>/<random>. When A's export expired, the forget job removed only A's zip and B's stayed."
+    },
+    {
+      "gate": "G2 permissions",
+      "status": "pass",
+      "evidence": "Shared verify passed. By hand: viewer download 403, viewer start 403, noaccess list, start and fields 403, viewer upload 403, anonymous 401. A request without X-Erp-Request answered 400."
+    },
+    {
+      "gate": "Gates on this piece's surface (planted faults)",
+      "status": "pass",
+      "evidence": "Round 1 (plants-round1.diff, plant-run.log): L1, an export GET cache in a static field, was caught by G1ImportExportAttackTests (20 leaks) and G1ProcessStateTests. L2, a static download cache, was caught by G1ProcessStateTests and TenantExportTests.After_one_workspace_downloaded_its_finished_export_another_workspace_gets_none_of_it_by_its_id. P1, starting an export under exports.read, was caught by 3 G2PermissionTests, G2WriteSetTests and TenantExportTests. P2, the update-permission check removed from import run, was caught by ImportExportWriteSetTests and ImportDuplicateTests. Round 2 (plant-run2.log): L3, a temp-file download index, was caught by G1OutsideProcessStateTests and the TenantExportTests download test. L4, the new forget job deleting other workspaces' zips, was caught by G1OutsideProcessStateTests. Every plant was caught."
+    },
+    {
+      "gate": "G3 clean clone, one command",
+      "status": "pass",
+      "evidence": "Shared clean-clone alone verify: every test passed. It ended 'verify FAILED' only on verify.cpuSeconds (38,417 s against 36,400 s, on a busy machine). My own ./erp up from the clone with project c-p14-import-export-r9 and ports 21450-21452 brought up the seeded demo in 259 s (erp-up.log)."
+    }
+  ],
+  "tests": {
+    "command": "Shared clean-clone alone verify (owner decision #85): ERP_VERIFY_ALONE=1 gauntlet/tools/verify-slot.sh ./erp verify on a fresh clone at 6588117e; log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "These numbers come from the shared alone verify of 6588117e. Passed: dotnet 1,479, web unit 931, e2e 231, compare 513, build 38, with 0 failed and 0 skipped. Stage times: dotnet 6,788 s, web 5,182 s, e2e 7,855 s, timing 245 s. Wall time before the ratchet was 8,102 s. The only failure was the ratchet line verify.cpuSeconds, 38,417 s against 36,400 s, with 53 % of the machine's time used by other work and a load peak of 32.55. My own targeted runs agreed with it: the unplanted module tests passed in the same run as the plants (53 and 54 of 56, with only the planted tests failing)."
+  },
+  "odoo": [
+    {
+      "task": "import-5000",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 5.731,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 8.925,
+        "klm_seconds": 17.4
+      },
+      "notes": "Run on the shared rig (:8069) with the harness unchanged; the live volume check passed and both sides were verified. Keystrokes were 0 on both sides, so that metric is left out (owner rule #11). Ours is strictly better on steps, machine seconds and modelled seconds (human+wait 17.0 s against 25.3 s). Results are in compare/results/import-5000-*.json."
+    },
+    {
+      "task": "export-filtered-list",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 0,
+        "seconds": 1.404,
+        "klm_seconds": 15.9
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 11,
+        "seconds": 4.494,
+        "klm_seconds": 26.43
+      },
+      "notes": "Both sides were verified, and ours is strictly better on every metric. My own Arabic keyboard walk: search 'Gulf Steel', then Alt+Shift+R, then 'Excel in Arabic'. It downloaded 'جهات الاتصال 2026-12-12.xlsx' with Arabic headers and a right-to-left sheet (walk4-ar.out)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p14-import-export/r9/02-en-import-check-report.jpg",
+    "gauntlet/evidence/p14-import-export/r9/03-en-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r9/04-en-full-export-progress.jpg",
+    "gauntlet/evidence/p14-import-export/r9/06-ar-import-check-report.jpg",
+    "gauntlet/evidence/p14-import-export/r9/07-ar-import-done.jpg",
+    "gauntlet/evidence/p14-import-export/r9/08-ar-full-export-progress.jpg",
+    "gauntlet/evidence/p14-import-export/r9/09-en-full-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r9/10-ar-full-export-ready.jpg",
+    "gauntlet/evidence/p14-import-export/r9/01-en-import-mapping.jpg",
+    "gauntlet/evidence/p14-import-export/r9/05-ar-import-mapping.jpg"
+  ],
+  "biggest_gap": {
+    "title": "The operator's export of a closing workspace fails above 256 MB, and a closing workspace has no other way to get its data",
+    "detail": "The spec says the operator can export all of the tenant's data while a tenant is being closed, as a background job with progress. The operator path built for this is TenantExports.WriteAsync (p14's contract, ImportExportContracts.cs ITenantExports.WriteAsync, TenantExports.MaxDirectWriteBytes = 256 MB, CappedStream), called by p17's OperatorEndpoints.ExportAsync. It writes the whole zip into a MemoryStream inside one request, with no job and no progress, and refuses anything over 256 MB. That brings back round 6's biggest gap on the exact path where it matters most. Once a workspace is closing, its administrator cannot sign in (sign-in answers 401) and it runs no jobs, so the tenant's own streamed export is no longer reachable. A UAE trading company with a few years of scanned invoices, trade licences and Emirates IDs (20 MB per file allowed) passes 256 MB quickly. When it leaves, the operator cannot hand over its data, which owner decision #44 promises. Fix: have the operator path run the same streamed export job in the closing workspace into the export store, as the tenant's own export does. Show its progress in the operator console and let the operator download the zip from the store with the same expiry and audit. Then remove the 256 MB cap, and test with more than 256 MB of attachments in a closing workspace. The endpoint itself is p17's (route it there too), but the capped contract and the scope line are p14's.",
+    "evidence": "On my demo I signed in as admin@gulfsteel.example and POSTed fourteen 19.5 MB PDFs to /api/attachments/contacts.contacts/018876f9-.../files; each answered 201. Tenant B's own full export then succeeded: 92 files, 273,905,926 bytes (tenantB-own-export-over-256mb.txt). Then, as operator@platform.example on the console port: POST /api/operator/workspaces/gulfsteel/close {retentionDays:90} answered 200 with state closing. POST /api/operator/workspaces/gulfsteel/export {format:csv} answered 409 operator.exportTooLarge, 'The full export is larger than the product can write at once.' The operator log shows 'export gulfsteel refused operator.exportTooLarge'. Signing in as admin@gulfsteel.example then answered 401 (operator-export-closing-too-large.txt)."
+  },
+  "other_findings": [
+    "Why LOSS: the gates hold on the real product, every test passed in the shared clean-clone verify, and both Odoo tasks are strict wins. But part of the full-export scope (the operator's export of a closing workspace) fails at realistic volume and is neither a background job nor shows progress. minor_only is false: a main job fails, and the data cannot be taken out above 256 MB.",
+    "Fixed since round 8, checked in a real browser at 1366x768 by keyboard: (a) After 'Check only' the result shows first, the report takes focus and a live region announces it, in English and Arabic. The check notice, first issue and error-file link are all inside the dialog's visible area (EN body y 126-570, notice 201, first issue 343, link 265; AR similar), and the mapping folds under the result (02/06 screenshots, walk-en/ar.out). (b) The full export's progress names record kinds in the reader's language, for example 'Writing Contacts (2 of 36).' and 'كتابة سجل التدقيق (من غيّر ماذا ومتى) (1 من 36).' (04/08). (c) Expired export zips are removed by a job queued at expiry. I moved one export's expiry and the job's run time to now, and only that zip left /data/exports; tenant B's stayed. (d) The error file names the file's own header ('Customer Name: Enter the name...'). (e) Mapping and duplicate choices and the export format use the product's SearchSelect.",
+    "Scope works end to end by keyboard in EN and AR. Alt+I, mapping by header including 4 custom fields, Check only, the bilingual error file, then skip-and-import (2 imported, 2 left out). Mapping memory works on the next file ('as before' / 'كما في المرة السابقة'). An XLSX import of 2 rows worked, and a 6,000-row file ran as a background job (202, completed 6,000 in about 4 s). In the database: credit limit 25,000 USD at 3.6725 is stored with base 91,812.50, and EUR 12,500.75 at 4.1 with base 51,253.08. Custom values for option, date, yes/no and text are stored, and the imported contacts have 26 audit entries. Each full-export download is audited (download_count, downloaded_by).",
+    "Observation, not a gate gap: the G1 HTTP probe never has tenant B download its own full export. So a leak that only shows after the victim downloads (my plants L2 and L3) is missed by G1ImportExportAttackTests itself. It is caught by the structural gates (G1ProcessStateTests, G1OutsideProcessStateTests) and by the module test TenantExportTests.After_one_workspace_downloaded..., which runs in verify. p14 could have the probe download B's export first.",
+    "[route: p17-module-switching] OperatorEndpoints.ExportAsync holds the whole closing-workspace export in a MemoryStream and answers it in one request (see the biggest gap). The operator console has no progress, no stored file, no expiry and no retry. The 409 text 'larger than the product can write at once' gives the operator no next step.",
+    "[route: p12-jobs] Unchanged from round 6: the Ctrl+K palette shows a job's raw status code as its subtitle ('queued', 'succeeded'), also in Arabic, for example 'إزالة التصديرات الكاملة المنتهية' over 'queued'.",
+    "Design (p18): the full-export screen still has no command bar (one plain 'Start a full export' button). The state word touches the progress bar ('Being written' and 'قيد الكتابة' have no gap before the bar). In Arabic the progress text wraps its parentheses as '(1' / 'من 36).' (08-ar-full-export-progress.jpg).",
+    "Scope note, unchanged: only contacts are registered for import (module.ImportRecord appears only in ContactsModule). A column headed 'Customer Name' (or 'اسم العميل') is not matched to Name, so the user maps it once; mapping memory keeps it after that.",
+    "Processor time in the shared verify was 38,417 s against the 36,400 s maximum (dotnet 33,566, web 3,484, e2e 1,228, timing 139). The machine was busy: other work used 53.0 % of its time and the load peaked at 32.55 on 32 CPUs. Reported, not judged.",
+    "Licences and Odoo copying: no new dependency in this round's p14 diff, and no Odoo text or views were seen."
+  ],
+  "human_gates": [
+    {
+      "gate": "Retention period and tenant deletion (CLAUDE.md: statutory/owner decision; needs-human #44)",
+      "what": "Exporting a closing workspace depends on the retention period, which is a human gate owned by p17. The 90 days I used was only a test value."
+    }
+  ],
+  "evidence_staging": "/home/shan/evidence-staging/p14-import-export/r9",
+  "evidence_dir": "gauntlet/evidence/p14-import-export/r9",
+  "minor_only": false,
+  "gate_gaps": []
+}
