@@ -1,0 +1,33 @@
+diff --git a/src/Kernel/Erp.Kernel/Modules/ModuleSwitching.cs b/src/Kernel/Erp.Kernel/Modules/ModuleSwitching.cs
+index 31ed89ac..8fabeff0 100644
+--- a/src/Kernel/Erp.Kernel/Modules/ModuleSwitching.cs
++++ b/src/Kernel/Erp.Kernel/Modules/ModuleSwitching.cs
+@@ -115,7 +115,8 @@ internal sealed class ModuleSwitchMiddleware(RequestDelegate next)
+                     await Problems.Write(context, StatusCodes.Status401Unauthorized, "auth.required");
+                     return;
+                 }
+-                if (endpoint.Metadata.GetMetadata<ModuleOwnerMetadata>() is { } owner &&
++                // PLANT S1: the switch is checked for reads only; a write reaches an off module's endpoint
++                if (HttpMethods.IsGet(context.Request.Method) && endpoint.Metadata.GetMetadata<ModuleOwnerMetadata>() is { } owner &&
+                     !await state.IsOnAsync(owner.Module, context.RequestAborted))
+                 {
+                     await Problems.NotFound(context).ExecuteAsync(context);
+diff --git a/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorEndpoints.cs b/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorEndpoints.cs
+index 9df26e51..d318af81 100644
+--- a/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorEndpoints.cs
++++ b/src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorEndpoints.cs
+@@ -337,7 +337,13 @@ internal static partial class OperatorEndpoints
+             }
+             try
+             {
+-                await scope.GetRequiredService<ITenantExports>().WriteAsync(format, file, cancellationToken);
++                // PLANT L2: the export's rows are read bound to another workspace of the directory, not the one named
++                var source = (await console.Root.GetRequiredService<IOperatorTenantDirectory>().ListWorkspacesAsync(cancellationToken)).First(w => w.Id != workspace.Id);
++                await OperatorWork.InWorkspaceAsync(console.Root, source.Id, "plant", commit: false, async other =>
++                {
++                    await other.GetRequiredService<ITenantExports>().WriteAsync(format, file, cancellationToken);
++                    return true;
++                }, cancellationToken);
+             }
+             catch (InvalidOperationException)
+             {

@@ -1,0 +1,8 @@
+Workspace 'critic-close' deleted: 419 rows in 18 tables, 0 files (0 bytes). Deletion record 01a26807-a40e-7e44-810e-c4950fb45d25 (it holds no workspace data).
+NOTICE:  alnoor rows 1533132 ; non-alnoor rows 18690 ; critic-close rows 0
+DO
+                  id                  |          deleted_at           |           closed_at           |        retention_until        |                         workspace_sha256                         | tables | rows | files | file_bytes | operator_name 
+--------------------------------------+-------------------------------+-------------------------------+-------------------------------+------------------------------------------------------------------+--------+------+-------+------------+---------------
+ 01a26807-a40e-7e44-810e-c4950fb45d25 | 2026-12-12 02:14:20.985827+00 | 2026-12-12 02:13:58.626014+00 | 2026-12-12 02:13:11.495476+00 | cff2084c4bdccdf43ff487ac7571d7c4b667ba5ab986803347acb19c5f4931ac |     18 |  419 |     0 |          0 | critic.p17
+(1 row)
+

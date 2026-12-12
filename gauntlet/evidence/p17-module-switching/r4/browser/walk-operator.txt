@@ -1,0 +1,18 @@
+focused on email: email
+list: Code Name State Plan Modules Active users File storage Data kept until alnoor Al Noor Trading LLC Active Full Team notes 95,657 (no limit) 11 KB (no limit) gulfsteel Gulf Steel Fabrication LLC Active Core, no limits Platform core only 961 (no limit) 11 KB (no limit) 
+focus on open: DIV Workspace Gulf Steel Fabrication LLC (gu
+panel: Workspace Gulf Steel Fabrication LLC (gulfsteel) State Active Plan Core, no limits Active users 961 (no limit) File storage 11 KB (no limit) Modules Module State Change Team notes Off Turn Team notes on Platform core (workspace, users, contacts, audit and the rest) Always on Plan ▾ Starter Standard Full Core, no limits Change plan Suspend Close workspace Operator log When Operator Action Outcome Close
+turn-on button count: 1
+tabs to reach 'Turn Team notes on': 1
+after on: Workspace Gulf Steel Fabrication LLC (gulfsteel) State Active Plan Core, no limits Active users 961 (no limit) File storage 11 KB (no limit) Team notes is on. Its data is back as it was. Modules Module State Change Team notes Off Turn Team notes on Platform core (workspace, users, contacts, audit an
+operator part: 0.541s, keys 50
+B palette after on: ["Team notes"]
+B notes after on url=http://localhost:21750/demo/notes main=Home Team notes Team notes TitleNoteAdd note Title Note Written Month-end Delivery notes are checked on the last working day. 12/12/2026, 6:06 AM Welcome to Gulf Steel Fabrication LLC Team notes are shared by everyone in the workspace. 12/12/2026, 6:06 AM Training Arabic and English screens can be s
+total turn-on-and-reach: 3.505s, operator keys 50, tenant keys 46
+console dir=rtl h1=مساحات العمل
+AR panel: مساحة العمل الخليج لتصنيع الصلب ذ.م.م (gulfsteel) الحالة نشطة الخطة النواة دون حدود المستخدمون النشطون 961 (دون حد) مساحة الملفات 11 ك.ب (دون حد) ملاحظات الفريق معطّلة. بياناتها محفوظة. الوحدات الوحدة الحالة تغيير ملاحظات الفريق معطّلة تفعيل ملاحظات الفريق نواة المنصة (مساحة العمل والمستخدمون وجهات الاتصال والتدقيق وغيرها) مفعّلة دائمًا الخطة ▾ الأساسية القياسية الكاملة النواة دون حدود تغيير الخطة إيقاف إغلاق مساحة العمل سجل المشغّل الوقت المشغّل الإجراء النتيجة 12/12/2026, 6:12 ص operator@platform.example عطّل وحدة تم 12/12/2026, 6:12 ص operator@platform.example فعّل وحدة تم إغلاق
+AR panel latin words: ["gulfsteel","operator","platform","example","operator","platform","example"]
+AR off buttons: ["تفعيل ملاحظات الفريق","تغيير الخطة","إيقاف","إغلاق مساحة العمل","إغلاق"]
+ERRORS [
+ "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+]

@@ -1,0 +1,10 @@
+gulfsteel session before:
+200
+suspend 200
+live session after suspend:
+{"type":"urn:erp:problem:auth.required","title":"Sign in to continue.","status":401,"code":"auth.required","traceId":"00-e828e8efcc93c347165070b2ef9aaebf-2184daee59628fb2-00"} [401]
+write after suspend:
+{"type":"urn:erp:problem:auth.required","title":"Sign in to continue.","status":401,"code":"auth.required","traceId":"00-6b56367c8e48bb800541e7bd9a0e96dd-a6c6d2e03abb25ae-00"} [401]
+reactivate 200
+after reactivate:
+200

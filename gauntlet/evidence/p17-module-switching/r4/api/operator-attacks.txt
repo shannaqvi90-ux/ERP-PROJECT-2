@@ -1,0 +1,69 @@
+anon list:
+{"type":"urn:erp:problem:operator.signInRequired","title":"Sign in to the operator console.","status":401,"code":"operator.signInRequired","traceId":"0HNQNUJ3KB3DL:00000001"} [401]
+operator sign-in:
+{"email":"operator@platform.example","displayName":"Platform operator","language":"en","permissions":["operator.console.read","operator.console.manage"]} [200]
+tenant session as erp_session + erp_operator + bearer:
+{"type":"urn:erp:problem:operator.signInRequired","title":"Sign in to the operator console.","status":401,"code":"operator.signInRequired","traceId":"0HNQNUJ3KB3DN:00000001"} [401]
+operator POST without X-Erp-Request:
+{"type":"urn:erp:problem:request.missingRequestHeader","title":"The request is missing the X-Erp-Request header required for changes.","status":400,"code":"request.missingRequestHeader","traceId":"0HNQNUJ3KB3DO:00000001"} [400]
+operator list:
+{
+    "workspaces": [
+        {
+            "code": "alnoor",
+            "nameEn": "Al Noor Trading LLC",
+            "nameAr": "\u0634\u0631\u0643\u0629 \u0627\u0644\u0646\u0648\u0631 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0630.\u0645.\u0645",
+            "state": "active",
+            "planKey": "full",
+            "planNameEn": "Full",
+            "planNameAr": "\u0627\u0644\u0643\u0627\u0645\u0644\u0629",
+            "source": "operator",
+            "modules": [
+                "demo"
+            ],
+            "limits": [
+                {
+                    "limit": "users",
+                    "max": null,
+                    "used": 95657
+                },
+                {
+                    "limit": "storage",
+                    "max": null,
+                    "used": 11181
+                }
+            ],
+            "closedAt": null,
+            "retentionUntil": null,
+            "deletionDue": false,
+            "licenceValidUntil": null
+        },
+        {
+            "code": "gulfsteel",
+            "nameEn": "Gulf Steel Fabrication LLC",
+            "nameAr": "\u0627\u0644\u062e\u0644\u064a\u062c \u0644\u062a\u0635\u0646\u064a\u0639 \u0627\u0644\u0635\u0644\u0628 \u0630.\u0645.\u0645",
+            "state": "active",
+            "planKey": "core",
+            "planNameEn": "Core, no limits",
+            "planNameAr": "\u0627\u0644\u0646\u0648\u0627\u0629 \u062f\u0648\u0646 \u062d\u062f\u0648\u062f",
+            "source": "operator",
+            "modules": [],
+            "limits": [
+                {
+                    "limit": "users",
+                    "max": null,
+                    "used": 961
+                },
+                {
+                    "limit": "storage",
+                    "max": null,
+                    "used": 11181
+                }
+            ],
+            "closedAt": null,
+            "retentionUntil": null,
+            "deletionDue": false,
+            "licenceValidUntil": null
+        }
+    ],
+    "defaultRetentionDays": 30

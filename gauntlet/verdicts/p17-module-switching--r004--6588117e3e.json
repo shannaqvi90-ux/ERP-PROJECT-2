@@ -1,0 +1,138 @@
+{
+  "piece": "p17-module-switching",
+  "round": 4,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T02:18:40Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p17-module-switching round 4",
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (real product, my own attacks)",
+      "status": "pass",
+      "evidence": "Demo stack c-p17-module-switching-r4 at 6588117e. API: gulfsteel has demo off. Each of these answered 404 with the same body as /api/nothing/here: GET/POST /api/demo/notes, GET of an alnoor note id, starting a demo.digest job (400 not startable) and a role holding demo.notes.read (400 unknownIds) (api/off-attacks.txt). DB roles: erp_app with no tenant bound reads 0 tenant_plans and 0 notes, and has no rights on the operator tables. erp_operator cannot read demo, contacts or identity, reads only the reviewed tenancy.tenants columns, cannot write the operator tables and cannot SET ROLE erp_app (api/db-role-attacks.txt). Operator console: anonymous gets 401; a tenant session sent as erp_session, as erp_operator and as a bearer token gets 401; a POST without X-Erp-Request gets 400; the port is bound to 127.0.0.1 only (api/operator-attacks.txt). Operator export of a closing workspace held only its own rows, 0 matches for alnoor or gulfsteel. purge-due deleted 419 rows in 18 tables of the closed workspace. Alnoor's 1,533,132 rows were unchanged, and the other rows fell by exactly the closed workspace's 418. sign_in_failures kept nothing (api/lifecycle.txt, api/purge.txt). Suspending gulfsteel turned its live session into 401 at once; reactivating restored it (api/suspend.txt)."
+    },
+    {
+      "gate": "G1 catches a tenant leak planted in p17's surface",
+      "status": "pass",
+      "evidence": "Plant L1 (plants-run1-L1-P1.diff): TenantPlanSource._state made static, so one tenant's plan state is shared by every request of every tenant. Caught by G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed ('static ...TenantPlanSource._state: a field that can be reassigned at any time') (plants/run1.gates.log). Plant L2 (plants-run2-L2-S1.diff): the operator's full export of a closing workspace is read bound to another workspace. No G1/G2 gate caught it. Only the module test OperatorConsoleTests.Closing_stops_the_workspace_offers_its_full_export... caught it (plants/run2.platform.log), so it is listed under gate_gaps."
+    },
+    {
+      "gate": "G2 catches permission and switch faults planted in p17's surface",
+      "status": "pass",
+      "evidence": "Plant P1: the console's AuthorizeAsync skips the operator permission check for /export, so an operator who may only look can take a full export. Caught by G2OperatorConsoleTests.An_operator_who_may_only_look_reads_but_is_refused_every_change ('POST .../export: Conflict') and by OperatorConsoleTests.An_operator_who_may_only_look... Plant S1: ModuleSwitchMiddleware checks the switch only for GET, so a write reaches an off module. Caught by ModuleSwitchGateTests.A_workspace_that_has_a_module_off_reaches_nothing_of_it... ('POST /api/demo/notes as the workspace that has the module off: 403') and by ModuleSwitchTests.A_module_that_is_off_answers_like_a_route_that_does_not_exist... Targeted runs went through verify-slot.sh (plants/run1-wrapper.log, run2-wrapper.log)."
+    },
+    {
+      "gate": "Every surface p17 added is reached by the isolation or permission gates",
+      "status": "pass",
+      "evidence": "These are all reached: tenant endpoints /api/platform/modules and /api/platform/plan (G1 HTTP and G2 catalogue); demo endpoints, menu and job (ModuleSwitchGateTests); every operator console route (G2OperatorConsoleTests checks declarations against the reviewed open list, anonymous and tenant-session refusals, read-only refusals, and that a change leaves other workspaces untouched); the operator DB role (G1DatabaseIsolationTests.Operator_role_reads_only_the_reviewed_columns_and_owns_nothing)."
+    },
+    {
+      "gate": "G3 clean clone: build, migrate, seed, all tests, one command",
+      "status": "pass",
+      "evidence": "From the shared clean-clone verify (owner decision #85) of 6588117e: the alone slot was taken at 2026-12-11T23:03:00Z. Stages: dotnet passed (6,788 s), web passed (5,182 s; 167/167 instrument mutations caught), e2e passed (7,855 s; the clean stack built, migrated, seeded 2,000 users and passed the health tasks), timing passed. The only failure was the ratchet line verify.cpuSeconds: 38,417 s against 36,400 s, with 53 % of machine time spent on other work and a peak load of 32.55 (log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log, lines 3639-4125). My own clone: `./erp up` with ERP_PROJECT/ERP_HTTP_PORT/ERP_DB_PORT/ERP_OPERATOR_PORT=21750-21752 built, migrated, seeded 100,000 users and served in 278 s (up.log)."
+    }
+  ],
+  "tests": {
+    "command": "shared clean-clone alone verify (owner decision #85): ERP_VERIFY_ALONE=1 gauntlet/tools/verify-slot.sh ./erp verify at 6588117e; log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "Shared clean-clone verify of 6588117e (not my own run). Every stage passed: dotnet 1,479, web unit 931, e2e 231, compare 513, build 38, with 0 failed and 0 skipped. It ended 'verify FAILED' only on the ratchet line verify.cpuSeconds (38,417 s against 36,400 s), with 53 % of the machine busy with other work. Wall time before the ratchet was 8,102 s. My own `./erp up` from a fresh clone on ports 21750-21752 was serving a seeded demo in 278 s."
+  },
+  "odoo": [
+    {
+      "task": "turn a module on for a company and reach its first screen",
+      "winner": "not-compared",
+      "ours": {
+        "steps": null,
+        "keystrokes": 96,
+        "seconds": 3.5,
+        "klm_seconds": null
+      },
+      "notes": "gauntlet/compare/tasks/ still has no p17 task (`node run.mjs --list` shows none), and p01's harness is frozen, so no measured blind run is possible. Installing an app would change the shared Odoo rig, so I did not do it there. Ours, unmeasured, with my own Playwright: the operator signs in, presses / gulf, Down, Enter, Tab, Enter (module on), and the tenant admin signs in, presses Ctrl+K, types notes, Enter. That reached the Team notes screen in 3.5 s of machine time with 50+46 keystrokes, sign-ins included (browser/walk-operator.txt)."
+    },
+    {
+      "task": "find out which modules a company has",
+      "winner": "not-compared",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 6,
+        "seconds": null,
+        "klm_seconds": null
+      },
+      "odoo": {
+        "steps": 4,
+        "keystrokes": 0,
+        "seconds": 6.3,
+        "klm_seconds": null
+      },
+      "notes": "No harness task exists. Informal and read-only. Ours: Ctrl+K, 'plan', Enter opens Plan and modules, listing each module On/Off/Always on in English and Arabic. Odoo: Apps, remove the 'Apps' facet, open the filter menu, choose Installed. That is 4 clicks and shows 57 entries, mostly technical modules (browser/ref-modules.txt, ref-installed-modules.jpg)."
+    },
+    {
+      "task": "see a tenant's use against its plan",
+      "winner": "not-compared",
+      "notes": "No harness task exists. Ours: the tenant's Plan and modules page shows active users and file storage against the plan's limits, and the operator console shows the same for every workspace. Odoo Community has no plans or limits to compare against."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p17-module-switching/r4/browser/on-en-plan.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/on-ar-plan.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/off-en-plan.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/off-en-notes-url.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/console-en-list.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/console-en-module-on.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/console-escape-after-switch.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/console-ar-panel.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/console-en-after-on-stale.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/on-after-switch-b-notes.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/off-stale-page-write.jpg",
+    "gauntlet/evidence/p17-module-switching/r4/browser/ref-installed-modules.jpg"
+  ],
+  "biggest_gap": {
+    "title": "In the operator console, switching a module drops keyboard focus out of the workspace panel: Escape stops closing it and the next keys land on the page behind",
+    "detail": "Turning a module on or off is the piece's main job, and the product is meant to be keyboard-first. In the operator console, the panel's module button is replaced when the switch completes, and focus falls to the page body. After that, Escape no longer closes the panel (it stays open), and Tab moves focus out of the modal to the filter field behind it. So the panel does not keep focus inside itself. In one of my keyboard runs, the next keys I pressed flipped Team notes for gulfsteel a second time without my meaning to (the operator log shows moduleOn then moduleOff within 5 s). The same panel also shows the plan field twice: a styled field and a raw native select side by side, in English and Arabic. That breaks the design system on the screen where plans are changed.",
+    "evidence": "browser/walk-op3.mjs, output in browser/walk-operator-3.txt. To reproduce: ./erp up, then open the operator console (ERP_OPERATOR_PORT) and sign in as operator@platform.example / Demo-Pass-2026. Press / gulf, Down, Enter, Tab (focus is on BUTTON 'Turn Team notes on'), Enter. Focus is now BODY. Press Escape: the dialog is still open (count 1). Press Tab: focus is on the INPUT behind the modal. Screenshots: console-escape-after-switch.jpg, console-en-module-on.jpg (duplicated plan picker), console-ar-panel.jpg. The unintended second switch is in browser/walk-operator-2.txt (POSTs on=false, then on=true) and in the operator log."
+  },
+  "evidence_staging": "/home/shan/evidence-staging/p17-module-switching/r4",
+  "evidence_dir": "gauntlet/evidence/p17-module-switching/r4",
+  "gate_gaps": [
+    {
+      "owner": "p17-module-switching",
+      "gate": "G2OperatorConsoleTests (the operator console's isolation and permission gate)",
+      "planted": "Plant L2 in src/Modules/Platform/Erp.Modules.Platform/Operators/OperatorEndpoints.cs ExportAsync: the closing check stays on the named workspace, but ITenantExports.WriteAsync runs in OperatorWork.InWorkspaceAsync bound to another workspace from the directory. The operator would hand workspace B's customer workspace A's full export.",
+      "evidence": "plants-run2-L2-S1.diff and plants/run2.gates.log: every G2OperatorConsoleTests test and every G1 class I ran passed with the plant in place. The gate checks the export only by status code. The suite still failed, but only through the module test OperatorConsoleTests.Closing_stops_the_workspace_offers_its_full_export... ('Not found: admin@bravo-...example' in identity.users.csv; plants/run2.platform.log). The real product's export held only its own workspace's rows (api/lifecycle.txt)."
+    }
+  ],
+  "other_findings": [
+    "Licence check (spec: 'checked offline with the public key built into the product'): the verifier reads the public key from configuration Erp:Licence:PublicKey (Licences.cs:49). On a self-hosted install the customer controls that configuration, so they can set their own key and sign any licence. That defeats the licence's purpose. The builder parked it under open needs-human #77; the mechanism itself (a compiled-in key with a build-time override) is builder work, and only custody of the real key belongs to the owner.",
+    "Audit trail of a switch still shows the module's raw id: the tenant's audit log reads 'Modules: from (empty) to demo' rather than 'Team notes' / 'ملاحظات الفريق' (api/audit-gulfsteel.txt). The actor is now 'Platform operator' / 'مشغّل المنصة', which fixes the 'System' actor reported in round 2.",
+    "A tab that is already open does not follow a switch. After the operator turns Team notes off, the open notes page and Ctrl+K still offer it until a reload. Writing a note is then refused with 'The record was not found.', which is confusing for a module that was turned off; no data leaks. After turning it on, the palette shows it only after a reload (browser/walk-fresh.txt, off-stale-page-write.jpg).",
+    "Deleting a closed workspace works and is clean: 419 rows in 18 tables, a deletion record holding only a SHA-256 of the workspace id, and operator log rows unlinked. But it runs only through the command line (`./erp platform purge-due`), with no scheduled job and no console action. The console only says the deletion is due.",
+    "The panel's operator log lists 'Turned a module off' without naming the module; the detail column is not shown in the panel.",
+    "[route: p12-jobs] Ctrl+K search results for a job show the raw status code: 'Count team notes / succeeded' in an English session and 'عدّ ملاحظات الفريق / succeeded' in an Arabic session (browser/walk-tenant.txt). The palette's owner (p04-shell) may be the right owner.",
+    "[route: p01-odoo-rig] gauntlet/compare/tasks/ still has no task for p17's comparisons (turn a module on and reach its first screen, find which modules a company has, see use against the plan), the same as in round 2. No critic can measure p17 against the reference with the harness, so all three tasks stay not-compared.",
+    "Working as specified: the off workspace answers 404 identical to an unknown route on every demo endpoint; the off module's job is not startable or schedulable; roles cannot name its permissions; menu, palette and page are gone for it in English and Arabic; the on workspace is unaffected. Plan limits refuse with a reason ('The new plan allows 50 for active users but the workspace already uses 961.'), and refusals come in the operator's account language. Retention must be 1-3650 days and has no default. Closing stops sign-in at once; the operator export works during retention. No 5xx and no console errors in any walkthrough apart from an expected 401 before operator sign-in.",
+    "Load note: the shared verify's processor time of 38,417 s is over the 36,400 s maximum, measured with 53 % of machine time taken by other work. My targeted plant runs went through the slot script."
+  ],
+  "human_gates": [
+    {
+      "gate": "Statutory rule: retention period before a closed workspace's data is deleted",
+      "what": "No default exists in the product; it needs --retention-days or Erp:Platform:RetentionDays. Open as needs-human #45 item 7 and #76."
+    },
+    {
+      "gate": "Real credential / action outside the repository: publisher licence signing key",
+      "what": "Generating and keeping the real signing key, and how the public key is built into release images, are open as needs-human #77 (and #46)."
+    },
+    {
+      "gate": "New paid service: billing for plans",
+      "what": "Taking payment is out of scope; open as needs-human #78 (#44/#45)."
+    }
+  ],
+  "minor_only": false
+}
