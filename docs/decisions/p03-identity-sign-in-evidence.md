@@ -115,14 +115,24 @@ contract, not a read of its tables from identity code.
   pauses as its own client. Round 16's version also had wrong passwords from clients known
   nowhere, with no workspace named, and required A to see nothing of them. With round 16's rule
   that requirement and the single-account history can only both hold through the oracle above, so
-  those two lines now name workspace B. Rule 4's behaviour is held by the new test, which requires
+  those lines now name workspace B (one wrong password from a second client, and the half of the
+  paused loop that named no workspace). Rule 4's behaviour is held by the new test, which requires
   A's view to be identical either way.
 - Planted by hand once (not kept): `ProveAll` back to deriving one challenge after another. See
   "Plant results" below.
 
 ## Plant results
 
-Recorded after the targeted run (see the round's notes for the integrator).
+Targeted run on 2026-12-12, at a load of about 18:
+
+- Reviewed code: all 8 `G1SignInThrottleTests` pass. The timing check measured a median paired
+  difference of 0.0 ms, against a typical answer of 54.1 ms and a tolerance of 15 ms.
+- `ProveAll` planted back to one derivation after another: the outside-address check fails with
+  "answered 50.0 ms apart (median of 21 pairs; tolerance 15.0 ms, typical answer 51.2 ms)". Every
+  pair showed about 51 ms against about 100 ms.
+- The round 16 rule planted into the database function: caught on every run by the kept self-test
+  `The_outside_address_check_catches_a_history_that_depends_on_how_many_workspaces_have_the_address`.
+  A's history lists 10 rows for the address no other workspace has and fewer where B has it.
 
 ## Processor time this round adds
 
