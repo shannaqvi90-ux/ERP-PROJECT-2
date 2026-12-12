@@ -25,7 +25,7 @@ public sealed record DelegationRow(
     string FromUserName,
     Guid ToUser,
     string ToUserName,
-    string ToUserEmail,
+    [property: Description("The stand-in's sign-in address, only for a caller who may read people (identity.users.read); otherwise null.")] string? ToUserEmail,
     DateOnly StartsOn,
     DateOnly EndsOn,
     bool IsEnabled,
@@ -78,7 +78,7 @@ internal static class DelegationEndpoints
 
         group.MapGet("/delegations/colleagues", Colleagues)
             .WithName("approvals.delegations.colleagues")
-            .WithSummary("Colleagues who can stand in, found by name or e-mail (the first 20; the caller is left out).")
+            .WithSummary("Colleagues who can stand in, found by name, or also by e-mail for a caller who may read people (the first 20; the caller is left out). Their addresses are shown only to a caller who may read people.")
             .RequirePermission(ApprovalsPermissions.DelegationsManage);
     }
 
@@ -111,7 +111,7 @@ internal static class DelegationEndpoints
     private static string NameOf(IReadOnlyDictionary<Guid, UserSummary> people, Guid id, string language) => people.TryGetValue(id, out var p) ? p.NameFor(language) : "?";
 
     private static DelegationRow ToRow(ApprovalDelegation d, IReadOnlyDictionary<Guid, UserSummary> people, ICurrentUser user, DateOnly today) =>
-        new(d.Id, d.FromUserId, NameOf(people, d.FromUserId, user.Language), d.ToUserId, NameOf(people, d.ToUserId, user.Language), people.TryGetValue(d.ToUserId, out var toUser) ? toUser.Email : "", d.StartsOn, d.EndsOn, d.IsEnabled,
+        new(d.Id, d.FromUserId, NameOf(people, d.FromUserId, user.Language), d.ToUserId, NameOf(people, d.ToUserId, user.Language), people.TryGetValue(d.ToUserId, out var toUser) ? PeopleShown.EmailFor(user, toUser) : null, d.StartsOn, d.EndsOn, d.IsEnabled,
             d.IsEnabled && d.StartsOn <= today && d.EndsOn >= today, d.Note, d.UpdatedAt, d.Version, d.FromUserId == user.UserId);
 
     private static async Task<Results<Ok<DelegationRow>, ProblemHttpResult>> Get(Guid id, ApprovalsDbContext db, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
@@ -205,6 +205,6 @@ internal static class DelegationEndpoints
             term = term[..100];
         }
         var page = await users.SearchAsync(term, 0, 21, cancellationToken);
-        return TypedResults.Ok<IReadOnlyList<ApproverDto>>([.. page.Items.Where(u => u.Id != user.UserId).Take(20).Select(u => new ApproverDto("user", u.Id, u.DisplayName, u.NameFor("ar"), u.Email))]);
+        return TypedResults.Ok<IReadOnlyList<ApproverDto>>([.. page.Items.Where(u => u.Id != user.UserId).Take(20).Where(u => PeopleShown.Findable(user, u, term)).Select(u => new ApproverDto("user", u.Id, u.DisplayName, u.NameFor("ar"), PeopleShown.EmailFor(user, u)))]);
     }
 }

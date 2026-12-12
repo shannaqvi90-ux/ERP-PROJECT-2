@@ -109,7 +109,7 @@ export type DelegationRow = {
   fromUserName: string;
   toUser: string;
   toUserName: string;
-  toUserEmail: string;
+  toUserEmail: string | null;
   startsOn: string;
   endsOn: string;
   isEnabled: boolean;

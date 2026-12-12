@@ -9,3 +9,4 @@
 # Format: <permission>  # reason
 identity.users.read  # The people list and a person's record show their sign-in address: reading people is what this permission grants.
 tenancy.access.read  # Company access lists each grant with the person it is for, by name and sign-in address (p02-tenancy's screen). Reviewed so the gate can start judging every other permission now; routed to p02-tenancy to decide whether the address should need identity.users.read as the audit log's people picker does (p07, critic p07 round 10).
+notifications.mail.inspect  # The sent e-mail log (p13-approvals) lists every message the workspace sent with the address it went to, in the list and its print and export: inspecting what was sent, to whom, is what this permission grants. It is no read permission (the log holds one-time set-up codes, so of the seeded roles only Administrator holds it), and a recipient's address is the one fact a delivery check needs.

@@ -10,7 +10,7 @@ GET /api/approvals/rules/{id:guid} approvals.rules.read # one rule with its step
 POST /api/approvals/rules approvals.rules.create # a new rule decides which records wait for whom
 PUT /api/approvals/rules/{id:guid} approvals.rules.update # changing a rule changes who must approve the next records sent; requests already waiting keep their steps
 GET /api/approvals/record-types approvals.rules.read # the kinds of record a rule can be written for (names, and whether the caller may send them)
-GET /api/approvals/approvers approvals.rules.read # people and roles a step can name, for the rule form's picker (names and e-mail addresses of the workspace's own users)
+GET /api/approvals/approvers approvals.rules.read # people and roles a step can name, for the rule form's picker (the workspace's own users by name; their e-mail addresses only for a caller who also holds identity.users.read)
 GET /api/approvals/requests approvals.requests.read # every approval request of the workspace: which records waited for whom and how they ended
 GET /api/approvals/requests/{id:guid} approvals.requests.read # one request with its steps, the people asked, their comments and its history
 GET /api/approvals/requests/for-record approvals.requests.read # the latest request of one record, for the record's form (the same data as the request itself)
@@ -24,7 +24,7 @@ GET /api/approvals/delegations approvals.delegations.read # who stands in for wh
 GET /api/approvals/delegations/{id:guid} approvals.delegations.read # one stand-in
 POST /api/approvals/delegations approvals.delegations.manage # handing one's own approvals to a colleague (always from the caller: no field names who is away)
 PUT /api/approvals/delegations/{id:guid} approvals.delegations.manage # changing or switching off a stand-in the caller gave
-GET /api/approvals/delegations/colleagues approvals.delegations.manage # the colleagues the caller may choose as a stand-in (names and e-mail addresses of the workspace's own users)
+GET /api/approvals/delegations/colleagues approvals.delegations.manage # the colleagues the caller may choose as a stand-in (the workspace's own users by name; their e-mail addresses only for a caller who also holds identity.users.read)
 GET /api/approvals/demo approvals.demo.read # the demo purchase requests
 GET /api/approvals/demo/{id:guid} approvals.demo.read # one demo purchase request
 POST /api/approvals/demo approvals.demo.create # a new demo purchase request (a draft)

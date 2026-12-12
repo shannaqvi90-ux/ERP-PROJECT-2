@@ -291,9 +291,11 @@ public sealed class PdfReportRenderer(PdfFonts fonts)
                     var offset = end ? _widths[c] - CellPadX - line.Width : CellPadX;
                     _page.Text(line, X(start + offset, line.Width), _y - CellPadY - size * 1.05m - l * lineHeight);
                 }
-                if (k < wrapped.Count - 1 && wrapped[c].Count > 0)
+                if (wrapped[c].Count > 0)
                 {
-                    // A space after the cell's text (see PdfPage.Space): the next cell's text starts after it.
+                    // A space after the cell's text (see PdfPage.Space): the next cell's text starts after it. The last cell
+                    // written has one too, or it runs into the first cell of the next row: on an Arabic page the first column
+                    // is written last, so 'Safety helmets 1000' and the next row's '12/09/2026' read as '100012/09/2026'.
                     _page.Space(wrapped[c][0], X(start + _widths[c] - CellPadX, 2), _y - CellPadY - size * 1.05m);
                 }
             }

@@ -124,7 +124,7 @@ internal static class RuleEndpoints
 
         group.MapGet("/approvers", Approvers)
             .WithName("approvals.approvers.search")
-            .WithSummary("People and roles a step can name, found by name or e-mail (the first 20 of each).")
+            .WithSummary("People and roles a step can name, found by name (people also by e-mail for a caller who may read people; the first 20 of each). People's addresses are shown only to a caller who may read people.")
             .RequirePermission(ApprovalsPermissions.RulesRead);
     }
 
@@ -175,20 +175,20 @@ internal static class RuleEndpoints
             rule.IsEnabled, rule.Priority, rule.ConditionKind, Dec(rule.ThresholdValue ?? rule.KeptThresholdValue), rule.ThresholdCurrency, rule.Note,
             [.. steps.Select(s =>
             {
-                var named = approvers.Where(a => a.StepId == s.Id).Select(a => Describe(a.ApproverKind, a.ApproverId, people, roles)).OrderBy(a => a.NameEn, StringComparer.Ordinal).ThenBy(a => a.Id).ToList();
+                var named = approvers.Where(a => a.StepId == s.Id).Select(a => Describe(a.ApproverKind, a.ApproverId, people, roles, user)).OrderBy(a => a.NameEn, StringComparer.Ordinal).ThenBy(a => a.Id).ToList();
                 return new RuleStepDto(s.Position, s.StepName, s.Mode, named,
                     [.. named.Where(a => a.Kind == ApproverKinds.Role).Select(a => a.Id)], [.. named.Where(a => a.Kind == ApproverKinds.User).Select(a => a.Id)]);
             })],
             rule.CreatedAt, rule.UpdatedAt, rule.Version, user.Has(ApprovalsPermissions.RulesUpdate));
     }
 
-    internal static ApproverDto Describe(string kind, Guid id, IReadOnlyDictionary<Guid, UserSummary> people, IReadOnlyDictionary<Guid, RoleSummary> roles)
+    internal static ApproverDto Describe(string kind, Guid id, IReadOnlyDictionary<Guid, UserSummary> people, IReadOnlyDictionary<Guid, RoleSummary> roles, ICurrentUser user)
     {
         if (kind == ApproverKinds.Role)
         {
             return roles.TryGetValue(id, out var role) ? new ApproverDto(kind, id, role.NameEn, role.NameFor("ar"), null) : new ApproverDto(kind, id, "?", "?", null);
         }
-        return people.TryGetValue(id, out var person) ? new ApproverDto(kind, id, person.DisplayName, person.NameFor("ar"), person.Email) : new ApproverDto(kind, id, "?", "?", null);
+        return people.TryGetValue(id, out var person) ? new ApproverDto(kind, id, person.DisplayName, person.NameFor("ar"), PeopleShown.EmailFor(user, person)) : new ApproverDto(kind, id, "?", "?", null);
     }
 
     private static async Task<Results<Created<RuleDto>, ProblemHttpResult>> Create(
@@ -339,7 +339,7 @@ internal static class RuleEndpoints
     private static Ok<IReadOnlyList<ApprovableRecordTypeDto>> RecordTypes(ApprovableTypes types, StringCatalog strings, ICurrentUser user) =>
         TypedResults.Ok<IReadOnlyList<ApprovableRecordTypeDto>>([.. types.All.Select(t => new ApprovableRecordTypeDto(t.Key, strings.Get(t.LabelKey, Languages.English), strings.Get(t.LabelKey, Languages.Arabic), t.HasAmount, user.Has(t.SubmitPermission)))]);
 
-    private static async Task<Ok<ApproverChoices>> Approvers(string? search, IUserDirectory users, CancellationToken cancellationToken)
+    private static async Task<Ok<ApproverChoices>> Approvers(string? search, IUserDirectory users, ICurrentUser user, CancellationToken cancellationToken)
     {
         var term = search?.Trim();
         if (term is { Length: > 100 })
@@ -349,7 +349,7 @@ internal static class RuleEndpoints
         var page = await users.SearchAsync(term, 0, 20, cancellationToken);
         var roles = await users.SearchRolesAsync(term, 20, cancellationToken);
         return TypedResults.Ok(new ApproverChoices(
-            [.. page.Items.Select(u => new ApproverDto(ApproverKinds.User, u.Id, u.DisplayName, u.NameFor("ar"), u.Email))],
+            [.. page.Items.Where(u => PeopleShown.Findable(user, u, term)).Select(u => new ApproverDto(ApproverKinds.User, u.Id, u.DisplayName, u.NameFor("ar"), PeopleShown.EmailFor(user, u)))],
             [.. roles.Select(r => new ApproverDto(ApproverKinds.Role, r.Id, r.NameEn, r.NameFor("ar"), null))]));
     }
 }
