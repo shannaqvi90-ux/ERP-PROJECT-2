@@ -1,0 +1,26 @@
+--- en dir= ltr url http://localhost:21550/
+en g t -> http://localhost:21550/integrations/tokens h1 API tokens
+shot en-token-new
+en token secret shown: true 43
+shot en-token-secret
+en webhooks h1 Webhooks
+en webhook form fields INPUT:webhookName:text INPUT:url:text INPUT:isActive:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox
+shot en-webhook-refused-private
+en webhook errors shown ["Choose at least one event."]
+shot en-delivery-detail
+en delivery detail text A contact was created | Trying again | Changed by Mariam Al Mansoori · 12/12/2026, 7:41 AM · Tries: from 1 to 2; Next try: from 12/12/2026, 7:41 AM to 12/12/2026, 7:46 AM | 1 of 2,001 | History | Close | Read only A delivery is a record of what was sent. | Delivery | What was sent | Tries | DELIVERY | Webhook | Warehouse system | Event | contacts.contact.created | Event id | 01a26856-47fb-7855-9117-68afad2cf903 | Queued | 12/12/2026, 7:40 AM | Delivered | Not yet | Next try | 12/12/2026, 7:46 AM | WHAT WAS SENT | TRIES | Try	When	Answer	Took	Start of the answer | 1	12/12/2026, 7:40 AM	Name not found	52 ms	 | 2	12/12/2026, 7:41 AM	Name not found	1
+shot en-api-reference
+en api detail POST /api/attachments/identity.users/{id}/files |  | Attach one file to a record of kind identity.users (id is the record). Either the request body is the file's bytes (any content type except JSON; the X-File-Name header is its name; what the screen sends) or it is JSON with the name and the bytes as base64 (for API clients). Several files are several calls. Checked on the server: size, type from the extension and the bytes, count per record; refused (403) where the caller may not change the record (a role held in another company, a user limited to some branches of a record every branch shares, a record every company shares). |  | Needs the permission identity.users.update. |  | Parameters | id	path	The record's id (a GUID). | X-File-Name	header	The file's name with its extension, as the user knows it, percent-encoded as UTF-8 (folders are dropped). Used when the body is the file's bytes; with a JSON b
+--- ar dir= rtl url http://localhost:21550/
+ar g t -> http://localhost:21550/integrations/tokens h1 رموز الواجهة البرمجية
+shot ar-token-new
+ar token secret shown: true 43
+shot ar-token-secret
+ar webhooks h1 خطافات الويب
+ar webhook form fields INPUT:webhookName:text INPUT:url:text INPUT:isActive:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox INPUT:null:checkbox
+shot ar-webhook-refused-private
+ar webhook errors shown ["اختر حدثًا واحدًا على الأقل."]
+shot ar-delivery-detail
+ar delivery detail text تم إنشاء جهة اتصال | تعاد المحاولة | عدّله مريم المنصوري · 12/12/2026, 7:41 ص · المحاولات: من 1 إلى 2؛ المحاولة التالية: من 12/12/2026, 7:41 ص إلى 12/12/2026, 7:46 ص | 1 من 2,001 | السجل | إغلاق | للعرض فقط التسليم سجل لما أُرسل. | التسليم | ما أُرسل | المحاولات | التسليم | الخطاف | Warehouse system | الحدث | contacts.contact.created | معرّف الحدث | 01a26856-47fb-7855-9117-68afad2cf903 | وُضع في الانتظار | 12/12/2026, 7:40 ص | سُلّم | ليس بعد | المحاولة التالية | 12/12/2026, 7:46 ص | ما أُرسل | المحاولات | المحاولة	متى	الرد	استغرقت	بداية الرد | 1	12/12/2026, 7:40 ص	الاسم غير موجود	52 مللي ثانية	 | 2	12/12/2026, 7:41 ص	الاسم غير موجود	16 مللي ثاني
+shot ar-api-reference
+ar api detail POST /api/attachments/identity.users/{id}/files |  | Attach one file to a record of kind identity.users (id is the record). Either the request body is the file's bytes (any content type except JSON; the X-File-Name header is its name; what the screen sends) or it is JSON with the name and the bytes as base64 (for API clients). Several files are several calls. Checked on the server: size, type from the extension and the bytes, count per record; refused (403) where the caller may not change the record (a role held in another company, a user limited to some branches of a record every branch shares, a record every company shares). |  | تحتاج إلى الصلاحية identity.users.update. |  | المعاملات | id	path	The record's id (a GUID). | X-File-Name	header	The file's name with its extension, as the user knows it, percent-encoded as UTF-8 (folders are dropped). Used when the body is the file's bytes; with a JSON body

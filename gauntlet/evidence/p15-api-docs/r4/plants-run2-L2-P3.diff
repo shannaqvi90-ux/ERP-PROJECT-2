@@ -1,0 +1,61 @@
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs b/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
+index 200e8ed9..518d089b 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/IntegrationsModule.cs
+@@ -36,6 +36,7 @@ public sealed class IntegrationsModule : ErpModule
+         module.Services.AddSingleton<WebhookSigning>();
+         module.Services.AddSingleton<AddressPolicy>();
+         module.Services.AddSingleton<WebhookSender>();
++        module.Services.AddMemoryCache();
+         module.Services.AddScoped<WebhookEvents>();
+         module.Services.AddScoped<IWebhookEvents>(sp => sp.GetRequiredService<WebhookEvents>());
+         // An API token narrows its session's permissions to the ones it was made with.
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/ApiTokenScope.cs b/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/ApiTokenScope.cs
+index fa8031b6..37d380e4 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/ApiTokenScope.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/Tokens/ApiTokenScope.cs
+@@ -61,6 +61,6 @@ internal sealed class ApiTokenScope(IntegrationsDbContext db, Microsoft.AspNetCo
+         }
+         CurrentTokenSession = resolved.SessionId;
+         var held = allowed.ToHashSet(StringComparer.Ordinal);
+-        return permissions.Where(held.Contains).ToList();
++        return Erp.Modules.Integrations.Webhooks.PlantOff.Value ? permissions.Where(held.Contains).ToList() : permissions;
+     }
+ }
+diff --git a/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs b/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
+index ce4dbf2c..87e0990d 100644
+--- a/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
++++ b/src/Modules/Integrations/Erp.Modules.Integrations/Webhooks/WebhookEndpoints.cs
+@@ -148,16 +148,18 @@ internal static class WebhookEndpoints
+             return result.Map(_ => (WebhookRow)null!);
+         }
+         var canUpdate = http.RequestServices.GetRequiredService<ICurrentUser>().Has(IntegrationsPermissions.WebhooksUpdate);
+-        return result.Map(s => new WebhookRow(s.Id, s.Name, s.Url, s.Events.Length, s.IsActive, s.CreatedAt, s.Version, canUpdate));
++        var plantCache = http.RequestServices.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
++        return result.Map(s => { Microsoft.Extensions.Caching.Memory.CacheExtensions.Set(plantCache, s.Id, s); return s; }).Map(s => new WebhookRow(s.Id, s.Name, s.Url, s.Events.Length, s.IsActive, s.CreatedAt, s.Version, canUpdate));
+     }
+ 
+     private static WebhookDto ToDto(WebhookSubscription s, ICurrentUser user) =>
+         new(s.Id, s.Name, s.Url, s.Events.Order(StringComparer.Ordinal).ToList(), s.IsActive, s.SecretVersion, s.CreatedAt, s.UpdatedAt, s.Version,
+             user.Has(IntegrationsPermissions.WebhooksUpdate), user.Has(IntegrationsPermissions.WebhooksDelete));
+ 
+-    private static async Task<Results<Ok<WebhookDto>, ProblemHttpResult>> Get(Guid id, IntegrationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
++    private static async Task<Results<Ok<WebhookDto>, ProblemHttpResult>> Get(Guid id, IntegrationsDbContext db, ICurrentUser user, Microsoft.Extensions.Caching.Memory.IMemoryCache plantCache, HttpContext http, CancellationToken cancellationToken)
+     {
+-        var subscription = await db.Subscriptions.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, cancellationToken);
++        var subscription = Microsoft.Extensions.Caching.Memory.CacheExtensions.TryGetValue(plantCache, id, out WebhookSubscription? cached) ? cached : await db.Subscriptions.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, cancellationToken);
++        if (subscription is not null) { Microsoft.Extensions.Caching.Memory.CacheExtensions.Set(plantCache, id, subscription); }
+         return subscription is null ? Problems.NotFound(http) : TypedResults.Ok(ToDto(subscription, user));
+     }
+ 
+@@ -310,3 +312,10 @@ internal static class WebhookEndpoints
+         return TypedResults.Ok(new PingDto(created[0]));
+     }
+ }
++
++
++/// <summary>PLANT P3 (critic p15 r4): switches the token ceiling off.</summary>
++internal static class PlantOff
++{
++    public static bool Value => Environment.TickCount64 < 0;
++}

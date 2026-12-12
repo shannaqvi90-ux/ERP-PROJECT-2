@@ -1,0 +1,16 @@
+import { signIn, client } from '/home/shan/critic/p15-api-docs-r4/attack-lib.mjs';
+import fs from 'fs';
+const out = []; const log = (...a) => { const s = a.join(' '); out.push(s); console.log(s); };
+const A = client(await signIn('admin@alnoor.example'));
+const roles = (await A('GET', '/api/identity/roles?take=5')).body.items;
+const role = roles.find(r => !/admin/i.test(r.name ?? r.roleName ?? '')) ?? roles[0];
+const em = `critic.r4.${Date.now()}@alnoor.example`;
+const c = await A('POST', '/api/identity/users', { email: em, displayName: 'Critic Roles', language: 'en', password: 'Critic-Pass-2026x', roleIds: [role.id] });
+log('create', c.status, 'roles', JSON.stringify(c.body.roleIds));
+const u = c.body;
+const p = await A('PUT', `/api/identity/users/${u.id}`, { displayName: u.displayName, language: 'ar', isActive: true, version: u.version });
+log('PUT without roleIds (documented as required) ->', p.status, 'roles after:', JSON.stringify(p.body.roleIds ?? p.body));
+const p2 = await A('PUT', `/api/identity/users/${u.id}`, { displayName: u.displayName, language: 'ar', isActive: true, roleIds: null, version: p.body.version });
+log('PUT roleIds null ->', p2.status, JSON.stringify(p2.body.roleIds ?? p2.body).slice(0,200));
+const d = await A('DELETE', `/api/identity/users/${u.id}`); log('cleanup delete', d.status);
+fs.writeFileSync('/home/shan/evidence-staging/p15-api-docs/r4/api/put-without-roleids.txt', out.join('\n') + '\n');
