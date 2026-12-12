@@ -43,4 +43,43 @@ public sealed class PdfCellSeparationTests(FontsFixture fixture) : IClassFixture
         Assert.DoesNotContain("10001/11", text, StringComparison.Ordinal);
         Assert.DoesNotContain("120002", text, StringComparison.Ordinal);
     }
+
+    /// <summary>The last cell of a row and the first cell of the next stay apart too (p13 r4: an Arabic page writes
+    /// its first column last, so the title 'Safety helmets 1000' and the next row's date '12/09/2026' read as
+    /// '100012/09/2026', a number no cell holds).</summary>
+    [Theory]
+    [InlineData("ar")]
+    [InlineData("en")]
+    public void The_last_cell_of_a_row_and_the_first_cell_of_the_next_do_not_run_together(string language)
+    {
+        var sample = RenderingTests.Sample(language, 1, grouped: false);
+        var columns = new List<ReportDocumentColumn>
+        {
+            new("title", "Title", "text", "start", false),
+            new("created", "Created", "text", "start", false),
+        };
+        var rows = new List<ReportDocumentRow>
+        {
+            new([new ReportCell("a", "Safety helmets 1000"), new ReportCell("d", "12/09/2026")]),
+            new([new ReportCell("b", "2000 boxes"), new ReportCell("d", "13/09/2026")]),
+            new([new ReportCell("c", "Packing tape 3000"), new ReportCell("d", "14/09/2026")]),
+        };
+        var document = sample with
+        {
+            Columns = columns,
+            Groups = [new ReportDocumentGroup(null, 3, "3", rows, [null, null])],
+            Totals = [null, null],
+            RowCount = 3,
+            MatchCount = 3,
+        };
+        var bytes = new PdfReportRenderer(fixture.Fonts).Render(document);
+        using var pdf = PdfDocument.Open(bytes);
+        var text = string.Concat(pdf.GetPages().Select(p => p.Text));
+        Assert.Contains("Safety helmets 1000", text, StringComparison.Ordinal);
+        // Arabic: a title written last runs into the next row's date; English: a date written last runs into the next title.
+        foreach (var joined in new[] { "100013", "300014", "20262000", "20263000" })
+        {
+            Assert.DoesNotContain(joined, text, StringComparison.Ordinal);
+        }
+    }
 }

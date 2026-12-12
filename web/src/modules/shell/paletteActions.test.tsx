@@ -39,6 +39,16 @@ const en = (key: string) => translate("en", key);
 
 /** Every permission the identity, tenancy and contacts screens and actions know. */
 const every = [
+  "approvals.rules.read",
+  "approvals.rules.create",
+  "approvals.rules.update",
+  "approvals.delegations.read",
+  "approvals.delegations.manage",
+  "approvals.demo.read",
+  "approvals.demo.create",
+  "approvals.demo.update",
+  "notifications.preferences.read",
+  "notifications.preferences.update",
   "contacts.contacts.read",
   "contacts.contacts.create",
   "contacts.contacts.update",
@@ -123,6 +133,9 @@ const definitions: Record<string, unknown> = {
   "currency.currencies": { key: "currency.currencies", labelKey: "currency.currencies.title", endpoint: "/api/currency/currencies", columns: [column("code")], searchFields: ["code"], defaultSort: "code", presets: [], canShare: false, maxTake: 200, printable: true },
   "jobs.jobs": { key: "jobs.jobs", labelKey: "jobs.jobs.title", endpoint: "/api/jobs/jobs", columns: [column("titleEn")], searchFields: ["titleEn"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
   "jobs.schedules": { key: "jobs.schedules", labelKey: "jobs.schedules.title", endpoint: "/api/jobs/schedules", columns: [column("scheduleName")], searchFields: ["scheduleName"], defaultSort: "scheduleName", presets: [], canShare: false, maxTake: 200, printable: true },
+  "approvals.rules": { key: "approvals.rules", labelKey: "approvals.rules.title", endpoint: "/api/approvals/rules", columns: [column("ruleName")], searchFields: ["ruleName"], defaultSort: "ruleName", presets: [], canShare: false, maxTake: 200, printable: true },
+  "approvals.delegations": { key: "approvals.delegations", labelKey: "approvals.delegations.title", endpoint: "/api/approvals/delegations", columns: [column("delegationNote")], searchFields: ["delegationNote"], defaultSort: "-startsOn", presets: [], canShare: false, maxTake: 200, printable: true },
+  "approvals.demo": { key: "approvals.demo", labelKey: "approvals.demo.title", endpoint: "/api/approvals/demo", columns: [column("demoTitle")], searchFields: ["demoTitle"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
   "currency.rates": { key: "currency.rates", labelKey: "currency.rates.title", endpoint: "/api/currency/rates", columns: [column("currencyCode")], searchFields: ["currencyCode"], defaultSort: "currencyCode", presets: [], canShare: false, maxTake: 200, printable: true },
   "integrations.tokens": { key: "integrations.tokens", labelKey: "integrations.tokens.title", endpoint: "/api/integrations/tokens", columns: [column("tokenName")], searchFields: ["tokenName"], defaultSort: "-createdAt", presets: [], canShare: false, maxTake: 200, printable: true },
   "integrations.webhooks": { key: "integrations.webhooks", labelKey: "integrations.webhooks.title", endpoint: "/api/integrations/webhooks", columns: [column("webhookName")], searchFields: ["webhookName"], defaultSort: "webhookName", presets: [], canShare: false, maxTake: 200, printable: true },
@@ -218,6 +231,11 @@ async function open(
     if (p === "/api/customfields/record-types") return { status: 200, body: [{ table: "contacts.contacts", labelKey: "contacts.menu.contacts", canBePointedAt: true, fieldCount: 0 }] };
     if (p === "/api/numbering/sequences") return { status: 200, body: { items: [sequenceRow], total: 1, next: null } };
     if (p === "/api/numbering/sequences/seq1") return { status: 200, body: { ...sequenceRow, companyNameEn: "Al Noor Ajman LLC", companyNameAr: "النور عجمان ذ.م.م", previewBranchId: null, today: "2026-10-25", branches: [], counters: [], recent: [], createdAt: "2026-10-01T00:00:00Z" } };
+    if (p === "/api/approvals/rules") return { status: 200, body: { items: [], total: 0, next: null } };
+    if (p === "/api/approvals/delegations") return { status: 200, body: { items: [], total: 0, next: null } };
+    if (p === "/api/approvals/demo") return { status: 200, body: { items: [], total: 0, next: null } };
+    if (p === "/api/approvals/record-types") return { status: 200, body: [{ key: "approvals.demo_requests", nameEn: "Purchase request (demo)", nameAr: "طلب شراء (تجريبي)", hasAmount: true, canSubmit: true }] };
+    if (p === "/api/notifications/preferences") return { status: 200, body: [] };
     if (p === "/api/jobs/types") return { status: 200, body: [{ key: "jobs.selfCheck", nameEn: "Self-check of the job queue", nameAr: "فحص ذاتي لطابور المهام", descriptionEn: null, descriptionAr: null, maxAttempts: 1, timeoutSeconds: 120, startable: true, schedulable: true }] };
     if (p === "/api/jobs/jobs") return { status: 200, body: { items: [jobRow], total: 1, next: null } };
     if (p === "/api/jobs/jobs/job1") return { status: 200, body: { ...jobRow, type: "jobs.selfCheck", status: "succeeded", source: "user", progress: 100, attempts: 1, typeNameEn: "Self-check of the job queue", typeNameAr: "فحص ذاتي لطابور المهام", priority: 0, cancelRequested: false, payload: {}, result: null, hasOutput: false, outputName: null, outputContentType: null, outputBytes: 0, scheduleId: null, rerunOf: null, attemptLog: [], canDownload: false } };

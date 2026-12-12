@@ -8,6 +8,7 @@ using Erp.Kernel.Security;
 using Erp.Kernel.Shell;
 using Erp.Modules.Identity.Auth;
 using Erp.Modules.Identity.Contracts;
+using Erp.Modules.Notifications.Contracts;
 using Erp.Modules.Identity.Roles;
 using Erp.Modules.Identity.Seeding;
 using Erp.Modules.Identity.Users;
@@ -42,6 +43,11 @@ public sealed class IdentityModule : ErpModule
         module.Services.AddSingleton<Auth.Passkeys.PasskeyChallenges>();
         module.Services.AddScoped<SessionPayload>();
         module.Services.AddScoped<IUserDirectory, UserDirectory>();
+        // The e-mails identity sends through the shared notification service: required (the person cannot switch them off) and e-mail only
+        // (an invited person has not signed in, a person whose password was reset cannot).
+        module.NotificationKinds(
+            new NotificationKind(IdentityNotifications.Invitation, "notification.kind.identity.invitation", "notification.kind.identity.invitation.description", Required: true, InApp: false),
+            new NotificationKind(IdentityNotifications.PasswordReset, "notification.kind.identity.passwordReset", "notification.kind.identity.passwordReset.description", Required: true, InApp: false));
         module.Endpoints("auth", AuthEndpoints.Map);
         module.Endpoints(group =>
         {
@@ -468,7 +474,7 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog,
         }
         return await db.Users.AsNoTracking()
             .Where(u => userIds.Contains(u.Id))
-            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr))
+            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language))
             .ToDictionaryAsync(u => u.Id, cancellationToken);
     }
 
@@ -502,7 +508,7 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog,
     private static async Task<UserSummaryPage> PageAsync(IOrderedQueryable<User> ordered, int total, int skip, int take, CancellationToken cancellationToken)
     {
         var items = await ordered.Skip(Math.Max(0, skip)).Take(Math.Clamp(take, 1, UserEndpoints.MaxPageSize))
-            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr))
+            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language))
             .ToListAsync(cancellationToken);
         return new UserSummaryPage(items, total);
     }
@@ -511,7 +517,7 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog,
     {
         // Only lists bound to identity's users resolve here (ListBinding<User> throws otherwise).
         var result = await catalog.ListBinding<User>(listKey).QueryAsync(db.Users.AsNoTracking(), request, http, cancellationToken);
-        return result.Map(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr));
+        return result.Map(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language));
     }
 
     public async Task<IReadOnlySet<string>> GetPermissionsAsync(Guid userId, CancellationToken cancellationToken)
@@ -524,11 +530,37 @@ internal sealed class UserDirectory(IdentityDbContext db, ModuleCatalog catalog,
         return (await switches.AvailableAsync(held, cancellationToken)).ToHashSet(StringComparer.Ordinal);
     }
 
+    public async Task<IReadOnlyList<UserSummary>> GetUsersInRoleAsync(Guid roleId, CancellationToken cancellationToken) =>
+        await db.UserRoles.AsNoTracking().Where(r => r.RoleId == roleId)
+            .Join(db.Users.AsNoTracking().Where(u => u.IsActive), r => r.UserId, u => u.Id, (r, u) => u)
+            .OrderBy(u => u.DisplayName).ThenBy(u => u.Id)
+            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language))
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyDictionary<Guid, RoleSummary>> GetRolesAsync(IReadOnlyCollection<Guid> roleIds, CancellationToken cancellationToken) =>
+        roleIds.Count == 0 ? new Dictionary<Guid, RoleSummary>()
+            : await db.Roles.AsNoTracking().Where(r => roleIds.Contains(r.Id)).Select(r => new RoleSummary(r.Id, r.NameEn, r.NameAr)).ToDictionaryAsync(r => r.Id, cancellationToken);
+
+    public async Task<IReadOnlyList<RoleSummary>> SearchRolesAsync(string? search, int take, CancellationToken cancellationToken)
+    {
+        var query = db.Roles.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var pattern = "%" + ListBinding<User>.EscapeLike(search.Trim().ToLowerInvariant()) + "%";
+            query = query.Where(r => EF.Functions.ILike(r.NameEn, pattern, "\\") || EF.Functions.ILike(r.NameAr, pattern, "\\"));
+        }
+        return await query.OrderBy(r => r.NameEn).ThenBy(r => r.Id).Take(Math.Clamp(take, 1, 50))
+            .Select(r => new RoleSummary(r.Id, r.NameEn, r.NameAr)).ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Guid>> GetRoleIdsAsync(Guid userId, CancellationToken cancellationToken) =>
+        await db.UserRoles.AsNoTracking().Where(r => r.UserId == userId).Select(r => r.RoleId).ToListAsync(cancellationToken);
+
     public async Task<UserSummary?> FindByEmailAsync(string email, CancellationToken cancellationToken)
     {
         var normalized = email.Trim().ToLowerInvariant();
         return await db.Users.AsNoTracking().Where(u => u.EmailNormalized == normalized)
-            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr))
+            .Select(u => new UserSummary(u.Id, u.DisplayName, u.Email, u.DisplayNameAr, u.Language))
             .SingleOrDefaultAsync(cancellationToken);
     }
 }
@@ -594,6 +626,13 @@ public sealed class AuthOptions
 
     /// <summary>Passkeys one user may hold.</summary>
     public int PasskeysPerUser { get; set; } = 20;
+}
+
+/// <summary>The kinds of notification identity sends (registered in <see cref="IdentityModule"/>).</summary>
+internal static class IdentityNotifications
+{
+    public const string Invitation = "identity.invitation";
+    public const string PasswordReset = "identity.passwordReset";
 }
 
 /// <summary>What the workspace uses of the plan's limit of active users (p17).</summary>

@@ -1,0 +1,196 @@
+/* Notifications: the bell and its menu, the list with the open notification, the settings table and the sent e-mail.
+   Logical properties only (Arabic mirrors). */
+.nt-bell {
+  position: relative;
+  display: inline-flex;
+}
+
+.nt-bell-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  padding-inline: 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nt-bell-button:hover,
+.nt-bell-button[aria-expanded="true"] {
+  background: var(--accent-soft);
+}
+
+/* The count sits inside the button's own box (on its top corner), so the button is never wider than it is drawn. */
+.nt-bell-count {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  min-inline-size: 1.1rem;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  line-height: 1.1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 40;
+  inline-size: min(26rem, 92vw);
+  max-block-size: 70vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  padding: 4px;
+}
+
+.nt-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+}
+
+.nt-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nt-item {
+  display: block;
+  inline-size: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nt-item:hover,
+.nt-item[data-active="true"] {
+  background: var(--accent-soft);
+}
+
+.nt-item[data-unread="true"] .nt-item-title {
+  font-weight: 600;
+}
+
+.nt-item[data-unread="true"]::before {
+  content: "";
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nt-item-body {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nt-empty {
+  padding: 12px;
+  color: var(--muted);
+}
+
+.nt-list .list-record {
+  padding: 8px 12px;
+}
+
+.nt-prefs {
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  border-collapse: collapse;
+}
+
+.nt-prefs th,
+.nt-prefs td {
+  padding: 6px 10px;
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.nt-prefs td.nt-check {
+  text-align: center;
+}
+
+/* The message's text as sent, in a read-only text box that keeps its lines. */
+.nt-mail-text {
+  inline-size: 100%;
+  white-space: pre-wrap;
+  resize: vertical;
+}
+
+.nt-list {
+  padding: 8px 12px;
+}
+
+.nt-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 8px;
+}
+
+.nt-rows {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin: 0 0 8px;
+}
+
+.nt-rows th,
+.nt-rows td {
+  padding: 4px 8px;
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.nt-row {
+  display: block;
+  inline-size: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nt-row:hover {
+  background: var(--accent-soft);
+}
+
+.nt-row[data-unread="true"] .nt-item-title {
+  font-weight: 600;
+}
+
+/* Phone-width windows: the bell takes the least room the bar can give it (the working company keeps its name). */
+@media (max-width: 600px) {
+  .nt-bell-button {
+    min-inline-size: 1.75rem;
+    padding-inline: 2px;
+  }
+}

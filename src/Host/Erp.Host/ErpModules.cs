@@ -11,6 +11,8 @@ using Erp.Modules.ImportExport;
 using Erp.Modules.Integrations;
 using Erp.Modules.Jobs;
 using Erp.Modules.Lists;
+using Erp.Modules.Approvals;
+using Erp.Modules.Notifications;
 using Erp.Modules.Numbering;
 using Erp.Modules.Reports;
 using Erp.Modules.Tenancy;
@@ -29,9 +31,12 @@ public static class ErpModules
         new JobsModule(),
         // Plans, limits and the module switch; before the modules it switches.
         new PlatformModule(),
+        new NotificationsModule(),
         new ContactsModule(),
         // The demo of a switchable module (p17).
         new DemoModule(),
+        // After notifications (it sends through them) and jobs.
+        new ApprovalsModule(),
         // After the modules whose records get custom fields (it lists them as its kinds of record).
         new CustomFieldsModule(),
         // After the modules whose records take files (the attachments it serves are theirs).

@@ -166,11 +166,13 @@ public static class SubjectInjection
     private static IEnumerable<string> CompanionReads(ErpTestEnvironment env, ApiEndpoint endpoint)
     {
         var parent = endpoint.Pattern[..endpoint.Pattern.LastIndexOf('/')];
-        return EndpointInventory.From(env.Factory.Services)
+        var reads = EndpointInventory.From(env.Factory.Services)
             .Where(e => e.Method == "GET" && !e.IsAnonymous && e.RouteParameters.Count == 0 && e.Pattern.StartsWith(parent + "/", StringComparison.Ordinal) && e.Pattern.LastIndexOf('/') == parent.Length)
             .Select(e => e.Permission)
             .Distinct()
             .Order(StringComparer.Ordinal);
+        // Sending a record for approval also needs the permission that changes records of its kind (the handler's own check, p13).
+        return endpoint is { Method: "POST", Pattern: "/api/approvals/requests" } ? reads.Append("approvals.demo.update") : reads;
     }
 
     /// <summary>The body's subject fields: the usual names, and every id the request schema
@@ -218,6 +220,41 @@ public static class SubjectInjection
             body["search"] = callerEmail;
             body["expectedCount"] = 1;
             body.Remove("filter");
+        }
+        // Approvals (p13): a rule, a stand-in and a submission name people and records that exist, which no generated body can.
+        if (endpoint.Method == "POST" && endpoint.Pattern.StartsWith("/api/approvals/", StringComparison.Ordinal) || endpoint is { Method: "PUT", Pattern: "/api/notifications/preferences" })
+        {
+            var domain = callerEmail[(callerEmail.IndexOf('@') + 1)..];
+            var people = await admin.GetFromJsonAsync<JsonObject>($"/api/identity/users?take=5&search={Uri.EscapeDataString("admin@" + domain)}");
+            var adminId = people!["items"]!.AsArray().First(u => string.Equals(u!["email"]!.GetValue<string>(), "admin@" + domain, StringComparison.OrdinalIgnoreCase))!["id"]!.GetValue<string>();
+            switch (endpoint.Pattern)
+            {
+                case "/api/approvals/rules":
+                    body["ruleName"] = $"Subject rule {tag}";
+                    body["recordType"] = "approvals.demo_requests";
+                    body["isEnabled"] = false;
+                    body["priority"] = 500;
+                    body["conditionKind"] = "always";
+                    body["thresholdValue"] = null;
+                    body["steps"] = new JsonArray(new JsonObject { ["stepName"] = "Step", ["mode"] = "any", ["userIds"] = new JsonArray(adminId) });
+                    break;
+                case "/api/approvals/delegations":
+                    body["delegate"] = new JsonObject { ["id"] = adminId };
+                    body["startsOn"] = DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd");
+                    body["endsOn"] = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(2).ToString("yyyy-MM-dd");
+                    body["isEnabled"] = true;
+                    break;
+                case "/api/approvals/requests":
+                    {
+                        using var made = await admin.PostAsJsonAsync("/api/approvals/demo", new { title = $"Subject {tag}", amount = 100, currency = "AED" });
+                        body["recordType"] = "approvals.demo_requests";
+                        body["recordId"] = JsonNode.Parse(await made.Content.ReadAsStringAsync())!["id"]!.GetValue<string>();
+                        break;
+                    }
+                case "/api/notifications/preferences":
+                    body["preferences"] = new JsonArray(new JsonObject { ["kind"] = "approvals.requested", ["inApp"] = true, ["email"] = false });
+                    break;
+            }
         }
         // A schedule added switched on needs the kind's run permission besides jobs.schedules.create (the caller holds one permission only);
         // added switched off it runs nothing and needs only the create permission.

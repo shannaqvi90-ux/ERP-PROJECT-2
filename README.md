@@ -60,6 +60,18 @@ company. Open one (G then N) and type: the next numbers are previewed as you typ
 modules take numbers inside their own transaction through `IDocumentNumbers`
 (`docs/decisions/p10-numbering-module.md`).
 
+Approvals and notifications: a rule says which records of a kind need approval (every one, or those from an amount in
+the base currency), through which steps in order, each approved by one or all of its people and roles; the first rule a
+record meets applies (G then V). A record is sent for approval from its own form (the demo purchase request, G then P,
+Alt+S): it is locked while it waits, the people asked find it in Waiting for my approval (G then K, and the home screen)
+with Approve (Alt+V) and Reject with a reason (Alt+X) ready; the sender may call it back (Alt+T); a colleague stands in
+for someone away for a few days (G then D). Any module makes its records approvable with `AddApprovable`
+(`docs/decisions/p13-approvals-modules-and-contract.md`). Notifications: the bell in the top bar (Alt+U) and the
+Notifications screen (G then I) show each person's own; people choose what they get in the app and by e-mail
+(Notification settings); invitations and password resets go by e-mail through the same service. The demo's mail
+service is a local catcher that keeps each message on the Sent e-mail screen (G then Z): nothing leaves the machine
+(`docs/decisions/p13-approvals-notifications.md`).
+
 Currencies: every workspace holds the ISO 4217 currencies (the dirham, each company's base currency
 and, in the demo, fifty more in use) and their exchange rates by date (100,000 in the demo, entered
 by hand or imported from a CSV file). Open a currency (G then Y) to type today's rate (the field has

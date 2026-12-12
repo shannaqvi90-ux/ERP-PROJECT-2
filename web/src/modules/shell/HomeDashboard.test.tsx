@@ -132,6 +132,7 @@ describe("home dashboard", () => {
   const attentionFigures: { name: string; read: string[]; act: string; label: string; endpoint: string }[] = [
     { name: "users who never signed in", read: ["identity.users.read"], act: "identity.users.update", label: "never signed in", endpoint: "/api/identity/users" },
     { name: "failed jobs", read: ["jobs.jobs.read"], act: "jobs.jobs.run", label: "Failed jobs", endpoint: "/api/jobs/jobs" },
+    { name: "requests waiting for approval", read: ["approvals.inbox.read"], act: "approvals.requests.decide", label: "Waiting for your approval", endpoint: "/api/approvals/inbox" },
   ];
   for (const figure of attentionFigures) {
     it(`does not call ${figure.name} work waiting for a user who cannot act on it, and does for one who can`, async () => {
@@ -168,6 +169,6 @@ describe("home dashboard", () => {
     }
     expect(found.length).toBeGreaterThanOrEqual(2);
     expect(found.filter((f) => !f.hasAct).map((f) => `${f.module} ${f.key}`)).toEqual([]);
-    expect(found.map((f) => f.key).sort()).toEqual(["identity.neverSignedIn", "jobs.failed"]);
+    expect(found.map((f) => f.key).sort()).toEqual(["approvals.waiting", "identity.neverSignedIn", "jobs.failed"]);
   });
 });

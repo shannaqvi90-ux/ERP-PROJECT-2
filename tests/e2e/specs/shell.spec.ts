@@ -168,11 +168,17 @@ test.describe("app shell", () => {
     await page.keyboard.press("ArrowDown");
     await expect(navigation(page).getByRole("link", { name: "Document numbering" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
+    await expect(navigation(page).getByRole("link", { name: "Approval rules" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(navigation(page).getByRole("link", { name: "Stand-ins" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
     await expect(navigation(page).getByRole("link", { name: "Custom fields" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(navigation(page).getByRole("link", { name: "Background jobs" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(navigation(page).getByRole("link", { name: "Job schedules" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(navigation(page).getByRole("link", { name: "Sent e-mail" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(navigation(page).getByRole("link", { name: "Workspace" })).toBeFocused();
     await page.keyboard.press("Enter");

@@ -8,6 +8,7 @@ using Erp.Modules.Identity.Auth;
 using Erp.Modules.Identity.Auth.Passkeys;
 using Erp.Kernel.Data;
 using Erp.Modules.Identity.Contracts;
+using Erp.Modules.Notifications.Contracts;
 using Erp.Modules.Tenancy.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -245,7 +246,7 @@ internal static class UserEndpoints
 
     private static async Task<Results<Created<UserDto>, ProblemHttpResult>> Create(
         CreateUserRequest request, IdentityDbContext db, ICurrentUser caller, ModuleCatalog catalog, ICompanyContext scope, IOptions<AuthOptions> options, TimeProvider time,
-        PasswordHashing hashing, HttpContext http, CancellationToken cancellationToken)
+        PasswordHashing hashing, INotifications notifications, HttpContext http, CancellationToken cancellationToken)
     {
         var email = request.Email?.Trim();
         var validator = new Validator(http)
@@ -307,6 +308,12 @@ internal static class UserEndpoints
         db.UserRoles.AddRange(roleIds.Select(r => new UserRole { UserId = user.Id, RoleId = r }));
         db.UserCompanyRoles.AddRange(companyRoles.Select(c => new UserCompanyRole { UserId = user.Id, RoleId = c.Role.Id, CompanyId = c.CompanyId }));
         await db.SaveChangesAsync(cancellationToken);
+        if (setupCode is not null)
+        {
+            // The invitation reaches the person by e-mail (the shared notification service; the local mail catcher in the demo).
+            await notifications.SendAsync(new NotificationMessage(user.Id, IdentityNotifications.Invitation, "notification.identity.invitation.title", "notification.identity.invitation.body",
+                [user.DisplayName, setupCode, options.Value.SetupCodeHours / 24], null, "identity.users", user.Id), cancellationToken);
+        }
         var dto = ToDto(user, new Dictionary<Guid, List<Guid>> { [user.Id] = roleIds }, mustChange ? new HashSet<Guid> { user.Id } : new HashSet<Guid>(),
                 new Dictionary<Guid, List<CompanyRoleDto>> { [user.Id] = companyRoles.Select(c => new CompanyRoleDto(c.Role.Id, c.CompanyId)).ToList() })
             with { SetupCode = setupCode, SetupCodeExpiresAt = expiresAt, RolesElsewhere = false };
@@ -431,7 +438,7 @@ internal static class UserEndpoints
 
     private static async Task<Results<Ok<ResetPasswordResponse>, ProblemHttpResult>> ResetPassword(
         Guid id, ResetPasswordRequest request, IdentityDbContext db, ICurrentUser caller, ModuleCatalog catalog, IOptions<AuthOptions> options,
-        TimeProvider time, PasswordHashing hashing, HttpContext http, CancellationToken cancellationToken)
+        TimeProvider time, PasswordHashing hashing, INotifications notifications, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = new Validator(http);
         if (!string.IsNullOrEmpty(request.Password) && Passwords.Problem(request.Password) is { } refusal)
@@ -461,6 +468,11 @@ internal static class UserEndpoints
         {
             mustChange = request.MustChangePassword != false;
             await Passwords.SetAsync(db, hashing, id, request.Password, mustChange, expiresAt: null, now, caller.UserId, cancellationToken);
+        }
+        if (setupCode is not null)
+        {
+            await notifications.SendAsync(new NotificationMessage(id, IdentityNotifications.PasswordReset, "notification.identity.passwordReset.title", "notification.identity.passwordReset.body",
+                [setupCode, options.Value.SetupCodeHours / 24], null, "identity.users", id), cancellationToken);
         }
         var ended = await EndSessionsAsync(db, id, now, cancellationToken);
         var removed = request.RemovePasskeys == true ? await PasskeyEndpoints.RemoveAsync(db, id, null, cancellationToken) : 0;

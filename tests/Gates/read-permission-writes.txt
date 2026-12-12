@@ -52,3 +52,17 @@ DELETE /api/lists/integrations.webhooks/views/{id:guid}  # a reader saves their 
 POST /api/lists/integrations.deliveries/views  # a reader saves their own view of a list they may read
 PUT /api/lists/integrations.deliveries/views/{id:guid}  # a reader saves their own view of a list they may read
 DELETE /api/lists/integrations.deliveries/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/approvals.rules/views  # a reader saves their own view of a list they may read
+PUT /api/lists/approvals.rules/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/approvals.rules/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/approvals.requests/views  # a reader saves their own view of a list they may read
+PUT /api/lists/approvals.requests/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/approvals.requests/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/approvals.delegations/views  # a reader saves their own view of a list they may read
+PUT /api/lists/approvals.delegations/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/approvals.delegations/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/lists/approvals.demo/views  # a reader saves their own view of a list they may read
+PUT /api/lists/approvals.demo/views/{id:guid}  # a reader saves their own view of a list they may read
+DELETE /api/lists/approvals.demo/views/{id:guid}  # a reader saves their own view of a list they may read
+POST /api/notifications/inbox/mark-read  # a person marks some of their own notifications as read: their own state (read_at), found by their own id (another person's marks nothing), no shared record
+POST /api/notifications/inbox/read-all  # a person marks all of their own notifications as read: their own state (read_at), no shared record
