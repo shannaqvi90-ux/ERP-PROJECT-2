@@ -1,0 +1,283 @@
+{
+  "piece": "p16-contacts",
+  "round": 5,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T03:51:10Z",
+  "verdict": "LOSS",
+  "critic": "fresh critic, p16-contacts round 5",
+  "hard_gates": [
+    {
+      "gate": "G3 clean clone: ./erp verify (one command: build, migrate, seed, all tests)",
+      "status": "pass",
+      "evidence": "From the shared clean-clone alone verify (owner decision #85) of 6588117e: /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log. The slot was taken alone at 2026-12-11T23:03:00Z. Every stage passed: dotnet 6,788 s, web 5,182 s (167/167 instrument mutations caught), e2e 7,855 s (231 passed in 9.9 min, clean stack built, migrated, seeded and served, built-ours health verified) and timing 245 s. Counts: dotnet 1,479, web 931, e2e 231, compare 513, build 38, with 0 failed and 0 skipped. The only red line was the ratchet: verify.cpuSeconds 38,417 against 36,400 (dotnet 33,566, web 3,484, e2e 1,228, timing 139). The machine was busy: 53 % of its processor time went to other work, and load peaked at 32.55. I read the log's ratchet block and group statuses and found nothing that disagrees. My own targeted runs (static gates and the G1 HTTP shares on a planted copy) behaved as expected."
+    },
+    {
+      "gate": "G3 clean clone: ./erp up (running seeded demo)",
+      "status": "pass",
+      "evidence": "Fresh clone at 6588117e, run with ERP_PROJECT=c-p16-contacts-r5 ERP_HTTP_PORT=21670 ERP_DB_PORT=21671 and the comparison dataset's users, rates and contacts CSVs. It printed 'The demo is running (265 s)' (demo-up.log). The operator console is on 21672, inside my range. alnoor holds 100,008 contacts and gulfsteel 1,007. Ports and project are overridden through the environment as the README documents."
+    },
+    {
+      "gate": "G1 tenant isolation (gate suites)",
+      "status": "pass",
+      "evidence": "Shared verify: http-0..3, http-judge, ni-0..2, ni-judge, listvolume, gates-rest and the three self- groups all passed."
+    },
+    {
+      "gate": "G1 tenant isolation (critic's own attack, A=alnoor against B=gulfsteel)",
+      "status": "pass",
+      "evidence": "isolation-attack.txt (probes/isolation_attack.py, extended for this round's numbering). As B I set B's contact sequence to the unique prefix ZQBD351- and created a canary with a name, e-mail, TRN, tag, licence, note, credit limit, a custom field value, a file and an import. As A, B's contact, card, file, custom field and import each answered 404 for every verb. A's list searches, tag and custom-field filters, duplicates (name, e-mail, phone, TRN, code), CSV/XLSX/PDF exports, audit log, sequences list, sequences search, sequences CSV export and webhooks list returned none of B's markers. GET and PUT of B's contact sequence answered 404, and B's prefix was unchanged afterwards. A's automatic reference was CT-000001, from A's own sequence, so B's 1 issued number never moved A's. The X-Tenant-Id header was ignored. The two 'LEAK' lines in the file are false positives: A's own create echoes the tag A typed in the name. DB (db-rls.txt): contacts.contacts and every numbering table, including workspace_sequences, workspace_counters and workspace_issued_numbers, have RLS enabled and forced, with tenant_isolation on erp.current_tenant_id(). erp_app is neither superuser nor BYPASSRLS. It reads 0 rows with no tenant, a bogus tenant or a stale transaction stamp. As alnoor it updates 0 of gulfsteel's counter rows, and an insert of a gulfsteel issued number is refused by RLS."
+    },
+    {
+      "gate": "G2 permissions (gate suites and probes)",
+      "status": "pass",
+      "evidence": "Shared verify passed every G2 suite. permission-probes.txt: viewer gets 200 on list, get, duplicates, defaults, tags, CSV export and card, and 403 on create, update, archive, restore and import upload. noaccess gets 403 on all 12. The viewer gets 403 on PUT of the contact sequence."
+    },
+    {
+      "gate": "Planted leak L1 (DI singleton RecentContacts cache: GET contact answers from a process-wide dictionary when the workspace has no such contact)",
+      "status": "pass",
+      "evidence": "plant-L1-P1.diff. Caught statically by G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed ('singleton Erp.Modules.Contacts.RecentContacts._items: a read-only field that holds a mutable ConcurrentDictionary', plant-static.log). Also caught dynamically in the toolbox run of the G1 HTTP attack (plant2/http-2.log): '45 leaks: tenant A administrator (cookie|bearer|Arabic) -> GET /api/contacts/contacts/<B id> -> 200: response contains tenant B marker', plus process-state change findings in shares 1 and 2. I stopped share 4 after these results."
+    },
+    {
+      "gate": "Planted permission fault P1 (new POST /api/contacts/contacts/{id}/renumber, which clears and re-takes a reference from the workspace sequence, guarded only by contacts.contacts.read)",
+      "status": "pass",
+      "evidence": "Caught by three gates (plant-static.log). G2PermissionTests.No_endpoint_that_changes_data_is_guarded_by_a_read_permission. G2PermissionTests.Every_endpoint_under_a_reviewed_prefix_declares_exactly_its_reviewed_permission ('not in the reviewed map (contacts.txt)'). G2WriteSetTests.Each_permission_writes_only_its_reviewed_tables_and_columns ('as a user holding exactly [contacts.contacts.read] wrote update numbering.workspace_counters ..., insert numbering.workspace_issued_numbers ..., update contacts.contacts (code)')."
+    },
+    {
+      "gate": "Rule gates (licences, decimal money, en/ar strings, audit)",
+      "status": "pass",
+      "evidence": "All passed in the shared verify. DB (audit-and-money.txt): credit_limit_amount numeric(28,10), credit_limit_exchange_rate numeric(19,8), credit_limit_base_amount numeric(19,4), with currency and base-currency columns. USD 25,000 at 3.6725 is stored with base AED 91,812.50. The audit trail has actor, old and new values for updates and archives of automatically numbered contacts. No reference has two insert rows for different contacts, which was the round 4 fault."
+    }
+  ],
+  "tests": {
+    "command": "shared clean-clone alone verify (owner decision #85): ERP_VERIFY_ALONE=1 verify-slot.sh ./erp verify on a fresh clone of 6588117e (log /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log); not re-run by this critic",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "From the shared run, not mine: every test passed (dotnet 1,479, web 931, e2e 231, compare 513, build 38). It ended 'verify FAILED' only on the ratchet line verify.cpuSeconds (38,417 against 36,400 on a machine where 53 % of the processor time was other work). My own ./erp up from a fresh clone brought the seeded demo up in 265 s."
+  },
+  "odoo": [
+    {
+      "task": "find-record (find one contact among 100,000)",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 14,
+        "seconds": 0.754,
+        "klm_seconds": 5.67
+      },
+      "odoo": {
+        "steps": 5,
+        "keystrokes": 30,
+        "seconds": 1.384,
+        "klm_seconds": 17.91
+      },
+      "notes": "3 verified runs each, shared rig (all 7 lists at 100,000 or more). Medians. Ours judged on its whole 'palette-shortest' path, which wins every metric."
+    },
+    {
+      "task": "custom-field-filter (add a custom field to contacts and filter by it)",
+      "winner": "ours",
+      "ours": {
+        "steps": 11,
+        "keystrokes": 39,
+        "seconds": 2.877,
+        "klm_seconds": 28.92
+      },
+      "odoo": {
+        "steps": 17,
+        "keystrokes": 61,
+        "seconds": 6.282,
+        "klm_seconds": 53.48
+      },
+      "notes": "3 verified runs each; wins every metric."
+    },
+    {
+      "task": "import-5000 (import 5,000 contacts)",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 0,
+        "seconds": 6.995,
+        "klm_seconds": 12.1
+      },
+      "odoo": {
+        "steps": 7,
+        "keystrokes": 0,
+        "seconds": 17.312,
+        "klm_seconds": 17.4
+      },
+      "notes": "3 verified runs each. Keystrokes are 0 for both and left out (needs-human #11)."
+    },
+    {
+      "task": "create-contact",
+      "winner": "tie-accepted",
+      "ours": {
+        "steps": 8,
+        "keystrokes": 67,
+        "seconds": 1.47,
+        "klm_seconds": 35.76
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 67,
+        "seconds": 2.216,
+        "klm_seconds": 36.53
+      },
+      "notes": "The harness verdict is loss, because it judges ours' default 'keyboard' path: 70 keystrokes against 67, while that path wins steps, machine and human seconds. Ours' 'pointer' path ties keystrokes at 67 and wins steps (8 against 9), machine seconds (1.47 against 2.216), human seconds (35.76 against 36.53) and human+wait (36.01 against 37.46). Each tie-accepted condition holds. (a) The pointer path is worse on no metric. (b) The task tied in round 3 and was tie-accepted in round 4 (verdicts r003, r004). (c) docs/decisions/p16-contacts-workspace-references.md section 2 still names the task, five paths tried and why ours cannot be shorter; the r5 record keeps that section. (d) My own tries are in compare-try/ and create-contact.critic-variants.mjs. Typing only the 8 national digits after the +971 the field shows was refused by the instrument as 'entered off the clock'. Alt+N with a click on Save costs 2+67 = 69 keystrokes, which round 4 also measured. Tab between fields adds keystrokes where a click costs none. None wins. Odoo median of 3, ours 3 runs per path."
+    },
+    {
+      "task": "archive-contact",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.121,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 0,
+        "seconds": 0.467,
+        "klm_seconds": 7.95
+      },
+      "notes": "3 verified runs each. Keystrokes are 0 for both and left out."
+    },
+    {
+      "task": "restore-contact",
+      "winner": "ours",
+      "ours": {
+        "steps": 1,
+        "keystrokes": 0,
+        "seconds": 0.113,
+        "klm_seconds": 2.65
+      },
+      "odoo": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.183,
+        "klm_seconds": 5.3
+      },
+      "notes": "3 verified runs each. Keystrokes are 0 for both and left out."
+    },
+    {
+      "task": "keyboard-navigation (open the third contact by keyboard)",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 6,
+        "seconds": 0.685,
+        "klm_seconds": 6.13
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 10,
+        "seconds": 2.068,
+        "klm_seconds": 7.25
+      },
+      "notes": "One verified run each, at load about 20 (a planted-gate run beside it); wins every metric."
+    },
+    {
+      "task": "attach-file (p11's task, on a contact)",
+      "winner": "ours",
+      "ours": {
+        "steps": 2,
+        "keystrokes": 0,
+        "seconds": 0.282,
+        "klm_seconds": 4.15
+      },
+      "odoo": {
+        "steps": 3,
+        "keystrokes": 0,
+        "seconds": 0.633,
+        "klm_seconds": 6.8
+      },
+      "notes": "One run each; the contacts surface of another piece's task. Keystrokes left out."
+    },
+    {
+      "task": "export-filtered-list (p14's task, on contacts)",
+      "winner": "ours",
+      "ours": {
+        "steps": 6,
+        "keystrokes": 0,
+        "seconds": 2.356,
+        "klm_seconds": 15.9
+      },
+      "odoo": {
+        "steps": 9,
+        "keystrokes": 11,
+        "seconds": 8.01,
+        "klm_seconds": 26.43
+      },
+      "notes": "One run each; wins every metric."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p16-contacts/r5/01-contacts-list-en.jpg",
+    "gauntlet/evidence/p16-contacts/r5/02-new-contact-duplicate-en.jpg",
+    "gauntlet/evidence/p16-contacts/r5/03-contact-saved-reference-en.jpg",
+    "gauntlet/evidence/p16-contacts/r5/04-contact-archived-en.jpg",
+    "gauntlet/evidence/p16-contacts/r5/05-numbering-contact-sequence-en.jpg",
+    "gauntlet/evidence/p16-contacts/r5/06-new-contact-duplicate-ar.jpg",
+    "gauntlet/evidence/p16-contacts/r5/07-contact-saved-reference-ar.jpg",
+    "gauntlet/evidence/p16-contacts/r5/08-contact-archived-ar.jpg",
+    "gauntlet/evidence/p16-contacts/r5/09-numbering-contact-sequence-ar.jpg",
+    "gauntlet/evidence/p16-contacts/r5/10-contacts-list-ar.jpg",
+    "gauntlet/evidence/p16-contacts/r5/11-credit-limit-column-en.jpg"
+  ],
+  "biggest_gap": {
+    "title": "A contacts export that includes a credit limit cannot be imported back by contacts' own import, and the credit limit shows with 6 to 10 decimals",
+    "detail": "The spec makes contacts the reference consumer of the shared import and export, and holds the credit limit as money. Credit limit amounts are stored as numeric(28,10), and the list query returns them unscaled ('25000.0000000000'). The list therefore shows a USD 25,000 limit as '25,000.000000'. The CSV export writes it as 'USD 25,000.0000000000'. Contacts' own import (ContactsImport.cs) maps the 'Credit limit' header to creditLimitAmount, but it refuses that text: 'Credit limit: Enter an amount of at least 0, with a dot for decimals.' With the default on-error 'reject', the whole import fails. So export, edit and re-import, a normal data-cleaning loop for a trading company, breaks for any contact with a credit limit. The export also leaves out the limit's rate and base amount (carried from round 4). The fix: return and export the amount at the currency's scale, and let the contacts import accept its own export's money text ('USD 25,000.00' or the amount plus its currency column). The round 4 biggest gap, references outside document numbering and a number given twice, is fixed. Every compared Odoo task is won or tie-accepted, so this is what stands between the piece and a WIN.",
+    "evidence": "money-format-export.txt and screenshot 11-credit-limit-column-en.jpg. To reproduce on the demo: as admin@alnoor.example, POST /api/contacts/contacts with creditLimitAmount '25000', creditLimitCurrency 'USD' and creditLimitExchangeRate '3.6725'. POST answers amount '25000'; GET answers '25000.0000000000'. GET /api/reports/lists/contacts.contacts?format=csv&columns=<all list columns> gives 'USD 25,000.0000000000' in Credit limit. Upload that CSV (reference cleared) to /api/importexport/contacts.contacts/imports and run it: status 'failed', and the error file says 'Credit limit: Enter an amount of at least 0, with a dot for decimals.' plus the Arabic text. In the browser, add the Credit limit column on Contacts: the cell shows '25,000.000000' with no currency."
+  },
+  "evidence_staging": "/home/shan/evidence-staging/p16-contacts/r5",
+  "evidence_dir": "gauntlet/evidence/p16-contacts/r5",
+  "minor_only": true,
+  "followups": [
+    {
+      "title": "Credit limit export does not re-import; amounts carry 6 to 10 decimals",
+      "detail": "Return and export the credit limit at the currency's scale, so the list shows 25,000.00, not 25,000.000000, and the CSV 'USD 25,000.00', not 'USD 25,000.0000000000'. Make ContactsImport accept its own export's credit-limit text (or the amount plus the separate currency column), so a contacts export with credit limits re-imports. Consider also exporting the rate and base amount (carried from round 4).",
+      "evidence": "money-format-export.txt; screenshot 11. Repro: create a contact with USD 25,000 at 3.6725, export the list as CSV with all columns, and re-import it. The import fails on 'Credit limit: Enter an amount of at least 0, with a dot for decimals.'"
+    },
+    {
+      "title": "'Next 2,000 numbers already typed' refusal advises a move that numbering refuses for a gapless sequence",
+      "detail": "After 2,100 imported contacts with CT- references, a create without a reference takes 5.2 s and is refused with contactsCodeSeriesTaken: 'Move the sequence on under Document numbering'. The contact sequence is gapless by default, and numbering refuses to move it: numberingGaplessNextNumberFixed, 'this sequence never skips: the next number stays 33'. The user must first switch off gapless, which nothing says. Saving gapless off and nextValue 2200 in one step works (the next contact got CT-002200). Change the advice in English and Arabic, or point to the exact steps.",
+      "evidence": "skip-probe.txt, rewind-probe.txt (gulfsteel)"
+    },
+    {
+      "title": "Default 'Standard' view mixes archived contacts with active ones (carried from rounds 2 to 4)",
+      "detail": "The Standard tab counts 115,024 against 114,410 active, so 614 archived contacts sit in the default list. Odoo hides archived contacts by default. Make the default view active-only, with Archived as its own tab, which already exists.",
+      "evidence": "screenshot 11 (Standard 115,024; Active contacts 114,410; Archived 614)"
+    },
+    {
+      "title": "Contact form offers a fixed list of 12 currencies (carried from rounds 3 and 4)",
+      "detail": "web/src/modules/contacts/ContactForm.tsx:165 hard-codes AED, USD, EUR, GBP, SAR, OMR, QAR, BHD, KWD, INR, PKR and CNY instead of the workspace's currencies in use from the currency module's contract.",
+      "evidence": "ContactForm.tsx:165"
+    },
+    {
+      "title": "Phone cell cut with the record pane open (carried)",
+      "detail": "At 1440 px with a contact open, the list's Phone cells are cut ('+971 4 55…'), in Arabic too.",
+      "evidence": "screenshot 07-contact-saved-reference-ar.jpg"
+    }
+  ],
+  "other_findings": [
+    "Fixed since round 4 (the round 4 biggest gap): contact references now come from document numbering's workspace sequence 'contacts.contact', shown as 'Contact · All companies' on the Document numbering screen in English and Arabic (screenshots 05, 09). numbering-probe.txt: a reference changed to VIP-R5, or cleared, is never given again (CT-000002, CT-000003, CT-000004). Typed CT-000005 and CT-000006 are passed over (the next automatic is CT-000007). A typed CT-999999999999999999 no longer stops automatic references (the next is CT-000008). Typing the preview number is passed over too. 12 parallel creates got 12 unique numbers. Creates take 15 to 26 ms against 95 to 129 ms in round 4. A custom prefix (ZQBD351-, 7 digits) is used at once. Rewinding nextValue below an issued number is refused (numberingNextNumberBelowIssued).",
+    "minor_only is true. All tests pass and no hard gate fails. Every compared task is won or tie-accepted (create-contact, all four conditions shown in its notes). The main jobs work end to end by keyboard in English and Arabic (G O, Alt+N, duplicate warning, Enter saves with an automatic reference, archive from Ctrl+K: walk-en.txt, walk-ar.txt, no 5xx, no page errors). Each gap is a display precision, a round trip of a secondary path, a message or a default, with no wrong stored amount and no lost data: the import refuses cleanly in both languages. The missing currency in the list's money cell is the list kernel's, and is routed below.",
+    "[route: p05-list-search] The list kernel draws a money cell without its currency even though the column names a CurrencyField (web/src/kernel/lists/format.ts money case). Contacts' Credit limit column shows a USD 25,000 limit as '25,000.000000' with no 'USD' (screenshot 11), which can read as AED on an AED company's list.",
+    "[route: p05-list-search] The seeded shared view 'Team view' still shows in English on the Arabic contacts and Document numbering screens (screenshots 09, 10; carried).",
+    "[route: p12-jobs] In Arabic, the Ctrl+K palette lists background jobs with an English status: 'أرشفة المرفقات القديمة succeeded' (walk-ar.txt).",
+    "A PUT that sends code null clears a contact's reference. That is the API's replace semantics. The number stays recorded in numbering.workspace_issued_numbers and is never reissued (probe in gulfsteel).",
+    "Planted-gate run note: running the G1 HTTP shares directly on the host (dotnet test outside the toolbox) failed in every share with FileNotFoundException for Microsoft.AspNetCore.Diagnostics.Abstractions inside ExceptionHandlerMiddleware, during a DELETE of an attachment with a GUID in If-Unmodified-Since. The same request on the demo answered 204. Inside the test toolbox, as ./erp verify runs them, the shares ran normally. Critics should run planted G1 HTTP shares in the toolbox (plant2-run.sh, plant2-inner.sh).",
+    "Comparison runs: the 6 spec tasks ran at load 7 to 41, because my planted-gate shares ran beside them through the slot. Every win is by a wide margin. The create-contact tie-accepted decision rests on counts and on human seconds, which do not depend on load."
+  ],
+  "gate_gaps": [],
+  "human_gates": [
+    {
+      "gate": "Tax/statutory rule (CLAUDE.md human gate)",
+      "what": "The TRN is still validated as exactly 15 digits, under the owner-signed docs/compliance/vat-trn-format.md (needs-human #10, #18, #37, #72 open as informational). This round adds no new tax, payroll or statutory rule. Contact numbering is not a statutory rule: the sequence is not marked tax, and gapless is the default."
+    }
+  ]
+}

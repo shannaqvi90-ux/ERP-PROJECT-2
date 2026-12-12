@@ -1,0 +1,90 @@
+== RLS flags
+contacts.__ef_migrations_history|f|f
+contacts.contacts|t|t
+numbering.__ef_migrations_history|f|f
+numbering.counters|t|t
+numbering.issued_numbers|t|t
+numbering.sequences|t|t
+numbering.workspace_counters|t|t
+numbering.workspace_issued_numbers|t|t
+numbering.workspace_sequences|t|t
+== policies
+contacts.contacts|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.counters|company_write_delete|DELETE|erp.company_writable(company_id)
+numbering.counters|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.counters|company_scope|ALL|erp.company_allowed(company_id)
+numbering.counters|company_write_insert|INSERT|
+numbering.counters|company_write_update|UPDATE|erp.company_writable(company_id)
+numbering.issued_numbers|company_scope|ALL|erp.company_allowed(company_id)
+numbering.issued_numbers|company_write_insert|INSERT|
+numbering.issued_numbers|company_write_update|UPDATE|erp.company_writable(company_id)
+numbering.issued_numbers|company_write_delete|DELETE|erp.company_writable(company_id)
+numbering.issued_numbers|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.sequences|company_write_insert|INSERT|
+numbering.sequences|company_write_delete|DELETE|erp.company_writable(company_id)
+numbering.sequences|company_scope|ALL|erp.company_allowed(company_id)
+numbering.sequences|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.sequences|company_write_update|UPDATE|erp.company_writable(company_id)
+numbering.workspace_counters|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.workspace_issued_numbers|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+numbering.workspace_sequences|tenant_isolation|ALL|(tenant_id = erp.current_tenant_id())
+== roles
+erp_owner|f|f
+erp_app|f|f
+erp_worker|f|f
+erp_operator|f|f
+erp_auth|f|f
+== tenants
+0190a000-0000-7000-8000-000000000001|alnoor
+0190a000-0000-7000-8000-000000000002|gulfsteel
+== as erp_app: no tenant, bogus tenant, alnoor, gulfsteel
+SET
+none contacts|0
+none ws_issued|0
+BEGIN
+0190a000-0000-7000-8000-0000000000ff
+bogus|0
+bogus ws_seq|0
+COMMIT
+BEGIN
+0190a000-0000-7000-8000-000000000001
+alnoor contacts|0
+alnoor ws_issued|0|
+alnoor ws_seq prefixes|
+alnoor sees B prefix?|0
+COMMIT
+BEGIN
+0190a000-0000-7000-8000-000000000002
+gulfsteel contacts|0
+gulfsteel ws_issued|0|
+COMMIT
+BEGIN
+0190a000-0000-7000-8000-000000000001
+INSERT 0 0
+UPDATE 0
+ROLLBACK
+== as erp_app with app.tenant_id + app.tenant_tx (the app's own settings)
+SET
+BEGIN
+0190a000-0000-7000-8000-000000000001|1797042449.544425
+alnoor contacts|100008
+alnoor ws_issued|1|CT-000001->01a26813-1a56-7486-8dcb-ce8b988984d9
+alnoor ws_seq prefixes|contacts.contact:CT-
+alnoor sees B prefixed rows|0
+alnoor update B counter|1
+UPDATE 0
+ROLLBACK
+BEGIN
+0190a000-0000-7000-8000-000000000002|1797042449.561074
+gulfsteel contacts|1007
+gulfsteel ws_issued|1|ZQBD351-0000001
+gulfsteel ws_seq|contacts.contact:ZQBD351-
+COMMIT
+BEGIN
+0190a000-0000-7000-8000-000000000001|12345
+stale tx stamp contacts|0
+COMMIT
+BEGIN
+0190a000-0000-7000-8000-000000000001|1797042449.563025
+ERROR:  new row violates row-level security policy for table "workspace_issued_numbers"
+ROLLBACK

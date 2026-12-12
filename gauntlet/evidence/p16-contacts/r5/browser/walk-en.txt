@@ -1,0 +1,10 @@
+[en] dir ltr lang en
+[en] url http://localhost:21670/contacts/contacts h1 Contacts
+[en] code field text: Reference Optional; unique in the workspace. Left empty, a new contact gets the next number of the workspace's Contact sequence, whichever company you work in (for example CT-000123; the format is set under Document numbering).
+[en] duplicate warning shown: true
+[en] saved; reference field value: CT-000015 url http://localhost:21670/contacts/contacts/01a26830-4471-7dd7-b1bc-53620531705b
+[en] palette shows: Go to a screen, record or action ON THIS SCREEN Archive BACKGROUND JOBS Archive old attachments succeeded Archive old attachments succeeded Archive old attachments succeeded Archive old attachments succeeded Archive old attachments succeeded Show all 5,570 matches for “Archive” ↑ ↓ move Enter open T
+[en] after archive command, archived marker present: true
+[en] numbering screen lines: ["Contact","CT-000016","CT-"]
+[en] Latin-only labels on the list (ar should have few): ["Contacts","Columns","Print or export","Import","New contact","Team view","Phone","Export"]
+[en] 5xx / page errors: []

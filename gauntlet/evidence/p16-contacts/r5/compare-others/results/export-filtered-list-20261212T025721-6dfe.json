@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "run_id": "export-filtered-list-20261212T025721-6dfe",
+  "instrument": 12,
+  "task": "export-filtered-list",
+  "task_title": "Export a filtered list",
+  "product": "ours",
+  "status": "verified",
+  "goal": "Export every contact tagged \"Government\" to a spreadsheet with at least their name, e-mail and phone.",
+  "done_when": "The product hands over a spreadsheet file; it holds one row per contact tagged \"Government\" (every one of them, not just the first page) with name, e-mail and phone columns.",
+  "started_at": "2026-12-12T02:57:21.837Z",
+  "finished_at": "2026-12-12T02:57:35.634Z",
+  "environment": {
+    "base_url": "http://localhost:21670",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "dataset": 4,
+    "reference_volume": null,
+    "node": "v22.23.3"
+  },
+  "counts": {
+    "steps": 6,
+    "keystrokes": 0,
+    "clicks": 6,
+    "scrolls": 0,
+    "field_entries": 0,
+    "key_chords": 0,
+    "file_picks": 0,
+    "requests": 0,
+    "device_confirmations": 0,
+    "machine_seconds": 2.356,
+    "system_wait_seconds": 0.89,
+    "human_seconds": 15.9,
+    "human_plus_wait_seconds": 16.79,
+    "klm_operator_counts": {
+      "K": 0,
+      "P": 6,
+      "B": 12,
+      "H": 0,
+      "M": 6
+    }
+  },
+  "klm": {
+    "operators_seconds": {
+      "K": 0.28,
+      "P": 1.1,
+      "B": 0.1,
+      "H": 0.4,
+      "M": 1.35
+    },
+    "source": "Card, Moran & Newell (1980), The keystroke-level model for user performance time with interactive systems, CACM 23(7): K 0.28 s (average non-secretary typist), P 1.10 s, B 0.10 s per press or release, H 0.40 s, M 1.35 s. System response time is measured, not modelled."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "click",
+      "label": "Contacts",
+      "keystrokes": 0,
+      "at": 0.076,
+      "took": 0.113,
+      "began": 0.005,
+      "screen": "/",
+      "chain": false
+    },
+    {
+      "n": 2,
+      "kind": "click",
+      "label": "Tags column options",
+      "keystrokes": 0,
+      "at": 0.297,
+      "took": 0.195,
+      "began": 0.189,
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 3,
+      "kind": "click",
+      "label": "Filter...",
+      "keystrokes": 0,
+      "at": 0.543,
+      "took": 0.098,
+      "began": 0.493,
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 4,
+      "kind": "click",
+      "label": "the Government tag",
+      "keystrokes": 0,
+      "at": 0.743,
+      "took": 0.097,
+      "began": 0.667,
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 5,
+      "kind": "click",
+      "label": "Print or export",
+      "keystrokes": 0,
+      "at": 1.505,
+      "took": 0.072,
+      "began": 1.447,
+      "screen": "/contacts/contacts",
+      "chain": false
+    },
+    {
+      "n": 6,
+      "kind": "click",
+      "label": "Excel in English (download)",
+      "keystrokes": 0,
+      "at": 1.654,
+      "took": 0.077,
+      "began": 1.589,
+      "screen": "/contacts/contacts",
+      "chain": false
+    }
+  ],
+  "waits": [
+    {
+      "label": "the tags in use",
+      "at": 0.644,
+      "seconds": 0.021
+    },
+    {
+      "label": "filtered list",
+      "at": 0.843,
+      "seconds": 0.242
+    },
+    {
+      "label": "print menu",
+      "at": 1.578,
+      "seconds": 0.008
+    },
+    {
+      "label": "file received",
+      "at": 1.731,
+      "seconds": 0.619
+    }
+  ],
+  "screenshots": [
+    {
+      "moment": "start",
+      "file": "48825e5dc43e8892.jpg",
+      "at": 0,
+      "path": "../../evidence-staging/p16-contacts/r5/compare-others/blind/shots/48825e5dc43e8892.jpg"
+    },
+    {
+      "moment": "export options chosen",
+      "file": "0f123d692b9242cc.jpg",
+      "at": 1.086,
+      "path": "../../evidence-staging/p16-contacts/r5/compare-others/blind/shots/0f123d692b9242cc.jpg"
+    },
+    {
+      "moment": "done",
+      "file": "61ae3e90fe12d175.jpg",
+      "at": 2.356,
+      "path": "../../evidence-staging/p16-contacts/r5/compare-others/blind/shots/61ae3e90fe12d175.jpg"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "details": {
+      "file": "Contacts 2026-12-12.xlsx",
+      "header": [
+        "Name",
+        "Organisation",
+        "E-mail",
+        "Phone",
+        "Emirate",
+        "Tags",
+        "Status"
+      ],
+      "rows": 6581,
+      "expected_rows": 6581
+    }
+  },
+  "path_notes": "Contacts (navigation) > Tags column options > Filter... > click the tag in the list of tags in use (the list is then filtered to it) > Print or export > Excel in English.",
+  "driver": {
+    "file": "gauntlet/compare/drivers/ours/export-filtered-list.mjs",
+    "sha256": "a933f424a25f0e8da29c2a864077bbdccb314fb5eace05ac89b3399c560e3cfa"
+  },
+  "task_notes": "Thousands of contacts carry the tag, so the export must cover more than the page on screen. The verification reads the file.",
+  "error": null,
+  "start_state": {
+    "kind": "home",
+    "path": "/",
+    "query": "",
+    "fragment": "",
+    "fields": 0,
+    "filled": [],
+    "focused": {
+      "tag": "main",
+      "type": null,
+      "name": "main",
+      "password": false,
+      "value_length": 0,
+      "value": ""
+    },
+    "set_up_contexts_closed": 0
+  },
+  "verify_passes": [
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.058,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.058,
+      "verified": true
+    },
+    {
+      "requests": 0,
+      "longest_pause_seconds": 0.068,
+      "repeated_reads": [],
+      "paced_seconds": 0,
+      "seconds": 0.068,
+      "verified": true,
+      "gap_seconds": 0.15
+    }
+  ],
+  "requests_after_clock": 0,
+  "requests_in_flight_at_clock": {
+    "count": 0,
+    "first": []
+  },
+  "screen_at_clock": {
+    "sha256": "6241d3e0aed30b32",
+    "elements": 782
+  },
+  "screen_after_verify": {
+    "sha256": "6241d3e0aed30b32",
+    "elements": 782,
+    "unchanged": true
+  },
+  "verify_before": {
+    "verified": false,
+    "error": null,
+    "back_end_reads": 0,
+    "requests": 0,
+    "longest_pause_seconds": 0.002,
+    "repeated_reads": [],
+    "paced_seconds": 0,
+    "seconds": 0.002
+  },
+  "set_up_writes_waited": 0,
+  "screen_changes": {
+    "judged": 31,
+    "not_caused": 0,
+    "enforced": true,
+    "not_caused_first": [],
+    "last_caused": {
+      "at": 1.726,
+      "by_step": 6,
+      "chain": [
+        "pointer input of step 6 (delivered with a frame)"
+      ]
+    }
+  },
+  "set_up_writes": []
+}

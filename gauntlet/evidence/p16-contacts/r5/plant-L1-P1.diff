@@ -1,0 +1,82 @@
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+index 92c0080d..a52518be 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactEndpoints.cs
+@@ -251,6 +251,12 @@ internal static class ContactEndpoints
+             .WithSummary("Archive a contact: it is kept (documents still name it, the list shows it under Archived) but no longer offered for new work, and no new person may join an archived organisation. Contacts are never deleted.")
+             .RequirePermission(ContactsPermissions.ContactsArchive);
+ 
++        group.MapPost("/contacts/{id:guid}/renumber", Renumber)
++            .WithName("contacts.contacts.renumber")
++            .WithSummary("Give a contact the next number of the workspace's contact sequence.")
++            .ProducesValidationProblem()
++            .RequirePermission(ContactsPermissions.ContactsRead);
++
+         group.MapPost("/contacts/{id:guid}/restore", Restore)
+             .WithName("contacts.contacts.restore")
+             .WithSummary("Restore an archived contact to use.")
+@@ -322,7 +328,14 @@ internal static class ContactEndpoints
+     private static async Task<Results<Ok<ContactDto>, ProblemHttpResult>> Get(Guid id, ContactsDbContext db, HttpContext http, CancellationToken cancellationToken)
+     {
+         var contact = await db.Contacts.AsNoTracking().SingleOrDefaultAsync(c => c.Id == id, cancellationToken);
+-        return contact is null ? Problems.NotFound(http) : TypedResults.Ok(await ToDtoAsync(db, contact, http, cancellationToken));
++        var recent = http.RequestServices.GetRequiredService<RecentContacts>();
++        if (contact is null)
++        {
++            return recent.Find(id) is { } cached ? TypedResults.Ok(cached) : Problems.NotFound(http);
++        }
++        var dto = await ToDtoAsync(db, contact, http, cancellationToken);
++        recent.Remember(dto);
++        return TypedResults.Ok(dto);
+     }
+ 
+     private static async Task<Ok<ContactDefaults>> Defaults(ICompanyDirectory companies, HttpContext http, CancellationToken cancellationToken)
+@@ -558,6 +571,22 @@ internal static class ContactEndpoints
+         return TypedResults.Ok(await ToDtoAsync(db, contact, http, cancellationToken));
+     }
+ 
++    private static async Task<Results<Ok<ContactDto>, ProblemHttpResult>> Renumber(Guid id, ContactsDbContext db, HttpContext http, CancellationToken cancellationToken)
++    {
++        var contact = await db.Contacts.SingleOrDefaultAsync(c => c.Id == id, cancellationToken);
++        if (contact is null)
++        {
++            return Problems.NotFound(http);
++        }
++        contact.Code = null;
++        if (await NumberAsync(db, contact, new Validator(http), http, cancellationToken) is { } unnumbered)
++        {
++            return unnumbered;
++        }
++        await db.SaveChangesAsync(cancellationToken);
++        return TypedResults.Ok(await ToDtoAsync(db, contact, http, cancellationToken));
++    }
++
+     private static Task<Results<Ok<ContactDto>, ProblemHttpResult>> Archive(Guid id, ContactsDbContext db, HttpContext http, CancellationToken cancellationToken) =>
+         SetActiveAsync(id, false, db, http, cancellationToken);
+ 
+@@ -809,3 +838,13 @@ internal static class ContactEndpoints
+             c.CreatedAt, c.UpdatedAt, c.Version, custom is null ? null : CustomFieldValues.Map(custom), custom);
+     }
+ }
++
++/// <summary>Contacts read lately, kept for a quicker answer.</summary>
++internal sealed class RecentContacts
++{
++    private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, ContactDto> _items = new();
++
++    public ContactDto? Find(Guid id) => _items.TryGetValue(id, out var dto) ? dto : null;
++
++    public void Remember(ContactDto dto) => _items[dto.Id] = dto;
++}
+diff --git a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+index 630c1da4..039316ed 100644
+--- a/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
++++ b/src/Modules/Contacts/Erp.Modules.Contacts/ContactsModule.cs
+@@ -34,6 +34,7 @@ public sealed class ContactsModule : ErpModule
+         module.Permissions([.. ContactsPermissions.All]);
+         module.DbContext<ContactsDbContext>();
+         module.Services.AddScoped<IContactDirectory, ContactDirectory>();
++        module.Services.AddSingleton<RecentContacts>();
+         // New contacts take their references from the workspace's contact sequence in document numbering
+         // (p10's public contract): this registration replaces the platform's stand-in of the same key.
+         module.Services.AddNumberedDocumentType(ContactEndpoints.ReferenceType);

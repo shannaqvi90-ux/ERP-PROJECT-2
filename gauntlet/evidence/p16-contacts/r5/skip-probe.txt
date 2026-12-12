@@ -1,0 +1,7 @@
+sequence next CT-000033
+upload 201 uploaded [('Reference', 'code'), ('Name', 'name')]
+run 200 b'{"id":"01a26814-3792-7ab5-b63f-1ce86abcad1d","recordType":"contacts.contacts","fileName":"migrated.csv","format":"csv","status":"completed","rowCount":2100,"columns":[{"index":0,"header":"Reference","'
+import end completed {'rowCount': 2100}
+create after 2,100 migrated CT- references: 400 5.2 s {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-fa1d78723d7e7551c4d35a1dc60b80fa-e0e06ec2879030da-00","errors":{"code":[{"code":"contactsCodeSeriesTaken","message":"The next 2,000 numbers of the workspace's Contact sequence are already typed on other contacts. Move the sequence on under Document numbering, or type a reference."}]}}
+same in Arabic: 400 {"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-1bd8d03db89a4a80eb725deaaa0bcff9-0dc3c2655223b023-00","errors":{"code":[{"code":"contactsCodeSeriesTaken","message":"The next 2,000 numbers of the workspace's Contact sequence are already typed on other contacts. Move the sequence on under Document numbering, or type a reference."}]}}
+sequence after CT-000033

@@ -1,0 +1,31 @@
+== audit of contacts with automatic references (alnoor)
+          occurred_at          | action | record_code | has_actor |                                                                               left                                                                               
+-------------------------------+--------+-------------+-----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-12-12 02:55:05.975235+00 | update | CT-000013   | t         | {"is_active": {"new": false, "old": true}}
+ 2026-12-12 02:55:05.910325+00 | update | CT-000013   | t         | {"email": {"old": "sales@falconsteel.example"}, "phone": {"old": "+971 4 555 0142"}, "name_en": {"new": "Retired 1797044105882", "old": "Falcon Steel Trading LL
+ 2026-12-12 02:54:49.397307+00 | update | CT-000012   | t         | {"is_active": {"new": false, "old": true}}
+ 2026-12-12 02:54:49.335197+00 | update | CT-000012   | t         | {"email": {"old": "sales@falconsteel.example"}, "phone": {"old": "+971 4 555 0142"}, "name_en": {"new": "Retired 1797044089310", "old": "Falcon Steel Trading LL
+ 2026-12-12 02:54:34.519082+00 | update | CT-000011   | t         | {"is_active": {"new": false, "old": true}}
+ 2026-12-12 02:54:34.503712+00 | update | CT-000011   | t         | {"email": {"old": "sales@falconsteel.example"}, "phone": {"old": "+971 4 555 0142"}, "name_en": {"new": "Retired 1797044074498", "old": "Falcon Steel Trading LL
+ 2026-12-12 02:54:24.338277+00 | update | CT-000010   | t         | {"is_active": {"new": false, "old": true}}
+ 2026-12-12 02:54:24.321586+00 | update | CT-000010   | t         | {"email": {"old": "sales@falconsteel.example"}, "phone": {"old": "+971 4 555 0142"}, "name_en": {"new": "Retired 1797044064315", "old": "Falcon Steel Trading LL
+(8 rows)
+
+== the R5 reuse probe in gulfsteel: one insert per number
+ record_code | contacts | string_agg 
+-------------+----------+------------
+(0 rows)
+
+== money columns
+        column_name         |     data_type     | numeric_precision | numeric_scale 
+----------------------------+-------------------+-------------------+---------------
+ credit_limit_amount        | numeric           |                28 |            10
+ credit_limit_base_amount   | numeric           |                19 |             4
+ credit_limit_base_currency | character         |                   |              
+ credit_limit_currency      | character         |                   |              
+ credit_limit_exchange_rate | numeric           |                19 |             8
+ credit_limit_stated        | boolean           |                   |              
+ default_currency           | character         |                   |              
+ emirate                    | character varying |                   |              
+(8 rows)
+
