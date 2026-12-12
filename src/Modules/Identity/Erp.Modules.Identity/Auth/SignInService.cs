@@ -98,7 +98,7 @@ internal sealed class SignInService(
         }
 
         var challenges = new List<string>();
-        await using (var command = Lookup(connection, email, null, client, null))
+        await using (var command = Lookup(connection, email, null, client, null, null))
         await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
         {
             while (await reader.ReadAsync(cancellationToken))
@@ -106,12 +106,14 @@ internal sealed class SignInService(
                 challenges.Add(reader.GetString(0));
             }
         }
-        // The same work for every challenge, real or decoy, so timing does not reveal accounts.
-        var proofs = challenges.Select(c => PasswordHasher.Prove(password, c)).OfType<string>().ToArray();
+        // The same work for every challenge, real or decoy, side by side, so the time an answer takes
+        // does not tell how many workspaces have the address (critic p03 round 16).
+        var proofs = ProveAll(password, challenges);
 
         var matches = new List<Match>();
         DateTimeOffset? pausedUntil = null;
-        await using (var command = Lookup(connection, email, proofs, client, approval))
+        // The workspace named, if any: a failure is then recorded only in that workspace's account.
+        await using (var command = Lookup(connection, email, proofs, client, approval, workspace))
         await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
         {
             while (await reader.ReadAsync(cancellationToken))
@@ -356,10 +358,62 @@ internal sealed class SignInService(
         return new SignInOutcome.Succeeded(user.TenantId, user.Id, row.Id, token, expiresAt);
     }
 
-    private NpgsqlCommand Lookup(NpgsqlConnection connection, string email, string[]? proofs, Client client, Approval? approval)
+    /// <summary>
+    /// The typed password's proof under each challenge (one per account with the address, or the
+    /// decoy), worked out side by side: each beyond the first on a thread of its own, the first on
+    /// this one. Done one after another, an answer took one more key derivation (about 50 ms) for
+    /// each further workspace with the address, so a workspace that added a user with an
+    /// outsider's e-mail could time its own failed sign-in and tell whether the address had an
+    /// account elsewhere (critic p03 round 16). Side by side, the answer takes as long as the
+    /// slowest single derivation; the processor time is the same as before.
+    /// </summary>
+    internal static string[] ProveAll(string password, IReadOnlyList<string> challenges)
+    {
+        var proofs = new string?[challenges.Count];
+        if (challenges.Count == 0)
+        {
+            return [];
+        }
+        var threads = new Thread[challenges.Count - 1];
+        var failures = new Exception?[challenges.Count];
+        for (var i = 1; i < challenges.Count; i++)
+        {
+            var index = i;
+            threads[i - 1] = new Thread(() =>
+            {
+                try
+                {
+                    proofs[index] = PasswordHasher.Prove(password, challenges[index]);
+                }
+                catch (Exception e)
+                {
+                    failures[index] = e;
+                }
+            }, 256 * 1024) { IsBackground = true, Name = "sign-in proof" };
+            threads[i - 1].Start();
+        }
+        try
+        {
+            proofs[0] = PasswordHasher.Prove(password, challenges[0]);
+        }
+        finally
+        {
+            foreach (var thread in threads)
+            {
+                thread.Join();
+            }
+        }
+        if (failures.FirstOrDefault(f => f is not null) is { } failure)
+        {
+            throw new InvalidOperationException("A sign-in proof could not be worked out.", failure);
+        }
+        return proofs.OfType<string>().ToArray();
+    }
+
+    private NpgsqlCommand Lookup(NpgsqlConnection connection, string email, string[]? proofs, Client client, Approval? approval, string? workspace)
     {
         var command = new NpgsqlCommand(
-            "SELECT challenge, tenant_id, paused_until FROM identity.verify_sign_in(@email, @proofs, @source, @ip, @agent, @threshold, @minutes, @shared, @pending, @approval)", connection);
+            "SELECT challenge, tenant_id, paused_until FROM identity.verify_sign_in(@email, @proofs, @source, @ip, @agent, @threshold, @minutes, @shared, @pending, @approval, @workspace)", connection);
         command.Parameters.AddWithValue("email", email);
         command.Parameters.Add(new NpgsqlParameter("proofs", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Text) { Value = (object?)proofs ?? DBNull.Value });
         command.Parameters.AddWithValue("source", client.Source);
@@ -371,6 +425,8 @@ internal sealed class SignInService(
         command.Parameters.Add(new NpgsqlParameter("pending", NpgsqlTypes.NpgsqlDbType.Text)
             { Value = approval is null ? DBNull.Value : TrustedDevices.SourcePrefix + approval.DeviceId });
         command.Parameters.Add(new NpgsqlParameter("approval", NpgsqlTypes.NpgsqlDbType.Bytea) { Value = (object?)approval?.Hash ?? DBNull.Value });
+        command.Parameters.Add(new NpgsqlParameter("workspace", NpgsqlTypes.NpgsqlDbType.Text)
+            { Value = string.IsNullOrWhiteSpace(workspace) ? DBNull.Value : workspace.Trim() });
         return command;
     }
 
