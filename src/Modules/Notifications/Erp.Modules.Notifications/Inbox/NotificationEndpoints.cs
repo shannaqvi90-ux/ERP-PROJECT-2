@@ -66,7 +66,7 @@ internal static class NotificationEndpoints
     }
 
     private static async Task<Results<Ok<NotificationPage>, ProblemHttpResult>> List(
-        int? take, int? skip, bool? unread, string? search, NotificationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+        int? take, int? skip, [Description("True: only the notifications not yet read.")] bool? unread, string? search, NotificationsDbContext db, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = new Validator(http);
         validator.Must(take is null or (>= 1 and <= 200), "take", "notificationsTake");

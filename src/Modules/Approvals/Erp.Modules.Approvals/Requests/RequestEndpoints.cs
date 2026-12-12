@@ -238,7 +238,7 @@ internal static class RequestEndpoints
     }
 
     private static async Task<Results<Ok<RecordApprovalDto>, ProblemHttpResult>> ForRecord(
-        string? recordType, Guid? recordId, ApprovalsDbContext db, ApprovalEngine engine, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
+        [Description("The kind of record, as <schema>.<table>, for example approvals.demo_requests.")] string? recordType, [Description("The record's id (a GUID).")] Guid? recordId, ApprovalsDbContext db, ApprovalEngine engine, ApprovableTypes types, StringCatalog strings, IUserDirectory users, ICurrentUser user, HttpContext http, CancellationToken cancellationToken)
     {
         var validator = new Validator(http).Required("recordType", recordType).Required("recordId", recordId);
         var type = recordType is null ? null : types.Find(recordType);
