@@ -28,23 +28,23 @@ TG_NI_ORDER="2 0 1"
 # test_groups <gates project> <solution> <http shards> <ni shards>: one line per group,
 # "name|lane|project|filter", in the order they are scheduled: light (lanes of their own beside the heavy
 # groups, longest first), heavy (at most ERP_VERIFY_TEST_GROUPS at once, longest first), judge (after
-# every other group has ended). The measured wall minutes (alone runs of 2026-12-03 and 2026-12-04) are
-# noted beside each.
+# every other group has ended). The measured wall minutes (alone runs of 2026-12-03 and 2026-12-04, and
+# p00 r27's two of 2026-12-10) are noted beside each.
 test_groups() {
   local gates="$1" solution="$2" http_shards="$3" ni_shards="$4" k order=() p
   local in_groups="FullyQualifiedName!~$TG_HTTP_CLASS&FullyQualifiedName!~$TG_NI_CLASS&FullyQualifiedName!~$TG_LISTVOLUME_CLASS"
   local selftests=(self-http self-company self-noninterference)
   for p in "${selftests[@]}"; do in_groups="$in_groups&Process!=$p"; done
-  echo "listvolume|light|$gates|Load!=Timing&FullyQualifiedName~$TG_LISTVOLUME_CLASS"   # 39 to 46 min
+  echo "listvolume|light|$gates|Load!=Timing&FullyQualifiedName~$TG_LISTVOLUME_CLASS"   # 39 to 46 min (r27: 42 to 45)
   # The measured order when it names every share once, else the shares in turn.
   read -r -a order <<<"$TG_NI_ORDER"
   if [[ "$(printf '%s\n' "${order[@]}" | sort -n | tr '\n' ' ')" != "$(seq 0 $((ni_shards - 1)) | tr '\n' ' ')" ]]; then
     mapfile -t order < <(seq 0 $((ni_shards - 1)))
   fi
   for k in "${order[@]}"; do echo "ni-$k|light|$gates|NiShard=$k"; done                    # 13 to 43 min
-  for ((k = 0; k < http_shards; k++)); do echo "http-$k|heavy|$gates|Shard=$k"; done          # 41 to 88 min before r25's rebalance
-  echo "gates-rest|heavy|$gates|Load!=Timing&$in_groups"                                      # 31 to 35 min
-  echo "self-http|heavy|$gates|Process=self-http"                                             # 26 to 32 min
+  for ((k = 0; k < http_shards; k++)); do echo "http-$k|heavy|$gates|Shard=$k"; done          # r27: 34 to 56 min; round 28 rebalanced to about 42 each
+  echo "gates-rest|heavy|$gates|Load!=Timing&$in_groups"                                      # 31 to 35 min (r27: 33 to 35)
+  echo "self-http|heavy|$gates|Process=self-http"                                             # 26 to 32 min (r27: 22 to 26)
   echo "self-company|heavy|$gates|Process=self-company"                                       # 10 to 11 min
   echo "self-noninterference|heavy|$gates|Process=self-noninterference"                       # 6 to 7 min
   echo "projects|heavy|$solution|Load!=Timing&FullyQualifiedName!~Erp.Gates.Tests"            # 4 min
@@ -199,8 +199,8 @@ run_test_groups() {
   #                     own: their planted state is static, so in one process they would have to
   #                     take turns (they do, in a plain dotnet test); separate processes keep it apart
   export ERP_GATE_SHARD_DIR="$out/g1-http-shards"
-  rm -rf "$ERP_GATE_SHARD_DIR"
-  mkdir -p "$ERP_GATE_SHARD_DIR"
+  rm -rf "$ERP_GATE_SHARD_DIR" "$out/verify-work"
+  mkdir -p "$ERP_GATE_SHARD_DIR" "$out/verify-work"
   local table="$out/test-groups.txt"
   test_groups "$gates" "$solution" "$http_shards" "$ni_shards" >"$table"
 
@@ -230,6 +230,10 @@ run_test_groups() {
     shift
     group_cpu
     before="$cpu_now"
+    # The group's name and the folder its test processes write their work to (Erp.Testing.VerifyWork:
+    # requests served and named units, round 29), for build/efficiency.mjs; the name also labels the
+    # group's test PostgreSQL server, so the run's own report gives each group its database time.
+    ERP_VERIFY_GROUP="$name" ERP_VERIFY_WORK_DIR="$out/verify-work" \
     dotnet test "$@" -c Release --no-build --verbosity quiet \
         --logger "trx;LogFilePrefix=$name" --logger "console;verbosity=normal" --results-directory "$out/trx" \
         >"$out/dotnet-$name.log" 2>&1 || status=$?
@@ -250,12 +254,15 @@ run_test_groups() {
   # At most ERP_VERIFY_TEST_GROUPS heavy groups run at once (round 20, owner decision #51): twelve at
   # once on 16 threads oversubscribe the cores and the counted processor time rose 41 %. A heavy group
   # waiting for a place starts when another heavy group ends. Unset or not a positive number takes the
-  # default (documented in ./erp).
-  local cap="${ERP_VERIFY_TEST_GROUPS:-3}"
-  if ! [[ "$cap" =~ ^[0-9]+$ ]] || ((cap < 1)); then cap=3; fi
+  # default (documented in ./erp). Round 28 (owner decision #83, the 32-thread machine): 6, so the four
+  # HTTP shares, gates-rest and self-http all start at once and the three short groups follow in the
+  # places self-http and gates-rest leave; with the two light lanes that is eight test processes at
+  # once (load about 26 of 32 expected, against about 15 with 3). 3 is round 25's layout.
+  local cap="${ERP_VERIFY_TEST_GROUPS:-6}"
+  if ! [[ "$cap" =~ ^[0-9]+$ ]] || ((cap < 1)); then cap=6; fi
   # Round 25 (owner decision #70, C): the processor-light groups (G1ListVolumeTests and the
   # non-interference shares) run from the start in lanes of their own beside the heavy groups. They do
-  # not count against the heavy cap (D, a fourth heavy group, is not approved). ERP_VERIFY_LIGHT_LANES
+  # not count against the heavy cap (round 25; round 28 raised the cap under #83). ERP_VERIFY_LIGHT_LANES
   # (default 2) lanes, each running its groups one after another; 0 puts them back in the heavy queue.
   local lanes="${ERP_VERIFY_LIGHT_LANES:-2}"
   if ! [[ "$lanes" =~ ^[0-9]+$ ]]; then lanes=2; fi
