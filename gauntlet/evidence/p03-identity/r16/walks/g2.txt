@@ -1,0 +1,13 @@
+admin role perms count: 64 staff perms count: 3
+create limited role: 201 
+create limited op user: 201 
+limited op signs in: 200
+viewer POST /users  403  auth.forbidden
+viewer POST /roles  403  auth.forbidden
+viewer GET /users (has read)  200
+noaccess GET /users  403  auth.forbidden
+noaccess GET /roles  403  auth.forbidden
+ESC op creates role granting perms it lacks  400  validation
+ESC op creates user with Administrator role  403  identity.grantBeyondOwn
+ESC op adds Administrator role to itself  403  auth.forbidden
+ESC op copies Administrator role  403  identity.roleBeyondOwn
