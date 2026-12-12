@@ -122,4 +122,31 @@ internal static class TenancySql
         REVOKE ALL ON tenancy.tenants FROM erp_operator;
         REVOKE ALL ON SCHEMA tenancy FROM erp_operator;
         """;
+
+    /// <summary>
+    /// The code of the workspace the unit of work is bound to, for the sign-in function (owned by
+    /// the NOLOGIN resolver role erp_auth): an attempt that names a workspace (the code chosen on the
+    /// sign-in screen) is recorded only in that workspace's account (critic p03 rounds 15 and 16).
+    /// Invoker rights, no SECURITY DEFINER: it reads the one row of tenancy.tenants that row-level
+    /// security shows the bound tenant (its own), and nothing with no tenant bound. The resolver may
+    /// read only the id and code columns, and nothing else of the module.
+    /// </summary>
+    public const string BoundWorkspaceCode = """
+        CREATE FUNCTION tenancy.bound_workspace_code() RETURNS text
+            LANGUAGE sql STABLE
+            SET search_path = pg_catalog, pg_temp
+        AS $$
+            SELECT t.code FROM tenancy.tenants t WHERE t.id = erp.current_tenant_id()
+        $$;
+        REVOKE ALL ON FUNCTION tenancy.bound_workspace_code() FROM PUBLIC;
+        GRANT USAGE ON SCHEMA tenancy TO erp_auth;
+        GRANT SELECT (id, code) ON tenancy.tenants TO erp_auth;
+        GRANT EXECUTE ON FUNCTION tenancy.bound_workspace_code() TO erp_auth;
+        """;
+
+    public const string BoundWorkspaceCodeDown = """
+        DROP FUNCTION tenancy.bound_workspace_code();
+        REVOKE SELECT (id, code) ON tenancy.tenants FROM erp_auth;
+        REVOKE USAGE ON SCHEMA tenancy FROM erp_auth;
+        """;
 }

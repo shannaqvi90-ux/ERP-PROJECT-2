@@ -24,6 +24,10 @@ public sealed class ThrottleFixture : IAsyncLifetime
         {
             ["Erp:Http:KnownProxies"] = Proxy,
             ["Erp:Auth:SharedAddresses"] = SharedNetwork,
+            // The product's own hashing cost, not the suites' cheaper one: what an answer's time
+            // can tell (G1SignInThrottleTests' outside-address check) is judged at the cost an
+            // attacker meets, where each key derivation takes tens of milliseconds.
+            [Erp.Kernel.Security.PasswordHashing.IterationsSetting] = Erp.Kernel.Security.PasswordHasher.Iterations.ToString(System.Globalization.CultureInfo.InvariantCulture),
         });
 
     public async ValueTask DisposeAsync() => await Env.DisposeAsync();
@@ -450,12 +454,16 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
     /// and every sign-in attempt at an address wrote a 'failed' row, with its time, the client's
     /// address and browser, into every other workspace's account with the same e-mail. So tenant A
     /// added a user with an outsider's address (a plain invitation, no password) and watched each of
-    /// that person's sign-ins to their own workspace B. Here B's user signs in, right and wrong, with
-    /// and without naming workspace B, from a client of their own and from an address many share,
-    /// until that client is paused, and once more while paused: tenant A's account with the same
-    /// e-mail gains no sign-in row and no pause, nothing of B's browser appears in tenant A, A can
-    /// still remove its user, and A's invitee still signs in with the set-up code. B's own history
-    /// keeps B's sign-ins, and with the address in B alone B's failures are recorded as before.
+    /// that person's sign-ins to their own workspace B. Here B's user signs in, right and wrong,
+    /// naming workspace B or from their own browser (one that signed in to B before), from a client
+    /// of their own and from an address many share, until that client is paused, and once more while
+    /// paused: tenant A's account with the same e-mail gains no sign-in row and no pause, nothing of
+    /// B's browser appears in tenant A, A can still remove its user, and A's invitee still signs in
+    /// with the set-up code. B's own history keeps B's sign-ins, and with the address in B alone B's
+    /// failures are recorded as before. (A wrong password that names no workspace, from a client
+    /// known on no account, carries nothing that tells whose attempt it was: it is recorded alike in
+    /// every account with the address, so that A's view of its own user never depends on whether
+    /// another workspace has the address; critic p03 round 16, the next test.)
     /// </summary>
     [Fact]
     public async Task A_sign_in_to_one_workspace_leaves_no_trace_in_another_workspaces_account_with_the_same_email()
@@ -477,21 +485,30 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
         // Tenant A adds a user with B's user's address: an invitation, nobody knows its code.
         var (_, idA, setupCode) = await InviteAsync(adminA, email);
 
-        // B's user signs in to B: right and wrong, with and without workspace B, from their own
-        // client, from another, and from an address many clients share, until it is paused.
+        // B's user signs in to B: right and wrong, naming workspace B or not, from their own browser
+        // (it signed in to B before: the second sign-in is already as its known device), from other
+        // clients, and from an address many clients share, until a client is paused.
         var b = Env.TenantB.Code;
+        using var browser = Env.CreateClient();
+        Assert.Equal(HttpStatusCode.OK, (await AttemptWithAsync(browser, "198.51.100.61", email, "Password-Of-B-2026", null, agent)).Status);
+        Assert.Equal(HttpStatusCode.OK, (await AttemptWithAsync(browser, "198.51.100.61", email, "Password-Of-B-2026", b, agent)).Status);
         Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("198.51.100.61", email, "Password-Of-B-2026", null, agent)).Status);
-        Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("198.51.100.61", email, "Password-Of-B-2026", b, agent)).Status);
         Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.61", email, "Wrong-Password-01", b, agent)).Status);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.62", email, "Wrong-Password-02", null, agent)).Status);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await AttemptAsync("198.51.100.62", email, "Wrong-Password-02", b, agent)).Status);
         Assert.Equal(HttpStatusCode.OK, (await AttemptAsync("203.0.113.241", email, "Password-Of-B-2026", b, agent)).Status);
         for (var i = 0; i < Threshold; i++)
         {
-            var (status, body) = await AttemptAsync("198.51.100.63", email, $"Wrong-Password-1{i}", i % 2 == 0 ? b : null, agent);
+            var (status, body) = await AttemptAsync("198.51.100.63", email, $"Wrong-Password-1{i}", b, agent);
             AssertRefusedInTurn(i, status, body);
         }
         Assert.Equal(HttpStatusCode.TooManyRequests, (await AttemptAsync("198.51.100.63", email, "Password-Of-B-2026", b, agent)).Status);
         Assert.Equal(HttpStatusCode.TooManyRequests, (await AttemptAsync("198.51.100.63", email, "Password-Of-B-2026", null, agent)).Status);
+        for (var i = 0; i < Threshold; i++)
+        {
+            var (status, body) = await AttemptWithAsync(browser, "198.51.100.64", email, $"Typo-Password-2{i}", null, agent);
+            AssertRefusedInTurn(i, status, body);
+        }
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await AttemptWithAsync(browser, "198.51.100.64", email, "Password-Of-B-2026", null, agent)).Status);
 
         // Tenant A sees nothing of it: no row, no pause, through the API and in the database.
         var historyA = await HistoryAsync(adminA, idA);
@@ -508,25 +525,280 @@ public sealed class G1SignInThrottleTests(ThrottleFixture fixture) : IClassFixtu
             Assert.Equal(0L, (long)(await count.ExecuteScalarAsync())!);
         }
 
-        // B's own history keeps B's sign-ins.
+        // B's own history keeps B's sign-ins, the known browser's failures among them.
         var historyB = await HistoryAsync(adminB, idB);
-        var outcomes = historyB.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("outcome").GetString()).ToList();
-        Assert.Equal(3, outcomes.Count(o => o == "succeeded"));
-        Assert.Contains(historyB.GetProperty("items").EnumerateArray(), i => i.GetProperty("userAgent").GetString() == agent);
+        var items = historyB.GetProperty("items").EnumerateArray().ToList();
+        Assert.Equal(4, items.Count(i => i.GetProperty("outcome").GetString() == "succeeded"));
+        Assert.Contains(items, i => i.GetProperty("userAgent").GetString() == agent);
+        Assert.Contains(items, i => i.GetProperty("outcome").GetString() == "failed" && i.GetProperty("device").ValueKind == JsonValueKind.String);
+        Assert.Contains(items, i => i.GetProperty("outcome").GetString() == "failed" && i.GetProperty("ipAddress").GetString() == "198.51.100.63");
 
         // A's invitee is not paused anywhere by B's failures, and A can still remove its user.
-        Assert.Equal(HttpStatusCode.Conflict, (await AttemptAsync("198.51.100.64", email, setupCode, Env.TenantA.Code, "Invitee/1.0")).Status);
+        Assert.Equal(HttpStatusCode.Conflict, (await AttemptAsync("198.51.100.65", email, setupCode, Env.TenantA.Code, "Invitee/1.0")).Status);
         Assert.Equal(0, (await HistoryAsync(adminA, idA)).GetProperty("total").GetInt32());
         var removed = await adminA.DeleteAsync($"/api/identity/users/{idA}");
         Assert.True(removed.IsSuccessStatusCode, $"{(int)removed.StatusCode} {await removed.Content.ReadAsStringAsync()}");
     }
 
-    private static async Task<JsonElement> HistoryAsync(HttpClient admin, Guid id) =>
-        await admin.GetFromJsonAsync<JsonElement>($"/api/identity/users/{id}/sign-ins?take=200");
+    /// <summary>
+    /// Critic p03 round 16 (a release blocker): what a workspace sees of its own user whose e-mail is
+    /// an outsider's must not depend on whether that address has an account in another workspace.
+    /// Round 16 recorded a wrong password only when exactly one account had the address, so tenant A
+    /// invited a user with any address, failed one sign-in and read from its own history whether the
+    /// address existed anywhere else. Here A does the same to two outside addresses, one that no
+    /// other workspace has and one that workspace B has (with a history of its own), and everything A
+    /// can observe must be the same for both: every answer (status, code, words, Retry-After, the
+    /// pause and its time left) to wrong passwords with no workspace, naming A, naming B, in Arabic,
+    /// until paused, to the right set-up code while paused and afterwards; A's user's sign-in history
+    /// (rows, outcomes, clients, kinds, the paused clients), the user record, its audit history and
+    /// whether A may delete it; and the time a wrong password takes to be answered (the typed
+    /// password is worked out under each account's salt, which took one more key derivation per
+    /// further workspace when done one after another).
+    /// </summary>
+    [Fact]
+    public async Task What_a_workspace_sees_of_its_user_with_an_outside_email_is_the_same_whether_or_not_another_workspace_has_the_address()
+    {
+        using var adminA = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        using var adminB = await Env.SignInAsync(Env.Email(Env.TenantB, "admin"));
+        var tag = Guid.NewGuid().ToString("N")[..8];
+        var (nowhere, elsewhere) = await OutsideAddressesAsync(adminB, tag, "198.51.100.90");
+
+        var seenNowhere = await ProbeOutsideAddressAsync(adminA, nowhere, "198.18.21");
+        var seenElsewhere = await ProbeOutsideAddressAsync(adminA, elsewhere, "198.18.22");
+        AssertSameView(seenNowhere, seenElsewhere);
+        // Not blind: A's view holds the attempts it made at its own user.
+        Assert.Contains(seenNowhere.View, line => line.StartsWith("history:failed|c1|", StringComparison.Ordinal));
+
+        await AssertSameTimingAsync(nowhere, elsewhere, "198.18.23", "198.18.24");
+    }
+
+    /// <summary>The check above catches the round-16 function: a wrong password recorded only when
+    /// exactly one account has the address (planted into this environment's sign-in function, then
+    /// put back).</summary>
+    [Fact]
+    public async Task The_outside_address_check_catches_a_history_that_depends_on_how_many_workspaces_have_the_address()
+    {
+        using var adminA = await Env.SignInAsync(Env.Email(Env.TenantA, "admin"));
+        using var adminB = await Env.SignInAsync(Env.Email(Env.TenantB, "admin"));
+        var tag = Guid.NewGuid().ToString("N")[..8];
+        var (nowhere, elsewhere) = await OutsideAddressesAsync(adminB, tag, "198.51.100.91");
+
+        const string signature = "identity.verify_sign_in(text, text[], text, text, text, integer, integer, boolean, text, bytea, text)";
+        const string reviewed = "ELSE true -- unattributed: every account with the address";
+        await using var admin = await Env.OpenAdminAsync();
+        string definition;
+        await using (var read = new Npgsql.NpgsqlCommand($"SELECT pg_get_functiondef('{signature}'::regprocedure)", admin))
+        {
+            definition = (string)(await read.ExecuteScalarAsync())!;
+        }
+        Assert.Contains(reviewed, definition, StringComparison.Ordinal);
+        await ReplaceFunctionAsync(admin, definition.Replace(reviewed, "ELSE cardinality(v_rec_t) = 1 -- planted: round 16", StringComparison.Ordinal));
+        try
+        {
+            var seenNowhere = await ProbeOutsideAddressAsync(adminA, nowhere, "198.18.31");
+            var seenElsewhere = await ProbeOutsideAddressAsync(adminA, elsewhere, "198.18.32");
+            var caught = Record.Exception(() => AssertSameView(seenNowhere, seenElsewhere));
+            Assert.NotNull(caught);
+            Assert.StartsWith("tenant A's history", caught.Message, StringComparison.Ordinal);
+            // Caught on the history itself: the planted rule leaves A's rows out only where B has the address.
+            static List<string> History(OutsideView seen) => seen.View.Where(l => l.StartsWith("history", StringComparison.Ordinal)).ToList();
+            Assert.False(History(seenNowhere).SequenceEqual(History(seenElsewhere)), "the planted rule changed nothing A sees in its history");
+        }
+        finally
+        {
+            await ReplaceFunctionAsync(admin, definition);
+        }
+    }
+
+    /// <summary>Two outside addresses (on no workspace's domain): one no account has, and one workspace
+    /// B has, whose user signed in from their own browser twice (a history and a known device of its own).</summary>
+    private async Task<(string Nowhere, string Elsewhere)> OutsideAddressesAsync(HttpClient adminB, string tag, string bClient)
+    {
+        var nowhere = $"outside.{tag}.n@elsewhere.example";
+        var elsewhere = $"outside.{tag}.e@elsewhere.example";
+        await CreateUserAsync(adminB, elsewhere, "Password-Of-B-2026");
+        using var browser = Env.CreateClient();
+        for (var i = 0; i < 2; i++)
+        {
+            Assert.Equal(HttpStatusCode.OK, (await AttemptWithAsync(browser, bClient, elsewhere, "Password-Of-B-2026", null, "OutsiderBrowser/1.0")).Status);
+        }
+        return (nowhere, elsewhere);
+    }
+
+    private sealed record OutsideView(List<string> Answers, List<int> Waits, List<string> View);
+
+    /// <summary>What tenant A sees when it invites a user with <paramref name="email"/> and signs in
+    /// at it from clients <paramref name="net"/>.1 to .6 (each answer and A's own records afterwards,
+    /// with the clients named c1 to c6 and nothing else that differs by address).</summary>
+    private async Task<OutsideView> ProbeOutsideAddressAsync(HttpClient adminA, string email, string net)
+    {
+        var view = new List<string>();
+        static string Keys(JsonElement body) =>
+            body.ValueKind == JsonValueKind.Object ? string.Join(",", body.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal)) : body.ValueKind.ToString();
+        async Task<JsonElement> ActAsync(string what, HttpResponseMessage response)
+        {
+            using (response)
+            {
+                var text = await response.Content.ReadAsStringAsync();
+                var body = text.Length == 0 ? default : JsonDocument.Parse(text).RootElement.Clone();
+                view.Add($"{what} {(int)response.StatusCode} {Text(body, "code")} {Keys(body)}");
+                return body;
+            }
+        }
+        // Adding the user (an invitation): the same answer whether or not the address is elsewhere.
+        var created = await ActAsync("create", await adminA.PostAsJsonAsync("/api/identity/users",
+            new { email, displayName = "Invited person", language = "en", roleIds = Array.Empty<Guid>() }));
+        var id = created.GetProperty("id").GetGuid();
+        var code = created.GetProperty("setupCode").GetString()!;
+        var found = await adminA.GetFromJsonAsync<JsonElement>($"/api/identity/users?search={Uri.EscapeDataString(email)}");
+        view.Add($"search {found.GetProperty("total").GetInt32()}");
+        const string agent = "Prober/1.0";
+        var answers = new List<string>();
+        var waits = new List<int>();
+        async Task AskAsync(int client, string password, string? workspace, string language = "en")
+        {
+            using var http = Env.CreateClient();
+            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password, workspace }) };
+            request.Headers.Add("X-Forwarded-For", $"{net}.{client}");
+            request.Headers.TryAddWithoutValidation("User-Agent", agent);
+            request.Headers.AcceptLanguage.ParseAdd(language);
+            using var response = await http.SendAsync(request);
+            var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+            var wait = body.TryGetProperty("retryAfterSeconds", out var seconds) ? seconds.GetInt32() : 0;
+            answers.Add(string.Join("|", (int)response.StatusCode, Text(body, "code"), Text(body, "title"), Text(body, "language"),
+                response.Headers.RetryAfter is null ? "-" : "retry-after", body.TryGetProperty("pausedUntil", out _) ? "until" : "-",
+                string.Join(",", response.Headers.Select(h => h.Key.ToLowerInvariant()).Where(h => h is not ("date" or "traceparent" or "request-id")).Order(StringComparer.Ordinal))));
+            waits.Add(wait);
+        }
+        await AskAsync(1, "Wrong-Password-1", null);
+        await AskAsync(2, "Wrong-Password-2", Env.TenantA.Code);
+        await AskAsync(3, "Wrong-Password-3", Env.TenantB.Code);
+        await AskAsync(4, "Wrong-Password-4", null, "ar");
+        for (var i = 0; i < Threshold; i++)
+        {
+            await AskAsync(5, $"Wrong-Password-5{i}", null);
+        }
+        await AskAsync(5, code, Env.TenantA.Code);
+        await AskAsync(5, code, null);
+        await AskAsync(6, code, null);
+
+        // The administrator's own actions on the user: letting a device in (a code nobody issued),
+        // allowing sign-in again, and a new set-up code.
+        await ActAsync("approve", await adminA.PostAsJsonAsync($"/api/identity/users/{id}/devices/approve", new { code = "K7QM-3XRA" }));
+        await ActAsync("unblock", await adminA.PostAsync($"/api/identity/users/{id}/unblock", null));
+        await ActAsync("reset", await adminA.PostAsJsonAsync($"/api/identity/users/{id}/password", new { password = (string?)null, mustChangePassword = true }));
+
+        string Client(string? address) => address is null ? "-" : address.StartsWith(net + ".", StringComparison.Ordinal) ? "c" + address[(net.Length + 1)..] : address;
+        var history = await HistoryAsync(adminA, id);
+        view.Add($"history total {history.GetProperty("total").GetInt32()}");
+        view.AddRange(history.GetProperty("items").EnumerateArray().Select(i => string.Join("|", "history:" + Text(i, "outcome"), Client(Text(i, "ipAddress")),
+            Text(i, "addressKind"), i.GetProperty("device").ValueKind == JsonValueKind.String ? "device" : "-", Text(i, "method"), Text(i, "userAgent"),
+            i.GetProperty("sessionActive").GetBoolean())));
+        view.AddRange(history.GetProperty("paused").EnumerateArray().Select(p => string.Join("|", "paused", Client(Text(p, "source")), Text(p, "kind"), p.GetProperty("failures").GetInt32())));
+        view.Add($"approval {history.GetProperty("deviceApprovalUntil").ValueKind}");
+        var user = await adminA.GetFromJsonAsync<JsonElement>($"/api/identity/users/{id}");
+        // (The version is the row's transaction number, different for any two rows; only that it is there.)
+        view.Add(string.Join("|", "user", Text(user, "isActive"), user.GetProperty("lastSignInAt").ValueKind, Text(user, "pendingSetup"), user.GetProperty("version").ValueKind));
+        var audit = await adminA.GetFromJsonAsync<JsonElement>($"/api/audit/records/{id}?take=200");
+        view.AddRange(audit.GetProperty("items").EnumerateArray().Select(e => string.Join("|", "audit", Text(e, "action"), Text(e, "actorKind"), Text(e, "table"),
+            string.Join(",", e.GetProperty("changes").EnumerateArray().Select(c => Text(c, "field")).Order(StringComparer.Ordinal)))));
+        await ActAsync("delete", await adminA.DeleteAsync($"/api/identity/users/{id}"));
+        return new OutsideView(answers, waits, view);
+    }
+
+    private static string Text(JsonElement element, string property) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(property, out var value) ? value.ToString() : "-";
+
+    private static void AssertSameView(OutsideView nowhere, OutsideView elsewhere)
+    {
+        Assert.True(nowhere.Answers.SequenceEqual(elsewhere.Answers),
+            $"answers to sign-ins at the outside address differ by whether another workspace has it:\n{string.Join("\n", nowhere.Answers)}\n---\n{string.Join("\n", elsewhere.Answers)}");
+        for (var i = 0; i < nowhere.Waits.Count; i++)
+        {
+            Assert.True(Math.Abs(nowhere.Waits[i] - elsewhere.Waits[i]) <= 60, $"attempt {i + 1}: {elsewhere.Waits[i]} s left against {nowhere.Waits[i]} s");
+        }
+        Assert.True(nowhere.View.SequenceEqual(elsewhere.View),
+            $"tenant A's history, record or audit of its own user differs by whether another workspace has the address:\n{string.Join("\n", nowhere.View)}\n---\n{string.Join("\n", elsewhere.View)}");
+    }
+
+    /// <summary>A wrong password at each address, from a fresh client each time, in pairs whose order
+    /// alternates: the answer to the address another workspace has must come no later than the gate's
+    /// tolerance (a quarter of the typical answer, at least 15 ms) than the answer to the address no
+    /// other workspace has. One more key derivation, the fault this catches, is about 50 ms on an idle
+    /// machine and grows with load as the rest of the answer does.</summary>
+    private async Task AssertSameTimingAsync(string nowhere, string elsewhere, string netNowhere, string netElsewhere)
+    {
+        const int warmUp = 3, pairs = 21;
+        var times = new List<(double Nowhere, double Elsewhere)>();
+        for (var i = 0; i < warmUp + pairs; i++)
+        {
+            double a, b;
+            if (i % 2 == 0)
+            {
+                a = await TimedFailureAsync($"{netNowhere}.{i + 1}", nowhere);
+                b = await TimedFailureAsync($"{netElsewhere}.{i + 1}", elsewhere);
+            }
+            else
+            {
+                b = await TimedFailureAsync($"{netElsewhere}.{i + 1}", elsewhere);
+                a = await TimedFailureAsync($"{netNowhere}.{i + 1}", nowhere);
+            }
+            if (i >= warmUp)
+            {
+                times.Add((a, b));
+            }
+        }
+        static double Median(IEnumerable<double> values)
+        {
+            var sorted = values.Order().ToArray();
+            return sorted.Length % 2 == 1 ? sorted[sorted.Length / 2] : (sorted[sorted.Length / 2 - 1] + sorted[sorted.Length / 2]) / 2;
+        }
+        var typical = Median(times.Select(t => t.Nowhere));
+        var difference = Median(times.Select(t => t.Elsewhere - t.Nowhere));
+        var tolerance = Math.Max(15, typical / 4);
+        Assert.True(Math.Abs(difference) <= tolerance,
+            $"a wrong password at an address another workspace has is answered {difference:F1} ms apart (median of {pairs} pairs; tolerance {tolerance:F1} ms, typical answer {typical:F1} ms):\n" +
+            string.Join("\n", times.Select(t => $"{t.Nowhere:F1} / {t.Elsewhere:F1}")));
+    }
+
+    private async Task<double> TimedFailureAsync(string clientAddress, string email)
+    {
+        using var client = Env.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password = "Wrong-Password-Timed" }) };
+        request.Headers.Add("X-Forwarded-For", clientAddress);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        using var response = await client.SendAsync(request);
+        await response.Content.ReadAsByteArrayAsync();
+        watch.Stop();
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        return watch.Elapsed.TotalMilliseconds;
+    }
+
+    /// <summary>Replaces the sign-in function in this environment's database with
+    /// <paramref name="definition"/> (CREATE OR REPLACE, as its owner, the way its migrations do).</summary>
+    private static async Task ReplaceFunctionAsync(Npgsql.NpgsqlConnection admin, string definition)
+    {
+        await using var tx = await admin.BeginTransactionAsync();
+        await using (var command = new Npgsql.NpgsqlCommand(
+            $"GRANT CREATE ON SCHEMA identity TO erp_auth; SET LOCAL ROLE erp_auth; {definition}; RESET ROLE; REVOKE CREATE ON SCHEMA identity FROM erp_auth;", admin, tx))
+        {
+            await command.ExecuteNonQueryAsync();
+        }
+        await tx.CommitAsync();
+    }
 
     private async Task<(HttpStatusCode Status, JsonElement Body)> AttemptAsync(string clientAddress, string email, string password, string? workspace, string userAgent)
     {
         using var client = Env.CreateClient();
+        return await AttemptWithAsync(client, clientAddress, email, password, workspace, userAgent);
+    }
+
+
+    private static async Task<JsonElement> HistoryAsync(HttpClient admin, Guid id) =>
+        await admin.GetFromJsonAsync<JsonElement>($"/api/identity/users/{id}/sign-ins?take=200");
+
+    private static async Task<(HttpStatusCode Status, JsonElement Body)> AttemptWithAsync(HttpClient client, string clientAddress, string email, string password, string? workspace, string userAgent)
+    {
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/sign-in") { Content = JsonContent.Create(new { email, password, workspace }) };
         request.Headers.Add("X-Forwarded-For", clientAddress);
         request.Headers.TryAddWithoutValidation("User-Agent", userAgent);

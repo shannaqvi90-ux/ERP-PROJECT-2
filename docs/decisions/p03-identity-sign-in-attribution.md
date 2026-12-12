@@ -1,5 +1,9 @@
 # p03-identity: whose sign-in history an attempt is written to
 
+> Superseded in part by `p03-identity-sign-in-evidence.md` (round 17): rule 2 below (record only
+> when exactly one account has the address) was itself a cross-workspace oracle (critic p03 round 16).
+> Whose attempt it was is now decided from the attempt alone, and a workspace named is honoured.
+
 Date: 2026-12-10 (round 16, serial-30). Status: accepted.
 
 ## Problem (critic p03 round 15, BLOCKED under CLAUDE.md rule 1)
