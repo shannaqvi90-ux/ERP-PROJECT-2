@@ -1,0 +1,35 @@
+== roles
+erp_app|f|f|t|f
+erp_auth|f|f|f|f
+erp_operator|f|f|t|f
+erp_owner|f|f|t|t
+erp_worker|f|f|t|f
+== tenant tables without RLS enabled+forced (should be none)
+== tenant tables owned by erp_app (should be none)
+0
+== tenant tables count
+43
+== as erp_app, no tenant: new p15 tables and contacts
+SET
+webhooks|0
+tokens|0
+contacts|0
+== as erp_app, A transaction, B rows
+BEGIN
+0190a000-0000-7000-8000-000000000001
+A webhooks|0
+B webhooks visible|0
+B tokens visible|0
+UPDATE 0
+ROLLBACK
+RESET
+== as erp_operator: tenant data
+SET
+ERROR:  permission denied for schema contacts
+LINE 1: SELECT 'operator contacts', count(*) FROM contacts.contacts;
+                                                  ^
+ERROR:  permission denied for schema integrations
+LINE 1: SELECT 'operator tokens', count(*) FROM integrations.api_tok...
+                                                ^
+operator tenants|2
+RESET

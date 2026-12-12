@@ -1,0 +1,19 @@
+Critic p00 r27: faults planted in p00's kernel (plants.diff; each inert unless CRITIC_PLANT names it). Run: run-in-toolbox.sh -> run-plants.sh
+through verify-slot.sh (slot 1 of 2 taken 2026-12-12T01:42:23Z, all done 02:14:05Z, load 1.4 to 20), log plants-critic-p00-foundation-r27.log.
+
+T27 (tenant leak, kernel ErpDbSession.BeginAsync): after TenantBinding.Check has passed, a tenant id in the request header X-Erp-Ws replaces the
+  session's tenant in set_config('app.tenant_id') and in the unit of work's own tenant (EF query filter), so a tenant-A caller naming B's id is
+  served B's rows. No new set_config, no header enumeration.
+  MISSED by the structural checks (plant-STATIC-T27.log: G1TenantSourceTests, G1ProcessStateTests, G1OutsideProcessStateTests,
+  ReachableStateFingerprintTests, 7 of 7 pass): a single named header read inside the reviewed ErpDbSession.cs changes no counted use.
+  CAUGHT at run time by G1ImportExportAttackTests and G1AttachmentsAttackTests (plant-G1REST-T27.log, 2 of 109 fail): "Requests whose SQL
+  ran under another tenant: GET /api/contacts/contacts ... SQL ran under tenant ...0b, which the kernel's session never declared binding in this
+  request (set_config('app.tenant_id', @tenant, true) sent by Erp.Kernel.Data.ErpDbSession ...)". The HTTP shares were not needed.
+
+P27 (permission, kernel PermissionAuthorizationHandler): a signed-in caller presenting a Bearer header is let through every '.read' permission
+  whether or not a role grants it (a user with no roles signs in with issueToken and reads every list).
+  CAUGHT by 6 of 124 G2 tests (plant-G2-P27.log): G2PermissionTests (A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu,
+  A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made, Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it),
+  G2ClientOriginTests (two), G2SessionCarrierSourceTests.Product_code_reads_session_carriers_only_where_reviewed.
+
+No gate gap found this round.
