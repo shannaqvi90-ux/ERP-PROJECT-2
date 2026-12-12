@@ -7,8 +7,8 @@ import type { ListPage, RequestRow } from "./types";
 
 /**
  * What approvals adds to the shell: a home card with what waits for the user's approval (each a link that opens the request, ready to
- * decide), G then K for the inbox and G then Q for every request, G then V for the rules, G then D for the stand-ins and G then P for the
- * demo purchase requests; from anywhere a rule or a stand-in added; and in the command palette the requests by record, kind or
+ * decide), G then K for the inbox and G then Q for every request, G then V for the rules (the stand-ins and the demo purchase requests
+ * have no go-to letter: D and P belong to the webhook deliveries and the API reference); from anywhere a rule or a stand-in added; and in the command palette the requests by record, kind or
  * who sent them, each opened in its list with its panel.
  */
 export const extensions: ModuleExtensions = {
@@ -22,8 +22,6 @@ export const extensions: ModuleExtensions = {
     { key: "approvals.inbox", menu: "approvals.inbox", code: "KeyK" },
     { key: "approvals.requests", menu: "approvals.requests", code: "KeyQ" },
     { key: "approvals.rules", menu: "approvals.rules", code: "KeyV" },
-    { key: "approvals.delegations", menu: "approvals.delegations", code: "KeyD" },
-    { key: "approvals.demo", menu: "approvals.demo", code: "KeyP" },
   ],
   palette: [
     {
