@@ -59,6 +59,10 @@ public sealed record WorkspaceChoice(string Code, string NameEn, string NameAr);
 /// (critic p00 rounds 7 to 10): failures are counted by address and client whether or not an
 /// account has the address, so the pause and its end come the same way for an unknown address,
 /// a deactivated account and a working one (<see cref="IdentitySql.PauseByAddressUp"/>).
+/// An attempt is written into the sign-in history of the accounts whose attempt it was, decided from
+/// the attempt alone (a password it carried, the workspace it named, a browser known there, else
+/// every account with the address), never from how many workspaces have the address, and its time to
+/// answer does not grow with them either (<see cref="IdentitySql.SignInEvidenceUp"/>, <see cref="ProveAll"/>).
 /// </summary>
 internal sealed class SignInService(
     ErpDbSession session,
