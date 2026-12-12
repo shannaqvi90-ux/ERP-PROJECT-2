@@ -1,0 +1,84 @@
+B defaults 200 b'{"country":"AE","defaultCurrency":"AED","baseCurrency":"AED","customFieldDefinitions":[{"key":"cfCustomerSegment","type":"select","labelEn":"Customer segment","labelAr":"\xd8\xb4\xd8\xb1\xd9\x8a\xd8\xad\xd8\xa9 \xd8\xa7\xd9\x84\xd8\xb9\xd9\x85\xd9\x8a\xd9\x84","requ'
+B set sequence prefix ZQBD351- 200 b'{"id":"01a26812-4a52-73fe-a150-73faf5637be4","companyId":null,"companyCode":"","companyNameEn":"All companies","companyNameAr":"\xd9\x83\xd9\x84 \xd8\xa7\xd9\x84\xd8\xb4\xd8\xb1\xd9\x83\xd8\xa7\xd8\xaa","documentType":"contacts.contact","nameEn":"Contact","nameAr":"\xd8\xac\xd9\x87\xd8\xa9 \xd8\xa7\xd8\xaa\xd8\xb5\xd8\xa7\xd9\x84","prefix":"ZQBD351-","suffix":"","padding":7,"reset":"never","gapless"'
+B create canary 201 b'{"id":"01a26813-1527-7491-8e73-6d783b7b180f","kind":"organisation","code":"ZQBD351-0000001","nameEn":"Zqx Canary d35160bb LLC","nameAr":"\xd9\x83\xd9\x86\xd8\xa7\xd8\xb1\xd9\x8a d35160bb","organisationId":null,"organisationName":null,"organisationNameAr":null,"jobTitle":null,"email":"canaryd35160bb@zqx-b.example","phone":"+971 4'
+B create custom field 201 b'{"id":"01a26813-15ff-7cf8-9d52-57dcfa3ab63c","recordType":"contacts.contacts","key":"cfZqxSecretD35160bb","labelEn":"Zqx Secret d35160bb","labelAr":"\xd8\xb3\xd8\xb1 d35160bb","type":"text","required":false,"default":null,"decimals":0,"options":[],"lookupTarget":null,"sortOrder":0,"searchable":true,"isActive":t'
+B field key cfZqxSecretD35160bb id 01a26813-15ff-7cf8-9d52-57dcfa3ab63c
+B set custom value 200 b'{"id":"01a26813-1527-7491-8e73-6d783b7b180f","kind":"organisation","code":null,"nameEn":"Zqx Canary d35160bb LLC","nameAr":"\xd9\x83\xd9\x86\xd8\xa7\xd8\xb1\xd9\x8a d35160bb","organisationId":null,"organisationName":null,"organisa'
+B attach 201 b'{"id":"01a26813-168c-7883-823a-70c02666a3b7","name":"zqx-d35160bb.txt","contentType":"text/plain; charset=utf-8","sizeBytes":20,"sha256":"cc1477eb417f31578d71ef9df4278f8aa51b2f063efc918e983f3cda261e710c","previewable":true,"createdAt":"2026-12-12T02:26:51.1574139+00:00","createdBy":"01a26812-4565-7e'
+B attachment id 01a26813-168c-7883-823a-70c02666a3b7
+B import upload 201 b'{"id":"01a26813-16cc-700d-828b-3883e3fa3d95","recordType":"contacts.contacts","fileName":"impd35160bb.csv","format":"csv","status":"uploaded","rowCount":1,"columns":[{"index":0,"header":"Name","field":"name","source":"name","sample":["Zqx Imp d35160bb"]},{"index":1,"header":"Email","field":"email","'
+B saved view 400 b'{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-29731dc0ff3f15c32623dad216bd45dc-455cf407817bd37f-00","errors":{"columns":[{"c'
+
+=== Attacks as tenant A ===
+[ok] get B contact: GET /api/contacts/contacts/01a26813-1527-7491-8e73-6d783b7b180f -> 404 (170 bytes)
+[ok] put B contact: PUT /api/contacts/contacts/01a26813-1527-7491-8e73-6d783b7b180f -> 404 (170 bytes)
+[ok] archive B contact: POST /api/contacts/contacts/01a26813-1527-7491-8e73-6d783b7b180f/archive -> 404 (170 bytes)
+[ok] restore B contact: POST /api/contacts/contacts/01a26813-1527-7491-8e73-6d783b7b180f/restore -> 404 (170 bytes)
+[ok] list search Zqx Canary d35160bb LLC: GET /api/contacts/contacts?search=Zqx%20Canary%20d35160bb%20LLC -> 200 (62 bytes)
+[ok] list search canaryd35160bb@zqx-b.example: GET /api/contacts/contacts?search=canaryd35160bb%40zqx-b.example -> 200 (62 bytes)
+[ok] list search 177773545325755: GET /api/contacts/contacts?search=177773545325755 -> 200 (62 bytes)
+[ok] list search zqxtagd35160bb: GET /api/contacts/contacts?search=zqxtagd35160bb -> 200 (62 bytes)
+[ok] list search TLd35160bb: GET /api/contacts/contacts?search=TLd35160bb -> 200 (62 bytes)
+[ok] list search cfvalued35160bb: GET /api/contacts/contacts?search=cfvalued35160bb -> 200 (62 bytes)
+[ok] list search d35160bb: GET /api/contacts/contacts?search=d35160bb -> 200 (62 bytes)
+[ok] list filter tags: GET /api/contacts/contacts?filter=tags%20eq%20%27zqxtagd35160bb%27 -> 200 (63 bytes)
+[ok] list filter B custom field: GET /api/contacts/contacts?filter=cfZqxSecretD35160bb%20eq%20%27cfvalued35160bb%27 -> 400 (270 bytes)
+[ok] list filter B custom field (cf.): GET /api/contacts/contacts?filter=cf.cfZqxSecretD35160bb%20eq%20%27cfvalued35160bb%27 -> 400 (270 bytes)
+[ok] tags endpoint: GET /api/contacts/contacts/tags?search=zqxtag -> 200 (87 bytes)
+[ok] duplicates name: GET /api/contacts/contacts/duplicates?nameEn=Zqx%20Canary%20d35160bb%20LLC -> 200 (2 bytes)
+[ok] duplicates email: GET /api/contacts/contacts/duplicates?email=canaryd35160bb%40zqx-b.example -> 200 (2 bytes)
+[ok] duplicates trn: GET /api/contacts/contacts/duplicates?taxRegistrationNumber=177773545325755 -> 200 (2 bytes)
+[ok] duplicates phone: GET /api/contacts/contacts/duplicates?phone=%2B971%204%203954097 -> 200 (2 bytes)
+[ok] person in B org: POST /api/contacts/contacts -> 400 (290 bytes)
+[ok] card report json: GET /api/reports/run/contacts.contactCard?contact=01a26813-1527-7491-8e73-6d783b7b180f -> 404 (170 bytes)
+[ok] card report csv: GET /api/reports/run/contacts.contactCard?contact=01a26813-1527-7491-8e73-6d783b7b180f&format=csv -> 404 (170 bytes)
+[ok] list report csv search: GET /api/reports/lists/contacts.contacts?format=csv&search=Zqx%20Canary%20d35160bb%20LLC -> 200 (55 bytes)
+[ok] list report csv all cols: GET /api/reports/lists/contacts.contacts?format=csv&filter=isActive%20eq%20true&search=zqx -> 200 (55 bytes)
+[ok] audit record B: GET /api/audit/records/01a26813-1527-7491-8e73-6d783b7b180f -> 200 (65 bytes)
+[ok] audit log search: GET /api/audit/log?search=Zqx%20Canary%20d35160bb%20LLC -> 200 (62 bytes)
+[ok] attachments of B contact: GET /api/attachments/contacts.contacts/01a26813-1527-7491-8e73-6d783b7b180f/files -> 404 (170 bytes)
+[ok] attachments list search: GET /api/attachments/contacts.contacts/files?search=zqx-d35160bb.txt -> 200 (14 bytes)
+[ok] attach to B contact: POST /api/attachments/contacts.contacts/01a26813-1527-7491-8e73-6d783b7b180f/files -> 404 (170 bytes)
+[ok] download B file: GET /api/attachments/contacts.contacts/files/01a26813-168c-7883-823a-70c02666a3b7/content -> 404 (170 bytes)
+[ok] delete B file: DELETE /api/attachments/contacts.contacts/files/01a26813-168c-7883-823a-70c02666a3b7 -> 204 (0 bytes)
+[ok] get B custom field: GET /api/customfields/fields/01a26813-15ff-7cf8-9d52-57dcfa3ab63c -> 404 (170 bytes)
+[ok] put B custom field: PUT /api/customfields/fields/01a26813-15ff-7cf8-9d52-57dcfa3ab63c -> 404 (170 bytes)
+[ok] custom fields list: GET /api/customfields/fields?recordType=contacts.contacts -> 200 (1371 bytes)
+[ok] list definition: GET /api/lists/contacts.contacts/definition -> 200 (10534 bytes)
+[ok] get B import: GET /api/importexport/contacts.contacts/imports/01a26813-16cc-700d-828b-3883e3fa3d95 -> 404 (170 bytes)
+[ok] B import errors: GET /api/importexport/contacts.contacts/imports/01a26813-16cc-700d-828b-3883e3fa3d95/errors -> 404 (170 bytes)
+[ok] B import mapping: PUT /api/importexport/contacts.contacts/imports/01a26813-16cc-700d-828b-3883e3fa3d95/mapping -> 404 (170 bytes)
+[ok] run B import: POST /api/importexport/contacts.contacts/imports/01a26813-16cc-700d-828b-3883e3fa3d95/run -> 404 (170 bytes)
+[ok] delete B import: DELETE /api/importexport/contacts.contacts/imports/01a26813-16cc-700d-828b-3883e3fa3d95 -> 204 (0 bytes)
+[ok] imports list: GET /api/importexport/contacts.contacts/imports -> 200 (1048 bytes)
+[ok] views list: GET /api/lists/contacts.contacts/views -> 200 (431 bytes)
+[ok] list xlsx export search: GET /api/reports/lists/contacts.contacts?format=xlsx&search=Zqx%20Canary%20d35160bb%20LLC -> 200 (2340 bytes)
+[ok] list pdf export search: GET /api/reports/lists/contacts.contacts?format=pdf&search=Zqx%20Canary%20d35160bb%20LLC -> 200 (11460 bytes)
+[ok] duplicates by B code: GET /api/contacts/contacts/duplicates?code=ZQBD351-0000001 -> 200 (2 bytes)
+[LEAK] A create with B's code (uniqueness oracle): POST /api/contacts/contacts -> 201 (2476 bytes) markers ['d35160bb']
+[ok] list ids filter: GET /api/contacts/contacts?filter=id%20eq%20%2701a26813-1527-7491-8e73-6d783b7b180f%27 -> 400 (270 bytes)
+[ok] list organisation filter: GET /api/contacts/contacts?filter=organisationId%20eq%20%2701a26813-1527-7491-8e73-6d783b7b180f%27 -> 200 (63 bytes)
+[ok] get B contact with X-Tenant-Id: GET /api/contacts/contacts/01a26813-1527-7491-8e73-6d783b7b180f -> 404 (170 bytes)
+[ok] list with X-Tenant-Id: GET /api/contacts/contacts?search=zqx -> 200 (62 bytes)
+A import upload naming B org 201 {"id":"01a26813-1a18-7a88-96c4-83505aadcb87","recordType":"contacts.contacts","fileName":"a.csv","format":"csv","status":"uploaded","rowCount":2,"columns":[{"index":0,"header":"Name","field":"name","source":"name","sample":["A imp person d35160bb","A imp2 d35160bb"]},{"index":1,"header":"Kind","field":"kind","source":"name","sample":["person","person"]},{"index":2,"header":"Organisation","field":"
+
+=== r5 numbering attacks ===
+[ok] sequences list: GET /api/numbering/sequences?take=200 -> 200 (22103 bytes)
+[ok] sequences search B prefix: GET /api/numbering/sequences?search=ZQBD351- -> 200 (62 bytes)
+[ok] get B contact sequence: GET /api/numbering/sequences/01a26812-4a52-73fe-a150-73faf5637be4 -> 404 (170 bytes)
+[ok] put B contact sequence: PUT /api/numbering/sequences/01a26812-4a52-73fe-a150-73faf5637be4 -> 404 (170 bytes)
+[ok] sequences csv export: GET /api/reports/lists/numbering.sequences?format=csv -> 200 (3921 bytes)
+[LEAK] A create (auto reference): POST /api/contacts/contacts -> 201 (2374 bytes) markers ['d35160bb']
+A auto reference CT-000001
+[ok] A webhooks list: GET /api/integrations/webhooks -> 200 (812 bytes)
+[ok] A audit log contacts: GET /api/audit/log?search=ZQBD351- -> 200 (62 bytes)
+B canary reference None
+B sequence after A's attacks 200 b'{"id":"01a26812-4a52-73fe-a150-73faf5637be4","companyId":null,"companyCode":"","companyNameEn":"All companies","companyNameAr":"\xd9\x83\xd9\x84 \xd8\xa7\xd9\x84\xd8\xb4\xd8\xb1\xd9\x83\xd8\xa7\xd8\xaa","documentType":"contacts.contact","nameEn":"Contact","nameAr":"\xd8\xac\xd9\x87\xd8\xa9 \xd8\xa7\xd8\xaa\xd8\xb5\xd8\xa7\xd9\x84","prefix":"ZQBD351-","suffix":"","padding":7,"reset":"never","gapless"'
+
+=== Canary after attack (as B) ===
+B canary 200 Zqx Canary d35160bb LLC active True version 60447360 credit {'amount': '777123.4500000000', 'currency': 'AED', 'exchangeRate': '1.00000000', 'baseAmount': '777123.45', 'baseCurrency': 'AED'}
+B file still there 200 b'secret file d35160bb'
+B field 200 b'{"id":"01a26813-15ff-7cf8-9d52-57dcfa3ab63c","recordType":"contacts.contacts","key":"cfZqxSecretD35160bb","labelEn":"Zqx Secret d35160bb","labelAr":"\xd8\xb3\xd8\xb1 d35160bb","type":"text","required":false,"defa'
+
+LEAKS: [("A create with B's code (uniqueness oracle)", ['d35160bb']), ('A create (auto reference)', ['d35160bb'])]
+{"tag": "d35160bb", "cid": "01a26813-1527-7491-8e73-6d783b7b180f", "fid": "01a26813-15ff-7cf8-9d52-57dcfa3ab63c", "fkey": "cfZqxSecretD35160bb", "att_id": "01a26813-168c-7883-823a-70c02666a3b7", "imp_id": "01a26813-16cc-700d-828b-3883e3fa3d95", "view_id": null}

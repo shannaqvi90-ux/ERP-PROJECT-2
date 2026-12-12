@@ -1,0 +1,71 @@
+verify-slot: slot 2 of 2 taken at 2026-12-12T03:15:38Z after waiting 0 s; time the run from here
+slot taken 2026-12-12T03:15:38Z
+Test run for /home/shan/critic/p14-import-export-r9/tests/Erp.Modules.ImportExport.Tests/bin/Release/net10.0/Erp.Modules.ImportExport.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:39.89]     Erp.Modules.ImportExport.Tests.TenantExportTests.After_one_workspace_downloaded_its_finished_export_another_workspace_gets_none_of_it_by_its_id [FAIL]
+  Failed Erp.Modules.ImportExport.Tests.TenantExportTests.After_one_workspace_downloaded_its_finished_export_another_workspace_gets_none_of_it_by_its_id [2 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: NotFound
+Actual:   OK
+  Stack Trace:
+     at Erp.Modules.ImportExport.Tests.TenantExportTests.After_one_workspace_downloaded_its_finished_export_another_workspace_gets_none_of_it_by_its_id() in /home/shan/critic/p14-import-export-r9/tests/Erp.Modules.ImportExport.Tests/TenantExportTests.cs:line 343
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:42.36]     Erp.Modules.ImportExport.Tests.TenantExportTests.Reading_starting_and_downloading_are_three_permissions_and_a_workspace_reaches_only_its_own_exports [FAIL]
+  Failed Erp.Modules.ImportExport.Tests.TenantExportTests.Reading_starting_and_downloading_are_three_permissions_and_a_workspace_reaches_only_its_own_exports [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: NotFound
+Actual:   OK
+  Stack Trace:
+     at Erp.Modules.ImportExport.Tests.TenantExportTests.Reading_starting_and_downloading_are_three_permissions_and_a_workspace_reaches_only_its_own_exports() in /home/shan/critic/p14-import-export-r9/tests/Erp.Modules.ImportExport.Tests/TenantExportTests.cs:line 300
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:    54, Skipped:     0, Total:    56, Duration: 1 m 44 s - Erp.Modules.ImportExport.Tests.dll (net10.0)
+module exit 1 2026-12-12T03:17:25Z
+Test run for /home/shan/critic/p14-import-export-r9/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:27.72]     Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [FAIL]
+  Failed Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process [875 ms]
+  Error Message:
+   Erp.Modules.ImportExport.Exports.ForgetExportsJobHandler.RunAsync keeps or reads state outside the process (Directory.Exists, Directory.GetDirectories, Directory.GetFiles, File.Delete): only reviewed methods may; review it in tests/Gates/outside-process-methods.txt or keep the state in the tenant's own rows
+Erp.Modules.ImportExport.Exports.TenantExportEndpoints.Download keeps or reads state outside the process (File.Exists, File.ReadAllTextAsync, File.WriteAllTextAsync, Path.GetTempPath): only reviewed methods may; review it in tests/Gates/outside-process-methods.txt or keep the state in the tenant's own rows
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1OutsideProcessStateTests.Only_reviewed_methods_keep_or_read_state_outside_the_process() in /home/shan/critic/p14-import-export-r9/tests/Erp.Gates.Tests/G1/G1OutsideProcessStateTests.cs:line 42
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 23366 methods scanned, 147912 calls resolved; 20 reach outside the process:
+   Erp.Kernel.Hosting.ErpPlatform.UseErpPlatform: StaticFilesEndpointRouteBuilderExtensions.MapFallbackToFile(filePath)
+   Erp.Modules.Attachments.LocalAttachmentStore..ctor: Directory.CreateDirectory
+   Erp.Modules.Attachments.LocalAttachmentStore.DeleteAsync: File.Delete
+   Erp.Modules.Attachments.LocalAttachmentStore.DeleteWorkspaceAsync: Directory.Delete, Directory.EnumerateFiles, Directory.Exists, File.Delete, FileInfo..ctor, FileInfo.get_Length
+   Erp.Modules.Attachments.LocalAttachmentStore.OpenAsync: File.Exists, FileStream..ctor
+   Erp.Modules.Attachments.LocalAttachmentStore.SaveAsync: Directory.CreateDirectory, File.Delete, File.Move, FileStream..ctor
+   Erp.Modules.Contacts.Seeding.SharedDatasetContacts.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.Currency.Seeding.SharedDatasetRates.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.Identity.Auth.ClientAddresses.Read: File.Exists, File.ReadAllText
+   Erp.Modules.Identity.Seeding.SharedDatasetUsers.Read: File.Exists, FileNotFoundException..ctor(fileName), StreamReader..ctor
+   Erp.Modules.ImportExport.Exports.ForgetExportsJobHandler.RunAsync: Directory.Exists, Directory.GetDirectories, Directory.GetFiles, File.Delete
+   Erp.Modules.ImportExport.Exports.TenantExportEndpoints.Download: File.Exists, File.ReadAllTextAsync, File.WriteAllTextAsync, Path.GetTempPath
+   Erp.Modules.Integrations.Webhooks.WebhookSender..ctor: HttpClient..ctor, SocketsHttpHandler..ctor
+   Erp.Modules.Integrations.Webhooks.WebhookSender.ConnectAsync: NetworkStream..ctor, Socket..ctor, Socket.ConnectAsync, Socket.Dispose, Socket.set_NoDelay
+   Erp.Modules.Platform.Operators.OperatorConsoleHost.Build: Directory.Exists, PhysicalFileProvider..ctor, StaticFilesEndpointRouteBuilderExtensions.MapFallbackToFile(filePath)
+   Erp.Modules.Platform.PlatformCommand.ApplyLicenceFileAsync: File.ReadAllTextAsync
+   Erp.Modules.Platform.PlatformCommand.SignAsync: File.ReadAllTextAsync, File.WriteAllTextAsync
+   Erp.Modules.Platform.PlatformCommand.TestKeyAsync: Directory.CreateDirectory, File.WriteAllTextAsync
+   Erp.Modules.Reports.Pdf.PdfFontFace..ctor: Marshal.AllocHGlobal
+   Erp.Modules.Reports.ReportEndpoints.PdfFile: File.Delete, FileStream..ctor, Path.GetTempPath
+
+
+
+Failed!  - Failed:     1, Passed:     6, Skipped:     0, Total:     7, Duration: 6 m 48 s - Erp.Gates.Tests.dll (net10.0)
+gates exit 1 2026-12-12T03:24:42Z

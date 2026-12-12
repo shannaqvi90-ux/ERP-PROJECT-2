@@ -10,7 +10,7 @@ test.describe("sign in to an empty workspace", () => {
     await expect(page.getByRole("heading", { name: `Welcome, ${personName("admin")}` })).toBeVisible();
     console.log(`sign-in to workspace: ${Date.now() - started} ms`);
     const nav = page.getByRole("navigation", { name: "Main navigation" });
-    await expect(nav.getByRole("link")).toHaveText(["Contacts", "Team notes", "Reports", "Waiting for my approval", "Approval requests", "Demo purchase requests", "Users", "Roles", "Company access", "Companies", "Branches", "Currencies", "Exchange rates", "Document numbering", "Approval rules", "Stand-ins", "Custom fields", "Background jobs", "Job schedules", "Sent e-mail", "Workspace", "Full export", "Plan and modules", "Audit log", "My account", "Notifications", "Notification settings"]);
+    await expect(nav.getByRole("link")).toHaveText(["Contacts", "Team notes", "Reports", "Waiting for my approval", "Approval requests", "Demo purchase requests", "Users", "Roles", "Company access", "Companies", "Branches", "Currencies", "Exchange rates", "Document numbering", "Approval rules", "Stand-ins", "Custom fields", "Background jobs", "Job schedules", "Sent e-mail", "Workspace", "Full export", "Plan and modules", "Audit log", "API tokens", "Webhooks", "Webhook deliveries", "API reference", "My account", "Notifications", "Notification settings"]);
     await expect(page.locator(".workspace-name")).toHaveText("Al Noor Trading LLC");
   });
 
@@ -24,7 +24,7 @@ test.describe("sign in to an empty workspace", () => {
     await signIn(page, users.adminArabic);
     await expect(page.getByRole("heading", { name: `مرحبًا، ${personName("adminArabic", "ar")}` })).toBeVisible();
     await expect(page.locator(".workspace-name")).toHaveText("شركة النور للتجارة ذ.م.م");
-    await expect(page.getByRole("navigation").getByRole("link")).toHaveText(["جهات الاتصال", "ملاحظات الفريق", "التقارير", "بانتظار موافقتي", "طلبات الموافقة", "طلبات شراء تجريبية", "المستخدمون", "الأدوار", "الوصول إلى الشركات", "الشركات", "الفروع", "العملات", "أسعار الصرف", "ترقيم المستندات", "قواعد الموافقة", "البدلاء", "الحقول المخصصة", "المهام الخلفية", "جداول المهام", "البريد المرسل", "مساحة العمل", "التصدير الكامل", "الخطة والوحدات", "سجل التدقيق", "حسابي", "الإشعارات", "إعدادات الإشعارات"]);
+    await expect(page.getByRole("navigation").getByRole("link")).toHaveText(["جهات الاتصال", "ملاحظات الفريق", "التقارير", "بانتظار موافقتي", "طلبات الموافقة", "طلبات شراء تجريبية", "المستخدمون", "الأدوار", "الوصول إلى الشركات", "الشركات", "الفروع", "العملات", "أسعار الصرف", "ترقيم المستندات", "قواعد الموافقة", "البدلاء", "الحقول المخصصة", "المهام الخلفية", "جداول المهام", "البريد المرسل", "مساحة العمل", "التصدير الكامل", "الخطة والوحدات", "سجل التدقيق", "رموز الواجهة البرمجية", "خطافات الويب", "عمليات تسليم خطافات الويب", "مرجع الواجهة البرمجية", "حسابي", "الإشعارات", "إعدادات الإشعارات"]);
     const topbar = await page.locator(".topbar").boundingBox();
     const brand = await page.locator(".brand").boundingBox();
     expect(brand!.x).toBeGreaterThan(topbar!.width / 2); // mirrored: the brand sits on the right

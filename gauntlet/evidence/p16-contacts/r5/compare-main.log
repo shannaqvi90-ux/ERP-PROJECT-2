@@ -1,0 +1,56 @@
+reference rig: at least 100,000 rows in each of 7 main lists (checked live)
+warning: job_runs (ir.cron.progress) falls below 100,000 rows about 2026-12-11T13:55:54.000Z (Odoo vacuums them after 7 days).
+top the rig up, from the repository root:
+    tools/odoo-reference/up.sh                      (the shared rig on port 8069: idempotent, adds only what is missing, restarts nothing;
+                                                     the lead or the owner runs it there, needs-human #13: never stop, recreate or reset the shared rig)
+    ODOO_REF_PROJECT=<yours>-odoo ODOO_REF_PORT=<port> tools/odoo-reference/up.sh   (a private rig, for a builder or critic; then COMPARE_ODOO_URL=http://localhost:<port>)
+    tools/odoo-reference/up.sh --status             (what is running and the recorded volume; changes nothing)
+Odoo deletes job-run rows (ir.cron.progress) a week after they were made, so a rig falls short a week after its last top-up; see tools/odoo-reference/README.md ("Keeping the rig at the bar").
+find-record              odoo  verified  steps 5  keys 30  machine 1.384s  human 17.91s  human+wait 18.874s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023226-cbd5.json
+find-record              odoo  verified  steps 5  keys 30  machine 1.296s  human 17.91s  human+wait 18.794s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023313-934f.json
+find-record              odoo  verified  steps 5  keys 30  machine 1.655s  human 17.91s  human+wait 18.992s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023401-ac51.json
+find-record              ours  verified  steps 3  keys 14  machine 0.753s  human 5.67s  human+wait 6.081s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023450-7ead.json
+find-record              ours  verified  steps 3  keys 14  machine 0.754s  human 5.67s  human+wait 6.085s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023547-a0ca.json
+find-record              ours  verified  steps 3  keys 14  machine 0.948s  human 5.67s  human+wait 6.125s  -> ../../evidence-staging/p16-contacts/r5/compare/results/find-record-20261212T023647-7677.json
+find-record              verdict win (ours judged on its whole path 'palette-shortest')
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 6.21s  human 53.48s  human+wait 54.774s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T023759-1356.json
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 6.282s  human 53.48s  human+wait 54.929s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T023833-aa5f.json
+custom-field-filter      odoo  verified  steps 17  keys 61  machine 6.44s  human 53.48s  human+wait 55.172s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T023909-9e93.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 1.728s  human 28.92s  human+wait 29.531s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T023945-2563.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 3.277s  human 28.92s  human+wait 29.7s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T024002-0b64.json
+custom-field-filter      ours  verified  steps 11  keys 39  machine 2.877s  human 28.92s  human+wait 29.623s  -> ../../evidence-staging/p16-contacts/r5/compare/results/custom-field-filter-20261212T024026-e63e.json
+custom-field-filter      verdict win
+import-5000              ours  verified  steps 5  keys 0  machine 6.995s  human 12.1s  human+wait 17.706s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024050-52c4.json
+import-5000              ours  verified  steps 5  keys 0  machine 6.692s  human 12.1s  human+wait 17.304s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024111-67d7.json
+import-5000              ours  verified  steps 5  keys 0  machine 7.147s  human 12.1s  human+wait 17.745s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024132-db9d.json
+import-5000              odoo  verified  steps 7  keys 0  machine 21.65s  human 17.4s  human+wait 37.037s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024153-fc09.json
+import-5000              odoo  verified  steps 7  keys 0  machine 17.312s  human 17.4s  human+wait 32.968s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024338-c538.json
+import-5000              odoo  verified  steps 7  keys 0  machine 16.905s  human 17.4s  human+wait 32.526s  -> ../../evidence-staging/p16-contacts/r5/compare/results/import-5000-20261212T024519-90c4.json
+import-5000              verdict win
+import-5000              left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+create-contact           odoo  verified  steps 9  keys 67  machine 2.584s  human 36.53s  human+wait 37.46s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T024659-732e.json
+create-contact           odoo  verified  steps 9  keys 67  machine 2.216s  human 36.53s  human+wait 38.006s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T024759-db58.json
+create-contact           odoo  verified  steps 9  keys 67  machine 1.439s  human 36.53s  human+wait 37.223s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T024853-7e18.json
+create-contact           ours  verified  steps 8  keys 70  machine 1.296s  human 32.25s  human+wait 32.485s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T024944-865d.json
+create-contact           ours  verified  steps 8  keys 70  machine 1.227s  human 32.25s  human+wait 32.454s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T025001-0a07.json
+create-contact           ours  verified  steps 8  keys 70  machine 1.298s  human 32.25s  human+wait 32.507s  -> ../../evidence-staging/p16-contacts/r5/compare/results/create-contact-20261212T025019-a91a.json
+create-contact           verdict loss (ours judged on its whole path 'keyboard')
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.496s  human 7.95s  human+wait 8.18s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025035-4781.json
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.467s  human 7.95s  human+wait 8.138s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025057-c830.json
+archive-contact          odoo  verified  steps 3  keys 0  machine 0.409s  human 7.95s  human+wait 8.076s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025119-4e45.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.121s  human 2.65s  human+wait 2.708s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025141-71bb.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.114s  human 2.65s  human+wait 2.708s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025147-8209.json
+archive-contact          ours  verified  steps 1  keys 0  machine 0.125s  human 2.65s  human+wait 2.71s  -> ../../evidence-staging/p16-contacts/r5/compare/results/archive-contact-20261212T025153-31ff.json
+archive-contact          verdict win
+archive-contact          left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+restore-contact          ours  verified  steps 1  keys 0  machine 0.118s  human 2.65s  human+wait 2.703s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025159-f167.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.106s  human 2.65s  human+wait 2.704s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025203-1c2d.json
+restore-contact          ours  verified  steps 1  keys 0  machine 0.113s  human 2.65s  human+wait 2.703s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025208-b555.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.16s  human 5.3s  human+wait 5.319s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025214-4235.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.185s  human 5.3s  human+wait 5.319s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025235-dafc.json
+restore-contact          odoo  verified  steps 2  keys 0  machine 0.183s  human 5.3s  human+wait 5.319s  -> ../../evidence-staging/p16-contacts/r5/compare/results/restore-contact-20261212T025257-2221.json
+restore-contact          verdict win
+restore-contact          left out: keystrokes (both products exactly 0 on a count metric; neither a tie nor a win, owner decision 2026-10-08, needs-human #11)
+blind review page: ../../../../evidence-staging/p16-contacts/r5/compare/blind/review.html
+output: ../../../../evidence-staging/p16-contacts/r5/compare
+exit 0

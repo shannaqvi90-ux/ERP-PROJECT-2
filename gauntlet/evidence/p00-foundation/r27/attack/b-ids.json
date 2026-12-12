@@ -1,0 +1,74 @@
+{
+ "tenant": "0190a000-0000-7000-8000-000000000002",
+ "company": "018f6605-b084-719e-9dbd-6a75f5fb5b25",
+ "branch": "018f6605-b085-738d-9589-e749bf166e3a",
+ "role": "01a267d8-ecd7-7b0e-afab-d3c2c38bf686",
+ "user": "01a267e0-8a53-7344-afb1-84f2be135205",
+ "canary": "ZQXCANARYBMXJQOIIE",
+ "views": {
+  "tenancy.companies": {
+   "v": "01a267e0-8a9d-7818-a32d-143634cbd66b",
+   "s": "01a267e0-8aa6-73f5-ae39-100c7659b694"
+  },
+  "tenancy.branches": {
+   "v": "01a267e0-8ab0-7b0f-943c-9e6ac88f6f73",
+   "s": "01a267e0-8ab7-7dbf-bf84-96ce4b3c0e39"
+  },
+  "tenancy.access": {
+   "v": "01a267e0-8ac1-7dcd-8583-b41e4de6c742",
+   "s": "01a267e0-8ac9-7f2b-aae0-86b63df8853b"
+  },
+  "identity.users": {
+   "v": "01a267e0-8ad3-78ad-b7ed-c57e7ca103cf",
+   "s": "01a267e0-8ada-7ecf-9b32-2f9cfee2017b"
+  },
+  "identity.roles": {
+   "v": "01a267e0-8ae3-78e8-88a4-44984e11caf1",
+   "s": "01a267e0-8aeb-7a8b-ae63-6bd55f7dc760"
+  },
+  "numbering.sequences": {
+   "v": "01a267e0-8af3-7f14-af9a-b03c47d02218",
+   "s": "01a267e0-8af9-7a86-b5f0-fb7cbef1e700"
+  },
+  "currency.currencies": {
+   "v": "01a267e0-8b03-7fa7-a5a5-7418912c8812",
+   "s": "01a267e0-8b0a-7819-b9c0-85410eb970c7"
+  },
+  "currency.rates": {
+   "v": "01a267e0-8b15-73b7-9434-59393494c099",
+   "s": "01a267e0-8b1c-7474-9626-bdbdbe549fc7"
+  },
+  "jobs.jobs": {
+   "v": "01a267e0-8b27-7687-b969-db490ec3b9c2",
+   "s": "01a267e0-8b2e-7ea8-aba6-f5e4c547eec5"
+  },
+  "jobs.schedules": {
+   "v": "01a267e0-8b38-726a-94a5-c324ec18c06a",
+   "s": "01a267e0-8b40-7243-9cb4-ac28d915e7bf"
+  },
+  "contacts.contacts": {
+   "v": "01a267e0-8b4b-79d3-a7fe-c1afdd255cf2",
+   "s": "01a267e0-8b54-7818-bc04-a49b84d42b30"
+  },
+  "customfields.fields": {
+   "v": "01a267e0-8b5f-7418-ab7f-2a48751e1014",
+   "s": "01a267e0-8b66-7aaa-a14b-f7179fa5a21a"
+  },
+  "integrations.tokens": {
+   "v": "01a267e0-8b71-7464-8271-ed1c4ed7fbe7",
+   "s": "01a267e0-8b79-7fa1-a8b7-6ca323d68b97"
+  },
+  "integrations.webhooks": {
+   "v": "01a267e0-8b83-7869-aa27-9873639c68c6",
+   "s": "01a267e0-8b8a-7760-90b7-c36288023179"
+  },
+  "integrations.deliveries": {
+   "v": "01a267e0-8b95-7292-9fb0-b29cd786919a",
+   "s": "01a267e0-8b9d-7da6-8930-3cd180c166ac"
+  },
+  "audit.log": {
+   "v": "01a267e0-8ba8-7321-89d6-621ad3918102",
+   "s": "01a267e0-8baf-7d25-86dc-0edd4a900375"
+  }
+ }
+}

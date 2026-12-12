@@ -1,0 +1,67 @@
+Test run for /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/bin/Debug/net10.0/Erp.Modules.Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.15]   Discovering: Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.30]   Discovered:  Erp.Modules.Platform.Tests
+[xUnit.net 00:00:00.43]   Starting:    Erp.Modules.Platform.Tests
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_kind_of_job_of_a_module_that_is_off_is_not_offered_and_cannot_be_started [1 s]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.Turning_a_module_on_and_off_for_one_workspace_never_changes_the_other_and_never_deletes_data [221 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.The_workspace_sees_its_modules_and_its_plan_and_a_switch_is_in_the_audit_trail [184 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_workspace_that_has_the_module_uses_it [80 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.The_session_names_the_modules_the_workspace_has_off_so_their_screens_answer_as_unknown_pages [146 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_module_that_is_off_answers_like_a_route_that_does_not_exist_and_leaves_no_trace_in_the_session [87 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.A_role_cannot_grant_the_permissions_of_a_module_that_is_off_and_the_list_of_permissions_leaves_them_out [162 ms]
+  Passed Erp.Modules.Platform.Tests.ModuleSwitchTests.The_operator_is_refused_with_a_reason_in_both_languages_for_a_core_or_unknown_module [7 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.The_switch_refuses_a_module_whose_needs_are_off_and_turning_off_one_another_needs_naming_both_in_each_language [2 s]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.A_wrong_password_and_an_unknown_address_get_the_same_refusal_and_five_in_a_row_pause_the_account [216 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.The_console_lists_every_workspace_with_plan_modules_use_and_state_and_changes_only_the_one_named [176 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.The_workspaces_application_maps_no_operator_route [161 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.Concurrent_creations_at_the_limit_add_exactly_as_many_users_as_the_plan_has_room_for [261 ms]
+[xUnit.net 00:00:19.45]     Erp.Modules.Platform.Tests.OperatorConsoleTests.An_operator_who_may_only_look_is_refused_every_change_and_nothing_changes [FAIL]
+[xUnit.net 00:00:19.46]       POST /api/operator/workspaces/alnoor-x/export: Conflict
+[xUnit.net 00:00:19.46]       Stack Trace:
+[xUnit.net 00:00:19.46]         /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs(158,0): at Erp.Modules.Platform.Tests.OperatorConsoleTests.An_operator_who_may_only_look_is_refused_every_change_and_nothing_changes()
+[xUnit.net 00:00:19.46]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:20.44]     Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed [FAIL]
+[xUnit.net 00:00:20.44]       Assert.NotEqual() Failure: Values are equal
+[xUnit.net 00:00:20.44]       Expected: Not 0
+[xUnit.net 00:00:20.44]       Actual:       0
+[xUnit.net 00:00:20.44]       Stack Trace:
+[xUnit.net 00:00:20.44]         /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs(321,0): at Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed()
+[xUnit.net 00:00:20.44]         /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs(337,0): at Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed()
+[xUnit.net 00:00:20.44]         --- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.Closing_stops_the_workspace_offers_its_full_export_to_the_operator_and_reactivating_brings_it_back [683 ms]
+  Failed Erp.Modules.Platform.Tests.OperatorConsoleTests.An_operator_who_may_only_look_is_refused_every_change_and_nothing_changes [157 ms]
+  Error Message:
+   POST /api/operator/workspaces/alnoor-x/export: Conflict
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.OperatorConsoleTests.An_operator_who_may_only_look_is_refused_every_change_and_nothing_changes() in /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs:line 158
+--- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.A_closed_workspace_is_deleted_everywhere_only_after_its_retention_period_leaving_a_record_without_its_data [370 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.Every_console_route_needs_an_operator_session_and_a_workspace_session_opens_none [212 ms]
+  Passed Erp.Modules.Platform.Tests.OperatorConsoleTests.An_operator_creates_a_workspace_on_a_plan_and_a_taken_code_is_refused_on_its_field [349 ms]
+  Failed Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed [56 ms]
+  Error Message:
+   Assert.NotEqual() Failure: Values are equal
+Expected: Not 0
+Actual:       0
+  Stack Trace:
+     at Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed() in /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs:line 321
+   at Erp.Modules.Platform.Tests.OperatorConsoleTests.The_older_tenant_activate_does_not_reopen_a_workspace_the_platform_closed() in /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Modules.Platform.Tests/OperatorConsoleTests.cs:line 337
+--- End of stack trace from previous location ---
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_genuine_licence_sets_the_plan_the_modules_and_the_limits_and_every_other_licence_is_refused [123 ms]
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_plan_with_no_room_for_files_refuses_an_upload_and_stores_nothing [146 ms]
+[xUnit.net 00:00:21.62]   Finished:    Erp.Modules.Platform.Tests (ID = 'ebd775b5484cd73b6f081dc6648fc966f30824fee7c3f339c80fb191ec6fe4fb')
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_plan_at_its_limit_of_active_users_refuses_one_more_with_a_message_in_the_callers_language_and_writes_nothing [243 ms]
+  Passed Erp.Modules.Platform.Tests.PlanTests.Suspending_or_closing_a_workspace_stops_its_sign_ins_and_a_closed_one_can_be_reactivated_during_retention [324 ms]
+  Passed Erp.Modules.Platform.Tests.PlanTests.An_expired_licence_leaves_the_data_readable_and_stops_new_writes_once_its_grace_period_has_passed [201 ms]
+  Passed Erp.Modules.Platform.Tests.PlanTests.A_plan_cannot_be_set_below_what_the_workspace_already_uses [8 ms]
+
+Test Run Failed.
+Total tests: 25
+     Passed: 23
+     Failed: 2
+ Total time: 21.9664 Seconds

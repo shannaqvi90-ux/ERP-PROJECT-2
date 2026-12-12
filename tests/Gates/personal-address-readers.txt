@@ -1,0 +1,11 @@
+# Permissions that may be answered other people's e-mail addresses (gate backlog row 31, critic p07
+# round 10, plant P11: /api/audit/actors gave every person's address to a caller holding
+# audit.log.read without identity.users.read, and every G2 test passed). The G2 gate
+# tests/Erp.Gates.Tests/G2/G2PersonalAddressTests.cs signs in as a user holding exactly one permission
+# of the catalogue at a time and reads every GET endpoint that permission opens; an answer that holds
+# the address of any account other than the caller's fails the gate unless the permission is listed
+# here. Listing a permission is a statement that whoever holds it may see the people of the workspace
+# with their addresses.
+# Format: <permission>  # reason
+identity.users.read  # The people list and a person's record show their sign-in address: reading people is what this permission grants.
+tenancy.access.read  # Company access lists each grant with the person it is for, by name and sign-in address (p02-tenancy's screen). Reviewed so the gate can start judging every other permission now; routed to p02-tenancy to decide whether the address should need identity.users.read as the audit log's people picker does (p07, critic p07 round 10).

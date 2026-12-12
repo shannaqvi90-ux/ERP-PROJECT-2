@@ -1,0 +1,88 @@
+{
+  "shots": {
+    "c94a86baaf21995d.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034122-a0c3"
+    },
+    "7dc30f14f974bda4.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034122-a0c3"
+    },
+    "a5cd5db8fb89cc77.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034125-1a8d"
+    },
+    "1e069eb8cec19e04.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034125-1a8d"
+    },
+    "390892f18ff176ff.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034129-0434"
+    },
+    "7ac0ca4dd559ac8c.jpg": {
+      "product": "odoo",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034129-0434"
+    },
+    "c626ce8099806616.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034132-a496"
+    },
+    "84b87186790bcd27.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034132-a496"
+    },
+    "326980dc3e996963.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034135-74ab"
+    },
+    "72ecfbc1119c940d.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034135-74ab"
+    },
+    "0558cc1d42852875.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "start",
+      "run_id": "api-update-user-20261212T034138-2c20"
+    },
+    "32e716f919a9d489.jpg": {
+      "product": "ours",
+      "task": "api-update-user",
+      "moment": "done",
+      "run_id": "api-update-user-20261212T034138-2c20"
+    }
+  },
+  "run_order": {
+    "api-update-user": [
+      "odoo",
+      "ours"
+    ]
+  },
+  "letters": {
+    "api-update-user": {
+      "ours": "A",
+      "odoo": "B"
+    }
+  }
+}

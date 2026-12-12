@@ -1,0 +1,5 @@
+admin@gulfsteel.example                  rows=0  inferred: ELSEWHERE    truth: a real B account   CORRECT
+viewer@gulfsteel.example                 rows=0  inferred: ELSEWHERE    truth: a real B account   CORRECT
+ghost1.mxjqll09@gulfsteel.example        rows=1  inferred: nowhere else truth: exists nowhere else CORRECT
+ghost2.mxjqll09@anywhere.example         rows=1  inferred: nowhere else truth: exists nowhere else CORRECT
+cleaned leftover A shadow users: 3

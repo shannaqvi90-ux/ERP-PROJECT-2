@@ -62,6 +62,14 @@ public static class ApiEndpointConventions
         builder.WithMetadata(new AnotherPersonsRecordAttribute());
 }
 
+/// <summary>An example for each item of a list property (for example one event key in a list of event keys), so the documented
+/// example request holds a valid item.</summary>
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+public sealed class ApiItemExampleAttribute(string value) : Attribute
+{
+    public string Value { get; } = value;
+}
+
 /// <summary>Marks the property that carries a record's tenant-defined custom field values as
 /// properties named by the field's key (a JSON extension-data property): the API document describes
 /// what such a property holds, though the keys are per tenant and so not in the document (p15 reads
@@ -95,6 +103,8 @@ internal static class OpenApiSetup
                 // generated once per process (OpenApiDocumentCache).
                 document.Servers?.Clear();
                 document.Components ??= new OpenApiComponents();
+                document.Components.Schemas ??= new Dictionary<string, IOpenApiSchema>();
+                document.Components.Schemas[ApiDocumentation.ProblemSchema] = ApiDocumentation.ProblemDocument();
                 document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
                 document.Components.SecuritySchemes["session"] = new OpenApiSecurityScheme
                 {
@@ -107,7 +117,7 @@ internal static class OpenApiSetup
                 {
                     Type = SecuritySchemeType.Http,
                     Scheme = "bearer",
-                    Description = "Session token returned by POST /api/auth/sign-in with issueToken: true.",
+                    Description = "A session token (POST /api/auth/sign-in with issueToken: true) or an API token made under Integrations > API tokens. An API token holds only the permissions it was made with.",
                 };
                 return Task.CompletedTask;
             });
@@ -137,6 +147,11 @@ internal static class OpenApiSetup
                     {
                         schema.Extensions["x-erp-record-kind-field"] = new JsonNodeExtension(JsonValue.Create(reference.KindProperty!));
                     }
+                }
+                if (context.JsonPropertyInfo?.AttributeProvider?.GetCustomAttributes(typeof(ApiItemExampleAttribute), true)
+                        .OfType<ApiItemExampleAttribute>().FirstOrDefault() is { } itemExample && schema.Items is OpenApiSchema items)
+                {
+                    items.Examples = [JsonValue.Create(itemExample.Value)];
                 }
                 if (context.JsonPropertyInfo is null && type.GetCustomAttributes(typeof(CustomFieldValuesAttribute), true).Length > 0)
                 {
@@ -198,6 +213,15 @@ internal static class OpenApiSetup
                 {
                     operation.Extensions["x-erp-anonymous"] = new JsonNodeExtension(JsonValue.Create(anonymous.Reason));
                 }
+                ApiDocumentation.Describe(operation, context, permission?.Permission, anonymous?.Reason);
+                return Task.CompletedTask;
+            });
+
+            // After every operation and schema is built: an example request and response body for each
+            // operation, made from the schemas (ApiExample values first), so a client sees a valid call.
+            options.AddDocumentTransformer((document, _, _) =>
+            {
+                ApiDocumentation.AddExamples(document);
                 return Task.CompletedTask;
             });
         });

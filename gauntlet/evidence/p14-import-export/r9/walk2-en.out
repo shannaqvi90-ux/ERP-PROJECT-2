@@ -1,0 +1,9 @@
+tag criten357533
+memory: first combobox value = Name; text: as before
+focused: import-run
+checkbox reached: true
+run reached: true
+result: Import contacts import-en.csv · 4 rows Imported 2 rows. 2 rows were left out because of problems. Imported 2 rows. 2 rows were left out because of problems. Download the error file The first problems found (2 rows have problems) Row Field Problem 3 Name Enter the name in English or in Arabic. 3 E-mail Enter a valid e-mail address. 4 Credit limit Enter an amount of at least 0, with a dot for decimals. 4 Credit review date Enter a date as yyyy-mm-dd or dd/mm/yyyy. 4 Preferred partner Enter yes or no (true or false, 1 or 0). Close
+xlsx mapping: Name critx43406 Xlsx One LLC · critx43406 Xlsx Two LLC  | Email x1@critx43406.example · x2@critx43406.example  | Credit limit 12500.75 · 3000  | Credit limit currency EUR · AED  | Credit limit exchange rate 4.1 · 1  | Customer segment Key account · Government  | Credit review date 2027-05-01 · 2027-06-30 
+xlsx run reached: true
+xlsx result: Import contacts import.xlsx · 2 rows Imported 2 rows. Imported 2 rows. Close

@@ -1,0 +1,18 @@
+import { signIn, client } from '/home/shan/critic/p15-api-docs-r4/attack-lib.mjs';
+import fs from 'fs';
+const out = []; const log = (...a) => { const s = a.join(' '); out.push(s); console.log(s); };
+const A = client(await signIn('admin@alnoor.example'));
+const tag = Date.now().toString(36);
+const role = await A('POST', '/api/identity/roles', { nameEn: 'Critic hooks only ' + tag, nameAr: 'ناقد ' + tag, permissions: ['integrations.webhooks.read', 'integrations.webhooks.create'] });
+log('role', role.status, JSON.stringify(role.body).slice(0, 200));
+const em = `critic.hooks.${tag}@alnoor.example`;
+const u = await A('POST', '/api/identity/users', { email: em, displayName: 'Critic Hooks', language: 'en', password: 'Critic-Pass-2026x', roleIds: [role.body.id] });
+log('user', u.status);
+const H = client(await signIn(em, 'Critic-Pass-2026x'));
+const r1 = await H('POST', '/api/integrations/webhooks', { webhookName: 'hk ' + tag, url: 'https://example.com/hk', events: ['contacts.contact.created'], isActive: false });
+log('hooks-only user subscribes to contact events ->', r1.status, r1.body.code ?? '');
+const r2 = await H('POST', '/api/integrations/webhooks', { webhookName: 'hk2 ' + tag, url: 'https://example.com/hk', events: ['integrations.webhook.ping'], isActive: false });
+log('hooks-only user subscribes to ping only ->', r2.status);
+if (r2.status === 201) log('cleanup', (await A('DELETE', `/api/integrations/webhooks/${r2.body.id}`)).status);
+log('cleanup user', (await A('DELETE', `/api/identity/users/${u.body.id}`)).status, 'role', (await A('DELETE', `/api/identity/roles/${role.body.id}`)).status);
+fs.writeFileSync('/home/shan/evidence-staging/p15-api-docs/r4/api/event-permission-real-product.txt', out.join('\n') + '\n');

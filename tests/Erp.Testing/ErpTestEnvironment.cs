@@ -351,6 +351,9 @@ public sealed class ErpTestEnvironment : IAsyncDisposable
         {
             await Server.DropAsync(DatabaseName);
         }
+        // The process's work so far, for the verify's efficiency lines (round 29); written again when
+        // the process ends.
+        VerifyWork.Flush();
     }
 }
 

@@ -12,7 +12,12 @@ stage="${1:?stage}"
 out=/out
 mkdir -p "$out" /work
 
-step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
+# Each step's title on the console, and with the second of the stage it began at in steps-<stage>.txt
+# (round 28: where a stage's time goes, for the next layout).
+step() {
+  printf '\n\033[1m== %s\033[0m\n' "$*"
+  echo "$SECONDS $*" >>"$out/steps-$stage.txt" 2>/dev/null || true
+}
 
 # CPU seconds this stage's container used (cgroup v1 cpuacct, or v2 cpu.stat), written when the
 # stage ends, pass or fail. The ratchet's maximum verify.cpuSeconds is judged on their sum, which
@@ -72,42 +77,78 @@ case "$stage" in
     step "Web: waiting for the .NET build and the image build to end before the timed tests"
     wait_for_builds
     npx vitest run --reporter=default --reporter=json --outputFile="$out/vitest.json"
-    # G1 in the browser: the client isolation gate must catch every planted client-side leak.
-    node scripts/plant-self-test.mjs
-    # G2 on screen: the identity screens' permission gate must catch every planted action offered
-    # without its permission.
-    node scripts/identity-plant-self-test.mjs
-    # G2 on screen: the same for the tenancy screens (companies, branches, access, workspace).
-    node scripts/tenancy-plant-self-test.mjs
-    # G2 on screen: the same for the contacts screen (New contact, New person, the form, Archive and Restore).
-    node scripts/contacts-plant-self-test.mjs
-    # G2 on screen, by keyboard: the record form kernel's and the screens' key sweeps must catch every
-    # planted key or keyboard-reached control that writes, or offers an action, without its permission.
-    node scripts/forms-plant-self-test.mjs
-    # G2 in the command palette: the palette's gate must catch every planted action offered to a
-    # user who may not run it (module actions and the screen's own commands).
-    node scripts/palette-plant-self-test.mjs
-    npm run --silent build
+    step "Comparison harness (gauntlet/compare): install"
+    (cd /work/gauntlet/compare && npm_install)
 
-    step "Verify machinery (build/): stopping a verify ends every stage process; the quiet judgement"
-    cd /work
-    node --test --test-concurrency=1 \
-        --test-reporter=spec --test-reporter-destination=stdout \
-        --test-reporter=junit --test-reporter-destination="$out/build-junit.xml" \
-        build/*.test.mjs
+    # Round 28 (owner decision #83): the rest of the stage in three tracks side by side, each one after
+    # another inside, each with its own log, printed whole when all three are over. They were one after
+    # another (the stage took 5,067 to 5,221 s in p00 r27's alone runs, longer than the dotnet stage the
+    # round shortens). Every track works in its own folder or scratch copies: the web plant self-tests
+    # and the instrument mutations copy what they change, the harness's unit tests run in its folder.
+    # ERP_VERIFY_WEB_TRACKS=1 runs them one after another as before.
+    web_track_plants() {
+      cd /work/web
+      # G1 in the browser: the client isolation gate must catch every planted client-side leak.
+      node scripts/plant-self-test.mjs
+      # G2 on screen: the identity screens' permission gate must catch every planted action offered
+      # without its permission.
+      node scripts/identity-plant-self-test.mjs
+      # G2 on screen: the same for the tenancy screens (companies, branches, access, workspace).
+      node scripts/tenancy-plant-self-test.mjs
+      # G2 on screen: the same for the contacts screen (New contact, New person, the form, Archive and Restore).
+      node scripts/contacts-plant-self-test.mjs
+      # G2 on screen, by keyboard: the record form kernel's and the screens' key sweeps must catch every
+      # planted key or keyboard-reached control that writes, or offers an action, without its permission.
+      node scripts/forms-plant-self-test.mjs
+      # G2 in the command palette: the palette's gate must catch every planted action offered to a
+      # user who may not run it (module actions and the screen's own commands).
+      node scripts/palette-plant-self-test.mjs
+      npm run --silent build
 
-    step "Comparison harness (gauntlet/compare): install and unit tests"
-    cd /work/gauntlet/compare
-    npm_install
-    # live-odoo.test.mjs needs the Odoo reference rig; critics run it with `npm run test:live`.
-    node --test --test-concurrency=1 \
-        --test-reporter=spec --test-reporter-destination=stdout \
-        --test-reporter=junit --test-reporter-destination="$out/compare-junit.xml" \
-        $(ls test/*.test.mjs | grep -v live-odoo)
-    # Instrument integrity: every planted fault in the measuring instrument (scripts/mutations.mjs,
-    # one defence removed or weakened at a time, in a scratch copy) must fail a self-test.
-    step "Comparison harness: instrument mutations (each must be caught)"
-    node scripts/mutations.mjs
+      step "Verify machinery (build/): stopping a verify ends every stage process; the quiet judgement"
+      cd /work
+      node --test --test-concurrency=1 \
+          --test-reporter=spec --test-reporter-destination=stdout \
+          --test-reporter=junit --test-reporter-destination="$out/build-junit.xml" \
+          build/*.test.mjs
+    }
+    web_track_harness() {
+      step "Comparison harness (gauntlet/compare): unit tests"
+      cd /work/gauntlet/compare
+      # live-odoo.test.mjs needs the Odoo reference rig; critics run it with `npm run test:live`.
+      node --test --test-concurrency=1 \
+          --test-reporter=spec --test-reporter-destination=stdout \
+          --test-reporter=junit --test-reporter-destination="$out/compare-junit.xml" \
+          $(ls test/*.test.mjs | grep -v live-odoo)
+    }
+    web_track_mutations() {
+      # Instrument integrity: every planted fault in the measuring instrument (scripts/mutations.mjs,
+      # one defence removed or weakened at a time, in a scratch copy) must fail a self-test.
+      step "Comparison harness: instrument mutations (each must be caught)"
+      cd /work/gauntlet/compare
+      node scripts/mutations.mjs
+    }
+    tracks=(plants harness mutations)
+    if [[ "${ERP_VERIFY_WEB_TRACKS:-3}" == 1 ]]; then
+      for track in "${tracks[@]}"; do "web_track_$track"; done
+    else
+      step "Web: web plant self-tests and build | harness unit tests | instrument mutations, side by side"
+      declare -A track_pid=()
+      for track in "${tracks[@]}"; do
+        ("web_track_$track") >"$out/web-track-$track.log" 2>&1 &
+        track_pid[$track]=$!
+      done
+      failed_tracks=()
+      for track in "${tracks[@]}"; do
+        if wait "${track_pid[$track]}"; then result=passed; else result=FAILED; failed_tracks+=("$track"); fi
+        cat "$out/web-track-$track.log"
+        printf '\n\033[1m== web track %s: %s\033[0m\n' "$track" "$result"
+      done
+      if ((${#failed_tracks[@]} > 0)); then
+        echo "web tracks FAILED: ${failed_tracks[*]}"
+        exit 1
+      fi
+    fi
     ;;
   dotnet)
     copy_sources

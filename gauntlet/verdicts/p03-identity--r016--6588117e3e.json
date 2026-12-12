@@ -1,0 +1,109 @@
+{
+  "piece": "p03-identity",
+  "round": 16,
+  "commit": "6588117e3e7772ca33841bff5b0b833daa99cb27",
+  "judged_at": "2026-12-12T01:58:48Z",
+  "critic": "fresh critic, p03-identity round 16",
+  "verdict": "BLOCKED",
+  "minor_only": false,
+  "hard_gates": [
+    {
+      "gate": "G1 tenant isolation (the product)",
+      "status": "fail",
+      "evidence": "Real cross-tenant information disclosure introduced by THIS round's sign-in-attribution fix (commit c6fb1cd1, identity.verify_sign_in). E-mail addresses are global across workspaces. When a sign-in attempt at an address matches no password, the function records a 'failed' row ONLY if exactly one account has the address; when the address exists in several workspaces it records in none. Tenant A can exploit this as an existence oracle: A's admin creates a user in A with any outside e-mail (a plain invitation, identity.users.create, no proof of ownership), makes one wrong sign-in for it, then reads its own user's history (GET /api/identity/users/{id}/sign-ins). A 'failed' row present => the address exists in NO other workspace; absent => it has an account in another workspace. Reliable, no workspace even named: scripts/oracle-clean.mjs gave 4/4 correct (admin@gulfsteel.example and viewer@gulfsteel.example => ELSEWHERE, 0 rows; two non-existent => nowhere else, 1 row), and scripts/g1-email-oracle.mjs 5/5. Evidence: walks/g1-email-oracle.txt, walks/g1-signin-trace.txt, scripts/g1-email-oracle.mjs, scripts/oracle-clean.mjs. No gate catches it: the whole shared clean-clone verify passed every test with this live; the new G1SignInThrottleTests test only checks that B's sign-in leaves no row in A, not that A cannot infer existence-elsewhere from the presence/absence of its OWN row. Round 15's severe leak (A reading B's exact sign-in time/IP/browser) IS fixed and stays fixed (g1-signin-trace.txt T1: A's history total 0). Content isolation otherwise holds: scripts/g1-api.mjs made 20 cross-tenant calls with B ids/headers/search (all 404/400/empty, B unchanged, B still signs in); db-app-role.txt: as erp_app bound to A, 0 B rows in identity, UPDATE/DELETE of B changed 0 rows, INSERT of a B role refused by RLS, SET row_security=off refused, verify_sign_in bound to a tenant returns nothing."
+    },
+    {
+      "gate": "G2 permissions and escalation (the product)",
+      "status": "pass",
+      "evidence": "walks/g2.txt: read-only viewer POST /users and /roles both 403 auth.forbidden (GET /users 200); no-access user GET /users and /roles both 403. Escalation all blocked: a limited operator (holding users.create, roles.create but not users.delete/admin) got 400 validation creating a role granting perms it lacks, 403 identity.grantBeyondOwn creating a user with the Administrator role, 403 auth.forbidden adding Administrator to itself, 403 identity.roleBeyondOwn copying Administrator. On screen (shots/02): the read-only viewer's users list shows no 'New user'/Save/Reset controls."
+    },
+    {
+      "gate": "Gates catch faults planted on this piece's surface",
+      "status": "pass",
+      "evidence": "Planted a missing permission check on a p03 endpoint in the clone only: removed .RequirePermission(IdentityPermissions.UsersDelete) from DELETE /api/identity/users/{id}. Caught twice: the kernel's ErpPlatform.ValidateEndpoints throws at startup ('DELETE /api/identity/users/{id:guid} => Delete: declares no permission') and G2PermissionTests.Every_endpoint_declares_exactly_one_permission_or_is_reviewed_anonymous FAILs (run through verify-slot, slot 2). File restored to clean afterwards. Gate-gap note for the owning piece (p03): the real-product oracle above is a tenant-isolation fault that the G1 suite does NOT reach through this behavioural channel; because it is live in the product it fails the round as a product fault rather than being a mere gate gap."
+    },
+    {
+      "gate": "Every surface this piece added is reached by the isolation and permission gates",
+      "status": "pass",
+      "evidence": "This round added no new API endpoint (the endpoint inventory is unchanged; the diff touches existing endpoints, the verify_sign_in function, and web UI). The sign-in surface is reached by G1SignInThrottleTests (new attribution test added). The new command-palette record actions (recordActions in web/src/modules/identity/extensions.ts) each declare a permission and are checked by kernel/extensions.test.ts ('refuses a record action with no permission') and shell/paletteActions.test.tsx (offered only with the permission). The web unit suite (931 tests, 167/167 instrument mutations caught) passed in the shared verify."
+    },
+    {
+      "gate": "G3 clean clone, one command",
+      "status": "pass",
+      "evidence": "From the shared clean-clone alone verify of 6588117e (owner decision #85): built, migrated, seeded 2,000 users, served, and the built-ours health tasks were verified; every test passed. The run ended 'verify FAILED' only on the processor-time ratchet line (verify.cpuSeconds 38,417 > 36,400), not a test or product failure. I also brought up my own seeded demo with ./erp up + the comparison dataset on ports 20350-20351 in 264 s (erp-up-dataset.log), serving 100,010 alnoor users; ports/project overridden via ERP_PROJECT and ERP_*_PORT as README documents."
+    }
+  ],
+  "tests": {
+    "command": "shared clean-clone alone verify of 6588117e (owner decision #85); counts read from /home/shan/evidence-staging/shared-verify/serial-30-r0/verify.log",
+    "total": 3192,
+    "passed": 3192,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 8102
+  },
+  "clean_clone": {
+    "status": "pass",
+    "seconds": 8102,
+    "evidence": "Shared clean-clone alone verify of the integration tip 6588117e: dotnet 1,479, web 931, e2e 231, compare 513, build 38 all passed, 0 failed, 0 skipped; stack built/migrated/seeded/served and built-ours health tasks verified. Wall 8,102 s on a busy machine (load peak 32.55/32 CPUs); 'verify FAILED' only on the verify.cpuSeconds ratchet (38,417 > 36,400), which integrators' alone runs decide. My own ./erp up from the clone also came up clean in 264 s."
+  },
+  "odoo": [
+    {
+      "task": "create-restricted-user",
+      "winner": "ours",
+      "ours": {
+        "steps": 5,
+        "keystrokes": 37,
+        "seconds": 1.358,
+        "klm_seconds": 20.91
+      },
+      "odoo": {
+        "steps": 10,
+        "keystrokes": 46,
+        "seconds": 4.63,
+        "klm_seconds": 30.05
+      },
+      "notes": "Shipped drivers, blind, --product both --repeat 3 on the shared Odoo rig (rig volume check passed at run time). Full comparison recorded: comparisons/create-restricted-user.json, verdict 'win', judged on the 'pointer' path, wins all 5 metrics (steps 5 vs 10, keystrokes 37 vs 46, machine 1.358 vs 4.63, human 20.91 vs 30.05, human+wait 21.38 vs 34.15), none left out. The all-keyboard path also wins all 5 (7 steps, 45 keys vs 10/46)."
+    },
+    {
+      "task": "find-user (one user among 100,000)",
+      "winner": "ours",
+      "ours": {
+        "steps": 3,
+        "keystrokes": 3,
+        "seconds": 1.35,
+        "klm_seconds": 8.29
+      },
+      "odoo": {
+        "steps": 6,
+        "keystrokes": 5,
+        "seconds": 2.33,
+        "klm_seconds": 10.35
+      },
+      "notes": "Both-product run could not complete this time because the SHARED Odoo rig fell below the 100,000-row bar (ir.cron.progress job_runs vacuumed ~7 days after the 2026-12-05 top-up; run.mjs refused odoo). I used 3 Odoo find-user baselines captured earlier in THIS session while the rig was still at the bar (results/find-user-*odoo* : steps 6, keys 5, machine median 2.33, human 10.35) plus a fresh ours run against my 100,010-user demo. Ours is judged on the 'initials' variant, which wins all 5 metrics vs Odoo's best: steps 3<6, keystrokes 3<5, machine 1.35<2.33, human 8.29<10.35, human+wait 8.74<12.18 (scripts path counts captured in compare/results). Machine_seconds is load-sensitive but ours still wins; consistent with the r15 win so the bar does not fall. Did not re-run both on a private rig (would not change the already-blocking verdict)."
+    }
+  ],
+  "screenshots": [
+    "gauntlet/evidence/p03-identity/r16/shots/01-users-list-en.png",
+    "gauntlet/evidence/p03-identity/r16/shots/02-users-readonly-en.png",
+    "gauntlet/evidence/p03-identity/r16/shots/03-user-readonly-detail-en.png",
+    "gauntlet/evidence/p03-identity/r16/shots/04-roles-ar.png",
+    "gauntlet/evidence/p03-identity/r16/shots/05-role-matrix-ar.png",
+    "gauntlet/evidence/p03-identity/r16/shots/06-user-detail-en.png"
+  ],
+  "biggest_gap": {
+    "title": "The fix for round 15's sign-in leak introduced a new cross-tenant e-mail existence oracle: tenant A can confirm whether any given e-mail has an account in another workspace",
+    "detail": "identity.verify_sign_in (IdentitySql.cs, SignInAttributionFunction) now records a failed attempt only 'in the account it was': an account whose password matched, or, when none matched, the SOLE account that has the address; when the address exists in several workspaces and no password matches, it is recorded in NONE. That asymmetry is a reliable existence oracle. Tenant A's admin creates a user in A with any outsider's e-mail (needs only identity.users.create, no proof of ownership), makes one wrong sign-in for that e-mail, then reads its own user's history (GET /api/identity/users/{id}/sign-ins): a 'failed' row present means the address exists in NO other workspace; no row means it has an account in another workspace. A thereby learns, for any address it can name, whether that person has an account elsewhere on the platform (in the two-workspace demo, that is 'gulfsteel' = tenant B). This is a cross-tenant read of B's roster membership, a release blocker under CLAUDE.md rule 1 and bar item 1 ('Any leak fails the whole round'). The project itself classifies a cross-workspace e-mail existence oracle as a blocking isolation fault (it gates a planted DB-function version via G1DatabaseIsolationTests), yet this behavioural channel is uncaught: the entire shared clean-clone verify passed with it live, because the only new G1 test checks that B's sign-in leaves no row in A, not that A cannot infer existence-elsewhere from the presence/absence of its OWN row. Fix: when the address exists in more than one workspace, make the recorded/not-recorded outcome indistinguishable to each tenant (e.g. always record a failed row in every account that holds the address, as before, but suppress ONLY the cross-tenant metadata leak of time/IP/UA that round 15 blocked — or record in none uniformly in the single-account case too), keeping the uniform answers/pauses. Then extend the G1 test so A observes the SAME history outcome whether or not the address exists in another workspace, and plant the current asymmetry to prove the test catches it.",
+    "evidence": "scripts/oracle-clean.mjs -> walks/g1-email-oracle.txt: admin@gulfsteel.example and viewer@gulfsteel.example (real B accounts) => 0 rows in A (inferred ELSEWHERE, correct); two fresh ghost addresses => 1 row each (inferred nowhere else, correct); 4/4. scripts/g1-signin-trace.mjs -> walks/g1-signin-trace.txt confirms round 15's direct-metadata leak is gone (T1 A history total 0) while the oracle remains. Code: src/Modules/Identity/Erp.Modules.Identity/IdentitySql.cs, SignInAttributionFunction, the final recording loop guarded by `v_rec_own[i] OR (NOT v_any_own AND cardinality(v_rec_t) = 1)`."
+  },
+  "gate_gaps": [],
+  "other_findings": [
+    "[route: p03-identity] Gate weakness behind the blocking oracle: no isolation gate checks that tenant A observes the SAME sign-in-history outcome whether or not an e-mail also exists in another workspace. G1SignInThrottleTests.A_sign_in_to_one_workspace_leaves_no_trace_in_another_workspaces_account only verifies B's sign-in writes nothing into A; it never tests the converse inference from A's own row being present vs absent. Every gate class passed with the oracle live.",
+    "[route: p05-list-search] On the Arabic roles screen the seeded shared view tab still reads 'Team view' in English (shot 04/05), unchanged from round 15.",
+    "find-user side-by-side could not be re-run on both products: the SHARED Odoo rig dropped below the 100,000-row bar (ir.cron.progress vacuumed ~7 days after the 2026-12-05 top-up). I did not top up/recreate the shared rig (forbidden); used earlier same-session Odoo baselines taken while the rig was at the bar plus a fresh ours run. The lead/owner should top the rig up before the next comparison round.",
+    "Machine load during judging was high (peak 3.45 1-min, ~8.9 15-min; a Release-mode G1 gate run from another agent was active), and machine_seconds in the find-user comparison is load-sensitive; ours still wins find-user on every metric including machine_seconds (1.35 vs 2.33).",
+    "Scope confirmed in a real browser by keyboard (shots 01-06, walks): users list shows 100,010 users with wide e-mail column (r15 clipping fixed); read-only viewer has no New user/Save/Reset on screen and 403 from the API; Arabic (RTL, lang=ar) roles screen shows the module-grouped permission matrix (view/create/edit/delete) with permission search, role copy, history and attachments; the effective-permission 'What they can do' tab is present."
+  ],
+  "human_gates": [],
+  "evidence_staging": "/home/shan/evidence-staging/p03-identity/r16",
+  "evidence_dir": "gauntlet/evidence/p03-identity/r16"
+}

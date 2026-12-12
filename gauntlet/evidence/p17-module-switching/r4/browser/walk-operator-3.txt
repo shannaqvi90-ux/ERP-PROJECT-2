@@ -1,0 +1,7 @@
+1. focus before switch: BUTTON "Turn Team notes on"
+2. after Enter (switch): focus BODY "Platform operator consoleWorks"; POSTs ["{\"module\":\"demo\",\"on\":true}"]
+3. after Escape: dialogs open 1; focus BODY "Platform operator consoleWorks"
+4. after Tab: focus INPUT ""
+5. after Enter: POSTs ["{\"module\":\"demo\",\"on\":true}"]
+6. gulfsteel modules now: ["demo"]
+restore off: 200

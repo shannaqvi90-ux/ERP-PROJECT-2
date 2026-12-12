@@ -86,3 +86,24 @@ public interface IUserDirectory
     /// users, or the 400 problem naming the parameter to correct.</summary>
     Task<ListResult<UserSummary>> QueryListAsync(string listKey, ListRequest request, HttpContext http, CancellationToken cancellationToken);
 }
+
+/// <summary>A session made for an API token: its id and the secret (shown once; only its hash is kept).</summary>
+public sealed record IssuedSession(Guid SessionId, string Token);
+
+/// <summary>
+/// Long-lived sessions for the signed-in user's own API tokens (the integrations module keeps the token's
+/// name and permissions; the secret is an ordinary session token, so every request that carries it is
+/// resolved, scoped to the workspace and company and denied when the user is deactivated exactly as a
+/// browser session is). Only the caller's own sessions can be made.
+/// </summary>
+public interface IApiSessions
+{
+    /// <summary>Make a session of the signed-in user that lasts until <paramref name="expiresAt"/>.</summary>
+    Task<IssuedSession> IssueForCallerAsync(DateTimeOffset expiresAt, CancellationToken cancellationToken);
+
+    /// <summary>End a session of this workspace now. False when it does not exist or had ended.</summary>
+    Task<bool> EndAsync(Guid sessionId, CancellationToken cancellationToken);
+
+    /// <summary>Which of the sessions are still valid (not ended, not expired).</summary>
+    Task<IReadOnlySet<Guid>> LiveAsync(IReadOnlyCollection<Guid> sessionIds, CancellationToken cancellationToken);
+}

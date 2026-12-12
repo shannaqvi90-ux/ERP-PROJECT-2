@@ -89,6 +89,30 @@ contacts.contacts.create importexport.import_files insert,update,delete *  # the
 contacts.contacts.create importexport.import_mappings insert,update,delete *  # the memory of which field a column header was mapped to, so the next file with that header maps itself
 importexport.exports.create importexport.tenant_exports insert *  # the record of the full export that was asked for (state queued)
 importexport.exports.create jobs.jobs insert *  # the background job that writes the export (queued in the same transaction)
+contacts.contacts.create integrations.webhook_delivery_log insert *  # the delivery of the new contact's event to each webhook that asked for it: the event holds no data of the contact (its kind, id and route)
+contacts.contacts.create jobs.jobs insert *  # the background job that sends each of those deliveries
+currency.rates.create integrations.webhook_delivery_log insert *  # the delivery of the new rate's event to each webhook that asked for it: the event holds no rate (its kind, id and route)
+currency.rates.create jobs.jobs insert *  # the background job that sends each of those deliveries
+currency.rates.delete integrations.webhook_delivery_log insert *  # the delivery of the removal's event to each webhook that asked for it
+currency.rates.delete jobs.jobs insert *  # the background job that sends each of those deliveries
+integrations.tokens.create identity.sessions insert *  # the session behind the new token: the token's secret is a session of the caller that ends on the token's end date (made through identity's IApiSessions, the caller's own sessions only)
+integrations.tokens.create integrations.api_tokens insert *  # the new token: its name, the permissions it holds (never more than the caller's), its end date and the last four characters of its secret
+integrations.tokens.revoke integrations.api_tokens update revoked_at  # the moment the token was revoked
+integrations.tokens.revoke identity.sessions update revoked_at  # the token's session, ended at once so the secret stops working
+integrations.webhooks.create integrations.webhook_subscriptions insert *  # the new subscription: name, address, events (its signing secret is never stored)
+integrations.webhooks.update integrations.webhook_subscriptions update *  # the subscription's name, address, events, on or off, and the number of its signing secret (rotating it)
+integrations.webhooks.update integrations.webhook_delivery_log insert *  # a test event: one delivery to the subscription's own address
+integrations.webhooks.update jobs.jobs insert *  # the background job that sends the test event
+integrations.webhooks.delete integrations.webhook_subscriptions delete *  # the subscription removed (its delivery log goes with it)
+integrations.tokens.read lists.saved_views insert,update,delete *  # the reader's own views of the API tokens list
+integrations.webhooks.read lists.saved_views insert,update,delete *  # the reader's own views of the webhooks list
+integrations.deliveries.read lists.saved_views insert,update,delete *  # the reader's own views of the webhook deliveries list
+contacts.contacts.update integrations.webhook_delivery_log insert *  # the delivery of the change's event to each webhook that asked for it: the event holds no data of the contact (its kind, id and route)
+contacts.contacts.update jobs.jobs insert *  # the background job that sends each of those deliveries
+contacts.contacts.archive integrations.webhook_delivery_log insert *  # the delivery of the archive's or restore's event to each webhook that asked for it: the event holds no data of the contact (its kind, id and route)
+contacts.contacts.archive jobs.jobs insert *  # the background job that sends each of those deliveries
+currency.rates.update integrations.webhook_delivery_log insert *  # the delivery of the correction's event to each webhook that asked for it
+currency.rates.update jobs.jobs insert *  # the background job that sends each of those deliveries
 
 # Approvals and notifications (p13). The permissions whose endpoints the generic gate cannot reach (rules, stand-ins, submission, decisions)
 # are judged by tests/Erp.Gates.Tests/G2/ApprovalsWriteSetTests.cs against its own lists, which are as strict as the lines a generic run would need.

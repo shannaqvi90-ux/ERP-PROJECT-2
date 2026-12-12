@@ -1,0 +1,17 @@
+A-en palette 'plan': ["Plan and modules\nSettings"]
+A-en after Enter url=http://localhost:21750/platform/plan h1=Plan and modules
+A-en plan text: Home Settings Plan and modules Plan and modules Plan Full State Active Limits and use Limit In use Allowed Active users 95,657 No limit File storage 11 KB No limit Modules Module State Team notes On Workspace and companies Always on Users and access Always on Document numbering Always on Currencies and exchange rates Always on Background jobs Always on Modules and plan Always on Contacts Always on Custom fields Always on Attachments Always on Import and export Always on Integrations Always on Lists and views Always on Audit trail Always on Reports Always on Your platform operator turns modules on and off and changes the plan.
+A-en palette 'notes': ["Team notes","Count team notes\nsucceeded"]
+A-en notes url=http://localhost:21750/demo/notes h1=Team notes
+A-en nav has Team notes: true
+A-ar dir=rtl
+A-ar palette 'الخطة': ["الخطة والوحدات\nالإعدادات"]
+A-ar plan url=http://localhost:21750/platform/plan text: الرئيسية الإعدادات الخطة والوحدات الخطة والوحدات الخطة الكاملة الحالة نشطة الحدود والاستخدام الحد المستخدم المسموح المستخدمون النشطون 95,657 بلا حد مساحة الملفات 11 ك.ب بلا حد الوحدات الوحدة الحالة ملاحظات الفريق مفعّلة مساحة العمل والشركات مفعّلة دائمًا المستخدمون والصلاحيات مفعّلة دائمًا ترقيم المستندات مفعّلة دائمًا العملات وأسعار الصرف مفعّلة دائمًا المهام الخلفية مفعّلة دائمًا الوحدات والخطة مفعّلة دائمًا جهات الاتصال مفعّلة دائمًا الحقول المخصصة مفعّلة دائمًا المرفقات مفعّلة دائمًا الاستيراد والتصدير مفعّلة دائمًا التكاملات مفعّلة دائمًا القوائم وطرق العرض مفعّلة دائمًا سجل التدقيق مفعّل
+A-ar latin words in plan main: []
+A-ar palette 'ملاحظات': ["ملاحظات الفريق","عدّ ملاحظات الفريق\nsucceeded"]
+B-en palette 'notes': []
+B-en nav has Team notes: false
+B-en /demo/notes main: Home Page not found Page not found Go to the home page
+B-en /no/such/page main: Home Page not found Page not found Go to the home page
+B-en plan: Home Settings Plan and modules Plan and modules Plan Core, no limits State Active Limits and use Limit In use Allowed Active users 961 No limit File storage 11 KB No limit Modules Module State Team notes Off Workspace and companies Always on Users and access Always on Document numbering Always on Currencies and exchange rates Always on Background jobs Always on Modules and plan Always on Contacts Always on Custom fields Always on Attachments Always on Import and export Always on Integrations Alw
+ERRORS []

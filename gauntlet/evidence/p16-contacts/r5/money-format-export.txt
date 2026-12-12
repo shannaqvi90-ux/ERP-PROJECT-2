@@ -1,0 +1,13 @@
+POST 201 {'amount': '25000', 'currency': 'USD', 'exchangeRate': '3.6725', 'baseAmount': '91812.50', 'baseCurrency': 'AED'}
+GET {'amount': '25000.0000000000', 'currency': 'USD', 'exchangeRate': '3.67250000', 'baseAmount': '91812.50', 'baseCurrency': 'AED'}
+LIST {'creditLimit': '25000.0000000000', 'creditLimitCurrency': 'USD'}
+list columns: ['nameEn', 'nameAr', 'kind', 'organisationId', 'email', 'mobile', 'phone', 'city', 'emirate', 'country', 'tags', 'code', 'taxRegistrationNumber', 'defaultCurrency', 'creditLimit', 'creditLimitCurrency', 'isActive', 'createdAt', 'updatedAt', 'cfCustomerSegment', 'cfAccountManager', 'cfCreditReview', 'cfPreferredPartner']
+CSV Name,Name (Arabic),Type,Organisation,E-mail,Mobile,Phone,City,Emirate,Country,Tags,Reference,Tax registration number (TRN),Currency,Credit limit,Credit limit currency,Status,Created,Changed,Customer segment,Account manager,Credit review date,Preferred partner
+R5 money probe,,Organisation,,,,,,,AE,,CT-000017,,AED,"USD 25,000.0000000000",USD,Active,2026-12-12 06:59:51,2026-12-12 06:59:51,,,,
+
+xlsx 200 2948
+pdf 200 14023
+upload 201 [('Credit limit', 'creditLimitAmount'), ('Credit limit currency', 'creditLimitCurrency'), ('Credit review date', 'custom.cfCreditReview')]
+run 200 failed {'rowCount': 1, 'onError': 'reject', 'hasErrorFile': True}
+errors 200 b'\xef\xbb\xbfName,Name (Arabic),Type,Organisation,E-mail,Mobile,Phone,City,Emirate,Country,Tags,Reference,Tax registration number (TRN),Currency,Credit limit,Credit limit currency,Status,Created,Changed,Customer segment,Account manager,Credit review date,Preferred partner,Row number,Problems (English),\xd8\xa7\xd9\x84\xd9\x85\xd8\xb4\xd9\x83\xd9\x84\xd8\xa7\xd8\xaa (\xd8\xa8\xd8\xa7\xd9\x84\xd8\xb9\xd8\xb1\xd8\xa8\xd9\x8a\xd8\xa9)\r\nR5 money reimport,,Organisation,,,,,,,AE,,,,AED,"USD 25,000.0000000000'
+R5 money reimport,,Organisation,,,,,,,AE,,,,AED,"USD 25,000.0000000000",USD,Active,2026-12-12 06:59:51,2026-12-12 06:59:51,,,,,2,"Credit limit: Enter an amount of at least 0, with a dot for decimals.",حد الائتمان: أدخل مبلغًا لا يقل عن 0، مع نقطة للكسور العشرية.

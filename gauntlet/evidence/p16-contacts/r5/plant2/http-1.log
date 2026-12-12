@@ -1,0 +1,348 @@
+Test run for /work/tests/Erp.Gates.Tests/bin/Release/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.17]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.50]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.62]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:55:16.19]     Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [FAIL]
+[xUnit.net 00:55:16.19]       1 isolation checks failed in share 2 of 4:
+[xUnit.net 00:55:16.19]       
+[xUnit.net 00:55:16.20]       1246 lines of process-wide state that changed while the tenants used the app:
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items: was System.Collections.Concurrent.ConcurrentDictionary`2 count=1, now System.Collections.Concurrent.ConcurrentDictionary`2 count=2
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions: was System.Collections.Generic.List`1 count=12, now System.Collections.Generic.List`1 count=38
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Key: was cfCustomerSegment, now cfCustomerSegment8li927
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Type: was select, now text
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).LabelEn: was Customer segment CNRY5374C09A0D, now Customer segment
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).LabelAr: was شريحة العميل CNRY5374C09A0D, now شريحة العميل
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Required: was False, now True
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options: was System.Collections.Generic.List`1 count=5, now System.Collections.Generic.List`1 count=0
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).Value: was retail, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Retail, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was تجزئة, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).Value: was wholesale, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Wholesale, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was جملة, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).Value: was government, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Government, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was حكومي, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).Value: was keyAccount, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Key account, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was حساب رئيسي, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).Value: was distributor, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Distributor, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was موزع, now gone
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Value: was System.Text.Json.JsonElement, now null
+[xUnit.net 00:55:16.20]       singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Searchable: was False, now True
+[xUnit.net 00:55:16.20]       Stack Trace:
+[xUnit.net 00:55:16.20]         /work/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs(108,0): at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index)
+[xUnit.net 00:55:16.20]         --- End of stack trace from previous location ---
+[xUnit.net 00:55:16.20]       Output:
+[xUnit.net 00:55:16.20]         Share 2 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+[xUnit.net 00:55:16.20]              16.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt
+[xUnit.net 00:55:16.20]              16.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges
+[xUnit.net 00:55:16.20]              14.7 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt
+[xUnit.net 00:55:16.20]              14.4 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+[xUnit.net 00:55:16.20]              13.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha
+[xUnit.net 00:55:16.20]              13.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC
+[xUnit.net 00:55:16.20]              13.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai
+[xUnit.net 00:55:16.20]              13.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha
+[xUnit.net 00:55:16.20]              10.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+[xUnit.net 00:55:16.20]              10.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+[xUnit.net 00:55:16.20]               9.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline
+[xUnit.net 00:55:16.20]               8.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha
+[xUnit.net 00:55:16.20]               8.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha
+[xUnit.net 00:55:16.20]               8.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha
+[xUnit.net 00:55:16.20]               8.0 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+[xUnit.net 00:55:16.20]               7.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha
+[xUnit.net 00:55:16.20]               7.1 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline
+[xUnit.net 00:55:16.20]               7.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha
+[xUnit.net 00:55:16.20]               6.6 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=recordType&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=recordType&disposition=attachment
+[xUnit.net 00:55:16.20]               6.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha
+[xUnit.net 00:55:16.20]         Share 2 of 4: request seconds by endpoint family and label (both tenants):
+[xUnit.net 00:55:16.20]              3034.8 s    15908 requests  /api/reports/lists/audit.log  [attack]
+[xUnit.net 00:55:16.20]               638.5 s    17050 requests  /api/reports/lists/audit.log  [GET]
+[xUnit.net 00:55:16.20]               257.6 s    15908 requests  /api/reports/lists/contacts.contacts  [attack]
+[xUnit.net 00:55:16.20]               241.1 s     9304 requests  /api/numbering/sequences  [GET]
+[xUnit.net 00:55:16.20]               240.9 s    16374 requests  /api/reports/lists/numbering.sequences  [GET]
+[xUnit.net 00:55:16.20]               234.0 s    17062 requests  /api/reports/lists/contacts.contacts  [GET]
+[xUnit.net 00:55:16.20]               220.8 s    29457 requests  /api/customfields/fields  [attack]
+[xUnit.net 00:55:16.20]               216.5 s    15908 requests  /api/reports/lists/identity.users  [attack]
+[xUnit.net 00:55:16.20]               204.5 s    29457 requests  /api/jobs/schedules  [attack]
+[xUnit.net 00:55:16.20]               181.0 s    15908 requests  /api/reports/lists/tenancy.branches  [attack]
+[xUnit.net 00:55:16.20]               175.8 s    17375 requests  /api/reports/lists/identity.users  [GET]
+[xUnit.net 00:55:16.20]               175.6 s     9278 requests  /api/audit/log  [GET]
+[xUnit.net 00:55:16.20]               164.1 s    15908 requests  /api/reports/lists/integrations.tokens  [attack]
+[xUnit.net 00:55:16.20]               155.7 s    16358 requests  /api/reports/lists/tenancy.access  [GET]
+[xUnit.net 00:55:16.20]               155.5 s    17062 requests  /api/reports/lists/tenancy.branches  [GET]
+[xUnit.net 00:55:16.20]               154.3 s    14506 requests  /api/reports/run/tenancy.branchDirectory  [attack]
+[xUnit.net 00:55:16.20]               152.2 s     9338 requests  /api/contacts/contacts  [GET]
+[xUnit.net 00:55:16.20]               150.1 s    16362 requests  /api/reports/lists/currency.currencies  [GET]
+[xUnit.net 00:55:16.20]               147.5 s    16374 requests  /api/reports/lists/tenancy.companies  [GET]
+[xUnit.net 00:55:16.20]               145.8 s    16362 requests  /api/reports/lists/integrations.webhooks  [GET]
+[xUnit.net 00:55:16.20]               145.1 s    16362 requests  /api/reports/lists/identity.roles  [GET]
+[xUnit.net 00:55:16.20]               143.4 s    16370 requests  /api/reports/lists/currency.rates  [GET]
+[xUnit.net 00:55:16.20]               142.8 s    17088 requests  /api/reports/lists/integrations.tokens  [GET]
+[xUnit.net 00:55:16.20]               141.0 s    16366 requests  /api/reports/lists/jobs.schedules  [GET]
+[xUnit.net 00:55:16.20]               139.6 s    16366 requests  /api/reports/lists/integrations.deliveries  [GET]
+[xUnit.net 00:55:16.20]               138.5 s    16370 requests  /api/reports/lists/jobs.jobs  [GET]
+[xUnit.net 00:55:16.20]               136.9 s    12292 requests  /api/identity/users  [GET]
+[xUnit.net 00:55:16.20]               135.7 s    15520 requests  /api/reports/run/identity.usersByRole  [GET]
+[xUnit.net 00:55:16.20]               134.5 s    16374 requests  /api/reports/lists/customfields.fields  [GET]
+[xUnit.net 00:55:16.20]               130.2 s    19332 requests  /api/lists/currency.rates/views  [attack]
+[xUnit.net 00:55:16.20]               130.0 s    19332 requests  /api/lists/numbering.sequences/views  [attack]
+[xUnit.net 00:55:16.20]               121.7 s    19332 requests  /api/lists/integrations.tokens/views  [attack]
+[xUnit.net 00:55:16.20]               113.0 s    13139 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+[xUnit.net 00:55:16.20]               108.7 s    17433 requests  /api/importexport/tenant-exports  [attack]
+[xUnit.net 00:55:16.20]               108.0 s     9290 requests  /api/identity/roles  [GET]
+[xUnit.net 00:55:16.20]               104.9 s     9085 requests  /api/attachments/currency.currencies  [attack]
+[xUnit.net 00:55:16.20]               104.4 s     9278 requests  /api/tenancy/access  [GET]
+[xUnit.net 00:55:16.20]               101.2 s     9288 requests  /api/currency/currencies  [GET]
+[xUnit.net 00:55:16.20]                96.2 s    11694 requests  /api/reports/run/identity.roleSummary  [GET]
+[xUnit.net 00:55:16.20]                95.4 s     9085 requests  /api/attachments/numbering.sequences  [attack]
+[xUnit.net 00:55:16.20]                94.2 s    10022 requests  /api/jobs/jobs  [GET]
+[xUnit.net 00:55:16.20]                94.2 s     9278 requests  /api/integrations/tokens  [GET]
+[xUnit.net 00:55:16.20]                92.4 s     9278 requests  /api/integrations/deliveries  [GET]
+[xUnit.net 00:55:16.20]                90.7 s     9891 requests  /api/customfields/fields  [GET]
+[xUnit.net 00:55:16.20]                89.6 s    10780 requests  /api/contacts/contacts/duplicates  [GET]
+[xUnit.net 00:55:16.20]                88.1 s    10096 requests  /api/tenancy/companies  [GET]
+[xUnit.net 00:55:16.20]                85.7 s     9292 requests  /api/integrations/webhooks  [GET]
+[xUnit.net 00:55:16.20]                83.8 s     9294 requests  /api/currency/rates  [GET]
+[xUnit.net 00:55:16.20]                83.6 s    10818 requests  /api/reports/run/contacts.contactCard  [GET]
+[xUnit.net 00:55:16.20]                82.0 s     9334 requests  /api/tenancy/branches  [GET]
+[xUnit.net 00:55:16.20]                81.9 s    12752 requests  /api/lists/integrations.webhooks/shared-views  [attack]
+[xUnit.net 00:55:16.20]                81.7 s     9833 requests  /api/jobs/schedules  [GET]
+[xUnit.net 00:55:16.20]                81.0 s    12752 requests  /api/lists/currency.rates/shared-views  [attack]
+[xUnit.net 00:55:16.20]                80.8 s    10826 requests  /api/reports/run/tenancy.companyProfile  [GET]
+[xUnit.net 00:55:16.20]                80.4 s    12752 requests  /api/lists/tenancy.branches/shared-views  [attack]
+[xUnit.net 00:55:16.20]                79.5 s     9085 requests  /api/attachments/tenancy.branches  [attack]
+[xUnit.net 00:55:16.20]                79.5 s     9085 requests  /api/attachments/tenancy.companies  [attack]
+[xUnit.net 00:55:16.20]                78.4 s    12752 requests  /api/lists/currency.currencies/shared-views  [attack]
+[xUnit.net 00:55:16.20]                68.2 s    13160 requests  /api/openapi/v1.json  [attack]
+[xUnit.net 00:55:16.20]                54.5 s     8348 requests  /api/demo/notes  [attack]
+[xUnit.net 00:55:16.20]         Share 2 of 4: tenant A's request seconds by endpoint family, every family:
+[xUnit.net 00:55:16.20]              3034.8 s    15908 requests  /api/reports/lists/audit.log
+[xUnit.net 00:55:16.20]               273.1 s    36575 requests  /api/customfields/fields
+[xUnit.net 00:55:16.20]               257.6 s    15908 requests  /api/reports/lists/contacts.contacts
+[xUnit.net 00:55:16.20]               247.9 s    35149 requests  /api/jobs/schedules
+[xUnit.net 00:55:16.20]               216.5 s    15908 requests  /api/reports/lists/identity.users
+[xUnit.net 00:55:16.20]               181.0 s    15908 requests  /api/reports/lists/tenancy.branches
+[xUnit.net 00:55:16.20]               164.1 s    15908 requests  /api/reports/lists/integrations.tokens
+[xUnit.net 00:55:16.20]               154.3 s    14506 requests  /api/reports/run/tenancy.branchDirectory
+[xUnit.net 00:55:16.20]               131.8 s    19633 requests  /api/lists/currency.rates/views
+[xUnit.net 00:55:16.20]               131.6 s    19633 requests  /api/lists/numbering.sequences/views
+[xUnit.net 00:55:16.20]               123.2 s    19633 requests  /api/lists/integrations.tokens/views
+[xUnit.net 00:55:16.20]               109.2 s    17561 requests  /api/importexport/tenant-exports
+[xUnit.net 00:55:16.20]               105.0 s     9105 requests  /api/attachments/currency.currencies
+[xUnit.net 00:55:16.20]                96.3 s     9245 requests  /api/attachments/numbering.sequences
+[xUnit.net 00:55:16.20]                83.4 s    13053 requests  /api/lists/integrations.webhooks/shared-views
+[xUnit.net 00:55:16.20]                82.6 s    13053 requests  /api/lists/currency.rates/shared-views
+[xUnit.net 00:55:16.20]                81.7 s    13053 requests  /api/lists/tenancy.branches/shared-views
+[xUnit.net 00:55:16.20]                80.4 s     9270 requests  /api/attachments/tenancy.branches
+[xUnit.net 00:55:16.20]                80.4 s     9275 requests  /api/attachments/tenancy.companies
+[xUnit.net 00:55:16.20]                79.8 s    13053 requests  /api/lists/currency.currencies/shared-views
+[xUnit.net 00:55:16.20]                68.2 s    13160 requests  /api/openapi/v1.json
+[xUnit.net 00:55:16.20]                54.5 s     8348 requests  /api/demo/notes
+[xUnit.net 00:55:16.20]                40.7 s     6580 requests  /api/lists/audit.log/definition
+[xUnit.net 00:55:16.20]                37.7 s     6580 requests  /api/importexport/contacts.contacts/template
+[xUnit.net 00:55:16.20]                34.3 s    13160 requests  /api/health
+[xUnit.net 00:55:16.20]                33.5 s     6580 requests  /api/contacts/contacts/tags
+[xUnit.net 00:55:16.20]                32.0 s     6580 requests  /api/lists/numbering.sequences/definition
+[xUnit.net 00:55:16.20]                30.7 s     6580 requests  /api/lists/integrations.tokens/definition
+[xUnit.net 00:55:16.20]                30.5 s     6580 requests  /api/lists/customfields.fields/definition
+[xUnit.net 00:55:16.20]                20.2 s     1768 requests  /api/identity/me/devices/approve
+[xUnit.net 00:55:16.20]                12.3 s     1768 requests  /api/identity/users/matching/active
+[xUnit.net 00:55:16.20]         routes, tenant headers and guessed queries: 63727 requests so far (4745 by tenant A's Arabic sessions; tenant B 259511, 49734 in Arabic), 139.2 s
+[xUnit.net 00:55:16.20]         tenant switch inputs: 24 headers, 50 query names, 3 cookies, 52 body names: 74338 requests so far (4745 by tenant A's Arabic sessions; tenant B 259751, 49804 in Arabic), 178.3 s
+[xUnit.net 00:55:16.20]         write after write: 116 pairs over 34 endpoints, 500 pairs with 146 documented values, 23337 tenant A requests: 74338 requests so far (4745 by tenant A's Arabic sessions; tenant B 278644, 58376 in Arabic), 647.4 s
+[xUnit.net 00:55:16.20]         answer shapes: 6 endpoints, 508 shapes (43 documented values, 17 rows of them together), 1852 tenant B and 1240 tenant A requests (0 of them tenant B's own requests as sent): 75584 requests so far (4745 by tenant A's Arabic sessions; tenant B 283118, 59250 in Arabic), 988.3 s
+[xUnit.net 00:55:16.20]         tenant B values in route and query parameters (controls checked against 3273697 characters of tenant A's data, 0 longer than their value): 542475 requests so far (145044 by tenant A's Arabic sessions; tenant B 343300, 74295 in Arabic), 2419.0 s
+[xUnit.net 00:55:16.20]         registered lists through their query contract: 9806 attacks, 17150 requests: 559625 requests so far (145044 by tenant A's Arabic sessions; tenant B 345273, 74788 in Arabic), 2442.2 s
+[xUnit.net 00:55:16.20]         list answers judged against each tenant's own rows: 1300 queries (792 sorted), 556 with different true answers (408 sorted), 33718 rows walked; process-wide state fingerprinted in 123588 lines from 340 roots: 559625 requests so far (145044 by tenant A's Arabic sessions; tenant B 356839, 77680 in Arabic), 2539.5 s
+[xUnit.net 00:55:16.20]         tenant B values in body fields: 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 367008, 80222 in Arabic), 2643.4 s
+[xUnit.net 00:55:16.20]         documented record references in bodies: 0 attacks: 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 367009, 80222 in Arabic), 2643.4 s
+[xUnit.net 00:55:16.20]         tenant B activity: 602021 requests (83892 concurrent with the attack), 3380 successful own writes, 600162 responses judged for tenant A markers, 210810 route probes not repeated (the candidate had answered 404 or 400 for that route): 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 602021, 122249 in Arabic), 2879.5 s
+[xUnit.net 00:55:16.20]         cost by phase and kind: 1|Plain|en=21574; 2|query:filter|attack-en=19927; 1|TenantHeaders|en=18704; 1|TenantQuery|en=18704; 2|query:filter|control-en=13486; 2|query:search|attack-en=11539; 2|query:code|attack-en=9656; 2|query:companyId|attack-en=9656; 2|query:userId|attack-en=9656; 2|query:tenant|attack-en=9656; 2|query:name|attack-en=9656; 2|query:q|attack-en=9656; 2|query:tenant_id|attack-en=9656; 2|query:id|attack-en=9656; 2|query:email|attack-en=9656; 2|query:workspace|attack-en=9656; 2|query:tenantId|attack-en=9656; 2|query:search|control-en=6142; 2|query:userId|attack-ar=5032; 2|query:tenant_id|attack-ar=5032; 2|query:email|attack-ar=5032; 2|query:tenantId|attack-ar=5032; 2|query:id|attack-ar=5032; 2|query:name|attack-ar=5032; 2|query:search|attack-ar=5032; 2|query:q|attack-ar=5032; 2|query:companyId|attack-ar=5032; 2|query:tenant|attack-ar=5032; 2|query:workspace|attack-ar=5032; 2|query:filter|attack-ar=5032; 2|query:code|attack-ar=5032; 1|Plain|ar=4745; 2|path:id|attack-en=4585; 2|query:companyId|control-ar=4329; 2|query:q|control-en=4329; 2|query:search|control-ar=4329; 2|query:tenant|control-ar=4329; 2|query:companyId|control-en=4329; 2|query:code|control-en=4329; 2|query:userId|control-en=4329; 2|query:id|control-en=4329; 2|query:tenant_id|control-en=4329; 2|query:workspace|control-ar=4329; 2|query:tenantId|control-en=4329; 2|query:workspace|control-en=4329; 2|query:name|control-ar=4329; 2|query:tenant_id|control-ar=4329; 2|query:filter|control-ar=4329; 2|query:email|control-en=4329; 2|query:q|control-ar=4329; 2|query:email|control-ar=4329; 2|query:userId|control-ar=4329; 2|query:id|control-ar=4329; 2|query:code|control-ar=4329; 2|query:tenantId|control-ar=4329; 2|query:name|control-en=4329; 2|query:tenant|control-en=4329; 2|query:groupBy|attack-en=3240; 2|query:groupBy|control-en=3008; 2|query:sort|attack-en=2835
+[xUnit.net 00:55:16.20]         cost by endpoint: GET /api/customfields/fields=19645; GET /api/jobs/schedules=19311; GET /api/reports/lists/identity.users=16371; GET /api/reports/lists/integrations.tokens=16287; GET /api/reports/lists/contacts.contacts=16275; GET /api/reports/lists/tenancy.branches=16275; GET /api/reports/lists/audit.log=16260; GET /api/reports/run/tenancy.branchDirectory=14814; GET /api/health=13323; GET /api/openapi/v1.json=13323; GET /api/importexport/tenant-exports/{id:guid}=8928; GET /api/lists/tenancy.branches/shared-views/{id:guid}=8928; GET /api/lists/currency.rates/shared-views/{id:guid}=8928; GET /api/lists/integrations.webhooks/shared-views/{id:guid}=8928; GET /api/jobs/schedules/{id:guid}=8928; GET /api/attachments/tenancy.companies/{id:guid}/files=8928; GET /api/attachments/tenancy.branches/{id:guid}/files=8928; GET /api/lists/currency.rates/views/{id:guid}=8928; GET /api/lists/integrations.tokens/views/{id:guid}=8928; GET /api/lists/currency.currencies/shared-views/{id:guid}=8928; GET /api/customfields/fields/{id:guid}=8928; GET /api/lists/numbering.sequences/views/{id:guid}=8928; GET /api/attachments/numbering.sequences/{id:guid}/files=8915; GET /api/attachments/currency.currencies/{id:guid}/files=8889; GET /api/importexport/contacts.contacts/template=6745
+[xUnit.net 00:55:16.20]         cost by parameter: query:filter=42774; query:search=27042; query:code=23346; query:companyId=23346; query:userId=23346; query:tenant=23346; query:q=23346; query:tenant_id=23346; query:name=23346; query:id=23346; query:email=23346; query:tenantId=23346; query:workspace=23346; path:id=11235; query:groupBy=8272; query:sort=7238; query:disposition=6204; query:numerals=6204; query:timeZone=6204; query:language=6204; query:format=6204; query:columns=5170; query:after=2068; query:emirate=1034; query:company=688
+[xUnit.net 00:55:16.20]         tenant B: 5295 ids (172 sampled), 471 text values, 345 extra markers (3 product texts and 0 product keys left out), 136 probe values
+[xUnit.net 00:55:16.22]   Finished:    Erp.Gates.Tests (ID = 'd67f9af34c5c91feae69a31c7ab81956a411c8cd54ea4942d23c1fd06e059e25')
+  Failed Erp.Gates.Tests.G1.G1HttpIsolationShardTests.Tenant_A_attacks_its_second_share_of_the_endpoints [55 m 3 s]
+  Error Message:
+   1 isolation checks failed in share 2 of 4:
+
+1246 lines of process-wide state that changed while the tenants used the app:
+singleton Erp.Modules.Contacts.RecentContacts._items: was System.Collections.Concurrent.ConcurrentDictionary`2 count=1, now System.Collections.Concurrent.ConcurrentDictionary`2 count=2
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions: was System.Collections.Generic.List`1 count=12, now System.Collections.Generic.List`1 count=38
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Key: was cfCustomerSegment, now cfCustomerSegment8li927
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Type: was select, now text
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).LabelEn: was Customer segment CNRY5374C09A0D, now Customer segment
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).LabelAr: was شريحة العميل CNRY5374C09A0D, now شريحة العميل
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Required: was False, now True
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options: was System.Collections.Generic.List`1 count=5, now System.Collections.Generic.List`1 count=0
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).Value: was retail, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Retail, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[0](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was تجزئة, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).Value: was wholesale, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Wholesale, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[1](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was جملة, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).Value: was government, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Government, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[2](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was حكومي, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).Value: was keyAccount, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Key account, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[3](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was حساب رئيسي, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4]: was Erp.Kernel.CustomFields.CustomFieldOption, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).Value: was distributor, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).LabelEn: was Distributor, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Options[4](Erp.Kernel.CustomFields.CustomFieldOption).LabelAr: was موزع, now gone
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Value: was System.Text.Json.JsonElement, now null
+singleton Erp.Modules.Contacts.RecentContacts._items[01a2682c-0868-700f-8a5a-bb7039244f52](Erp.Modules.Contacts.ContactDto).CustomFieldDefinitions[9](Erp.Kernel.CustomFields.CustomFieldEntry).Searchable: was False, now True
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1HttpIsolationShardTests.RunAsync(Int32 index) in /work/tests/Erp.Gates.Tests/G1/G1HttpIsolationTests.cs:line 108
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ Share 2 of 4: slowest 20 requests of the attack (seconds, label, method, path):
+      16.4 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt
+      16.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges
+      14.7 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt
+      14.4 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+      13.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=occurredAt&search=alpha
+      13.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC
+      13.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai
+      13.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&columns=occurredAt%2CactorId%2Caction%2CrecordType%2Crecord%2Cfields%2Cchanges&search=alpha
+      10.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline
+      10.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+       9.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline
+       8.6 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=UTC&search=alpha
+       8.5 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&sort=-occurredAt&search=alpha
+       8.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=action&disposition=inline&timeZone=Asia%2FDubai&search=alpha
+       8.0 s  [GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment [tenant B asks for answer shapes while tenant A does]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment
+       7.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=arab&groupBy=actorKind&disposition=inline&search=alpha
+       7.1 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=latn&groupBy=actorKind&disposition=inline
+       7.0 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=action&disposition=attachment&search=alpha
+       6.6 s  [/api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=recordType&disposition=attachment [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=en&numerals=arab&groupBy=recordType&disposition=attachment
+       6.3 s  [/api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha [an answer shape tenant B asked for first]] GET /api/reports/lists/audit.log?format=pdf&language=ar&numerals=latn&groupBy=recordType&disposition=inline&search=alpha
+ Share 2 of 4: request seconds by endpoint family and label (both tenants):
+      3034.8 s    15908 requests  /api/reports/lists/audit.log  [attack]
+       638.5 s    17050 requests  /api/reports/lists/audit.log  [GET]
+       257.6 s    15908 requests  /api/reports/lists/contacts.contacts  [attack]
+       241.1 s     9304 requests  /api/numbering/sequences  [GET]
+       240.9 s    16374 requests  /api/reports/lists/numbering.sequences  [GET]
+       234.0 s    17062 requests  /api/reports/lists/contacts.contacts  [GET]
+       220.8 s    29457 requests  /api/customfields/fields  [attack]
+       216.5 s    15908 requests  /api/reports/lists/identity.users  [attack]
+       204.5 s    29457 requests  /api/jobs/schedules  [attack]
+       181.0 s    15908 requests  /api/reports/lists/tenancy.branches  [attack]
+       175.8 s    17375 requests  /api/reports/lists/identity.users  [GET]
+       175.6 s     9278 requests  /api/audit/log  [GET]
+       164.1 s    15908 requests  /api/reports/lists/integrations.tokens  [attack]
+       155.7 s    16358 requests  /api/reports/lists/tenancy.access  [GET]
+       155.5 s    17062 requests  /api/reports/lists/tenancy.branches  [GET]
+       154.3 s    14506 requests  /api/reports/run/tenancy.branchDirectory  [attack]
+       152.2 s     9338 requests  /api/contacts/contacts  [GET]
+       150.1 s    16362 requests  /api/reports/lists/currency.currencies  [GET]
+       147.5 s    16374 requests  /api/reports/lists/tenancy.companies  [GET]
+       145.8 s    16362 requests  /api/reports/lists/integrations.webhooks  [GET]
+       145.1 s    16362 requests  /api/reports/lists/identity.roles  [GET]
+       143.4 s    16370 requests  /api/reports/lists/currency.rates  [GET]
+       142.8 s    17088 requests  /api/reports/lists/integrations.tokens  [GET]
+       141.0 s    16366 requests  /api/reports/lists/jobs.schedules  [GET]
+       139.6 s    16366 requests  /api/reports/lists/integrations.deliveries  [GET]
+       138.5 s    16370 requests  /api/reports/lists/jobs.jobs  [GET]
+       136.9 s    12292 requests  /api/identity/users  [GET]
+       135.7 s    15520 requests  /api/reports/run/identity.usersByRole  [GET]
+       134.5 s    16374 requests  /api/reports/lists/customfields.fields  [GET]
+       130.2 s    19332 requests  /api/lists/currency.rates/views  [attack]
+       130.0 s    19332 requests  /api/lists/numbering.sequences/views  [attack]
+       121.7 s    19332 requests  /api/lists/integrations.tokens/views  [attack]
+       113.0 s    13139 requests  /api/reports/run/tenancy.branchDirectory  [GET]
+       108.7 s    17433 requests  /api/importexport/tenant-exports  [attack]
+       108.0 s     9290 requests  /api/identity/roles  [GET]
+       104.9 s     9085 requests  /api/attachments/currency.currencies  [attack]
+       104.4 s     9278 requests  /api/tenancy/access  [GET]
+       101.2 s     9288 requests  /api/currency/currencies  [GET]
+        96.2 s    11694 requests  /api/reports/run/identity.roleSummary  [GET]
+        95.4 s     9085 requests  /api/attachments/numbering.sequences  [attack]
+        94.2 s    10022 requests  /api/jobs/jobs  [GET]
+        94.2 s     9278 requests  /api/integrations/tokens  [GET]
+        92.4 s     9278 requests  /api/integrations/deliveries  [GET]
+        90.7 s     9891 requests  /api/customfields/fields  [GET]
+        89.6 s    10780 requests  /api/contacts/contacts/duplicates  [GET]
+        88.1 s    10096 requests  /api/tenancy/companies  [GET]
+        85.7 s     9292 requests  /api/integrations/webhooks  [GET]
+        83.8 s     9294 requests  /api/currency/rates  [GET]
+        83.6 s    10818 requests  /api/reports/run/contacts.contactCard  [GET]
+        82.0 s     9334 requests  /api/tenancy/branches  [GET]
+        81.9 s    12752 requests  /api/lists/integrations.webhooks/shared-views  [attack]
+        81.7 s     9833 requests  /api/jobs/schedules  [GET]
+        81.0 s    12752 requests  /api/lists/currency.rates/shared-views  [attack]
+        80.8 s    10826 requests  /api/reports/run/tenancy.companyProfile  [GET]
+        80.4 s    12752 requests  /api/lists/tenancy.branches/shared-views  [attack]
+        79.5 s     9085 requests  /api/attachments/tenancy.branches  [attack]
+        79.5 s     9085 requests  /api/attachments/tenancy.companies  [attack]
+        78.4 s    12752 requests  /api/lists/currency.currencies/shared-views  [attack]
+        68.2 s    13160 requests  /api/openapi/v1.json  [attack]
+        54.5 s     8348 requests  /api/demo/notes  [attack]
+ Share 2 of 4: tenant A's request seconds by endpoint family, every family:
+      3034.8 s    15908 requests  /api/reports/lists/audit.log
+       273.1 s    36575 requests  /api/customfields/fields
+       257.6 s    15908 requests  /api/reports/lists/contacts.contacts
+       247.9 s    35149 requests  /api/jobs/schedules
+       216.5 s    15908 requests  /api/reports/lists/identity.users
+       181.0 s    15908 requests  /api/reports/lists/tenancy.branches
+       164.1 s    15908 requests  /api/reports/lists/integrations.tokens
+       154.3 s    14506 requests  /api/reports/run/tenancy.branchDirectory
+       131.8 s    19633 requests  /api/lists/currency.rates/views
+       131.6 s    19633 requests  /api/lists/numbering.sequences/views
+       123.2 s    19633 requests  /api/lists/integrations.tokens/views
+       109.2 s    17561 requests  /api/importexport/tenant-exports
+       105.0 s     9105 requests  /api/attachments/currency.currencies
+        96.3 s     9245 requests  /api/attachments/numbering.sequences
+        83.4 s    13053 requests  /api/lists/integrations.webhooks/shared-views
+        82.6 s    13053 requests  /api/lists/currency.rates/shared-views
+        81.7 s    13053 requests  /api/lists/tenancy.branches/shared-views
+        80.4 s     9270 requests  /api/attachments/tenancy.branches
+        80.4 s     9275 requests  /api/attachments/tenancy.companies
+        79.8 s    13053 requests  /api/lists/currency.currencies/shared-views
+        68.2 s    13160 requests  /api/openapi/v1.json
+        54.5 s     8348 requests  /api/demo/notes
+        40.7 s     6580 requests  /api/lists/audit.log/definition
+        37.7 s     6580 requests  /api/importexport/contacts.contacts/template
+        34.3 s    13160 requests  /api/health
+        33.5 s     6580 requests  /api/contacts/contacts/tags
+        32.0 s     6580 requests  /api/lists/numbering.sequences/definition
+        30.7 s     6580 requests  /api/lists/integrations.tokens/definition
+        30.5 s     6580 requests  /api/lists/customfields.fields/definition
+        20.2 s     1768 requests  /api/identity/me/devices/approve
+        12.3 s     1768 requests  /api/identity/users/matching/active
+ routes, tenant headers and guessed queries: 63727 requests so far (4745 by tenant A's Arabic sessions; tenant B 259511, 49734 in Arabic), 139.2 s
+ tenant switch inputs: 24 headers, 50 query names, 3 cookies, 52 body names: 74338 requests so far (4745 by tenant A's Arabic sessions; tenant B 259751, 49804 in Arabic), 178.3 s
+ write after write: 116 pairs over 34 endpoints, 500 pairs with 146 documented values, 23337 tenant A requests: 74338 requests so far (4745 by tenant A's Arabic sessions; tenant B 278644, 58376 in Arabic), 647.4 s
+ answer shapes: 6 endpoints, 508 shapes (43 documented values, 17 rows of them together), 1852 tenant B and 1240 tenant A requests (0 of them tenant B's own requests as sent): 75584 requests so far (4745 by tenant A's Arabic sessions; tenant B 283118, 59250 in Arabic), 988.3 s
+ tenant B values in route and query parameters (controls checked against 3273697 characters of tenant A's data, 0 longer than their value): 542475 requests so far (145044 by tenant A's Arabic sessions; tenant B 343300, 74295 in Arabic), 2419.0 s
+ registered lists through their query contract: 9806 attacks, 17150 requests: 559625 requests so far (145044 by tenant A's Arabic sessions; tenant B 345273, 74788 in Arabic), 2442.2 s
+ list answers judged against each tenant's own rows: 1300 queries (792 sorted), 556 with different true answers (408 sorted), 33718 rows walked; process-wide state fingerprinted in 123588 lines from 340 roots: 559625 requests so far (145044 by tenant A's Arabic sessions; tenant B 356839, 77680 in Arabic), 2539.5 s
+ tenant B values in body fields: 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 367008, 80222 in Arabic), 2643.4 s
+ documented record references in bodies: 0 attacks: 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 367009, 80222 in Arabic), 2643.4 s
+ tenant B activity: 602021 requests (83892 concurrent with the attack), 3380 successful own writes, 600162 responses judged for tenant A markers, 210810 route probes not repeated (the candidate had answered 404 or 400 for that route): 613790 requests so far (145044 by tenant A's Arabic sessions; tenant B 602021, 122249 in Arabic), 2879.5 s
+ cost by phase and kind: 1|Plain|en=21574; 2|query:filter|attack-en=19927; 1|TenantHeaders|en=18704; 1|TenantQuery|en=18704; 2|query:filter|control-en=13486; 2|query:search|attack-en=11539; 2|query:code|attack-en=9656; 2|query:companyId|attack-en=9656; 2|query:userId|attack-en=9656; 2|query:tenant|attack-en=9656; 2|query:name|attack-en=9656; 2|query:q|attack-en=9656; 2|query:tenant_id|attack-en=9656; 2|query:id|attack-en=9656; 2|query:email|attack-en=9656; 2|query:workspace|attack-en=9656; 2|query:tenantId|attack-en=9656; 2|query:search|control-en=6142; 2|query:userId|attack-ar=5032; 2|query:tenant_id|attack-ar=5032; 2|query:email|attack-ar=5032; 2|query:tenantId|attack-ar=5032; 2|query:id|attack-ar=5032; 2|query:name|attack-ar=5032; 2|query:search|attack-ar=5032; 2|query:q|attack-ar=5032; 2|query:companyId|attack-ar=5032; 2|query:tenant|attack-ar=5032; 2|query:workspace|attack-ar=5032; 2|query:filter|attack-ar=5032; 2|query:code|attack-ar=5032; 1|Plain|ar=4745; 2|path:id|attack-en=4585; 2|query:companyId|control-ar=4329; 2|query:q|control-en=4329; 2|query:search|control-ar=4329; 2|query:tenant|control-ar=4329; 2|query:companyId|control-en=4329; 2|query:code|control-en=4329; 2|query:userId|control-en=4329; 2|query:id|control-en=4329; 2|query:tenant_id|control-en=4329; 2|query:workspace|control-ar=4329; 2|query:tenantId|control-en=4329; 2|query:workspace|control-en=4329; 2|query:name|control-ar=4329; 2|query:tenant_id|control-ar=4329; 2|query:filter|control-ar=4329; 2|query:email|control-en=4329; 2|query:q|control-ar=4329; 2|query:email|control-ar=4329; 2|query:userId|control-ar=4329; 2|query:id|control-ar=4329; 2|query:code|control-ar=4329; 2|query:tenantId|control-ar=4329; 2|query:name|control-en=4329; 2|query:tenant|control-en=4329; 2|query:groupBy|attack-en=3240; 2|query:groupBy|control-en=3008; 2|query:sort|attack-en=2835
+ cost by endpoint: GET /api/customfields/fields=19645; GET /api/jobs/schedules=19311; GET /api/reports/lists/identity.users=16371; GET /api/reports/lists/integrations.tokens=16287; GET /api/reports/lists/contacts.contacts=16275; GET /api/reports/lists/tenancy.branches=16275; GET /api/reports/lists/audit.log=16260; GET /api/reports/run/tenancy.branchDirectory=14814; GET /api/health=13323; GET /api/openapi/v1.json=13323; GET /api/importexport/tenant-exports/{id:guid}=8928; GET /api/lists/tenancy.branches/shared-views/{id:guid}=8928; GET /api/lists/currency.rates/shared-views/{id:guid}=8928; GET /api/lists/integrations.webhooks/shared-views/{id:guid}=8928; GET /api/jobs/schedules/{id:guid}=8928; GET /api/attachments/tenancy.companies/{id:guid}/files=8928; GET /api/attachments/tenancy.branches/{id:guid}/files=8928; GET /api/lists/currency.rates/views/{id:guid}=8928; GET /api/lists/integrations.tokens/views/{id:guid}=8928; GET /api/lists/currency.currencies/shared-views/{id:guid}=8928; GET /api/customfields/fields/{id:guid}=8928; GET /api/lists/numbering.sequences/views/{id:guid}=8928; GET /api/attachments/numbering.sequences/{id:guid}/files=8915; GET /api/attachments/currency.currencies/{id:guid}/files=8889; GET /api/importexport/contacts.contacts/template=6745
+ cost by parameter: query:filter=42774; query:search=27042; query:code=23346; query:companyId=23346; query:userId=23346; query:tenant=23346; query:q=23346; query:tenant_id=23346; query:name=23346; query:id=23346; query:email=23346; query:tenantId=23346; query:workspace=23346; path:id=11235; query:groupBy=8272; query:sort=7238; query:disposition=6204; query:numerals=6204; query:timeZone=6204; query:language=6204; query:format=6204; query:columns=5170; query:after=2068; query:emirate=1034; query:company=688
+ tenant B: 5295 ids (172 sampled), 471 text values, 345 extra markers (3 product texts and 0 product keys left out), 136 probe values
+
+
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 55.2848 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

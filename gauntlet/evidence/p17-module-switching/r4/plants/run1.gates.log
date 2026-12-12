@@ -1,0 +1,58 @@
+Test run for /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Gates.Tests/bin/Debug/net10.0/Erp.Gates.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.19]   Discovering: Erp.Gates.Tests
+[xUnit.net 00:00:00.54]   Discovered:  Erp.Gates.Tests
+[xUnit.net 00:00:00.68]   Starting:    Erp.Gates.Tests
+[xUnit.net 00:00:15.27]     Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [FAIL]
+[xUnit.net 00:00:15.27]       static Erp.Modules.Platform.Plans.TenantPlanSource._state: a field that can be reassigned at any time (TenantPlanState). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+[xUnit.net 00:00:15.27]       Stack Trace:
+[xUnit.net 00:00:15.27]         /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Gates.Tests/G1/G1ProcessStateTests.cs(40,0): at Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed()
+[xUnit.net 00:00:15.27]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:15.27]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:15.27]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:15.27]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:15.27]       Output:
+[xUnit.net 00:00:15.27]         972 types, 269 fields, 33 singleton services inspected, 351 endpoint delegates walked (9489 objects) to 93 closures; 7 framework singletons over product types; 340 roots walked to 4231 objects, 128 product types judged field by field; 41 reviewed findings
+  Passed Erp.Gates.Tests.Rules.ModuleSwitchGateTests.A_piece_that_ignores_the_switch_is_caught [17 ms]
+  Failed Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed [566 ms]
+  Error Message:
+   static Erp.Modules.Platform.Plans.TenantPlanSource._state: a field that can be reassigned at any time (TenantPlanState). Make it immutable, scope it to the request, key it by tenant, or review it in tests/Gates/process-state-allowlist.txt.
+  Stack Trace:
+     at Erp.Gates.Tests.G1.G1ProcessStateTests.Process_wide_state_is_immutable_or_reviewed() in /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Gates.Tests/G1/G1ProcessStateTests.cs:line 40
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ 972 types, 269 fields, 33 singleton services inspected, 351 endpoint delegates walked (9489 objects) to 93 closures; 7 framework singletons over product types; 340 roots walked to 4231 objects, 128 product types judged field by field; 41 reviewed findings
+
+
+[xUnit.net 00:00:19.18]     Erp.Gates.Tests.G2.G2OperatorConsoleTests.An_operator_who_may_only_look_reads_but_is_refused_every_change [FAIL]
+[xUnit.net 00:00:19.18]       POST /api/operator/workspaces/bravocnry8a28784da8/export: Conflict
+[xUnit.net 00:00:19.18]       Stack Trace:
+[xUnit.net 00:00:19.18]         /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Gates.Tests/G2/G2OperatorConsoleTests.cs(170,0): at Erp.Gates.Tests.G2.G2OperatorConsoleTests.An_operator_who_may_only_look_reads_but_is_refused_every_change()
+[xUnit.net 00:00:19.18]         --- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.G2.G2OperatorConsoleTests.An_operators_change_to_one_workspace_leaves_every_other_workspace_as_it_was [248 ms]
+  Passed Erp.Gates.Tests.G2.G2OperatorConsoleTests.Self_test_the_declaration_check_catches_a_route_with_no_permission_two_permissions_a_foreign_one_or_a_change_under_the_read_one [1 ms]
+  Passed Erp.Gates.Tests.G2.G2OperatorConsoleTests.Nothing_opens_without_an_operator_session_and_a_workspace_session_opens_nothing [1 s]
+  Passed Erp.Gates.Tests.G2.G2OperatorConsoleTests.The_workspaces_application_maps_no_console_route_and_no_workspace_role_can_hold_an_operator_permission [207 ms]
+  Passed Erp.Gates.Tests.G2.G2OperatorConsoleTests.Every_console_route_declares_one_operator_permission_or_is_reviewed_open_and_changes_need_the_manage_permission [58 ms]
+  Failed Erp.Gates.Tests.G2.G2OperatorConsoleTests.An_operator_who_may_only_look_reads_but_is_refused_every_change [52 ms]
+  Error Message:
+   POST /api/operator/workspaces/bravocnry8a28784da8/export: Conflict
+  Stack Trace:
+     at Erp.Gates.Tests.G2.G2OperatorConsoleTests.An_operator_who_may_only_look_reads_but_is_refused_every_change() in /home/shan/critic/p17-module-switching-r4-plant/tests/Erp.Gates.Tests/G2/G2OperatorConsoleTests.cs:line 170
+--- End of stack trace from previous location ---
+  Passed Erp.Gates.Tests.Rules.ModuleSwitchGateTests.A_workspace_that_has_a_module_off_reaches_nothing_of_it_and_the_workspace_that_has_it_on_is_not_affected [8 s]
+[xUnit.net 00:00:23.25]   Finished:    Erp.Gates.Tests (ID = '12d0ad0ffff45f2d615baadc932619c2f94c1b9cf78d6c53b418ab2eb2cadcbc')
+  Passed Erp.Gates.Tests.Rules.ModuleSwitchGateTests.Everything_a_switchable_module_adds_is_tied_to_the_switch [1 ms]
+
+Test Run Failed.
+Total tests: 10
+     Passed: 8
+     Failed: 2
+ Total time: 23.5732 Seconds

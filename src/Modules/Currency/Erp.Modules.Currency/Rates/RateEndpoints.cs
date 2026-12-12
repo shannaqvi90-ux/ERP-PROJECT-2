@@ -4,6 +4,7 @@ using Validator = Erp.Kernel.Http.Validator;
 using Erp.Kernel.Data;
 using Erp.Kernel.Hosting;
 using Erp.Kernel.Http;
+using Erp.Modules.Integrations.Contracts;
 using Erp.Kernel.Lists;
 using Erp.Kernel.Modules;
 using Erp.Kernel.Money;
@@ -195,6 +196,7 @@ internal static class RateEndpoints
         };
         db.Rates.Add(rate);
         await db.SaveChangesAsync(cancellationToken);
+        await http.RequestServices.PublishWebhookAsync("currency.rate.created", rate.Id, cancellationToken);
         return TypedResults.Created($"/api/currency/rates/{rate.Id}", ToDto(rate, session));
     }
 
@@ -232,6 +234,7 @@ internal static class RateEndpoints
         rate.Source = RateSources.Manual;
         db.Entry(rate).Property(r => r.UpdatedAt).IsModified = true;
         await db.SaveChangesAsync(cancellationToken);
+        await http.RequestServices.PublishWebhookAsync("currency.rate.updated", rate.Id, cancellationToken);
         return TypedResults.Ok(ToDto(rate, session));
     }
 
@@ -251,6 +254,7 @@ internal static class RateEndpoints
         }
         db.Rates.Remove(rate);
         await db.SaveChangesAsync(cancellationToken);
+        await http.RequestServices.PublishWebhookAsync("currency.rate.deleted", rate.Id, cancellationToken);
         return TypedResults.NoContent();
     }
 

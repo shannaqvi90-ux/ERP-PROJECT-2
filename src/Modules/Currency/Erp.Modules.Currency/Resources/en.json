@@ -41,5 +41,8 @@
   "validation.currencyImportRate": "Line {0}: '{1}' is not a rate (above zero, at most 8 decimals, a dot for decimals).",
   "validation.currencyImportReference": "Line {0}: the reference '{1}' is longer than 200 characters.",
   "validation.currencyImportRepeated": "Line {0}: the same currencies and date are already on line {1}.",
-  "validation.currencyImportMoreErrors": "{0, plural, one {And # more line with a problem.} other {And # more lines with problems.}}"
+  "validation.currencyImportMoreErrors": "{0, plural, one {And # more line with a problem.} other {And # more lines with problems.}}",
+  "webhook.event.currency.rate.created": "An exchange rate was added",
+  "webhook.event.currency.rate.updated": "An exchange rate was changed",
+  "webhook.event.currency.rate.deleted": "An exchange rate was removed"
 }

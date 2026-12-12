@@ -1,0 +1,22 @@
+GET    /api/identity/users/<Buser>                                              404 ok notFound
+PUT    /api/identity/users/<Buser>                                              400 ok validation
+POST   /api/identity/users/<Buser>/password                                     404 ok notFound
+POST   /api/identity/users/<Buser>/unblock                                      404 ok notFound
+DELETE /api/identity/users/<Buser>                                              404 ok notFound
+POST   /api/identity/users/<Buser>/sessions/revoke                              404 ok notFound
+GET    /api/identity/users/<Buser>/access                                       404 ok notFound
+GET    /api/identity/users/<Buser>/default-company                              404 ok notFound
+PUT    /api/identity/users/<Buser>/default-company                              404 ok notFound
+GET    /api/identity/users/<Buser>/sign-ins                                     404 ok notFound
+POST   /api/identity/users/<Buser>/devices/approve                              404 ok notFound
+GET    /api/identity/roles/<Brole>                                              404 ok notFound
+PUT    /api/identity/roles/<Brole>                                              404 ok notFound
+POST   /api/identity/roles/<Brole>/copy                                         404 ok notFound
+DELETE /api/identity/roles/<Brole>                                              404 ok notFound
+POST   /api/identity/users                                                      400 ok validation
+POST   /api/identity/users                                                      400 ok validation
+GET    /api/identity/users?search=accountant%40gulfsteel                        200 ok {"items":[],"total":0,"next":null,"groups":null,"ranked":true}
+GET    /api/identity/users?search=Hessa%20Al%20Suwaidi&take=50                  200 ok {"items":[{"id":"01a267d6-211f-79c5-9332-09bb15177cd8","email":"accountant@alnoor.example"
+GET    /api/identity/users                                                      200 LEAK? {"items":[{"id":"01a267db-6d3d-7fc1-8753-2aef4c5afe73","email":"ahmed.mxjqhb35@gulfsteel.e
+B user unchanged: true B role unchanged: true
+B accountant still signs in: 200

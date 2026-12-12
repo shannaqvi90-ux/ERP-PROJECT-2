@@ -272,9 +272,18 @@ public sealed class PdfReportRenderer(PdfFonts fonts)
             {
                 _page.Line(Margin, _y, Margin + Available, _y, 0.2m, 0.8m);
             }
-            var start = 0.0m;
-            for (var c = 0; c < wrapped.Count; c++)
+            // Cells are written left to right on the page in either direction, so a reader that
+            // extracts the page text sees the gap between cells and keeps their values apart
+            // (right-to-left pages would otherwise run neighbouring cells together: '1' '200' '02/12/2026').
+            var starts = new decimal[wrapped.Count];
+            for (var c = 1; c < wrapped.Count; c++)
             {
+                starts[c] = starts[c - 1] + _widths[c - 1];
+            }
+            for (var k = 0; k < wrapped.Count; k++)
+            {
+                var c = _rtl ? wrapped.Count - 1 - k : k;
+                var start = starts[c];
                 var end = _doc.Columns[_shown[c]].Align == "end";
                 for (var l = 0; l < wrapped[c].Count; l++)
                 {
@@ -282,7 +291,11 @@ public sealed class PdfReportRenderer(PdfFonts fonts)
                     var offset = end ? _widths[c] - CellPadX - line.Width : CellPadX;
                     _page.Text(line, X(start + offset, line.Width), _y - CellPadY - size * 1.05m - l * lineHeight);
                 }
-                start += _widths[c];
+                if (k < wrapped.Count - 1 && wrapped[c].Count > 0)
+                {
+                    // A space after the cell's text (see PdfPage.Space): the next cell's text starts after it.
+                    _page.Space(wrapped[c][0], X(start + _widths[c] - CellPadX, 2), _y - CellPadY - size * 1.05m);
+                }
             }
             _y -= height;
             _page.Line(Margin, _y, Margin + Available, _y, 0.82m, 0.4m);

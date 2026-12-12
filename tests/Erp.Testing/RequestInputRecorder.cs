@@ -122,6 +122,8 @@ public sealed class RequestInputRecorder
         {
             app.Use((context, following) =>
             {
+                // Counted for the verify's efficiency lines (round 29, VerifyWork); changes nothing.
+                VerifyWork.RequestServed();
                 recorder.Watch(context);
                 return following(context);
             });

@@ -1,0 +1,24 @@
+-- as erp_app, no tenant bound:
+0
+0
+ERROR:  permission denied for table operators
+ERROR:  permission denied for table tenant_deletions
+-- erp_app bound to gulfsteel via set_config then read alnoor notes:
+0190a000-0000-7000-8000-000000000001
+0
+-- as erp_operator:
+ERROR:  permission denied for schema demo
+LINE 1: select count(*) from demo.notes
+                             ^
+ERROR:  permission denied for schema contacts
+LINE 1: select count(*) from contacts.contacts
+                             ^
+alnoor|active
+gulfsteel|active
+ERROR:  permission denied for schema identity
+LINE 1: select count(*) from identity.users
+                             ^
+ERROR:  permission denied for table tenants
+ERROR:  permission denied for table operators
+ERROR:  permission denied for table tenant_deletions
+ERROR:  permission denied to set role "erp_app"

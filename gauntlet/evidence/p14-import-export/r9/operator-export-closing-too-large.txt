@@ -1,0 +1,9 @@
+Tenant B (gulfsteel), after 14 attachments of 19.5 MB each:
+own full export (job): succeeded 92 273905926 None
+operator: POST /api/operator/workspaces/gulfsteel/close {retentionDays:90} -> 200 state closing
+operator: POST /api/operator/workspaces/gulfsteel/export {format:csv} -> 409
+{"type":"urn:erp:problem:operator.exportTooLarge","title":"The full export is larger than the product can write at once.","status":409,"code":"operator.exportTooLarge","traceId":"0HNQNVU2R1A3U:00000001"}
+operator events:
+2026-12-12T03:25:45.628767+00:00 export gulfsteel refused operator.exportTooLarge
+2026-12-12T03:25:42.930349+00:00 close gulfsteel done retention 90 days
+2026-12-12T03:25:38.027172+00:00 export gulfsteel refused operator.exportNotClosing

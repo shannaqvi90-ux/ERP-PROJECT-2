@@ -1,0 +1,12 @@
+before: Modules Module State Change Team notes On Turn Team notes off Platform core (workspace, users, contacts, audit and the rest) Always on 
+focused: Turn Team notes off
+after 300ms: Modules Module State Change Team notes Off Turn Team notes on Platform core (workspace, users, contacts, audit and the rest) Always on  | focused: BODY:
+    Platform operator consoleWorkspaces
+after 1000ms: Modules Module State Change Team notes Off Turn Team notes on Platform core (workspace, users, contacts, audit and the rest) Always on  | focused: BODY:
+    Platform operator consoleWorkspaces
+after 3000ms: Modules Module State Change Team notes Off Turn Team notes on Platform core (workspace, users, contacts, audit and the rest) Always on  | focused: BODY:
+    Platform operator consoleWorkspaces
+list row: Code Name State Plan Modules Active users File storage Data kept until gulfsteel Gulf Steel Fabrication LLC Active Core, no limits Platform core only 961 (no limit) 11 KB (no limit) 
+dialogs after Escape: 1
+reopened: Modules Module State Change Team notes On Turn Team notes off Platform core (workspace, users, contacts, audit and the rest) Always on 
+POSTs: ["http://localhost:21752/api/operator/session {\"email\":\"operator@platform.example\",\"password\":\"Demo-Pass-2026\"}","http://localhost:21752/api/operator/workspaces/gulfsteel/modules {\"module\":\"demo\",\"on\":false}","http://localhost:21752/api/operator/workspaces/gulfsteel/modules {\"module\":\"demo\",\"on\":true}"]

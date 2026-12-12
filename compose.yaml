@@ -86,6 +86,9 @@ services:
       Erp__Attachments__Root: /data/attachments
       Erp__Exports__Root: /data/exports
       Erp__Licence__PublicKey: ${ERP_LICENCE_PUBLIC_KEY:-}
+      # Webhook signing secrets are made from this key (the web app and the worker need the same one). The default is for the demo only;
+      # set ERP_INTEGRATIONS_SIGNING_KEY to a long random value for any real deployment.
+      Erp__Integrations__SigningKey: ${ERP_INTEGRATIONS_SIGNING_KEY:-demo-only-webhook-signing-key-change-me}
     volumes:
       - attachments-data:/data/attachments
       - exports-data:/data/exports
@@ -114,6 +117,9 @@ services:
       Erp__Attachments__Root: /data/attachments
       # It writes the export's zip to its own volume, which the app serves the download from.
       Erp__Exports__Root: /data/exports
+      # Webhook signing secrets are made from this key (the web app and the worker need the same one). The default is for the demo only;
+      # set ERP_INTEGRATIONS_SIGNING_KEY to a long random value for any real deployment.
+      Erp__Integrations__SigningKey: ${ERP_INTEGRATIONS_SIGNING_KEY:-demo-only-webhook-signing-key-change-me}
     volumes:
       - attachments-data:/data/attachments
       - exports-data:/data/exports

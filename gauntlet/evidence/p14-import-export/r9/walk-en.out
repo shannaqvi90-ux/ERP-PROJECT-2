@@ -1,0 +1,58 @@
+dir=ltr
+url after G O: http://localhost:21450/contacts/contacts
+focused after Alt+I: import-file
+mapping rows (12):
+  Customer Name criten357533 Alpha Trading LLC · criten357533 Beta Steel FZE · criten357533 Gamma Metals ▾ Leave this column out Name Name (English) Name (Arabic)
+  Email alpha@criten357533.example · bad-mail · beta@criten357533.example ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) 
+  Phone +971 4 222 3333 · +971 6 555 1212 ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title
+  City Dubai · Sharjah · Abu Dhabi ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E-mail
+  Country AE · AE · AE ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E-mail Phone Mobil
+  Credit limit 25000 · abc · 1000.50 ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E-ma
+  Credit limit currency USD · AED · AED ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E
+  Credit limit exchange rate 3.6725 · 1 ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E
+  Customer segment Wholesale · Retail · Distributor ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation
+  Account manager Sara · Omar · Ali ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E-mai
+  Credit review date 15/01/2027 · 31/02/2027 · 01/03/2027 ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organi
+  Preferred partner Yes · maybe · No ▾ Leave this column out Name Name (English) Name (Arabic) Kind (organisation or person) Reference Organisation Job title E-ma
+native selects in dialog: 13  all selects: 13
+focused before check: Cancel
+run disabled before mapping name: true  check disabled: true
+hint text: it limit Credit limit currency Credit limit exchange rate Notes Customer segment Account manager Credit review date Preferred partner Choose a column for: Name, Name (English), Name (Arabic). Skip rows with problems and import the rest Rows that match an existing record ▾ Add them as new records anyway Leave them out Update the existing record with the file's values Check only Import 4 rows Cancel
+first combobox now:  / value Name
+focused before Enter: import-check
+after check: body={"x":335,"y":125.984375,"width":696,"height":444.390625} checked={"x":351,"y":200.984375,"width":667,"height":32.84375} firstIssue={"x":351,"y":342.875,"width":667,"height":27.84375} errorLink={"x":351,"y":264.84375,"width":166,"height":19}
+report text: Checked: 2 rows are valid and 2 rows have problems. Nothing was imported yet. Correct these rows in the error file and choose it again, or tick “Skip rows with problems and import the rest”. Download the error file The first problems found (2 rows have problems) Row Field Problem 3 Name Enter the name in English or in Arabic. 3 E-mail Enter a valid e-mail address. 4 Credit limit Enter an amount of at least 0, with a dot for decimals. 4 Credit review date Enter a date as yyyy-mm-dd or dd/mm/yyyy. 4 Preferred partner Enter yes or no (true or false, 1 or 0).
+announce: Checked: 2 rows are valid and 2 rows have problems. Nothing was imported yet. Correct these rows in the error file and choose it again, or tick “Skip rows with problems and import the rest”.
+focused after check: import-report
+error file 200:
+﻿Customer Name,Email,Phone,City,Country,Credit limit,Credit limit currency,Credit limit exchange rate,Customer segment,Account manager,Credit review date,Preferred partner,Row number,Problems (English),المشكلات (بالعربية)
+,bad-mail,,,,,,,,,,,3,Customer Name: Enter the name in English or in Arabic. | Email: Enter a valid e-mail address.,الاسم: أدخل الاسم بالإنجليزية أو بالعربية. | البريد الإلكتروني: أدخل عنوان بريد إلكتروني صحيحًا.
+criten357533 Beta Steel FZE,beta@criten357533.example,+971 6 555 1212,Sharjah,AE,abc,AED,,Retail,Omar,31/02/2027,maybe,4,"Credit limit: Enter an amount of at least 0, with a dot for decimals. | Credit review date: Enter a date as yyyy-mm-dd or dd/mm/yyyy. | Preferred partner: Enter yes or no (true or false, 1 or 0).",حد الائتمان: أدخل مبلغًا لا يقل عن 0، مع نقطة للكسور العشرية. | تاريخ مراجعة الائتمان: أدخل تاريخًا بصيغة yyyy-mm-dd أو dd/mm/yyyy. | شريك مفضل: أدخل نعم أو لا (true أو false، 1 أو 0).
+
+skip control count: 0
+tab stops after check:
+  A:import-errors:Download the error file:
+  DIV::The first problems found (2 rows have problems)Row:
+  SUMMARY:import-mapping-toggle:Columns and the fields they fill (12 columns):
+  INPUT:::on
+  INPUT:::Add them as new records anyway
+  BUTTON:import-check:Check only:
+  BUTTON:import-run:Import 4 rows:
+  BUTTON::Cancel:
+  BUTTON::Choose another file:
+  A:import-errors:Download the error file:
+  DIV::The first problems found (2 rows have problems)Row:
+  SUMMARY:import-mapping-toggle:Columns and the fields they fill (12 columns):
+  INPUT:::on
+  INPUT:::Add them as new records anyway
+  BUTTON:import-check:Check only:
+  BUTTON:import-run:Import 4 rows:
+  BUTTON::Cancel:
+  BUTTON::Choose another file:
+  A:import-errors:Download the error file:
+  DIV::The first problems found (2 rows have problems)Row:
+  SUMMARY:import-mapping-toggle:Columns and the fields they fill (12 columns):
+  INPUT:::on
+  INPUT:::Add them as new records anyway
+  BUTTON:import-check:Check only:
+  BUTTON:import-run:Import 4 rows:

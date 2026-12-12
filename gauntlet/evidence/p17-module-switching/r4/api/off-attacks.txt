@@ -1,0 +1,19 @@
+POST notes as off:
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-92742b53e25f4fd32cd3ebb8d17fddb9-fb218ccffbf5003b-00"} [404]
+GET A note id as off:
+{"type":"urn:erp:problem:notFound","title":"The record was not found.","status":404,"code":"notFound","traceId":"00-53fa37931714b4b5c839e8057f493da4-de909a215390e1fd-00"} [404]
+role with demo perm as off:
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-10241ad05b69de168e7ca7763c4271c8-f16dd11a839d9dfc-00","errors":{"permissions":[{"code":"unknownIds","message":"Some selected items do not exist."}]}} [400]
+session perms/menu demo as off:
+demo
+job types as off:
+[{"key":"importexport.forgetExports","nameEn":"Remove expired full exports","nameAr":"إزالة التصديرات الكاملة المنتهية","descriptionEn":"Deletes the files of full exports past their download period.","descriptionAr":"يحذف ملفات التصديرات الكاملة التي انتهت مدة تنزيلها.","maxAttempts":3,"timeoutSeconds":600,"startable":false,"schedulable":false},{"key":"importexport.import","nameEn":"Import a file","nameAr":"استيراد ملف","descriptionEn":"Checks or imports the rows of an uploaded CSV or XLSX file.","descriptionAr"
+start demo.digest as off:
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-a23fa4a6756c565068b7d2d8f1b96035-111c552ef30f7b3c-00","errors":{"type":[{"code":"jobsTypeNotStartable","message":"Choose a kind of job that people may start."}]}} [400]
+schedule demo.digest as off:
+{"type":"urn:erp:problem:validation","title":"Some fields need attention.","status":400,"code":"validation","traceId":"00-b34edbf64895fa2007a423ca4bc9c4fa-86b13702dcc621fc-00","errors":{"scheduleName":[{"code":"required","message":"Required."}],"type":[{"code":"jobsTypeNotSchedulable","message":"Choose a kind of job that can be scheduled."}]}} [400]
+start demo.digest as on:
+s":1,"cancelRequested":false,"errorCode":null,"errorEn":"","errorAr":"","payload":{},"result":null,"hasOutput":false,"outputName":null,"outputContentType":null,"outputBytes":0,"scheduleId":null,"rerunOf":null,"attemptLog":[],"createdAt":"2026-12-12T02:08:07.053935+00:00","updatedAt":"2026-12-12T02:08:07.053935+00:00","version":246457523,"canRerun":false,"canCancel":true,"canDownload":false} [201]
+
+jobs list as off filter demo:
+{"items":[],"total":0,"next":null,"groups":null,"ranked":true} [200]

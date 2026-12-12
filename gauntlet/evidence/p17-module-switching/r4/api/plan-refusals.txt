@@ -1,0 +1,7 @@
+set starter on gulfsteel:
+{"type":"urn:erp:problem:platform.limitBelowUse","title":"The new plan allows 50 for active users but the workspace already uses 961.","status":409,"code":"platform.limitBelowUse","traceId":"0HNQNUJ3KB3ES:00000001"} [409]
+AR:
+{"type":"urn:erp:problem:platform.limitBelowUse","title":"The new plan allows 50 for active users but the workspace already uses 961.","status":409,"code":"platform.limitBelowUse","traceId":"0HNQNUJ3KB3ET:00000001"} [409]
+turn off core module:
+{"type":"urn:erp:problem:platform.moduleCore","title":"Contacts is part of the platform core and is always on.","status":409,"code":"platform.moduleCore","traceId":"0HNQNUJ3KB3EU:00000001"} [409]
+close without retention given (default 30 configured):

@@ -1,0 +1,31 @@
+verify-slot: slot 1 of 2 taken at 2026-12-12T01:42:23Z after waiting 0 s; time the run from here
+build start 01:42:28 load 1.44
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:23.79
+build end 01:42:57
+=== STATIC-T27 (CRITIC_PLANT=T27) filter FullyQualifiedName~G1ProcessStateTests|FullyQualifiedName~G1OutsideProcessStateTests|FullyQualifiedName~G1TenantSourceTests|FullyQualifiedName~ReachableStateFingerprintTests start 01:42:57 load 4.68
+=== STATIC-T27 exit 0 end 01:43:12
+Total tests: 7
+=== G1REST-T27 (CRITIC_PLANT=T27) filter FullyQualifiedName~Erp.Gates.Tests.G1&FullyQualifiedName!~G1HttpIsolation&FullyQualifiedName!~G1NonInterference&FullyQualifiedName!~G1ListVolume&Load!=Timing start 01:43:12 load 4.81
+=== G1REST-T27 exit 1 end 02:06:08
+  Failed Erp.Gates.Tests.G1.G1ImportExportAttackTests.Tenant_A_cannot_reach_tenant_B_s_imports_and_exports_through_the_import_and_export_endpoints [9 m 59 s]
+  Failed Erp.Gates.Tests.G1.G1AttachmentsAttackTests.Tenant_A_cannot_reach_tenant_B_s_files_through_the_attachments_endpoints [11 m 10 s]
+Total tests: 109
+=== G2-P27 (CRITIC_PLANT=P27) filter FullyQualifiedName~Erp.Gates.Tests.G2 start 02:06:08 load 5.06
+=== G2-P27 exit 1 end 02:14:05
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "session") [16 s]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "user") [15 s]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.The_matrices_catch_a_permission_check_that_passes_requests_naming_the_callers_own_ids(mode: "holder") [16 s]
+  Failed Erp.Gates.Tests.G2.G2ClientOriginTests.The_origin_grant_matrix_catches_a_check_that_trusts_loopback_callers_holding_any_permission [2 s]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.A_user_whose_roles_grant_nothing_is_denied_everything_and_sees_no_menu [11 s]
+  Failed Erp.Gates.Tests.G2.G2ClientOriginTests.A_user_whose_roles_grant_nothing_is_denied_everything_from_every_client_address [34 s]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.A_user_who_lost_every_role_is_denied_everything_on_the_records_they_made [27 s]
+  Failed Erp.Gates.Tests.G2.G2ClientOriginTests.Granting_exactly_one_permission_opens_exactly_its_endpoints_from_every_client_address [2 m 6 s]
+  Failed Erp.Gates.Tests.G2.G2SessionCarrierSourceTests.Product_code_reads_session_carriers_only_where_reviewed [79 ms]
+  Failed Erp.Gates.Tests.G2.G2PermissionTests.Granting_exactly_one_permission_opens_exactly_the_endpoints_that_declare_it [2 m 11 s]
+Total tests: 124
+all done 02:14:05

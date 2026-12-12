@@ -9,7 +9,8 @@
   "validation.contactsNameRequired": "Enter the name in English or in Arabic.",
   "validation.contactsCode": "Use up to 30 letters, digits, dots, slashes, underscores or hyphens, starting with a letter or digit.",
   "validation.contactsCodeTaken": "Another contact already uses this reference.",
-  "validation.contactsCodeExhausted": "No automatic reference is left in this workspace. Type a reference for this contact.",
+  "validation.contactsCodeSequenceUnfit": "The workspace's Contact sequence (Document numbering) would give {0}, which a reference cannot hold: up to 30 letters, digits, dots, slashes, underscores or hyphens, starting with a letter or digit. Change the sequence, or type a reference.",
+  "validation.contactsCodeSeriesTaken": "The next {0} numbers of the workspace's Contact sequence are already typed on other contacts. Move the sequence on under Document numbering, or type a reference.",
   "validation.contactsPhone": "Enter a phone number of digits, spaces, brackets or hyphens, optionally starting with +.",
   "validation.contactsUaePhone": "A UAE number has 8 digits after +971 for a fixed line (the area digit and 7 more), 9 for a mobile number (5 and 8 more) or a 200 to 900 service number, and 5 to 12 for an 800 toll-free number.",
   "validation.contactsCountry": "Choose a country by its two-letter code (for example AE).",
@@ -59,5 +60,9 @@
   "import.field.contacts.creditLimitAmount": "Credit limit",
   "import.field.contacts.creditLimitCurrency": "Credit limit currency",
   "import.field.contacts.creditLimitExchangeRate": "Credit limit exchange rate",
-  "import.field.contacts.notes": "Notes"
+  "import.field.contacts.notes": "Notes",
+  "webhook.event.contacts.contact.created": "A contact was created",
+  "webhook.event.contacts.contact.updated": "A contact was changed",
+  "webhook.event.contacts.contact.archived": "A contact was archived",
+  "webhook.event.contacts.contact.restored": "A contact was restored"
 }
